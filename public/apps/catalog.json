@@ -473,13 +473,13 @@
     {
       "slug": "socal-subsurface",
       "name": "SoCal Subsurface 4Dwm",
-      "description": "Offline Three.js theater of Southern California infrastructure with an offline USGS GNIS gazetteer and optional local GPX geocaches.",
+      "description": "Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches.",
       "href": "./socal-subsurface/index.html"
     },
     {
       "slug": "socal-subsurface-inlined",
       "name": "SoCal Subsurface 4Dwm (Inlined)",
-      "description": "Offline Three.js theater of Southern California infrastructure with an offline USGS GNIS gazetteer and optional local GPX geocaches.",
+      "description": "Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches.",
       "href": "./socal-subsurface-inlined/index.html"
     },
     {

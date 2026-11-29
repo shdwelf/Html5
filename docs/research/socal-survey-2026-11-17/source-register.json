@@ -1,0 +1,23 @@
+{
+  "recordedOn": "2026-11-17",
+  "timestampCaution": "NGS CGI responses reported 2026-11-29, later than the session date. Not accepted as an observation date or a freshness guarantee.",
+  "sources": [
+    {"id":"ngs-landing","url":"https://www.ngs.noaa.gov/datasheets/","type":"primary","finding":"Official datasheet/shapefile searches and monthly archive guidance; not all other-agency marks are present."},
+    {"id":"ngs-faq","url":"https://www.ngs.noaa.gov/datasheets/SurveyMarks_FAQ.shtml","type":"primary","finding":"Survey mark versus bench mark; archive latency; recovery reports; missing/unpublished records; destroyed-mark handling."},
+    {"id":"ngs-format","url":"https://www.ngs.noaa.gov/DATASHEET/dsdata.pdf","type":"primary","finding":"Current versus superseded control, DMS, realization/epoch, HD_HELD1/2, SCALED and height methods. Only fetched first 30-page parsing range; no claim to review the whole specification."},
+    {"id":"ngs-map","url":"https://geodesy.noaa.gov/datasheets/ngs_map/","type":"primary","finding":"NGS's own web page links the authoritative NOAA-hosted ArcGIS item below."},
+    {"id":"ngs-agol-item","url":"https://noaa.maps.arcgis.com/sharing/rest/content/items/115c4a38412a470d933d4e44404142da?f=pjson","type":"primary","finding":"NOAA NGS owner/attribution, public_authoritative status, Sunday-update description, public-domain/CC0 declaration and feature-service URL."},
+    {"id":"ngs-agol-service","url":"https://services2.arcgis.com/C8EMgrsFcRFL6LrL/arcgis/rest/services/NGS_Datasheets_Feature_Service_View/FeatureServer/1?f=pjson","type":"primary","finding":"ALL_DATASHEETS, WKID 104145, max 1000, pagination and query fields. Discovery used native DEC_LAT/DEC_LON and PID; plotted data were individually checked in datasheets, not silently transformed service geometry."},
+    {"id":"usgs-faq","url":"https://www.usgs.gov/faqs/how-can-i-find-survey-benchmark-and-triangulation-station-information","type":"primary","finding":"CGS/NGS versus USGS mark distinction; NGS and USGS contact channels."},
+    {"id":"usgs-library-intro","url":"https://libraryguides.usgs.gov/benchmarks/intro","type":"primary","finding":"No central repository for all USGS benchmarks; multiple agencies set marks; tnm_help@usgs.gov for USGS records."},
+    {"id":"usgs-library-types","url":"https://libraryguides.usgs.gov/benchmarks/types","type":"primary","finding":"Benchmark, triangulation, reference/intersection and other monument types differ."},
+    {"id":"usgs-library-resources","url":"https://libraryguides.usgs.gov/benchmarks/howtofind","type":"primary","finding":"NGS tools, historical leveling publication and Yellowstone-specific resources; no unified national USGS marker layer supplied."},
+    {"id":"usgs-b342","url":"https://pubs.usgs.gov/publication/b342","type":"primary","finding":"1908 California leveling bulletin, 1896-1907 observations. Historical source lead, not ingested modern control."},
+    {"id":"usgs-b788d","url":"https://pubs.usgs.gov/publication/b788D","type":"primary","finding":"1928 leveling instructions, pages 117-160. Context, not a current coordinate inventory."},
+    {"id":"ngs-modernization","url":"https://beta.ngs.noaa.gov/new-datums/index.html","type":"primary","finding":"Explains proposed reference-frame/vertical-datum changes; existing datasheet values must retain their published realization."},
+    {"id":"ngs-modernization-timeline","url":"https://beta.ngs.noaa.gov/new-datums/timeline.html","type":"primary","finding":"Rollout and testing plan. Not evidence of a completed per-record conversion."},
+    {"id":"old-esri-layer","url":"https://maps1.arcgisonline.com/arcgis/rest/services/NGS_Geodetic_Control/MapServer","type":"discovery-only","finding":"Search metadata explicitly described 2011 source data. Rejected as the current ingest source; direct query of a different older layer failed."}
+  ],
+  "individualDatasheetPolicy": "All 22 included primary URLs and selected source lines are retained in datasheet-excerpts.json / generated records. GS0799 and DC1849 were investigated but not selected. Discovery query limits were not treated as complete counts.",
+  "includedPids": ["DX4968","DX5064","DX5119","EV2458","EV2469","EV2507","EV2745","EV2767","EV3375","EV3376","EV3805","EV3846","EV4031","EV9030","EW1863","EW1864","EW7541","EW8070","FV1575","GT1810","GT1811","GT1813"]
+}

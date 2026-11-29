@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <title>SOCAL SUBSURFACE 4Dwm — underground pipeline theater</title>
-  <meta name="description" content="Offline Three.js theater of Southern California infrastructure with an offline USGS GNIS gazetteer and optional local GPX geocaches." />
+  <meta name="description" content="Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches." />
   <link rel="stylesheet" href="./css/socal-subsurface.css" />
 </head>
 <body>
@@ -27,6 +27,7 @@
         <option value="kern">VIEW · KERN / BAKERSFIELD</option>
         <option value="underground">VIEW · UNDERGROUND</option>
       </select>
+      <button type="button" id="btnSurvey" aria-pressed="true" aria-controls="pipSurvey">SURVEY MARKS</button>
       <button type="button" id="btnXray" aria-pressed="false">X-RAY</button>
       <button type="button" id="btnRelief" aria-pressed="false">RELIEF</button>
       <button type="button" id="btnWire" aria-pressed="false">WIREFRAME</button>
@@ -40,8 +41,8 @@
     <div class="pip-head"><h2>HUD · USGS GAZETTEER</h2><button type="button" data-min aria-label="Minimize">–</button></div>
     <div class="pip-body">
       <form class="search-row" id="gazetteerSearch" role="search">
-        <label class="sr-only" for="searchBox">Search the offline USGS gazetteer and theater features</label>
-        <input type="search" id="searchBox" placeholder="find GNIS name, local GPX cache or theater feature…" autocomplete="off" />
+        <label class="sr-only" for="searchBox">Search survey PID, survey designation, the GNIS gazetteer and theater features</label>
+        <input type="search" id="searchBox" placeholder="survey PID, designation, GNIS name, cache…" autocomplete="off" />
         <div id="searchResults" aria-live="polite"></div>
       </form>
       <dl class="kv">
@@ -62,6 +63,39 @@
         <input type="range" id="depthExag" min="1" max="60" step="1" value="14" />
       </div>
       <p class="hint" id="peer">offline · standalone</p>
+    </div>
+  </section>
+
+  <!-- PIP: source-linked survey control, NOT the GNIS names inventory ---- -->
+  <section class="pip" id="pipSurvey" aria-label="Survey marks register">
+    <div class="pip-head"><h2>SURVEY · NGS / USGS</h2><button type="button" data-min aria-label="Minimize">–</button></div>
+    <div class="pip-body">
+      <label class="layer-row"><input type="checkbox" id="surveyEnabled" checked /> Plot survey marks</label>
+      <p class="hint">Curated offline sample, not a complete inventory. NOAA NGS is the record custodian; USGS, CGS and county mark origins remain distinct.</p>
+      <div class="survey-legend" aria-label="Survey symbol legend">
+        <span class="survey-ngs">○ CGS / NGS</span><span class="survey-usgs">△ USGS</span><span class="survey-other">□ County</span>
+      </div>
+      <p class="hint">× on a glyph: last report not GOOD or no dated recovery. Even GOOD is only a historical report, not today's condition.</p>
+      <label class="sr-only" for="surveyQuery">Find survey PID, designation, stamping or locality</label>
+      <input id="surveyQuery" type="search" placeholder="PID, designation, stamping, locality…" autocomplete="off" />
+      <div class="survey-filters">
+        <label>Mark family<select id="surveyAgency"><option value="all">All mark families</option><option value="ngs">CGS / NOAA NGS</option><option value="usgs">U.S. Geological Survey</option><option value="other">County / other</option></select></label>
+        <label>Position method<select id="surveyPosition"><option value="all">All positions</option><option value="adjusted">Adjusted position</option><option value="approximate">Handheld / map-scaled</option></select></label>
+        <label>Dated report<select id="surveyCondition"><option value="all">All reported conditions</option><option value="good">Reported GOOD</option><option value="not-found">Reported NOT FOUND</option><option value="other">Poor / no dated recovery</option></select></label>
+      </div>
+      <div class="gaz-ops">
+        <button type="button" id="surveyStart">START · GLENDORA C 5</button>
+        <button type="button" id="surveyReset">CLEAR FILTERS</button>
+        <button type="button" id="surveyExport">EXPORT MATCHES · JSON</button>
+      </div>
+      <p class="hint" id="surveyCounts" role="status" aria-live="polite">Loading offline register…</p>
+      <ol id="surveyHits" class="survey-hits" aria-label="Matching survey marks"></ol>
+      <details class="survey-caution"><summary>Datum, terrain &amp; source limitations</summary>
+        <p class="hint" id="surveyDisplayWarning"></p>
+        <p class="hint" id="surveySnapshot"></p>
+        <p class="hint">A benchmark's height and its horizontal position can have very different quality. SCALED, HD_HELD1, HD_HELD2, VERTCON3 and READJUSTED are retained, not promoted to precise control. Do not move a mark, open a roadway cover, or assume access permission.</p>
+        <p class="hint">Some USGS marks have NGS datasheets, but USGS has no single complete mark repository. Missing USGS records: <a href="mailto:tnm_help@usgs.gov">tnm_help@usgs.gov</a>. This app makes no background data requests.</p>
+      </details>
     </div>
   </section>
 
