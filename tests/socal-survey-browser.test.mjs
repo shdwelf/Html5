@@ -46,7 +46,10 @@ async function checkRegister(page, url) {
   const observed = await boot(page, url);
   assert.equal(await page.$$eval("#surveyHits button", (els) => els.length), 22, url);
   assert.match(await page.$eval("#surveyCounts", (el) => el.textContent), /22 plotted.*22 sampled.*not exhaustive/);
-  assert.match(await page.$eval("#surveySnapshot", (el) => el.textContent), /clock discrepancy/);
+  const snapshot = await page.$eval("#surveySnapshot", (el) => el.textContent);
+  assert.match(snapshot, /Research reference 2026-11-17/);
+  assert.match(snapshot, /Acquisition timestamp not independently retained/);
+  assert.doesNotMatch(snapshot, /Excerpt snapshot recorded/);
 
   await page.select("#surveyAgency", "usgs");
   assert.equal(await page.$$eval("#surveyHits button", (els) => els.length), 4);
@@ -64,6 +67,8 @@ async function checkRegister(page, url) {
   assert.equal(primary.target, "_blank");
   assert.match(primary.rel, /noopener/);
   assert.match(detail, /selected NGS lines/);
+  assert.match(detail, /excerpt acquisitionNot independently timestamped/);
+  assert.match(detail, /2026-11-29 · source-reported metadata; not an observation date/);
 
   await page.select("#surveyCondition", "all");
   await page.evaluate(() => {
@@ -77,6 +82,12 @@ async function checkRegister(page, url) {
   assert.ok(exported.records.every((row) => row.agencyFamily === "usgs"));
   assert.equal(exported.metadata.exportCount, 4);
   assert.equal(exported.metadata.filters.agency, "usgs");
+  assert.equal(exported.metadata.referenceDate, "2026-11-17");
+  assert.equal(exported.metadata.recordedOn, null);
+  assert.equal(exported.metadata.acquisitionTimestamp, null);
+  assert.equal(exported.metadata.sourceReportedDate, "2026-11-29");
+  assert.equal(exported.metadata.historyCutoffDate, "2026-11-17");
+  assert.ok(exported.records.every((row) => row.recordedOn === null && row.acquisitionTimestamp === null));
   assert.match(exported.coordinatePolicy, /no WGS 84/i);
   assert.ok(exported.records.every((row) => row.horizontalDatum.startsWith("NAD 83(")));
   assert.ok(exported.records.every((row) => row.sourceExcerpt.includes(row.pid)));

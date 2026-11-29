@@ -3,20 +3,25 @@
 import { spawn } from "node:child_process";
 import { serve, browserDeps } from "../tests/lib-browser.mjs";
 
+const keyspaceOnly = process.argv.includes("--keyspace");
+if (process.argv.slice(2).some((arg) => arg !== "--keyspace")) throw new Error("Only --keyspace is supported as a scoped browser-suite option.");
+
 if (!(await browserDeps())) {
   console.error("Browser tests require the locked dev dependencies. Run npm ci, then npm run test:browser.");
   process.exit(1);
 }
-
 const { server, port } = await serve();
 try {
   const suites = [
+    ["tests/keyspace-coin-map-browser.mjs"],
+    ["tests/sound-apps-browser.mjs"],
     ["tests/07-browser.mjs", `http://127.0.0.1:${port}/keyspace.html`],
     ["tests/10-lens3d-wasm.mjs"],
     ["tests/openpgp-workbench-browser.mjs"],
     ["tests/openpgp-message-browser.mjs"],
     ["tests/torrent-atlas-browser.mjs"],
     ["tests/armstrong-madison-browser.mjs"],
+    ["tests/wax-wallet-book-browser.mjs"],
     ["tests/sgv-atlas-browser.mjs"],
     ["tests/sgv-wiki-xdc-browser.mjs"],
     ["--test", "tests/radar-scope-browser.mjs"],
@@ -25,7 +30,8 @@ try {
     ["tests/openpgp-recovery-browser.mjs"],
     ["--test", "tests/subsurface-viewers-browser.test.mjs"],
   ];
-  for (const args of suites) {
+  const keyspaceSuites = new Set(["tests/keyspace-coin-map-browser.mjs", "tests/07-browser.mjs", "tests/10-lens3d-wasm.mjs"]);
+  for (const args of suites.filter((args) => !keyspaceOnly || keyspaceSuites.has(args[0]))) {
     console.log(`\n$ node ${args.join(" ")}`);
     const status = await new Promise((resolve, reject) => {
       const child = spawn(process.execPath, args, { stdio: "inherit" });

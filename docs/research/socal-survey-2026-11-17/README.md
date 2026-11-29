@@ -1,6 +1,6 @@
 # SoCal Subsurface: survey marks, not just place names
 
-Recorded in this session: **2026-11-17**. This is source research and an offline, curated **22-record sample**, **not** a new control survey, a complete California inventory, or confirmation of current monument condition.
+Research reference label: **2026-11-17**, **not a certified retrieval date**. No independent acquisition timestamp or complete byte-preserved source capture is retained. This is source research and an offline, curated **22-record sample**, **not** a new control survey, a complete California inventory, or confirmation of current monument condition.
 
 ## What is delivered
 
@@ -31,9 +31,11 @@ The user-requested metasearch paths were exercised and logged in `search-log.jso
 
 The build is network-free and reproducible: `node scripts/build-socal-survey.mjs` generates `js/socal-survey-data.js`; `--check` detects stale generated data and the source SHA-256 is embedded in its metadata. The parser fails on missing current datum-qualified position/height, mixed PIDs, duplicate PIDs, unknown methods, invalid coordinates and future-dated mark history. No runtime API key or network access is needed. URLs open only on an explicit user action.
 
-### Clock discrepancy, deliberately not hidden
+### Research label, acquisition and source dates are different evidence
 
-The session date is **2026-11-17**, but the fetched NGS CGI pages returned retrieval headers dated **2026-11-29**; ArcGIS edit metadata also had later timestamps. The dataset retains `recordedOn` and `sourceReportedDate` separately, and the UI/export call out the discrepancy. **Neither clock is used as the last observation date or a claim of current control.** The latest dated mark report in the sample is in 2025; future mark-history dates are rejected. The source header is not a certificate that records were current as of the session date.
+The path/reference date **2026-11-17** is a research label, not proof these pages were acquired that day. The retained NGS response headers reported **2026-11-29**. That source-reported date is preserved, but neither a CGI header nor ArcGIS edit metadata independently timestamps this local transcription. There is no retained byte-complete capture/receipt from which to certify an acquisition time: **`recordedOn` and `acquisitionTimestamp` are now null**. The earlier 17-November retrieval claim and the resulting clock-discrepancy inference are withdrawn; no new fetch is claimed by this correction.
+
+The UI/export keep `referenceDate`, unknown acquisition and `sourceReportedDate` separate from **dated mark observations**. The latest mark report in the sample is in 2025. An explicit `historyCutoffDate` bounds accepted history independently of acquisition and source-header dates; the parser rejects later reports or a missing/invalid cutoff instead of silently losing that guard when `recordedOn` is null. None of these dates certifies present-day monument condition.
 
 ## Precision and interpretation rules
 

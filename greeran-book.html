@@ -95,6 +95,7 @@
           <a href="#family-roots">IX. Deep roots — the Seize Quartiers</a>
           <a href="#family-service">X. The family uniform, 1780–1972</a>
           <a href="#html5-workshop">XI. The HTML5 workshop</a>
+          <a class="book-map-subsection" href="#wax-wallet-file">↳ WAX wallet file · ypfaw.wam</a>
           <a href="#enso-line">XII. The ensō line</a>
           <a href="#convention-floor">XIII. The convention floor</a>
           <a href="#public-record">XIV. Official legal record</a>
@@ -1587,6 +1588,82 @@
           tool is individually citable as an artifact. The shelf now holds more than two dozen tools, several posted in
           successive builds as they evolved — the workshop iterates in public.
         </p>
+        <section class="wallet-case" id="wax-wallet-file" aria-labelledby="wax-wallet-title">
+          <div class="page-kicker">Wallet file · supplied artifact + public-record observations</div>
+          <h3 id="wax-wallet-title">ypfaw.wam: a wallet file, not a balance sheet</h3>
+          <p>
+            For this book, the author identifies <code>ypfaw.wam</code> as a WAX wallet and supplies
+            a 283-byte transfer export. That is an <b>author-supplied attribution, not a signed ownership proof</b>.
+            Its three rows record a small resource operation on <b>9 December 2021</b>, not a complete
+            portfolio: RAM-sale proceeds, a RAM fee, and a transfer to <code>wam</code> with the memo
+            “recover ram funds.”<a class="cite" href="#src-127">127</a>
+          </p>
+          <div class="wallet-totals" aria-label="Exact totals for the supplied rows only">
+            <div><b>0.26945119 WAX</b><span>Incoming in the CSV</span></div>
+            <div><b>0.26945019 WAX</b><span>Outgoing in the CSV</span></div>
+            <div><b>+0.00000100 WAX</b><span>Net change, not a balance</span></div>
+          </div>
+          <div class="wallet-table-wrap" role="region" aria-label="Three supplied WAX transfer rows; scroll horizontally if needed" tabindex="0">
+            <table class="wallet-table">
+              <caption>Original row order · exported clock has no timezone suffix</caption>
+              <thead><tr><th scope="col">9 Dec 2021</th><th scope="col">Transfer and memo</th><th scope="col">WAX</th></tr></thead>
+              <tbody>
+                <tr><td><time datetime="2021-12-09T05:46:47.000">05:46:47.000</time></td><td><code>ypfaw.wam → wam</code><br>recover ram funds</td><td>−0.26810293</td></tr>
+                <tr><td><time datetime="2021-12-09T05:46:46.500">05:46:46.500</time></td><td><code>ypfaw.wam → eosio.ramfee</code><br>sell ram fee</td><td>−0.00134726</td></tr>
+                <tr><td><time datetime="2021-12-09T05:46:46.500">05:46:46.500</time></td><td><code>eosio.ram → ypfaw.wam</code><br>sell ram</td><td>+0.26945119</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            The explorer corroborates the amounts and memos and supplies <b>two transaction IDs</b> in
+            consecutive blocks, <b>155,148,851–155,148,852</b>. Its decoded record shows an
+            <b>806-byte RAM sale</b>, <code>ypfaw.wam@owner</code> authorizations, and a recovery batch
+            affecting five accounts—not three unrelated purchases. The best-supported reading is
+            <b>managed-wallet resource reclamation</b>; the record does not establish who personally
+            approved it.<a class="cite" href="#src-128">128</a>
+          </p>
+          <p>
+            A pre-event WAX system-source revision charges <b>0.5%, rounded upward</b>:
+            <code>(26945119 + 199) / 200 = 134726</code> integer units, exactly
+            <b>0.00134726 WAX</b>. Matching that formula does not authenticate the deployed contract
+            binary or turn a memo into proof of consent.<a class="cite" href="#src-130">130</a>
+          </p>
+          <details>
+            <summary>Permission snapshot, clock discrepancy and limits</summary>
+            <p>
+              A separate EOSUSA response at provider-reported head <b>468,771,649</b> reports
+              <b>0.00000100 WAX</b> liquid and a creation field of <b>1 October 2020</b>.
+              Its <code>owner</code> authority delegates to <code>managed.wax@active</code>;
+              <code>active</code> has threshold 2, combining one weight-1 registered public key with
+              weight-1 <code>managed.wax@cosign</code>. This is a <b>provider snapshot, not a live or
+              independently finalized balance</b>, a complete 2021 authority history, or proof that
+              the author possesses a signing key. Its reported head time is <b>28 November 2026</b>,
+              a provider field, not an authenticated acquisition clock. The draft's <b>17 November 2026</b>
+              label is not a retrieval timestamp. Neither establishes verified current state.<a class="cite" href="#src-129">129</a>
+            </p>
+            <p>
+              The explorer's rendered clock shows 00:46 where its Raw pane and the CSV show 05:46;
+              the discrepancy is preserved, not silently corrected. Its batch also undelegates CPU/NET
+              <b>from <code>wam</code></b>; that is not added as a separate 2-WAX debit from this account.
+              Later NFT recipient records show that these three WAX rows are <b>not the whole history</b>,
+              but do not establish current NFT holdings or value.<a class="cite" href="#src-128">128</a>
+            </p>
+            <p>
+              Current WAX guides distinguish Owner/Active permissions and soft/hard claims; they do not
+              prove the 2021 policy or authorize a custody change here. No wallet login, seed or private-key
+              request, signature, claim, transfer, stake or unstake was performed for this research.
+              Ownership, personal consent and a full holdings inventory remain separate questions.
+              <a class="cite" href="#src-131">131</a>
+            </p>
+          </details>
+          <p class="wallet-file-links">
+            <a href="./docs/greeran-wax-wallet-source-review.md">Full source review</a> ·
+            <a href="./docs/research/wax-ypfaw-wam/ypfaw.wam_transfers.csv" download>Original CSV</a> ·
+            <a href="./docs/research/wax-ypfaw-wam/audit.json">Arithmetic receipt</a>
+          </p>
+          <p class="wallet-caption">Draft reference label: 17 November 2026; acquisition time unverified. A public account record, a file, a provider response and a human memory are different kinds of evidence. Companion evidence is included in the book XDC and repository; a standalone inline HTML copy does not embed those files.</p>
+        </section>
+        <h3>The tool shelf · separate from the wallet's activity</h3>
         <ul class="thread-list">
           <li><b>Crypto Recovery OS | Vanity Miner:</b> a BIP39 recovery workbench. An anagram/typo fixer for scrambled mnemonic phrases (optionally pinned to a target address so the solver only accepts candidates that derive to it), address brute force, a BIP39 explorer, and a vanity miner — across Ethereum, Bitcoin, Banano, Nostr (NIP-06), Solana, Cardano, Litecoin, Dogecoin, and Waves, with an interactive HD-path builder (BIP44/49/84/86), BIP39 passphrase support, checksum validation, an air-gapped execution mode, four interface themes, and a "Cryptographic Identity Void" that turns any derivation into a character stat card. At least three builds were posted as the tool evolved.<a class="cite" href="#src-12">12</a><a class="cite" href="#src-13">13</a><a class="cite" href="#src-14">14</a></li>
           <li><b>Banano Paper Wallet Generator &amp; Rare MonKey Scanner:</b> offline paper wallets with a procedural SVG "MonKey" renderer that keeps working with the network down, a rare-trait engine that draws the collectible accessories — Crown (1.1%), Joint (1.0%), Monocle (0.77%), Flamethrower (0.1%), Jester Hat (0.07%) — and the mythic tier: Cyber Plasma Blade (0.03%), Diamond Hands (0.02%), Alien Symbiote (0.01%), Cosmic Galaxy (0.005%). An auto brute-forcer grinds fresh addresses until a chosen accessory appears.<a class="cite" href="#src-15">15</a></li>
@@ -2033,6 +2110,18 @@
           moves from memory to official; fail to find a source and a context anchor stays schematic. The
           register itself is versioned with the app, so the book and the theater never disagree.
         </p>
+        <h3 id="wallet-timeline">Digital-artifact addendum · 2020–2022</h3>
+        <p>
+          This later account chronology belongs to the <a href="#wax-wallet-file">Chapter XI wallet file</a>,
+          not the 1999–2019 GIS theater dataset above. Account attribution remains author-supplied;
+          provider/explorer observations are labeled separately rather than promoted to personal memory or
+          independently verified chain proof.
+        </p>
+        <ol class="thread-list" aria-label="WAX account chronology and evidence levels">
+          <li><b>1 October 2020</b> · provider observation — the separate account-state response gives this creation date for <code>ypfaw.wam</code>. The response's later head clock is anomalous and is not a verified review date.<a class="cite" href="#src-129">129</a></li>
+          <li><b>9 December 2021</b> · supplied artifact + explorer observation — three transfer rows match two batched transactions: 806 bytes of RAM sold, a rounded RAM-market fee, then a transfer to <code>wam</code>; excerpt net change <b>+0.00000100 WAX</b>. Personal approval remains unproven.<a class="cite" href="#src-127">127</a><a class="cite" href="#src-128">128</a></li>
+          <li><b>19 November 2022</b> · explorer observation — a sampled <code>atomicassets::logmint</code> names the account as NFT recipient. This extends the observed history beyond the CSV, not a claim of purchase, present ownership or value.<a class="cite" href="#src-128">128</a></li>
+        </ol>
       </section>
 
       <section class="page" id="open-questions">
@@ -2297,6 +2386,11 @@
           <li id="src-124"><b>The client-and-employer corridor, 2004–05</b> — Channel Data Systems: "Santa Barbara's IT Resource," 4141 State St #A-2, El Mercado Plaza, Santa Barbara 93110, (805) 964-6695 — network administration, repair and upgrades, data recovery, custom-built computers (SantaBarbaraYP; YellowPages; Crunchbase). Novacoast: the Santa Barbara IT/cybersecurity company at 1505 Chapala Street (BBB "Nova Coast, Inc." — file opened Aug 13, 1997; business started May 11, 1999). CRM Security: crmsecurity.com, Wayback capture Jan 31, 2004 — the phone-line / audio-transformer / DTMF telephony project of the resume's register. <a href="https://www.santabarbarayp.com/biz/24988/channel-data-systems" rel="noopener" target="_blank">CDS</a> · <a href="https://www.bbb.org/us/ca/santa-barbara/profile/computer-dealers/nova-coast-inc-1236-10000056" rel="noopener" target="_blank">Novacoast BBB</a> · <a href="https://web.archive.org/web/20040131152734/http://crmsecurity.com/" rel="noopener" target="_blank">crmsecurity.com 2004</a></li>
           <li id="src-125"><b>The cylinder archive's press register &amp; coverage</b> — cylinders.library.ucsb.edu/press.php: Daily Nexus Jan 20, 2006 ("Library offers early recordings online"); American Public Media Future Tense Feb 2, 2006; Santa Barbara News-Press Feb 12, 2006; Wall Street Journal Feb 13, 2006 ("Changing History"); TIME, June 16, 2008 ("50 Best Websites of 2008"). Santa Barbara Independent, Jan 14, 2016 ("UCSB's Cylinder Audio Archive Offers a Listen into the Past" — the 2002 pilot of 60 cylinders, the autumn-2005 launch of 5,000, the Archeophone, the third-floor Davidson room, "the first library with a big collection of early sound recordings online that the public could download"). UCSB Current, Oct 13, 2015 ("Songs in the Key of Life" — renamed Cylinder Audio Archive; 700 vernacular cylinders to the National Recording Registry; Seubert on the LoC National Recording Preservation Board; adopt-a-cylinder). Los Angeles Times, Nov 12, 2020 ("A temple of sound" — Seubert curator since the mid-1990s, the underground vault). KCLU, Apr 11, 2022; Inverse, Nov 9, 2015; Internet Archive blog, Mar 29, 2019 (Seubert's DAHR database exports for the Boston Public Library 78rpm project). <a href="https://cylinders.library.ucsb.edu/press.php" rel="noopener" target="_blank">Press register</a> · <a href="https://www.independent.com/2016/01/14/ucsbs-cylinder-audio-archive-offers-listen-into-past/" rel="noopener" target="_blank">Independent 2016</a></li>
           <li id="src-126"><b>The era's professors &amp; the public-record lookups</b> — José Cabezón: UCSB's first XIVth Dalai Lama Professor of Tibetan Buddhism and Cultural Studies, faculty since 2001 (UCSB "Understanding Buddhism"; UCSB Current, Jan 8, 2003 — Sera Je, the Dalai Lama's interpreter; Noozhawk, Apr 25, 2009 — the Dalai Lama's UCSB visit). Jatila van der Veen: lecturer, College of Creative Studies, and research associate, UCSB Physics — "Noether before Newton" (Noozhawk, May 22, 2012); NASA Planck Mission E/PO coordinator (deepspace.ucsb.edu). Eliot Jacobson: Ph.D. Mathematics, University of Arizona 1983; Professor of Mathematics, Ohio University 1983–98; Visiting Associate Professor and Lecturer, UCSB Department of Computer Science 1998–2009; author of The Blackjack Zone; founder, Jacobson Gaming LLC 2006; cardcounter.com preserved in the Wayback Machine (capture June 4, 2004). Daniel Scott Moffatt: State Bar of California 2005 / Arizona 2008; Whittier Law 2003; CSULB 1998; criminal defense, Encino; former prosecutor; the Meehan Law Firm (Avvo; firm bio). State Bar of California licensee search: Alexandra Jacobs Mathias (#320181, Hastings, admitted 2018); Alexandre Pascal Jacobs (#211592, USC, admitted 2000). <a href="https://giving.ucsb.edu/discover-impact/our-stories/understanding-buddhism" rel="noopener" target="_blank">Cabezón</a> · <a href="https://www.noozhawk.com/article/052212_ucsb_lecturer_uses_art_physics_accessible" rel="noopener" target="_blank">van der Veen</a> · <a href="https://web.archive.org/web/20040604123530/http://www.cardcounter.com/Everything.htm" rel="noopener" target="_blank">cardcounter.com 2004</a></li>
+          <li id="src-127" value="127"><b>Author-supplied WAX transfer file, <code>ypfaw.wam_transfers.csv</code></b> — three rows, 283 bytes, retained byte-for-byte and SHA-256-pinned. Account ownership is author-attributed, not authenticated by a signing challenge. The integer-unit audit gives incoming 0.26945119, outgoing 0.26945019 and net change +0.00000100 WAX, not a complete balance. Draft reference label: 17 November 2026; acquisition time unverified. <a href="./docs/research/wax-ypfaw-wam/ypfaw.wam_transfers.csv">Original CSV</a> · <a href="./docs/research/wax-ypfaw-wam/audit.json">Arithmetic receipt</a> · <a href="./docs/greeran-wax-wallet-source-review.md">Full review</a></li>
+          <li id="src-128"><b>WAX explorer, account and two transaction views</b> — indexed records for blocks 155148851–155148852, 9 December 2021: 806-byte RAM sale, <code>wam</code>'s CPU/NET undelegation, and a subsequent <code>recover ram funds</code> transfer. The Raw clock agrees with the supplied clock strings; rendered headings differ by five hours. The account view also supplies sampled 2022 NFT recipient records. Historical traces were not independently verified through a second provider or block proof; human consent and current holdings remain unproven. <a href="https://waxblock.io/account/ypfaw.wam" rel="noopener" target="_blank">Account</a> · <a href="https://waxblock.io/transaction/0de1002311a561322f23403f72b2f79e28c4d428e4788e7bdc231ee1077246d3" rel="noopener" target="_blank">RAM transaction</a> · <a href="https://waxblock.io/transaction/10232dd0d3b648558b0936e7ef000dcdfe2d5c1c4760c24b2dbed5ffda5f7299" rel="noopener" target="_blank">Recovery transaction</a></li>
+          <li id="src-129"><b>EOSUSA read-only account-state and chain-info responses</b> — account head 468771649 reports 0.00000100 WAX liquid, creation 1 October 2020, delegated Owner authority and two-part Active authority. Its reported head time, 28 November 2026, is a provider field, not an authenticated acquisition timestamp or verified present state. Comparing it with the draft reference label does not establish a provider clock error. Empty token/history arrays are not a zero-assets finding; the history lookups returned no old action traces and are not evidence of transaction failure. <a href="https://wax.eosusa.io/v2/state/get_account?account=ypfaw.wam" rel="noopener" target="_blank">State endpoint</a> · <a href="https://wax.eosusa.io/v1/chain/get_info" rel="noopener" target="_blank">Chain endpoint</a> · <a href="./docs/research/wax-ypfaw-wam/observations.json">Bounded observations, not raw responses</a></li>
+          <li id="src-130"><b>WAX system-contract source, pre-event revision of 18 November 2021</b> — <code>sellram</code>, lines 111–159 of <code>delegate_bandwidth.cpp</code>; revision pinned in the source receipt. The half-percent fee rounds upward and matches the CSV exactly. Repository source is context, not proof of the deployed 2021 contract binary. Retained under its complete MIT notice; no source was executed. <a href="https://github.com/worldwide-asset-exchange/wax-system-contracts/blob/5bba8174ed74a5a6c2fbfc8bf350818bbaf0aee9/contracts/eosio.system/src/delegate_bandwidth.cpp#L111-L159" rel="noopener" target="_blank">Pinned source</a> · <a href="./docs/research/wax-ypfaw-wam/system-source-receipt.json">Source identities</a> · <a href="./docs/research/wax-ypfaw-wam/system-contract-MIT-LICENSE.txt">MIT notice</a></li>
+          <li id="src-131"><b>WAX project website and My Cloud Wallet documentation</b> — the supplied WAX site redirects to waxp.io; current guides distinguish Owner/Active, soft/hard claims and legacy migration. They do not establish this account's 2021 recovery policy or consent. Legacy-policy retrieval failed; snippets and community claims remain leads only. No login, signing, wallet change or claim was performed. <a href="https://wax.io" rel="noopener" target="_blank">WAX project site</a> · <a href="https://docs.wax.io/learn/getting-started/mycloudwallet/" rel="noopener" target="_blank">Wallet overview</a> · <a href="https://docs.wax.io/learn/getting-started/mycloudwallet/claim-account" rel="noopener" target="_blank">Permission/claim guide</a> · <a href="./docs/research/wax-ypfaw-wam/source-register.json">Dated source register and limits</a></li>
         </ol>
         <p style="margin-top:1.5em;font-size:0.9em;">
           Sources 10–63 are hosted on a temporary file-sharing service and may expire — sources 34 and 53 were

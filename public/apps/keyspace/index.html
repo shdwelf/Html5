@@ -12,7 +12,7 @@
   <script src="./webxdc.js"></script>
 </head>
 <body>
-  <canvas id="stage"></canvas>
+  <canvas id="stage" tabindex="0" role="group" aria-label="Interactive 3D asset map. Arrow keys select previous or next asset; Enter inspects it." aria-describedby="coinMapStatus coinMapSelection"></canvas>
   <canvas id="ticker" class="ticker" width="320" height="72" aria-hidden="true"></canvas>
 
   <header class="topbar">
@@ -20,15 +20,32 @@
       <h1>Keyspace Viewer</h1>
       <p>1 parallel · 2 avalanche · 3 fiber · 4 Gray · 5 cube · 6 statistics · layers: invert A↔B + formal-system lenses</p>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;pointer-events:auto">
+    <div class="viewer-nav" style="display:flex;align-items:center;gap:8px;pointer-events:auto">
+      <button id="showCoinMap" type="button" class="act">Asset map</button>
       <a href="./index.html#studio" target="_top" style="color:#8eacff;font-size:10px;letter-spacing:.12em;text-decoration:none;border:1px solid rgba(142,172,255,.35);padding:8px 10px;border-radius:8px">ART STUDIO</a>
       <a href="./index.html#grid" target="_top" style="color:#5ce1ff;font-size:11px;letter-spacing:.12em;text-decoration:none;border:1px solid rgba(92,225,255,.35);padding:8px 10px;border-radius:8px">SITE-L GRID</a>
     </div>
   </header>
 
+  <section class="coin-map-hud" id="coinMapHud" aria-label="Historical asset derivation map" hidden>
+    <p id="coinMapStatus" role="status">Loading the offline asset registry…</p>
+    <div class="coin-map-legend" aria-label="Point colors">
+      <span class="pending">● Not derived</span><span class="derived">● Derived locally</span><span class="unsupported">● Unsupported</span><span class="error">● Error</span>
+    </div>
+    <div class="coin-map-selection" aria-live="polite"><b id="coinMapName">Select an asset</b><p id="coinMapSelection"></p></div>
+    <div class="row">
+      <button class="act" id="coinMapPrev" type="button" aria-label="Previous asset">←</button>
+      <button class="act" id="coinMapNext" type="button" aria-label="Next asset">→</button>
+      <button class="act" id="coinMapInspect" type="button">Inspect asset</button>
+      <button class="act" id="coinMapDerive" type="button" disabled>Derive locally</button>
+      <button class="act" id="coinMapClear" type="button" aria-label="Clear local derivation results and passphrase, or cancel pending derivation" title="Clear / cancel" disabled>×</button>
+    </div>
+    <p id="coinMapActivity" class="legend">Historical registry, not live rankings. Display slots ≠ cryptographic coordinates. Shared addresses ≠ independent keys. No holdings queried.</p>
+  </section>
+
   <section class="sheet" id="sheet">
     <div class="handle" aria-hidden="true"></div>
-    <button type="button" class="sheet-toggle" id="sheetToggle" aria-expanded="false">Math keyspace</button>
+    <button type="button" class="sheet-toggle" id="sheetToggle" aria-expanded="false">Phrase &amp; entropy</button>
     <div class="sheet-body">
 
       <label for="wc">Phrase</label>

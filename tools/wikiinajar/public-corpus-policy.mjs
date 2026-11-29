@@ -10,6 +10,18 @@
 export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   "docs/agent-backlog-2026-10-21.json",
   "docs/drive-inventory-2026-10-04.json",
+  // Companion evidence for the already excluded personal wallet/school drafts.
+  // Excluding only Markdown would leak these through SITE-K's docs-tree copy.
+  "docs/research/gusd-2026-11-17/source-register.json",
+  "docs/research/wax-ypfaw-wam/ypfaw.wam_transfers.csv",
+  "docs/research/wax-ypfaw-wam/audit.json",
+  "docs/research/wax-ypfaw-wam/source-register.json",
+  "docs/research/wax-ypfaw-wam/observations.json",
+  "docs/research/wax-ypfaw-wam/system-source-receipt.json",
+  "docs/research/wax-ypfaw-wam/system-delegate_bandwidth.cpp",
+  "docs/research/wax-ypfaw-wam/system-sellram-excerpt.cpp",
+  "docs/research/wax-ypfaw-wam/system-contract-MIT-LICENSE.txt",
+  "docs/research/wax-ypfaw-wam/evidence-manifest.json",
   // Dependency/recipient release-operations manifest, not offline manual data.
   "docs/research/openpgp-dependency-update-2026-11-17.json",
   "docs/research/openpgp-v6-native-interop-2026-11-17.json",
@@ -34,6 +46,10 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   "docs/research/cydia-static-review.json",
   "docs/research/kodachi-supplemental-literal-2026-11-17.json",
   "docs/research/password-managers-torrent-sources-2026-11-17.json",
+  // External-product/account-export and legacy-school-system review registers.
+  // These are bounded research evidence, not public application manuals.
+  "docs/research/keybase-review/source-register.json",
+  "docs/research/sasixp/source-register.json",
 ]);
 
 // Reserved local research paths may be absent in a public checkout. Keep them
@@ -47,6 +63,7 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   ...PUBLIC_CORPUS_RESERVED_SOURCES,
   "docs/README.md",
   "docs/greeran-book-ideas-backlog.md",
+  "docs/github-wiki/Greeran-Book.md",
   "docs/greeran-commencement-research-2026-10-16.md",
   "docs/greeran-family-4dwm.md",
   "docs/greeran-family-tree-ebook-and-data-status.md",
@@ -103,6 +120,8 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/android-a037u1-rooting-review.md",
   "docs/android-work-profile-private-mode.md",
   "docs/samsung-secure-folder-saurik-cydia-review.md",
+  "docs/keybase-web-secret-key-and-android-review.md",
+  "docs/sasixp-legacy-student-system-review.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",
   "docs/chipwright-restore-status-2026-10-22.md",

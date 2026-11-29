@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "subject": "WAX account ypfaw.wam and its supplied three-row transfer export",
+  "timestampPolicy": "The retained 2026-11-17 label is a draft reference date, not an authenticated acquisition timestamp. Provider-reported 2026-11-28 head times are preserved as source fields. Comparing them with a draft label does not establish a provider clock error or source freshness. No authenticated HTTP acquisition timestamp is retained; present or finalized state remains unverified.",
+  "scope": "Bounded source review for The Greeran Book. Local arithmetic is reproducible offline. Fetched views are observations, not cryptographically verified chain evidence or a complete wallet inventory.",
+  "sources": [
+    {
+      "id": "W01",
+      "kind": "user-supplied artifact",
+      "title": "ypfaw.wam_transfers.csv",
+      "path": "ypfaw.wam_transfers.csv",
+      "status": "Retained byte-for-byte",
+      "bytes": 283,
+      "sha256": "7e6d53caaa4d1411a09e3d630402bb8aec26698bd382758d1118779502f6f824",
+      "finding": "Five columns, three rows, all dated December 9, 2021. One WAX inflow, a RAM fee and a transfer to wam.",
+      "limit": "No exporter identity, chain ID, token contract, transaction IDs, block numbers, signatures, starting balance or timezone. The user's wallet attribution is a statement, not a possession proof."
+    },
+    {
+      "id": "W02",
+      "kind": "first-party current website",
+      "title": "WAX Blockchain",
+      "inputUrl": "http://wax.io",
+      "url": "https://wax.io",
+      "resolvedUrl": "https://www.waxp.io/",
+      "status": "HTTPS fetched and redirected; original HTTP scheme not separately tested",
+      "finding": "The supplied domain resolved to the WAX project site. Used to orient the project, not as wallet-specific transaction evidence.",
+      "limit": "Marketing counters, APR, no-seed-phrase language, bridges and drops were not independently audited, copied into the wallet accounting, or treated as historical 2021 access terms. No wallet or drop link was activated."
+    },
+    {
+      "id": "W03",
+      "kind": "public explorer / indexed history",
+      "title": "WAX explorer account ypfaw.wam",
+      "url": "https://waxblock.io/account/ypfaw.wam",
+      "status": "Fetched chunks 0, 1 and 6 of a seven-chunk account view",
+      "finding": "The three CSV counterparties, eight-decimal amounts and memos match displayed transfer records, which supply two full transaction IDs. The page also shows an 806-byte sellram action and activity outside the CSV, including 2022 NFT mint records.",
+      "limit": "Not a complete acquisition of all seven chunks, a raw chain archive, a present NFT inventory or proof of human ownership. Rendered dates conflict by five hours with the transaction Raw panes. Promotional NFT descriptions, donation addresses and counterparty identities are not attributed to the user."
+    },
+    {
+      "id": "W04",
+      "kind": "public explorer transaction / decoded raw view",
+      "title": "RAM sale and delegated-resource batch",
+      "url": "https://waxblock.io/transaction/0de1002311a561322f23403f72b2f79e28c4d428e4788e7bdc231ee1077246d3",
+      "status": "All three chunks fetched",
+      "finding": "Explorer reports irreversible block 155148851. Raw timestamp 2021-12-09T05:46:46.500. Subject sellram is action ordinal 6, 806 bytes, authorized as ypfaw.wam@owner. Action 7 undelegates 1 WAX CPU and 1 WAX NET from wam for receiver ypfaw.wam. Five accounts are affected by RAM sales in the batch; managed.wax@active appears on the leading boost.wax noop.",
+      "limit": "Decoded provider output, not independent signature/finality verification. Three transfer CSV rows are not three transactions. wam's undelegation is not added to the CSV liquid outflow, and does not prove a separate debit of the user's own 2 WAX."
+    },
+    {
+      "id": "W05",
+      "kind": "public explorer transaction / decoded raw view",
+      "title": "Batched recover ram funds transfers",
+      "url": "https://waxblock.io/transaction/10232dd0d3b648558b0936e7ef000dcdfe2d5c1c4760c24b2dbed5ffda5f7299",
+      "status": "Both chunks fetched",
+      "finding": "Explorer reports irreversible block 155148852. Raw timestamp 2021-12-09T05:46:47.000. Action ordinal 4 is eosio.token::transfer, 0.26810293 WAX from ypfaw.wam to wam, memo recover ram funds, authorization ypfaw.wam@owner. Five accounts have recovery transfers in the batch; managed.wax@active appears on its leading noop.",
+      "limit": "Owner is a blockchain permission label, not a verified human signature or proof of informed consent. A memo alone neither proves theft nor establishes that a recovery was authorized by the user."
+    },
+    {
+      "id": "W06",
+      "kind": "read-only provider account-state response",
+      "title": "EOSUSA Hyperion get_account",
+      "url": "https://wax.eosusa.io/v2/state/get_account?account=ypfaw.wam",
+      "status": "Fetched JSON; bounded semantic projection retained",
+      "finding": "At provider-reported head 468771649, core_liquid_balance is 0.00000100 WAX; created is 2020-10-01T05:49:51.500. Owner threshold 1 delegates to managed.wax@active. Active threshold 2 combines a weight-1 public key with weight-1 managed.wax@cosign. RAM usage/quota are 4535/4689 bytes; CPU/NET weights are zero.",
+      "limit": "Head time is retained as the provider reported it, not as a review clock or proof of present/finalized state. Public-key values are not republished. Empty tokens/actions index fields do not prove zero assets or no historical activity. Snapshot permissions are not a complete 2021 permission history."
+    },
+    {
+      "id": "W07",
+      "kind": "read-only provider chain-info response",
+      "title": "EOSUSA chain get_info",
+      "url": "https://wax.eosusa.io/v1/chain/get_info",
+      "status": "Fetched JSON; bounded semantic projection retained",
+      "finding": "Provider reports chain ID 1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4, head 468771729, LIB 468771633 and earliest_available_block_num 468046287.",
+      "limit": "Provider-reported values, not independently verified headers or network freshness. Node block-store availability is not a statement about every history index's retention."
+    },
+    {
+      "id": "W08",
+      "kind": "bounded historical API lookup",
+      "title": "EOSUSA historical RAM transaction lookup",
+      "url": "https://wax.eosusa.io/v2/history/get_transaction?id=0de1002311a561322f23403f72b2f79e28c4d428e4788e7bdc231ee1077246d3",
+      "status": "JSON response, no action traces returned",
+      "finding": "Returned the requested transaction ID with executed:false and recent index metadata, without historical actions.",
+      "limit": "This is an unavailable historical witness at this endpoint, not proof that the chain transaction failed, was rejected, or did not exist. Not counted as corroboration of W04."
+    },
+    {
+      "id": "W09",
+      "kind": "bounded historical API lookup",
+      "title": "EOSUSA historical recovery transaction lookup",
+      "url": "https://wax.eosusa.io/v2/history/get_transaction?id=10232dd0d3b648558b0936e7ef000dcdfe2d5c1c4760c24b2dbed5ffda5f7299",
+      "status": "JSON response, no action traces returned",
+      "finding": "Returned the requested transaction ID with executed:false and recent index metadata, without historical actions.",
+      "limit": "No second-provider historical trace verification; absence from this endpoint is not a failed on-chain execution."
+    },
+    {
+      "id": "W10",
+      "kind": "first-party historical source code",
+      "title": "WAX system contracts sellram, pinned pre-event revision",
+      "url": "https://github.com/worldwide-asset-exchange/wax-system-contracts/blob/5bba8174ed74a5a6c2fbfc8bf350818bbaf0aee9/contracts/eosio.system/src/delegate_bandwidth.cpp#L111-L159",
+      "status": "GitHub tree/blob identities checked; complete inspected source, exact excerpt and complete MIT notice retained",
+      "finding": "Lines 149–156 transfer gross sale proceeds with memo sell ram and calculate (tokens_out.amount + 199) / 200, a 0.5% fee rounded upward, with memo sell ram fee. This produces exactly the supplied 0.00134726 WAX fee.",
+      "limit": "Not compiled or executed. The deployed 2021 WASM/code hash was not acquired or tied to this Git revision. Formula agreement does not authenticate a contract binary or human intent."
+    },
+    {
+      "id": "W11",
+      "kind": "first-party current documentation",
+      "title": "My Cloud Wallet",
+      "url": "https://docs.wax.io/learn/getting-started/mycloudwallet/",
+      "status": "Fetched",
+      "finding": "Current documentation describes passkey sign-in, mnemonic recovery and separate legacy migration/claiming routes.",
+      "limit": "Current documentation is not a 2021 policy archive, proof of this account's login history or a reason to enter recovery words into research tools. No migration or sign-in was attempted."
+    },
+    {
+      "id": "W12",
+      "kind": "first-party current documentation",
+      "title": "Claim My Cloud Wallet Account",
+      "url": "https://docs.wax.io/learn/getting-started/mycloudwallet/claim-account",
+      "status": "First chunk fetched, including permission definitions and soft/hard claim distinctions",
+      "finding": "Defines Owner and Active; distinguishes a soft claim retaining My Cloud Wallet multisig from a hard claim changing custody. Links waxblock.io as the project explorer.",
+      "limit": "Context for permission interpretation only; not a request to claim, change keys, install a wallet or sign anything. Does not prove the policy or authority graph in force for this account in 2021."
+    },
+    {
+      "id": "W13",
+      "kind": "historical first-party lead with failed page retrieval",
+      "title": "How to: Create a free WAX Blockchain Account",
+      "url": "https://legacy.wax.io/blog/how-to-create-a-wax-blockchain-account",
+      "status": "Search snippet discovered; full page fetch failed",
+      "finding": "A search snippet describes an older free-account/resource model. It is retained as a lead, not cited as acquired historical policy or account-specific authorization.",
+      "limit": "A full contemporaneous first-party explanation of this December 2021 recovery batch was not obtained. Do not upgrade snippet text or discussion-board allegations into a verified policy finding."
+    }
+  ],
+  "queryTrail": [
+    {
+      "query": "\"ypfaw.wam\"",
+      "outcome": "General web search returned unrelated name matches; absence from search was not treated as an absent account. Direct explorer retrieval succeeded."
+    },
+    {
+      "query": "\"recover ram funds\" \"wam\"",
+      "outcome": "Found explorer records for other accounts and discussion-board reports. These were leads only, not proof about this user's approval or a universal rule for all .wam accounts."
+    },
+    {
+      "query": "site:wax.io \"recover\" \"RAM\" wallet 2021",
+      "outcome": "Found current documentation and a legacy free-account lead; the legacy page retrieval failed."
+    },
+    {
+      "query": "GitHub repository search: wax-system-contracts in:name; commits until 2021-12-09T05:46:46Z",
+      "outcome": "Selected official repository revision 5bba8174ed74a5a6c2fbfc8bf350818bbaf0aee9; tree not truncated; selected blobs checked without executing source."
+    }
+  ],
+  "draftReferenceDate": "2026-11-17",
+  "acquisitionTimestamp": null
+}

@@ -41,8 +41,18 @@ function historyDate(raw) {
   return iso;
 }
 
+/** A review cutoff is explicit; a source header or unknown fetch time cannot replace it. */
+function surveyHistoryCutoff(meta) {
+  const cutoff = meta.historyCutoffDate;
+  if (typeof cutoff !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(cutoff)) throw new Error("Missing or invalid survey history cutoff");
+  const date = new Date(`${cutoff}T00:00:00Z`);
+  if (!Number.isFinite(+date) || date.toISOString().slice(0, 10) !== cutoff) throw new Error("Invalid survey history cutoff date");
+  return cutoff;
+}
+
 /** Parse SELECTED NGS lines, never superseded unstarred coordinates. Fail closed. */
 export function parseSurveyExcerpt(entry, meta = {}) {
+  const cutoff = surveyHistoryCutoff(meta);
   const { pid, lines } = entry;
   if (!/^[A-Z]{2}\d{4}$/.test(pid) || !Array.isArray(lines) || !lines.length) throw new Error("Invalid survey excerpt identity");
   for (const line of lines) {
@@ -71,7 +81,7 @@ export function parseSurveyExcerpt(entry, meta = {}) {
     .map((m) => ({ date: historyDate(m[1]), sourceDate: m[1], condition: m[2], by: m[3] }));
   if (!history.length) throw new Error(`${pid}: missing provenance/history`);
   for (const event of history) {
-    if (event.date && meta.recordedOn && event.date > meta.recordedOn) throw new Error(`${pid}: future mark history ${event.date}`);
+    if (event.date && event.date > cutoff) throw new Error(`${pid}: future mark history ${event.date} after review cutoff ${cutoff}`);
   }
   const setting = history.find((event) => event.condition === "MONUMENTED");
   const settingCode = setting?.by ?? null;
@@ -108,12 +118,14 @@ export function parseSurveyExcerpt(entry, meta = {}) {
     history, lastRecovery, condition: lastRecovery?.condition ?? "NO DATED RECOVERY",
     notes: entry.notes ?? [], sourceExcerpt: raw,
     sourceUrl: `https://www.ngs.noaa.gov/cgi-bin/ds_mark.prl?PidBox=${pid}`,
-    recordedOn: meta.recordedOn ?? null, sourceReportedDate: meta.sourceReportedDate ?? null,
+    referenceDate: meta.referenceDate ?? null, recordedOn: meta.recordedOn ?? null,
+    acquisitionTimestamp: meta.acquisitionTimestamp ?? null, sourceReportedDate: meta.sourceReportedDate ?? null,
   };
 }
 
 export function buildSurveyRegister(bundle) {
   if (bundle.schemaVersion !== 1 || !Array.isArray(bundle.records)) throw new Error("Unknown survey-register schema");
+  surveyHistoryCutoff(bundle);
   const seen = new Set();
   return bundle.records.map((entry) => {
     if (seen.has(entry.pid)) throw new Error(`Duplicate survey PID ${entry.pid}`);
@@ -160,7 +172,9 @@ export function surveyDetailRows(mark) {
     ["disk stamping", mark.stamping ?? "Not published in selected excerpt"], ["logo text", mark.logo ?? "Not published in selected excerpt"],
     ["stability", mark.stability || "Not published in selected excerpt"],
     ["last dated report", mark.lastRecovery ? `${mark.lastRecovery.date} · ${mark.lastRecovery.condition} · reported by ${mark.lastRecovery.by}` : "No dated recovery; current condition unknown"],
-    ["excerpt recorded", mark.recordedOn], ["NGS header date", `${mark.sourceReportedDate} · source/session clock discrepancy; not an observation date`],
+    ["research reference", mark.referenceDate ?? "Not retained"],
+    ["excerpt acquisition", mark.recordedOn ?? "Not independently timestamped"],
+    ["NGS header date", `${mark.sourceReportedDate ?? "Not retained"} · source-reported metadata; not an observation date`],
   ];
 }
 

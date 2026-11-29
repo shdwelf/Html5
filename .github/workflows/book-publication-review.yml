@@ -1,0 +1,66 @@
+name: Book and bounded research publication review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/book-publication-review.yml'
+      - 'greeran-book*.html'
+      - 'greeran-book.xdc'
+      - 'css/greeran-book.css'
+      - 'js/greeran-book.js'
+      - 'docs/greeran-wax-wallet-source-review.md'
+      - 'docs/glendora-unified-records-guide-2026-11-17.md'
+      - 'docs/research/wax-ypfaw-wam/**'
+      - 'docs/research/gusd-2026-11-17/**'
+      - 'docs/keybase-web-secret-key-and-android-review.md'
+      - 'docs/sasixp-legacy-student-system-review.md'
+      - 'docs/research/keybase-review/**'
+      - 'docs/research/sasixp/**'
+      - 'tools/build_greeran_book.mjs'
+      - 'tools/audit-wax-wallet.mjs'
+      - 'tools/build-gusd-research-register.mjs'
+      - 'tools/wikiinajar/public-corpus-policy.mjs'
+      - 'tools/wikiinajar/copy-public-docs.mjs'
+      - 'tests/wax-wallet-book*.mjs'
+      - 'tests/gusd-research-guide.test.mjs'
+      - 'tests/keybase-sasixp-review.test.mjs'
+      - 'tests/scoped-review-workflows.test.mjs'
+      - 'tools/run-browser-tests.mjs'
+      - 'tests/greeran-book-intro*.mjs'
+      - 'tests/lib-browser.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: book-publication-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-publication-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked test dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Require Chromium rather than silently skip publication checks
+        run: node --input-type=module -e "await import('puppeteer-core'); await import('@sparticuz/chromium');"
+      - name: Check retained bytes, bounded provenance, source register and deterministic real Webxdc ZIP
+        run: |
+          node tools/audit-wax-wallet.mjs --check
+          node tools/build_greeran_book.mjs --check
+          node tools/build-gusd-research-register.mjs --check
+          node --test tests/wax-wallet-book.test.mjs tests/gusd-research-guide.test.mjs tests/greeran-book-intro.test.mjs tests/keybase-sasixp-review.test.mjs tests/scoped-review-workflows.test.mjs
+      - name: Exercise layouts, original evidence links, offline inline reading and the extracted archive in Chromium
+        run: |
+          node tests/wax-wallet-book-browser.mjs
+          node --test tests/greeran-book-intro-browser.test.mjs
+      # No live RPC, wallet, personal-app access or school lookup is a test.
+      # Passing gates authenticate neither provider truth nor attendance/consent.

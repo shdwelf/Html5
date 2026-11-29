@@ -4,7 +4,10 @@ import { deriveInvestigations } from "./wallet-investigation.js";
 import { queryHolding } from "./chain-read.js";
 
 /** No phrase/seed is put into DOM, storage, messages, URLs or a fetch payload. */
-export function initCoinWorkbench(document, { coins, networks, research, getPhrase, onInspect, onListChange, readOptions = {} }) {
+export function initCoinWorkbench(document, {
+  coins, networks, research, getPhrase, onInspect, onListChange,
+  onResultsChange = () => {}, onProgress = () => {}, onDerived = () => {}, readOptions = {},
+}) {
   const $ = (id) => document.getElementById(id);
   let scenario = parseFeeScenario("{}"), selected = null, derived = null, rows = [];
   let localController = null, remoteController = null, localEpoch = 0, remoteEpoch = 0;
@@ -104,6 +107,10 @@ export function initCoinWorkbench(document, { coins, networks, research, getPhra
   }
   function clearDerived() { stopRemote(); derived = null; renderProbe(); }
   function setDerived(value) { stopRemote(); derived = { address: value.address, path: value.path }; renderProbe(); }
+  function reportProgress(message, busy = false) {
+    $("coinInvestigationStatus").textContent = message;
+    onProgress(message, busy);
+  }
   function renderRows() {
     const fragment = document.createDocumentFragment();
     for (const row of rows) {
@@ -119,33 +126,45 @@ export function initCoinWorkbench(document, { coins, networks, research, getPhra
       tr.append(td); fragment.append(tr);
     }
     $("coinInvestigationRows").replaceChildren(fragment);
+    // Only public leaf fields cross the renderer boundary, never a phrase,
+    // passphrase, seed, private child or derivation closure.
+    onResultsChange(rows.map(({ id, symbol, chain, status, networkId, path, address, pubkeyHex, reason, holdings }) => ({
+      id, symbol, chain, status, networkId, path, address, pubkeyHex, reason, holdings: { ...holdings },
+    })));
   }
   function invalidateAll() {
     localEpoch++; localController?.abort(); localController = null;
     rows = []; clearDerived(); renderRows();
     $("deriveAllCoinsLocal").disabled = false;
     $("cancelCoinInvestigation").disabled = true;
-    $("coinInvestigationStatus").textContent = "Not derived / cleared. No whole-wallet or holdings scan was performed.";
+    reportProgress("Not derived / cleared. No whole-wallet or holdings scan was performed.");
   }
   $("deriveAllCoinsLocal").addEventListener("click", async () => {
     invalidateAll();
     const generation = localEpoch;
     localController = new AbortController();
     $("deriveAllCoinsLocal").disabled = true; $("cancelCoinInvestigation").disabled = false;
+    reportProgress(`Deriving locally: 0/${coins.length}. No remote queries…`, true);
     try {
       const phrase = getPhrase(); // caller refuses a dirty/unapplied phrase
       const derivedRows = await deriveInvestigations(coins, networks, phrase.mnemonic, {
         passphrase: phrase.passphrase, signal: localController.signal,
-        onProgress: (done, total) => { if (generation === localEpoch) $("coinInvestigationStatus").textContent = `Deriving locally: ${done}/${total}. No remote queries…`; },
+        onProgress: (done, total) => { if (generation === localEpoch) reportProgress(`Deriving locally: ${done}/${total}. No remote queries…`, true); },
       });
       if (generation !== localEpoch) return;
       rows = derivedRows;
       renderRows();
       const counts = Object.fromEntries(["derived", "unsupported", "error"].map((key) => [key, rows.filter((row) => row.status === key).length]));
-      $("coinInvestigationStatus").textContent = `${counts.derived} default leaves derived · ${counts.unsupported} unsupported · ${counts.error} errors. All holdings UNQUERIED. This does not cover alternate accounts, indices, passphrases, imported keys or wallet-specific paths.`;
+      reportProgress(`${counts.derived} default leaves derived · ${counts.unsupported} unsupported · ${counts.error} errors. All holdings UNQUERIED. This does not cover alternate accounts, indices, passphrases, imported keys or wallet-specific paths.`);
+      onDerived();
     } catch (error) {
-      if (generation === localEpoch) $("coinInvestigationStatus").textContent = error.name === "AbortError" ? "Cancelled; no remote queries." : error.message;
-    } finally { if (generation === localEpoch) $("deriveAllCoinsLocal").disabled = false; }
+      if (generation === localEpoch) reportProgress(error.name === "AbortError" ? "Cancelled; no remote queries." : error.message);
+    } finally {
+      if (generation === localEpoch) {
+        localController = null;
+        $("deriveAllCoinsLocal").disabled = false;
+      }
+    }
   });
   $("cancelCoinInvestigation").addEventListener("click", invalidateAll);
   $("coinInvestigationRows").addEventListener("click", (event) => {

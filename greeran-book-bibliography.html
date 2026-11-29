@@ -47,6 +47,9 @@
     font-size: 0.9em;
     margin-bottom: 2em;
   }
+  #wax-wallet-sources {
+    overflow-wrap: anywhere;
+  }
   .back-link {
     display: inline-block;
     margin-top: 2em;
@@ -66,7 +69,7 @@
 
 <h1>Bibliography &amp; Sources</h1>
 
-<p class="note">Sources referenced in <em>The Greeran Book</em>, organized by subject. All URLs verified as of August 2026.</p>
+<p class="note">Sources referenced in <em>The Greeran Book</em>, organized by subject. Earlier entries retain their original dates; later additions carry separate source-review notes. A listed URL is not a guarantee of current availability or independent verification.</p>
 
 <!-- ═══════════════════════════════════════════ -->
 <h2>Eugene Moses &amp; Azusa</h2>
@@ -961,6 +964,32 @@ The cylinder archive's press register — the project's own press page (cylinder
 <div class="source">
 The era's professors and the October 2026 public-record lookups — José Cabezón: UCSB's first XIVth Dalai Lama Professor of Tibetan Buddhism and Cultural Studies; joined the faculty in 2001; ten years a Buddhist monk; Sera Je Monastic University; Spanish translator for the Dalai Lama; welcomed the Dalai Lama's April 2009 UCSB visit (UCSB Giving; UCSB Current, Jan 8, 2003; Noozhawk, Apr 25, 2009). Jatila van der Veen: lecturer in the College of Creative Studies and research associate in the UCSB Physics Department; "Noether before Newton"; "Draw Your Physics Homework? Art as a Path to Understanding in Physics Teaching," American Educational Research Journal; education and public outreach coordinator, NASA Planck Mission (Noozhawk, May 22, 2012; deepspace.ucsb.edu). Eliot Jacobson: Ph.D. Mathematics, University of Arizona 1983; Professor of Mathematics, Ohio University 1983–1998; Visiting Associate Professor and Lecturer, UCSB Department of Computer Science, 1998–2009; publisher of cardcounter.com (preserved in the Wayback Machine); author of The Blackjack Zone; founder of Jacobson Gaming LLC, 2006 (author biography, The Blackjack Zone; blackjackinfo.com community; wizardofvegas.com). Daniel Scott Moffatt: admitted State Bar of California 2005, State Bar of Arizona 2008; Whittier Law School 2003; Cal State Long Beach 1998; criminal-defense attorney, Encino (16255 Ventura Blvd); former prosecutor; the Meehan Law Firm (Avvo; firm profile). State Bar of California licensee search — "Alexandria Jacobs": no exact match; closest Alexandra Jacobs Mathias (#320181, UC Hastings, admitted 2018, Terkiana PC, San Jose) and Alexandre Pascal Jacobs (#211592, USC, admitted 2000). <a href="https://giving.ucsb.edu/discover-impact/our-stories/understanding-buddhism">Cabezón</a> · <a href="https://web.archive.org/web/20040604123530/http://www.cardcounter.com/Everything.htm">cardcounter.com, 2004</a>
 </div>
+
+<!-- WAX additions are dated separately from the earlier bibliography. -->
+<section id="wax-wallet-sources" aria-labelledby="wax-wallet-sources-title">
+<h2 id="wax-wallet-sources-title">WAX account ypfaw.wam · draft reference 17 November 2026</h2>
+<p class="note">A supplied artifact, indexed history, provider responses and source-code context are different evidence classes. Ownership is author-attributed; no wallet access or signing was requested. This is not a complete holdings audit. See the <a href="docs/greeran-wax-wallet-source-review.md">full source review</a> and <a href="greeran-book-inlined.html#wax-wallet-file">Chapter XI wallet file</a>.</p>
+
+<div class="source">
+Author-supplied <em>ypfaw.wam_transfers.csv</em>, 283 bytes, three transfer rows dated 9 December 2021. Exact bytes and SHA-256 retained; the CSV's net change is +0.00000100 WAX, not a current balance. Its clock has no timezone suffix. <a href="docs/research/wax-ypfaw-wam/ypfaw.wam_transfers.csv">Original CSV</a> · <a href="docs/research/wax-ypfaw-wam/audit.json">Offline arithmetic receipt</a>. Book source 127.
+</div>
+
+<div class="source">
+<em>WAX explorer</em>, account ypfaw.wam and transaction pages for blocks 155148851 and 155148852. Decoded records link an 806-byte RAM sale, a system fee and a later recovery transfer to two multi-account batches. The account view also shows sampled NFT history beyond the CSV. Rendered headings differ by five hours from Raw timestamps; no independent signature/finality proof obtained. <a href="https://waxblock.io/account/ypfaw.wam">Account</a> · <a href="https://waxblock.io/transaction/0de1002311a561322f23403f72b2f79e28c4d428e4788e7bdc231ee1077246d3">RAM transaction</a> · <a href="https://waxblock.io/transaction/10232dd0d3b648558b0936e7ef000dcdfe2d5c1c4760c24b2dbed5ffda5f7299">Recovery transaction</a>. Book source 128.
+</div>
+
+<div class="source">
+<em>EOSUSA Hyperion / chain API</em>, read-only account-state and chain-info responses. At reported head 468771649, the account response gives 0.00000100 WAX liquid, creation 1 October 2020, and managed Owner/Active authority patterns. The reported head date, 28 November 2026, is a provider field, not an authenticated acquisition timestamp or proof of verified current state. The draft reference date cannot establish a provider clock error. Empty history/token arrays and unavailable old transaction traces are not a zero-assets or transaction-failure verdict. <a href="https://wax.eosusa.io/v2/state/get_account?account=ypfaw.wam">Account endpoint</a> · <a href="https://wax.eosusa.io/v1/chain/get_info">Chain endpoint</a> · <a href="docs/research/wax-ypfaw-wam/observations.json">Bounded semantic observations, not raw HTTP captures</a>. Book source 129.
+</div>
+
+<div class="source">
+Worldwide Asset eXchange. <em>wax-system-contracts</em>, revision 5bba8174ed74a5a6c2fbfc8bf350818bbaf0aee9, 18 November 2021; <em>delegate_bandwidth.cpp</em>, lines 111–159. Its rounded-up half-percent RAM-sale fee matches the supplied fee exactly. Git blob identities checked, MIT notice preserved; deployed-code equivalence not established. <a href="https://github.com/worldwide-asset-exchange/wax-system-contracts/blob/5bba8174ed74a5a6c2fbfc8bf350818bbaf0aee9/contracts/eosio.system/src/delegate_bandwidth.cpp#L111-L159">Pinned source</a> · <a href="docs/research/wax-ypfaw-wam/system-source-receipt.json">Source receipt</a> · <a href="docs/research/wax-ypfaw-wam/system-contract-MIT-LICENSE.txt">MIT license</a>. Book source 130.
+</div>
+
+<div class="source">
+WAX. <em>Project site</em> (wax.io, observed redirect to waxp.io); <em>My Cloud Wallet</em>; <em>Claim My Cloud Wallet Account</em>. Current first-party project/permission context only, not proof of this account's historical policy, personal consent, asset value or signing control. A legacy free-account page was discovered but not successfully fetched; community claims remain leads. <a href="https://wax.io">Project site</a> · <a href="https://docs.wax.io/learn/getting-started/mycloudwallet/">Wallet overview</a> · <a href="https://docs.wax.io/learn/getting-started/mycloudwallet/claim-account">Claim/permission guide</a> · <a href="docs/research/wax-ypfaw-wam/source-register.json">Source register and retrieval limits</a>. Book source 131.
+</div>
+</section>
 
 <a class="back-link" href="greeran-book-inlined.html">&larr; Back to The Greeran Book</a>
 

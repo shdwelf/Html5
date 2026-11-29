@@ -11,6 +11,9 @@ const deps = await browserDeps();
 if (!deps) throw new Error("Sound browser validation requires the locked Chromium harness; refusing a silent skip.");
 const { server, port } = await serve(join(ROOT, "public"));
 const origin = `http://127.0.0.1:${port}`;
+const catalog = JSON.parse(await readFile(join(ROOT, "public/apps/catalog.json"), "utf8"));
+assert.ok(Array.isArray(catalog.apps) && catalog.apps.length > 0, "the reviewed public inventory must not be empty");
+const approvedCount = catalog.apps.length;
 const directory = await mkdtemp(join(tmpdir(), "html5-synthetic-sound-exports-"));
 async function clickText(page, text) {
   const element = await page.evaluateHandle((expected) => [...document.querySelectorAll("button")].find((button) => button.textContent.trim() === expected), text);
@@ -32,7 +35,9 @@ try {
       const page = await browser.newPage();
       try {
         await page.goto(`${origin}/apps/index.html`, { waitUntil: "networkidle0" });
-        await page.waitForFunction(() => document.querySelectorAll("#app-list .card").length === 98);
+        await page.waitForFunction((count) => document.querySelectorAll("#app-list .card").length === count, { timeout: 15000 }, approvedCount);
+        const rendered = await page.$$eval("#app-list a.card", (links) => links.map((link) => new URL(link.href).pathname).sort());
+        assert.deepEqual(rendered, catalog.apps.map((app) => new URL(app.href, `${origin}/apps/`).pathname).sort(), "every approved app, with no hidden extras or omissions");
         await page.type("#app-search", "sanctuary");
         assert.equal(await page.$$eval("#app-list .card", (cards) => cards.length), 1);
         assert.match(await page.$eval("#app-list a", (link) => link.href), /sound-sanctuary\/index\.html$/);

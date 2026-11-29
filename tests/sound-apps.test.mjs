@@ -57,9 +57,11 @@ test("source audit accounts for every imported app without silently publishing p
 
 test("the browser catalog lists the same complete public inventory as Android, not only handpicked highlights", async () => {
   const { browserCatalog, buildBrowserCatalog } = await import("../scripts/build-html5-browser-catalog.mjs");
-  assert.equal(buildBrowserCatalog({ check: true }), 98);
+  const approved = buildCatalog("public"); // the launcher owns the reviewed count contract
+  assert.ok(approved.length > 0);
+  assert.equal(buildBrowserCatalog({ check: true }), approved.length);
   const catalog = browserCatalog();
-  assert.deepEqual(catalog.apps.map((app) => app.slug), buildCatalog("public").map((app) => app.slug));
+  assert.deepEqual(catalog.apps.map((app) => app.slug), approved.map((app) => app.slug));
   assert.ok(catalog.apps.every((app) => app.href === `./${encodeURIComponent(app.slug)}/index.html`));
   assert.equal(catalog.apps.some((app) => app.slug === "news-globe"), false, "do not silently enable network-only apps in the public browser index");
 });

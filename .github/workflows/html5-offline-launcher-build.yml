@@ -157,13 +157,6 @@ jobs:
       - name: Install locked OpenPGP encryption dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Install Android SDK platform 34
-        shell: bash
-        run: |
-          set -euo pipefail
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          bash scripts/run-html5-android-ci.sh apps/html5-offline-launcher/app/build/android-sdk-setup.log -- "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
-
       - name: Test launcher inventory and offline policy
         run: node --test tests/html5-offline-launcher.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
 
@@ -171,7 +164,21 @@ jobs:
         run: REQUIRE_OPENPGP_BROWSER=1 node tests/html5-android-recovery-browser.mjs
 
       - name: Validate restored sound snapshots and local export adapter
-        run: node scripts/build-sound-apps.mjs --check && node scripts/build-html5-browser-catalog.mjs --check && node --test tests/local-file-exports.test.mjs tests/sound-apps.test.mjs && node tests/sound-apps-browser.mjs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/ci-validation
+          {
+            node scripts/build-sound-apps.mjs --check
+            node scripts/build-html5-browser-catalog.mjs --check
+            node --test tests/local-file-exports.test.mjs tests/sound-apps.test.mjs
+          } 2>&1 | tee .cache/ci-validation/sound-source.log
+
+      - name: Exercise sound audio and actual HTML/preset downloads in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/sound-apps-browser.mjs 2>&1 | tee .cache/ci-validation/sound-browser.log
 
       - name: Validate Torrent Atlas static assets and safety controls
         run: node scripts/build-torrent-atlas.mjs --check && node --test tests/torrent-atlas.test.mjs tests/torrent-atlas-worker.test.mjs && node tests/torrent-atlas-browser.mjs
@@ -187,6 +194,23 @@ jobs:
 
       - name: Validate network app inventory
         run: node scripts/build-html5-offline-launcher-assets.mjs --check --profile network
+
+      - name: Preserve synthetic sound validation diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: html5-sound-validation-diagnostics
+          path: .cache/ci-validation/sound-*.log
+          if-no-files-found: warn
+          retention-days: 7
+
+      # Fail fast on JavaScript/catalog regressions before installing the SDK.
+      - name: Install Android SDK platform 34
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          bash scripts/run-html5-android-ci.sh apps/html5-offline-launcher/app/build/android-sdk-setup.log -- "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build public debug APK
         working-directory: apps/html5-offline-launcher
@@ -290,30 +314,43 @@ jobs:
           import json
           import sys
           import zipfile
+          from pathlib import Path
 
+          def refuse(message):
+              safe = message.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+              raise SystemExit(f"::error title=Network-APK-inventory::{safe}")
+
+          # Already checked against the reviewed builder earlier in this job.
+          # Compare exact identities and roots, not another stale app-count constant.
+          reviewed = json.loads(Path("public/apps/network-catalog.json").read_text())
+          expected = {app["slug"] for app in reviewed["apps"]}
+          if reviewed.get("profile") != "network" or not expected or len(expected) != len(reviewed["apps"]):
+              refuse("Reviewed network catalog has an invalid profile or duplicate/empty inventory")
           with zipfile.ZipFile(sys.argv[1]) as apk:
               catalog = json.loads(apk.read("assets/launcher/catalog.json"))
               if catalog.get("networkEnabled") is not True:
-                  raise SystemExit("Network APK catalog is missing its network-enabled marker")
-              slugs = {app["slug"] for app in catalog["apps"]}
-              expected = {"ads-b-radar-scope", "news-globe", "sound-sanctuary", "aura-sound-studio", "armstrong-madison"}
-              if len(slugs) != 100 or not expected.issubset(slugs):
-                  raise SystemExit(f"Network APK catalog mismatch: {len(slugs)} apps; missing {sorted(expected - slugs)}")
+                  refuse("Network APK catalog is missing its network-enabled marker")
+              slugs = [app["slug"] for app in catalog["apps"]]
+              if len(slugs) != len(set(slugs)) or set(slugs) != expected:
+                  refuse("Network APK catalog identities differ from the reviewed network catalog")
+              names = set(apk.namelist())
+              roots = {name.split("/")[2] for name in names if name.startswith("assets/apps/") and len(name.split("/")) > 3}
+              if roots != expected:
+                  refuse("Network APK asset roots differ from the reviewed network catalog")
               for slug in expected:
-                  if f"assets/apps/{slug}/index.html" not in apk.namelist():
-                      raise SystemExit(f"Missing staged network entrypoint: {slug}")
+                  if f"assets/apps/{slug}/index.html" not in names:
+                      refuse("Network APK is missing a reviewed app entrypoint")
               # Bind the network build to the current reviewed registry and
               # OpenPGP assets; do not ship a stale cached app tree.
-              from pathlib import Path
               for name in ("coins-top500", "token-networks", "chain-research"):
                   source = Path(f"config/{name}.json").read_bytes()
                   if apk.read(f"assets/apps/keyspace/config/{name}.json") != source:
-                      raise SystemExit(f"Stale coin/network registry in network APK: {name}")
+                      refuse(f"Stale coin/network registry in network APK: {name}")
               for name in ("app.js", "index.html", "crypto.mjs", "text-tools.mjs", "message-worker.mjs", "message-worker-client.mjs", "styles.css", "keyring.mjs", "public-storage.mjs", "recovery.mjs", "recovery-ui.mjs", "recovery-worker-client.mjs", "recovery-worker.mjs", "vendor/openpgp.min.mjs"):
                   source = Path(f"public/apps/openpgp-workbench/{name}").read_bytes()
                   if apk.read(f"assets/apps/openpgp-workbench/{name}") != source:
-                      raise SystemExit(f"Stale OpenPGP asset in network APK: {name}")
-          print("Network APK contains both live-feed apps, current coin/OpenPGP assets and INTERNET.")
+                      refuse(f"Stale OpenPGP asset in network APK: {name}")
+          print(f"Network APK matches all {len(expected)} reviewed apps, current coin/OpenPGP assets and INTERNET.")
           PY
 
       - name: Verify synthetic recovery harness is confined to test APKs

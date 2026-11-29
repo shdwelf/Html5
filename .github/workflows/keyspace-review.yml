@@ -1,0 +1,84 @@
+name: Keyspace visual and offline review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/keyspace-review.yml'
+      - 'keyspace.html'
+      - 'keyspace.xdc'
+      - 'KEYSPACE.md'
+      - 'css/viewer.css'
+      - 'js/**'
+      - 'config/coins-top500.json'
+      - 'config/token-networks.json'
+      - 'config/chain-research.json'
+      - 'apps/index3.html'
+      - 'public/apps/keyspace/**'
+      - 'vendor/three.module.min.js'
+      - 'vendor/OrbitControls.js'
+      - 'wasm/entropy.wasm'
+      - 'wasm/lens3d.wasm'
+      - 'sitek.xdc'
+      - 'sw.js'
+      - 'tools/pack_keyspace.sh'
+      - 'tools/pack_xdc.sh'
+      - 'tools/run-browser-tests.mjs'
+      - 'tests/scoped-review-workflows.test.mjs'
+      - 'tests/coin-*.mjs'
+      - 'tests/keyspace-coin-map-browser.mjs'
+      - 'tests/04-lens-3d.mjs'
+      - 'tests/05-viewer-dom.mjs'
+      - 'tests/07-browser.mjs'
+      - 'tests/10-lens3d-wasm.mjs'
+      - 'tests/11-wallet-coins.mjs'
+      - 'tests/stubs/**'
+      - 'tests/lib*.mjs'
+      - 'tests/webxdc-packages.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: keyspace-review-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  visual-offline-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked browser and DOM dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Require real Chromium dependencies, never silently skip a visual gate
+        run: node --input-type=module -e "await import('puppeteer-core'); await import('@sparticuz/chromium');"
+      - name: Check public derivation model, registry, workbench and committed archive/cache graph
+        run: |
+          node tools/build_coins.mjs --check
+          node --test tests/coin-map.test.mjs tests/coin-networks.test.mjs tests/coin-research.test.mjs tests/coin-workbench-dom.test.mjs tests/scoped-review-workflows.test.mjs
+          node --test --test-name-pattern='Keyspace' tests/webxdc-packages.test.mjs
+          node tests/04-lens-3d.mjs
+          node tests/11-wallet-coins.mjs
+          node --import ./tests/stubs/register.mjs tests/05-viewer-dom.mjs
+      - name: Require actual pixels, picking, local derivation, mobile targets and offline reload across packaged editions
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/keyspace-coin-map
+          node tools/run-browser-tests.mjs --keyspace 2>&1 | tee .cache/keyspace-coin-map/review.log
+      - name: Retain synthetic public-vector diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyspace-visual-offline-diagnostics
+          path: .cache/keyspace-coin-map/
+          if-no-files-found: warn
+          retention-days: 7
+      # These are public test vectors and app/package checks. They do not
+      # authenticate live holdings, wallet security, an APK or a Webxdc host.

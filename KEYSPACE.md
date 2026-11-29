@@ -259,6 +259,39 @@ whole local investigation. Dirty/unapplied phrases cannot be used. BTC WIFs
 remain only in the explicitly blurred BIP-44/49/84 table. Do not fund educational
 test phrases or enter real recovery mnemonics in this educational app.
 
+### All 500 assets in the actual 3-D view
+
+Choose **Asset derivations** in the scene form selector. The Three.js layer now
+renders **500 stable, individually selectable public display slots** rather than
+only showing the catalog in a text table. Slots are grouped by default host with
+small depth bands, not laid out as cryptographic coordinates or real network
+topology. Tokens that share a host address retain distinct slots; 500 slots do
+**not** imply 500 independent keys or 500 working derivations.
+
+- Cyan means a supported row has **not yet been derived**; amber means
+  **unsupported**, with its reason. Green appears only after an actual local
+  result and says **derived · unqueried**. A failed result is red. Initially
+  there are **347 pending / 153 unsupported**, not 500 green successes.
+- **Derive defaults locally** updates the same model from actual public-address
+  results. The HUD shows the selected asset's public path/address/network and
+  status, never the seed, root private key or WIF. Holdings remain unqueried
+  unless the separate single-address network-consent action is used.
+- Pick a point, use the previous/next controls, or the keyboard to select it;
+  table filters and scene visibility agree without moving the remaining slots.
+  Phrase/passphrase edits, invalid input and clearing invalidate stale results.
+- The canvas uses the unobscured area above the responsive HUD. Touch controls
+  remain at least 44 pixels and reachable on the tested 320×568, 320×844,
+  390×844 and 844×390 layouts. Other formal-system lenses retain their own
+  measured-versus-schematic qualifications; this is not a claim to render every
+  abstract lens as measurement-backed geometry.
+
+`js/coin-map.js` holds only the public presentation model;
+`js/coin-map-3d.js` draws/picks it. Real Chromium tests check colored canvas
+pixels, selection, the 347-result sweep, invalidation, no automatic external
+requests, source/staged/extracted-XDC parity and a service-worker reload with
+the network disabled. The SITE-K cache includes both modules and preserves
+unrelated applications' caches when migrating its own version.
+
 ### Coin evidence, local investigation and the existing metadata viewer
 
 - **Fees & networks:** 58 host profiles, 58 source-reviewed fee models / 0 pending
@@ -302,10 +335,18 @@ repository's existing viewer, not an art/game or wallet-transfer surface.
 ## Checks
 
 ```sh
-sh tests/run.sh          # suites 01-04, 06, 08-10 need nothing but Node >= 18
-npm i --no-save wabt jsdom puppeteer-core @sparticuz/chromium
-                         # wabt: lens3d.wasm freshness check; the rest: suites 05, 07
+npm ci --ignore-scripts --no-audit --no-fund  # locked DOM/Chromium dependencies
+sh tests/run.sh
+node --test tests/coin-map.test.mjs tests/coin-workbench-dom.test.mjs
+node tools/run-browser-tests.mjs --keyspace # strict map + suites 07/10; no silent dependency skip
+# Optional WAT reassembly/freshness also needs wabt; see below.
 ```
+
+The scoped Keyspace workflow checks the committed archives/cache graph before
+running the real browser gate. The full browser runner still includes sound
+export and the other existing application suites; `--keyspace` narrows only the
+explicit scoped invocation. Local passes do not substitute for a GitHub CI run,
+an Android APK/device test or a particular messenger's Webxdc-host validation.
 
 | suite | covers | assertions |
 |------:|--------|-----------:|
@@ -318,7 +359,7 @@ npm i --no-save wabt jsdom puppeteer-core @sparticuz/chromium
 | 07 | real headless Chromium/SwiftShader and pixel-decoded WebGL/finite-field rasters; 25- and 512-word phrases, invert/flip/lens behaviour, known network holder vector, 500 local investigation rows (347 derived / 153 unsupported), consent gate, unknown-last fee ordering, integrated NFT page and no automatic external requests | 46 |
 | 08 | the syllable counter and 5-7-5 layout the workbench shares (`tools/blink_contract.mjs` is unrelated; this one predates it) | 12 |
 | 09 | the DOM stand-ins measured against Blink itself — `getContext`'s accepted ids, the memoised-context and wrong-type rules, `[PermissiveDictionaryConversion]`, the canvas size gates, `bufferData`/`texImage2D` overload arity, the WebAssembly-shaped buffer ceiling, and `getElementById` returning `Element?` | 56 |
-| 10 | the WebAssembly rasteriser: `wasm/lens3d.wat` assembled and validated, its projection checked against `js/spacefill.js`, bit-exact parity with the JS shadow on vertices *and* texture, geometry invariants, overflow/NaN/viewport guards, and a real-Chromium boot of `lens3d-wasm.html` | 72 |
+| 10 | the WebAssembly rasteriser: `wasm/lens3d.wat` assembled and validated, its projection checked against `js/spacefill.js`, bit-exact parity with the JS shadow on vertices *and* texture, geometry invariants, overflow/NaN/viewport guards, and a real-Chromium boot of `lens3d-wasm.html` | 75 |
 | 16 | descriptive key statistics known cases, p-value helpers, lag correlations, histogram accounting, and finite geometry for the distribution/autocorrelation 3-D layers | 33 |
 
 Suite 05 gates `tests/run.sh` again. For a while it was *stale, not skipped*:

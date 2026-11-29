@@ -1,6 +1,7 @@
 import * as THREE from "../vendor/three.module.min.js";
 import { curveTable } from "./spacefill.js";
 import { PURPOSES, COINS } from "./hdtopo.js";
+import { buildCoinMapLayer } from "./coin-map-3d.js";
 
 function mix(bytes, i, j) {
   const a = bytes?.[i % (bytes?.length || 1)] ?? 1;
@@ -23,7 +24,7 @@ function lineFrom(arr, color) {
   return new THREE.Line(geo, new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.8 }));
 }
 
-export function buildForm(name, { entropy, indices, checksumBits }) {
+export function buildForm(name, { entropy, indices, checksumBits, coinMap = null }) {
   const g = new THREE.Group();
   const e = entropy || new Uint8Array(16);
   const idx = indices || [];
@@ -92,19 +93,9 @@ export function buildForm(name, { entropy, indices, checksumBits }) {
     g.add(ptsFrom(arr, 0x5ce1ff, 0.05));
   }
 
-  if (name === "constellation") {
-    COINS.forEach((c, i) => {
-      const a = (i / COINS.length) * Math.PI * 2 + mix(e, i, 4);
-      const r = 1.4 + mix(e, i, 5);
-      const m = new THREE.Mesh(
-        new THREE.OctahedronGeometry(0.12),
-        new THREE.MeshBasicMaterial({ color: 0xffb020 })
-      );
-      m.position.set(Math.cos(a) * r, (mix(e, i, 6) - 0.5) * 1.4, Math.sin(a) * r);
-      g.add(m);
-    });
-    g.add(ptsFrom(fibNoise(e, 400, 3.2), 0x163246, 0.02));
-  }
+  // Unlike the old fixed COINS art sample, this consumes the live 500-row
+  // registry/result model. No model means no invented assets or keys.
+  if (name === "constellation") return coinMap ? buildCoinMapLayer(coinMap) : g;
 
   if (name === "torus") {
     const arr = [];
@@ -291,7 +282,7 @@ export const FORMS = [
   ["hd", "HD derivation topology"],
   ["curve", "Elliptic curve manifold"],
   ["sphere", "256-bit entropy sphere"],
-  ["constellation", "Multi-coin constellation"],
+  ["constellation", "All 500 assets · live derivation map"],
   ["torus", "Entropy torus (512-bit seed)"],
   ["lattice", "Word lattice"],
   ["hilbert", "Hilbert ribbon"],
