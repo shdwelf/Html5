@@ -1,7 +1,7 @@
 /* SITE-K HTML5 app cache. Ghidra's WASM module is precached so the first
    visit to the lab works offline too; it is already part of the SITE-K XDC. */
 const CACHE_PREFIX = "sitek-html5-";
-const CACHE = `${CACHE_PREFIX}v49`;
+const CACHE = `${CACHE_PREFIX}v51`;
 const PRECACHE = [
   "./",
   "./index.html",
@@ -193,6 +193,7 @@ const PRECACHE = [
   "./js/codec.js", "./js/hash.js", "./js/secp256k1.js", "./js/ed25519.js",
   "./js/key-stats.js", "./js/galois.js", "./js/galois-view.js", "./js/coin-networks.js",
   "./js/coin-research.js", "./js/coin-workbench.js", "./js/wallet-investigation.js",
+  "./js/coin-map.js", "./js/coin-map-3d.js",
   "./js/chain-read.js", "./js/nft-viewer.js", "./apps/index3.html",
   "./config/coins-top500.json", "./config/token-networks.json", "./config/chain-research.json",
   "./js/validator.js",

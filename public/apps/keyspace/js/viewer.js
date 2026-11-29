@@ -55,6 +55,8 @@ import { buildLensLayer, LENS_3D } from "./lens-3d.js";
 import { initGaloisExplorer } from "./galois-view.js";
 import { researchedNetworks } from "./coin-research.js";
 import { initCoinWorkbench } from "./coin-workbench.js";
+import { buildCoinMap, coinMapCameraDistance } from "./coin-map.js";
+import { pickCoinMap } from "./coin-map-3d.js";
 
 const $ = (id) => document.getElementById(id);
 const isCoarse = matchMedia("(pointer: coarse)").matches || innerWidth < 860;
@@ -73,7 +75,12 @@ const state = {
   cubeN: 5,
   flipBit: 0,
   mathStep: 1,
-  form: "hd",
+  form: "constellation",
+  coinRows: [],
+  coinSingle: null,
+  coinVisibleIds: null,
+  coinMap: null,
+  coinMapBusy: false,
   wallet: null,
   walletScheme: "84",
   walletRevealed: false,
@@ -105,22 +112,29 @@ let lensGroup = null;
 let galoisExplorer = null;
 let coinWorkbench = null;
 
-let scene, camera, renderer, controls;
+let scene, camera, renderer, controls, guideGrid;
 let wordCloud, fieldPts, pathLine, pathGlow, sliceMarker;
 
 function viewSize() {
   const vv = window.visualViewport;
+  const rect = $("stage").getBoundingClientRect();
   return {
-    w: Math.max(1, Math.floor(vv?.width ?? innerWidth)),
-    h: Math.max(1, Math.floor(vv?.height ?? innerHeight)),
+    w: Math.max(1, Math.floor(rect.width || vv?.width || innerWidth)),
+    h: Math.max(1, Math.floor(rect.height || vv?.height || innerHeight)),
   };
 }
 
 function resize() {
+  // HUD text wraps with the selected address and the viewport. Reserve its
+  // actual height so controls remain reachable without covering asset slots.
+  if (state.form === "constellation" && !$("coinMapHud").hidden) {
+    document.body.style.setProperty("--coin-map-hud-height", `${Math.ceil($("coinMapHud").getBoundingClientRect().height)}px`);
+  }
   const { w, h } = viewSize();
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
   renderer.setSize(w, h, false);
+  if (state.form === "constellation" && state.coinMap) fitCoinMap();
 }
 
 function initThree() {
@@ -162,9 +176,9 @@ function initThree() {
   rim.position.set(-4, -1, -3);
   scene.add(rim);
 
-  const grid = new THREE.PolarGridHelper(5.2, 12, 6, 48, 0x163246, 0x0d1c28);
-  grid.position.y = -3.2;
-  scene.add(grid);
+  guideGrid = new THREE.PolarGridHelper(5.2, 12, 6, 48, 0x163246, 0x0d1c28);
+  guideGrid.position.y = -3.2;
+  scene.add(guideGrid);
 
   sliceMarker = new THREE.Mesh(
     new THREE.SphereGeometry(0.08, 12, 12),
@@ -179,6 +193,7 @@ function initThree() {
 
   resize();
   addEventListener("resize", resize);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(resize).observe($("coinMapHud"));
   visualViewport?.addEventListener("resize", resize);
   visualViewport?.addEventListener("scroll", resize);
 
@@ -394,7 +409,27 @@ function setCloudVisible(v) {
 
 function applyForm() {
   if (!scene) return;
+  const wasMap = document.body.classList.contains("coin-map-view");
+  const map = state.form === "constellation";
+  document.body.classList.toggle("coin-map-view", map);
+  $("coinMapHud").hidden = !map;
+  guideGrid.visible = lensGroup.visible = !map;
+  sliceMarker.visible = !map && Boolean(state.analysis?.entropy);
+  controls.autoRotate = false;
+  controls.maxDistance = map ? 40 : 16;
   clearForm();
+  if (map) {
+    updateCoinMap();
+    setCloudVisible(false);
+    resize();
+    $("formNote").textContent = "All historical registry assets, grouped by default host in stable display slots. Cyan = not derived; green = a real local result; amber = unsupported. Shared host addresses remain separate asset dots, not independent keys. No holdings queried. Not cryptographic geometry.";
+    return;
+  }
+  if (wasMap) {
+    camera.position.set(4.2, 2.4, 5.6);
+    controls.target?.set?.(0, 0, 0);
+    resize();
+  }
   const name = state.form;
   const a = state.analysis;
   formGroup = buildForm(name, {
@@ -500,7 +535,7 @@ function drawSlice(entropy, totalBits) {
     `Cell still holds 2^${remain} keys — the plane is not the space.`;
 
   sliceMarker.position.set((mark.x / n) * 6 - 3, -3.05, (mark.y / n) * 6 - 3);
-  sliceMarker.visible = true;
+  sliceMarker.visible = state.form !== "constellation";
 }
 
 function drawBitPlane(entropy, csBits, csObserved) {
@@ -878,6 +913,111 @@ function renderWalletScheme() {
   ).join("");
 }
 
+/* The complete asset registry is a render layer, not a second secret store. */
+function fitCoinMap() {
+  if (!state.coinMap) return;
+  camera.position.set(0, 0, coinMapCameraDistance(state.coinMap, camera.aspect, camera.fov));
+  controls.target?.set?.(0, 0, 0);
+  controls.update();
+}
+
+function updateCoinMap() {
+  state.coinMap = buildCoinMap(state.topCoins, state.tokenNetworks, {
+    rows: state.coinRows, single: state.coinSingle,
+    visibleIds: state.coinVisibleIds, selectedId: $("topCoin").value,
+  });
+  const model = state.coinMap;
+  const counts = model.counts;
+  const stage = $("stage");
+  for (const [key, value] of Object.entries({ total: model.total, visible: model.visible, ...counts })) {
+    stage.dataset[`coinMap${key[0].toUpperCase()}${key.slice(1)}`] = String(value);
+  }
+  $("coinMapStatus").textContent = model.total
+    ? `${model.visible} / ${model.total} assets · ${counts.derived} derived · ${counts.unsupported} unsupported · ${counts.error} errors`
+    : "Loading the offline asset registry…";
+  $("coinMapClear").disabled = !state.coinMapBusy && !state.coinRows.length && !state.coinSingle;
+  const node = model.selected;
+  $("coinMapName").textContent = node ? `#${node.rank} ${node.symbol} · ${node.name}` : "No matching asset";
+  $("coinMapSelection").textContent = node
+    ? `${node.host} · ${node.networkName} · ${node.status === "derived" ? node.path : node.supported ? "not derived" : "unsupported"}\n${node.address || node.reason || "Pick a dot or derive supported leaves explicitly. No holdings queried."}`
+    : "Clear the asset filter to restore the full map.";
+  for (const id of ["coinMapPrev", "coinMapNext", "coinMapInspect"]) $(id).disabled = !node;
+  if (state.form === "constellation" && scene) {
+    clearForm();
+    formGroup = buildForm("constellation", { coinMap: model });
+    scene.add(formGroup);
+  }
+}
+
+function setSheetOpen(open) {
+  $("sheet").classList.toggle("open", open);
+  $("sheetToggle").setAttribute("aria-expanded", String(open));
+  $("sheetToggle").textContent = open ? "Hide controls" : "Phrase & entropy";
+}
+
+function showCoinMap() {
+  state.form = "constellation";
+  $("formSel").value = state.form;
+  applyForm();
+  if (innerWidth < 860) setSheetOpen(false);
+}
+
+function selectMapCoin(id, inspect = false) {
+  const coin = state.topCoins.find((item) => item.id === id);
+  if (!coin) return;
+  const result = state.coinSingle?.id === id ? state.coinSingle : state.coinRows.find((row) => row.id === id);
+  $("topCoin").value = id;
+  updateTopCoinSelection();
+  if (result?.status === "derived") {
+    const network = networksForCoin(state.tokenNetworks, coin).find((item) => item.id === result.networkId);
+    if (network) showTopCoinResult(coin, { ...result, coin, network });
+  }
+  if (inspect) {
+    setSheetOpen(true);
+    $("topCoin").scrollIntoView?.({ block: "center", behavior: "instant" });
+    $("topCoin").focus({ preventScroll: true });
+  }
+}
+
+function stepMapCoin(step) {
+  const ids = state.coinVisibleIds || state.topCoins.map((coin) => coin.id);
+  if (!ids.length) return;
+  const current = ids.indexOf(state.coinMap?.selected?.id);
+  selectMapCoin(ids[(current + step + ids.length) % ids.length]);
+}
+
+function bindCoinMap() {
+  $("showCoinMap").onclick = showCoinMap;
+  $("coinMapPrev").onclick = () => stepMapCoin(-1);
+  $("coinMapNext").onclick = () => stepMapCoin(1);
+  $("coinMapInspect").onclick = () => selectMapCoin(state.coinMap?.selected?.id, true);
+  $("coinMapDerive").onclick = () => $("deriveAllCoinsLocal").click();
+  $("coinMapClear").onclick = () => clearWallet("Local derivation results and passphrase cleared.", true);
+  const canvas = $("stage");
+  let down = null;
+  const pointers = new Set();
+  canvas.addEventListener("pointerdown", (event) => {
+    pointers.add(event.pointerId);
+    down = pointers.size === 1 && event.button === 0 ? { x: event.clientX, y: event.clientY } : null;
+  });
+  canvas.addEventListener("pointercancel", (event) => { pointers.delete(event.pointerId); down = null; });
+  canvas.addEventListener("pointerup", (event) => {
+    pointers.delete(event.pointerId);
+    const start = down; down = null;
+    if (!start || state.form !== "constellation" || !state.coinMap || Math.hypot(event.clientX - start.x, event.clientY - start.y) > 6) return;
+    const node = pickCoinMap(state.coinMap, camera, canvas.getBoundingClientRect(), event.clientX, event.clientY);
+    if (node) selectMapCoin(node.id);
+  });
+  canvas.addEventListener("keydown", (event) => {
+    if (state.form !== "constellation") return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault(); stepMapCoin(event.key === "ArrowLeft" ? -1 : 1);
+    } else if (event.key === "Enter" && state.coinMap?.selected) {
+      event.preventDefault(); selectMapCoin(state.coinMap.selected.id, true);
+    }
+  });
+}
+
 function clearTopCoin() {
   coinWorkbench?.clearDerived();
   state.topCoinEpoch++;
@@ -886,7 +1026,9 @@ function clearTopCoin() {
   $("topCoinPath").textContent = "—";
   $("topCoinAddress").textContent = "—";
   $("topCoinPublic").textContent = "—";
-  if (!state.wallet) $("clearWallet").disabled = true;
+  state.coinSingle = null;
+  updateCoinMap();
+  $("clearWallet").disabled = !state.wallet && !state.coinRows.length && !state.coinMapBusy;
 }
 
 function selectedTopCoin() {
@@ -933,6 +1075,7 @@ function filterTopCoins() {
   const previous = select.value;
   const found = searchCoins(state.topCoins, $("topCoinSearch").value, state.topCoins.length);
   const matches = coinWorkbench?.orderedCoins(found) || found;
+  state.coinVisibleIds = matches.map((coin) => coin.id);
   coinWorkbench?.renderCosts(found);
   select.replaceChildren(...matches.map((coin) => option(
     `#${coin.rank} · ${coin.symbol} · ${coin.name}${coin.derive ? "" : " · unsupported"}`, coin.id,
@@ -958,6 +1101,15 @@ async function loadTopCoins() {
     coinWorkbench = initCoinWorkbench(document, {
       coins: state.topCoins, networks: state.tokenNetworks, research,
       getPhrase: currentStandardPhrase, onListChange: filterTopCoins,
+      onResultsChange: (rows) => { state.coinRows = rows; updateCoinMap(); },
+      onDerived: showCoinMap,
+      onProgress: (message, busy) => {
+        state.coinMapBusy = busy;
+        $("coinMapDerive").disabled = busy;
+        $("coinMapClear").disabled = !busy && !state.coinRows.length && !state.coinSingle;
+        $("coinMapActivity").textContent = `${message} Display slots are not cryptographic geometry.`;
+        if (busy) $("clearWallet").disabled = false;
+      },
       onInspect: (row) => {
         try { currentStandardPhrase(); }
         catch (error) { $("coinInvestigationStatus").textContent = error.message; coinWorkbench?.invalidateAll(); return; }
@@ -968,12 +1120,15 @@ async function loadTopCoins() {
         if (coin && network) showTopCoinResult(coin, { ...row, coin, network });
       },
     });
-    $("topCoinSearch").disabled = false;
+    $("topCoinSearch").disabled = $("coinMapDerive").disabled = false;
     filterTopCoins();
+    if (state.form === "constellation") fitCoinMap();
   } catch (error) {
     $("topCoin").replaceChildren(option("Registry unavailable", ""));
     $("topCoin").disabled = $("topCoinSearch").disabled = $("topCoinNetwork").disabled = $("deriveTopCoin").disabled = true;
     $("topCoinNote").textContent = `Could not load the offline coin/network registry: ${error.message || error}`;
+    $("coinMapStatus").textContent = "Offline asset registry unavailable. No derivations were fabricated.";
+    $("coinMapDerive").disabled = true;
   }
 }
 
@@ -993,6 +1148,12 @@ function showTopCoinResult(coin, result) {
   $("topCoinOutput").hidden = false;
   $("clearWallet").disabled = false;
   coinWorkbench?.setDerived(result);
+  state.coinSingle = {
+    id: coin.id, status: "derived", networkId: result.network.id,
+    path: result.path, address: result.address, pubkeyHex: result.pubkeyHex,
+    holdings: { status: "unqueried" },
+  };
+  updateCoinMap();
   $("topCoinNote").textContent = `Derived a holder receive address on ${result.network.name}, not a token contract. No private material is displayed or shared here. Read-only balance lookup is separate and opt-in; one default leaf cannot establish whole-wallet holdings.`;
 }
 
@@ -1191,15 +1352,9 @@ function bindSeg(id, key, onChange) {
 
 function bindSheet() {
   const sheet = $("sheet");
-  const toggle = $("sheetToggle");
-  const setOpen = (open) => {
-    sheet.classList.toggle("open", open);
-    toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Hide controls" : "Phrase & entropy";
-  };
-  toggle.onclick = () => setOpen(!sheet.classList.contains("open"));
+  $("sheetToggle").onclick = () => setSheetOpen(!sheet.classList.contains("open"));
   sheet.querySelector(".handle").addEventListener("click", () => {
-    setOpen(!sheet.classList.contains("open"));
+    setSheetOpen(!sheet.classList.contains("open"));
   });
 }
 
@@ -1550,6 +1705,8 @@ async function main() {
     state.form = sel.value;
     applyForm();
   };
+  bindCoinMap();
+  applyForm();
   buildWordCountMenu();
   $("wcNote").textContent = describeLayout(currentLayout());
 
@@ -1673,6 +1830,9 @@ async function main() {
       if (state.layers.has(id)) state.layers.delete(id);
       else {
         state.layers.add(id);
+        if (state.form === "constellation" && LENS_3D.includes(id)) {
+          state.form = "hd"; $("formSel").value = state.form; applyForm();
+        }
         focusLens(id);
       }
       renderRack();

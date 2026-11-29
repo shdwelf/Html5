@@ -1,0 +1,334 @@
+{
+  "format": "bounded-public-keybase-source-review",
+  "version": 1,
+  "referenceDate": "2026-11-17",
+  "provenance": {
+    "referenceDateMeaning": "Session/research label, not a certified page-acquisition time or an upstream release cutoff. Upstream-reported timestamps are not substituted for it.",
+    "acquisitionTimestamp": null,
+    "method": "Public documentation parsed by fetch_page and source bytes read via GitHub contents API; hashes verify exactly the inspected source bytes, not a successful build or a live authenticated website.",
+    "rawCaptureInRepository": false,
+    "limitation": "No full byte-preserved website capture or authenticated UI test; source text stayed in ignored temporary workspace. Hashes alone do not establish provider truth or runtime safety."
+  },
+  "upstream": {
+    "repository": "keybase/client",
+    "commit": "02a1da1c8a54c916a72b47d14c5e8e21a48cd99b",
+    "reportedCommitTime": "2026-11-25T17:24:03Z",
+    "reportedCommitTimeMeaning": "Upstream metadata attached to the observed commit; not a local acquisition timestamp or a claim this was the latest release on the reference date."
+  },
+  "scope": {
+    "publicDocsRead": true,
+    "publicSourceInspected": true,
+    "authenticatedWebsiteTested": false,
+    "accountLoginPerformed": false,
+    "secretApiCalled": false,
+    "secretKeyExported": false,
+    "credentialsOrSessionStored": false,
+    "accountMutated": false,
+    "keybaseBuildAttempted": false,
+    "apkBuilt": false,
+    "deviceTested": false,
+    "publicLookupChanged": false
+  },
+  "sources": [
+    {
+      "id": "K01",
+      "url": "https://keybase.io/docs/api/1.0/call/key/fetch",
+      "kind": "official-api-documentation",
+      "observation": "Secret requests for signing/decryption require login and ownership.",
+      "limit": "Read documentation only; no authenticated key/fetch request executed.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K02",
+      "url": "https://keybase.io/docs/api/1.0/p3skb_format",
+      "kind": "official-format-documentation",
+      "observation": "TripleSec-encrypted PGP private material, scrypt and Msgpack/Base64 wrapper.",
+      "limit": "Not a portable OpenPGP backup by merely changing a filename; no actual container read.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K03",
+      "url": "https://book.keybase.io/docs/lockdown",
+      "kind": "official-security-documentation",
+      "observation": "Lockdown blocks website access to opt-in encrypted PGP secret keys; device authority is required.",
+      "limit": "No account lockdown state read or changed; no bypass proposed.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K04",
+      "url": "https://github.com/keybase/keybase-issues/issues/1773",
+      "kind": "dated-maintainer-discussion",
+      "observation": "October 2015 maintainer says export is beside each PGP key rather than top level.",
+      "limit": "Historical UI only, not current authenticated click-path verification.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K05",
+      "url": "https://keybase.io/docs/api/1.0/call/user/pgp_keys.asc",
+      "kind": "official-api-documentation",
+      "observation": "Public certificate endpoint; CORS, multiple keys and fingerprint filter.",
+      "limit": "Not a secret-key download or private-key reconstruction service.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K06",
+      "url": "https://github.com/keybase/keybase-issues/issues/4313",
+      "kind": "dated-maintainer-discussion",
+      "observation": "July 2026 discussion identifies a legacy-account PGP profile-display problem.",
+      "limit": "First chunk only. Account-specific, not a service-wide availability diagnosis.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K07",
+      "path": "go/client/cmd_pgp_export.go",
+      "gitBlob": "0c27a2c76846ea2f9ec0fbc5cd678ca552db9c38",
+      "bytes": 3022,
+      "sha256": "685d06ff69baa4a9ad7378ea2cc5cbfa396c366123c5eba0f7a655b0bcfd5e22",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/go/client/cmd_pgp_export.go",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "--secret/--query/--outfile; Encrypted defaults to !--unencrypted; help says export prompts for encryption. Does not read the GnuPG keychain.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K08",
+      "path": "go/engine/pgp_export_key.go",
+      "gitBlob": "05b61d43415a9622a868f9cbd59c798cabd05d08",
+      "bytes": 6030,
+      "sha256": "0afab3783dcc2439e26286b1927e11cd2806a864440c502acf0d890b3fedaade",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/go/engine/pgp_export_key.go",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Device prerequisite; PGP secret selection; prompts twice for export passphrase and encrypts before private armor serialization when Encrypted is true.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K09",
+      "path": "go/client/help.go",
+      "gitBlob": "c63436e78ce84c366b245e5cd08d40186c35e8b8",
+      "bytes": 9669,
+      "sha256": "be59f4b13de18b40361842c0c688671075c8b61e0576d19b9cc205b89054a4dd",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/go/client/help.go",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Help separates per-device keys, PGP keys and a Keybase-local Msgpack/Base64 keyring protected by LKS.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K10",
+      "url": "https://book.keybase.io/docs/files",
+      "kind": "official-key-model-documentation",
+      "observation": "Device/paper-key filesystem access is distinct from a PGP key; a PGP export does not imply KBFS recovery.",
+      "limit": "Relevant first chunk of historical/alpha-era documentation; not current storage-quota or runtime certification.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K11",
+      "path": "shared/README.md",
+      "gitBlob": "e146bc3dc1aec61b467149cbdde29b8552e8f5e6",
+      "bytes": 2999,
+      "sha256": "59739f3a3a3adbbc0528db0e87557065cfbf0d53808801d67379c68ca1e9579f",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/README.md",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "yarn modules from shared/ and the software-source warning; not a build-success receipt.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K12",
+      "path": "shared/package.json",
+      "gitBlob": "e6e88c5ca5fa02fa12b18911905c0e4662c644e5",
+      "bytes": 14021,
+      "sha256": "a39a5f4a6aa5bf5bb4c5ee10aa7233de2c1f01a1d88d45dd309ec0b0bb2428dd",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/package.json",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Android Go binding, Expo and releaseUnsigned script entry points are present.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K13",
+      "path": "shared/react-native/gobuild.sh",
+      "gitBlob": "0f50e5244a8eba8a9c49bb5c99679f1f08bee54d",
+      "bytes": 5212,
+      "sha256": "54b75444479cd28e8d2ba3f6a99338f279d252fdefaab47f445cbeffe63cbc5e",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/react-native/gobuild.sh",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "gomobile binds Go into shared/android/keybaselib/keybaselib.aar, with configurable output/targets.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K14",
+      "path": "shared/android/settings.gradle",
+      "gitBlob": "e4d6cc23bf39e9bc4a521edc3d577a4e407546c3",
+      "bytes": 1270,
+      "sha256": "fd946492abe139d0d3bc415299f0cc7409257d4c0e4dab7bf8bd1e61459e4eaf",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/android/settings.gradle",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Settings include the app and keybaselib projects.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K15",
+      "path": "shared/android/app/build.gradle",
+      "gitBlob": "daad874e3049e696489d67e7324045cbec9cee47",
+      "bytes": 7089,
+      "sha256": "76245afafea321957d433539f0c75e650870b25b5c1d85f8ea8b5e7f589dac20",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/android/app/build.gradle",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "App depends on keybaselib; releaseUnsigned explicitly uses debug signing and .unsigned application suffix.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K16",
+      "path": "rnmodules/react-native-kb/android/build.gradle",
+      "gitBlob": "c0b155825fdb5f43d8c54401bb96f2f9bace26f0",
+      "bytes": 4298,
+      "sha256": "f63503b463c981c7e645d1a182bef478c22079d2e26080c63af2458dd0f162e4",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/rnmodules/react-native-kb/android/build.gradle",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "The native React Native module depends on the keybaselib project.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K17",
+      "path": "go/README.md",
+      "gitBlob": "feef1070718ac5e28d08a951f05ed4279f627855",
+      "bytes": 2856,
+      "sha256": "9ac9b7b4e5bed13ffb18a16d19cec1e263aae78f6ed4ee1d0fd780999009371c",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/go/README.md",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "CLI build instructions for Linux and OSX; distinct from the full Android application build.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K18",
+      "path": "shared/docs/android.md",
+      "gitBlob": "1208b4394e645bb3486c22e85ef84c5a484a6c3e",
+      "bytes": 7135,
+      "sha256": "f87d140249e8af40d01f252f4a99bfefc23047cbcb6826337bc9a8c5b5c004d7",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/docs/android.md",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Android development instructions include packager/Metro setup; no claim that an untested debug APK is standalone.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K19",
+      "path": "shared/android/build.gradle",
+      "gitBlob": "537715991088c3f1661aa40950f7b20a95945684",
+      "bytes": 1718,
+      "sha256": "548ab2a2d748396fbb1a3a574b0c59e1a1463188893595b0c9256506b09a6379",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/android/build.gradle",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Pinned source declares build tools 37.0.0, compile SDK 37, target SDK 36, min SDK 24 and NDK 27.1.12297006.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K20",
+      "path": "shared/android/gradle/wrapper/gradle-wrapper.properties",
+      "gitBlob": "08fd16ad9c67a6d7ad263e6387ed9e0e4958c0f0",
+      "bytes": 282,
+      "sha256": "82cdb00247434e5221f6522b9149c1db848a22c312876c48b8e2cc80f5b8e4fc",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/android/gradle/wrapper/gradle-wrapper.properties",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Wrapper declares Gradle 9.4.1; distribution not downloaded or verified.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K21",
+      "path": "go/go.mod",
+      "gitBlob": "a4ae9dae8a393b289e95b6bef907498b096efe3d",
+      "bytes": 12198,
+      "sha256": "bde4fdc60e4dd9fe338c02ad56da6a10565196dfad35df81fb925360e445bcae",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/go/go.mod",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "Module declares go 1.26.0 and toolchain go1.27.1; no local availability/build claim.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "K22",
+      "path": "shared/android/gradle.properties",
+      "gitBlob": "90f62c94d9ce222d8d043d6e2f09fc4ba4e94695",
+      "bytes": 2457,
+      "sha256": "2c01ed4b9a71793bcf45abdc731e6b73c44e3d108fa623cfb5d7debf60e043c9",
+      "url": "https://github.com/keybase/client/blob/02a1da1c8a54c916a72b47d14c5e8e21a48cd99b/shared/android/gradle.properties",
+      "inspection": "public source read through GitHub contents API at the pinned commit",
+      "observation": "ABIs and source signing-property placeholders; no real signing credentials acquired or stored.",
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    }
+  ],
+  "localBoundaries": [
+    {
+      "id": "L01",
+      "paths": [
+        "apps/openpgp-workbench/keybase.mjs",
+        "apps/openpgp-workbench/keybase-ui.mjs",
+        "tests/openpgp-keybase.test.mjs",
+        "tests/openpgp-keybase-dom.test.mjs",
+        "tests/openpgp-keybase-browser.mjs"
+      ],
+      "claim": "Existing explicit-consent public certificate lookup only; no credentials/private-key fetching introduced by the review."
+    }
+  ],
+  "failedOrUnverified": [
+    {
+      "url": "https://keybase.io/docs/web",
+      "status": "fetch-failed",
+      "conclusion": "No current UI fact inferred."
+    },
+    {
+      "url": "https://keybase.io/login",
+      "status": "public-profile-not-login-test",
+      "conclusion": "Not a verified authentication URL; no unrelated profile details retained."
+    },
+    {
+      "url": "https://github.com/keybase/libweb",
+      "status": "ancillary-archived-source-only",
+      "conclusion": "Not established as the current full website implementation."
+    }
+  ],
+  "report": {
+    "path": "docs/keybase-web-secret-key-and-android-review.md",
+    "bytes": 12936,
+    "sha256": "6878cfefb61fae3515c7624909e44489055551017137f49af16fb95d91add474",
+    "meaning": "Binds this register to the local review text, not the truth or byte integrity of remote web pages."
+  }
+}

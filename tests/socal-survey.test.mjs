@@ -41,7 +41,9 @@ test("each PID has a primary datasheet, native datum, source precision and bound
     assert.ok(Number.isFinite(row.heightM));
     assert.equal(row.heightM, Number(row.heightPublished));
     assert.match(row.sourceExcerpt, new RegExp(`${row.pid}\\* NAD 83`));
-    assert.equal(row.recordedOn, "2026-11-17");
+    assert.equal(row.referenceDate, "2026-11-17");
+    assert.equal(row.recordedOn, null, "the reference label is not a retrieval receipt");
+    assert.equal(row.acquisitionTimestamp, null);
   }
 });
 
@@ -149,15 +151,41 @@ test("not found is not destruction; undated monumentation is not a GOOD recovery
   assert.match(makeSurveyRecord(mark("EW1864")).facts.join(" "), /does not establish destruction/);
 });
 
-test("source/session clock discrepancy stays explicit; future field reports are rejected", () => {
+test("research reference, unknown acquisition, source header and dated recoveries are distinct evidence", () => {
+  assert.equal(SURVEY_META.referenceDate, "2026-11-17");
+  assert.equal(SURVEY_META.recordedOn, null);
+  assert.equal(SURVEY_META.acquisitionTimestamp, null);
   assert.equal(SURVEY_META.sourceReportedDate, "2026-11-29");
-  assert.match(SURVEY_META.sourceTimestampNote, /clock discrepancy/i);
-  const future = entry("EV3846");
-  future.lines.push(" EV3846  HISTORY     - 20991231 GOOD             PEAKBG");
-  assert.throws(() => parseSurveyExcerpt(future, bundle), /future mark history/);
+  assert.match(SURVEY_META.sourceTimestampNote, /Acquisition timestamp not independently retained/);
+  assert.match(SURVEY_META.sourceTimestampNote, /claim are withdrawn/);
+  const register = JSON.parse(read("docs/research/socal-survey-2026-11-17/source-register.json"));
+  const searchLog = JSON.parse(read("docs/research/socal-survey-2026-11-17/search-log.json"));
+  for (const metadata of [register, searchLog]) {
+    assert.equal(metadata.referenceDate, SURVEY_META.referenceDate);
+    assert.equal(metadata.recordedOn, null);
+    assert.equal(metadata.acquisitionTimestamp, null);
+  }
+  const detail = Object.fromEntries(surveyDetailRows(mark("EW1864")));
+  assert.equal(detail["excerpt acquisition"], "Not independently timestamped");
+  assert.match(detail["NGS header date"], /source-reported metadata; not an observation date/);
+  assert.match(detail["last dated report"], /^2007-06-08/);
+  assert.match(read("docs/research/socal-survey-2026-11-17/README.md"), /clock-discrepancy inference are withdrawn/);
+});
+
+test("an explicit review cutoff rejects future field reports even with an unknown acquisition or later source header", () => {
+  assert.equal(SURVEY_META.historyCutoffDate, "2026-11-17");
+  for (const date of ["20261129", "20991231"]) {
+    const future = entry("EV3846");
+    future.lines.push(` EV3846  HISTORY     - ${date} GOOD             PEAKBG`);
+    assert.throws(() => parseSurveyExcerpt(future, bundle), /future mark history/);
+  }
   const invalid = entry("EV3846");
   invalid.lines.push(" EV3846  HISTORY     - 20230230 GOOD             PEAKBG");
   assert.throws(() => parseSurveyExcerpt(invalid, bundle), /Invalid survey history date/);
+  for (const cutoff of [null, undefined, "", "2026-02-30", "2026-1-17", "not-a-date"]) {
+    assert.throws(() => buildSurveyRegister({ ...bundle, historyCutoffDate: cutoff }), /survey history cutoff/);
+    assert.throws(() => parseSurveyExcerpt(entry("EV3846"), { ...bundle, historyCutoffDate: cutoff }), /survey history cutoff/);
+  }
 });
 
 test("PID, localities, agency, position and dated condition filters compose", () => {
@@ -179,6 +207,11 @@ test("export keeps native datum, excerpt and condition provenance without preten
   assert.equal(json.records[0].heightMethod, "READJUSTED");
   assert.match(json.records[0].sourceExcerpt, /HD_HELD2/);
   assert.match(json.warning, /synthetic/);
+  assert.equal(json.metadata.recordedOn, null);
+  assert.equal(json.metadata.acquisitionTimestamp, null);
+  assert.equal(json.metadata.sourceReportedDate, "2026-11-29");
+  assert.equal(json.metadata.historyCutoffDate, "2026-11-17");
+  assert.equal(json.records[0].recordedOn, null);
   assert.match(SURVEY_DISPLAY_WARNING, /NOT glyph elevations/);
 });
 
@@ -252,6 +285,8 @@ test("both committed inlined documents and XDC embed the survey register without
   for (const row of SURVEY_MARKS) assert.ok(html.includes(row.pid), `inlined missing ${row.pid}`);
   for (const rel of ["js/socal-survey-core.js", "js/socal-survey-data.js", "js/socal-survey.js"]) assert.ok(html.includes(rel), `bundle graph omitted ${rel}`);
   assert.match(html, /READJUSTED/);
-  assert.match(html, /source\/session clock discrepancy/);
+  assert.match(html, /source-reported metadata; not an observation date/);
+  assert.match(html, /Acquisition timestamp not independently retained/);
+  assert.doesNotMatch(html, /source\/session clock discrepancy/);
   assert.ok(!/<script[^>]+src=["']https?:/i.test(html));
 });

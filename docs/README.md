@@ -52,6 +52,12 @@ link/relay only); reverse-engineering is recipe/notes level (F4); cracking
 procedures are out of scope; see `software-protection-encyclopedia.md` for the
 standing boundaries.
 
+## Keybase web export / Android and SASIxp investigations
+
+- [Keybase web secret-key export and Android source correction](keybase-web-secret-key-and-android-review.md) — owner-only, opt-in PGP backup; lockdown and public-certificate distinctions; historical versus untested authenticated web UI; pinned CLI export protection and full-app Android build/signing details. No login, secret export or APK build performed.
+- [SASIxp legacy student-system review](sasixp-legacy-student-system-review.md) — cross-platform product history, component-specific database/runtime evidence and safe preservation scope. No verified Glendora adoption, student data, installer execution or license bypass.
+- Bounded source registers: [22 Keybase documentation/source entries](research/keybase-review/source-register.json), including 15 pinned file hashes, and [six SASIxp references](research/sasixp/source-register.json). Reading limits and unperformed checks are explicit; these are not authenticated raw web archives.
+
 ## Current OpenPGP continuation · message inputs and separate owner-authorized recovery
 
 - [OpenPGP Workbench message/file inputs](../apps/openpgp-workbench/README.md) — pasted armor or armored/binary files, one password attempt in a terminating local worker, inert byte-preserving output and separately acknowledged `.bin` save. No private key required for password-recipient messages; public-key-only ciphertext still requires the matching secret/hardware key in an appropriate trusted client.
@@ -241,6 +247,7 @@ IANA media types (RFC 6838 / BCP 13).
 - [dss-casefiles-riddle-warrick.md](dss-casefiles-riddle-warrick.md) — dss casefiles riddle warrick
 - [fravia-searchlores-deep-dive-2026-11-01.md](fravia-searchlores-deep-dive-2026-11-01.md) — fravia searchlores deep dive 2026 11 01
 - [fna102b-xena-preservation.md](fna102b-xena-preservation.md) — fna102b xena preservation
+- [glendora-unified-records-guide-2026-11-17.md](glendora-unified-records-guide-2026-11-17.md) — source-bounded school, meals, meeting, yearbook and archive leads; 52-reference register reconstructed from the retained draft, not fresh retrievals
 - [goddard-moka-exchange-research-2026-11-01.md](goddard-moka-exchange-research-2026-11-01.md) — Goddard–Moka exchange research status, 2026-11-01
 - [java-bbs-coldfire-survey.md](java-bbs-coldfire-survey.md) — java bbs coldfire survey
 - [sanborn-kryptos-webxdc.md](sanborn-kryptos-webxdc.md) — sanborn kryptos webxdc
@@ -341,6 +348,7 @@ IANA media types (RFC 6838 / BCP 13).
 - [greeran-family-4dwm.md](greeran-family-4dwm.md) — greeran family 4dwm
 - [greeran-family-tree-ebook-and-data-status.md](greeran-family-tree-ebook-and-data-status.md) — greeran family tree ebook and data status
 - [greeran-name-resources.md](greeran-name-resources.md) — greeran name resources
+- [greeran-wax-wallet-source-review.md](greeran-wax-wallet-source-review.md) — source-bounded WAX wallet file for Chapter XI; preserved CSV, exact arithmetic, indexed transactions and permission-snapshot limits
 - [gta-text-decoder-2026-10-21.md](gta-text-decoder-2026-10-21.md) — gta text decoder 2026 10 21
 - [haiku-vault-format-draft.md](haiku-vault-format-draft.md) — haiku vault format draft
 - [headline-harry-jsdos-fix-2026-10-04.md](headline-harry-jsdos-fix-2026-10-04.md) — headline harry jsdos fix 2026 10 04

@@ -19,7 +19,8 @@ cp js/viewer.js js/bip39.js js/bip39-en.js js/engine.js js/spacefill.js \
    js/wallet-derivatives.js js/coins.js js/bip32.js js/addrs.js js/codec.js \
    js/hash.js js/secp256k1.js js/ed25519.js js/key-stats.js \
    js/galois.js js/galois-view.js js/coin-networks.js js/coin-research.js \
-   js/coin-workbench.js js/wallet-investigation.js js/chain-read.js js/nft-viewer.js "$tmp/js/"
+   js/coin-workbench.js js/wallet-investigation.js js/chain-read.js js/nft-viewer.js \
+   js/coin-map.js js/coin-map-3d.js "$tmp/js/"
 cp apps/index3.html "$tmp/apps/"
 cp wasm/entropy.wasm "$tmp/wasm/"
 cp vendor/three.module.min.js vendor/OrbitControls.js "$tmp/vendor/"

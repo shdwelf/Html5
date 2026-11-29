@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "account": "ypfaw.wam",
+  "draftReferenceDate": "2026-11-17",
+  "acquisitionTimestamp": null,
+  "scope": "Byte-integrity inventory for retained evidence and the report. Not an authentication signature, raw HTTP archive, complete history or verified chain proof.",
+  "clockPolicy": "Provider-reported 2026-11-28 head times are not authenticated acquisition timestamps or verified current state. The 2026-11-17 draft reference label does not establish a provider clock error.",
+  "files": [
+    {
+      "path": "docs/research/wax-ypfaw-wam/ypfaw.wam_transfers.csv",
+      "bytes": 283,
+      "sha256": "7e6d53caaa4d1411a09e3d630402bb8aec26698bd382758d1118779502f6f824"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/audit.json",
+      "bytes": 1985,
+      "sha256": "caf14fedbfaf34c4f3b130cafae8b4996608f2e667ae80a071b8d8fe723bad4e"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/source-register.json",
+      "bytes": 11458,
+      "sha256": "5ed8f9783107291244147075c83e06a4ae1507289b676ad59d02e3300346e440"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/observations.json",
+      "bytes": 8452,
+      "sha256": "0030a3945909c838beba872e043bfa67359c8c8f1ac2579dfc8f65fe174cef69"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/system-source-receipt.json",
+      "bytes": 1791,
+      "sha256": "79cf6fb73fa8f35683b90c8b89de88b8fc42343f885f9b26d07ea85d0252d0fb"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/system-delegate_bandwidth.cpp",
+      "bytes": 18753,
+      "sha256": "8e1b7a2105a55f5540a69c8bf78a9f29ffd02a33c0a02faeeb4be47787436a6b"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/system-sellram-excerpt.cpp",
+      "bytes": 2472,
+      "sha256": "1a18410feb70488db2e513c4a812302841df89e09016f5c24f7e4ccb21f7621b"
+    },
+    {
+      "path": "docs/research/wax-ypfaw-wam/system-contract-MIT-LICENSE.txt",
+      "bytes": 1119,
+      "sha256": "e4a30f7cf3089137e43be81c984ba2754d073aed2f476158c5a2aaefd532a664"
+    },
+    {
+      "path": "docs/greeran-wax-wallet-source-review.md",
+      "bytes": 17516,
+      "sha256": "79788e54d505cdc185b80a21ba7e081c124f7a5420d5a2dce10e8d8986427f8d"
+    }
+  ]
+}

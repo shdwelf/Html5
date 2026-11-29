@@ -1,8 +1,11 @@
 {
   "schemaVersion": 1,
-  "recordedOn": "2026-11-17",
+  "referenceDate": "2026-11-17",
+  "historyCutoffDate": "2026-11-17",
+  "recordedOn": null,
+  "acquisitionTimestamp": null,
   "sourceReportedDate": "2026-11-29",
-  "sourceTimestampNote": "The fetched NGS pages reported NOVEMBER 29, 2026, later than the session date of 2026-11-17. This clock discrepancy is retained, not treated as a new observation or freshness guarantee.",
+  "sourceTimestampNote": "Acquisition timestamp not independently retained. The research reference date is a label, not a retrieval receipt. Retained NGS response headers reported NOVEMBER 29, 2026; that is source-reported metadata, not a field observation or freshness guarantee. The earlier recordedOn date and inferred clock-discrepancy claim are withdrawn.",
   "transcription": "Selected lines transcribed from individual NOAA NGS datasheets; not complete DSDATA files. Omitted lines are not evidence of missing source fields. Publication precision is retained. Notes are editorial unless quoted in the excerpt.",
   "scope": "Curated 22-record Southern California sample, emphasizing Glendora/Azusa and contrasting USGS, Coast & Geodetic Survey, and county marks. Not an exhaustive inventory or field survey.",
   "license": "NOAA-authored public-domain survey data; NOAA's linked feature-service metadata declares CC0 1.0. No agency logos or third-party photographs are included.",

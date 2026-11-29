@@ -1,0 +1,144 @@
+{
+  "format": "bounded-public-sasixp-source-review",
+  "version": 1,
+  "referenceDate": "2026-11-17",
+  "provenance": {
+    "referenceDateMeaning": "Research/session label, not a certified acquisition timestamp.",
+    "acquisitionTimestamp": null,
+    "rawCaptureInRepository": false,
+    "method": "Public-page/PDF parsed text and bounded public discovery searches. Only citations and review observations are persisted.",
+    "limitation": "Parsed excerpts are not byte-authenticated raw captures, licensed installation media or a recovered school database."
+  },
+  "scope": {
+    "publicDocsRead": true,
+    "schoolAccountAccessed": false,
+    "studentDatabaseAccessed": false,
+    "studentRowsStored": false,
+    "installerDownloaded": false,
+    "installerExecuted": false,
+    "licenseBypassAttempted": false,
+    "gusdAdoptionVerified": false,
+    "originalAppRecreated": false
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.thefreelibrary.com/SASIxp:+this+SIS+has+personality.-a019011044",
+      "kind": "syndicated-period-review",
+      "observation": "1996 citation context; MACRO product review explicitly says xp means cross platform and describes native Macintosh/Windows clients, modular atoms and query UI.",
+      "limit": "First chunk only; marketing performance not benchmarked; auto-generated website retrieval strings are not acquisition receipts.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "S02",
+      "url": "http://www.esplink.net/downloads/trans-ug.pdf",
+      "kind": "vendor-authored-manual-on-third-party-host",
+      "observation": "NCS Pearson Louisiana Transcripts manual 609 500 270B; Release 4.5 context, revision B December 2002; ASCH/ASTU/ACRS/ACHS/ATBL and component-specific Windows32/Delphi6/BDE/dBaseIV information.",
+      "limit": "All three returned text chunks read across this investigation. No byte-preserved PDF or authenticated vendor distribution retained; component facts are not universal core-client requirements.",
+      "readChunks": [
+        0,
+        1,
+        2
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "S03",
+      "url": "https://apps.discoverysoftware.com/support/bridges/sasixp.html",
+      "kind": "third-party-extractor-vendor-documentation",
+      "observation": "Bridge 11.2.0.2 dated 2013-10-22; both release-history chunks describe DBF/memo/deleted-record and SQL/Oracle integration issues.",
+      "limit": "Bridge support/release dates do not prove Pearson core support or EOL. No MSI downloaded or run.",
+      "readChunks": [
+        0,
+        1
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "S04",
+      "url": "https://librarytechnology.org/pr/27569/pearson-school-systems-acquires-altonaed-",
+      "kind": "archived-vendor-press-release",
+      "observation": "2004-08-30 Pearson release lists SASIxp among existing products; 16000-school count refers to Pearson products collectively.",
+      "limit": "SiPs web design is not SASIxp architecture; not a complete acquisition-history source.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "S05",
+      "url": "https://thejournal.com/articles/2008/06/19/pearson-gives-sasi-customers-powerschool-premier-free.aspx",
+      "kind": "contemporaneous-trade-report",
+      "observation": "2008-06-19 report describes SASI-to-PowerSchool license/migration program planned over two years.",
+      "limit": "First chunk includes the article body; no universal migration-completion or exact EOL date established.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    },
+    {
+      "id": "S06",
+      "url": "https://www.edupoint.com/Company/Leadership",
+      "kind": "current-vendor-biographies",
+      "observation": "Relevant first chunk describes SASIxp engineering experience among later Edupoint personnel.",
+      "limit": "Not a license grant, software download, ownership-chain proof or district adoption document.",
+      "readChunks": [
+        0
+      ],
+      "acquisitionTimestamp": null,
+      "rawCaptureInRepository": false
+    }
+  ],
+  "boundedSearches": [
+    {
+      "query": "\"SASIxp\" \"Glendora\"",
+      "finding": "No verified adoption document located in the inspected results; absence of a result is not evidence of non-use."
+    },
+    {
+      "query": "\"SASIxp\" \"Glendora Unified\"",
+      "finding": "No verified adoption/purchase/migration source established."
+    },
+    {
+      "query": "site:thejournal.com \"SASI\" \"2008\" PowerSchool Premier",
+      "finding": "Led to S05; no exact universal end-of-life date inferred."
+    },
+    {
+      "query": "\"SASIxp\" \"cross-platform\"",
+      "finding": "Led to S01; generated encyclopedia/forum summaries were not treated as primary technical or licensing evidence."
+    }
+  ],
+  "failedOrUnverified": [
+    {
+      "url": "http://downloads.discoverysoftware.com/bridges/sasixp/SASIGuide.pdf",
+      "status": "fetch-failed",
+      "conclusion": "No manual contents inferred."
+    },
+    {
+      "url": "https://lowendmac.com/2001/time-to-go-with-point-one/",
+      "status": "search-hit-fetch-failed",
+      "conclusion": "No detailed runtime conclusion used."
+    }
+  ],
+  "unresolved": [
+    "GUSD adoption or migration",
+    "Exact universal core end-of-life date",
+    "Licensed original core installer/source availability",
+    "Local runtime/emulator compatibility",
+    "Actual user-owned database format/version",
+    "2001 school commencement or personal records"
+  ],
+  "report": {
+    "path": "docs/sasixp-legacy-student-system-review.md",
+    "bytes": 9776,
+    "sha256": "619f7fec4ee23b73a56a8029d1b62dd20bde5ce9588330ec7dbb27822da591a7",
+    "meaning": "Binds this register to the local review text, not the truth or byte integrity of remote web pages."
+  }
+}

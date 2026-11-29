@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "account": "ypfaw.wam",
+  "retention": "Bounded semantic transcription of fields exposed by fetch_page, not a raw HTTP capture, full trace archive, independently verified block proof or live wallet data. Public-key values and unrelated accounts' metadata are not copied.",
+  "attribution": {
+    "statement": "The user identifies ypfaw.wam as their wallet and asks for it to be filed in the book.",
+    "evidenceLevel": "user-supplied attribution; not cryptographic proof of ownership or historical consent"
+  },
+  "explorer": {
+    "accountSource": "W03",
+    "renderedClockWarning": "The explorer labels its account view Dates in UTC, but the rendered December 9 transaction headings show 00:46 while its Raw pane and the CSV show 05:46. Preserve both; prefer the explicit raw timestamp for matching. No timezone is supplied in the CSV itself.",
+    "ramSale": {
+      "source": "W04",
+      "transactionId": "0de1002311a561322f23403f72b2f79e28c4d428e4788e7bdc231ee1077246d3",
+      "blockNumber": 155148851,
+      "rawTimestamp": "2021-12-09T05:46:46.500",
+      "renderedHeading": "Dec 09 2021, 00:46:46.500",
+      "statusReported": "Irreversible",
+      "topLevelActionCount": 11,
+      "accountsWithRamSalesInBatch": 5,
+      "subjectAction": {
+        "actionOrdinal": 6,
+        "globalSequence": "30344816358",
+        "contract": "eosio",
+        "name": "sellram",
+        "authorization": [
+          {
+            "actor": "ypfaw.wam",
+            "permission": "owner"
+          }
+        ],
+        "data": {
+          "account": "ypfaw.wam",
+          "bytes": "806"
+        }
+      },
+      "associatedResourceAction": {
+        "actionOrdinal": 7,
+        "contract": "eosio",
+        "name": "undelegatebw",
+        "authorization": [
+          {
+            "actor": "wam",
+            "permission": "active"
+          }
+        ],
+        "data": {
+          "from": "wam",
+          "receiver": "ypfaw.wam",
+          "unstakeCpuWAX": "1.00000000",
+          "unstakeNetWAX": "1.00000000"
+        }
+      },
+      "batchNoopAuthorization": {
+        "actor": "managed.wax",
+        "permission": "active"
+      }
+    },
+    "recoveryTransfer": {
+      "source": "W05",
+      "transactionId": "10232dd0d3b648558b0936e7ef000dcdfe2d5c1c4760c24b2dbed5ffda5f7299",
+      "blockNumber": 155148852,
+      "rawTimestamp": "2021-12-09T05:46:47.000",
+      "renderedHeading": "Dec 09 2021, 00:46:47.000",
+      "statusReported": "Irreversible",
+      "topLevelActionCount": 6,
+      "accountsWithRecoveryTransfersInBatch": 5,
+      "subjectAction": {
+        "actionOrdinal": 4,
+        "globalSequence": "30344817122",
+        "contract": "eosio.token",
+        "name": "transfer",
+        "authorization": [
+          {
+            "actor": "ypfaw.wam",
+            "permission": "owner"
+          }
+        ],
+        "data": {
+          "from": "ypfaw.wam",
+          "to": "wam",
+          "quantity": "0.26810293 WAX",
+          "memo": "recover ram funds"
+        }
+      },
+      "batchNoopAuthorization": {
+        "actor": "managed.wax",
+        "permission": "active"
+      }
+    },
+    "csvMatches": [
+      {
+        "csvRow": 1,
+        "transaction": "recoveryTransfer",
+        "source": "W05",
+        "fieldsMatched": [
+          "datetime against Raw pane",
+          "sender",
+          "receiver",
+          "amount",
+          "memo"
+        ]
+      },
+      {
+        "csvRow": 2,
+        "transaction": "ramSale",
+        "source": "W03",
+        "fieldsMatched": [
+          "sender",
+          "receiver",
+          "amount",
+          "memo"
+        ],
+        "timestampBasis": "CSV agrees with parent transaction Raw timestamp in W04; rendered account clock differs"
+      },
+      {
+        "csvRow": 3,
+        "transaction": "ramSale",
+        "source": "W03",
+        "fieldsMatched": [
+          "sender",
+          "receiver",
+          "amount",
+          "memo"
+        ],
+        "timestampBasis": "CSV agrees with parent transaction Raw timestamp in W04; rendered account clock differs"
+      }
+    ],
+    "activityOutsideCsvSample": {
+      "source": "W03",
+      "dateAsDisplayed": "2022-11-19",
+      "transactionId": "5a53bc7630742357801d812551f156c4bf0d492d1821b07ca54488d7fe7e8c1d",
+      "contract": "atomicassets",
+      "action": "logmint",
+      "collection": "crptomonkeys",
+      "newAssetOwner": "ypfaw.wam",
+      "limit": "Historical recipient record only; not a present NFT inventory, valuation, purchase, personal authorship or ownership proof. Metadata donation addresses and promotional memos are not attributed to the user."
+    }
+  },
+  "accountStateSnapshot": {
+    "source": "W06",
+    "provider": "EOSUSA Hyperion / chain state",
+    "accountName": "ypfaw.wam",
+    "reportedHeadBlockNumber": 468771649,
+    "reportedHeadBlockTime": "2026-11-28T13:47:19.500",
+    "created": "2020-10-01T05:49:51.500",
+    "coreLiquidBalance": "0.00000100 WAX",
+    "ramQuotaBytes": 4689,
+    "ramUsageBytes": 4535,
+    "cpuWeight": 0,
+    "netWeight": 0,
+    "permissions": [
+      {
+        "name": "active",
+        "parent": "owner",
+        "threshold": 2,
+        "publicKeys": [
+          {
+            "weight": 1,
+            "valueRetained": false
+          }
+        ],
+        "accounts": [
+          {
+            "actor": "managed.wax",
+            "permission": "cosign",
+            "weight": 1
+          }
+        ],
+        "waits": []
+      },
+      {
+        "name": "owner",
+        "parent": "",
+        "threshold": 1,
+        "publicKeys": [],
+        "accounts": [
+          {
+            "actor": "managed.wax",
+            "permission": "active",
+            "weight": 1
+          }
+        ],
+        "waits": []
+      }
+    ],
+    "indexFieldsReported": {
+      "tokens": [],
+      "totalActions": 0,
+      "actions": []
+    },
+    "limits": [
+      "Snapshot is a provider response at its stated head, not an independently authenticated present or finalized balance.",
+      "Provider-reported head times are retained as returned; they are not review timestamps or an independently checked clock.",
+      "The empty history/token index fields cannot establish an empty wallet: the separate explorer shows historical actions and NFT activity.",
+      "Current permissions do not prove the complete authority graph as it stood in 2021, the human who signed, or the user's approval."
+    ]
+  },
+  "chainInfoSnapshot": {
+    "source": "W07",
+    "chainIdReported": "1064487b3cd1a897ce03ae5b6a865651747e2e152090f99c1d19d44e01aea5a4",
+    "reportedHeadBlockNumber": 468771729,
+    "reportedHeadBlockTime": "2026-11-28T13:47:59.500",
+    "lastIrreversibleBlockNumber": 468771633,
+    "earliestAvailableBlockNumber": 468046287,
+    "limit": "Node block-store availability is not the same thing as the Hyperion history index's retention policy. No headers, signatures or inclusion proofs were verified."
+  },
+  "secondProviderHistoricalLookup": [
+    {
+      "source": "W08",
+      "transactionId": "0de1002311a561322f23403f72b2f79e28c4d428e4788e7bdc231ee1077246d3",
+      "executedField": false,
+      "actionsReturned": false
+    },
+    {
+      "source": "W09",
+      "transactionId": "10232dd0d3b648558b0936e7ef000dcdfe2d5c1c4760c24b2dbed5ffda5f7299",
+      "executedField": false,
+      "actionsReturned": false
+    }
+  ],
+  "historicalLookupLimit": "The queried EOSUSA history endpoint returned no action traces. Its executed:false field is not treated as proof of a rejected/failed on-chain transaction or as independent confirmation of the explorer's historical results.",
+  "safety": "Read-only public pages and GET endpoints only. No wallet login, ownership challenge, signature request, key/seed collection, permission change, claim, transfer, stake, unstake or recovery was performed.",
+  "draftReferenceDate": "2026-11-17",
+  "acquisitionTimestamp": null,
+  "timestampPolicy": "The retained 2026-11-17 label is a draft reference date, not an authenticated acquisition timestamp. Provider-reported 2026-11-28 head times are preserved as source fields. Comparing them with a draft label does not establish a provider clock error or source freshness. No authenticated HTTP acquisition timestamp is retained; present or finalized state remains unverified.",
+  "provenanceCorrection": "The earlier comparison of a draft-date label with the provider head time is withdrawn. No independently authenticated acquisition clock is available."
+}

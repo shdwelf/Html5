@@ -157,13 +157,6 @@ jobs:
       - name: Install locked OpenPGP encryption dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
 
-      - name: Install Android SDK platform 34
-        shell: bash
-        run: |
-          set -euo pipefail
-          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
-          bash scripts/run-html5-android-ci.sh apps/html5-offline-launcher/app/build/android-sdk-setup.log -- "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
-
       - name: Test launcher inventory and offline policy
         run: node --test tests/html5-offline-launcher.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
 
@@ -171,7 +164,21 @@ jobs:
         run: REQUIRE_OPENPGP_BROWSER=1 node tests/html5-android-recovery-browser.mjs
 
       - name: Validate restored sound snapshots and local export adapter
-        run: node scripts/build-sound-apps.mjs --check && node scripts/build-html5-browser-catalog.mjs --check && node --test tests/local-file-exports.test.mjs tests/sound-apps.test.mjs && node tests/sound-apps-browser.mjs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/ci-validation
+          {
+            node scripts/build-sound-apps.mjs --check
+            node scripts/build-html5-browser-catalog.mjs --check
+            node --test tests/local-file-exports.test.mjs tests/sound-apps.test.mjs
+          } 2>&1 | tee .cache/ci-validation/sound-source.log
+
+      - name: Exercise sound audio and actual HTML/preset downloads in Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/sound-apps-browser.mjs 2>&1 | tee .cache/ci-validation/sound-browser.log
 
       - name: Validate Torrent Atlas static assets and safety controls
         run: node scripts/build-torrent-atlas.mjs --check && node --test tests/torrent-atlas.test.mjs tests/torrent-atlas-worker.test.mjs && node tests/torrent-atlas-browser.mjs
@@ -187,6 +194,23 @@ jobs:
 
       - name: Validate network app inventory
         run: node scripts/build-html5-offline-launcher-assets.mjs --check --profile network
+
+      - name: Preserve synthetic sound validation diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: html5-sound-validation-diagnostics
+          path: .cache/ci-validation/sound-*.log
+          if-no-files-found: warn
+          retention-days: 7
+
+      # Fail fast on JavaScript/catalog regressions before installing the SDK.
+      - name: Install Android SDK platform 34
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          bash scripts/run-html5-android-ci.sh apps/html5-offline-launcher/app/build/android-sdk-setup.log -- "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build public debug APK
         working-directory: apps/html5-offline-launcher

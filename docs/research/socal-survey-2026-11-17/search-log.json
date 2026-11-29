@@ -1,5 +1,8 @@
 {
-  "recordedOn": "2026-11-17",
+  "referenceDate": "2026-11-17",
+  "recordedOn": null,
+  "acquisitionTimestamp": null,
+  "timestampCaution": "Retained query/research notes, not timestamped search-result captures. The reference date is not a certified retrieval date.",
   "policy": "Search hits are discovery evidence only. Every plotted coordinate/datum was checked in an official individual NGS datasheet. No-result searches are not evidence of absence. Earlier searches were retained from session context; no exact result counts are invented.",
   "queries": [
     {"service":"searx.space","url":"https://searx.space/","kind":"instance directory","result":"Directory fetched; not a metasearch query endpoint. Located search.utilibre.org."},

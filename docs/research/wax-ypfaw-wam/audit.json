@@ -1,0 +1,60 @@
+{
+  "input": {
+    "path": "docs/research/wax-ypfaw-wam/ypfaw.wam_transfers.csv",
+    "bytes": 283,
+    "sha256": "7e6d53caaa4d1411a09e3d630402bb8aec26698bd382758d1118779502f6f824"
+  },
+  "schemaVersion": 1,
+  "account": "ypfaw.wam",
+  "basis": "Supplied transfer CSV only; not a full-history or current-balance calculation",
+  "decimals": 8,
+  "rowCount": 3,
+  "uniqueTransactionCount": null,
+  "timestampPolicy": "CSV has no timezone suffix. Original strings retained; no conversion or UTC assumption.",
+  "totals": {
+    "incomingWAX": "0.26945119",
+    "outgoingWAX": "0.26945019",
+    "netChangeWAX": "0.00000100",
+    "netChangeBaseUnits": "100"
+  },
+  "ramRecovery": {
+    "interpretation": "Three legs consistent with RAM sale, rounded system fee and a subsequent recovery transfer; no human intent established",
+    "grossWAX": "0.26945119",
+    "feeWAX": "0.00134726",
+    "toWamWAX": "0.26810293",
+    "expectedFeeWAX": "0.00134726",
+    "roundedHalfPercentFeeMatches": true,
+    "afterFeeWAX": "0.26810393"
+  },
+  "limitations": [
+    "CSV lacks transaction IDs, block numbers, token contract, signer and timezone.",
+    "A row is not necessarily a separate transaction; action notifications must not be counted as extra value transfers.",
+    "Net change does not establish an opening balance, closing balance, complete holdings, human ownership, consent, profit or loss."
+  ],
+  "rows": [
+    {
+      "row": 1,
+      "datetime": "2021-12-09T05:46:47.000",
+      "sender": "ypfaw.wam",
+      "receiver": "wam",
+      "amount": "0.26810293",
+      "memo": "recover ram funds"
+    },
+    {
+      "row": 2,
+      "datetime": "2021-12-09T05:46:46.500",
+      "sender": "ypfaw.wam",
+      "receiver": "eosio.ramfee",
+      "amount": "0.00134726",
+      "memo": "sell ram fee"
+    },
+    {
+      "row": 3,
+      "datetime": "2021-12-09T05:46:46.500",
+      "sender": "eosio.ram",
+      "receiver": "ypfaw.wam",
+      "amount": "0.26945119",
+      "memo": "sell ram"
+    }
+  ]
+}

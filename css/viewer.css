@@ -736,3 +736,68 @@ input[type="number"] {
 .coin-consent input { width: auto; flex: 0 0 auto; }
 .coin-metadata-frame { width: 100%; height: 650px; border: 1px solid var(--line); border-radius: 8px; background: #0b1020; }
 #coinFeeScenario { width: 100%; box-sizing: border-box; font: 11px/1.6 var(--mono); }
+
+/* A full registry render gets its own unobscured viewport, not the tiny
+   readout canvas or a cloud hidden behind the controls. */
+.coin-map-view {
+  --sheet-peek: 72px;
+  --coin-map-bottom: calc(var(--sheet-peek) + var(--coin-map-hud-height, 264px) + 20px + var(--safe-b));
+}
+.coin-map-view #stage {
+  inset: calc(72px + var(--safe-t)) auto auto 0;
+  height: calc(100dvh - 72px - var(--safe-t) - var(--coin-map-bottom));
+}
+#stage:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.coin-map-view #ticker { display: none; }
+.coin-map-hud[hidden] { display: none; }
+.coin-map-hud {
+  position: fixed;
+  z-index: 3;
+  left: calc(12px + var(--safe-l));
+  right: calc(12px + var(--safe-r));
+  bottom: calc(var(--sheet-peek) + 8px + var(--safe-b));
+  max-height: min(300px, 42dvh);
+  overflow: auto;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  font-size: 11px;
+  line-height: 1.35;
+}
+#coinMapStatus { margin: 0 0 6px; color: var(--text); font: 11px/1.4 var(--mono); }
+.coin-map-legend { display: flex; flex-wrap: wrap; gap: 3px 12px; margin-bottom: 6px; font-size: 10px; }
+.coin-map-legend .pending { color: var(--accent); }
+.coin-map-legend .derived { color: var(--ok); }
+.coin-map-legend .unsupported { color: var(--warn); }
+.coin-map-legend .error { color: var(--bad); }
+.coin-map-selection b { color: var(--text); font-size: 12px; }
+#coinMapSelection { white-space: pre-line; overflow-wrap: anywhere; color: var(--muted); max-height: 44px; overflow: auto; margin: 3px 0 6px; }
+.coin-map-hud .row { gap: 6px; }
+.coin-map-hud .act { min-height: 38px; padding: 6px 8px; font-size: 10px; }
+#coinMapPrev, #coinMapNext, #coinMapClear { flex: 0 0 30px; }
+#coinMapActivity { margin: 6px 0 0; font-size: 10px; max-height: 28px; overflow: auto; }
+@media (min-width: 860px) {
+  .coin-map-view { --coin-map-bottom: calc(var(--coin-map-hud-height, 212px) + 32px); }
+  .coin-map-view #stage { width: calc(100% - 432px); }
+  .coin-map-hud { right: 448px; bottom: 16px; max-height: min(260px, 42dvh); }
+}
+@media (max-width: 859px) {
+  .coin-map-view .sheet:not(.open) .sheet-body { visibility: hidden; }
+  .coin-map-hud .row { position: sticky; bottom: -10px; background: var(--panel); padding: 4px 0; }
+  .coin-map-hud .act { min-height: 44px; }
+  #coinMapPrev, #coinMapNext, #coinMapClear { flex-basis: 44px; }
+}
+@media (max-width: 599px) {
+  .topbar { align-items: flex-start; gap: 6px; padding: 10px; }
+  .topbar > div:first-child { min-width: 0; }
+  .topbar p { font-size: 9px; max-width: 28ch; }
+  .viewer-nav { flex-wrap: wrap; justify-content: flex-end; max-width: 148px; gap: 3px !important; }
+  .viewer-nav a { padding: 5px !important; font-size: 8px !important; }
+  .viewer-nav .act { min-height: 32px; padding: 5px 8px; font-size: 10px; }
+}
+@media (min-width: 600px) and (max-width: 859px) and (max-height: 600px) {
+  .coin-map-view { --sheet-peek: 64px; }
+  .coin-map-view #stage { width: calc(100% - 304px); height: calc(100dvh - 148px - var(--safe-t)); }
+  .coin-map-hud { left: auto; width: 280px; max-height: calc(100dvh - 160px); }
+}

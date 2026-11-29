@@ -1,0 +1,495 @@
+{
+  "schema": "gusd-research-register/1",
+  "referenceDate": "2026-11-17",
+  "provenance": {
+    "kind": "citation-and-reading-limit reconstruction",
+    "input": "docs/glendora-unified-records-guide-2026-11-17.md",
+    "sha256": "8a40decf4ac4645b3eebf2022af84f2785dd8711481311deb54b99987082dbdd",
+    "acquisitionTimestamp": null,
+    "limitation": "The earlier draft reports page readings but retained no raw captures or authenticated acquisition timestamps. This generated register indexes those reported observations; its hash authenticates local integrity only, not the source pages or their present contents. No new source fetch is performed by this builder."
+  },
+  "privacy": "Public research leads only. No school attendance, personal trip, council membership, Scouting affiliation or yearbook appearance is established. No contact, private-app access, record request or calendar import performed.",
+  "sources": [
+    {
+      "id": "G01",
+      "title": "GUSD Nutrition Services",
+      "url": "https://www.glendora.k12.ca.us/apps/pages/index.jsp?uREC_ID=622516&type=d&termREC_ID=&pREC_ID=1193800",
+      "kind": "official district route",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports 2026–27 universal meals and the district's MealViewer link.",
+      "limit": "Current-facing program, not a 1990s menu or a personal meal record."
+    },
+    {
+      "id": "G02",
+      "title": "MealViewer district directory",
+      "url": "https://schools.mealviewer.com/district/GlendoraUnifiedSchoolDistrict",
+      "kind": "district-linked menu directory",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft lists elementary, Goddard, GHS and other district menu choices.",
+      "limit": "Directory membership does not supply attendance or daily historical meals."
+    },
+    {
+      "id": "G03",
+      "title": "Elementary MealViewer",
+      "url": "https://schools.mealviewer.com/school/GlendoraElementarySchools",
+      "kind": "published elementary menu view",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft transcribes selected November 2026 breakfast entries; elementary schools share one entry.",
+      "limit": "Lunch was not selected; missing menu entries are not proof of school closure. Not Sellers-specific historical evidence."
+    },
+    {
+      "id": "G04",
+      "title": "Goddard MealViewer",
+      "url": "https://schools.mealviewer.com/school/GoddardMiddleSchool",
+      "kind": "published middle-school menu view",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft transcribes Goddard's 2 November 2026 breakfast choices.",
+      "limit": "Not a lunch view, proof of actual service/consumption, or a 1990s menu."
+    },
+    {
+      "id": "G05",
+      "title": "GHS MealViewer",
+      "url": "https://schools.mealviewer.com/school/GlendoraHighSchool",
+      "kind": "published high-school menu view",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft transcribes GHS's 2 November 2026 breakfast choices.",
+      "limit": "Not a lunch view or a historical personal record."
+    },
+    {
+      "id": "G06",
+      "title": "District-linked nutrition website",
+      "url": "https://www.schoolnutritionandfitness.com/index.php?sid=2811122225362294",
+      "kind": "district-linked nutrition website",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records the universal-meal explanation, extras distinction and department contact route.",
+      "limit": "Reconfirm contacts; no inquiry was sent. Present policy cannot establish childhood prices."
+    },
+    {
+      "id": "G07",
+      "title": "GUSD November 2026 calendar",
+      "url": "https://www.glendora.k12.ca.us/apps/events/?id=0&v=1&m=10&y=2026",
+      "kind": "official district calendar",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records November 2026 conferences, early-out days, Veterans Day and Thanksgiving break.",
+      "limit": "A calendar is a schedule, not food-service or individual attendance evidence. m=10 is labeled November by this site."
+    },
+    {
+      "id": "G08",
+      "title": "Sellers November 2026 calendar",
+      "url": "https://www.sellersvikings.org/apps/events/?m=10&y=2026&id=0",
+      "kind": "official school calendar",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports inspecting the Sellers November 2026 calendar; no PTA-labelled entry was noted.",
+      "limit": "Bounded month/page observation, not proof no PTA meeting exists."
+    },
+    {
+      "id": "G09",
+      "title": "Goddard November 2026 calendar",
+      "url": "https://www.goddardtitans.net/apps/events/?m=10&y=2026&id=0",
+      "kind": "official school calendar",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports inspecting the Goddard November 2026 calendar; no PTA-labelled entry was noted.",
+      "limit": "Not a complete association schedule or historical calendar collection."
+    },
+    {
+      "id": "G10",
+      "title": "GHS November 2026 calendar",
+      "url": "https://www.glendorahigh.net/apps/events/?m=10&y=2026&id=0",
+      "kind": "official school calendar",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports GHS November 2026 dates, including the 11 November holiday.",
+      "limit": "No PTA entry is not proof of cancellation; compare the separate PTA schedule and confirm with the unit."
+    },
+    {
+      "id": "G11",
+      "title": "2026 school-board meeting dates",
+      "url": "https://www.glendora.k12.ca.us/apps/pages/index.jsp?uREC_ID=516179&type=d&termREC_ID=&pREC_ID=990676&hideMenu=0",
+      "kind": "official board schedule",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records 2026 board meeting time/place and a 14 December date.",
+      "limit": "Not confirmation this is the next meeting or that a scheduled meeting will occur unchanged; check its agenda."
+    },
+    {
+      "id": "G12",
+      "title": "Diligent public portal",
+      "url": "https://glendora-k12.community.diligentoneplatform.com/Portal/",
+      "kind": "official linked public portal",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records a Diligent board portal and its public record-request route.",
+      "limit": "Portal availability does not establish complete historical holdings or a legal entitlement; no request was submitted."
+    },
+    {
+      "id": "G13",
+      "title": "9 November 2026 board agenda",
+      "url": "https://glendora-k12.community.diligentoneplatform.com/Portal/MeetingInformation.aspx?Id=157",
+      "kind": "published board agenda",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft identifies a 9 November 2026 agenda with closed/open session times.",
+      "limit": "Agenda only; signed minutes and all attachments were not inspected, and recommendations are not assumed adopted."
+    },
+    {
+      "id": "G14",
+      "title": "Older BoardDocs public application",
+      "url": "https://go.boarddocs.com/ca/glendora/Board.nsf/Public",
+      "kind": "application shell / access limitation",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports BoardDocs returned a loading application rather than readable meeting contents.",
+      "limit": "No meeting-content or absence finding is supported by that shell."
+    },
+    {
+      "id": "G15",
+      "title": "District 2020 board archive navigation",
+      "url": "https://www.glendora.k12.ca.us/apps/pages/index.jsp?uREC_ID=544965&type=d&termREC_ID=&pREC_ID=1046963",
+      "kind": "partial archive-navigation reading",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports the first chunk of the district's 2020 archive navigation was read.",
+      "limit": "Not all years or linked PDFs were inspected; no complete archive claim."
+    },
+    {
+      "id": "G16",
+      "title": "Archived 2000–01 board calendar",
+      "url": "https://web.archive.org/web/20010412031511/http://www.glendora.k12.ca.us/Documents/Datesandminutes.htm",
+      "kind": "archived official calendar",
+      "resolvedCaptureAsLabeled": "20010412031511",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records the adopted 2000–01 board calendar, regular time/place and two Tuesday exceptions.",
+      "limit": "Capture date is not the date of every listed meeting; scheduled dates do not prove occurrence."
+    },
+    {
+      "id": "G17",
+      "title": "12 June 2000 board minutes",
+      "url": "https://web.archive.org/web/20000902090825/http://www.glendora.k12.ca.us/Documents/mjun12.htm",
+      "kind": "archived official minutes",
+      "resolvedCaptureAsLabeled": "20000902090825",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records 12 June 2000 minutes, approved 26 June, mentioning Goddard activities and planned Moka travel.",
+      "limit": "Not personal attendance or a travel roster; June 2000 evidence is not silently moved into a childhood window."
+    },
+    {
+      "id": "G18",
+      "title": "Goddard October 1999–June 2000 activities calendar",
+      "url": "https://web.archive.org/web/20000413162606/http://207.31.177.84/goddard/progs_acts.htm",
+      "kind": "archived school activities calendar",
+      "resolvedCaptureAsLabeled": "20000413162606",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft transcribes October 1999–June 2000 AstroCamp/CIMI/OSS preparation, Catalina Camp and council/PTA labels.",
+      "limit": "Schedules, not attendance or trip approvals. CIMI campus/operator, an expansion of OSS, and author's participation are not established."
+    },
+    {
+      "id": "G19",
+      "title": "Goddard May 2001 calendar",
+      "url": "https://web.archive.org/web/20010421152808/http://207.31.177.84/goddard/htmls/may.html",
+      "kind": "archived school calendar",
+      "resolvedCaptureAsLabeled": "20010421152808",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records Goddard May 2001 school-site council and PTA board dates.",
+      "limit": "Calendar entries are not minutes or proof of membership/attendance."
+    },
+    {
+      "id": "G20",
+      "title": "Goddard June 2001 calendar",
+      "url": "https://web.archive.org/web/20010420185814/http://207.31.177.84/goddard/htmls/june.html",
+      "kind": "archived school calendar",
+      "resolvedCaptureAsLabeled": "20010420185814",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records June 2001 yearbook distribution, a pending Olvera Street trip, picnics and PTA board meeting.",
+      "limit": "Keep the pending qualifier; not proof the trip occurred or anyone attended."
+    },
+    {
+      "id": "G21",
+      "title": "Goddard 2001 general-information page",
+      "url": "https://web.archive.org/web/20010420174044/http://207.31.177.84/goddard/htmls/general.html",
+      "kind": "archived school information",
+      "resolvedCaptureAsLabeled": "20010420174044",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft retains the period Goddard general-information route as context.",
+      "limit": "No personal education record or a complete historical school-site capture is claimed."
+    },
+    {
+      "id": "G22",
+      "title": "Goddard 2001 PTA page",
+      "url": "https://web.archive.org/web/20010421154325/http://207.31.177.84/goddard/htmls/pta.html",
+      "kind": "archived PTA page",
+      "resolvedCaptureAsLabeled": "20010421154325",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records a 2001 Goddard PTA committee structure including historian/newsletter/MOKA roles.",
+      "limit": "Not meeting minutes; ambiguous column-to-person mappings were not republished as a roster."
+    },
+    {
+      "id": "G23",
+      "title": "GHS January–June 2000 calendar",
+      "url": "https://web.archive.org/web/20000708170907/http://207.31.177.84/ghsite/htmls/calendar.htm",
+      "kind": "archived school calendar",
+      "resolvedCaptureAsLabeled": "20000708170907",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records a 14 June 2000 GHS graduation at Citrus College and a 2 June yearbook-signing party.",
+      "limit": "Not the 2001 commencement, the exact stadium, or evidence of the author's attendance."
+    },
+    {
+      "id": "G24",
+      "title": "GHS ASB page, September 1999 capture",
+      "url": "https://web.archive.org/web/19990901080052/http://207.31.177.84/GHSite/htmls/asb.htm",
+      "kind": "archived school ASB page",
+      "resolvedCaptureAsLabeled": "19990901080052",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft uses a September 1999 capture for school student-government context.",
+      "limit": "ASB, school-site council, PTA council and district trustees remain distinct; no personal office is established."
+    },
+    {
+      "id": "G25",
+      "title": "Sellers calendar, December 1999 capture; body omits year",
+      "url": "https://web.archive.org/web/19991201052935/http://207.31.177.84/sellers/htmls/calendars.htm",
+      "kind": "archived calendar / undated body",
+      "resolvedCaptureAsLabeled": "19991201052935",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft retains a December 1999 Sellers capture whose body omits a year.",
+      "limit": "Capture timestamp alone cannot assign an omitted calendar year or authenticate every listed event."
+    },
+    {
+      "id": "G26",
+      "title": "GHS Yearbook and Tartan Shield contacts",
+      "url": "https://www.glendorahigh.net/apps/pages/index.jsp?uREC_ID=516310&type=d&pREC_ID=990816",
+      "kind": "official publication/contact page",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records GHS Yearbook/Tartan Shield routes and the listed yearbook adviser contact.",
+      "limit": "Reconfirm assignments before contact; not a historical yearbook or proof of any named student's page."
+    },
+    {
+      "id": "G27",
+      "title": "GHS yearbook information site",
+      "url": "https://sites.google.com/view/ghsyrbk/home",
+      "kind": "school-linked yearbook website",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports current purchase/senior-submission information.",
+      "limit": "Not a historical full-text archive; no complete period yearbook was inspected."
+    },
+    {
+      "id": "G28",
+      "title": "Tartan Shield issue index",
+      "url": "https://www.tartanshield.com/newspaper",
+      "kind": "student newspaper issue index",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports 2020–21 through 2023–24 index material and unavailable embeds.",
+      "limit": "Individual issues were not inspected; student newspaper and yearbook are separate publications."
+    },
+    {
+      "id": "G29",
+      "title": "Sellers Sez, May 2024",
+      "url": "https://www.sellersvikings.org/ourpages/auto/2024/5/7/38590254/SellersSezMay2024.pdf",
+      "kind": "dated PTA newsletter",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft cites Sellers Sez May 2024 pp. 5 and 7 for a 112-page yearbook and a planned grade-four field trip.",
+      "limit": "Publication reference/plan, not a complete yearbook, completed excursion or a 1990s practice."
+    },
+    {
+      "id": "G30",
+      "title": "Sellers Sez, October 2022",
+      "url": "https://www.sellersvikings.org/ourpages/auto/2022/11/3/54324685/2022.10_SellersSez_2022-2023_Issue2%20(1).pdf?rnd=1667519884187",
+      "kind": "dated PTA newsletter",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft cites October 2022 Sellers Sez p. 12 for yearbook-photo solicitation and the dated PTA meeting listing.",
+      "limit": "Historical newsletter, not current officers or archive access; solicitation is not an inspected yearbook."
+    },
+    {
+      "id": "G31",
+      "title": "GHS PTA published 2026–27 schedule",
+      "url": "https://www.glendorahigh.net/apps/pages/index.jsp?uREC_ID=516322&type=d&pREC_ID=990834",
+      "kind": "official school PTA schedule",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records a published 2026–27 GHS PTA schedule, time and staff-lounge venue.",
+      "limit": "Not confirmed with the unit; the 11 November holiday conflict is retained rather than resolved by guesswork."
+    },
+    {
+      "id": "G32",
+      "title": "Goddard PTA",
+      "url": "https://www.goddardtitans.net/apps/pages/index.jsp?uREC_ID=516547&type=d&pREC_ID=991228",
+      "kind": "official school PTA route",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records Goddard's school-calendar/PTA route and listed activities.",
+      "limit": "Undated membership/officer text and older attachments do not establish a current meeting schedule."
+    },
+    {
+      "id": "G33",
+      "title": "First District PTA councils and units",
+      "url": "https://pta1.org/our-mission-statement/",
+      "kind": "PTA district directory",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft distinguishes Glendora, Glendale and Charter Oak councils and lists GUSD units under Glendora.",
+      "limit": "Geographic/organizational directory, not meeting minutes or personal membership."
+    },
+    {
+      "id": "G34",
+      "title": "LACOE outdoor/environmental education",
+      "url": "https://www.lacoe.edu/services/curriculum-instruction/stem-science/marine-field-study",
+      "kind": "official program context",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records LACOE's grade-five/six residential outdoor-education description and history.",
+      "limit": "Does not identify a Glendora cohort, a childhood trip or the author's attendance."
+    },
+    {
+      "id": "G35",
+      "title": "Guided Discoveries program history",
+      "url": "https://guideddiscoveries.org/history/",
+      "kind": "operator program history",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records the AstroCamp pilot, Idyllwild relocation and CIMI Cherry Cove operational range.",
+      "limit": "Program existence is not a personal itinerary; CIMI Cherry Cove and BSA Camp Cherry Valley are different operators/sites."
+    },
+    {
+      "id": "G36",
+      "title": "Ta Tanka Lodge #488 history",
+      "url": "https://tukuut.org/ta-tanka-lodge-history/",
+      "kind": "retrospective lodge history",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records the Ta Tanka/San Gabriel Valley and Tribe of Torqua/Camp Cherry Valley research route.",
+      "limit": "Retrospective organizational account, not the author's lodge/chapter/induction or proof the lodge is currently fifty years old."
+    },
+    {
+      "id": "G37",
+      "title": "Troop 483 Glendora history",
+      "url": "https://www.troop483glendora.com/troop-histroy/",
+      "kind": "unit-authored troop history",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records Troop 483's history, council context and the stated 1980–97 Scoutmaster period.",
+      "limit": "A remembered person/trail is a lead, not proof of troop membership or activity date."
+    },
+    {
+      "id": "G38",
+      "title": "Pack 490 join/meeting information",
+      "url": "https://pack490vds.com/join-us/",
+      "kind": "unit-authored joining information",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft quotes Pack 490's qualified third-Friday/rotating-venue meeting pattern.",
+      "limit": "Not a verified next meeting or venue; linked 2026–27 documents/event calendar were not opened."
+    },
+    {
+      "id": "G39",
+      "title": "Pack 490 organization and den information",
+      "url": "https://pack490vds.com/resources/about-pack-490/",
+      "kind": "unit-authored organization information",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records Pack 490's Glendora/Rotary context and broad school intake.",
+      "limit": "A school-served list is not the author's unit or proof a school chartered it."
+    },
+    {
+      "id": "G40",
+      "title": "Pack 490 announcement—live record not found",
+      "url": "https://www.glendora.k12.ca.us/apps/news/show_news.jsp?REC_ID=966913&id=0",
+      "kind": "search lead / live record not found",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports a Pack 490 announcement snippet and a live record-not-found response.",
+      "limit": "Snippet year was not established; not a current meeting or corroborated school sponsorship finding."
+    },
+    {
+      "id": "G41",
+      "title": "30 August 2019 Sellers garden Scout project report",
+      "url": "https://onscouting.org/2019/08/30/extreme-makeovers-round-28-eagle-scout-project-before-and-after-photos/",
+      "kind": "dated organization magazine article",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records a 30 August 2019 Troop 491 garden project at Sellers.",
+      "limit": "Later school/service connection only; not the author's involvement or a claim about Troop 483/Pack 490."
+    },
+    {
+      "id": "G42",
+      "title": "City Library Community Archive & History",
+      "url": "https://www.cityofglendora.gov/Explore/Public-Library/Community-Archive-History",
+      "kind": "official library/archive route",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records the city's Community Archive & History navigation.",
+      "limit": "A route to holdings is not an inspected item or a complete collection."
+    },
+    {
+      "id": "G43",
+      "title": "Glendora Public Library archive title listing",
+      "url": "https://glendora.historyarchives.online/",
+      "kind": "library archive collection index",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records Cookbooks 1976–2015, 2405 pages, with inconsistent latest-year/range interface text.",
+      "limit": "Collection metadata, not identification of a Sellers cookbook or proof of complete coverage."
+    },
+    {
+      "id": "G44",
+      "title": "Cookbooks search—human-verification gate",
+      "url": "https://glendora.historyarchives.online/search?t=52400&i=t&d=01/01/1976-12/31/2015&bcn=1",
+      "kind": "human-verification gate",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft reports the Cookbooks search stopped at a human-verification page.",
+      "limit": "No challenge bypassed, cookbook item opened, or historical issue inspected; a gated lookup is not negative evidence."
+    },
+    {
+      "id": "G45",
+      "title": "City Council general meeting information",
+      "url": "https://www.cityofglendora.gov/City-Hall/City-Council",
+      "kind": "official civic meeting information",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft records the city's general council meeting pattern and address.",
+      "limit": "Not GUSD board or PTA business; check actual agendas for changes/cancellations."
+    },
+    {
+      "id": "G46",
+      "title": "City historical-document routes",
+      "url": "https://www.cityofglendora.gov/City-Hall/Glendora-Documents",
+      "kind": "official civic document route",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft retains the city's document/history navigation as an archival route.",
+      "limit": "No complete historical document series or school-governance finding is claimed."
+    },
+    {
+      "id": "G47",
+      "title": "School-age childcare handbook, revised 1.12.23",
+      "url": "https://www.glendora.k12.ca.us/pdfs/Child%20Development%20Programs/EDC/GUSD%20School%20Age%20Handbook.pdf",
+      "kind": "older district program handbook",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft notes a revised-1.12.23 childcare handbook containing a 3.25-dollar lunch passage.",
+      "limit": "Program-specific/stale passage, not today's district-wide meal policy or a 1990s price."
+    },
+    {
+      "id": "G48",
+      "title": "13 November 2023 adopted board minutes",
+      "url": "https://www.glendora.k12.ca.us/ourpages/auto/2022/1/16/46511135/11-13-23,%20Adopted%20Regular%20Board%20Minutes.docx.pdf",
+      "kind": "dated adopted board minutes",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft cites section 4.2 of adopted 13 November 2023 minutes for an in-house Sellers TK/K visit.",
+      "limit": "Not a bus excursion, 1990s trip, personal attendance or evidence that every agenda item passed."
+    },
+    {
+      "id": "G49",
+      "title": "2001 yearbook lead; earlier limited-preview review only",
+      "url": "https://www.classmates.com/yearbooks/Glendora-High-School/227247",
+      "kind": "carried-forward catalog/limited-preview lead",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft carries forward an earlier Classmates 2001 GHS yearbook listing/limited-preview finding.",
+      "limit": "Not freshly rechecked or a complete volume; no named page or commencement date/venue is established."
+    },
+    {
+      "id": "G50",
+      "title": "Archived district directory: Sellers",
+      "url": "https://web.archive.org/web/20000902092111/http://www.glendora.k12.ca.us/html/sellers.htm",
+      "kind": "archived district school directory",
+      "resolvedCaptureAsLabeled": "20000902092111",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft uses the period district directory to connect the archived Sellers school route.",
+      "limit": "Directory/capture context only, not attendance or authentication of every linked page."
+    },
+    {
+      "id": "G51",
+      "title": "Archived district directory: Goddard",
+      "url": "https://web.archive.org/web/20000407101429/http://www.glendora.k12.ca.us/html/goddard.htm",
+      "kind": "archived district school directory",
+      "resolvedCaptureAsLabeled": "20000407101429",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft uses the period district directory to connect the archived Goddard school route.",
+      "limit": "Directory/capture context only; do not backdate 1999–2001 activities into an assumed 1993–95 window."
+    },
+    {
+      "id": "G52",
+      "title": "Archived district directory: GHS",
+      "url": "https://web.archive.org/web/20000902092219/http://www.glendora.k12.ca.us/html/glendora.htm",
+      "kind": "archived district school directory",
+      "resolvedCaptureAsLabeled": "20000902092219",
+      "evidenceStatus": "Reconstructed from the retained guide; not independently refetched in this completion pass",
+      "draftObservation": "Draft uses the period district directory to connect the archived GHS school route.",
+      "limit": "Not the author's graduation program, complete yearbook, or proof of event attendance."
+    }
+  ]
+}

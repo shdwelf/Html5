@@ -1,0 +1,38 @@
+{
+  "repository": "worldwide-asset-exchange/wax-system-contracts",
+  "commit": "5bba8174ed74a5a6c2fbfc8bf350818bbaf0aee9",
+  "commitTime": "2021-11-18T18:26:33Z",
+  "selection": "Latest commit returned on the default-branch history with an until cutoff of 2021-12-09T05:46:46Z; not an on-chain deployment identification.",
+  "upstreamFiles": [
+    {
+      "path": "contracts/eosio.system/src/delegate_bandwidth.cpp",
+      "bytes": 18753,
+      "gitBlob": "a64506c010fc152a3cca41ac540d220d3368923f",
+      "sha256": "8e1b7a2105a55f5540a69c8bf78a9f29ffd02a33c0a02faeeb4be47787436a6b",
+      "retainedPath": "system-delegate_bandwidth.cpp"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1119,
+      "gitBlob": "22d36d65db12722f62d94a12c6f3900d5bd08212",
+      "sha256": "e4a30f7cf3089137e43be81c984ba2754d073aed2f476158c5a2aaefd532a664",
+      "retainedPath": "system-contract-MIT-LICENSE.txt"
+    }
+  ],
+  "retainedExcerpt": {
+    "path": "system-sellram-excerpt.cpp",
+    "firstLine": 111,
+    "lastLine": 159,
+    "bytes": 2472,
+    "sha256": "1a18410feb70488db2e513c4a812302841df89e09016f5c24f7e4ccb21f7621b"
+  },
+  "license": "MIT, block.one and contributors; complete notice retained in system-contract-MIT-LICENSE.txt",
+  "method": "GitHub Git tree and Blobs API; decoded bytes checked against Git blob SHA-1 and SHA-256. Downloaded contract source was read, not compiled or executed.",
+  "limitations": [
+    "The source formula matches the supplied fee, but the deployed 2021 WASM/code hash was not obtained or linked to this revision.",
+    "No transaction signature, Merkle inclusion or block-producer finality proof was independently verified."
+  ],
+  "tree": "e19ddb184589b6da3d2581c5361411c1b956fff9",
+  "draftReferenceDate": "2026-11-17",
+  "acquisitionTimestamp": null
+}

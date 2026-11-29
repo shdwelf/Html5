@@ -1,6 +1,9 @@
 {
-  "recordedOn": "2026-11-17",
-  "timestampCaution": "NGS CGI responses reported 2026-11-29, later than the session date. Not accepted as an observation date or a freshness guarantee.",
+  "referenceDate": "2026-11-17",
+  "recordedOn": null,
+  "acquisitionTimestamp": null,
+  "sourceReportedDate": "2026-11-29",
+  "timestampCaution": "The reference date is a research label, not an acquisition receipt. The NGS response-header date is retained as reported, not a field observation or independently verified fetch time. No independent acquisition timestamp or byte-preserved web capture is retained. The earlier claimed recordedOn date and clock-discrepancy inference are withdrawn.",
   "sources": [
     {"id":"ngs-landing","url":"https://www.ngs.noaa.gov/datasheets/","type":"primary","finding":"Official datasheet/shapefile searches and monthly archive guidance; not all other-agency marks are present."},
     {"id":"ngs-faq","url":"https://www.ngs.noaa.gov/datasheets/SurveyMarks_FAQ.shtml","type":"primary","finding":"Survey mark versus bench mark; archive latency; recovery reports; missing/unpublished records; destroyed-mark handling."},

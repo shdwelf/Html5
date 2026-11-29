@@ -1690,7 +1690,7 @@ $("surveyExport")?.addEventListener("click", () => {
   setStatus(`exported · ${records.length} datum-qualified survey records`);
 });
 if ($("surveyDisplayWarning")) $("surveyDisplayWarning").textContent = SURVEY_DISPLAY_WARNING;
-if ($("surveySnapshot")) $("surveySnapshot").textContent = `Excerpt snapshot recorded ${SURVEY_META.recordedOn}. ${SURVEY_META.sourceTimestampNote}`;
+if ($("surveySnapshot")) $("surveySnapshot").textContent = `Research reference ${SURVEY_META.referenceDate}. ${SURVEY_META.sourceTimestampNote}`;
 function setSurveyPanelOpen(open) {
   const pip = $("pipSurvey");
   if (!pip) return;
