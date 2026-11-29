@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
+import { zipSync } from "../vendor/fflate/index.mjs";
 import { buildCatalog, discoverApps } from "../scripts/build-html5-offline-launcher-assets.mjs";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname);
@@ -283,4 +286,71 @@ test("catalog uses local relative assets and generated per-app HTTPS origins", (
   assert.match(CATALOG_JS, /https:\/\/\$\{app\.host\}/);
   assert.match(CATALOG_JS, /fetch\("\/catalog\.json"/);
   assert.doesNotMatch(CATALOG_JS, /localhost|127\.0\.0\.1/i);
+});
+
+// Execute the exact workflow verifier against synthetic ZIPs, not compiled
+// Android apps. This catches stale workflow oracles without pretending that
+// local fixture checks validate APK permissions, signatures or a device.
+function networkApkVerificationFixture(mutate = () => {}) {
+  const step = ANDROID_WORKFLOW.split("- name: Verify network APK permission and app inventory")[1]
+    ?.split("- name: Verify synthetic recovery harness")[0];
+  const body = step?.match(/python3 - "\$apk" <<'PY'\n([\s\S]*?)\n {10}PY/);
+  assert.ok(body, "the actual network-APK workflow verifier must remain extractable and tested");
+  const program = body[1].split("\n").map((line) => line.replace(/^ {10}/, "")).join("\n");
+  const catalog = { version: 1, networkEnabled: true, apps: buildCatalog("network") };
+  const entries = Object.fromEntries(catalog.apps.map(({ slug }) => [
+    `assets/apps/${slug}/index.html`, Buffer.from("<title>Synthetic ZIP-only entrypoint</title>"),
+  ]));
+  for (const name of ["coins-top500", "token-networks", "chain-research"]) {
+    entries[`assets/apps/keyspace/config/${name}.json`] = readFileSync(join(ROOT, `config/${name}.json`));
+  }
+  for (const name of ["app.js", "index.html", "crypto.mjs", "text-tools.mjs", "message-worker.mjs", "message-worker-client.mjs", "styles.css", "keyring.mjs", "public-storage.mjs", "recovery.mjs", "recovery-ui.mjs", "recovery-worker-client.mjs", "recovery-worker.mjs", "vendor/openpgp.min.mjs"]) {
+    entries[`assets/apps/openpgp-workbench/${name}`] = readFileSync(join(ROOT, `public/apps/openpgp-workbench/${name}`));
+  }
+  mutate({ catalog, entries });
+  entries["assets/launcher/catalog.json"] = Buffer.from(JSON.stringify(catalog));
+  const directory = mkdtempSync(join(tmpdir(), "network-apk-verifier-"));
+  try {
+    const archive = join(directory, "synthetic-assets.zip");
+    writeFileSync(archive, zipSync(entries, { level: 1 }));
+    return spawnSync("python3", ["-", archive], { cwd: ROOT, input: program, encoding: "utf8", timeout: 15000 });
+  } finally { rmSync(directory, { recursive: true, force: true }); }
+}
+
+test("network APK workflow accepts the exact reviewed catalog and assets instead of a stale count", () => {
+  const result = networkApkVerificationFixture();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, new RegExp(`all ${buildCatalog("network").length} reviewed apps`));
+  assert.doesNotMatch(ANDROID_WORKFLOW, /len\(slugs\) != 100/);
+  assert.match(ANDROID_WORKFLOW, /public\/apps\/network-catalog\.json/);
+});
+
+test("network APK workflow rejects missing, duplicate and same-count substituted catalog identities", () => {
+  for (const mutate of [
+    ({ catalog }) => { catalog.apps.pop(); },
+    ({ catalog }) => { catalog.apps[0] = catalog.apps[1]; },
+    ({ catalog }) => { catalog.apps[0].slug = "unreviewed-same-count-substitution"; },
+  ]) {
+    const result = networkApkVerificationFixture(mutate);
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /::error title=Network-APK-inventory::Network APK catalog identities differ/);
+  }
+});
+
+test("network APK workflow rejects stray roots, missing entrypoints, lost network opt-in and stale critical bytes", () => {
+  for (const [mutate, reason] of [
+    [({ entries }) => { entries["assets/apps/unreviewed-extra/index.html"] = Buffer.from("extra"); }, /asset roots differ/],
+    [({ entries }) => {
+      delete entries["assets/apps/news-globe/index.html"];
+      entries["assets/apps/news-globe/other.txt"] = Buffer.from("not an entrypoint");
+    }, /missing a reviewed app entrypoint/],
+    [({ catalog }) => { catalog.networkEnabled = false; }, /missing its network-enabled marker/],
+    [({ entries }) => { entries["assets/apps/keyspace/config/coins-top500.json"] = Buffer.from("{}"); }, /Stale coin\/network registry/],
+    [({ entries }) => { entries["assets/apps/openpgp-workbench/app.js"] = Buffer.from("stale"); }, /Stale OpenPGP asset/],
+  ]) {
+    const result = networkApkVerificationFixture(mutate);
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stderr, /::error title=Network-APK-inventory::/);
+    assert.match(result.stderr, reason);
+  }
 });
