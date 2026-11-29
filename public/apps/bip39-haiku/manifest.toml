@@ -1,0 +1,3 @@
+name = "BIP-39 Haiku — Research Only"
+description = "Standard 12-word checksum experiments with heuristic 5–7–5 filtering, cancellation and encrypted session export. Shared maintained engine, not the legacy wallet build. Not for funds."
+source_code_url = "https://github.com/shdwelf/Html5"

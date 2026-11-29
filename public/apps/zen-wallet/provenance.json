@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "source": "apps/Zen_Walletv1.html",
+  "sourceSha256": "ce2d08025444eff68116290641841fb2c69d5f4d013162abada05ba9cdd08f8c",
+  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
+  "limitations": "Research-only, bounded BIP-39 haiku search and authenticated encrypted-file exchange. Canonical bundled wordlist; no cookies or secret persistence. Not for funds.",
+  "outputs": {
+    "index.html": {
+      "bytes": 4519,
+      "sha256": "94af277eccf32ba25a1c456c81dca9bda189ba6a52ab1343bb4a33f536935670"
+    },
+    "app.mjs": {
+      "bytes": 7772,
+      "sha256": "632193a440e2a9cb9b649e97a3445c9aa022eea8d9d56381d89471b2172e3924"
+    },
+    "core.mjs": {
+      "bytes": 9884,
+      "sha256": "4adf8e8728a3b2c38625d15d06d8c0b431c93168d76c62855ce5c7208b0a0fdd"
+    },
+    "styles.css": {
+      "bytes": 3764,
+      "sha256": "bf6156bbd242b806c07b410f0f70b672e78ee6b6acc80e5e1702f9107861fbfe"
+    },
+    "README.md": {
+      "bytes": 4113,
+      "sha256": "a424d8e1dcaf5233780f38eebb05bbf529ba2fdceaa7fa0b0614a77109dc77af"
+    },
+    "bip39-en.js": {
+      "bytes": 19367,
+      "sha256": "1cbd2422cf05837034388f66c1b7bded9ddedb83cc4f673871e48328d706fc16"
+    },
+    "manifest.toml": {
+      "bytes": 270,
+      "sha256": "c5768694b0f89b9fe1d2ec6f3f47b7df44b94ebd616c11f2fe51fa3e407ed60d"
+    }
+  }
+}

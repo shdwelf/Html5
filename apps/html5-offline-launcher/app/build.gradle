@@ -77,6 +77,7 @@ def registerHtmlAppsAssetsTask = { profile ->
                 '--out-dir', outputDir.get().asFile.absolutePath
         inputs.dir(publicAppsDir)
         inputs.file(new File(repoRoot, 'scripts/build-html5-offline-launcher-assets.mjs'))
+        inputs.file(new File(repoRoot, 'config/public-app-inventory.json'))
         inputs.file(new File(repoRoot, 'scripts/build-4dwm-window-assets.mjs'))
         inputs.file(new File(repoRoot, 'apps/ads-b-radar-scope'))
         inputs.file(new File(repoRoot, 'apps/news-globe.html'))

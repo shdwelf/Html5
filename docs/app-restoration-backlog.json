@@ -1,0 +1,205 @@
+{
+  "schema": 1,
+  "referenceDate": "2026-11-17",
+  "referenceDateMeaning": "Session/backlog label, not a certified acquisition or device-test timestamp.",
+  "request": "Continue backlog add network topology and the rest of the apps.",
+  "scope": "Six maintained public app entries and standalone XDCs. Original imported bytes are preserved; the rest of the mixed source archive remains separately triaged, not automatically approved.",
+  "catalogs": {
+    "public": 108,
+    "network": 111,
+    "privateAndroid": 2,
+    "exactPublicAllowlist": "config/public-app-inventory.json",
+    "networkOnlyAdditions": [
+      "ads-b-radar-scope",
+      "news-globe",
+      "godseye"
+    ],
+    "privateAllowlistChanged": false,
+    "microphoneAllowlistChanged": false
+  },
+  "deliveredApps": [
+    {
+      "slug": "network-topology",
+      "source": "apps/network-topology-scanner (1).html",
+      "status": "implemented-browser-package",
+      "scope": "Authorized JSON/Nmap imports, schematic graph, reported ports and real sanitized JSON/SVG downloads. No LAN discovery."
+    },
+    {
+      "slug": "netscope",
+      "source": "apps/netscope.html",
+      "status": "implemented-browser-package",
+      "scope": "Exact IPv4/IPv6 subnet math and peer/gateway membership; same bounded evidence-import engine. No probing or bypass claims."
+    },
+    {
+      "slug": "cybervault",
+      "source": "apps/cybervault-1781736948866.html",
+      "status": "implemented-browser-package",
+      "scope": "Credential-free local desktop/BBS, memory-only notes, explicit plaintext-note export and illustrative widgets. Fake finance/network/AI components replaced by capability gates."
+    },
+    {
+      "slug": "zen-wallet",
+      "source": "apps/Zen_Walletv1.html",
+      "status": "implemented-browser-package",
+      "scope": "Research-only standard 12-word BIP-39, bounded heuristic-haiku search and authenticated encrypted-file exchange. Not for funds."
+    },
+    {
+      "slug": "bip39-haiku",
+      "source": "apps/HAIKU_WALLETv3.html",
+      "status": "implemented-browser-package",
+      "scope": "Maintained shared mnemonic-research engine, not unchanged legacy batch/address derivation. Not for funds."
+    },
+    {
+      "slug": "haikuie",
+      "source": "apps/HAIKUIEv6.html",
+      "status": "implemented-browser-package",
+      "scope": "Runnable maintained replacement for the flattened broken script; memory-only research and fail-closed file import. Not for funds."
+    }
+  ],
+  "sourceAccounting": {
+    "originalTrackedArtifactSlice": 189,
+    "newMaintainedSourceTemplates": 2,
+    "combinedVersionedArtifacts": 191,
+    "pendingSourceArtifacts": 173,
+    "countsAreUniqueApps": false,
+    "fullMixedPrivateInventoryPublished": false,
+    "fullInventoryCommand": "npm run audit:app-sources -- --out .cache/app-backlog/source-inventory-current.json",
+    "remainingTriage": [
+      {
+        "disposition": "review-required",
+        "count": 50,
+        "gate": "Privacy, completeness, provenance and useful runtime validation."
+      },
+      {
+        "disposition": "dependency-review-required",
+        "count": 45,
+        "gate": "Review/localize pinned legitimate dependencies, remove telemetry and prove offline runtime."
+      },
+      {
+        "disposition": "security-review-required",
+        "count": 27,
+        "gate": "Canonical primitives/vectors, safe state/error/export handling and truthful wallet claims."
+      },
+      {
+        "disposition": "private-review-required",
+        "count": 22,
+        "gate": "Preserve privately; no automatic publication or backup without exact verified recipient."
+      },
+      {
+        "disposition": "unbuilt-placeholder",
+        "count": 29,
+        "gate": "Recover or reconstruct a real authorized payload, not just an entry shell."
+      }
+    ]
+  },
+  "nextTranche": [
+    {
+      "id": "gcwizard",
+      "status": "review-pending",
+      "scope": "Review/localize the complete utility payload before adding an entry."
+    },
+    {
+      "id": "cipher-suite",
+      "status": "review-pending",
+      "scope": "Choose the latest complete supplied edition, preserve variants, validate operations and safe rendering."
+    },
+    {
+      "id": "ctf-database",
+      "status": "review-pending",
+      "scope": "Repair and exercise the actual local dataset/runtime, not a disconnected shell."
+    },
+    {
+      "id": "dependency-bound-utilities-portals",
+      "status": "review-pending",
+      "scope": "Separate local utilities from live services and unbuilt imports."
+    },
+    {
+      "id": "other-wallet-ens-banano-variants",
+      "status": "security-review-pending",
+      "scope": "Separate canonical/security/storage review; no inferred custody or compatibility support."
+    }
+  ],
+  "validation": {
+    "nodeContracts": "Run node --test tests/backlog-apps.test.mjs plus launcher/recipient/runner/sound/workflow regressions.",
+    "realBrowser": "Run node tests/backlog-apps-browser.mjs; missing Chromium is a failure, not a skip.",
+    "determinism": "npm run check:backlog-apps; independent archive contents and timezone contracts.",
+    "androidAssetStaging": "Check all six app files byte-for-byte in staged public/network assets and exact private roots.",
+    "androidInstrumentation": "Implemented in LocalFileExportSmokeTest for both public and network. Not locally compiled or executed for this batch.",
+    "androidCompletionGate": "Requires all 21 actual cases, zero failures/skips and all five phase exits zero; an old 19-case result is insufficient.",
+    "remoteCiForThisBatch": "require-current-head-checks-and-Android-summary",
+    "physicalDeviceForThisBatch": "not-run",
+    "walletSecurityAudit": "not-performed",
+    "liveNetworkScan": "not-performed",
+    "localResults": {
+      "selectedNodeRegression": {
+        "status": "passed",
+        "tests": 205,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/node-validation-final.log"
+      },
+      "newAppCoreContracts": {
+        "status": "passed",
+        "tests": 21,
+        "includedInSelectedNodeRegression": true
+      },
+      "restoredAppsChromium": {
+        "status": "passed",
+        "tests": 11,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/browser-validation-final.log"
+      },
+      "soundAudioAndDownloadsChromium": {
+        "status": "passed",
+        "tests": 4,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/sound-browser-final.log"
+      },
+      "deterministicOutputs": {
+        "apps": 6,
+        "filesIncludingRootArchives": 48,
+        "bytesIncludingRootArchives": 1760744,
+        "sourceReceiptsUnchanged": true,
+        "freshnessAndTimezoneChecks": "passed"
+      },
+      "androidAssetStaging": {
+        "status": "passed",
+        "publicApps": 108,
+        "networkApps": 111,
+        "privateApps": 2,
+        "restoredFilesComparedPerPublicNetworkProfile": 42,
+        "compiledApk": false,
+        "deviceExecuted": false
+      },
+      "livePublicRootPreview": {
+        "status": "passed",
+        "port": 4230,
+        "searchableApps": 108,
+        "topologyNavigation": "passed",
+        "privatePathAndSymlinkBoundaries": "passed"
+      },
+      "workflowAndJavaSyntax": {
+        "status": "passed",
+        "meaning": "YAML, shell/Python heredocs and Java syntax parsing only; not Android compilation or a remote CI run."
+      },
+      "temurinJdkProbe": {
+        "status": "passed",
+        "implementation": "Eclipse Temurin OpenJDK 21.0.12.1+1",
+        "officialReleaseDigestMatched": true,
+        "compiledTarget": "Java 17",
+        "executed": true,
+        "androidCompilationReached": false
+      }
+    },
+    "toolchainFollowup": "docs/android-sdk-toolchain-followup.md"
+  },
+  "standingGates": [
+    "Preserve original sources and provenance; deterministic archives are not device acceptance.",
+    "No browser scanning or fabricated discovery/balance/provider results.",
+    "No wallet for funds, cookie persistence or default password; authenticated validation before session replacement.",
+    "Exact-recipient encryption, ciphertext-only private uploads and reduced private permissions remain mandatory.",
+    "Real sound/download tests, all 500 genuine Keyspace states and the SoCal Subsurface survey provenance remain intact.",
+    "Broader WAX/book/school/Keybase/SASIxp work remains open as previously scoped; do not re-close the original 31-task register."
+  ]
+}

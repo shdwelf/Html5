@@ -1,0 +1,92 @@
+name: Restored app library and network topology review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/backlog-app-restoration-review.yml'
+      - '.github/workflows/html5-offline-launcher-build.yml'
+      - 'apps/network-topology/**'
+      - 'apps/poetic-wallet/**'
+      - 'apps/network-topology-scanner (1).html'
+      - 'apps/netscope.html'
+      - 'apps/cybervault-1781736948866.html'
+      - 'apps/Zen_Walletv1.html'
+      - 'apps/HAIKU_WALLETv3.html'
+      - 'apps/HAIKUIEv6.html'
+      - 'public/apps/**'
+      - 'config/public-app-inventory.json'
+      - 'docs/app-restoration-backlog*'
+      - 'apps/html5-offline-launcher/**'
+      - 'scripts/report-html5-android-runner.py'
+      - 'tests/html5-android-runner.test.mjs'
+      - 'tools/wikiinajar/public-corpus-policy.mjs'
+      - 'scripts/build-backlog-apps.mjs'
+      - 'scripts/build-html5-*.mjs'
+      - 'scripts/audit-app-source-inventory.mjs'
+      - 'tests/backlog-apps*.mjs'
+      - 'tests/html5-offline-launcher.test.mjs'
+      - 'tests/sound-apps*.mjs'
+      - 'tests/lib-browser.mjs'
+      - 'tools/serve-reviewed-apps.mjs'
+      - 'tools/run-browser-tests.mjs'
+      - 'js/bip39-en.js'
+      - 'network-topology.xdc'
+      - 'netscope.xdc'
+      - 'cybervault.xdc'
+      - 'zen-wallet.xdc'
+      - 'bip39-haiku.xdc'
+      - 'haikuie.xdc'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: restored-apps-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  restored-apps:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked tools and real Chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check immutable sources, deterministic packages and exact public inventory
+        run: |
+          node scripts/build-backlog-apps.mjs --check
+          node scripts/build-html5-browser-catalog.mjs --check
+          node scripts/build-html5-offline-launcher-assets.mjs --check --profile public
+          node scripts/build-html5-offline-launcher-assets.mjs --check --profile network
+          node scripts/build-html5-offline-launcher-assets.mjs --check --profile private
+      - name: Validate subnet boundaries, hostile imports and independent cryptographic vectors
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/app-backlog
+          node --test tests/backlog-apps.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-recipient-inputs.test.mjs tests/html5-android-runner.test.mjs tests/sound-apps.test.mjs 2>&1 | tee .cache/app-backlog/node-validation.log
+      - name: Require actual browser imports, cancellation, saved downloads and extracted XDC boots
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/backlog-apps-browser.mjs 2>&1 | tee .cache/app-backlog/browser-validation.log
+      - name: Retain synthetic public-fixture diagnostics only
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: restored-apps-public-fixture-diagnostics
+          path: |
+            .cache/app-backlog/browser/screenshots/*.png
+            .cache/app-backlog/node-validation.log
+            .cache/app-backlog/browser-validation.log
+          if-no-files-found: warn
+          retention-days: 7
+      # Deliberately exclude downloaded vault files and the complete mixed/private
+      # source inventory. Android/device, exact-recipient and private-upload gates
+      # remain in the existing launcher workflow and are not replaced by this job.

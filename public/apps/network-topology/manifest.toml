@@ -1,0 +1,3 @@
+name = "Network Topology"
+description = "Local topology from imported JSON/Nmap evidence; schematic graph, port observations and real SVG/JSON exports. No LAN scanning or guessed devices."
+source_code_url = "https://github.com/shdwelf/Html5"

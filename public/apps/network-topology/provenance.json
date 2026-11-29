@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "source": "apps/network-topology-scanner (1).html",
+  "sourceSha256": "a4e4341d6dffa675ab5ab85ff5946f4ed526b60e00263e9301da1e919c6031ca",
+  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
+  "limitations": "Local topology from imported JSON/Nmap evidence; schematic graph, port observations and real SVG/JSON exports. No LAN scanning or guessed devices.",
+  "outputs": {
+    "index.html": {
+      "bytes": 5487,
+      "sha256": "6c6208346eb70c17efe522479f794e1e25caf0bf7e786c9168e1b38e9b0eabc3"
+    },
+    "app.mjs": {
+      "bytes": 9100,
+      "sha256": "c412a5366bc8222194161ea64f41a7d81336955017a0c7c17fc593cab5d1c366"
+    },
+    "core.mjs": {
+      "bytes": 10482,
+      "sha256": "f2401857a7dd132238b1e6d1cf322376a663c1a79b6d1917b92ce601348a5321"
+    },
+    "styles.css": {
+      "bytes": 5405,
+      "sha256": "3fe12ee86cfa1ab90a82db5b8420277f87ea8ec6a222717f00ea6a4f84b81c7b"
+    },
+    "README.md": {
+      "bytes": 2926,
+      "sha256": "77278e75c6f56d9c1670faca9baa745452dccfea4a6af8bf0c9a5f1c60902e6d"
+    },
+    "manifest.toml": {
+      "bytes": 242,
+      "sha256": "4e139c5dc825d06b13d38e8a623a01b69f16dca9f925e9a49d109eff0e67cc78"
+    }
+  }
+}

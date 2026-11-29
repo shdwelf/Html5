@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source": "apps/cybervault-1781736948866.html",
+  "sourceSha256": "05abf152e2b856ddca71d01cfad13ef1a0df026e46db8030e09eec0163dbca99",
+  "implementation": "Preserved desktop with reviewed AST capability replacements and privacy/CSP repairs",
+  "limitations": "Restored desktop, BBS, notes, spreadsheet, games and screensavers. Demo-only entry; misleading financial/network widgets replaced by honest gates or maintained local tools.",
+  "outputs": {
+    "index.html": {
+      "bytes": 1129528,
+      "sha256": "fafa14fac649c6755ba13cd6ad84250bc4158780834945cdea017cf557e64546"
+    },
+    "README.md": {
+      "bytes": 1956,
+      "sha256": "4608a2e8923751ce41f416d81d0abae24202fb9f5bd2bea714d20156bd10546c"
+    },
+    "manifest.toml": {
+      "bytes": 280,
+      "sha256": "17ada3ac3db6842cf434a5f155155495bbb75099fb47c9f429c2662826eba2c0"
+    }
+  }
+}

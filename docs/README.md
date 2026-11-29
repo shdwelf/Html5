@@ -4,6 +4,12 @@
 this folder — the deep-dive notes, backlog execution rounds, and format studies.
 Update this file whenever a new research document lands.*
 
+## Network topology and remaining-app restoration backlog
+
+- [Six-app delivery and remaining review queue](app-restoration-backlog.md) — real topology imports/exports, exact subnet math, credential-free Cybervault and research-only mnemonic tools; original source preservation, exact 108/111/2 public/network/private catalogs and separate Android/device acceptance.
+- [Structured scoped backlog](app-restoration-backlog.json) — completed browser/package work, remaining source-artifact triage and the next utility tranche; the complete mixed/private source inventory is not published.
+- [GitHub OpenSDK / Temurin toolchain follow-up](android-sdk-toolchain-followup.md) — official-release-digest-checked full OpenJDK, an actual Java-17-targeted compile/run, the separate local Android SDK/Gradle boundary and current-head 21-case Android CI requirement.
+
 ## Armstrong–Madison cipher · supplied XDC and source review
 
 - [Source-checked deep dive and offline integration](armstrong-madison-cipher-review-2026-11-17.md) — preserves the attached 18-section workbench, fixes working-key recursion and adds a verified-evidence reader, literal AFIO-key audit, named metasearch outcomes, pinned GitHub/Gutenberg comparisons and archive provenance. The corrected audit excludes editorial line-count numerals and separately handles a damaged prefix. No complete February decipherment or primary-scan collation is claimed.
