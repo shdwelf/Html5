@@ -236,7 +236,13 @@ test('CI watches the archive and verifies the current source tree in both public
   const workflow = read('.github/workflows/html5-offline-launcher-build.yml');
   assert.equal([...workflow.matchAll(/- 'armstrong-madison-cipher\.xdc'/gu)].length, 2);
   assert.match(workflow, /node scripts\/build-armstrong-madison\.mjs --check && node --test tests\/armstrong-madison\.test\.mjs && node tests\/armstrong-madison-browser\.mjs/u);
-  assert.match(workflow, /len\(slugs\) != 100/u);
+  const networkInventory = workflow.split('- name: Verify network APK permission and app inventory')[1]
+    ?.split('- name: Verify synthetic recovery harness')[0];
+  assert.ok(networkInventory, 'the network APK inventory gate must remain present');
+  assert.match(networkInventory, /Path\("public\/apps\/network-catalog\.json"\)/u);
+  assert.match(networkInventory, /len\(slugs\) != len\(set\(slugs\)\) or set\(slugs\) != expected/u);
+  assert.match(networkInventory, /if roots != expected/u);
+  assert.match(networkInventory, /f"assets\/apps\/\{slug\}\/index\.html" not in names/u);
   assert.match(workflow, /for app in \("openpgp-workbench", "torrent-atlas", "armstrong-madison"\)/u);
 });
 
