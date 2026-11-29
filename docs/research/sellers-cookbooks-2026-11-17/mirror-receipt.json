@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "reference_date": "2026-11-17",
+  "source_id": "S16",
+  "repository": "GITenberg/California-Mexican-Spanish-Cook-BookSelected-Mexican-and-Spanish-Recipes_39586",
+  "commit": "907d5844f510391ad0f36bd48b63baa19dbcb63c",
+  "retrieval": "GitHub API via gh; repository and pinned contents read without changing the working branch",
+  "files": [
+    {
+      "path": "39586.txt",
+      "url": "https://github.com/GITenberg/California-Mexican-Spanish-Cook-BookSelected-Mexican-and-Spanish-Recipes_39586/blob/907d5844f510391ad0f36bd48b63baa19dbcb63c/39586.txt",
+      "bytes": 70479,
+      "sha256": "0481b4872b9ff9f6b5aea712c7f8b6224260ea92c45eebb67a281df3fdb9f421",
+      "git_blob_sha": "ff9317c693d8a977d6df3a7e86ebdab06104cad5"
+    },
+    {
+      "path": "39586-h/39586-h.htm",
+      "url": "https://github.com/GITenberg/California-Mexican-Spanish-Cook-BookSelected-Mexican-and-Spanish-Recipes_39586/blob/907d5844f510391ad0f36bd48b63baa19dbcb63c/39586-h/39586-h.htm",
+      "bytes": 88206,
+      "sha256": "2f1ce18b65d29f6f6b32552a52f22d369d2f52b60af664743283042459d9a428",
+      "git_blob_sha": null
+    },
+    {
+      "path": "metadata.yaml",
+      "url": "https://github.com/GITenberg/California-Mexican-Spanish-Cook-BookSelected-Mexican-and-Spanish-Recipes_39586/blob/907d5844f510391ad0f36bd48b63baa19dbcb63c/metadata.yaml",
+      "bytes": 939,
+      "sha256": "d9a416c2d392c7fdadb9e6424c93b55d3d2e3464868cc0a499ceb45dd59b5a1a",
+      "git_blob_sha": "9b15d3f7362723df31c6fc33a6fad1e9bf76f750"
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/GITenberg/California-Mexican-Spanish-Cook-BookSelected-Mexican-and-Spanish-Recipes_39586/blob/907d5844f510391ad0f36bd48b63baa19dbcb63c/LICENSE",
+      "bytes": 17504,
+      "sha256": "1e301e03fb28addf6ad03d42b1429e87679013d1ee7e141c7c968fbef0ad961d",
+      "git_blob_sha": "8d062dda262bcdc42d45b861bd796117feb6d0fe"
+    }
+  ],
+  "cache_note": "Full source files are in ignored .cache/sellers-cookbooks, not redistributed in this packet or required for viewing it. SHA-256 hashes apply to the retrieved mirror files, not to the Internet Archive scan.",
+  "edition_note": "Project Gutenberg 39586 was released 30 April 2012. Its production note says HathiTrust images were used. The Internet Archive Library of Congress scan is a separate witness; only selected passages were compared, not every page or illustration.",
+  "direct_gutenberg_fetch_succeeded": false,
+  "original_scan_ocr_crosschecked": [
+    "copyright page: 1914",
+    "Spanish Beans Au Gratin: p. 92 via mirror page marker",
+    "Spanish Rice—Mint Flavor: p. 97 via mirror page marker"
+  ],
+  "visual_page_collation": false,
+  "license_note": "Gutenberg mirror metadata says Public domain in the USA. The full electronic edition includes Project Gutenberg license and trademark conditions; do not infer worldwide clearance."
+}

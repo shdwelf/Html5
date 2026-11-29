@@ -1,0 +1,173 @@
+{
+  "schema_version": 1,
+  "reference_date": "2026-11-17",
+  "scope_note": "A bounded research/search log, not an exhaustive holdings search. Named metasearch instances may have engine failures, ignore terms or return irrelevant material. Zero results does not establish that a cookbook was never published. Entries labeled earlier_pass_summary retain only what was recovered in session notes, without inventing missing URLs or counts.",
+  "queries": [
+    {
+      "id": "Q01",
+      "service": "searx.space",
+      "method": "fetch_page",
+      "url": "https://searx.space/",
+      "query": null,
+      "outcome": "Directory of public instances read; not itself a recipe search or a source about Sellers.",
+      "evidence_level": "service directory"
+    },
+    {
+      "id": "Q02",
+      "service": "baresearch.org",
+      "method": "fetch_page",
+      "url": "https://baresearch.org/search?q=%22Margaret%20R.%20Sellers%22%20cookbook&categories=general&language=en",
+      "query": "\"Margaret R. Sellers\" cookbook",
+      "outcome": "Returned Sorry / No results were found. No cookbook title or page identified.",
+      "evidence_level": "negative rendered response; not comprehensive"
+    },
+    {
+      "id": "Q03",
+      "service": "libresearch.space",
+      "method": "fetch_page",
+      "url": "https://libresearch.space/search?q=%22Sellers%20Elementary%22%20%22cookbook%22&categories=general&language=en",
+      "query": "\"Sellers Elementary\" \"cookbook\"",
+      "outcome": "Returned Sorry / No results were found. No cookbook title or page identified.",
+      "evidence_level": "negative rendered response; not comprehensive"
+    },
+    {
+      "id": "Q04",
+      "service": "search.utilibre.org",
+      "method": "fetch_page",
+      "url": "https://search.utilibre.org/search?q=%22Sellers%20Elementary%22%20%22Glendora%22%20cookbook&categories=general&language=en",
+      "query": "\"Sellers Elementary\" \"Glendora\" cookbook",
+      "outcome": "First rendered chunk returned unrelated chess, general elementary-school and retail material. The exact query appears in some generated links but no relevant Sellers cookbook was identified. Additional chunks were not inspected in this refresh.",
+      "evidence_level": "irrelevant first-page response; poor precision"
+    },
+    {
+      "id": "Q05",
+      "service": "utilibre.org",
+      "method": "earlier_pass_summary",
+      "url": "https://utilibre.org/",
+      "query": null,
+      "outcome": "Project home redirected to /en/; distinguish it from the search service at search.utilibre.org.",
+      "evidence_level": "service identity"
+    },
+    {
+      "id": "Q06",
+      "service": "searx.ononoki.org",
+      "method": "earlier_pass_summary",
+      "url": null,
+      "query": "exact-school cookbook search; exact endpoint not retained",
+      "outcome": "Supplemental instance returned irrelevant material; not independent cookbook evidence.",
+      "evidence_level": "discovery only; no count retained"
+    },
+    {
+      "id": "Q07",
+      "service": "web_search",
+      "method": "web_search, depth 2",
+      "url": null,
+      "query": "\"Glendora\" \"Sellers\" \"recipe book\"",
+      "outcome": "Returned unrelated matchbook, retail and other-state cookbook listings; no Sellers cookbook identified.",
+      "evidence_level": "discovery only"
+    },
+    {
+      "id": "Q08",
+      "service": "web_search",
+      "method": "web_search, depth 2",
+      "url": null,
+      "query": "\"Glendora\" \"Sellers\" \"cook-book\"",
+      "outcome": "Returned general retail and community-cookbook listings unrelated to Sellers Elementary. A seller's Glendora location does not make a book a Glendora school publication.",
+      "evidence_level": "discovery only"
+    },
+    {
+      "id": "Q09",
+      "service": "Internet Archive advanced search",
+      "method": "earlier_pass_summary of fetched JSON",
+      "url": null,
+      "query": "\"Sellers Elementary\" AND mediatype:texts",
+      "reported_result_count": 0,
+      "outcome": "No metadata/index match returned. Not a search of every scanned recipe page.",
+      "evidence_level": "bounded catalog/index response"
+    },
+    {
+      "id": "Q10",
+      "service": "Internet Archive advanced search",
+      "method": "earlier_pass_summary of fetched JSON",
+      "url": null,
+      "query": "Glendora combined with cookbook/cookery/recipes; exact query syntax not retained",
+      "reported_result_count": 1,
+      "outcome": "One unrelated Voice of America item; no Sellers edition identified.",
+      "evidence_level": "bounded catalog/index response"
+    },
+    {
+      "id": "Q11",
+      "service": "Open Library search JSON",
+      "method": "earlier_pass_summary of fetched JSON",
+      "url": null,
+      "query": "\"Sellers Elementary\"",
+      "reported_result_count": 1,
+      "outcome": "Unrelated near-match The Flower Seller; no relevant edition identified.",
+      "evidence_level": "bounded catalog/index response"
+    },
+    {
+      "id": "Q12",
+      "service": "Glendora Library Community History Archive",
+      "method": "fetch_page",
+      "url": "https://glendora.historyarchives.online/search?t=52400&i=t&d=01/01/1976-12/31/2015&bcn=1",
+      "query": "Cookbooks collection, title ID 52400, displayed range 1976–2015",
+      "outcome": "Human verification; no item-level holdings or recipe page reviewed. No bypass attempted.",
+      "evidence_level": "access limitation; not a negative holdings result"
+    },
+    {
+      "id": "Q13",
+      "service": "Community Cookbook Archive",
+      "method": "fetch_page",
+      "url": "https://www.communitycookbookarchive.org/search",
+      "query": "public scan-word search availability",
+      "outcome": "Page says word search across scans is not yet available. Initial browse was not an exhaustive holdings search.",
+      "evidence_level": "access/search capability limitation"
+    },
+    {
+      "id": "Q14",
+      "service": "Open Library Search Inside",
+      "method": "fetch_page",
+      "url": "https://openlibrary.org/search/inside?q=%22Mrs.+Maurice+Hewitt%22",
+      "query": "\"Mrs. Maurice Hewitt\"",
+      "outcome": "Human-verification redirect; inherited 1968 OCR attribution not reproduced.",
+      "evidence_level": "access limitation; family attribution unverified"
+    },
+    {
+      "id": "Q15",
+      "service": "web_search",
+      "method": "earlier_pass_summary",
+      "url": null,
+      "query": "Sellers/Glendora PTA, Viking, cookbook/cook-book variants; WorldCat and Calisphere site searches; Hewitt variants",
+      "outcome": "No independent Sellers edition verified. Own GitHub PRs 173 and 174 recycle the earlier notes and were excluded as corroboration.",
+      "evidence_level": "discovery; exact per-query counts not retained"
+    },
+    {
+      "id": "Q16",
+      "service": "Project Gutenberg",
+      "method": "earlier_pass_summary of fetch_page failures",
+      "url": "https://www.gutenberg.org/ebooks/39586",
+      "query": "eBook 39586 catalog, HTML, cache/text routes",
+      "outcome": "Repeated direct fetches returned Failed to fetch page. Cause not established; no claim of a specific HTTP status. Alternative original scan and public GITenberg mirror were then obtained.",
+      "evidence_level": "retrieval failure, not source absence"
+    },
+    {
+      "id": "Q17",
+      "service": "Internet Archive title search",
+      "method": "earlier_pass_summary of fetched JSON",
+      "url": null,
+      "query": "\"California Mexican-Spanish cook book\"",
+      "reported_result_count": 2,
+      "outcome": "Located californiamexica00ging, a 1914 original scan, and californiamexica39586gut, a Gutenberg mirror. The original-scan metadata and selected OCR were subsequently read; the IA Gutenberg mirror itself was not read.",
+      "evidence_level": "successful discovery followed by original-text inspection"
+    },
+    {
+      "id": "Q18",
+      "service": "GitHub API through gh",
+      "method": "gh api repository search, contents and pinned commit retrieval",
+      "url": "https://github.com/GITenberg/California-Mexican-Spanish-Cook-BookSelected-Mexican-and-Spanish-Recipes_39586/tree/907d5844f510391ad0f36bd48b63baa19dbcb63c",
+      "query": "39586 user:GITenberg",
+      "outcome": "Public repository found; text, HTML, metadata and LICENSE retrieved at the recorded commit. HTML page markers and selected recipe wording cross-checked against the original-scan OCR. Receipt in mirror-receipt.json; full source text stays in ignored cache.",
+      "evidence_level": "readable derivative text with original-OCR cross-check"
+    }
+  ]
+}
