@@ -1,0 +1,91 @@
+name: SGV atlas and GodEye review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sgv-godseye-review.yml'
+      - 'GODSEYE*'
+      - 'godseye.*'
+      - 'artifacts/sgv/**'
+      - 'assets/sgv/**'
+      - 'art-studio.html'
+      - 'css/studio-field.css'
+      - 'css/godseye*'
+      - 'js/studio*'
+      - 'js/sgv-*'
+      - 'js/godseye*'
+      - 'docs/san-gabriel-valley-field-atlas.md'
+      - 'docs/research/godseye/**'
+      - 'public/apps/**'
+      - 'public/network-apps/**'
+      - 'scripts/build-*sgv*'
+      - 'scripts/build-azusa-canyon.mjs'
+      - 'scripts/build-godseye-network.mjs'
+      - 'scripts/build-html5*'
+      - 'scripts/build-vincennes-xdc.mjs'
+      - 'scripts/build-wikiinajar-xdc.mjs'
+      - 'tests/godseye*'
+      - 'tests/sgv-*'
+      - 'tests/armstrong-madison*.mjs'
+      - 'tests/wikiinajar*.mjs'
+      - 'tests/html5-offline-launcher.test.mjs'
+      - 'tests/lib-browser.mjs'
+      - 'sw.js'
+      - 'apps/html5-offline-launcher/**'
+      - 'tools/godseye*'
+      - 'tools/serve-godseye.mjs'
+      - 'tools/pack_godseye.sh'
+      - 'tools/wiki-workspace/**'
+      - 'tools/wikiinajar/**'
+      - 'vendor/satellite-v6/**'
+      - 'wikiinajar.*'
+      - 'vite.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sgv-godseye-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=moderate
+      - name: Check generated GodEye assets and network catalog
+        run: |
+          node scripts/build-godseye-network.mjs --xdc --check
+          node scripts/build-html5-browser-catalog.mjs --check
+          node scripts/build-html5-offline-launcher-assets.mjs --profile network --check
+      - name: Check TypeScript integration
+        run: npx --no-install tsc --noEmit --pretty false
+      - name: Run scoped offline regressions
+        run: node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
+      - name: Check the existing catalog consumer in Chromium
+        run: node tests/armstrong-madison-browser.mjs
+      - name: Check real Chromium with synthetic providers only
+        run: node tests/sgv-atlas-browser.mjs
+      - name: Check the extracted classic XDC in Chromium
+        run: node tests/sgv-wiki-xdc-browser.mjs
+      - name: Check the actual executable JAR from an empty directory
+        env:
+          SGV_JAR_INTEGRATION: '1'
+        run: node --test tests/sgv-jar.test.mjs
+      # Genuine provider probing is deliberately NOT a CI step. Passing the
+      # synthetic tests does not establish provider access or live AIS coverage.

@@ -5,12 +5,16 @@ import sys
 import zipfile
 import shutil
 
-classes, web, output = map(Path, sys.argv[1:])
+classes, web, output = map(Path, sys.argv[1:4])
+field_atlas = len(sys.argv) > 4 and sys.argv[4] == "field-atlas"
 editions = [
     ('wiki.in.a.jar', 'Wiki in a Jar - repository edition 1', '/wiki/index.html'),
     ('more.wiki.in.a.jar', 'More Wiki in a Jar - repository edition 1', '/library/index.html'),
     ('tiddlywiki.in.a.jar', 'TiddlyWiki in a Jar - repository edition 1', '/tiddlywiki.html'),
 ]
+
+if field_atlas:
+    editions = [(filename, label.replace('repository edition 1', 'San Gabriel Valley field atlas 2026-11-17'), landing) for filename, label, landing in editions]
 
 def info(name):
     entry = zipfile.ZipInfo(name, (2026, 10, 15, 0, 0, 0))

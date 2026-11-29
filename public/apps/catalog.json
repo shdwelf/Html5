@@ -57,6 +57,12 @@
       "href": "./aura-sound-studio/index.html"
     },
     {
+      "slug": "azusa-canyon",
+      "name": "Azusa Canyon · Gateway to Morris Dam",
+      "description": "Conceptual lower-canyon 3D study, downloadable VRML97 model, local WebGL preview and source notes. Authored terrain and approximate route; not surveyed GIS or navigation.",
+      "href": "./azusa-canyon/index.html"
+    },
+    {
       "slug": "bbs-viewer",
       "name": "BBS viewer",
       "description": "",
@@ -139,6 +145,12 @@
       "name": "Delaware SUBSURFACE 4Dwm",
       "description": "Delaware STATEWIDE FRAME - SUBSURFACE + WATER + TIME ... 4D Window MODEL. Schematic city subsurface theater with an offline gazetteer and a separate geocache source tier.",
       "href": "./delaware-subsurface/index.html"
+    },
+    {
+      "slug": "djvu-reader",
+      "name": "DjVu Reader",
+      "description": "Private local-file DjVu scan reader with a bundled WebAssembly decoder, page controls, zoom, PNG export and the illustrated San Gabriel Valley atlas. No uploads.",
+      "href": "./djvu-reader/index.html"
     },
     {
       "slug": "esgvrop-4dwm",
@@ -435,6 +447,12 @@
       "href": "./rhodeisland-subsurface/index.html"
     },
     {
+      "slug": "sgv-screensaver",
+      "name": "San Gabriel Valley · Field Atlas",
+      "description": "Offline plants and animals screensaver, original illustrations, two schematic maps, source notes and an illustrated multipage DjVu companion.",
+      "href": "./sgv-screensaver/index.html"
+    },
+    {
       "slug": "sanborn-codex",
       "name": "Sanborn Codex — The Encrypted Art of Jim Sanborn",
       "description": "",
@@ -455,13 +473,13 @@
     {
       "slug": "socal-subsurface",
       "name": "SoCal Subsurface 4Dwm",
-      "description": "Offline Three.js theater of Southern California infrastructure with an offline USGS GNIS gazetteer and optional local GPX geocaches.",
+      "description": "Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches.",
       "href": "./socal-subsurface/index.html"
     },
     {
       "slug": "socal-subsurface-inlined",
       "name": "SoCal Subsurface 4Dwm (Inlined)",
-      "description": "Offline Three.js theater of Southern California infrastructure with an offline USGS GNIS gazetteer and optional local GPX geocaches.",
+      "description": "Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches.",
       "href": "./socal-subsurface-inlined/index.html"
     },
     {
@@ -547,6 +565,12 @@
       "name": "Vermont SUBSURFACE 4Dwm",
       "description": "Vermont STATEWIDE FRAME - SUBSURFACE + WATER + TIME ... 4D Window MODEL. Schematic city subsurface theater with an offline gazetteer and a separate geocache source tier.",
       "href": "./vermont-subsurface/index.html"
+    },
+    {
+      "slug": "vincennes-command-viewer",
+      "name": "Vincennes Command Viewer",
+      "description": "The original Nimitz Graybook canvas command viewer, with the source-linked 4DWM reconstruction on the same offline app origin.",
+      "href": "./vincennes-command-viewer/index.html"
     },
     {
       "slug": "virginia-subsurface",

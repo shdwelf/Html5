@@ -1,0 +1,54 @@
+{
+  "title": "San Gabriel Valley · Field Atlas",
+  "file": "san-gabriel-valley-field-atlas.djvu",
+  "format": "DjVu bundled multipage / IW44 color images",
+  "pageCount": 8,
+  "bytes": 2088015,
+  "sha256": "d843c1a092c7519981a22795f5dd4bf212395679bb1364adb5dec9b2b62fd674",
+  "encoder": "DjVuLibre c44 -dpi 150 -slice 100,120; djvm -c",
+  "encoderSource": "https://github.com/DjVuLibre/DjVuLibre/tree/5fb9bfc934cb153ff9babe34073d0683dcab5d9a",
+  "art": "Original, stylized SVG illustrations made for this repository; not specimen photographs or copies of a naturalist's artwork.",
+  "maps": "Two hand-authored schematic maps. Not measured terrain or navigation.",
+  "pages": [
+    {
+      "page": 1,
+      "id": "oak",
+      "title": "Under the live oaks"
+    },
+    {
+      "page": 2,
+      "id": "wash",
+      "title": "Along the sycamores"
+    },
+    {
+      "page": 3,
+      "id": "scrub",
+      "title": "The sage-scented slope"
+    },
+    {
+      "page": 4,
+      "id": "walnut",
+      "title": "Stone, sage & walnut"
+    },
+    {
+      "page": 5,
+      "id": "parrots",
+      "title": "An introduced chorus"
+    },
+    {
+      "page": 6,
+      "id": "valley-map",
+      "title": "A valley of distinct places"
+    },
+    {
+      "page": 7,
+      "id": "canyon-map",
+      "title": "Gateway to Morris Dam"
+    },
+    {
+      "page": 8,
+      "id": "bibliography",
+      "title": "Sources & how to read this atlas"
+    }
+  ]
+}

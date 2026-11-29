@@ -11,10 +11,11 @@
   <meta name="apple-mobile-web-app-title" content="GOD'S EYE" />
   <meta
     name="description"
-    content="God's Eye View — HTML5 / webxdc conversion. Live satellites, aircraft, earthquakes and simulated shipping on a vector Earth. Public feeds only, no API keys."
+    content="God's Eye View — offline vector Earth with opt-in real CelesTrak orbital catalogs, adsb.lol aircraft reports and USGS earthquakes. Optional server-side AISStream; no simulated contacts."
   />
   <title>God's Eye View · HTML5</title>
   <link rel="stylesheet" href="./css/godseye.css" />
+  <link rel="stylesheet" href="./css/godseye-network.css" />
   <link rel="icon" href="./img/godseye-icon.png" sizes="512x512" />
   <link rel="apple-touch-icon" href="./img/godseye-icon.png" sizes="512x512" />
   <script src="./webxdc.js"></script>
@@ -46,11 +47,24 @@
       <button type="button" id="btnStyles" title="Sensor style (keys 1-6)">STYLE</button>
       <button type="button" id="btnShare" title="Broadcast this view to the chat (webxdc)">SHARE</button>
       <button type="button" id="btnReset" class="hot" title="Back to full Earth">RESET GLOBE</button>
-      <a class="home" href="./index.html" title="Back to SITE-K">SITE-K</a>
+      <a class="home" href="./GODSEYE.md" title="Sources, controls and network notes">ABOUT</a>
     </div>
   </header>
 
   <aside class="dock" id="dock">
+    <section class="panel network-consent" aria-labelledby="networkHeading">
+      <div class="p-title" id="networkHeading">PUBLIC FEEDS / OPT-IN</div>
+      <p id="networkStatus" role="status">Disconnected. Vector Earth works locally. Connect to request actual CelesTrak orbital catalogs, adsb.lol aircraft reports and USGS earthquakes. No simulated contacts.</p>
+      <label for="feedMode">Transport (no startup probes)
+        <select id="feedMode">
+          <option value="relay" selected>Same-origin relay · recommended</option>
+          <option value="direct">Direct HTTPS · CORS dependent</option>
+        </select>
+      </label>
+      <button type="button" id="btnNetwork" aria-pressed="false">CONNECT PUBLIC FEEDS</button>
+      <label class="imagery-option"><input type="checkbox" id="optImagery" /> Also request remote NASA basemap imagery (optional, not live imagery)</label>
+      <small>Aircraft queries reveal the map center, not device GPS. Direct providers see your IP; a relay operator sees requests and providers see the server IP. The relay needs a running backend; CelesTrak is not browser-CORS compatible. Live AIS separately requires a server-held key. No cookies, keys or device location are sent by this page. <a href="./GODSEYE.md">Setup, limits &amp; feed checks</a> · <a href="./GODSEYE-SOURCE-REVIEW.md">Source audit</a></small>
+    </section>
     <section class="panel">
       <div class="p-title">LAYERS</div>
       <div id="layerList"></div>
@@ -89,9 +103,9 @@
   </form>
 
   <div class="credits" id="credits">
-    USGS · Celestrak · adsb.lol · Natural Earth · satellite.js · three.js — shipping lanes SIMULATED
+    USGS · CelesTrak · adsb.lol (ODbL) · optional AISStream · Natural Earth · satellite.js · three.js — no simulated contacts
   </div>
 
-  <script type="module" src="./js/godseye.js"></script>
+  <script type="module" src="./js/godseye-entry.js"></script>
 </body>
 </html>

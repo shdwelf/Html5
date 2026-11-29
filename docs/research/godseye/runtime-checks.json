@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "referenceDate": "2026-11-17",
+  "status": "completed; genuine provider access unavailable in this sandbox",
+  "deterministic": {
+    "command": "node --test tests/godseye-*.test.mjs",
+    "passed": 40,
+    "failed": 0,
+    "mode": "synthetic adapters, offline packaging/provenance, local HTTP and fake WebSocket; not live-provider proof",
+    "verificationNote": "The scoped command completed with 40 passes and zero failures. These are local deterministic results, not GitHub CI or provider availability."
+  },
+  "chromiumFixtures": {
+    "command": "node tests/sgv-atlas-browser.mjs",
+    "passed": 8,
+    "failed": 0,
+    "syntheticProviderResponses": true,
+    "includes": [
+      "screensaver with five studies and two maps",
+      "real eight-page DjVu decoding/export/local-file failure paths",
+      "authored canyon geometry, camera presets and no-WebGL map",
+      "Vincennes reconstruction",
+      "wallet-isolated Field Studio exports",
+      "102-public/105-network catalogs",
+      "GodEye relay and direct schemas, consent, missing AIS key, independent imagery abort, 15-day expiration, 320px layout and outage/no-WebGL handling"
+    ]
+  },
+  "toolRetrieval": {
+    "isAppTransport": false,
+    "mode": "separate research fetch-page service",
+    "evidence": "Provider documents listed in source-review.json were retrieved separately. Earlier tool-side GP/aircraft/USGS retrievals did not run through this app. No complete raw-feed payload was retained here, so no tool-side full-schema or UI success is inferred."
+  },
+  "unmockedRuntime": {
+    "type": "unmocked-runtime-attempt",
+    "referenceDate": "2026-11-17",
+    "runtimeWallClockUtc": "2026-11-29T09:46:22.067Z",
+    "clockNote": "Runtime/provider wall clocks are reported verbatim, not a change to the session reference date or historical as-of proof.",
+    "mocking": false,
+    "requestInterception": false,
+    "transport": "same-origin relay",
+    "ais": "Not attempted: this probe never enables AIS or uses an account key.",
+    "startupProviderRequests": [],
+    "relayResponses": [
+      {
+        "path": "/api/godseye/satellites?group=stations",
+        "status": 502,
+        "provider": null,
+        "cache": null,
+        "fetchedAt": null,
+        "sourceAt": null,
+        "error": "CelesTrak upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied."
+      },
+      {
+        "path": "/api/godseye/aircraft?lat=34.10&lon=-118.00",
+        "status": 502,
+        "provider": null,
+        "cache": null,
+        "fetchedAt": null,
+        "sourceAt": null,
+        "error": "adsb.lol upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied."
+      },
+      {
+        "path": "/api/godseye/quakes",
+        "status": 502,
+        "provider": null,
+        "cache": null,
+        "fetchedAt": null,
+        "sourceAt": null,
+        "error": "USGS upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied."
+      }
+    ],
+    "browserFailures": [
+      {
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      },
+      {
+        "url": "https://api.adsb.lol/v2/lat/34.10/lon/-118.00/dist/250",
+        "error": "net::ERR_CONNECTION_CLOSED"
+      }
+    ],
+    "isolatedDirectBrowserProbes": [
+      {
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson",
+        "error": "TypeError: Failed to fetch",
+        "bodyValidated": false
+      },
+      {
+        "url": "https://api.adsb.lol/v2/lat/34.10/lon/-118.00/dist/250",
+        "error": "TypeError: Failed to fetch",
+        "bodyValidated": false
+      }
+    ],
+    "states": {
+      "sats": {
+        "status": "UNAVAILABLE",
+        "count": "",
+        "detail": "CelesTrak · STATIONS: HTTP 502: CelesTrak upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied. · GPS: CelesTrak: HTTP 502: CelesTrak upstream connection failed (ECONNRESET). Check egress/provider avai"
+      },
+      "flights": {
+        "status": "UNAVAILABLE",
+        "count": "",
+        "detail": "adsb.lol · HTTP 502: adsb.lol upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied."
+      },
+      "mil": {
+        "status": "UNAVAILABLE",
+        "count": "",
+        "detail": "adsb.lol · adsb.lol: HTTP 502: adsb.lol upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied. Retry after 2026-11-29T09:51:36.421Z"
+      },
+      "quakes": {
+        "status": "UNAVAILABLE",
+        "count": "",
+        "detail": "USGS · HTTP 502: USGS upstream connection failed (ECONNRESET). Check egress/provider availability; no simulated data supplied."
+      },
+      "ships": {
+        "status": "OFF",
+        "count": "",
+        "detail": "AISStream · server key required; no simulated ships"
+      }
+    },
+    "uncaughtErrors": [],
+    "vectorEarthLoaded": true,
+    "disconnectClearsContacts": true,
+    "anyRelayHttp200": false,
+    "actualLiveAppSuccess": false
+  },
+  "liveAis": {
+    "status": "not attempted; no server-held key configured",
+    "verified": false
+  },
+  "vite": {
+    "importAndPluginValidated": true,
+    "previewHostHttp200": [
+      "/apps/network.html",
+      "/network-apps/godseye/index.html",
+      "/network-apps/godseye/js/godseye-feeds.js",
+      "/network-apps/godseye/vendor/satellite-v6/satellite.es.js",
+      "/network-apps/godseye/GODSEYE-SOURCE-REVIEW.md"
+    ],
+    "unknownFixedRouteJson404": true,
+    "chromiumStartupProviderRequests": 0,
+    "chromiumUncaughtErrors": 0,
+    "watcherNote": "Initial Vite run hit ENOSPC on generated Android assets. Ignoring generated build/cache/target/artifact trees fixed startup; restarted and real-browser checked.",
+    "typeScriptNoEmit": {
+      "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "passed": true,
+      "note": "A matching .d.mts declaration was added for the relay plugin; no ts-ignore/any-module suppression."
+    }
+  },
+  "evidenceReceipt": {
+    "probeSha256": "24b9d2825c7f91f067792d6c747f77552f03b33dd56a20db7a8dc2ca4d0e6d4f",
+    "browserLogSha256": "426519dffce428ee1aeddeba216d0631669f7d9bc24000a7f709804f94043c4e",
+    "largeLogsAndScreenshots": "Kept only under ignored .cache/, not bundled as third-party observations."
+  },
+  "limits": [
+    "No successful genuine provider feed in the app or relay",
+    "No live AIS authentication/coverage test",
+    "Not an Android/APK/device or messenger-host integration test",
+    "No repository-wide CI/checks claimed",
+    "Sandbox runtime clock reports 2026-11-29, unlike the 2026-11-17 reference date; it is kept verbatim and is not historical as-of proof"
+  ]
+}

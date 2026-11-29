@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "referenceDate": "2026-11-17",
+  "scope": "Local working-tree verification, not a published release, full-repository test, APK/device or messenger-host check.",
+  "editions": {
+    "actualJar": {
+      "file": "artifacts/sgv/wiki.in.a.jar",
+      "bytes": 12640728,
+      "sha256": "c9277100ca03d7d0b1efd9875114f2833f036e765dddfca50b743db881826043",
+      "sourceSnapshot": "8427c0385434e30de83f42d46c063ce0edd178eacdda6bd2c3da7f5378fd4304",
+      "kind": "new 2026 executable ACME/TJWS JAR, tested from an empty directory"
+    },
+    "classicXdc": {
+      "file": "wikiinajar.xdc",
+      "bytes": 9029456,
+      "sha256": "3f6b8ca2a2309fca684cd0641eba7f9103ba0feae320f2ad8df5f0574e416cc3",
+      "kind": "classic browser wiki/webxdc client; separately extracted and browser-tested",
+      "verified": "eight illustrated DjVu pages including both maps; local gallery/reader; canyon scene/VRML/JS hashes equal current authored model"
+    },
+    "djvu": {
+      "file": "assets/sgv/san-gabriel-valley-field-atlas.djvu",
+      "pages": 8,
+      "bytes": 2088015,
+      "sha256": "d843c1a092c7519981a22795f5dd4bf212395679bb1364adb5dec9b2b62fd674"
+    },
+    "legacy08": "separate historical patch edition, not rebuilt or validated in this pass"
+  },
+  "checks": [
+    {
+      "id": "scoped-regressions",
+      "command": "node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs",
+      "passed": 88,
+      "failed": 0,
+      "logSha256": "fd08c654b0a78875e608573dbc957c925bf2439801fb45ce64dcd196d517173f"
+    },
+    {
+      "id": "chromium-eight-groups",
+      "command": "node tests/sgv-atlas-browser.mjs",
+      "passed": 8,
+      "failed": 0,
+      "logSha256": "426519dffce428ee1aeddeba216d0631669f7d9bc24000a7f709804f94043c4e"
+    },
+    {
+      "id": "actual-jar",
+      "command": "JAVA_HOME=/path/to/jdk SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "logSha256": "0a7cda67fcea53685b0f879b746f0cb98983dcf1da5a601516838336689b6035"
+    },
+    {
+      "id": "classic-xdc",
+      "command": "node tests/sgv-wiki-xdc-browser.mjs",
+      "passed": 1,
+      "failed": 0,
+      "logSha256": "4ee8350fd9f8ec841ccca17bf17f9b09972da672e1196e66cc202a74e4702867"
+    }
+  ],
+  "countNote": "The 88 scoped regressions already include 40 GodEye deterministic tests; do not add those counts twice. The eight browser entries are groups, not the full repository browser suite.",
+  "liveFeedLimit": "GodEye genuine runtime requests were unavailable under sandbox egress; synthetic feed responses do not prove live access. See GODSEYE-SOURCE-REVIEW.md and docs/research/godseye/runtime-checks.json.",
+  "geometryLimit": "Azusa Canyon terrain, river and road are authored in arbitrary units, not survey/navigation/engineering data.",
+  "compiler": {
+    "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
+    "passed": true
+  }
+}

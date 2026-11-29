@@ -403,6 +403,46 @@ button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px s
   .pip { width: 250px; }
 }
 
+/* Survey control is independent of GNIS names and remains reachable on mobile. */
+#pipSurvey { top: 76px; left: 362px; width: 342px; z-index: 65; }
+#pipSurvey[hidden] { display: none !important; }
+#pipSurvey .pip-body { max-height: min(65vh, 640px); }
+#surveyQuery, .survey-filters select {
+  width: 100%; min-width: 0; color: var(--ink); background: #091724;
+  border: 1px solid var(--line); border-radius: 3px; padding: 5px;
+  font: inherit; font-size: 11px;
+}
+.survey-filters { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 7px 0; }
+.survey-filters label { font-size: 10px; color: var(--dim); }
+.survey-filters select { display: block; margin-top: 3px; }
+.survey-filters label:last-child { grid-column: 1 / -1; }
+.survey-legend { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; font-size: 11px; }
+.survey-ngs { color: #f5c66d; }
+.survey-usgs { color: #7fe0b0; }
+.survey-other { color: #96cfff; }
+.survey-hits { list-style: none; margin: 7px 0; padding: 0; max-height: 255px; overflow: auto; }
+.survey-hit {
+  display: block; width: 100%; text-align: left; margin: 0 0 5px;
+  padding: 6px 7px; border-left: 3px solid var(--accent);
+}
+.survey-hit span { display: block; font-size: 11px; }
+.survey-hit small { display: block; color: var(--dim); font-size: 10px; line-height: 1.4; }
+.survey-hit .survey-report-caution { color: #f6b4b8; }
+.survey-caution summary, #detailBody details summary { cursor: pointer; color: #e8cc8d; font-size: 11px; margin: 8px 0; }
+.survey-history { padding-left: 16px; font-size: 10px; line-height: 1.7; }
+.survey-excerpt { font-size: 9px; white-space: pre-wrap; overflow-wrap: anywhere; color: #bacbd6; }
+.survey-label { font-size: 9px; max-width: 210px; overflow: hidden; text-overflow: ellipsis; }
+#detailBody .kv dd { overflow-wrap: anywhere; }
+
+@media (max-width: 760px) {
+  .topbar { display: block; z-index: 75; background: rgba(4, 9, 15, 0.94); }
+  .topbar p, .actions .app-link { display: none; }
+  .topbar h1 { font-size: 12px; }
+  .actions { margin-top: 6px; gap: 4px; }
+  #pipSurvey { top: 112px; left: 10px; right: auto; width: min(342px, calc(100vw - 20px)); }
+  #pipSurvey .pip-body { max-height: 62vh; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

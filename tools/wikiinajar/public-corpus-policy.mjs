@@ -36,7 +36,15 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   "docs/research/password-managers-torrent-sources-2026-11-17.json",
 ]);
 
+// Reserved local research paths may be absent in a public checkout. Keep them
+// denied if present without requiring unrelated research files to be published.
+export const PUBLIC_CORPUS_RESERVED_SOURCES = Object.freeze([
+  "docs/glendora-unified-records-guide-2026-11-17.md",
+  "docs/greeran-wax-wallet-source-review.md",
+]);
+
 export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
+  ...PUBLIC_CORPUS_RESERVED_SOURCES,
   "docs/README.md",
   "docs/greeran-book-ideas-backlog.md",
   "docs/greeran-commencement-research-2026-10-16.md",

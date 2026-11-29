@@ -1,7 +1,7 @@
 /* SITE-K HTML5 app cache. Ghidra's WASM module is precached so the first
    visit to the lab works offline too; it is already part of the SITE-K XDC. */
 const CACHE_PREFIX = "sitek-html5-";
-const CACHE = `${CACHE_PREFIX}v47`;
+const CACHE = `${CACHE_PREFIX}v49`;
 const PRECACHE = [
   "./",
   "./index.html",
@@ -20,6 +20,30 @@ const PRECACHE = [
   "./red-october-4dwm.html",
   "./sanborn-restaurant-4dwm.html",
   "./socal-subsurface.html",
+  // SoCal's entire local graph: a fresh SITE-K install can open survey marks
+  // offline without first visiting the theater while online. DEM is optional.
+  "./css/socal-subsurface.css",
+  "./js/socal-subsurface.js",
+  "./js/socal-subsurface-data.js",
+  "./js/socal-sites-extended.js",
+  "./js/socal-gazetteer.js",
+  "./js/socal-gazetteer-data.js",
+  "./js/socal-geo.js",
+  "./js/socal-overlays.js",
+  "./js/socal-overlays-data.js",
+  "./js/socal-propagation.js",
+  "./js/socal-radio.js",
+  "./js/socal-radio-data.js",
+  "./js/socal-relief.js",
+  "./js/socal-utilities.js",
+  "./js/socal-utilities-data.js",
+  "./js/socal-orbital.js",
+  "./js/socal-survey.js",
+  "./js/socal-survey-core.js",
+  "./js/socal-survey-data.js",
+  "./js/pip-window-manager.js",
+  "./js/gpx-geocache.js",
+  // Shared Three.js / OrbitControls / fflate assets are listed below.
   "./vincennes-4dwm.html",
   "./adl.html",
   "./keyspace.html",
@@ -74,6 +98,7 @@ const PRECACHE = [
   "./css/casefiles.css",
   "./css/casefiles-4dwm.css",
   "./css/studio.css",
+  "./css/studio-field.css",
   "./css/calc.css",
   "./css/poetry-book.css",
   "./css/wm.css",
@@ -186,6 +211,10 @@ const PRECACHE = [
   "./js/studio-data.js",
   "./js/studio-fs.js",
   "./js/studio-wm.js",
+  "./js/studio-field.js",
+  "./js/studio-field-data.js",
+  "./js/sgv-collection.js",
+  "./js/sgv-illustrations.js",
   "./js/calc.js",
   "./js/calc-core.js",
   "./calc/devices.json",

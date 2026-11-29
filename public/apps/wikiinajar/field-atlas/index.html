@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#203c32">
+  <meta name="description" content="An offline illustrated San Gabriel Valley screensaver, with plants, animals, two schematic maps and an illustrated DjVu field atlas. Dick Swinney and Humboldt bibliography notes included.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>San Gabriel Valley · Field Atlas & Screensaver</title>
+  <link rel="stylesheet" href="./screensaver.css"><script type="module" src="./screensaver.js"></script>
+</head>
+<body>
+  <header class="masthead"><div class="wordmark"><span class="brand-mark" aria-hidden="true">✳</span><div><b>FIELD ATLAS</b><small>SAN GABRIEL VALLEY, CALIFORNIA</small></div></div><div class="header-note"><i></i> AN OFFLINE NATURAL HISTORY COLLECTION</div><button id="sourcesButton" class="text-button" type="button">THE SOURCES <span>↗</span></button></header>
+  <main>
+    <section class="atlas" id="atlas" aria-label="Illustrated field collection">
+      <div class="landscape">
+        <div class="art-heading"><span id="habitat">FOOTHILL WOODLAND</span><span id="light">Evening light</span></div>
+        <div id="artFrame" class="art-frame" aria-live="off"></div>
+        <div class="art-caption"><span>ORIGINAL VECTOR FIELD STUDIES</span><span>34° N / SOUTHERN CALIFORNIA</span></div>
+        <div class="playback" aria-label="Screensaver controls"><button id="previous" type="button" aria-label="Previous study">←</button><button id="play" type="button" aria-pressed="true">PAUSE</button><button id="next" type="button" aria-label="Next study">→</button><label for="interval">EVERY <select id="interval"><option value="15">15 SEC</option><option value="30" selected>30 SEC</option><option value="60">60 SEC</option></select></label><button id="fullscreen" type="button">FULLSCREEN ⤢</button></div>
+      </div>
+      <aside class="field-note">
+        <div class="note-top"><span>THE LIVING VALLEY</span><b id="counter">01 / 05</b></div>
+        <h1 id="title">Under the<br>live oaks</h1><p id="subtitle" class="subtitle"></p><div class="small-rule"></div><p id="description" class="description"></p>
+        <div id="species" class="species"></div><p id="evidence" class="evidence"></p>
+        <div class="note-bottom"><span>LOOK CLOSELY. LEAVE NO TRACE.</span><span class="sprig" aria-hidden="true">⌁</span></div>
+      </aside>
+    </section>
+    <section class="collection-nav" aria-label="Collection navigation"><div class="collection-heading"><span>THE COLLECTION</span><small>FIVE STUDIES / TWO MAPS</small></div><div id="sceneButtons" class="scene-buttons"></div><button id="mapsButton" class="map-button" type="button" aria-expanded="false" aria-controls="mapGallery">02 MAP GALLERY <span>↗</span></button></section>
+    <section class="lower-band"><p>A small portrait of a very large valley.<br><span>Locally documented species. Imagined scenes. Clearly marked evidence.</span></p><a class="download" href="./san-gabriel-valley-field-atlas.djvu" download>THE ILLUSTRATED DJVU <span>↓</span><small>STATIC PAGES + MAP GALLERY</small></a><a class="plain-link" href="./companion.html">Read the companion in HTML →</a></section>
+    <p id="motionNote" class="motion-note" role="status" aria-live="polite"></p>
+    <section id="mapGallery" class="map-gallery" aria-labelledby="mapHeading" hidden><p class="eyebrow">MAP CABINET / 02</p><h2 id="mapHeading">A sense of place.</h2><p>Original schematic maps, not measured cartography. No directions, access guarantees, parcel boundaries or terrain accuracy are implied.</p><div id="maps" class="maps"></div></section>
+    <section id="sources" class="sources" aria-labelledby="sourcesHeading" hidden><p class="eyebrow">EVIDENCE / BIBLIOGRAPHY</p><h2 id="sourcesHeading">The names behind the notes.</h2><p>Dick Swinney's Glendora work supports this local selection. Humboldt's bibliography provides regional reading leads; it is not evidence of Swinney's institutional affiliation. Historical records are not a current census. Illustrations are original and deliberately stylized.</p><div id="sourceList" class="source-list"></div><p class="source-disclaimer">External source links need a connection. The screensaver, illustrations, map gallery and DjVu download do not. No analytics, location permission, accounts, audio, screen lock or automatic display-wake request.</p></section>
+  </main>
+  <footer class="footer"><span>FIELD ATLAS / REPOSITORY EDITION 2026</span><span>Made to be kept offline.</span></footer>
+  <noscript><p class="noscript">JavaScript animates the collection. The <a href="./companion.html">HTML companion</a> and <a href="./san-gabriel-valley-field-atlas.djvu">DjVu download</a> remain available.</p></noscript>
+</body>
+</html>

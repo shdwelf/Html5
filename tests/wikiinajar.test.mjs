@@ -11,7 +11,7 @@ import path from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { buildDocs, convertMarkdown } from "../tools/wikiinajar/md2wiki.mjs";
-import { PUBLIC_CORPUS_EXCLUDED_SOURCES } from "../tools/wikiinajar/public-corpus-policy.mjs";
+import { PUBLIC_CORPUS_EXCLUDED_SOURCES, PUBLIC_CORPUS_RESERVED_SOURCES } from "../tools/wikiinajar/public-corpus-policy.mjs";
 import {
   findPrivateBackupPassageSources,
   findUnsafeCloudReferenceSources,
@@ -401,8 +401,17 @@ test("bundled documentation applies the public-corpus privacy exclusions", () =>
     ...readdirSync(root).filter((f) => f.endsWith(".md")),
     ...markdownSources(path.join(root, "docs"), "docs"),
   ]);
+  const reservedSources = new Set(PUBLIC_CORPUS_RESERVED_SOURCES);
+  assert.equal(reservedSources.size, PUBLIC_CORPUS_RESERVED_SOURCES.length, "reserved privacy paths are unique");
+  assert.equal(new Set(PUBLIC_CORPUS_EXCLUDED_SOURCES).size, PUBLIC_CORPUS_EXCLUDED_SOURCES.length, "privacy exclusions are unique");
+  for (const source of reservedSources) {
+    assert.match(source, /^docs\/[a-z0-9-]+\.md$/, "reserved entries are fixed research paths, not broad wildcards");
+    assert.ok(PUBLIC_CORPUS_EXCLUDED_SOURCES.includes(source), `${source} stays denied whether present locally or absent in a clean checkout`);
+  }
   for (const source of PUBLIC_CORPUS_EXCLUDED_SOURCES) {
-    assert.ok(allMarkdownSources.has(source), `privacy exclusion must still point at a Markdown source: ${source}`);
+    if (!reservedSources.has(source)) {
+      assert.ok(allMarkdownSources.has(source), `privacy exclusion must still point at a Markdown source: ${source}`);
+    }
   }
   const excludedFromWiki = PUBLIC_CORPUS_EXCLUDED_SOURCES.filter((source) => eligibleSources.has(source)).length;
   const expectedCount = eligibleSources.size - excludedFromWiki;

@@ -1,0 +1,59 @@
+name: SoCal survey marks review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/socal-survey-review.yml'
+      - 'socal-subsurface*'
+      - 'planet-viewer-4dwm.xdc'
+      - 'sitek.xdc'
+      - 'js/socal-*.js'
+      - 'js/gpx-geocache.js'
+      - 'js/pip-window-manager.js'
+      - 'css/socal-subsurface.css'
+      - 'docs/research/socal-survey-2026-11-17/**'
+      - 'public/apps/socal-subsurface/**'
+      - 'public/apps/socal-subsurface-inlined/**'
+      - 'scripts/build-socal-*.mjs'
+      - 'scripts/build-planet-viewer-xdc.mjs'
+      - 'tests/socal-*.mjs'
+      - 'tests/lib-browser.mjs'
+      - 'tests/webxdc-packages.test.mjs'
+      - 'sw.js'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: socal-survey-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline-survey-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked browser and build dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Require actual Chromium dependencies (no silent skip)
+        run: node --input-type=module -e "await import('puppeteer-core'); await import('@sparticuz/chromium');"
+      - name: Verify committed datum register and packaged source parity before rebuilding
+        run: node --test tests/socal-survey.test.mjs
+      - name: Check the existing SoCal archive and legacy-alias contracts
+        run: node --test --test-name-pattern='SoCal|legacy Planet' tests/webxdc-packages.test.mjs
+      - name: Rebuild all SoCal editions and require reproducibility
+        run: |
+          npm run build:socal-subsurface
+          npm run check:socal-subsurface-inlined
+          git diff --exit-code -- socal-subsurface.xdc socal-subsurface-inlined.html socal-subsurface-inlined.xdc planet-viewer-4dwm.xdc public/apps/socal-subsurface public/apps/socal-subsurface-inlined
+      - name: Exercise source, inlined and extracted Webxdc applications in offline Chromium
+        run: node --test --test-concurrency=1 tests/socal-survey-browser.test.mjs tests/socal-subsurface-browser.test.mjs
+      # These checks validate application behavior and faithful transcription,
+      # not present-day monument recovery, current control or field accuracy.

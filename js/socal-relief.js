@@ -291,9 +291,26 @@ export function makeReliefMap(canvas, { bbox, elevAt, cell = 2 }) {
     for (const p of points) {
       const [x, y] = toPx(p.lon, p.lat);
       ctx.fillStyle = p.color || "#ffffff";
+      const r = p.r || 2;
       ctx.beginPath();
-      ctx.arc(x, y, p.r || 2, 0, Math.PI * 2);
+      if (p.shape === "triangle") {
+        ctx.moveTo(x, y - r - 1);
+        ctx.lineTo(x + r, y + r);
+        ctx.lineTo(x - r, y + r);
+        ctx.closePath();
+      } else if (p.shape === "square") ctx.rect(x - r, y - r, r * 2, r * 2);
+      else ctx.arc(x, y, r, 0, Math.PI * 2);
       ctx.fill();
+      if (p.cross) {
+        ctx.strokeStyle = "#250c15";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x - r, y - r);
+        ctx.lineTo(x + r, y + r);
+        ctx.moveTo(x - r, y + r);
+        ctx.lineTo(x + r, y - r);
+        ctx.stroke();
+      }
       if (p.label) {
         ctx.fillStyle = "rgba(230,240,250,0.9)";
         ctx.font = "8px ui-monospace, monospace";

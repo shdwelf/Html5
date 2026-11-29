@@ -3,6 +3,7 @@ import { CATALOG } from "./haiku-catalog.js";
 import { COIN_MODELS, FOIL_TREATMENTS, HANKO_STYLES, PAPER_HUES, POETRY_FORMS, SAIJIKI, SEASONS, SOLVERS } from "./studio-data.js";
 import { clearGallery, deleteGalleryCard, listGallery, saveGalleryCard } from "./studio-fs.js";
 import { initStudioWm } from "./studio-wm.js";
+import { initFieldStudio } from "./studio-field.js";
 
 const DEMO_VECTOR = "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about";
 const DEMO_SEED = new Uint8Array([0x45, 0x4e, 0x53, 0x4f, 0x2d, 0x46, 0x4f, 0x52, 0x47, 0x45, 0x2d, 0x30, 0x31, 0x2e, 0x30, 0x31]);
@@ -952,6 +953,7 @@ function renderAll() {
 
 function setPanel(panelId) {
   state.panel = panelId;
+  document.querySelector(".workbench").dataset.fieldMode = String(panelId === "fieldPanel");
   document.querySelectorAll(".studio-tab").forEach((button) => {
     const active = button.dataset.panel === panelId;
     button.classList.toggle("active", active);
@@ -968,8 +970,8 @@ function setPanel(panelId) {
   if (panelId === "poetryPanel") { renderPoetryMeta(); }
 }
 
-const TAB_IDS = { forgePanel: "forgeTab", viewerPanel: "viewerTab", validatorPanel: "validatorTab", catalogPanel: "catalogTab", poetryPanel: "poetryTab", mintPanel: "mintTab" };
-const PANEL_KEYS = ["forgePanel", "poetryPanel", "viewerPanel", "validatorPanel", "catalogPanel", "mintPanel"];
+const TAB_IDS = { forgePanel: "forgeTab", viewerPanel: "viewerTab", validatorPanel: "validatorTab", catalogPanel: "catalogTab", poetryPanel: "poetryTab", mintPanel: "mintTab", fieldPanel: "fieldTab" };
+const PANEL_KEYS = ["forgePanel", "poetryPanel", "viewerPanel", "validatorPanel", "catalogPanel", "mintPanel", "fieldPanel"];
 
 document.querySelectorAll(".studio-tab").forEach((button) => {
   button.id = TAB_IDS[button.dataset.panel];
@@ -977,7 +979,7 @@ document.querySelectorAll(".studio-tab").forEach((button) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (["TEXTAREA", "INPUT", "BUTTON"].includes(event.target?.tagName)) return;
+  if (["TEXTAREA", "INPUT", "BUTTON", "SELECT", "A"].includes(event.target?.tagName)) return;
   const index = Number(event.key) - 1;
   if (index >= 0 && index < PANEL_KEYS.length) setPanel(PANEL_KEYS[index]);
   if (event.key.toLowerCase() === "f") { state.variant = (state.variant + 1) % 100; renderMetrics(); drawEnso(); }
@@ -1281,4 +1283,5 @@ bindCoinControls();
 bindPoetry();
 bindMint();
 initStudioWm();
+initFieldStudio();
 renderAll();

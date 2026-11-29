@@ -242,10 +242,10 @@ test('CI watches the archive and verifies the current source tree in both public
 
 test('the reviewed app is discoverable in public/network catalogs without relaxing the private profile', () => {
   const catalog = buildCatalog();
-  assert.equal(catalog.length, 98);
+  assert.equal(catalog.length, 102);
   const app = catalog.find((item) => item.slug === 'armstrong-madison');
   assert.ok(app); assert.equal(app.hasRemoteResources, false);
-  assert.equal(buildCatalog('network').length, 100);
+  assert.equal(buildCatalog('network').length, 105);
   assert.deepEqual(buildCatalog('private').map((item) => item.slug).sort(), ['helios-observatory', 'prime-viewer']);
   assert.match(read('public/apps/index.html'), /href="\.\/armstrong-madison\/index.html"/u);
   const browser = JSON.parse(read('public/apps/catalog.json'));

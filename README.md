@@ -311,8 +311,16 @@ over the dev server's origin rather than `file://`:
 | `/apps/cookbook/` | Crypto Cookbook — 83-section reference, framed by the Cookbook tab |
 | `/apps/cryptofountain-bbs/` | CryptoFountain BBS — P2P microblogging with erasure codes |
 
+The new [San Gabriel Valley field atlas](docs/san-gabriel-valley-field-atlas.md)
+adds a plants/animals screensaver, eight-page color-image DjVu with two maps,
+local DjVu file reader and conceptual Azusa Canyon VRML97 study. Vincennes is
+now a first-class library entry. The separate `/apps/network.html` catalog
+includes God’s Eye View (public feeds are disconnected until Connect). Art
+Studio’s **Field Studio** tab makes public field/heart art independently of
+mnemonic inputs.
+
 The complete browser catalog is generated with `npm run build:app-catalog` and
-contains the same 98 reviewed public entrypoints as the Android catalog, not
+contains the same 102 reviewed public entrypoints as the Android catalog, not
 only the highlights above. `npm run audit:app-sources` separately accounts for
 all tracked imported and maintained source entrypoints without auto-publishing private research,
 wallet candidates or unbuilt shells. See the [Android save and data-retention

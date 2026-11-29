@@ -1,0 +1,26 @@
+{
+  "recordedOn": "2026-11-17",
+  "policy": "Search hits are discovery evidence only. Every plotted coordinate/datum was checked in an official individual NGS datasheet. No-result searches are not evidence of absence. Earlier searches were retained from session context; no exact result counts are invented.",
+  "queries": [
+    {"service":"searx.space","url":"https://searx.space/","kind":"instance directory","result":"Directory fetched; not a metasearch query endpoint. Located search.utilibre.org."},
+    {"service":"baresearch.org","query":"NGS USGS survey benchmarks Glendora Azusa","url":"https://baresearch.org/search?q=NGS+USGS+survey+benchmarks+Glendora+Azusa&format=html","result":"No results returned."},
+    {"service":"baresearch.org","query":"site:ngs.noaa.gov \"GLENDORA\"","url":"https://baresearch.org/search?q=site%3Angs.noaa.gov+%22GLENDORA%22&format=html","result":"No results returned."},
+    {"service":"baresearch.org","query":"\"survey marks\" \"California\"","url":"https://baresearch.org/search?q=%22survey+marks%22+%22California%22&format=html","result":"No results returned."},
+    {"service":"libresearch.space","query":"NGS USGS survey benchmarks Southern California","url":"https://libresearch.space/search?q=NGS+USGS+survey+benchmarks+Southern+California&format=html","result":"Useful official USGS FAQ, NGS datasheets and NGS map leads. Read initial result chunks, not every page."},
+    {"service":"libresearch.space","query":"\"Glendora\" \"benchmark\" \"NGS\"","url":"https://libresearch.space/search?q=%22Glendora%22+%22benchmark%22+%22NGS%22&format=html","result":"No results returned."},
+    {"service":"libresearch.space","query":"\"USGS\" \"benchmark\" \"Glendora\"","url":"https://libresearch.space/search?q=%22USGS%22+%22benchmark%22+%22Glendora%22&format=html","result":"No results returned."},
+    {"service":"libresearch.space","query":"\"NGS\" \"USGS\" \"datum\"","url":"https://libresearch.space/search?q=%22NGS%22+%22USGS%22+%22datum%22&format=html","result":"No results returned."},
+    {"service":"utilibre.org","url":"https://utilibre.org/","kind":"tools directory","result":"Redirected to /en/; real search endpoint is search.utilibre.org."},
+    {"service":"search.utilibre.org","query":"NOAA NGS datasheet Glendora benchmark","url":"https://search.utilibre.org/search?q=NOAA+NGS+datasheet+Glendora+benchmark&format=html","result":"Functioning but noisy; NGS datasheet/radius links, no local PID verified from these results."},
+    {"service":"search.utilibre.org","query":"United States Geological Survey bench marks Bulletin 342 California","url":"https://search.utilibre.org/search?q=United+States+Geological+Survey+bench+marks+Bulletin+342+California&format=html","result":"Mostly unrelated results including United Airlines; no local marker evidence accepted."},
+    {"service":"supplementary web search","query":"Glendora survey benchmarks EW NGS Azusa Mount Wilson triangulation","result":"Mostly unrelated-state datasheets; California historical publication and candidate EV4031/EW8070 leads. Coordinates not taken from snippets."},
+    {"service":"supplementary web search","query":"\"USGS\" \"Glendora\" \"bench\" survey","result":"Regional height-modernization/context documents, not local verified control."},
+    {"service":"supplementary web search","query":"\"NGS\" \"Mount Wilson\" \"PID\"","result":"Candidate EW1864 found through a secondary reference; official datasheet subsequently fetched and checked."},
+    {"service":"supplementary web search","query":"\"USGS\" \"SAN GORGONIO\" \"PidBox\"","result":"San Jacinto DX5119 lead, not proof of a San Gorgonio marker."},
+    {"service":"supplementary web search","query":"\"USGS\" \"SAN ANTONIO\" \"NGS data sheet\"","result":"Mostly unrelated names/locations; not ingested without primary verification."},
+    {"service":"official NOAA ArcGIS service","query":"Envelope -117.95,34.12,-117.78,34.2; PID/NAME/native DEC_LAT/DEC_LON","result":"Located Azusa-area PIDs EV9030, EV3375, EV2507, EV3376, EV2745 and others; response limit exceeded, NOT treated as exhaustive."},
+    {"service":"official NOAA ArcGIS service","query":"STATE='CA' AND NAME LIKE '%GLENDORA%'","result":"Located EV2469, EV2458, EV3846, EV2767 and other candidate PIDs; all selected records individually verified. Limited response, not a total."},
+    {"service":"official NOAA ArcGIS service","query":"California names LOWE/GORGONIO/GRAYBACK/ANTONIO/TELESCOPE/WHITNEY","result":"Names can refer to distant locations; filtered against source state/county and theater. GS0799 not selected; distinct Whitney PIDs retained."},
+    {"service":"official NOAA ArcGIS service","query":"California names CUYAMACA/PALOMAR/HOT SPRINGS/SOLEDAD","result":"Located DX5064/DX4968/DC1849 and out-of-frame names. Individual sources checked; DC1849 not selected for the small sample."}
+  ]
+}

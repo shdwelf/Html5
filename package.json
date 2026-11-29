@@ -34,7 +34,9 @@
     "build:vincennes": "node scripts/build-vincennes-xdc.mjs",
     "build:red-october": "node scripts/build-red-october-xdc.mjs",
     "build:sanborn-restaurant": "node scripts/build-sanborn-restaurant-xdc.mjs",
-    "build:socal-subsurface": "node scripts/build-socal-subsurface-xdc.mjs && node scripts/build-socal-subsurface-inlined.mjs",
+    "build:socal-survey": "node scripts/build-socal-survey.mjs",
+    "check:socal-survey": "node scripts/build-socal-survey.mjs --check",
+    "build:socal-subsurface": "npm run check:socal-survey && node scripts/build-planet-viewer-xdc.mjs && node scripts/build-socal-subsurface-inlined.mjs",
     "build:socal-subsurface-inlined": "node scripts/build-socal-subsurface-inlined.mjs",
     "check:socal-subsurface-inlined": "node scripts/build-socal-subsurface-inlined.mjs --check",
     "build:ingress-intel": "node scripts/build-ingress-intel-xdc.mjs",
@@ -89,7 +91,14 @@
     "check:armstrong-madison": "node scripts/build-armstrong-madison.mjs --check",
     "test:armstrong-madison": "node --test tests/armstrong-madison.test.mjs && node tests/armstrong-madison-browser.mjs",
     "build:gateway-java": "node scripts/build-gateway-java.mjs",
-    "test:gateway-java": "GATEWAY_REQUIRE_JAVA=1 node --test tests/gateway-java.test.mjs"
+    "test:gateway-java": "GATEWAY_REQUIRE_JAVA=1 node --test tests/gateway-java.test.mjs",
+    "build:sgv": "node scripts/build-azusa-canyon.mjs && node scripts/build-sgv-atlas.mjs",
+    "build:godseye-network": "node scripts/build-godseye-network.mjs --xdc",
+    "build:sgv-delivery": "node scripts/build-sgv-delivery.mjs",
+    "test:sgv": "node --test tests/sgv-atlas.test.mjs tests/godseye-*.test.mjs && node tests/sgv-atlas-browser.mjs && node tests/sgv-wiki-xdc-browser.mjs",
+    "serve:godseye": "node scripts/build-godseye-network.mjs && node tools/serve-godseye.mjs",
+    "check:godseye-network": "node scripts/build-godseye-network.mjs --xdc --check",
+    "test:godseye": "node --test tests/godseye-*.test.mjs && node --test --test-name-pattern='GodEye' tests/sgv-atlas-browser.mjs"
   },
   "dependencies": {
     "@noble/ciphers": "^2.4.0",
@@ -104,7 +113,8 @@
     "openpgp": "6.3.3",
     "react": "19.2.6",
     "react-dom": "19.2.6",
-    "tailwind-merge": "3.4.0"
+    "tailwind-merge": "3.4.0",
+    "ws": "8.21.0"
   },
   "devDependencies": {
     "@noble/curves": "^2.4.0",
@@ -125,7 +135,9 @@
     "node-seal": "7.0.0",
     "puppeteer-core": "25.18.1",
     "qrcode": "^1.5.4",
+    "satellite.js": "6.0.2",
     "tailwindcss": "4.1.17",
+    "three": "0.170.0",
     "tiddlywiki": "5.4.1",
     "tweetnacl": "^1.0.3",
     "typescript": "5.9.3",

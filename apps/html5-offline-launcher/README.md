@@ -7,11 +7,28 @@ the Riseup × InviZible VPN scaffold and contains no VPN service or tunnel engin
 
 ## Scope and packaging
 
+**Field Atlas update:** the public collection now includes an original San Gabriel
+Valley plants/animals screensaver with an eight-page illustrated DjVu and two
+schematic maps, a local-file DjVu Reader, a conceptual Azusa Canyon / VRML97
+study, and the original Vincennes Command Viewer with its 4DWM companion.
+
+**God’s Eye View** is network-profile-only. Its full local dependency tree starts
+with public feeds and imagery disconnected. Each CelesTrak, adsb.lol or USGS
+feed requires per-session Connect permission; imagery has its own consent.
+Providers see the IP and aircraft queries use the approximate map center. No
+device GPS is requested. Satellite GP/OMM-to-SGP4 propagation is a prediction,
+not live measurement. Vessels need an optional server-held AIS key and relay;
+they are unavailable on the static APK origin, not simulated. The same-origin
+relay requires a separately running backend, while direct feeds depend on
+provider CORS. These source/staging additions do not establish a new APK or
+live-feed/device test; the two-app private profile and microphone allowlist
+remain unchanged.
+
 **Torrent Atlas** is included for local metadata tools only. Its external searches are explicit outbound links, not an embedded result service. Offline profiles may block those links; no native network, picker or origin policy is relaxed. It is not added to the two-app private profile or microphone allowlist.
 
 **[Armstrong–Madison Cipher Lab](../armstrong-madison/README.md)** preserves the supplied 18-section workbench and adds a source-checked reader and reproducible claim audit. It is not a complete verified decipherment. Working guesses are saved, loaded or shared only by explicit action; the private and microphone allowlists are unchanged.
 
-- The current builder discovers **98** HTML entrypoints, including the supplied
+- The current builder discovers **102** HTML entrypoints, including the supplied
   Armstrong–Madison workbench and its source-checked offline dossier. The staging
   command reports measured file counts and uncompressed bytes for the current
   tree rather than relying on a stale size estimate. It excludes data-only
@@ -73,8 +90,16 @@ the Riseup × InviZible VPN scaffold and contains no VPN service or tunnel engin
   No Keybase login, proof-chain verification, secret upload or new permission
   is added. Service availability/CORS and physical-device lookup are not
   established by synthetic browser tests.
-- The `network` flavor stages the same public catalog plus two extra entrypoints:
-  RadarScope (`apps/ads-b-radar-scope`) and News Globe (`apps/news-globe.html`).
+- The `network` flavor stages the same public catalog plus three extra entrypoints:
+  RadarScope (`apps/ads-b-radar-scope`), News Globe (`apps/news-globe.html`), and
+  GodEye (`public/network-apps/godseye`). GodEye starts disconnected, uses only
+  opt-in real-provider adapters (no simulated contacts), and has separate
+  imagery permission. Its recommended same-origin relay requires a separately
+  running backend; an APK/static asset origin does not provide Node routes.
+  Direct mode remains provider-CORS dependent, and live AIS requires a
+  server-held key. See [GodEye setup](../../GODSEYE.md) and the
+  [source/runtime audit](../../GODSEYE-SOURCE-REVIEW.md); no Android live-feed
+  verification is claimed.
   It displays a required startup warning that News Globe's OPML/RSS host set is
   dynamic and not fixed. News Globe accepts only HTTPS feed URLs with valid
   hostname syntax before sending them to its RSS service; this is not a trust,
@@ -135,14 +160,14 @@ cd apps/html5-offline-launcher
 On Windows, use `gradlew.bat` instead of `./gradlew`. The first wrapper run
 fetches the pinned Gradle 8.7 distribution and validates its SHA-256 before use.
 
-The **public** profile packages all 98 approved local HTML entrypoints. The
+The **public** profile packages all 102 approved local HTML entrypoints. The
 **private Android** profile is a separate, reduced build with a fixed two-app
 allowlist (Helios Observatory and Prime Viewer), a distinct application ID, and
 no audio permissions. This Android allowlist is separate from the four-app
 private browser bundle. Both profiles omit network permission.
 
-The **network Android** profile keeps the same 98 public apps and adds
-RadarScope and News Globe (100 catalog entries total), with a distinct
+The **network Android** profile keeps the same 102 public apps and adds
+RadarScope, News Globe and God’s Eye View (105 catalog entries total), with a distinct
 application ID and the only `INTERNET` permission. Build/install this APK only
 when the user wants live network access; its network warning must be accepted
 at startup. Public and private flavor behavior remains offline. All APKs are
@@ -225,8 +250,8 @@ sidecar. Before either artifact is uploaded, CI verifies the sidecar against the
 APK bytes and enforces a **100,000,000-byte per-APK limit** for Dropbox-sized
 handoffs. This is a conservative source-file gate, not a claim about the size of
 a service-generated archive. Separate artifacts avoid combining both profiles
-in one 120 MB handoff. The network package retains all 98 approved public apps
-plus RadarScope and News Globe. The private APK is never published as plaintext.
+in one 120 MB handoff. The network package retains all 102 approved public apps
+plus RadarScope, News Globe and God’s Eye View. The private APK is never published as plaintext.
 A recipient dispatch disables **all plaintext APK uploads** and encrypts each of
 the three profiles separately. To back up **all three profiles**, manually
 dispatch `.github/workflows/html5-offline-launcher-build.yml` with both:

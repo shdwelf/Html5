@@ -1,0 +1,28 @@
+{
+  "title": "Azusa Canyon · Gateway Center to Morris Dam",
+  "version": 1,
+  "classification": "CONCEPTUAL / NOT SURVEYED / NOT FOR NAVIGATION",
+  "method": "Original hand-authored lower-canyon study. River bends, SR-39 ribbon, slopes, heights, vegetation and dam geometry are interpretive. No DEM, road centerline, property boundaries or engineering drawings were used.",
+  "coordinateSystem": "Local arbitrary study units, X east, Y up, negative Z north. The north-east relationship of the endpoints is approximate; no metric accuracy is implied.",
+  "entrance": {
+    "name": "San Gabriel Canyon Gateway Center",
+    "position": [0, 0.35, 0],
+    "source": "https://www.azusaca.gov/Facilities/Facility/Details/San-Gabriel-Canyon-Gateway-Center-22",
+    "note": "The City of Azusa describes this as the canyon entrance. No measured entrance coordinate is asserted."
+  },
+  "end": {
+    "name": "Morris Dam",
+    "position": [26.4, 2.2, -16.4],
+    "source": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/morris-dam",
+    "referenceCoordinate": { "latitude": 34.1740833, "longitude": -117.8803889 },
+    "note": "ASCE gives 34°10′26.7″N, 117°52′49.4″W and completion in May 1934. This geographic anchor does not georeference the model's invented terrain."
+  },
+  "riverControlPoints": [[0, 0.35, 0], [2.2, 0.5, -3.1], [6.6, 0.7, -4.5], [9.5, 0.9, -7.8], [14.4, 1.2, -7.3], [17, 1.5, -10.9], [22.4, 1.8, -12.8], [26.4, 2.2, -16.4]],
+  "sources": [
+    { "title": "City of Azusa · Gateway Center", "url": "https://www.azusaca.gov/Facilities/Facility/Details/San-Gabriel-Canyon-Gateway-Center-22", "supports": "Entrance identity and interpretive-garden purpose, not terrain geometry." },
+    { "title": "ASCE · Morris Dam", "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/morris-dam", "supports": "Dam location and 1932–1934 construction chronology." },
+    { "title": "Library of Congress · HAER CA-169", "url": "https://www.loc.gov/item/ca2094/", "supports": "Variable Angle Launcher Complex / Morris Dam Test Facility history. The facility is not reconstructed in this model." },
+    { "title": "NASA JPL · Morris Dam Test Facility, 1943", "url": "https://www.jpl.nasa.gov/blog/2015/12/morris-dam-test-facility-1943/", "supports": "Historical underwater motor tests. Not current access or a depiction of current infrastructure." }
+  ],
+  "accessWarning": "A virtual study, not a route recommendation. No access across the dam or reservoir is implied. Check the relevant agencies for closures and permissions; never use this model for driving, hiking, dam operations or flood decisions."
+}

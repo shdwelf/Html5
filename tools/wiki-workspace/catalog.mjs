@@ -16,6 +16,7 @@ export function exclusionReason(name) {
   if (segments.some(p => /^(\.env(?:\..*)?|\.netrc|\.npmrc|\.git-credentials|id_rsa|id_ed25519)$/i.test(p))) return 'credential filename';
   if (/\.(haikuvault|pem|key|p12|pfx)$/i.test(name)) return 'private vault or key material';
   if (/^(google_drive|extracted_sg7|sync-outgoing)\//.test(name)) return 'private import/export area';
+  if (/^artifacts\/sgv\/.*\.jar$/i.test(name)) return 'generated field-atlas delivery JAR; rebuild from sources';
   return null;
 }
 
@@ -25,7 +26,7 @@ export function mimeFor(name) {
     '.html':'text/html', '.css':'text/css', '.json':'application/json', '.xml':'application/xml',
     '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.gif':'image/gif',
     '.webp':'image/webp', '.bmp':'image/bmp', '.avif':'image/avif', '.djvu':'image/vnd.djvu',
-    '.djv':'image/vnd.djvu', '.wasm':'application/wasm', '.xdc':'application/octet-stream', '.jar':'application/java-archive'}[path.extname(name).toLowerCase()]) || 'application/octet-stream';
+    '.djv':'image/vnd.djvu', '.svg':'image/svg+xml', '.wrl':'model/vrml', '.wasm':'application/wasm', '.xdc':'application/octet-stream', '.jar':'application/java-archive'}[path.extname(name).toLowerCase()]) || 'application/octet-stream';
 }
 
 export function decodeText(bytes) {

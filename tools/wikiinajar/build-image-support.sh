@@ -92,6 +92,10 @@ cp "$SCRIPT_DIR/test/fixtures/boy.djvu" \
   "$APP_ROOT/public/docs/image/djvu-smoke.djvu"
 cp "$SCRIPT_DIR/test/fixtures/ATTRIBUTION.md" \
   "$APP_ROOT/public/docs/image/ATTRIBUTION.txt"
+# Static illustrated atlas (eight real image pages, including both maps).
+cp "$REPO_ROOT/assets/sgv/san-gabriel-valley-field-atlas.djvu" \
+  "$APP_ROOT/public/docs/image/san-gabriel-valley-field-atlas.djvu"
+cp "$REPO_ROOT/assets/sgv/atlas-manifest.json" "$APP_ROOT/public/docs/image/atlas-manifest.json"
 cp "$SCRIPT_DIR/INSTALLATION-README.txt" "$APP_ROOT/README-image-support.txt"
 
 MAIN_PAGE="$APP_ROOT/public/docs/wiki/Main Page.wiki"
@@ -113,6 +117,9 @@ manifest = json.load(open(sys.argv[1], encoding="utf-8"))
 for entry in manifest["pages"]:
     print(f'* [[{entry["page"]}]] — {entry["source"]} ({entry["date"]})')
 PYJSON
+fi
+if ! grep -Fq '[[San Gabriel Valley Field Atlas]]' "$MAIN_PAGE"; then
+  printf '\n* Illustrated plants, animals and maps: [[San Gabriel Valley Field Atlas]]\n' >> "$MAIN_PAGE"
 fi
 node "$SCRIPT_DIR/patch-public.mjs" "$APP_ROOT"
 

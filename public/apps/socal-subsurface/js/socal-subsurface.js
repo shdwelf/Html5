@@ -44,6 +44,9 @@ import { ORBITAL_SOURCE_URLS, SATELLITES, SAT_BY_ID, formatHours, nextWindows, t
 import { buildOverlays } from "./socal-overlays.js";
 import { FIRE_SOURCE_URLS } from "./socal-overlays-data.js";
 import { OFF_FRAME } from "./socal-sites-extended.js";
+import { SURVEY_META, SURVEY_MARKS } from "./socal-survey-data.js";
+import { SURVEY_AGENCIES, SURVEY_DISPLAY_WARNING, filterSurveyMarks, makeSurveyRecord, surveyDetailRows, surveyPositionLabel, surveyRegisterExport } from "./socal-survey-core.js";
+import { buildSurveyMarkers } from "./socal-survey.js";
 import { GAZ_META, GAZ_ROWS } from "./socal-gazetteer-data.js";
 import {
   MAX_GPX_FILE_BYTES,
@@ -536,7 +539,12 @@ groups.longlines.add(utilities.groups.longlines);
 world.add(utilities.groups.orbital);
 PICKABLE.push(...utilities.pickables);
 
+const survey = buildSurveyMarkers(SURVEY_MARKS);
+world.add(survey.root);
+PICKABLE.push(...survey.pickables);
+
 const OVERLAY_DEFS = [
+  { id: "survey", name: "Survey marks · NGS / USGS / county sample", color: "#f5c66d", on: true, group: () => survey.root },
   { id: "fires", name: "Fire perimeters (WIFIRE / FRAP lineage)", color: "#ea580c", on: true, group: () => overlays.groups.fires },
   { id: "radioCoverage", name: "Radio service contours", color: "#f0abfc", on: true, group: () => radio.groups.coverage },
   { id: "radioWavefront", name: "Propagation wavefront", color: "#c4b5fd", on: true, group: () => radio.groups.wavefront },
@@ -555,6 +563,16 @@ for (const def of OVERLAY_DEFS) {
 
 const labelHost = $("labels");
 const labelEls = new Map();
+const surveyLabelEls = new Map();
+for (const mark of SURVEY_MARKS) {
+  const el = document.createElement("div");
+  el.className = "lbl survey-label";
+  el.textContent = `${mark.pid} · ${mark.name}`;
+  el.style.color = SURVEY_AGENCIES[mark.agencyFamily].color;
+  el.style.display = "none";
+  labelHost.append(el);
+  surveyLabelEls.set(mark.pid, el);
+}
 for (const { node } of nodeMeshes) {
   if (node.kind === "gazetteer" && node.labelPriority !== 1) continue;
   const el = document.createElement("div");
@@ -622,6 +640,7 @@ for (const l of LAYERS) {
 
 /* ---------------------------------------------------------- overlay panel */
 
+const overlayInputs = new Map();
 const overlayHost = $("overlayList");
 if (overlayHost) {
   for (const def of OVERLAY_DEFS) {
@@ -630,10 +649,14 @@ if (overlayHost) {
     const cb = document.createElement("input");
     cb.type = "checkbox";
     cb.checked = def.on;
+    cb.id = `overlay-${def.id}`;
+    overlayInputs.set(def.id, cb);
     cb.addEventListener("change", () => {
       const g = def.group();
       if (g) g.visible = cb.checked;
+      if (def.id === "survey") renderSurveyPanel();
       refreshCounts();
+      drawRelief();
     });
     const sw = document.createElement("span");
     sw.className = "swatch";
@@ -898,12 +921,18 @@ function drawRelief() {
   const [lon, lat] = lonLatFromXZ(controls.target.x, controls.target.z);
   relief.draw({
     coast: COAST,
-    points: RADIO_SITES.map((s) => ({
-      lon: s.lon,
-      lat: s.lat,
-      color: EMITTERS.some((e) => e.site === s.id && e.band === "am") ? BANDS.am.color : "#fda4af",
-      r: 2,
-    })),
+    points: [
+      ...RADIO_SITES.map((s) => ({
+        lon: s.lon,
+        lat: s.lat,
+        color: EMITTERS.some((e) => e.site === s.id && e.band === "am") ? BANDS.am.color : "#fda4af",
+        r: 2,
+      })),
+      ...survey.visibleMarks.map((mark) => ({
+        lon: mark.lon, lat: mark.lat, color: SURVEY_AGENCIES[mark.agencyFamily].color,
+        shape: SURVEY_AGENCIES[mark.agencyFamily].shape, r: 3, cross: mark.condition !== "GOOD",
+      })),
+    ],
     rings: reliefRings(),
     cursor: { lon, lat },
   });
@@ -1425,13 +1454,14 @@ function renderDetail(record) {
   h.textContent = record.name;
   const tier = document.createElement("span");
   tier.className = `tier ${record.tier}`;
-  tier.textContent = record.tier.toUpperCase();
+  tier.textContent = record.survey ? "OFFICIAL RECORD · NOT FIELD VERIFIED" : record.tier.toUpperCase();
 
   const dl = document.createElement("dl");
   dl.className = "kv";
-  const layer = LAYERS.find((l) => l.id === record.layer);
+  const layer = LAYERS.find((l) => l.id === record.layer) || OVERLAY_DEFS.find((l) => l.id === record.layer);
   const rows = [["layer", layer ? layer.name : record.layer]];
-  if (record.lon !== undefined) rows.push(["position", `${record.lat.toFixed(3)}°N ${Math.abs(record.lon).toFixed(3)}°W`]);
+  if (record.survey) rows.push(...surveyDetailRows(record.survey));
+  else if (record.lon !== undefined) rows.push(["position", `${record.lat.toFixed(3)}°N ${Math.abs(record.lon).toFixed(3)}°W`]);
   if (record.featureClass) rows.push(["GNIS class", record.featureClass]);
   if (record.county) rows.push(["county", record.county]);
   if (record.gnisId) rows.push(["GNIS feature ID", String(record.gnisId)]);
@@ -1487,7 +1517,14 @@ function renderDetail(record) {
   src.className = "srcs";
   for (const s of record.sources || []) {
     const li = document.createElement("li");
-    li.textContent = s;
+    if (s && typeof s === "object" && /^https:\/\//i.test(s.url || "")) {
+      const a = document.createElement("a");
+      a.href = s.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = s.label || s.url;
+      li.append(a);
+    } else li.textContent = typeof s === "string" ? s : s?.label || "Source unavailable";
     src.append(li);
   }
 
@@ -1499,6 +1536,27 @@ function renderDetail(record) {
     sh.style.margin = "8px 0 0";
     sh.textContent = "sources";
     detailBody.append(sh, src);
+  }
+  if (record.survey) {
+    const history = document.createElement("details");
+    const summary = document.createElement("summary");
+    summary.textContent = "Offline monument / recovery history";
+    const list = document.createElement("ol");
+    list.className = "survey-history";
+    for (const event of record.survey.history) {
+      const li = document.createElement("li");
+      li.textContent = `${event.date ?? "Date unknown"} · ${event.condition} · ${event.by}`;
+      list.append(li);
+    }
+    history.append(summary, list);
+    const evidence = document.createElement("details");
+    const evidenceTitle = document.createElement("summary");
+    evidenceTitle.textContent = "Offline source excerpt (selected NGS lines)";
+    const pre = document.createElement("pre");
+    pre.className = "survey-excerpt";
+    pre.textContent = record.survey.sourceExcerpt;
+    evidence.append(evidenceTitle, pre);
+    detailBody.append(history, evidence);
   }
 }
 
@@ -1537,8 +1595,121 @@ function select(obj, recordOverride = null) {
   setStatus(`selected · ${rec.name}`);
   broadcast(rec);
   const pip = $("pipDetail");
-  if (pip) pip.classList.remove("min");
+  if (pip) {
+    pip.classList.remove("min");
+    if (rec.survey) {
+      detailBody.scrollTop = 0;
+      // On a narrow screen the register and dossier occupy the same space.
+      // Show the selected record above the older radio/layer windows; the
+      // toolbar reopens the register without losing its filters.
+      if (matchMedia("(max-width: 760px)").matches) {
+        setSurveyPanelOpen(false);
+        pip.style.zIndex = "66";
+      }
+    }
+  }
 }
+
+/* ---------------------------------------------------- survey register */
+
+const surveyState = { query: "", agency: "all", position: "all", condition: "all" };
+const surveyControls = { query: $("surveyQuery"), agency: $("surveyAgency"), position: $("surveyPosition"), condition: $("surveyCondition") };
+const surveyHits = $("surveyHits");
+
+function renderSurveyPanel() {
+  const matches = filterSurveyMarks(SURVEY_MARKS, surveyState);
+  survey.setFiltered(new Set(matches.map((mark) => mark.pid)));
+  if ($("surveyEnabled")) $("surveyEnabled").checked = survey.root.visible;
+  if (overlayInputs.get("survey")) overlayInputs.get("survey").checked = survey.root.visible;
+  if ($("surveyCounts")) $("surveyCounts").textContent = `${survey.visibleMarks.length} plotted · ${matches.length} matching / ${SURVEY_META.count} sampled · not exhaustive`;
+  if (surveyHits) {
+    surveyHits.replaceChildren();
+    for (const mark of matches) {
+      const li = document.createElement("li");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "survey-hit";
+      b.dataset.surveyPid = mark.pid;
+      b.style.borderLeftColor = SURVEY_AGENCIES[mark.agencyFamily].color;
+      const name = document.createElement("span");
+      name.textContent = `${mark.pid} · ${mark.name}`;
+      const quality = document.createElement("small");
+      quality.textContent = `${SURVEY_AGENCIES[mark.agencyFamily].short} · ${surveyPositionLabel(mark)}`;
+      const report = document.createElement("small");
+      report.className = mark.condition === "GOOD" ? "" : "survey-report-caution";
+      report.textContent = mark.lastRecovery ? `${mark.lastRecovery.date} · reported ${mark.condition}` : "No dated recovery · condition unknown";
+      b.append(name, quality, report);
+      b.addEventListener("click", () => flyToRecord(makeSurveyRecord(mark)));
+      li.append(b);
+      surveyHits.append(li);
+    }
+    if (!matches.length) {
+      const li = document.createElement("li");
+      li.className = "hint";
+      li.textContent = "No match in this small offline sample. This does not establish that an area has no survey marks.";
+      surveyHits.append(li);
+    }
+  }
+  refreshCounts();
+}
+
+function clearSurveyFilters() {
+  Object.assign(surveyState, { query: "", agency: "all", position: "all", condition: "all" });
+  for (const [key, el] of Object.entries(surveyControls)) if (el) el.value = surveyState[key];
+}
+
+function setSurveyEnabled(on) {
+  survey.root.visible = on;
+  renderSurveyPanel();
+  drawRelief();
+}
+
+for (const [key, el] of Object.entries(surveyControls)) {
+  el?.addEventListener(key === "query" ? "input" : "change", () => {
+    surveyState[key] = el.value;
+    renderSurveyPanel();
+    drawRelief();
+  });
+}
+$("surveyEnabled")?.addEventListener("change", (e) => setSurveyEnabled(e.target.checked));
+$("surveyReset")?.addEventListener("click", () => {
+  clearSurveyFilters();
+  renderSurveyPanel();
+  drawRelief();
+});
+$("surveyStart")?.addEventListener("click", () => flyToRecord(makeSurveyRecord(SURVEY_MARKS.find((mark) => mark.pid === "EV3846"))));
+$("surveyExport")?.addEventListener("click", () => {
+  const records = filterSurveyMarks(SURVEY_MARKS, surveyState);
+  const bytes = JSON.stringify(surveyRegisterExport(records, { ...SURVEY_META, exportCount: records.length, filters: { ...surveyState } }), null, 2);
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "socal-survey-register.json";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  setStatus(`exported · ${records.length} datum-qualified survey records`);
+});
+if ($("surveyDisplayWarning")) $("surveyDisplayWarning").textContent = SURVEY_DISPLAY_WARNING;
+if ($("surveySnapshot")) $("surveySnapshot").textContent = `Excerpt snapshot recorded ${SURVEY_META.recordedOn}. ${SURVEY_META.sourceTimestampNote}`;
+function setSurveyPanelOpen(open) {
+  const pip = $("pipSurvey");
+  if (!pip) return;
+  pip.hidden = !open;
+  if (open) {
+    pip.classList.remove("min");
+    const minimize = pip.querySelector("[data-min]");
+    if (minimize) {
+      minimize.textContent = "−";
+      minimize.setAttribute("aria-expanded", "true");
+      minimize.setAttribute("aria-label", "Minimize window");
+    }
+    if ($("pipDetail")) $("pipDetail").style.zIndex = "";
+  }
+  $("btnSurvey")?.setAttribute("aria-pressed", String(open));
+}
+$("btnSurvey")?.addEventListener("click", () => setSurveyPanelOpen(Boolean($("pipSurvey")?.hidden)));
+if (matchMedia("(max-width: 760px)").matches) setSurveyPanelOpen(false);
+renderSurveyPanel();
 
 /* ---------------------------------------------------- gazetteer search */
 
@@ -1546,6 +1717,10 @@ const searchInput = $("searchBox");
 const searchResults = $("searchResults");
 const foldSearch = (value) => value.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
 const searchIndex = [
+  ...SURVEY_MARKS.map((mark) => ({
+    record: makeSurveyRecord(mark), label: `${mark.name} · ${mark.pid}`,
+    meta: `survey mark · ${SURVEY_AGENCIES[mark.agencyFamily].short} · ${mark.locality} · ${mark.stamping || ""}`,
+  })),
   ...NODES.map((record) => ({
     record,
     label: record.name,
@@ -1593,6 +1768,10 @@ const searchIndex = [
 ].map((item) => ({ ...item, key: foldSearch(`${item.label} ${item.meta}`) }));
 
 function revealLayer(layerId) {
+  if (layerId === "survey") {
+    setSurveyEnabled(true);
+    return;
+  }
   if (!groups[layerId]) return;
   groups[layerId].visible = true;
   layerState.set(layerId, true);
@@ -1602,6 +1781,9 @@ function revealLayer(layerId) {
 }
 
 function flyToRecord(record) {
+  if (record.survey && !filterSurveyMarks(SURVEY_MARKS, surveyState).some((mark) => mark.pid === record.survey.pid)) {
+    clearSurveyFilters();
+  }
   let lon = record.lon;
   let lat = record.lat;
   if (record.path?.length) {
@@ -1618,8 +1800,9 @@ function flyToRecord(record) {
 
   const nodeHit = nodeMeshes.find((entry) => entry.node === record)?.head;
   const corridorHit = corridorMeshes.find((entry) => entry.item === record)?.mesh;
+  const surveyHit = record.survey ? survey.byPid.get(record.survey.pid)?.head : null;
   if (record.source?.type === "GPX") select(null, record);
-  else select(nodeHit || corridorHit || null);
+  else select(surveyHit || nodeHit || corridorHit || null);
   if (record.emitterId) {
     if (radioSelect) radioSelect.value = record.emitterId;
     showCoverageFor(record.emitterId);
@@ -1663,7 +1846,7 @@ function runSearch() {
   if (!hits.length) {
     const empty = document.createElement("p");
     empty.className = "hint";
-    empty.textContent = "No match in the embedded GNIS register, local GPX imports or theater features.";
+    empty.textContent = "No match in the survey sample, GNIS register, local GPX imports or theater features.";
     searchResults.append(empty);
   }
 }
@@ -1898,6 +2081,7 @@ function rebuildDepths() {
   }
   subGrid.position.y = depthY(-3000);
   overlays.rebuild();
+  survey.rebuild();
   radio.rebuild();
   utilities.rebuild();
   if (orbitalState.current) showOrbitalFor(orbitalState.current);
@@ -1982,6 +2166,19 @@ function updateLabels() {
     el.style.left = `${((v3.x + 1) / 2) * w}px`;
     el.style.top = `${((1 - v3.y) / 2) * h - 16}px`;
     el.style.opacity = String(Math.max(0.25, 1 - dist / 130));
+  }
+
+  for (const [pid, { head }] of survey.byPid) {
+    const el = surveyLabelEls.get(pid);
+    el.style.display = "none";
+    if (!isVisible(head)) continue;
+    head.getWorldPosition(v3);
+    const dist = camera.position.distanceTo(v3);
+    v3.project(camera);
+    if (dist > 16 || v3.z >= 1 || Math.abs(v3.x) > 1.05 || Math.abs(v3.y) > 1.05) continue;
+    el.style.display = "";
+    el.style.left = `${((v3.x + 1) / 2) * w}px`;
+    el.style.top = `${((1 - v3.y) / 2) * h - 16}px`;
   }
 
   // Gazetteer register: label the few pins that matter (close, or last search).
