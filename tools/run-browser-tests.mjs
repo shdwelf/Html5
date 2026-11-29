@@ -17,6 +17,8 @@ try {
     ["tests/openpgp-message-browser.mjs"],
     ["tests/torrent-atlas-browser.mjs"],
     ["tests/armstrong-madison-browser.mjs"],
+    ["tests/sgv-atlas-browser.mjs"],
+    ["tests/sgv-wiki-xdc-browser.mjs"],
     ["--test", "tests/radar-scope-browser.mjs"],
     ["--test", "tests/vpn-analysis-tools-browser.mjs"],
     ["tests/openpgp-keybase-browser.mjs"],

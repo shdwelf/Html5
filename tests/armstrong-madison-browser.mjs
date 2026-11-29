@@ -16,6 +16,7 @@ const appPath = '/public/apps/armstrong-madison/';
 const storageName = 'armstrong-madison.review.key.v1';
 const expectedAudit = JSON.parse(await readFile(join(ROOT, 'docs/research/armstrong-madison-1808/audit.json'), 'utf8'));
 const notices = await readFile(join(ROOT, 'apps/armstrong-madison/THIRD_PARTY_NOTICES.txt'), 'utf8');
+const catalogCount = JSON.parse(await readFile(join(ROOT, 'public/apps/catalog.json'), 'utf8')).apps.length;
 const githubLicense = await readFile(join(ROOT, 'docs/research/armstrong-madison-1808/github-MIT-LICENSE.txt'), 'utf8');
 const text = (page, selector) => page.$eval(selector, (node) => node.textContent);
 const set = (page, selector, value, event = 'input') => page.$eval(selector, (node, next, name) => {
@@ -97,7 +98,7 @@ async function boot({ path = appPath + 'index.html', native, webxdc, offline = f
   }, native, webxdc);
   if (offline) await page.setOfflineMode(true);
   await page.goto(path.startsWith('file:') ? path : origin + path, { waitUntil: 'networkidle0' });
-  if (catalog) await page.waitForFunction(() => document.getElementById('app-count')?.textContent === '98 of 98 approved apps');
+  if (catalog) await page.waitForFunction(count => document.getElementById('app-count')?.textContent === `${count} of ${count} approved apps`, {}, catalogCount);
   else await ready(page, standalone);
   return {
     page, external, errors, requests,
@@ -148,7 +149,7 @@ try {
       const ui = await boot({ path: '/public/apps/index.html', catalog: true }), { page } = ui;
       try {
         await set(page, '#app-search', 'Armstrong');
-        assert.match(await text(page, '#app-count'), /1 of 98/u);
+        assert.equal(await text(page, '#app-count'), `1 of ${catalogCount} approved apps`);
         assert.equal(await page.$$eval('#app-list a', (nodes) => nodes.length), 1);
         await Promise.all([page.waitForNavigation({ waitUntil: 'networkidle0' }), page.click('#app-list a')]);
         await ready(page);

@@ -79,6 +79,20 @@ node tools/wiki-workspace/build.mjs --fixture
 node tools/wiki-workspace/build.mjs --no-java
 ```
 
+### Focused San Gabriel Valley edition
+
+`node tools/wiki-workspace/build.mjs --field-atlas` compiles real executable
+JARs under `dist/wiki-field-atlas/` from a fixed, public field-art source list.
+It cannot be combined with `--repo` or `--fixture`. This smaller edition is
+**not** a full repository backup. The required main deliverable is retained at
+`artifacts/sgv/wiki.in.a.jar`; all other generated editions remain in `dist/`.
+The classic wiki includes the eight-page illustrated DjVu (five studies, two
+schematic maps, bibliography), animated screensaver, worker-based local-file
+reader and conceptual Azusa Canyon / VRML97 preview. All runtime dependencies
+are inside the JAR. No GPS, external feed, account or cloud API is needed.
+See [field-atlas notes](../../docs/san-gabriel-valley-field-atlas.md) for evidence
+limits and the explicit distinction from the historical 0.8 patch.
+
 ### Kiwix ZIM edition
 
 `make-zim.py` compiles the wikiinajar documentation corpus

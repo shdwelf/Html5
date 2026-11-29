@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML5 Network Library · Explicit Live Services</title>
+<style>
+  :root{--bg:#0b0b0e;--panel:#17171c;--line:#2b2b33;--fg:#e6e6ea;--muted:#8a8a95;--accent:#5ce4a0;--accent2:#c39df3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:32px 20px}
+  .wrap{max-width:860px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:22px}
+  .sub{color:var(--muted);font-size:13px;margin-bottom:8px}
+  .ctx{display:inline-block;font-size:12px;padding:4px 10px;border-radius:99px;margin-bottom:24px}
+  .ok{background:rgba(92,228,160,.12);color:var(--accent);border:1px solid rgba(92,228,160,.35)}
+  .bad{background:rgba(255,107,107,.12);color:#ff6b6b;border:1px solid rgba(255,107,107,.35)}
+  .card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;text-decoration:none;color:inherit;transition:.15s}
+  .card:hover{border-color:var(--accent2);transform:translateY(-1px)}
+  .card h2{margin:0 0 4px;font-size:16px;color:var(--accent2)}
+  .card p{margin:0;color:var(--muted);font-size:13px}
+  .tag{display:inline-block;font-size:11px;color:var(--accent);border:1px solid rgba(92,228,160,.3);border-radius:99px;padding:1px 8px;margin-top:8px}
+  .search{display:block;width:100%;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);padding:12px;margin:6px 0 12px;font:inherit}
+  label{font-weight:600} .notice{font-size:13px;color:var(--muted);margin:0 0 20px}
+  footer{color:var(--muted);font-size:12px;margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+  code{background:#000;padding:1px 5px;border-radius:4px;font-size:12px}
+</style>
+</head>
+<body data-catalog-profile="network">
+<div class="wrap">
+  <h1>HTML5 Network Library</h1>
+  <p class="sub">The public collection plus three network-only viewers. Live services may disclose request details to third parties; choosing this page does not enable GodEye feeds.</p>
+  <div id="ctx" class="ctx"></div>
+  <p class="notice"><a href="./index.html" style="color:var(--accent)">Return to the public offline catalog →</a> · The Android private profile is unchanged.</p>
+
+  <label for="app-search">Find an app</label>
+  <input id="app-search" class="search" type="search" placeholder="Search all apps — Torrent Atlas, OpenPGP, Sanctuary, AURA…" autocomplete="off">
+  <p id="app-count" role="status" aria-live="polite">Loading the complete catalog. Direct links are available below.</p>
+  <p class="notice">Browser apps share this site's origin; Android isolates each packaged app. Export and verify research backups before clearing data or uninstalling. Private archives and unbuilt imports are not silently published in this catalog.</p>
+  <div id="app-list">
+  <a class="card" href="../network-apps/godseye/index.html"><h2>God’s Eye View · Public Feeds</h2><p>Offline vector Earth, separately opt-in satellite TLEs, aircraft, USGS earthquakes and remote imagery. Shipping is always simulated.</p><span class="tag">no requests until Connect · no device GPS · provider availability not verified</span></a>
+  <a class="card" href="../network-apps/ads-b-radar-scope/index.html"><h2>ADS-B Radar Scope</h2><p>Live aircraft viewer with its existing third-party dependencies and proxy fallbacks.</p></a>
+  <a class="card" href="../network-apps/news-globe/index.html"><h2>News Globe · Live RSS</h2><p>Dynamic HTTPS OPML/RSS feeds, external geocoding and RSS services. Third parties can observe requests.</p></a>
+  <a class="card" href="./sgv-screensaver/index.html"><h2>San Gabriel Valley · Field Atlas</h2><p>Plants and animals screensaver, eight-page illustrated DjVu, source notes and a two-map gallery.</p><span class="tag">offline art · static DjVu companion · schematic maps</span></a>
+  <a class="card" href="./djvu-reader/index.html"><h2>DjVu Reader</h2><p>Open your own local scans or the new illustrated field atlas. Local worker, zoom, page navigation and PNG export.</p></a>
+  <a class="card" href="./azusa-canyon/index.html"><h2>Azusa Canyon · Gateway to Morris Dam</h2><p>Conceptual WebGL study and genuine VRML97 download. Authored terrain, not surveyed GIS or directions.</p></a>
+  <a class="card" href="./vincennes-command-viewer/index.html"><h2>Vincennes Command Viewer</h2><p>The original command plot and the source-linked 4DWM reconstruction, now both in the library.</p></a>
+  <a class="card" href="./armstrong-madison/index.html"><h2>Armstrong–Madison Cipher · Source Review</h2><p>Your original workbench, verified primary-source dossier and a reproducible audit of the disputed AFIO key. No complete decipherment claimed.</p><span class="tag">offline XDC · evidence levels · explicit working-key saves/sharing</span></a>
+  <a class="card" href="./torrent-atlas/index.html"><h2>Torrent Atlas</h2><p>Local magnet/torrent inspection, bounded v1 creation and a sourced search directory. Explicit outbound links; no swarm connections.</p><span class="tag">offline metadata tools · qualified password-manager research</span></a>
+  <a class="card" href="./openpgp-workbench/index.html">
+    <h2>OpenPGP Workbench</h2>
+    <p>Local message encryption, protected key exports and opt-in PUBLIC certificate remembering. No automatic secret persistence.</p>
+    <span class="tag">explicit local saves · compare full fingerprints</span>
+  </a>
+  <a class="card" href="./sound-sanctuary/index.html">
+    <h2>Sound Sanctuary</h2><p>Complete Noise Canceling Sanctuary snapshot. Experimental browser audio, not hearing protection.</p>
+  </a>
+  <a class="card" href="./aura-sound-studio/index.html">
+    <h2>AURA Sound Studio</h2><p>Complete local audio lab, including its alternate saved-settings snapshot. Remote fonts and analytics removed.</p>
+  </a>
+  <a class="card" href="./wikiinajar/">
+    <h2>Wiki in a Jar · Personal Wiki &amp; PIM</h2>
+    <p>The 2008 USB-stick wiki (wikiinajar 0.8) as an offline webxdc: .wiki pages, img/djvu embeds with the WASM DjVu reader, vCard contacts, and chat sync.</p>
+    <span class="tag">🫙 offline wiki · DjVu reader · webxdc sync</span>
+  </a>
+
+  <a class="card" href="./cia-museum/">
+    <h2>CIA Museum · Interactive VRML Campus</h2>
+    <p>Explore a conceptual Headquarters landscape, eight campus landmarks, all eleven official online museum exhibits, and three disambiguated field-site studies through local VRML97 models.</p>
+    <span class="tag">🏛 Dual WebGL viewers · 23 VRML models · guided tour</span>
+  </a>
+
+  <a class="card" href="./sanborn-codex/">
+    <h2>Sanborn Codex · The Encrypted Art of Jim Sanborn</h2>
+    <p>30 interactive Jim Sanborn exhibits — Kryptos, Antipodes, Cyrillic Projector, Critical Assembly, Lux, and cryptographic decipherment suites.</p>
+    <span class="tag">🏛 30 Jim Sanborn exhibits · 3D VRML / WebGL</span>
+  </a>
+
+  <a class="card" href="./kryptos-vrml/">
+    <h2>Kryptos VRML · CIA Cryptographic Experience</h2>
+    <p>11 Sanborn sculptures & CIA Langley grounds in interactive 3D VRML, cipher simulator, and Elonka Dunin research.</p>
+    <span class="tag">🌐 WebGL VRML · 11 sculptures · K1–K4 cipher lab</span>
+  </a>
+
+  <a class="card" href="./anc-studio/">
+    <h2>ANC Studio Ultra</h2>
+    <p>Active noise control lab — adaptive multi-band FxLMS over AudioWorklet.</p>
+    <span class="tag">microphone works here — secure context</span>
+  </a>
+
+  <a class="card" href="./cyberchef/">
+    <h2>CyberChef — Renovated Kitchen</h2>
+    <p>Local recipe kitchen, file input, byte-exact Base64 and Save Output.</p>
+    <span class="tag">📁 Load File → → Base64 → 💾 Save Output</span>
+  </a>
+
+  <a class="card" href="./cookbook/">
+    <h2>Crypto Cookbook</h2>
+    <p>Block, stream, asymmetric, MAC and PQC reference — 83 sections.</p>
+    <span class="tag">appendix of the autobiography</span>
+  </a>
+
+  <a class="card" href="./ufopaedia/">
+    <h2>UFOpaedia</h2>
+    <p>Software protection and the archived crack scene — 11 graded, sourced entries.</p>
+    <span class="tag">every claim checked against a primary capture</span>
+  </a>
+
+  <a class="card" href="./renga-camouflage/">
+    <h2>Renga Camouflage</h2>
+    <p>A complete story hiding an 18-word BIP-39 phrase as tan-renga (5-7-5 / 7-7).</p>
+    <span class="tag">Two Voices at Harvest — print the chapbook, not the seed</span>
+  </a>
+
+  <a class="card" href="./cryptofountain-bbs/">
+    <h2>CryptoFountain BBS</h2>
+    <p>P2P microblogging with erasure codes and on-chain sync.</p>
+    <span class="tag">self-contained — tracker removed</span>
+  </a>
+
+  <a class="card" href="/">
+    <h2>BIP-39 Haiku Workbench</h2>
+    <p>5-7-5 seed mining, inspector, MonKey miner, autobiography and the piped inbox.</p>
+    <span class="tag">🐒 MonKey Miner runs fully offline</span>
+  </a>
+
+  </div>
+  <noscript><p>Enable JavaScript for the complete searchable inventory; the direct links above still work.</p></noscript>
+  <footer>
+    Web Crypto and microphone APIs need a secure context and browser support;
+    use HTTPS or a loopback development origin rather than relying on local-file behavior.
+    Microphone access still requires consent. Experimental audio DSP is not certified ANC or hearing protection.
+    A requested browser download is not proof of a saved backup: check the resulting file.
+  </footer>
+</div>
+<script src="./catalog-browser.js" defer></script>
+</body>
+</html>

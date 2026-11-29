@@ -39,10 +39,10 @@ const expectedSlugs = readdirSync(join(ROOT, "public", "apps"), { withFileTypes:
 test("catalog includes every current HTML entrypoint and no data-only sibling", () => {
   const discovered = discoverApps().map((app) => app.slug).sort();
   const catalog = buildCatalog();
-  assert.equal(expectedSlugs.length, 98);
+  assert.equal(expectedSlugs.length, 102);
   assert.deepEqual(discovered, expectedSlugs);
   assert.deepEqual(catalog.map((app) => app.slug).sort(), expectedSlugs);
-  assert.equal(catalog.length, 98);
+  assert.equal(catalog.length, 102);
   assert.ok(expectedSlugs.includes("newyork-subsurface"));
   assert.ok(expectedSlugs.includes("helios-observatory"));
   assert.ok(expectedSlugs.includes("prime-viewer"));
@@ -65,20 +65,22 @@ test("private Android profile contains only its fixed two-app allowlist", () => 
   assert.match(PRIVATE_MANIFEST, /android\.permission\.MODIFY_AUDIO_SETTINGS[\s\S]*?tools:node="remove"/);
 });
 
-test("opt-in network profile adds RadarScope and News Globe without changing offline inventories", () => {
+test("opt-in network profile adds RadarScope, News Globe and GodEye without changing offline inventories", () => {
   const network = buildCatalog("network");
-  assert.equal(network.length, 100);
+  assert.equal(network.length, 105);
   assert.ok(network.some((app) => app.slug === "ads-b-radar-scope"));
   assert.match(RADAR_SCOPE, /feed: 'combined'/);
   assert.doesNotMatch(RADAR_SCOPE, /opensky-network\.org|OpenSky Network|feedOpenSky/);
   assert.match(RADAR_SCOPE, /api\.adsb\.fi/);
   assert.match(RADAR_SCOPE, /api\.airplanes\.live/);
   assert.ok(network.some((app) => app.slug === "news-globe"));
+  assert.ok(network.some((app) => app.slug === "godseye"));
+  assert.ok(!buildCatalog("public").some((app) => app.slug === "godseye"));
   const publicSlugs = buildCatalog("public").map((app) => app.slug);
   const networkPublicSlugs = network
-    .filter((app) => !["ads-b-radar-scope", "news-globe"].includes(app.slug))
+    .filter((app) => !["ads-b-radar-scope", "news-globe", "godseye"].includes(app.slug))
     .map((app) => app.slug);
-  assert.equal(publicSlugs.length, 98);
+  assert.equal(publicSlugs.length, 102);
   assert.deepEqual(networkPublicSlugs, publicSlugs, "network profile retains every approved public app, including existing coin apps");
   assert.deepEqual(buildCatalog("private").map((app) => app.slug).sort(), ["helios-observatory", "prime-viewer"]);
   assert.match(GRADLE, /create\('network'\)/);
@@ -88,6 +90,11 @@ test("opt-in network profile adds RadarScope and News Globe without changing off
   assert.doesNotMatch(MANIFEST, /android\.permission\.INTERNET/);
   assert.doesNotMatch(PRIVATE_MANIFEST, /android\.permission\.INTERNET/);
   assert.match(MAIN_ACTIVITY, /News Globe loads dynamic OPML and RSS URLs, so the set of feed hosts is not fixed/);
+  assert.match(MAIN_ACTIVITY, /unavailable on this static APK origin, not simulated/);
+  assert.match(README, /GP\/OMM-to-SGP4 propagation is a prediction/);
+  for (const disclosure of [MAIN_ACTIVITY, README]) {
+    assert.doesNotMatch(disclosure, /always simulated|satellite TLE propagation/);
+  }
   assert.match(NEWS_GLOBE, /function validateFeedUrl\(raw\)/);
   assert.match(NEWS_GLOBE, /parsed\.protocol !== 'https:'/);
   assert.match(NEWS_GLOBE, /Rejected invalid or non-HTTPS feed host/);
@@ -111,6 +118,7 @@ test("opt-in network profile adds RadarScope and News Globe without changing off
   assert.match(CLIENT, /IDN\.toASCII/);
   assert.match(CLIENT, /Network mode allows only validated HTTPS hostnames/);
   assert.match(ANDROID_WORKFLOW, /:app:assembleNetworkDebug/);
+  assert.equal((ANDROID_WORKFLOW.match(/- 'public\/network-apps\/\*\*'/g) || []).length, 2, "push and pull-request APK builds watch the packaged network app tree");
   assert.match(ANDROID_WORKFLOW, /android\.permission\.INTERNET/);
 });
 
@@ -247,7 +255,7 @@ test("Android emulator tests exercise microphone capture and Headline Harry boot
   }
   assert.match(ANDROID_WORKFLOW, /timeout-minutes: 20/);
   assert.match(README, /private Android[\s\S]*?two-app[\s\S]*?Helios Observatory and Prime Viewer/);
-  assert.match(README, /98\*\* HTML entrypoints/);
+  assert.match(README, /102\*\* HTML entrypoints/);
   assert.match(README, /Sound Sanctuary/);
   assert.match(README, /AURA Sound Studio/);
   assert.match(README, /ANC Studio microphone capture is opt-in/);

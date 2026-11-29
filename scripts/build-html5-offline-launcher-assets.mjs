@@ -28,7 +28,7 @@ import { sync4dwmWindowAssets } from "./build-4dwm-window-assets.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_APPS = join(ROOT, "public", "apps");
-const EXPECTED_ENTRYPOINTS = 98;
+const EXPECTED_ENTRYPOINTS = 102;
 export const PRIVATE_APP_SLUGS = Object.freeze(["helios-observatory", "prime-viewer"]);
 export const NETWORK_APP_SOURCES = Object.freeze([
   {
@@ -42,6 +42,12 @@ export const NETWORK_APP_SOURCES = Object.freeze([
     sourcePath: join(ROOT, "apps", "news-globe.html"),
     name: "News Globe — Live RSS",
     description: "Opt-in OPML/RSS news globe; feed hosts vary by the selected OPML sources.",
+  },
+  {
+    slug: "godseye",
+    sourcePath: join(ROOT, "public/network-apps/godseye"),
+    name: "God’s Eye View · Public Feeds",
+    description: "Local vector Earth with separate per-session feed/imagery opt-in. CelesTrak GP/SGP4 predictions, adsb.lol and USGS; optional server-side live AIS. No simulated contacts; relay needs a backend.",
   },
 ]);
 const EXPECTED_PRIVATE_ENTRYPOINTS = PRIVATE_APP_SLUGS.length;
@@ -159,12 +165,14 @@ export function appsForProfile(profile = "public") {
       if (seen.has(source.slug)) throw new Error(`Duplicate network app slug: ${source.slug}`);
       seen.add(source.slug);
       if (!existsSync(source.sourcePath)) throw new Error(`Network app source not found: ${source.sourcePath}`);
-      const index = readFileSync(source.sourcePath, "utf8");
+      const isDirectory = statSync(source.sourcePath).isDirectory();
+      const indexPath = isDirectory ? join(source.sourcePath, "index.html") : source.sourcePath;
+      const index = readFileSync(indexPath, "utf8");
       return {
         slug: source.slug,
-        sourceType: "file",
+        sourceType: isDirectory ? "directory" : "file",
         directory: source.sourcePath,
-        indexPath: source.sourcePath,
+        indexPath,
         name: source.name || htmlTitle(index) || titleFromSlug(source.slug),
         description: source.description || "",
         hasRemoteResources: EXTERNAL_RESOURCE_PATTERN.test(index),

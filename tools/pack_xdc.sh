@@ -75,6 +75,12 @@ TOML
 # local three.js modules; the viewers need their offline Gazetteer and terrain
 # modules. Omitting any of these leaves tabs blank in a network-restricted host.
 cp -R css js wasm vendor img src assets data models "$tmp/"
+# Field Studio links use these exact local paths, including their WASM/Three trees.
+mkdir -p "$tmp/public/apps"
+for app in sgv-screensaver djvu-reader azusa-canyon; do
+  test -f "public/apps/$app/index.html" || { echo "stage the field atlas first: node scripts/build-sgv-atlas.mjs" >&2; exit 1; }
+  cp -R "public/apps/$app" "$tmp/public/apps/"
+done
 # Keyspace's offline address selector needs the market snapshot and its separate
 # curated token-network identities. Do not sweep unrelated config into SITE-K.
 mkdir -p "$tmp/config"

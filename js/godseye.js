@@ -2,19 +2,24 @@
  *  ============================================================
  *  Original: https://github.com/bilawalsidhu/gods-eye-view (MIT)
  *  A spy-satellite console for planet Earth, rebuilt as a static,
- *  keyless, offline-first HTML5 page that also speaks webxdc.
+ *  offline-first HTML5 page that also speaks webxdc. Public feeds use
+ *  a bounded same-origin relay (recommended) or explicit direct HTTPS.
  *
  *  Live public feeds (no API keys):
- *    · satellites  — Celestrak GP (TLE) + satellite.js SGP4
+ *    · satellites  — CelesTrak GP CSV/OMM + satellite.js 6 SGP4 predictions
  *    · aircraft    — adsb.lol v2 (regional + military)
  *    · earthquakes — USGS GeoJSON feeds
- *    · ships       — SIMULATED lanes (AIS needs a key; labeled as such)
+ *    · ships       — optional AISStream backend; unavailable without a server key
  *  Basemap: Natural Earth vector landmass drawn to a canvas texture,
  *  with an optional remote NASA Blue Marble imagery upgrade.
  */
 import * as THREE from "../vendor/three.module.min.js";
 import { OrbitControls } from "../vendor/OrbitControls.js";
-import * as sat from "../vendor/satellite/index.js";
+import * as sat from "../vendor/satellite-v6/satellite.es.js";
+import { PublicFeedGate } from "./godseye-network.js";
+import { FEED_POLICY, LiveFeedClient, parseGpCsv, normalizeAircraft, normalizeQuakes, normalizeVessels, feedFreshness, orbitalEpochUsable } from "./godseye-feeds.js";
+const feedGate = new PublicFeedGate();
+const imageryGate = new PublicFeedGate(); // Revocable independently of the public data feeds.
 
 /* ------------------------------------------------------------------ */
 /* constants                                                           */
@@ -25,9 +30,13 @@ const MAX_SATS = 512;
 const MAX_AIR = 4096;
 const MAX_MIL = 1024;
 const MAX_QUAKE = 1200;
-const SHIP_COUNT = 148;
+const MAX_SHIPS = 1500;
+const HOME = { lat: 34.10, lon: -118.00 }; // A map default, never device geolocation.
 
 const $ = (id) => document.getElementById(id);
+let feedStorage;
+try { feedStorage = window.localStorage; } catch { /* Storage may be disabled. */ }
+let feeds = new LiveFeedClient({ gate: feedGate, relay: true, storage: feedStorage });
 
 const STYLES = ["standard", "crt", "nvg", "flir", "noir", "snow"];
 
@@ -36,11 +45,6 @@ const SAT_GROUPS = [
   { id: "gps-ops", label: "GPS", color: new THREE.Color(0xffc861), cap: 48 },
   { id: "weather", label: "WEATHER", color: new THREE.Color(0x5cd6ff), cap: 140 },
 ];
-const CELESTRAK = [
-  (g) => `https://celestrak.org/NORAD/elements/gp.php?GROUP=${g}&FORMAT=tle`,
-  (g) => `https://celestrak.com/NORAD/elements/gp.php?GROUP=${g}&FORMAT=tle`,
-];
-
 /* ------------------------------------------------------------------ */
 /* tiny helpers                                                        */
 /* ------------------------------------------------------------------ */
@@ -70,29 +74,7 @@ function vector3ToLatLng(v) {
   return { lat, lon, r };
 }
 
-async function fetchJson(url, { timeout = 15000, headers = {} } = {}) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), timeout);
-  try {
-    const res = await fetch(url, { signal: ctl.signal, headers });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-async function fetchText(url, { timeout = 20000 } = {}) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), timeout);
-  try {
-    const res = await fetch(url, { signal: ctl.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.text();
-  } finally {
-    clearTimeout(timer);
-  }
-}
+async function fetchJson(url, options) { return feedGate.load(url, "json", options); }
 
 function ageText(ms) {
   const s = Math.max(0, ms / 1000);
@@ -141,20 +123,6 @@ const AIRPORTS = [
   ["dfw", 32.9, -97.04], ["den", 39.86, -104.67], ["sea", 47.45, -122.31],
 ];
 
-/* major ports for the simulated shipping layer */
-const PORTS = [
-  ["SIN", 1.26, 103.84], ["RTM", 51.95, 4.14], ["SHA", 31.23, 121.75],
-  ["NGB", 29.87, 121.87], ["LAX", 33.72, -118.26], ["NYC", 40.67, -74.04],
-  ["HKG", 22.3, 114.18], ["DXB", 25.27, 55.3], ["HAM", 53.54, 9.97],
-  ["SSZ", -23.97, -46.3], ["DUR", -29.87, 31.03], ["PUS", 35.1, 129.04],
-  ["YOK", 35.44, 139.65], ["PIR", 37.94, 23.62], ["CTG", 22.33, 91.81],
-  ["LON", 51.5, 1.0],
-];
-const LANES = [
-  [0, 1], [2, 7], [3, 4], [5, 1], [6, 8], [0, 11], [2, 12], [9, 10],
-  [4, 5], [7, 13], [10, 0], [11, 2], [14, 0], [15, 1], [13, 7], [9, 5],
-];
-
 /* ------------------------------------------------------------------ */
 /* boot log + syslog                                                   */
 /* ------------------------------------------------------------------ */
@@ -197,7 +165,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x010403);
 
 const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.05, 14000);
-camera.position.copy(latLngToVector3(24, 12, R * 3.1));
+camera.position.copy(latLngToVector3(HOME.lat, HOME.lon, R * 3.1));
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
@@ -326,15 +294,21 @@ async function loadCountries() {
 }
 
 async function upgradeImagery() {
+  const epoch = imageryGate.epoch;
+  const active = () => feedGate.allowed && imageryGate.active(epoch) && $("optImagery").checked;
+  if (!active()) return;
   const urls = [
     "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg",
     "https://raw.githubusercontent.com/turban/webgl-earth/master/images/2_no_clouds_4096.jpg",
   ];
   for (const url of urls) {
+    if (!active()) return;
     try {
-      const tex = await new Promise((resolve, reject) => {
-        new THREE.TextureLoader().load(url, resolve, undefined, reject);
-      });
+      const blob = await imageryGate.load(url, "blob", { timeout: 18000 });
+      if (!active()) return;
+      const bitmap = await createImageBitmap(blob);
+      if (!active()) { bitmap.close(); return; }
+      const tex = new THREE.Texture(bitmap); tex.needsUpdate = true;
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = globeTexture.anisotropy;
       globe.material.map = tex;
@@ -351,11 +325,11 @@ async function upgradeImagery() {
 /* layer state                                                         */
 /* ------------------------------------------------------------------ */
 const LAYERS = {
-  sats: { label: "SATELLITES", on: true, status: "SYNC" },
-  flights: { label: "AIRCRAFT", on: true, status: "SYNC" },
-  mil: { label: "MIL AIR", on: false, status: "SYNC" },
-  quakes: { label: "QUAKES", on: true, status: "SYNC" },
-  ships: { label: "SHIPS", on: true, status: "SIM" },
+  sats: { label: "SATELLITES", kind: "satellites", on: true, status: "DISCONNECTED" },
+  flights: { label: "AIRCRAFT", kind: "aircraft", on: true, status: "DISCONNECTED" },
+  mil: { label: "MIL AIR", kind: "military", on: false, status: "DISCONNECTED" },
+  quakes: { label: "QUAKES", kind: "quakes", on: true, status: "DISCONNECTED" },
+  ships: { label: "LIVE AIS", kind: "vessels", on: false, status: "DISCONNECTED" },
 };
 const counts = { sats: 0, flights: 0, mil: 0, quakes: 0, ships: 0 };
 
@@ -379,7 +353,7 @@ const milPoints = makePoints(MAX_MIL, 6, THREE.AdditiveBlending);
 const quakeSmall = makePoints(MAX_QUAKE, 4);
 const quakeMid = makePoints(MAX_QUAKE, 7);
 const quakeBig = makePoints(MAX_QUAKE, 11, THREE.AdditiveBlending);
-const shipPoints = makePoints(SHIP_COUNT, 4);
+const shipPoints = makePoints(MAX_SHIPS, 4);
 scene.add(satPoints, issPoint, airPoints, milPoints, quakeSmall, quakeMid, quakeBig, shipPoints);
 
 const pickables = [satPoints, issPoint, airPoints, milPoints, quakeSmall, quakeMid, quakeBig, shipPoints];
@@ -412,67 +386,72 @@ const pulseTex = (() => {
 let pulses = [];
 
 /* ------------------------------------------------------------------ */
-/* SAT layer — Celestrak TLE + SGP4                                    */
+/* SAT layer — CelesTrak GP CSV → OMM initializer → SGP4 prediction     */
 /* ------------------------------------------------------------------ */
-const satellites = [];   // {name, norad, satrec, group, color, lat, lon, altKm, dead}
-let satReady = false;
+const satellites = [];
+let satReady = false, satLastPoll = 0, satLoadingEpoch = null;
 
-function parseTLE(text) {
-  const lines = text.split(/\r?\n/).map((s) => s.trimEnd()).filter((s) => s.trim().length);
-  const out = [];
-  let name = null;
-  for (let i = 0; i < lines.length; i++) {
-    const l = lines[i];
-    if (/^1 /.test(l) && /^2 /.test(lines[i + 1] || "")) {
-      out.push({ name: (name || l.slice(2, 12)).trim(), l1: l, l2: lines[i + 1] });
-      i++;
-    } else {
-      name = l;
-    }
-  }
-  return out;
+function feedResult(key, result, status, detail = "") {
+  const layer = LAYERS[key];
+  layer.snapshot = result;
+  layer.expired = false;
+  layer.status = result.stale ? "STALE" : status;
+  layer.detail = detail;
+  layer.error = result.error || "";
 }
-
-async function loadSatGroup(group) {
-  let lastErr;
-  for (const mk of CELESTRAK) {
-    try {
-      const text = await fetchText(mk(group.id));
-      return parseTLE(text).slice(0, group.cap);
-    } catch (err) { lastErr = err; }
-  }
-  throw lastErr || new Error("no mirror");
+function feedError(key, error) {
+  const layer = LAYERS[key];
+  layer.status = layer.expired ? "EXPIRED" : counts[key] ? "STALE" : "UNAVAILABLE";
+  layer.error = String(error.message || error).slice(0, 240);
+  log(`${layer.label.toLowerCase()}: ${layer.error}`, "err");
 }
-
 async function loadSatellites() {
-  let loaded = 0;
-  for (const group of SAT_GROUPS) {
-    try {
-      const entries = await loadSatGroup(group);
-      for (const e of entries) {
-        if (satellites.length >= MAX_SATS) break;
-        const satrec = sat.twoline2satrec(e.l1, e.l2);
-        if (satrec.error !== 0) continue;
-        satellites.push({
-          name: e.name,
-          norad: e.l1.substring(2, 7).trim(),
-          satrec,
-          group: group.label,
-          color: group.color,
-          lat: 0, lon: 0, altKm: 400, dead: false,
-        });
-        loaded++;
+  const epoch = feedGate.epoch;
+  if (!feedGate.active(epoch) || !LAYERS.sats.on || satLoadingEpoch === epoch) return;
+  satLoadingEpoch = epoch;
+  satLastPoll = Date.now();
+  LAYERS.sats.status = "REQUESTING";
+  const next = [], seen = new Set(), results = [], failures = [];
+  try {
+    for (const group of SAT_GROUPS) {
+      if (!feedGate.active(epoch)) return;
+      try {
+        const result = await feeds.read("satellites", { group: group.id });
+        if (!feedGate.active(epoch)) return;
+        const entries = parseGpCsv(result.data, group.cap);
+        results.push(result);
+        for (const entry of entries) {
+          if (next.length >= MAX_SATS || seen.has(entry.NORAD_CAT_ID) || !orbitalEpochUsable(Date.parse(entry.EPOCH))) continue;
+          const satrec = sat.json2satrec(entry); // No lossy, fabricated TLE conversion; six-digit IDs work.
+          if (satrec.error !== 0) continue;
+          seen.add(entry.NORAD_CAT_ID);
+          next.push({ name: entry.OBJECT_NAME, norad: entry.NORAD_CAT_ID, satrec,
+            group: group.label, color: group.color, epochAt: Date.parse(entry.EPOCH),
+            fetchedAt: result.fetchedAt, lat: 0, lon: 0, altKm: 0, dead: true });
+        }
+        log(`sats: ${group.label} ${entries.length} GP records${result.cached ? " (cached)" : ""}${result.stale ? " STALE" : ""}`, result.stale ? "warn" : "ok");
+      } catch (error) {
+        if (!feedGate.active(epoch)) return;
+        failures.push(`${group.label}: ${error.message}`);
       }
-      log(`sats: ${group.label} +${entries.length} TLE`, "ok");
-    } catch (err) {
-      log(`sats: ${group.label} offline (${err.message || err})`, "err");
-      LAYERS.sats.status = "OFFLINE";
     }
-  }
-  counts.sats = loaded;
-  satReady = loaded > 0;
-  if (loaded) LAYERS.sats.status = "LIVE";
-  renderLayerChips();
+    if (!feedGate.active(epoch)) return;
+    satellites.splice(0, satellites.length, ...next);
+    counts.sats = next.length;
+    satReady = next.length > 0;
+    if (satReady) {
+      const summary = { fetchedAt: Math.min(...results.map(r => r.fetchedAt)),
+        sourceAt: Math.max(...next.map(s => s.epochAt)), oldestSourceAt: Math.min(...next.map(s => s.epochAt)), cached: results.every(r => r.cached),
+        stale: results.some(r => r.stale), error: failures.join(" · ") || results.find(r => r.error)?.error || "" };
+      feedResult("sats", summary, failures.length ? "PARTIAL GP" : "GP / SGP4", `${results.length}/${SAT_GROUPS.length} groups · predicted, not measured`);
+      propagateSatellites(Date.now());
+    } else feedError("sats", new Error(failures.join(" · ") || "No usable satellite records."));
+    if (failures.length) satLastPoll = Date.now() - FEED_POLICY.satellites.ttl + 15 * 60_000;
+    if (tracked?.kind === "sat") {
+      const replacement = next.find(s => s.norad === tracked.ref.norad);
+      if (replacement) tracked.ref = replacement; else clearTrack();
+    }
+  } finally { if (satLoadingEpoch === epoch) satLoadingEpoch = null; renderLayerChips(); }
 }
 
 const _satV = new THREE.Vector3();
@@ -484,6 +463,7 @@ function propagateSatellites(now) {
   let n = 0;
   let iss = null;
   for (const s of satellites) {
+    if (!orbitalEpochUsable(s.epochAt, now)) { s.dead = true; continue; }
     const pv = sat.propagate(s.satrec, d);
     if (!pv || !pv.position || !Number.isFinite(pv.position.x)) { s.dead = true; continue; }
     const geo = sat.eciToGeodetic(pv.position, gmst);
@@ -499,6 +479,7 @@ function propagateSatellites(now) {
       n++;
     }
   }
+  counts.sats = n;
   satPoints.geometry.setDrawRange(0, n);
   satPoints.geometry.attributes.position.needsUpdate = true;
   satPoints.geometry.attributes.color.needsUpdate = true;
@@ -554,73 +535,39 @@ function airAnchor() {
   return { lat: sub.lat, lon: sub.lon };
 }
 
-function ingestAdsbLol(payload, mil) {
-  const list = payload?.ac;
-  if (!Array.isArray(list)) throw new Error("bad payload");
-  const nowMs = (payload.now || Date.now() / 1000) * 1000;
-  let kept = 0;
-  for (const ac of list) {
-    if (typeof ac.lat !== "number" || typeof ac.lon !== "number") continue;
-    const hex = String(ac.hex || "").toLowerCase();
-    if (!hex) continue;
-    if (mil && !aircraft.has(hex)) {
-      if ([...aircraft.values()].filter((a) => a.mil).length >= MAX_MIL) break;
-    }
-    const prev = aircraft.get(hex);
-    aircraft.set(hex, {
-      hex,
-      mil: !!mil,
-      flight: (ac.flight || ac.r || "").trim() || null,
-      type: ac.t || ac.type || null,
-      lat: ac.lat,
-      lon: ac.lon,
-      altFt: typeof ac.alt_baro === "number" ? ac.alt_baro : (typeof ac.alt_geom === "number" ? ac.alt_geom : null),
-      gs: typeof ac.gs === "number" ? ac.gs : null,
-      track: typeof ac.track === "number" ? ac.track : null,
-      vs: typeof ac.baro_rate === "number" ? ac.baro_rate : null,
-      ts: nowMs - ((ac.seen_pos ?? ac.seen ?? 0) * 1000),
-      first: prev ? prev.first : nowMs,
-      seen: true,
-    });
-    kept++;
-  }
-  return kept;
-}
-
-async function pollAircraft() {
-  if (!LAYERS.flights.on && !LAYERS.mil.on) return;
-  const now = Date.now();
-  if (LAYERS.flights.on && now - airLastPoll > 20000) {
-    airLastPoll = now;
-    const a = airAnchor();
-    const url = `https://api.adsb.lol/v2/lat/${a.lat.toFixed(2)}/lon/${a.lon.toFixed(2)}/dist/250`;
-    try {
-      const kept = ingestAdsbLol(await fetchJson(url, { timeout: 14000 }), false);
-      LAYERS.flights.status = "LIVE";
-      airSource = "adsb.lol";
-      if (!airSourceLogged) { log(`air: adsb.lol regional ${kept} contacts (250 nm)`, "ok"); airSourceLogged = true; }
-    } catch (err) {
-      LAYERS.flights.status = "OFFLINE";
-      log(`air: adsb.lol unreachable (${err.message || err})`, "err");
-    }
-  }
-  if (LAYERS.mil.on && now - milLastPoll > 45000) {
-    milLastPoll = now;
-    try {
-      const kept = ingestAdsbLol(await fetchJson("https://api.adsb.lol/v2/mil", { timeout: 14000 }), true);
-      LAYERS.mil.status = "LIVE";
-      log(`mil: ${kept} military transponders`, "ok");
-    } catch (err) {
-      LAYERS.mil.status = "OFFLINE";
-      log(`mil: feed unreachable (${err.message || err})`, "err");
-    }
-  }
-  /* expire stale */
-  const cutoff = Date.now() - 75000;
-  for (const [hex, a] of aircraft) if (a.ts < cutoff) aircraft.delete(hex);
-}
+let regionalAir = [], militaryAir = [];
 let milLastPoll = 0;
-let airSourceLogged = false;
+function rebuildAircraft() {
+  const previous = new Map(aircraft);
+  aircraft.clear();
+  for (const record of regionalAir) aircraft.set(record.hex, { ...record, regional: true, first: previous.get(record.hex)?.first || record.ts });
+  for (const record of militaryAir) aircraft.set(record.hex, { ...record, regional: !!aircraft.get(record.hex), first: previous.get(record.hex)?.first || record.ts });
+}
+async function pollAircraft() {
+  const epoch = feedGate.epoch;
+  if (!feedGate.active(epoch)) return;
+  for (const [key, kind] of [["flights", "aircraft"], ["mil", "military"]]) {
+    if (!feedGate.active(epoch)) return;
+    if (!LAYERS[key].on) continue;
+    const last = key === "flights" ? airLastPoll : milLastPoll;
+    if (Date.now() - last < FEED_POLICY[kind].ttl) continue;
+    if (key === "flights") airLastPoll = Date.now(); else milLastPoll = Date.now();
+    LAYERS[key].status = "REQUESTING";
+    try {
+      const result = await feeds.read(kind, airAnchor());
+      if (!feedGate.active(epoch)) return;
+      const normalized = normalizeAircraft(result.data, { military: key === "mil", max: key === "mil" ? MAX_MIL : MAX_AIR });
+      if (key === "flights") regionalAir = normalized.records; else militaryAir = normalized.records;
+      rebuildAircraft();
+      const query = result.query;
+      const coverage = key === "flights" && query ? `250 nm @ ${query.lat}, ${query.lon} · refresh ≥5m` : "provider-flagged transponders only · refresh ≥10m";
+      feedResult(key, result, normalized.records.length ? "SNAPSHOT" : "EMPTY", coverage);
+      airSource = "adsb.lol";
+      log(`air: ${kind} ${normalized.records.length} reports${result.cached ? " (cached)" : ""}${result.stale ? " STALE" : ""}`, result.stale ? "warn" : "ok");
+    } catch (error) { if (feedGate.active(epoch)) feedError(key, error); }
+  }
+  refreshChipCounts();
+}
 
 function extrapolate(a, now) {
   const dt = clamp((now - a.ts) / 1000, 0, 30);
@@ -642,17 +589,18 @@ function renderAircraft(now) {
   let nC = 0, nM = 0;
   const showC = LAYERS.flights.on;
   const showM = LAYERS.mil.on;
-  for (const a of aircraft.values()) {
+  for (const [hex, a] of aircraft) {
+    if (now - a.ts > (a.mil ? 15 : 10) * 60_000) { aircraft.delete(hex); continue; }
     const p = extrapolate(a, now);
     const altKm = ((a.altFt ?? 0) * 0.0003048);
     latLngToVector3(p.lat, p.lon, R + altKm * KM, _satV);
-    if (a.mil) {
-      if (showM && nM < MAX_MIL) {
+    if (a.mil && showM) {
+      if (nM < MAX_MIL) {
         posM[nM * 3] = _satV.x; posM[nM * 3 + 1] = _satV.y; posM[nM * 3 + 2] = _satV.z;
         colM[nM * 3] = 1; colM[nM * 3 + 1] = 0.42; colM[nM * 3 + 2] = 0.3;
         nM++;
       }
-    } else if (showC && nC < MAX_AIR) {
+    } else if (showC && a.regional && nC < MAX_AIR) {
       posA[nC * 3] = _satV.x; posA[nC * 3 + 1] = _satV.y; posA[nC * 3 + 2] = _satV.z;
       colA[nC * 3] = 0.36; colA[nC * 3 + 1] = 0.84; colA[nC * 3 + 2] = 1;
       nC++;
@@ -675,32 +623,20 @@ let quakes = [];
 let quakeLastPoll = 0;
 
 async function pollQuakes() {
-  if (!LAYERS.quakes.on) return;
-  const now = Date.now();
-  if (now - quakeLastPoll < 60000) return;
-  quakeLastPoll = now;
+  const epoch = feedGate.epoch;
+  if (!feedGate.active(epoch) || !LAYERS.quakes.on || Date.now() - quakeLastPoll < FEED_POLICY.quakes.ttl) return;
+  quakeLastPoll = Date.now();
+  LAYERS.quakes.status = "REQUESTING";
   try {
-    const gj = await fetchJson("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson", { timeout: 16000 });
-    quakes = gj.features
-      .map((f) => ({
-        mag: f.properties.mag ?? 0,
-        place: f.properties.place || "unknown region",
-        time: f.properties.time,
-        url: f.properties.url,
-        lat: f.geometry.coordinates[1],
-        lon: f.geometry.coordinates[0],
-        depth: f.geometry.coordinates[2],
-      }))
-      .sort((a, b) => b.mag - a.mag)
-      .slice(0, MAX_QUAKE);
-    LAYERS.quakes.status = "LIVE";
+    const result = await feeds.read("quakes");
+    if (!feedGate.active(epoch)) return;
+    quakes = normalizeQuakes(result.data, MAX_QUAKE).records;
     counts.quakes = quakes.length;
-    if (quakes[0]) log(`quakes: ${quakes.length} / 24h · top M${quakes[0].mag.toFixed(1)} ${quakes[0].place}`, "ok");
+    feedResult("quakes", result, quakes.length ? "SNAPSHOT" : "EMPTY", "USGS reported events · last 24h");
+    log(`quakes: ${quakes.length} reported events${result.cached ? " (cached)" : ""}${result.stale ? " STALE" : ""}`, result.stale ? "warn" : "ok");
     rebuildPulses();
-  } catch (err) {
-    LAYERS.quakes.status = "OFFLINE";
-    log(`quakes: USGS unreachable (${err.message || err})`, "err");
-  }
+  } catch (error) { if (feedGate.active(epoch)) feedError("quakes", error); }
+  refreshChipCounts();
 }
 
 function quakeColor(q, out) {
@@ -737,7 +673,7 @@ function renderQuakes() {
 }
 
 function rebuildPulses() {
-  for (const p of pulses) scene.remove(p);
+  for (const p of pulses) { scene.remove(p); p.material.dispose(); }
   pulses = [];
   const now = Date.now();
   for (const q of quakes) {
@@ -754,54 +690,37 @@ function rebuildPulses() {
 }
 
 /* ------------------------------------------------------------------ */
-/* SHIP layer — modeled lanes (AIS requires a key)                     */
+/* SHIP layer — real AISStream reports from a separately configured backend */
 /* ------------------------------------------------------------------ */
-const ships = [];
-{
-  let id = 0;
-  while (ships.length < SHIP_COUNT) {
-    const lane = LANES[ships.length % LANES.length];
-    ships.push({
-      id: `SIM-${String(++id).padStart(3, "0")}`,
-      lane,
-      phase: Math.random(),
-      speed: 0.004 + Math.random() * 0.006,   // fraction of lane per hour
-      kn: 9 + Math.random() * 13,
-      dir: Math.random() < 0.5 ? 1 : -1,
-      lat: 0, lon: 0,
-    });
-  }
+let ships = [], visibleShips = [], shipLastPoll = 0;
+async function pollShips() {
+  const epoch = feedGate.epoch;
+  if (!feedGate.active(epoch) || !LAYERS.ships.on || Date.now() - shipLastPoll < FEED_POLICY.vessels.ttl) return;
+  shipLastPoll = Date.now();
+  LAYERS.ships.status = "REQUESTING";
+  try {
+    if (!feeds.session) feeds.connect();
+    const result = await feeds.read("vessels");
+    if (!feedGate.active(epoch)) return;
+    const normalized = normalizeVessels(result.data, MAX_SHIPS);
+    ships = normalized.records;
+    feedResult("ships", result, ships.length ? "AIS SNAPSHOT" : normalized.connected ? "WAITING AIS" : "CONNECTING", normalized.coverage || "No position reports received yet");
+  } catch (error) { if (feedGate.active(epoch)) feedError("ships", error); }
+  refreshChipCounts();
 }
-
-const _shipA = new THREE.Vector3();
-const _shipB = new THREE.Vector3();
-function renderShips(tHours) {
-  const show = LAYERS.ships.on;
+function renderShips(now) {
   const pos = shipPoints.geometry.attributes.position.array;
   const col = shipPoints.geometry.attributes.color.array;
-  let n = 0;
-  if (show) {
-    for (const s of ships) {
-      const [ai, bi] = s.lane;
-      const A = PORTS[ai], B = PORTS[bi];
-      let t = (s.phase + tHours * s.speed) % 1;
-      if (s.dir < 0) t = 1 - t;
-      latLngToVector3(A[1], A[2], 1, _shipA);
-      latLngToVector3(B[1], B[2], 1, _shipB);
-      _shipA.lerp(_shipB, t).normalize().multiplyScalar(R + 0.02);
-      /* great-circle fix: slerp via normalized lerp is fine visually */
-      pos[n * 3] = _shipA.x; pos[n * 3 + 1] = _shipA.y; pos[n * 3 + 2] = _shipA.z;
-      col[n * 3] = 0.3; col[n * 3 + 1] = 0.9; col[n * 3 + 2] = 0.72;
-      s.lat = 90 - deg(Math.acos(clamp(_shipA.y / (R + 0.02), -1, 1)));
-      s.lon = deg(Math.atan2(_shipA.z, -_shipA.x)) - 180;
-      if (s.lon < -180) s.lon += 360;
-      n++;
-    }
-  }
-  shipPoints.geometry.setDrawRange(0, n);
+  visibleShips = feedGate.allowed && LAYERS.ships.on ? ships.filter(s => now - s.ts <= 120_000) : [];
+  visibleShips.forEach((s, n) => {
+    latLngToVector3(s.lat, s.lon, R + 0.02, _satV); // Reported position; no invented route or interpolated voyage.
+    pos[n * 3] = _satV.x; pos[n * 3 + 1] = _satV.y; pos[n * 3 + 2] = _satV.z;
+    col[n * 3] = 0.3; col[n * 3 + 1] = 0.9; col[n * 3 + 2] = 0.72;
+  });
+  shipPoints.geometry.setDrawRange(0, visibleShips.length);
   shipPoints.geometry.attributes.position.needsUpdate = true;
   shipPoints.geometry.attributes.color.needsUpdate = true;
-  counts.ships = n;
+  counts.ships = visibleShips.length;
 }
 
 /* ------------------------------------------------------------------ */
@@ -850,7 +769,12 @@ function targetWorldPos(out = new THREE.Vector3()) {
     return latLngToVector3(p.lat, p.lon, R + altKm * KM, out);
   }
   if (kind === "quake") return latLngToVector3(ref.lat, ref.lon, R + 0.03, out);
-  if (kind === "ship") return latLngToVector3(ref.lat, ref.lon, R + 0.02, out);
+  if (kind === "ship") {
+    const vessel = visibleShips.find(s => s.id === ref.id);
+    if (!vessel) return null;
+    tracked.ref = vessel;
+    return latLngToVector3(vessel.lat, vessel.lon, R + 0.02, out);
+  }
   return null;
 }
 
@@ -859,7 +783,7 @@ function updateFollow(now) {
   if (!tracked) return;
   const pos = targetWorldPos();
   if (!pos) {
-    if (tracked.kind === "flight") { clearTrack(); log("track: contact dropped", "warn"); }
+    clearTrack(); log("track: report or orbital model expired", "warn");
     return;
   }
   const delta = pos.clone().sub(controls.target);
@@ -889,7 +813,8 @@ function updateTrackCard() {
       <div><span class="k">ALT</span>${ref.altKm.toFixed(0)} km</div>
       <div><span class="k">PERIOD</span>${periodMin.toFixed(1)} min</div>
       <div><span class="k">SUB</span>${ref.lat.toFixed(2)}° ${ref.lon.toFixed(2)}°</div>
-      <span class="tag">SGP4 LIVE</span>`;
+      <div><span class="k">GP EPOCH</span>${esc(new Date(ref.epochAt).toISOString())}</div>
+      <span class="tag">SGP4 PREDICTION · NOT TELEMETRY</span>`;
   } else if (kind === "flight") {
     const a = aircraft.get(ref.hex) || ref;
     html = `<div class="big">${esc(a.flight || a.hex.toUpperCase())}</div>
@@ -899,21 +824,22 @@ function updateTrackCard() {
       <div><span class="k">GS</span>${a.gs != null ? Math.round(a.gs) + " kt" : "—"}</div>
       <div><span class="k">HDG</span>${a.track != null ? Math.round(a.track) + "°" : "—"}</div>
       <div><span class="k">VS</span>${a.vs != null ? Math.round(a.vs) + " fpm" : "—"}</div>
-      <span class="tag">${a.mil ? "MIL · adsb.lol" : "LIVE · adsb.lol"}</span>`;
+      <div><span class="k">REPORT AGE</span>${ageText(Date.now() - a.ts)}</div>
+      <span class="tag">adsb.lol REPORT · DEAD RECKONING ≤30s</span>`;
   } else if (kind === "quake") {
     html = `<div class="big">M ${ref.mag.toFixed(1)}</div>
       <div><span class="k">REGION</span>${esc(ref.place)}</div>
       <div><span class="k">DEPTH</span>${ref.depth.toFixed(0)} km</div>
       <div><span class="k">AGE</span>${ageText(Date.now() - ref.time)}</div>
       <div><span class="k">EPICENTER</span>${ref.lat.toFixed(2)}° ${ref.lon.toFixed(2)}°</div>
-      <span class="tag">LIVE · USGS</span>`;
+      <span class="tag">REPORTED EVENT · USGS</span>`;
   } else if (kind === "ship") {
-    const A = PORTS[ref.lane[0]][0], B = PORTS[ref.lane[1]][0];
-    html = `<div class="big">${ref.id}</div>
-      <div><span class="k">ROUTE</span>${ref.dir > 0 ? A + " → " + B : B + " → " + A}</div>
-      <div><span class="k">SPEED</span>${ref.kn.toFixed(1)} kt</div>
+    html = `<div class="big">${esc(ref.name || ref.id)}</div>
+      <div><span class="k">MMSI</span>${esc(ref.id)}</div>
+      <div><span class="k">SPEED</span>${ref.kn === null ? "—" : ref.kn.toFixed(1) + " kt"}</div>
       <div><span class="k">POS</span>${ref.lat.toFixed(2)}° ${ref.lon.toFixed(2)}°</div>
-      <span class="tag">MODELED · NO AIS KEY</span>`;
+      <div><span class="k">AGE</span>${ageText(Date.now() - ref.ts)} (${ref.timeBasis === "position" ? "position time" : "receipt time"})</div>
+      <span class="tag">AISSTREAM REPORT · NOT COMPLETE COVERAGE</span>`;
   }
   el.innerHTML = html;
 }
@@ -952,7 +878,7 @@ function resetGlobe() {
     t0: performance.now(),
     dur: 1400,
     fromPos: camera.position.clone(),
-    toPos: latLngToVector3(24, 12, R * 3.1),
+    toPos: latLngToVector3(HOME.lat, HOME.lon, R * 3.1),
     fromTarget: controls.target.clone(),
     toTarget: new THREE.Vector3(0, 0, 0),
   };
@@ -990,7 +916,7 @@ function pick(x, y) {
   raycaster.setFromCamera(mouseV, camera);
   const dist = camera.position.distanceTo(controls.target);
   raycaster.params.Points.threshold = clamp(dist * 0.012, 0.4, 4);
-  const visible = pickables.filter((p) => p.geometry.drawRange.count > 0);
+  const visible = pickables.filter((p) => p.visible && p.geometry.drawRange.count > 0);
   const hits = raycaster.intersectObjects(visible, false);
   if (!hits.length) return;
   const hit = hits[0];
@@ -1004,7 +930,7 @@ function pick(x, y) {
     const s = satellites.find((q) => q.norad === "25544");
     if (s) trackTarget("sat", s, "ISS");
   } else if (obj === airPoints) {
-    const civ = [...aircraft.values()].filter((a) => !a.mil)[idx];
+    const civ = [...aircraft.values()].filter((a) => a.regional && !(a.mil && LAYERS.mil.on))[idx];
     if (civ) trackTarget("flight", civ, civ.flight || civ.hex);
   } else if (obj === milPoints) {
     const mil = [...aircraft.values()].filter((a) => a.mil)[idx];
@@ -1013,7 +939,7 @@ function pick(x, y) {
     const q = quakes.find((qq) => qq.__bucket === (obj === quakeBig ? 2 : obj === quakeMid ? 1 : 0) && qq.__index === idx);
     if (q) trackTarget("quake", q, `M${q.mag.toFixed(1)} ${q.place}`);
   } else if (obj === shipPoints) {
-    const s = ships[idx];
+    const s = visibleShips[idx];
     if (s) trackTarget("ship", s, s.id);
   }
 }
@@ -1044,6 +970,13 @@ window.addEventListener("keydown", (e) => {
 /* ------------------------------------------------------------------ */
 /* layer chips                                                         */
 /* ------------------------------------------------------------------ */
+function setLayer(key, on) {
+  const layer = LAYERS[key];
+  layer.on = on;
+  if (key === "ships" && !on) void feeds.releaseVessels();
+  renderLayerChips();
+  pollFeeds(); // Client and server both enforce minimum intervals; toggles never override quota.
+}
 function renderLayerChips() {
   const host = $("layerList");
   host.innerHTML = "";
@@ -1051,25 +984,39 @@ function renderLayerChips() {
     const row = document.createElement("button");
     row.type = "button";
     row.className = "layer-row" + (layer.on ? " on" : "");
+    row.dataset.layer = key;
+    row.setAttribute("aria-pressed", String(layer.on));
     row.innerHTML = `<span class="dot"></span>${layer.label}
-      <span class="n" id="cnt-${key}"></span>
-      <span class="st" id="st-${key}">${layer.on ? layer.status : "OFF"}</span>`;
+      <span class="n" id="cnt-${key}"></span><span class="st" id="st-${key}"></span>
+      <small class="feed-detail" id="detail-${key}"></small>`;
     row.addEventListener("click", () => {
-      layer.on = !layer.on;
+      setLayer(key, !layer.on);
       log(`${layer.label.toLowerCase()}: ${layer.on ? "enabled" : "disabled"}`);
-      if (key === "quakes" && layer.on) quakeLastPoll = 0;
-      if ((key === "flights" || key === "mil") && layer.on) airLastPoll = 0;
-      renderLayerChips();
     });
     host.appendChild(row);
   }
+  refreshChipCounts();
 }
-
 function refreshChipCounts() {
-  for (const key of Object.keys(LAYERS)) {
-    const st = $("st-" + key), cn = $("cnt-" + key);
-    if (st) st.textContent = LAYERS[key].on ? LAYERS[key].status : "OFF";
+  for (const [key, layer] of Object.entries(LAYERS)) {
+    const st = $("st-" + key), cn = $("cnt-" + key), detail = $("detail-" + key);
+    const snapshot = layer.snapshot;
+    const freshness = feedFreshness(layer.kind, snapshot);
+    const status = !feedGate.allowed ? "DISCONNECTED" : snapshot && !freshness.usable ? "EXPIRED" : freshness.stale ? "STALE" : layer.status;
+    if (st) { st.textContent = layer.on ? status : "OFF"; st.dataset.state = layer.on ? status : "OFF"; }
     if (cn) cn.textContent = counts[key] ? `· ${counts[key]}` : "";
+    if (detail) {
+      const parts = [FEED_POLICY[layer.kind].provider];
+      if (snapshot && feedGate.allowed) {
+        parts.push(`${snapshot.cached ? "cached" : "fetched"} ${new Date(snapshot.fetchedAt).toISOString().slice(11,19)}Z (${ageText(Date.now()-snapshot.fetchedAt)} ago)`);
+        if (snapshot.sourceAt) parts.push(`${key === "sats" ? "latest GP epoch" : "source"} ${new Date(snapshot.sourceAt).toISOString()}`);
+        if (snapshot.oldestSourceAt) parts.push(`oldest GP epoch ${new Date(snapshot.oldestSourceAt).toISOString()}`);
+      }
+      if (layer.detail) parts.push(layer.detail);
+      if (layer.error && feedGate.allowed) parts.push(layer.error);
+      if (key === "ships" && !snapshot) parts.push("server key required; no simulated ships");
+      detail.textContent = parts.join(" · ");
+    }
   }
 }
 
@@ -1129,7 +1076,7 @@ function runCommand(raw) {
     if (mode === "on") layer.on = true;
     else if (mode === "off") layer.on = false;
     else layer.on = !layer.on;
-    renderLayerChips();
+    setLayer(v, layer.on);
     log(`${layer.label.toLowerCase()}: ${layer.on ? "on" : "off"}`, "ok");
   } else {
     const p = findPlace(text);
@@ -1240,9 +1187,32 @@ window.addEventListener("resize", () => {
 /* ------------------------------------------------------------------ */
 let lastSatProp = 0;
 let lastAircraftPoll = 0;
+// Maximum display ages still apply when every subsequent refresh fails.
+function expireLayers(now) {
+  for (const [key, layer] of Object.entries(LAYERS)) {
+    if (!layer.snapshot || layer.expired || feedFreshness(layer.kind, layer.snapshot, now).usable) continue;
+    layer.expired = true;
+    layer.status = "EXPIRED";
+    layer.error = "Maximum display age exceeded; contacts removed, no substitute data.";
+    if (key === "sats") { satellites.length = 0; satReady = false; satPoints.geometry.setDrawRange(0, 0); issPoint.geometry.setDrawRange(0, 0); }
+    if (key === "flights") { regionalAir = []; rebuildAircraft(); }
+    if (key === "mil") { militaryAir = []; rebuildAircraft(); }
+    if (key === "quakes") { quakes = []; rebuildPulses(); renderQuakes(); }
+    if (key === "ships") { ships = []; visibleShips = []; }
+    counts[key] = 0;
+    if (tracked && (key === "sats" && tracked.kind === "sat" || key === "quakes" && tracked.kind === "quake")) clearTrack();
+    refreshChipCounts();
+  }
+}
+function pollFeeds() {
+  if (!feedGate.allowed || document.visibilityState === "hidden") return;
+  if (LAYERS.sats.on && Date.now() - satLastPoll >= FEED_POLICY.satellites.ttl) void loadSatellites();
+  void pollAircraft(); void pollQuakes(); void pollShips();
+}
 
 renderer.setAnimationLoop((now) => {
   stepTween(now);
+  expireLayers(Date.now());
 
   if (LAYERS.sats.on && satReady && now - lastSatProp > 500) {
     lastSatProp = now;
@@ -1250,16 +1220,17 @@ renderer.setAnimationLoop((now) => {
   }
   if (now - lastAircraftPoll > 5000) {
     lastAircraftPoll = now;
-    pollAircraft();
-    pollQuakes();
+    pollFeeds();
   }
 
   renderAircraft(Date.now());
   renderQuakes();
-  renderShips(now / 3600000);
+  renderShips(Date.now());
+  satPoints.visible = issPoint.visible = feedGate.allowed && LAYERS.sats.on;
   updateFollow(now);
 
   for (const p of pulses) {
+    p.visible = LAYERS.quakes.on && feedGate.allowed;
     const age = (Date.now() - p.userData.time) / 1000;
     const cycle = (age % 5) / 5;
     const scale = (1 + cycle * (1.5 + p.userData.mag * 0.4)) * 2.2;
@@ -1279,16 +1250,62 @@ renderer.setAnimationLoop((now) => {
   boot("renderer: webgl " + (renderer.capabilities.isWebGL2 ? "2" : "1"));
   await loadCountries();
   renderLayerChips();
-  boot("layers armed: SAT AIR QUAKE SHIP(SIM)");
-  loadSatellites().catch(() => {});
-  pollQuakes();
-  pollAircraft();
-  upgradeImagery();
+  boot("offline vector ready · feeds disconnected · no simulated contacts");
   await initWebxdc();
   boot("webxdc: " + (window.webxdc?.setUpdateListener ? "messenger host linked" : "browser preview stub"));
-  boot("all systems nominal — eye open");
+  boot("eye open — connect public feeds only when wanted");
   setTimeout(() => {
     $("boot").classList.add("done");
     setTimeout(() => $("boot").remove(), 700);
   }, 500);
 })();
+
+// Consent is per session. Neither a layer toggle nor an INTERNET-capable host grants it.
+function vectorOnly() {
+  if (globe.material.map !== globeTexture) {
+    const old = globe.material.map; globe.material.map = globeTexture; globe.material.needsUpdate = true;
+    old?.image?.close?.(); old?.dispose?.();
+  }
+  $("srcChip").textContent = "VECTOR EARTH";
+}
+function disconnect() {
+  feedGate.disable(); imageryGate.disable();
+  void feeds.releaseVessels(); // Same-origin revocation only; lease expiry is the unload fallback.
+  for (const layer of Object.values(LAYERS)) { layer.status = "DISCONNECTED"; layer.snapshot = null; layer.expired = false; layer.error = ""; layer.detail = ""; }
+  satellites.length = 0; satReady = false;
+  aircraft.clear(); regionalAir = []; militaryAir = []; quakes = []; ships = []; visibleShips = [];
+  for (const key of Object.keys(counts)) counts[key] = 0;
+  for (const point of pickables) point.geometry.setDrawRange(0, 0);
+  rebuildPulses(); clearTrack(); vectorOnly();
+  $("feedMode").disabled = false;
+  $("networkStatus").textContent = "Disconnected. Pending requests revoked and contacts cleared. No simulated observations are substituted. Public GP catalogs may remain cached to avoid repeated downloads.";
+  $("btnNetwork").textContent = "CONNECT PUBLIC FEEDS";
+  $("btnNetwork").setAttribute("aria-pressed", "false");
+  renderLayerChips();
+}
+$("feedMode").addEventListener("change", () => {
+  if (feedGate.allowed) return;
+  feeds = new LiveFeedClient({ gate: feedGate, relay: $("feedMode").value === "relay", storage: feedStorage });
+});
+$("optImagery").addEventListener("change", () => {
+  if (!$("optImagery").checked) { imageryGate.disable(); vectorOnly(); }
+  else if (feedGate.allowed) { imageryGate.enable(); void upgradeImagery(); }
+});
+$("btnNetwork").addEventListener("click", () => {
+  if (feedGate.allowed) {
+    disconnect();
+    log("network: disconnected; reported contacts cleared", "warn");
+  } else {
+    feedGate.enable(); feeds.connect();
+    airLastPoll = 0; milLastPoll = 0; quakeLastPoll = 0; satLastPoll = 0; shipLastPoll = 0;
+    $("feedMode").disabled = true;
+    $("networkStatus").textContent = `${feeds.relay ? "Same-origin relay" : "Direct HTTPS (CORS dependent)"} enabled by you. Check each source timestamp/status below; consent is NOT a successful connection. UNAVAILABLE never becomes demo data. Aircraft queries use the map center, not GPS.`;
+    $("btnNetwork").textContent = "DISCONNECT PUBLIC FEEDS";
+    $("btnNetwork").setAttribute("aria-pressed", "true");
+    renderLayerChips(); pollFeeds();
+    if ($("optImagery").checked) { imageryGate.enable(); void upgradeImagery(); }
+    log(`network: opt-in ${feeds.relay ? "same-origin relay" : "direct HTTPS"}; imagery ${$("optImagery").checked ? "opted in" : "off"}`, "warn");
+  }
+});
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") pollFeeds(); });
+window.addEventListener("pagehide", () => { feedGate.disable(); imageryGate.disable(); void feeds.releaseVessels(); });

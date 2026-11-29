@@ -1,0 +1,28 @@
+== San Gabriel Valley · Field Atlas ==
+
+Five original plants-and-animals studies, two schematic maps and a source register. This DjVu is the '''static illustrated companion''' of the separate HTML screensaver, not animation stored inside a scanned-book format. The new 2026 browser/JAR edition also supplies local screensaver, file-reader and 3D apps; this historical 0.8 patch supplies the DjVu document and its embedded decoder.
+
+[[djvu:san-gabriel-valley-field-atlas.djvu|Read the eight-page illustrated field atlas]]
+
+=== Page cabinet ===
+
+* 1 — Coast live oak, toyon and gray fox.
+* 2 — Sycamores and western tiger swallowtail (an artistic pairing, not a host-plant claim).
+* 3 — Sagebrush, buckwheat and coyote.
+* 4 — California walnut, white sage and western fence lizard.
+* 5 — Red-crowned parrots: explicitly introduced / feral, not native fauna.
+* 6 — Valley orientation diagram: Los Angeles / Arroyo Seco, Glendora, canyon, Chantry Flat and Mt Baldy contexts.
+* 7 — Gateway-to-Morris schematic, with approximate river and SR-39 ribbons.
+* 8 — Bibliography, source limits and how to read the collection.
+
+=== Sources and limits ===
+
+Dick Swinney's Glendora Natural History and SDSU herbarium account support the local species selection. James P. Smith Jr.'s Humboldt bibliography supplies regional reading leads; Jeffrey B. Froke's 1981 Humboldt thesis concerns introduced parrots in the San Gabriel Valley. No Swinney–Humboldt institutional affiliation is inferred. Historical observations are not a current census. Swinney's printed 1994 checklist has not been read, and a specific Swinney entry in the Humboldt bibliography has not been verified.
+
+The separate Azusa Canyon HTML application supplies a conceptual 3D study and a genuine VRML97 download. Its terrain is original artistic geometry in arbitrary units, '''not surveyed or georeferenced'''. Neither map is for navigation, access or property boundaries.
+
+The Arroyo Seco house was in '''Los Angeles'''. Lummis Home and Gardens is a public historic-house candidate, not a confirmed identification. Adams Pack Station / Big Santa Anita, Big Dalton Canyon, Glendora / Rubel Castle and Mt Baldy remain distinct places.
+
+Source links and accessible text are also in the separate HTML companion. This static DjVu bundles its illustrated pages and both maps; its embedded decoder is local. Following an external source link is optional and needs a connection.
+
+[[tags:art,natural-history,maps,djvu,guide]]

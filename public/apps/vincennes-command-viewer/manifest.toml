@@ -1,0 +1,3 @@
+name = "Vincennes Command Viewer"
+description = "The original Nimitz Graybook canvas command viewer, with the source-linked 4DWM reconstruction on the same offline app origin."
+source_code_url = "https://github.com/shdwelf/Html5"

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3f0e7">
+  <meta name="description" content="Read local DjVu scans offline: bundled decoder, page navigation, zoom, and PNG export. No uploads or saved reading history.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>DjVu Reader · HTML5 Offline Library</title>
+  <link rel="stylesheet" href="./reader.css">
+  <script type="module" src="./reader.js"></script>
+</head>
+<body>
+  <header class="masthead"><a href="../index.html" aria-label="HTML5 app library">HTML5 <span>/ OFFLINE LIBRARY</span></a><span class="offline-mark"><i></i> LOCAL FILES ONLY</span></header>
+  <main class="reader-shell">
+    <aside class="shelf">
+      <p class="eyebrow">DOCUMENT DESK / 01</p>
+      <h1>DjVu<br><em>Reader.</em></h1>
+      <p class="intro">A quiet place for scanned pages.<br>Your book stays on your device.</p>
+      <div class="drop-zone" id="dropZone">
+        <span class="file-mark" aria-hidden="true">▤</span>
+        <label class="open-button" for="fileInput">OPEN A DJVU FILE <span aria-hidden="true">↗</span></label>
+        <input id="fileInput" type="file" accept=".djvu,.djv,image/vnd.djvu,image/x-djvu">
+        <p>or drop a file here<br><small>.djvu / .djv · up to 64 MiB</small></p>
+      </div>
+      <button class="demo-button" id="atlasButton" type="button">SAN GABRIEL FIELD ATLAS · 8 PAGES <span aria-hidden="true">→</span></button>
+      <button class="demo-button" id="demoButton" type="button">TRY THE SMALL DECODER SAMPLE <span aria-hidden="true">→</span></button>
+      <section class="file-info" aria-labelledby="documentHeading">
+        <h2 id="documentHeading">ON THE DESK</h2>
+        <p id="fileName">No document open</p>
+        <p id="fileMeta" class="muted">Single-page & bundled multipage DjVu</p>
+      </section>
+      <button id="clearButton" class="clear-button" type="button" disabled>STOP / CLOSE & CLEAR</button>
+      <p class="privacy-note">No upload, account or reading history. Decoding runs in a local worker. Close terminates it; this is not a guarantee of physical memory erasure.</p>
+      <details class="reader-notes"><summary>Format & safety notes</summary><p>Scanned images only; no OCR or text search is added. Indirect documents with companion files are refused. Large or damaged scans may fail. Pages over 80 megapixels at native DPI are refused; output is capped at 2,200 pixels per edge and 4 megapixels.</p><p>Use the local sample before opening an unfamiliar file. Source website links in the license notes are references, not reader dependencies.</p></details>
+    </aside>
+    <section class="reading-room" aria-label="Document viewer">
+      <div class="toolbar">
+        <div class="page-controls"><button id="previousButton" type="button" disabled aria-label="Previous page">←</button><form id="pageForm"><label for="pageNumber">PAGE</label><input id="pageNumber" type="number" min="1" value="1" disabled aria-label="Page number"><span id="pageCount">/ —</span><button id="goButton" type="submit" disabled>GO</button></form><button id="nextButton" type="button" disabled aria-label="Next page">→</button></div>
+        <div class="view-controls"><label for="zoomSelect">VIEW</label><select id="zoomSelect" disabled><option value="fit">Fit width</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option></select><button id="exportButton" type="button" disabled>SAVE PAGE PNG ↓</button></div>
+      </div>
+      <div class="status-line"><span id="status" role="status" aria-live="polite" data-state="idle">Ready for a local document.</span><span id="rasterMeta"></span></div>
+      <div id="viewport" class="page-viewport" tabindex="0" aria-label="Scanned page; scroll to pan at larger zoom">
+        <div id="emptyState" class="empty-state"><span class="empty-page" aria-hidden="true">D<span>j</span>V</span><h2>A whole library.<br>One page at a time.</h2><p>Open a local scan or try the sample.<br>Nothing is fetched from a document service.</p></div>
+        <canvas id="pageCanvas" width="1" height="1" hidden aria-label="Rendered DjVu page"></canvas>
+      </div>
+      <footer class="reader-footer"><span>DJVU-RS 0.42.0 / LOCAL WASM</span><a href="./THIRD_PARTY_NOTICES.md" target="_blank" rel="noopener noreferrer">Decoder & sample licenses ↗</a></footer>
+    </section>
+  </main>
+</body>
+</html>

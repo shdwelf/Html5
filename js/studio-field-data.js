@@ -1,0 +1,8 @@
+// Public place references only. No personal history or inferred identification.
+export const FIELD_PLACES = Object.freeze([
+  { title: 'Los Angeles · Arroyo Seco house lead', note: 'L.A. Recreation and Parks lists Lummis Home and Gardens. It is a public historic-house candidate, not a confirmed identification of the requested house.', url: 'https://recreation.parks.lacity.gov/historic/lummis-home-and-gardens' },
+  { title: 'Sherman Oaks Castle Park', note: 'The City of Los Angeles confirms miniature golf, arcade and batting cages. A historical pewter Excalibur gift-shop sale is not verified. Do not conflate this city facility with Castle Park in Riverside.', url: 'https://recreation.parks.lacity.gov/castlepark/' },
+  { title: 'Adams Pack Station · Big Santa Anita Canyon', note: 'The operator history places it at Chantry Flat, not Big Dalton or Arroyo Seco. Historical dates are not current trail or road access advice.', url: 'https://adamspackstation.com/history/' },
+  { title: 'Rubel Castle / Rubel Pharms', note: 'Glendora Historical Society is the steward. “Rubel Pharms” is an alias in the historic-district nomination, not proof of a separate Rubel Farms location.', url: 'https://www.glendorahistory.org/castle' },
+  { title: 'Leonard Cohen · Drawn from the Heart (2009)', note: 'CMC documents an exhibition of poems/drawings and his Mt Baldy years. This is a historical exhibit, not current opening information or evidence of Unified Heart emblem provenance. The contour heart here is original, not a reproduction.', url: 'https://www.cmc.edu/news/cohen-art-on-display-at-cmc' },
+]);

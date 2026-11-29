@@ -1,0 +1,10 @@
+{
+  "package": "satellite.js",
+  "version": "6.0.2",
+  "upstream": "https://github.com/shashwatak/satellite-js",
+  "distribution": "https://registry.npmjs.org/satellite.js/-/satellite.js-6.0.2.tgz",
+  "integrity": "sha512-XWKxtqVF5xiJ1xAeiYeT/oSSzsukoCLWvk6nO/WFy4un0M3g4djAU9TAtOCqJLtYW9vxx9pkPJ1L9ITOc607GA==",
+  "file": "dist/satellite.es.js",
+  "sha256": "34f95ebd07f6ae947e73b441ad23e0c93693f1d610530a8bcf18fabb9c8e189f",
+  "license": "MIT"
+}

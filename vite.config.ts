@@ -4,6 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
 import { viteSingleFile } from "vite-plugin-singlefile";
+import { godseyeRelayPlugin } from "./tools/godseye-relay.mjs";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -30,8 +31,13 @@ function appsDirectoryIndex(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), viteSingleFile(), appsDirectoryIndex()],
-  server: { host: "0.0.0.0", port: 5173, allowedHosts: true },
+  plugins: [react(), tailwindcss(), viteSingleFile(), godseyeRelayPlugin(), appsDirectoryIndex()],
+  server: {
+    host: "0.0.0.0", port: 5173, allowedHosts: true,
+    // Generated Android bundles, research toolchains and caches can contain
+    // tens of thousands of files. They need no HMR and exhaust inotify here.
+    watch: { ignored: ["**/.cache/**", "**/build/**", "**/dist/**", "**/target/**", "**/artifacts/**"] },
+  },
   build: {
     rollupOptions: {
       // In the merged Html5 repository the root index.html is the SITE-K app.

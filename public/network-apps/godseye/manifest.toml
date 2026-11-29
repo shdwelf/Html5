@@ -1,0 +1,3 @@
+name = "God’s Eye View · Public Feeds"
+description = "Local vector globe with opt-in CelesTrak GP/SGP4, adsb.lol and USGS. Live AIS needs a server-held key; no simulated contacts. Relay requires a separately running backend. Not a safety system."
+source_code_url = "https://github.com/shdwelf/Html5"

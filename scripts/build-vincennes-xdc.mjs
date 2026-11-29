@@ -152,6 +152,20 @@ await writeFile(path.join(root, OUT), bytes);
 await mkdir(path.join(root, "dist"), { recursive: true });
 await writeFile(path.join(root, "dist", OUT), bytes);
 
+// The original is a first-class Offline Library entry, not a hidden XDC-only page.
+// Keep reconstruction dependencies on the SAME app origin for Android isolation.
+const publicDir = path.join(root, "public/apps/vincennes-command-viewer");
+for (const [rel, data] of files) {
+  const target = path.join(publicDir, rel === "index.html" ? "reconstruction.html" : rel);
+  await mkdir(path.dirname(target), { recursive: true });
+  await writeFile(target, data);
+}
+const originalHtml = await readFile(path.join(root, "apps/vincennes-command-viewer.html"), "utf8");
+const publicHtml = originalHtml.replace("<body>", '<body>\n<nav aria-label="Companion viewer" style="padding:9px 18px;background:#101c24;color:#c3d8d5;font:12px system-ui"><a style="color:inherit" href="./reconstruction.html">Open the Vincennes 4DWM reconstruction →</a> · Original command viewer preserved below.</nav>');
+await writeFile(path.join(publicDir, "index.html"), publicHtml);
+await writeFile(path.join(publicDir, "manifest.toml"), 'name = "Vincennes Command Viewer"\ndescription = "The original Nimitz Graybook canvas command viewer, with the source-linked 4DWM reconstruction on the same offline app origin."\nsource_code_url = "https://github.com/shdwelf/Html5"\n');
+console.log("Offline Library: public/apps/vincennes-command-viewer/index.html (original + reconstruction)");
+
 const raw = [...files.values()].reduce((n, b) => n + b.length, 0);
 console.log(`Webxdc: ${OUT} (${bytes.length.toLocaleString()} bytes, ${Object.keys(archive).length} entries)`);
 console.log(`  raw:    ${raw.toLocaleString()} bytes`);

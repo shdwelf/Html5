@@ -1,0 +1,19 @@
+{
+  "edition": "San Gabriel Valley field atlas / new 2026 ACME-TJWS JAR",
+  "date": "2026-11-17",
+  "file": "wiki.in.a.jar",
+  "bytes": 12640728,
+  "sha256": "c9277100ca03d7d0b1efd9875114f2833f036e765dddfca50b743db881826043",
+  "sourceSnapshot": "8427c0385434e30de83f42d46c063ce0edd178eacdda6bd2c3da7f5378fd4304",
+  "sourcePages": 57,
+  "scope": "Focused public San Gabriel Valley field atlas; fixed source list, not a full repository snapshot.",
+  "atlas": {
+    "file": "san-gabriel-valley-field-atlas.djvu",
+    "pages": 8,
+    "bytes": 2088015,
+    "sha256": "d843c1a092c7519981a22795f5dd4bf212395679bb1364adb5dec9b2b62fd674"
+  },
+  "runtime": "Java 11+; no native DjVu plugin, JDK, network feeds or external asset server needed to read.",
+  "build": "JAVA_HOME=/path/to/jdk node scripts/build-sgv-delivery.mjs",
+  "validation": "Run SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs; building is not itself a browser/device test."
+}

@@ -8,6 +8,7 @@
   <title>Ensō &amp; Haiku Wallet Forging Engine · Art Studio</title>
   <link rel="icon" href="./img/app-192.png" sizes="192x192" />
   <link rel="stylesheet" href="./css/studio.css" />
+  <link rel="stylesheet" href="./css/studio-field.css" />
   <script src="./webxdc.js"></script>
 </head>
 <body>
@@ -43,6 +44,7 @@
         <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="validatorPanel" data-panel="validatorPanel"><span>04</span>VALIDATOR</button>
         <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="catalogPanel" data-panel="catalogPanel"><span>05</span>PATTERN LIBRARY</button>
         <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="mintPanel" data-panel="mintPanel"><span>06</span>MINT CARD</button>
+        <button type="button" class="studio-tab" role="tab" aria-selected="false" aria-controls="fieldPanel" data-panel="fieldPanel"><span>07</span>FIELD STUDIO</button>
       </nav>
       <div class="wm4d-bar" id="wm4dBar" aria-label="4D window manager">
         <div class="wm4d-brand"><span>4Dwm</span><b id="wm4dState">FLOATING</b></div>
@@ -61,7 +63,7 @@
               <div><span class="panel-index">SOURCE</span><h2 id="source-heading">Mnemonic input</h2></div>
               <span class="source-lock" title="Input stays in this browser">⌁ LOCAL</span>
             </div>
-            <p class="panel-description">The same private phrase powers every studio view. The phrase is never stored or sent; minted cards save metadata only.</p>
+            <p class="panel-description">The private phrase powers the six keyspace tools; Field Studio is independent. The phrase is never stored or sent; minted cards save metadata only.</p>
             <div class="source-field-head"><label for="studioInput">Recovery phrase</label><span id="studioWordCount">0 words</span></div>
             <div class="source-textarea-wrap">
               <textarea id="studioInput" rows="6" spellcheck="false" autocomplete="off" autocapitalize="none" placeholder="Enter 12, 15, 18, 21, or 24 words…" aria-describedby="sourceHint"></textarea>
@@ -171,6 +173,17 @@
             <div class="poetry-board"><div id="magnetField" class="magnet-field"><span class="fridge-label">FRIDGE / SEASON INDEX</span><div id="fridgeMagnet" class="fridge-magnet" aria-hidden="true"><b>POEM</b><span>PINNED</span></div><div id="poemOutput" class="poem-output"><span class="poem-kicker">READY TO COMPOSE</span><p>Choose a form, then let the magnet find a line.</p></div><span class="magnet-screw screw-a" aria-hidden="true"></span><span class="magnet-screw screw-b" aria-hidden="true"></span></div><aside class="poetry-info"><div class="form-readout"><span id="poemFormLabel">HAIKU</span><b id="poemMeter">5 · 7 · 5</b><p id="poemDescription">A concise seasonal image with a turn or cutting pause.</p></div><div class="saijiki-readout"><span>SAIJIKI / <b id="seasonLabel">AUTUMN</b></span><div id="saijikiList" class="saijiki-list"></div></div><div class="anagram-readout"><span>ANAGRAM THREAD</span><p id="anagramOutput">Enter a source to look for exact word anagrams.</p></div></aside></div>
           </section>
 
+          <section id="fieldPanel" class="studio-panel" role="tabpanel" aria-labelledby="fieldTab" data-panel-view hidden>
+            <div class="stage-toolbar"><div><span class="stage-label">FIELD STUDIO / PUBLIC ART</span><h2>A valley, a place, a heart.</h2></div><span id="fieldStatus" class="stage-state" role="status">PUBLIC ART / NO PHRASE INPUT</span></div>
+            <p class="field-privacy">This panel does not read your mnemonic, wallet state or keyspace seed. Its five field studies, two schematic maps and original contour heart are public artwork. Exports contain the chosen subject and public references, never a recovery phrase. External references open only when you follow a link.</p>
+            <div class="field-tools"><label for="fieldSubject">SUBJECT<select id="fieldSubject"></select></label><label for="heartInk">HEART INK<input id="heartInk" type="color" value="#8f6655"></label><label for="heartRings">CONTOURS<input id="heartRings" type="range" min="3" max="12" value="7"></label><button id="fieldVariation" type="button" class="outline-button">NEW HEART STUDY</button></div>
+            <div id="fieldArtwork" class="field-artwork" aria-label="Public field artwork preview"></div>
+            <div class="field-art-actions"><button id="fieldSvg" type="button" class="outline-button">EXPORT SVG ↓</button><button id="fieldPng" type="button" class="outline-button">EXPORT PNG ↓</button></div>
+            <p id="fieldEvidence" class="field-evidence"></p><div id="fieldSourceLinks" class="field-source-links"></div>
+            <div class="field-art-actions"><a class="pack-link" href="./public/apps/sgv-screensaver/index.html">SCREENSAVER &amp; DJVU ↗</a><a class="pack-link" href="./public/apps/azusa-canyon/index.html">AZUSA CANYON / VRML ↗</a></div>
+            <div id="fieldPlaces" class="field-places" aria-label="Source-linked places and unresolved leads"></div>
+          </section>
+
           <section id="mintPanel" class="studio-panel" role="tabpanel" aria-labelledby="mintTab" data-panel-view hidden>
             <div class="stage-toolbar">
               <div><span class="stage-label">FANTASY TRADING CARD MINT</span><h2>Forge the poem into a collectible.</h2></div>
@@ -211,4 +224,3 @@
   <script type="module" src="./js/studio.js"></script>
 </body>
 </html>
-html>

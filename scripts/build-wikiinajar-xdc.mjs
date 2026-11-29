@@ -23,6 +23,7 @@ import { createHash } from "node:crypto";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { stageWikiFieldAtlas } from "../tools/wikiinajar/stage-field-atlas.mjs";
 // Prefer the installed package; fall back to the vendored copy so the build
 // works in a bare checkout with no node_modules.
 const { zipSync } = await import("fflate").catch(() => import("../vendor/fflate/index.mjs"));
@@ -94,6 +95,7 @@ async function copyTree(src, dst) {
 }
 await copyTree(djvuSrc, path.join(appDir, "djvu-rs"));
 await copyFile(fixture, path.join(appDir, "media", "djvu-smoke.djvu"));
+stageWikiFieldAtlas(appDir);
 
 await writeFile(
   path.join(appDir, "webxdc.js"),
@@ -127,7 +129,7 @@ for (const abs of (await walk(appDir)).sort()) {
   const rel = path.relative(appDir, abs).split(path.sep).join("/");
   archive[rel] = [new Uint8Array(await readFile(abs)), { level: 9, mtime }];
 }
-for (const required of ["index.html", "manifest.toml", "djvu-rs/djvu_rs.js", "media/djvu-smoke.djvu", "docs.json"]) {
+for (const required of ["index.html", "manifest.toml", "djvu-rs/djvu_rs.js", "media/djvu-smoke.djvu", "media/san-gabriel-valley-field-atlas.djvu", "field-atlas/index.html", "djvu-reader/index.html", "azusa-canyon/index.html", "docs.json"]) {
   if (!archive[required]) throw new Error(`bundle missing ${required}`);
 }
 

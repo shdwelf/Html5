@@ -39,6 +39,9 @@ function pageLinks(id,ids) {
 async function previewMedia(page,run) {
   const mount=$('media-preview');mediaCleanup();mediaCleanup=()=>{};mount.replaceChildren();
   if(!page.mime.startsWith('image/'))return;
+  // Never execute arbitrary repository SVG at the wiki origin. Curated atlas
+  // SVGs are separately allowlisted static assets; vault SVGs download only.
+  if(page.mime==='image/svg+xml'){mount.append(element('p','SVG source is available as a download; untrusted vector files are not embedded here.'));return;}
   if(page.mime==='image/vnd.djvu') {
     const hint=element('p','Loading DjVu preview…'),canvas=element('canvas'),controls=element('div');mount.append(hint,canvas,controls);
     try {
@@ -136,6 +139,7 @@ window.addEventListener('hashchange',()=>openPage().catch(e=>status(e.message)))
 try{
   [catalog,capability]=await Promise.all([request('repository.json').then(r=>r.json()),request('api/capabilities').then(r=>r.json())]);
   if(catalog.format!=='repository-wiki'||catalog.version!==1)throw new Error('Unsupported catalog version');
+  if(catalog.scope){$('intro').querySelector('.eyebrow').textContent='FOCUSED PUBLIC COLLECTION';$('intro').querySelector('h2').textContent='A valley in a jar.';$('intro').querySelector('p').textContent=catalog.scope;}
   byId=new Map(catalog.pages.map(p=>[p.id,p]));
   for(const [n,label] of [[catalog.totals.pages,'source pages'],[catalog.bibliography.length,'reference URLs'],[catalog.repositories.length,'repositories']]){const box=element('div');box.append(element('strong',n.toLocaleString()),element('span',label));$('totals').append(box);}
   $('server-mode').textContent=capability.server+' · '+(capability.writable?'authorized writes available':'read-only; local drafts and exports still work');
