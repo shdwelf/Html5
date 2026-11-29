@@ -243,15 +243,18 @@ test('CI watches the archive and verifies the current source tree in both public
   assert.match(networkInventory, /len\(slugs\) != len\(set\(slugs\)\) or set\(slugs\) != expected/u);
   assert.match(networkInventory, /if roots != expected/u);
   assert.match(networkInventory, /f"assets\/apps\/\{slug\}\/index\.html" not in names/u);
-  assert.match(workflow, /for app in \("openpgp-workbench", "torrent-atlas", "armstrong-madison"\)/u);
+  // More reviewed apps may strengthen this byte-binding loop; all original
+  // required runtimes must still be included, not matched as a closed tuple.
+  const byteBoundApps = workflow.match(/for app in \(([^)]+)\):/u)?.[1];
+  for (const name of ['openpgp-workbench', 'torrent-atlas', 'armstrong-madison']) assert.ok(byteBoundApps?.includes(JSON.stringify(name)));
 });
 
 test('the reviewed app is discoverable in public/network catalogs without relaxing the private profile', () => {
   const catalog = buildCatalog();
-  assert.equal(catalog.length, 102);
+  assert.equal(catalog.length, 108);
   const app = catalog.find((item) => item.slug === 'armstrong-madison');
   assert.ok(app); assert.equal(app.hasRemoteResources, false);
-  assert.equal(buildCatalog('network').length, 105);
+  assert.equal(buildCatalog('network').length, 111);
   assert.deepEqual(buildCatalog('private').map((item) => item.slug).sort(), ['helios-observatory', 'prime-viewer']);
   assert.match(read('public/apps/index.html'), /href="\.\/armstrong-madison\/index.html"/u);
   const browser = JSON.parse(read('public/apps/catalog.json'));

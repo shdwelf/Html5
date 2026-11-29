@@ -363,6 +363,97 @@ public final class LocalFileExportSmokeTest {
         assertEquals("true", evaluate(web, "String(localStorage.getItem('openpgp-workbench.public-keyring.v1') === null)"));
     }
 
+    @Test(timeout = 120000)
+    public void restoredAppsUseRealSubnetMathAndNativeEncryptedFileRoundTrips() throws Exception {
+        MainActivity activity = activityRule.launchActivity(null);
+        acceptNetworkWarning();
+        WebView web = find(activity.getWindow().getDecorView());
+        // These cases run in BOTH public and network profiles. No live network,
+        // owner credentials or secret fixtures are involved.
+        load(web, "https://app-netscope.invalid/index.html");
+        evaluate(web, "document.getElementById('cidr').value='2001:db8::23/64';" +
+                "document.getElementById('candidate').value='2001:db8::1';" +
+                "document.getElementById('calculate').click(); 'calculated'");
+        assertTrue(evaluate(web, "document.getElementById('subnet-results').textContent").contains("18446744073709551616"));
+        assertTrue(evaluate(web, "document.getElementById('membership').textContent").contains("inside"));
+
+        load(web, "https://app-network-topology.invalid/index.html");
+        evaluate(web, "document.getElementById('demo').click(); 'synthetic example'");
+        assertEquals("4", evaluate(web, "document.getElementById('host-count').textContent"));
+        for (String name : new String[] { "topology.json", "diagram.svg" }) {
+            Uri destination = document(name);
+            Instrumentation.ActivityMonitor saving = picker(Intent.ACTION_CREATE_DOCUMENT, Activity.RESULT_OK, destination);
+            try {
+                String button = "topology.json".equals(name) ? "export-json" : "export-svg";
+                evaluate(web, "document.getElementById('html5-local-save-status')?.remove();" +
+                        "document.getElementById('" + button + "').click(); 'requested'");
+                await(web, "document.getElementById('html5-local-save-status')?.textContent || ''", "Saved ");
+                assertEquals("one real native system-save request", 1, saving.getHits());
+                String saved = new String(read(destination), StandardCharsets.UTF_8);
+                if ("topology.json".equals(name)) {
+                    JSONObject report = new JSONObject(saved);
+                    assertTrue(report.getBoolean("synthetic"));
+                    assertEquals(4, report.getJSONArray("hosts").length());
+                    assertEquals(2, report.getJSONArray("edges").length());
+                } else {
+                    assertTrue(saved.startsWith("<svg"));
+                    assertTrue(saved.contains("SYNTHETIC EXAMPLE"));
+                    assertFalse(saved.contains("<script"));
+                }
+                assertTrue(evaluate(web, "document.getElementById('html5-local-save-status').textContent").contains("read-back verified"));
+            } finally {
+                instrumentation.removeMonitor(saving);
+                activity.getContentResolver().delete(destination, null, null);
+            }
+        }
+        evaluate(web, "document.getElementById('clear').click(); 'cleared'");
+
+        for (String slug : new String[] { "zen-wallet", "bip39-haiku", "haikuie" }) {
+            load(web, "https://app-" + slug + ".invalid/index.html");
+            evaluate(web, "document.getElementById('public-vector').click(); 'public fixture'");
+            await(web, "String(document.getElementById('candidate').hidden)", "false");
+            evaluate(web, "document.getElementById('keep').click();" +
+                    "document.getElementById('passphrase').value='synthetic Android research only';" +
+                    "document.getElementById('passphrase').dispatchEvent(new Event('input',{bubbles:true})); 'ready'");
+            Uri destination = document("research.haikuvault");
+            Instrumentation.ActivityMonitor saving = picker(Intent.ACTION_CREATE_DOCUMENT, Activity.RESULT_OK, destination);
+            try {
+                evaluate(web, "document.getElementById('export').click(); 'requested'");
+                await(web, "document.getElementById('html5-local-save-status')?.textContent || ''", "Saved ");
+                assertEquals("one completed native encrypted-file save per tool", 1, saving.getHits());
+                String saved = new String(read(destination), StandardCharsets.UTF_8);
+                assertTrue(saved.startsWith("haiku-vault-v1."));
+                assertFalse(saved.contains("abandon"));
+                assertFalse(saved.contains("synthetic Android research only"));
+            } finally { instrumentation.removeMonitor(saving); }
+            try {
+                evaluate(web, "document.getElementById('lock').click();" +
+                        "document.getElementById('passphrase').value='synthetic Android research only';" +
+                        "document.getElementById('passphrase').dispatchEvent(new Event('input',{bubbles:true})); 'cleared'");
+                assertEquals("0", evaluate(web, "String(document.querySelectorAll('#records .record').length)"));
+                Instrumentation.ActivityMonitor opening = picker(Intent.ACTION_OPEN_DOCUMENT, Activity.RESULT_OK, destination);
+                try {
+                    WebViewTestInput.tapElement(instrumentation, web, "vault-file");
+                    await(web, "document.getElementById('status').textContent", "Authenticated and validated 1 records.");
+                    assertEquals("one trusted selected-file import", 1, opening.getHits());
+                    assertEquals("1", evaluate(web, "String(document.querySelectorAll('#records .record').length)"));
+                    assertEquals("", evaluate(web, "document.getElementById('passphrase').value"));
+                    assertEquals("0", evaluate(web, "String(localStorage.length + sessionStorage.length)"));
+                } finally { instrumentation.removeMonitor(opening); }
+            } finally {
+                activity.getContentResolver().delete(destination, null, null);
+                evaluate(web, "document.getElementById('lock').click(); 'cleared'");
+            }
+        }
+        load(web, "https://app-cybervault.invalid/index.html");
+        assertEquals("0", evaluate(web, "String(document.querySelectorAll('input[type=password]').length)"));
+        evaluate(web, "document.getElementById('enter-local-desktop').click(); 'entered demo'");
+        await(web, "String([...document.querySelectorAll('button')].some(node=>node.textContent.trim()==='Waves Exchange'))", "true");
+        evaluate(web, "[...document.querySelectorAll('button')].find(node=>node.textContent.trim()==='Waves Exchange').click(); 'gate'");
+        await(web, "String(!!document.querySelector('[data-restoration-gate=\"Waves is not connected\"]'))", "true");
+        assertEquals("0", evaluate(web, "String(localStorage.length + sessionStorage.length)"));
+    }
+
     private Uri document(String name) throws Exception {
         android.content.Context context = instrumentation.getContext();
         ProviderInfo provider = context.getPackageManager().getProviderInfo(new ComponentName(context, SyntheticDocumentProvider.class), 0);

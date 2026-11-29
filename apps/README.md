@@ -1,5 +1,9 @@
 # apps/
 
+## Maintained restoration batch: six requested apps
+
+Network Topology, NetScope, Cybervault, Zen Wallet, BIP-39 Haiku and Haikuie now have reviewed public entries and deterministic standalone XDCs. Shared maintained source lives in [`network-topology/`](network-topology/README.md) and [`poetic-wallet/`](poetic-wallet/README.md); `scripts/build-backlog-apps.mjs` preserves and hash-checks all six original documents and repairs the Cybervault desktop. Network tools analyze imported evidence rather than guessing LAN devices. Mnemonic tools are research-only, **not for funds**. Cybervault is a local demo, not a secure vault. See the [delivered scope, validation boundaries and remaining backlog](../docs/app-restoration-backlog.md). Historical source rows below are not blanket runtime/privacy approval.
+
 ## Maintained addition: Armstrong–Madison Cipher Lab
 
 [`armstrong-madison/`](armstrong-madison/README.md) preserves the supplied XDC's 18-section workbench, fixes its working-key recursion, and adds an offline source-checked dossier and reproducible key audit. The browser/Android public copy is `public/apps/armstrong-madison/`; the rebuilt `armstrong-madison-cipher.xdc` includes bounded evidence and notices. A complete February decipherment is **not** established. See the [research review](../docs/armstrong-madison-cipher-review-2026-11-17.md).

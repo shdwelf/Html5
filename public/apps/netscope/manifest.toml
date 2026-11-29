@@ -1,0 +1,3 @@
+name = "NetScope"
+description = "Exact local IPv4/IPv6 subnet detective, gateway membership and imported observations. No Nmap execution, browser port-state inference or bypass claims."
+source_code_url = "https://github.com/shdwelf/Html5"

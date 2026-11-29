@@ -7,6 +7,7 @@ import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCatalog, NETWORK_APP_SOURCES } from "./build-html5-offline-launcher-assets.mjs";
 import { SOUND_SNAPSHOTS } from "./build-sound-apps.mjs";
+import { RESTORED_APPS } from "./build-backlog-apps.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PRIVATE_MARKERS = /(?:dna|genetic|family|greeran|seize[-_ ]?quartiers|gedcom|ahnentafel|resume|portfolio|lisa[-_])/i;
@@ -21,6 +22,8 @@ export function auditAppSources() {
   const reviewed = new Map(SOUND_SNAPSHOTS.map((snapshot) => [snapshot.source, { slug: snapshot.slug, file: snapshot.output }]));
   reviewed.set("apps/anc-studio-ultra-html5-active-noise-control-lab", { slug: "anc-studio", file: "index.html", note: "Maintained offline mirror; local Tailwind build." });
   reviewed.set("apps/cyberchef.html", { slug: "cyberchef", file: "index.html", note: "Legacy redirect; maintained bundled app is used." });
+  for (const app of RESTORED_APPS) reviewed.set(app.source, { slug: app.slug, file: 'index.html', replacement: true, note: 'Maintained reviewed replacement with bounded offline scope and explicit capability limits; original preserved. Not an unchanged runtime/security approval.' });
+  reviewed.set('apps/poetic-wallet/index.html', { slug: 'zen-wallet', file: 'index.html', maintained: true, note: 'Canonical shared research-only wallet template; no private material or automatic persistence.' });
   const network = new Map(NETWORK_APP_SOURCES.map((app) => [app.sourcePath, app.slug]));
   const entries = [];
   for (const source of tracked) {
@@ -35,7 +38,7 @@ export function auditAppSources() {
     let disposition = "review-required", reason = "Preserved source; privacy, completeness and runtime dependencies are not approved for public packaging.";
     let packaged;
     if (reviewed.has(source)) {
-      packaged = reviewed.get(source); disposition = "bundled-reviewed-snapshot"; reason = packaged.note ?? "Complete snapshot preserved; deterministic sanitized public copy included.";
+      packaged = reviewed.get(source); disposition = packaged.maintained ? 'bundled-maintained-app' : packaged.replacement ? 'bundled-reviewed-replacement' : 'bundled-reviewed-snapshot'; reason = packaged.note ?? "Complete snapshot preserved; deterministic sanitized public copy included.";
     } else if (network.has(join(ROOT, source))) {
       packaged = { slug: network.get(join(ROOT, source)), file: "index.html" }; disposition = "network-only"; reason = "Explicit opt-in network source; not copied into offline profiles.";
     } else if (parts.length === 3 && publicSlugs.has(parts[1])) {

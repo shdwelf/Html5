@@ -50,6 +50,8 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // These are bounded research evidence, not public application manuals.
   "docs/research/keybase-review/source-register.json",
   "docs/research/sasixp/source-register.json",
+  // Operational app-restoration validation/backlog, not offline manual data.
+  "docs/app-restoration-backlog.json",
 ]);
 
 // Reserved local research paths may be absent in a public checkout. Keep them
@@ -122,6 +124,8 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/samsung-secure-folder-saurik-cydia-review.md",
   "docs/keybase-web-secret-key-and-android-review.md",
   "docs/sasixp-legacy-student-system-review.md",
+  "docs/app-restoration-backlog.md",
+  "docs/android-sdk-toolchain-followup.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",
   "docs/chipwright-restore-status-2026-10-22.md",

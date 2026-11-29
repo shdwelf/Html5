@@ -126,11 +126,11 @@ try{await withBrowser(deps,async instance=>{browser=instance;
     }finally{await r.close();}
   });
 
-  await test('browser catalogs expose Vincennes publicly and GodEye only in the 105-app network library',async()=>{
+  await test('browser catalogs expose Vincennes publicly and GodEye only in the 111-app network library',async()=>{
     const r=await boot({app:'/public/apps/index.html'}),p=r.page;
-    try{await p.waitForFunction(()=>document.getElementById('app-count').textContent==='102 of 102 approved apps');await set(p,'#app-search','Vincennes');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'./vincennes-command-viewer/index.html');
+    try{await p.waitForFunction(()=>document.getElementById('app-count').textContent==='108 of 108 approved apps');await set(p,'#app-search','Vincennes');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'./vincennes-command-viewer/index.html');
       await set(p,'#app-search','godseye');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),0);
-      await p.goto(origin+'/public/apps/network.html',{waitUntil:'load'});await p.waitForFunction(()=>document.getElementById('app-count').textContent==='105 of 105 approved apps');await set(p,'#app-search','godseye');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'../network-apps/godseye/index.html');
+      await p.goto(origin+'/public/apps/network.html',{waitUntil:'load'});await p.waitForFunction(()=>document.getElementById('app-count').textContent==='111 of 111 approved apps');await set(p,'#app-search','godseye');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'../network-apps/godseye/index.html');
     }finally{await r.close();}
   });
 

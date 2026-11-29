@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "source": "apps/netscope.html",
+  "sourceSha256": "5348549f5dfd7c030a354675d2db63362b6ef4e176687686f93f6d23c3f984ed",
+  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
+  "limitations": "Exact local IPv4/IPv6 subnet detective, gateway membership and imported observations. No Nmap execution, browser port-state inference or bypass claims.",
+  "outputs": {
+    "index.html": {
+      "bytes": 5479,
+      "sha256": "d5956fb4cde64a94b2a41b1b03fb6e899041bd12b2f04baf01674717f776aa84"
+    },
+    "app.mjs": {
+      "bytes": 9100,
+      "sha256": "c412a5366bc8222194161ea64f41a7d81336955017a0c7c17fc593cab5d1c366"
+    },
+    "core.mjs": {
+      "bytes": 10482,
+      "sha256": "f2401857a7dd132238b1e6d1cf322376a663c1a79b6d1917b92ce601348a5321"
+    },
+    "styles.css": {
+      "bytes": 5405,
+      "sha256": "3fe12ee86cfa1ab90a82db5b8420277f87ea8ec6a222717f00ea6a4f84b81c7b"
+    },
+    "README.md": {
+      "bytes": 2926,
+      "sha256": "77278e75c6f56d9c1670faca9baa745452dccfea4a6af8bf0c9a5f1c60902e6d"
+    },
+    "manifest.toml": {
+      "bytes": 239,
+      "sha256": "4ede4dc9c66bf1d4c17096ddcc23126861888475fccfc304caa7bc98b9f86af3"
+    }
+  }
+}

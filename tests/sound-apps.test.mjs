@@ -50,7 +50,7 @@ test("source audit accounts for every imported app without silently publishing p
   }
   assert.equal(report.entries.find((entry) => entry.source === "apps/aura-soundstudio-pro-thx-dolby-atmos-bose-anc-real")?.disposition, "unbuilt-placeholder");
   assert.equal(report.entries.find((entry) => entry.source === "apps/dna_dashboard.html")?.disposition, "private-review-required");
-  assert.equal(report.entries.find((entry) => entry.source === "apps/HAIKU_WALLETv3.html")?.disposition, "security-review-required");
+  assert.equal(report.entries.find((entry) => entry.source === "apps/HAIKU_WALLETv3.html")?.disposition, "bundled-reviewed-replacement");
   assert.equal(report.entries.find((entry) => entry.source === "apps/ads-b-radar-scope")?.disposition, "network-only");
   assert.match(report.inventorySha256, /^[a-f0-9]{64}$/);
 });

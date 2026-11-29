@@ -7,10 +7,11 @@
   context.textContent = (secure ? "Secure context" : "Not a secure context") + (microphone ? " · microphone API available, permission not requested" : " · microphone API unavailable");
   const profile = document.body.dataset.catalogProfile === "network" ? "network" : "public";
   let apps = [], ready = false;
+  const normalized = (value) => value.normalize("NFKD").toLocaleLowerCase().replace(/[._\u2010-\u2015-]+/gu, " ").replace(/\s+/gu, " ").trim();
   function render() {
     if (!ready) return;
-    const query = search.value.trim().toLocaleLowerCase();
-    const shown = apps.filter((app) => `${app.name} ${app.slug} ${app.description}`.toLocaleLowerCase().includes(query));
+    const query = normalized(search.value);
+    const shown = apps.filter((app) => normalized(`${app.name} ${app.slug} ${app.description}`).includes(query));
     list.replaceChildren();
     for (const app of shown) {
       const link = document.createElement("a"), title = document.createElement("h2"), description = document.createElement("p"), tag = document.createElement("span");

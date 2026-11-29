@@ -28,7 +28,15 @@ import { sync4dwmWindowAssets } from "./build-4dwm-window-assets.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_APPS = join(ROOT, "public", "apps");
-const EXPECTED_ENTRYPOINTS = 102;
+const reviewedInventory = JSON.parse(readFileSync(join(ROOT, 'config/public-app-inventory.json'), 'utf8'));
+if (reviewedInventory.schema !== 1 || !Array.isArray(reviewedInventory.slugs) || !reviewedInventory.slugs.length || reviewedInventory.slugs.some((slug) => typeof slug !== 'string') || new Set(reviewedInventory.slugs).size !== reviewedInventory.slugs.length) throw new Error('Invalid exact reviewed public inventory.');
+export const REVIEWED_PUBLIC_APP_SLUGS = Object.freeze(reviewedInventory.slugs);
+const EXPECTED_ENTRYPOINTS = REVIEWED_PUBLIC_APP_SLUGS.length;
+export function verifyReviewedPublicApps(apps) {
+  const actual = apps.map((app) => app.slug).sort(), expected = [...REVIEWED_PUBLIC_APP_SLUGS].sort();
+  if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Public app identities differ from config/public-app-inventory.json; review additions/removals before packaging.');
+  return apps;
+}
 export const PRIVATE_APP_SLUGS = Object.freeze(["helios-observatory", "prime-viewer"]);
 export const NETWORK_APP_SOURCES = Object.freeze([
   {
@@ -156,7 +164,7 @@ export function discoverApps() {
 }
 
 export function appsForProfile(profile = "public") {
-  const apps = discoverApps();
+  const apps = verifyReviewedPublicApps(discoverApps());
   if (profile === "public") return apps;
   if (profile === "network") {
     const seen = new Set(apps.map((app) => app.slug));

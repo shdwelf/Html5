@@ -22,7 +22,9 @@ public final class SyntheticDocumentProvider extends ContentProvider {
         String name = uri.getLastPathSegment();
         if (!"export.asc".equals(name) && !"import.asc".equals(name) &&
                 !"corrupt.asc".equals(name) && !"denied.asc".equals(name) &&
-                !"v6-full.asc".equals(name) && !"v6-reduced.asc".equals(name)) throw new FileNotFoundException();
+                !"v6-full.asc".equals(name) && !"v6-reduced.asc".equals(name) &&
+                !"research.haikuvault".equals(name) && !"topology.json".equals(name) &&
+                !"diagram.svg".equals(name)) throw new FileNotFoundException();
         File directory = new File(getContext().getCacheDir(), "synthetic-picker-documents");
         if (!directory.isDirectory() && !directory.mkdirs()) throw new FileNotFoundException();
         return new File(directory, name);
@@ -38,7 +40,13 @@ public final class SyntheticDocumentProvider extends ContentProvider {
         }
         return ParcelFileDescriptor.open(file, ParcelFileDescriptor.parseMode(mode));
     }
-    @Override public String getType(Uri uri) { return "application/pgp-keys"; }
+    @Override public String getType(Uri uri) {
+        String name = uri.getLastPathSegment();
+        if ("research.haikuvault".equals(name)) return "text/plain";
+        if ("topology.json".equals(name)) return "application/json";
+        if ("diagram.svg".equals(name)) return "image/svg+xml";
+        return "application/pgp-keys";
+    }
     @Override public Cursor query(Uri uri, String[] projection, String selection, String[] selectionArgs, String sortOrder) {
         try {
             File file = document(uri);
