@@ -22,4 +22,6 @@ python3 tools/document-workshop/fetch-print-reference.py
 python3 -m unittest discover -s tests -p test_document_workshop.py -v
 ```
 
+The reports directory must be **new or empty** on each invocation; stale reports are refused, not reused as evidence. Ghidra rejects dot-prefixed components anywhere in a project path, so the wrapper creates a private disposable project under `/tmp/html5-ghidra-*` and removes it even on failure. Only the text reports go into `.cache/`; no native project/database is retained there.
+
 The GitHub `Document workshop review` workflow runs the synthetic control and the fixed historical-reference acquisition for PR review; manual dispatch retains explicit `ghidra_control` and `fetch_print_reference` opt-ins. Check the exact-head job and retained artifact before claiming either ran successfully. It uses Temurin JDK 21 and the official pinned Ghidra release, downloads only the historical printing guide, uploads report/reference artifacts, and never commits executables or Ghidra databases. A parser/decompiler result on the synthetic control is not a Ramrod result. Neither static analysis nor hash matches establish that unknown bytes are safe to execute.

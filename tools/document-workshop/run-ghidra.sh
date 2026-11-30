@@ -23,8 +23,15 @@ grep -qx 'application.version=12.1.4' "$GHIDRA_HOME/Ghidra/application.propertie
 test -x "$GHIDRA_HOME/support/analyzeHeadless"
 export PATH="$JAVA_HOME/bin:$PATH"
 root="$(cd "$(dirname "$0")/../.." && pwd)"
-mkdir -p "$root/.cache/document-workshop" "$output"
-projects="$(mktemp -d "$root/.cache/document-workshop/projects-XXXXXX")"
+mkdir -p "$output"
+if [ -n "$(find "$output" -maxdepth 1 -mindepth 1 -print -quit)" ]; then
+  echo 'Reports directory must be new or empty; refusing stale native evidence.' >&2
+  exit 2
+fi
+# Ghidra rejects project paths with ANY dot-prefixed component, including
+# .cache. Keep only the disposable, mode-700 project under a non-hidden /tmp
+# path; reports may remain in the ignored workspace cache. Never retain the DB.
+projects="$(mktemp -d /tmp/html5-ghidra-XXXXXX)"
 trap 'rm -rf -- "$projects"' EXIT
 "$JAVA_HOME/bin/java" -version > "$output/java-version.txt" 2>&1
 # Do not force a 16-bit language onto a DOS extender/LE/PE payload. Ghidra's
