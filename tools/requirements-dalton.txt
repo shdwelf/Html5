@@ -1,0 +1,3 @@
+# Acquisition-only Python wheels. Not browser, Android or application runtime dependencies.
+numpy==2.2.6
+rasterio==1.4.3
