@@ -1,0 +1,38 @@
+{
+  "schema": "public-download-index/1",
+  "referenceDate": "2026-11-17",
+  "source": "https://letterwriters.org/",
+  "scope": "All 20 PDF links and two PNG download links transcribed from the public archival homepage as read. This is a link index, not mirrored files, authenticated captures, a full historical inventory or permission to reproduce the artwork. Individual current PDF bytes have not all been checked.",
+  "organizationStatus": "The official archival homepage says the Alliance began in 2007, retired in summer 2020, no longer has old member accounts, and does not retain other retired download files.",
+  "downloads": [
+    { "title": "Book Club Newsletter — Fall 2018", "url": "https://letterwriters.org/pdfs/LWA-BookClub_Newsletter_01.pdf", "kind": "PDF", "role": "newsletter" },
+    { "title": "Book Club Newsletter — Winter 2018", "url": "https://letterwriters.org/pdfs/LWA-BookClub-Newsletter_02.pdf", "kind": "PDF", "role": "newsletter" },
+    { "title": "Book Club Newsletter — Spring 2019", "url": "https://letterwriters.org/pdfs/Newsletter_Vol_03.pdf", "kind": "PDF", "role": "newsletter" },
+    { "title": "Book Club Newsletter — Winter 2019", "url": "https://letterwriters.org/pdfs/Bookclub_newsletter.pdf", "kind": "PDF", "role": "newsletter" },
+    { "title": "Farewell envelope artwork", "url": "https://letterwriters.org/pdfs/LWA_postage-farewell.png", "kind": "PNG", "role": "artwork — not postage" },
+    { "title": "Plain envelope artwork", "url": "https://letterwriters.org/pdfs/LWA_postage-upload.png", "kind": "PNG", "role": "artwork — not postage" },
+    { "title": "10th Anniversary Stationery", "url": "https://letterwriters.org/pdfs/anniversary_stationery.pdf", "kind": "PDF", "role": "stationery" },
+    { "title": "Folding Stationery", "url": "https://letterwriters.org/pdfs/Folding-Stationery.pdf", "kind": "PDF", "role": "stationery" },
+    { "title": "Via Camel Rate Fauxstage", "url": "https://letterwriters.org/pdfs/Via-Camel_LWA.pdf", "kind": "PDF", "role": "artistamp — not postage" },
+    { "title": "Heart Award Stationery", "url": "https://letterwriters.org/pdfs/LWA-ValentineStationery.pdf", "kind": "PDF", "role": "stationery" },
+    { "title": "Year of the Rat Artistamp", "url": "https://letterwriters.org/pdfs/year_of_the_rat_stamps.pdf", "kind": "PDF", "role": "artistamp — not postage" },
+    { "title": "Year of the Rooster Artistamp", "url": "https://letterwriters.org/pdfs/YearOfTheRoosterStamps.pdf", "kind": "PDF", "role": "artistamp — not postage" },
+    { "title": "Year of the Dog Artistamp", "url": "https://letterwriters.org/pdfs/year_of_the_dog_stamps.pdf", "kind": "PDF", "role": "artistamp — not postage" },
+    { "title": "Year of the Pig Artistamp", "url": "https://letterwriters.org/pdfs/year_of_the_pig_stamps.pdf", "kind": "PDF", "role": "artistamp — not postage" },
+    { "title": "Perpetual Calendar — Dates and Month", "url": "https://letterwriters.org/pdfs/LWA-Calendar.pdf", "kind": "PDF", "role": "paper model" },
+    { "title": "Perpetual Calendar — Days, Month and Dates", "url": "https://letterwriters.org/pdfs/LWA-Calendar-days.pdf", "kind": "PDF", "role": "paper model" },
+    { "title": "DIY Cipher Wheel", "url": "https://letterwriters.org/pdfs/LWA-Cipher_Wheel.pdf", "kind": "PDF", "role": "paper toy — not secure cryptography" },
+    { "title": "Ingress Stationery", "url": "https://letterwriters.org/pdfs/ingress-stationery.pdf", "kind": "PDF", "role": "stationery" },
+    { "title": "Ingress Note Cards", "url": "https://letterwriters.org/pdfs/ingress-note-cards.pdf", "kind": "PDF", "role": "notecards" },
+    { "title": "Ingress Resistance Note Cards", "url": "https://letterwriters.org/pdfs/ingress-note-cards-resistance.pdf", "kind": "PDF", "role": "notecards" },
+    { "title": "Pigeon Scarf Knitting Pattern", "url": "https://letterwriters.org/pdfs/LWA-PigeonScarf.pdf", "kind": "PDF", "role": "novelty model, never a real bird" },
+    { "title": "Lucky Letter Writing Stationery", "url": "https://letterwriters.org/pdfs/LuckyLetterStationery.pdf", "kind": "PDF", "role": "stationery" }
+  ],
+  "vmail": {
+    "status": "historical public lead — PDF not recovered or authenticated",
+    "discovery": "https://www.ruffledblog.com/freebie-fridays-printable-v-mail-stationery/",
+    "historicalPost": "https://16sparrows.typepad.com/letterwritersalliance/2008/01/v-mail-free-dow.html",
+    "historicalFile": "https://16sparrows.com/LWA/images/V-Mail.pdf",
+    "limit": "The modern Typepad URL redirected to a shutdown notice. Internet Archive item search returned zero results for the exact organization name; a narrowly filtered letterwriters.org V-mail CDX query returned an empty array and the broader 16sparrows CDX request failed. None proves the PDF was never captured. Forge supplies its own clearly labeled original letter form, not this artwork."
+  }
+}

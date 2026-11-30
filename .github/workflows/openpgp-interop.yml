@@ -99,7 +99,28 @@ jobs:
       - name: Run mandatory GnuPG, gpgv, PGPy and existing symmetric controls
         # Test homes contain only random synthetic identities and are removed
         # in finally blocks, with each dedicated gpg-agent stopped first.
-        run: node --test tests/openpgp-native-interop.test.mjs tests/openpgp-key-interop.test.mjs tests/openpgp-workbench.test.mjs
+        # Bounded redacted TAP annotations remain readable when log storage is
+        # unreachable; no secret files, key homes or key artifacts are uploaded.
+        shell: bash
+        run: |
+          set -euo pipefail
+          log="$RUNNER_TEMP/openpgp-native-controls.tap"
+          status=0
+          node --test tests/openpgp-native-interop.test.mjs tests/openpgp-key-interop.test.mjs tests/openpgp-workbench.test.mjs > "$log" 2>&1 || status=$?
+          cat "$log"
+          python3 - "$log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          text=Path(sys.argv[1]).read_text(errors='replace')
+          text=re.sub(r'-----BEGIN PGP [^-]+-----.*?-----END PGP [^-]+-----', '[redacted synthetic armor]', text, flags=re.S)
+          # Only failure metadata/stack, never assertion actual/expected blobs.
+          allowed=('not ok ', '  duration_ms:', '  location:', '  failureType:', '  error:', '  code:', '  name:', '  stack:', '    TestContext.', '    async Test', '# tests ', '# pass ', '# fail ', '# skipped ')
+          lines=[line for line in text.splitlines() if line.startswith(allowed)]
+          summary='\n'.join(lines)[-10000:]
+          summary=summary.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+          print('::notice title=Synthetic native OpenPGP test summary::'+summary)
+          PY
+          exit "$status"
 
 
   large-rsa:

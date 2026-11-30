@@ -1,0 +1,27 @@
+{
+  "schema": "postcard-forge-postal-reference/1",
+  "referenceDate": "2026-11-17",
+  "scope": "US domestic reference only. Not live rates, valid postage, a carrier quote, mailability certification or address validation.",
+  "noticeEditionAsRead": "Notice 123 — Effective October 04, 2026",
+  "source": "https://pe.usps.com/text/dmm300/Notice123.htm#_c037",
+  "rates": { "retailPostcardCents": 65, "stampedLetterOneOunceCents": 82, "eddmRetailCents": 26 },
+  "retail": { "minLengthIn": 5, "maxLengthIn": 6, "minHeightIn": 3.5, "maxHeightIn": 4.25, "minThicknessIn": 0.007, "maxThicknessIn": 0.016 },
+  "commercialCard": { "maxLengthIn": 9, "maxHeightIn": 6, "notRetailCardPrice": true },
+  "barcodeClearZone": { "widthIn": 4.75, "heightIn": 0.625, "edge": "bottom-right", "guideOnly": true },
+  "stampPlaceholder": { "widthIn": 0.8, "heightIn": 0.92, "notANetStampsStockTemplate": true, "note": "Visual placement placeholder, not a denomination-dependent label specification, indicium or valid postage." },
+  "sources": [
+    { "title": "USPS retail postcard dimensions", "url": "https://pe.usps.com/businessmail101?ViewName=Cards" },
+    { "title": "USPS commercial card dimensions (different class)", "url": "https://pe.usps.com/text/qsg300/Q201.htm" },
+    { "title": "Barcode and OCR placement", "url": "https://pe.usps.com/text/qsg300/Q201a.htm" },
+    { "title": "EDDM Retail preparation, quantity and indicia", "url": "https://www.usps.com/business/every-door-direct-mail.htm" },
+    { "title": "EDDM eligibility and physical standards", "url": "https://pe.usps.com/text/dmm300/143.htm" },
+    { "title": "Stamps.com subscription terms — trial is not unlimited postage", "url": "https://www.stamps.com/pricing/" },
+    { "title": "Stamps.com postcard guide (contains stale prices; not the rate authority)", "url": "https://www.stamps.com/usps/postcards/" },
+    { "title": "Print NetStamps with authorized stock and vendor software", "url": "https://www.stamps.com/article/how-to-print-netstamps/" }
+  ],
+  "offers": [
+    { "title": "Free design, not free delivery", "detail": "All ten original Forge designs and exports are free to use. Supply your own paper, ink and valid postage." },
+    { "title": "Stamps.com trial", "detail": "The inspected primary pricing page offers a 30-day risk-free subscription trial, with recurring monthly billing unless cancelled. Postage and optional add-ons are charged separately. Credits and eligibility vary by offer; no guaranteed $10 credit is built into Forge.", "url": "https://www.stamps.com/pricing/" },
+    { "title": "Free stationery downloads", "detail": "The Letter Writers Alliance archival site links free printables. Download availability is not a redistribution license and artistamps are not postage.", "url": "https://letterwriters.org/" }
+  ]
+}
