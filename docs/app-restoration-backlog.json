@@ -208,10 +208,11 @@
       "status": "local-gates-passed-native-ci-required",
       "selectedNodeRegression": {
         "status": "passed",
-        "tests": 98,
+        "tests": 103,
         "failed": 0,
         "skipped": 0,
-        "log": ".cache/app-backlog/node-validation-png-final.log"
+        "log": ".cache/app-backlog/pr260-review/hash-navigation-node.log",
+        "scope": "Ten selected suites: integrated/backlog, launcher/local export/runner/recovery/recipient/Drive/OpenPGP v6/sound; includes exact readiness-script negative controls."
       },
       "integratedCoreContracts": {
         "status": "passed",
@@ -323,6 +324,25 @@
         "skipped": 0,
         "log": ".cache/app-backlog/sgv-browser-integrated.log"
       }
+    },
+    "earlierIntegratedNativeAttempt": {
+      "head": "5c306733ba58a2ded44a13bc8b0442b3cc9de745",
+      "url": "https://github.com/shdwelf/Html5/actions/runs/46425508559",
+      "allThreeProfilesBuilt": true,
+      "publicNetworkInstrumentationCompiled": true,
+      "actualPassed": 19,
+      "failed": 2,
+      "skipped": 0,
+      "phaseExitCodes": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "acceptance": "FAILED: do not treat 19 passes as the required 21.",
+      "cause": "Both new integrated cases stopped in the navigation-readiness helper when the real suite added #tool=workbench. The encrypted Research/Banano round trips were not yet reached.",
+      "followup": "Helper removes only the fragment, preserving exact origin/path/query plus unique navigation nonce in native history, WebView URL and DOM readiness. Deadlines, all 21 cases and five zero-exit gates unchanged. Consult the corrected exact-head CI receipt."
     }
   },
   "standingGates": [

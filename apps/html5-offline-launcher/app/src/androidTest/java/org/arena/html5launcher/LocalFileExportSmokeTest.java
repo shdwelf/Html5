@@ -41,6 +41,7 @@ import java.util.concurrent.atomic.AtomicReference;
 @RunWith(AndroidJUnit4.class)
 public final class LocalFileExportSmokeTest {
     private static final String PGP_URL = "https://app-openpgp-workbench.invalid/index.html";
+    private static final String DOCUMENT_READY = "(()=>{const documentUrl=new URL(location.href);documentUrl.hash='';return document.readyState+'|'+documentUrl.href+'|'+typeof Html5LocalFiles;})()";
     private final Instrumentation instrumentation = InstrumentationRegistry.getInstrumentation();
     @Rule public final ActivityTestRule<MainActivity> activityRule = new ActivityTestRule<>(MainActivity.class, false, false);
 
@@ -550,16 +551,22 @@ public final class LocalFileExportSmokeTest {
         do {
             instrumentation.runOnMainSync(() -> {
                 android.webkit.WebHistoryItem current = web.copyBackForwardList().getCurrentItem();
-                committed[0] = current != null && requested.equals(current.getUrl()) &&
-                        requested.equals(web.getUrl()) && web.getProgress() == 100;
+                // Hash-tab navigation is not a different document. Preserve
+                // exact origin/path/query (including our unique nonce) in BOTH
+                // native URL observations; only the fragment may change.
+                committed[0] = current != null && requested.equals(documentUrlWithoutFragment(current.getUrl())) &&
+                        requested.equals(documentUrlWithoutFragment(web.getUrl())) && web.getProgress() == 100;
             });
             if (committed[0]) break;
             SystemClock.sleep(100);
         } while (SystemClock.uptimeMillis() < deadline);
         assertTrue("requested packaged document must finish native navigation", committed[0]);
         WebViewTestInput.awaitVisualState(instrumentation, web);
-        await(web, "document.readyState + '|' + location.href + '|' + typeof Html5LocalFiles", "complete|" + requested + "|object");
+        await(web, DOCUMENT_READY, "complete|" + requested + "|object");
         Log.i("Html5LocalFileSmoke", "loaded synthetic packaged page " + url);
+    }
+    private static String documentUrlWithoutFragment(String value) {
+        return value == null ? null : Uri.parse(value).buildUpon().fragment(null).build().toString();
     }
     private String await(WebView web, String expression, String prefix) throws Exception {
         long deadline = SystemClock.uptimeMillis() + 30000; String value = "";
