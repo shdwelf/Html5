@@ -91,6 +91,9 @@ test('shared wiki staging carries the actual atlas, both maps and three complete
   const tmp=mkdtempSync(path.join(ROOT,'.cache/sgv-wiki-test-'));t.after(()=>rmSync(tmp,{recursive:true,force:true}));
   assert.equal(stageWikiFieldAtlas(tmp).sha256,manifest.sha256);
   assert.equal(hash(readFileSync(path.join(tmp,'media',COLLECTION.djvu))),manifest.sha256);
+  for(const dir of ['field-atlas','djvu-reader'])assert.equal(existsSync(path.join(tmp,dir,COLLECTION.djvu)),false,'one shared atlas payload');
+  assert.match(readFileSync(path.join(tmp,'djvu-reader/reader.js'),'utf8'),/openBundled\("\.\.\/media\/san-gabriel-valley-field-atlas\.djvu"\)/u);
+  assert.ok(existsSync(path.join(tmp,'djvu-reader/ebook/djvu-corresponding-source.zip')),'GPL corresponding source travels with the encoder');
   for(const file of ['media/valley-map.svg','media/canyon-map.svg','field-atlas/companion.html','djvu-reader/decoder.worker.js','djvu-reader/vendor/djvu-rs/scalar/djvu_rs_bg.wasm','azusa-canyon/vendor/three.module.min.js','azusa-canyon/azusa-canyon-gateway-morris.wrl'])assert.ok(existsSync(path.join(tmp,file)),file);
   const wiki=read('wikiinajar.html').toString();assert.match(wiki,/"San Gabriel Valley Field Atlas":/);assert.match(wiki,/if\(name==="san-gabriel-valley-field-atlas\.djvu"\)return/);
   assert.ok(exclusionReason('artifacts/sgv/wiki.in.a.jar'),'delivery must not recursively include itself in a repository vault');

@@ -4,7 +4,8 @@
  *
  * A .xdc is a deflated ZIP rooted at index.html + manifest.toml. This script
  * stages the root-level authoring sources as a *flat, offline, multi-file*
- * bundle under public/apps/casefiles/ and zips it deterministically:
+ * bundle under dist/casefiles/ and zips it deterministically. Temporary staging
+ * must not create an unreviewed entry in the exact public-app inventory:
  *
  *   index.html          casefiles.html, with <script src="./webxdc.js"> before
  *                       the module script (the host replaces the shim at
@@ -43,7 +44,7 @@ const { zipSync, unzipSync } = await import("fflate")
   .catch(() => import("../vendor/fflate/index.mjs"));
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const appDir = path.join(root, "public", "apps", "casefiles");
+const appDir = path.join(root, "dist", "casefiles");
 const outName = "casefiles.xdc";
 const mtime = new Date("2026-10-12T00:00:00.000Z"); // reproducible builds
 const checkOnly = process.argv.includes("--check");
@@ -144,6 +145,7 @@ if (!fflateSource.startsWith(nodeOnly)) {
   process.exit(2);
 }
 await writeFile(path.join(appDir, "vendor", "fflate", "index.mjs"), fflateSource.slice(nodeOnly.length));
+await copyFile(path.join(root, "vendor", "fflate", "browser.mjs"), path.join(appDir, "vendor", "fflate", "browser.mjs"));
 await copyFile(path.join(root, "vendor", "fflate", "LICENSE"), path.join(appDir, "vendor", "fflate", "LICENSE"));
 
 /* ------------------------------------------- the Ghidra wasm + languages */

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { unzipSync } from '../vendor/fflate/index.mjs';
 import { browserDeps, ROOT, serve, withBrowser } from './lib-browser.mjs';
+import { assertEmbeddedEbook } from './lib-ebook-ui.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 test('actual classic wiki XDC renders all eight atlas pages and ships the refined canyon/local companions offline', { timeout: 90000 }, async t => {
@@ -25,6 +26,11 @@ test('actual classic wiki XDC renders all eight atlas pages and ships the refine
   assert.equal(hash(archive['media/san-gabriel-valley-field-atlas.djvu']), atlas.sha256);
   for (const name of ['scene.json', 'azusa-canyon-gateway-morris.wrl', 'canyon.js']) {
     assert.equal(hash(archive['azusa-canyon/' + name]), hash(readFileSync(path.join(ROOT, 'public/apps/azusa-canyon', name))), 'current canyon ' + name);
+  }
+  const daltonManifest=JSON.parse(readFileSync(path.join(ROOT,'public/apps/sgv-screensaver/dalton/manifest.json')));
+  for(const [name,entry] of Object.entries(daltonManifest.files)){
+    assert.ok(archive['field-atlas/dalton/'+name], 'Dalton archive asset '+name);
+    assert.equal(hash(archive['field-atlas/dalton/'+name]),entry.sha256,'current actual DEM companion '+name);
   }
   for (const name of ['valley-map.svg', 'canyon-map.svg']) assert.equal(hash(archive['media/' + name]), hash(readFileSync(path.join(ROOT, 'public/apps/sgv-screensaver', name))));
   const { server, port } = await serve(directory);
@@ -55,8 +61,15 @@ test('actual classic wiki XDC renders all eight atlas pages and ships the refine
     await page.goto(origin + '/djvu-reader/index.html', { waitUntil: 'load' });
     await page.click('#atlasButton');
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Page 1 of 8 rendered locally.');
+    await assertEmbeddedEbook(page);
     await page.goto(origin + '/azusa-canyon/index.html', { waitUntil: 'load' });
     await page.waitForFunction(() => document.getElementById('status')?.textContent.startsWith('Local concept loaded'));
+    await page.goto(origin+'/field-atlas/dalton/index.html',{waitUntil:'load'});
+    await page.waitForFunction(()=>document.body.dataset.ready==='true'&&Number(document.body.dataset.frames)>2);
+    assert.equal(await page.evaluate(()=>document.body.dataset.mode),'3d');
+    assert.equal(await page.evaluate(()=>document.body.dataset.hashCheck),'sample SHA-256 verified');
+    assert.equal(await page.evaluate(()=>document.body.dataset.vertices),'32960');
+    await page.click('#nextEntry');assert.equal(await page.evaluate(()=>document.body.dataset.selected),'mail-box-bbs');
     assert.deepEqual(errors, []); assert.deepEqual(bad, [], 'no missing archived dependencies');
     assert.deepEqual(external, [], 'no network dependency while reading the extracted archive');
     await page.close();

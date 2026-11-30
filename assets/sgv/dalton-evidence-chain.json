@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "atlasReferenceDate": "2026-11-17",
+  "dateDistinction": "The editorial reference label is separate from the actual runner/server clocks below. The retained observations are not represented as an as-of-17-November dataset. Original source responses, receipt timestamps and their acquisition-manifest hashes have not been rewritten.",
+  "originalAcquisition": {
+    "runId": "46463795204",
+    "headSha": "2c1e8b54d3f9693bfc8c2d8fdce57583914f94bf",
+    "branch": "arena/74f27a74-html5",
+    "url": "https://github.com/shdwelf/Html5/actions/runs/46463795204",
+    "artifact": "dalton-usgs-dem-2c1e8b54d3f9693bfc8c2d8fdce57583914f94bf",
+    "conclusion": "success",
+    "createdAtAsReportedByGitHub": "2026-11-30T16:36:14Z",
+    "updatedAtAsReportedByGitHub": "2026-11-30T16:37:25Z"
+  },
+  "artifactPreservation": {
+    "runId": "46464620267",
+    "headSha": "451356d01b460a192c9e43209f252faec70dc31a",
+    "branch": "arena/74f27a74-html5",
+    "url": "https://github.com/shdwelf/Html5/actions/runs/46464620267",
+    "conclusion": "success",
+    "createdAtAsReportedByGitHub": "2026-11-30T16:40:35Z",
+    "updatedAtAsReportedByGitHub": "2026-11-30T16:41:07Z",
+    "publishedCommit": "42b4d7fe25be9d4d3bc7cb21af19f546a07d09f9",
+    "operation": "Reuse the original successful same-branch artifact, independently verify it, then preserve bounded evidence on the same branch. Not a second elevation acquisition."
+  },
+  "localVerification": {
+    "command": "PYTHONPATH=.cache/dalton-python python3 tools/verify-dalton-dem.py assets/sgv/dalton-dem",
+    "verified": true,
+    "raster": [819, 635],
+    "meshSamples": 32960,
+    "trailFeatures": 13,
+    "rasterSha256": "7d789e4d8425961ef83c661ab1ef0ccab6276373fdded0a2f4a43fcfffc8a9e2",
+    "scope": "Offline hashes, actual GeoTIFF header/band/extrema, exact decimated source-pixel equality, official receipt URLs and trail geometry checks. Not independent geodetic ground truth, per-pixel mosaic lineage, survey accuracy or current access verification."
+  }
+}

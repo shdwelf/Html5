@@ -53,7 +53,58 @@ The suite's **theme** may persist under the non-secret `zen-theme-id` key. Files
 
 **Local validation receipts are recorded in `app-restoration-backlog.json`: 103 selected Node contracts (including the 16 integrated core contracts and exact native-readiness JavaScript controls), 10 integrated-suite + 9 backlog Chromium workflows, and 9 React/Poetry tests pass; TypeScript, production web build, deterministic/profile checks and 30 canonical-file byte comparisons per public/network staging profile pass.** A further 72 Armstrong–Madison/SGV/GodEye Node contracts and 22 + 8 corresponding Chromium workflows pass after correcting their exact catalog counts to 106/109. Do not substitute the old 205 Node / 11 browser / six-app results. The prior PR259 Android run is historical: **21 actual passes, 0 failures/skips, five zero exits** at `e92cc635…`. It does not certify these later suite/native-helper changes. Exact-head Android compilation/execution must be read from that head's CI receipts; this documentation and the SDK-less local sandbox do not establish it. Real Webxdc-host acceptance, physical-device use and an independent security audit remain separate gates. The required complete-device result remains **8+8+3+1+1 = 21**, zero failures/skips and five zero exits—never an old 19-case result or a skipped test.
 
-**First integrated native attempt (historical failure, not acceptance):** PR260 head `5c306733…`, [run 46425508559](https://github.com/shdwelf/Html5/actions/runs/46425508559), built all three APK profiles and compiled both instrumentation suites; **19 passed, 2 failed, 0 skipped**, phase exits **1/1/0/0/0**. Both new integrated cases stopped at the readiness helper because the original suite legitimately adds `#tool=workbench`; their encrypted round trips were not yet reached. The helper now permits only fragment changes while comparing the **exact origin/path/query/unique navigation nonce** in native history, the WebView URL and DOM readiness. The new local contract executes that exact JavaScript and rejects wrong origins, paths, query nonces, loading documents and missing adapters. No test, trusted-touch requirement, deadline or complete-device gate was relaxed. The corrected head still needs its own complete 21-pass CI receipt. A mobile Chromium preflight of the exact extracted native-helper DOM scripts also found that re-centering a tall iframe after scrolling its input undid the target's visibility; the redundant frame scroll is removed while every ancestor hit test, visible native bound and trusted touchscreen requirement stays enforced. This preflight is not Android acceptance.
+**First integrated native attempt (historical failure, not acceptance):** PR260 head `5c306733…`, [run 46425508559](https://github.com/shdwelf/Html5/actions/runs/46425508559), built all three APK profiles and compiled both instrumentation suites; **19 passed, 2 failed, 0 skipped**, phase exits **1/1/0/0/0**. Both new integrated cases stopped at the readiness helper because the original suite legitimately adds `#tool=workbench`; their encrypted round trips were not yet reached. The helper now permits only fragment changes while comparing the **exact origin/path/query/unique navigation nonce** in native history, the WebView URL and DOM readiness. The new local contract executes that exact JavaScript and rejects wrong origins, paths, query nonces, loading documents and missing adapters. No test, trusted-touch requirement, deadline or complete-device gate was relaxed. That attempt was not accepted; the later committed-head receipt is recorded below. A mobile Chromium preflight of the exact extracted native-helper DOM scripts also found that re-centering a tall iframe after scrolling its input undid the target's visibility; the redundant frame scroll is removed while every ancestor hit test, visible native bound and trusted touchscreen requirement stays enforced. This preflight is not Android acceptance.
+
+### Native receipt and timeout-diagnostics follow-up
+
+The later **committed head `42b4d7fe25be9d4d3bc7cb21af19f546a07d09f9`** has a
+verified passing native receipt: [run 46464730640](https://github.com/shdwelf/Html5/actions/runs/46464730640),
+job `142057641922`. The run, smoke step and mandatory completion step all
+concluded successfully. The check's `Android-WebView-results` annotation records:
+
+| Instrumentation phase | Actual passed | Failed / skipped | Host exit |
+| --- | ---: | ---: | ---: |
+| Public local files | 8 | 0 / 0 | 0 |
+| Network local files | 8 | 0 / 0 | 0 |
+| Public OpenPGP recovery | 3 | 0 / 0 | 0 |
+| Public audio policy | 1 | 0 / 0 | 0 |
+| Public Headline Harry | 1 | 0 / 0 | 0 |
+| **Total** | **21** | **0 / 0** | **all five zero** |
+
+The API result and complete phase summary are retained in
+`app-restoration-backlog.json`; the unchanged `--require-complete` gate also
+accepted the retrieved summary locally. Raw job-log download failed at the
+external log-storage host, so this receipt is explicitly **API/check-annotation
+evidence**, not a claim to have inspected the full job log. GitHub records
+30 November 2026 runner timestamps; those source clocks are not rewritten as
+the backlog's 17 November editorial label. This is acceptance of that committed
+head only, **not** the later working-tree Dalton or diagnostic changes,
+physical-device/messenger-host acceptance, recipient encryption or private
+upload delivery. Other workflows must still be checked separately.
+
+The earlier [run 46429611658](https://github.com/shdwelf/Html5/actions/runs/46429611658)
+at `517a65783714e833084e60b96188b9c38f10171d` remains a historical failure:
+public local files **exit 124 with no reported XML cases**, then 13 actual
+passes across the other four phases. Missing results are not eight failed or
+zero executed tests, and the successful later run does **not** establish the
+old timeout's root cause.
+
+A demonstrated diagnostic blind spot is repaired locally: bounded **per-phase
+Gradle and logcat byte ranges** are now frozen before later phases can evict
+them from the global tail. Failed/unfinished phase milestones take annotation
+priority; existing artifact paths already retain the new log files. Stale
+phase XML and copies are removed before reuse. Regression tests cover more than
+2 MiB of later noise, annotation-budget pressure, invalid offsets/symlinks and
+a real shell run with a **mocked** exit 124. These are host/parser tests, not
+emulator results. All original phase deadlines (3/3/3/2/2 minutes), eight local
+file cases per profile, foreground trusted touchscreen/origin/nonce fences,
+picker/read-back assertions, permissions and the **21-case / five-zero-exit
+gate** remain unchanged. No new remote run of this diagnostic patch is claimed.
+
+The [Dalton terrain research register](dalton-canyon-terrain.md#beekeeper-and-fairground-follow-up)
+also now separates the Pomona LA County Fair booth, Lancaster AV Fair and
+regional associations from two dated canyon apiary observations. Keeper
+identity and the remembered installation's geometry remain open.
 
 ## Complete source accounting, not silent publication
 
@@ -74,6 +125,16 @@ The full mixed/private inventory remains ignored/local:
 ```sh
 npm run audit:app-sources -- --out .cache/app-backlog/source-inventory-current.json
 ```
+
+## Document-workshop follow-up — local receipt, remote gates separate
+
+[`artifacts/document-workshop/verification.json`](../artifacts/document-workshop/verification.json) records **232 targeted Node tests, 39 Chromium/delivery groups and 17 Python tests**, with exact artifact/source/log hashes. This includes actual embedded ebook conversion/readback in the refreshed **JAR, extracted wiki XDC and SITE-K**, standalone postcard exports, the full restaurant model and a real four-face Letter booklet PDF independently parsed at 792×612 pt. These are distinct scoped checks, not the complete repository or physical-printing/device acceptance.
+
+- The reader has bounded lossy text/raster→DjVu conversion; four original A4/Letter 8/16-page booklet calibration sets accompany Postcard Forge. Forge remains a separate candidate, not another registered restoration. Counts stay **106/109/2**.
+- Network Bench's source desk adds six historical sources / nineteen attributed claims, not live NNTP/UUCP/FTP observations or a network scan.
+- CASEFILES now stops a Ramrod hash mismatch **before parsing ZIP**, clears stale recovered actions, records measured SHA-256 only on an exact length/SHA-1 match, and requests only the canonical restricted item. Authored/standalone/extracted-package browser controls use intercepted synthetic bytes. Native Ghidra and the fixed 1895 printing-reference download have separate PR-review jobs; this local receipt is not their outcome. The previous native Android result remains limited to its recorded head; consult the new exact-head PR260 checks before merging.
+- No Ramrod executable was acquired/imported/decrypted, no encryption was established, and the unrelated Railroad Runner `rrr.ZIP` / pre-existing HTML-wrapper ZIP are not substituted. ClickBook's commercial/demo/uploader labels do not authorize template/driver redistribution.
+- The CentOS Earth Enterprise Dockerfile is unbuilt. **No installed encrypted bootable QCOW2** is delivered; retained USGS source files total **2,809,013 bytes**, Fusion import is **0**, and a built database's size is **unknown**. Original V-mail PDF recovery/rights, Massey identification, address-API/USGS-art integration, physical printing, actual messenger-host/device acceptance and remote GitHub Wiki publication remain open. The selected wiki draft plus Copilot reminder satisfy the in-repository guidance alternative, not remote publication.
 
 ## Remaining work deliberately not hidden
 

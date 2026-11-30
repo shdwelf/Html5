@@ -7,7 +7,7 @@ Edition and source review: **17 November 2026**. This is an original illustrated
 - Public HTML5 library: `public/apps/index.html` → **San Gabriel Valley · Field Atlas**, **DjVu Reader**, **Azusa Canyon**, **Vincennes Command Viewer**.
 - Network HTML5 library: `public/apps/network.html` → **God’s Eye View · Public Feeds**. It starts disconnected; layer selection alone does not grant network permission.
 - Art Studio: `art-studio.html` → **07 / Field Studio**. Five studies, two maps, an independently authored contour heart, SVG/PNG export and qualified place references. This panel never receives mnemonic, entropy, wallet or fingerprint state. It is not an imitation of Leonard Cohen’s art or Unified Heart emblem.
-- Classic browser wiki/XDC: **San Gabriel Valley Field Atlas** page; local Field Atlas, DjVu Reader and Azusa Canyon navigation links.
+- Classic browser wiki/XDC: **San Gabriel Valley Field Atlas** page; local Field Atlas, DjVu Reader, Azusa Canyon and **Dalton → Baldy** navigation links.
 - Actual Java edition: `artifacts/sgv/wiki.in.a.jar` is the focused, public field-atlas edition. Run with Java 11+: `java -jar artifacts/sgv/wiki.in.a.jar 3003`, then open `http://127.0.0.1:3003/`. It includes its web apps, decoder, illustrated DjVu, reference notes and an exact-source vault. It is a new 2026 ACME/TJWS server build, **not** the 2008 0.8 JAR or a repackaged XDC. It does not contain the full repository or private research.
 
 Use an HTTP(S) server, rather than opening ES-module apps as bare file URLs. The default Java bind is loopback. `--bind 0.0.0.0` is available for a trusted-network preview; do not expose private wiki edits on an untrusted network. No cloud document, account, park or archive has been contacted on anyone’s behalf.
@@ -41,9 +41,33 @@ The **HTML screensaver is animated**; the **DjVu companion is static**. Accessib
 
 `public/apps/azusa-canyon/azusa-canyon-gateway-morris.wrl` is a standalone **VRML97** model: IndexedFaceSet terrain, river and road ribbons, symbolic dam, labels and viewpoints. The browser previews the same geometry with local Three.js. There are **3,036 terrain vertices and 5,850 terrain faces**.
 
-**All terrain and intermediate alignments are authored, in arbitrary units. No DEM, surveyed road centerline or measured dam design was acquired.** A reference coordinate at Morris Dam does not georeference this model. Its scope ends at Morris Dam, not San Gabriel Dam or the East Fork. No reservoir crossing, property permission or present access is represented.
+**For this Azusa model, all terrain and intermediate alignments are authored in arbitrary units. No DEM, surveyed road centerline or measured dam design supplies this world.** A reference coordinate at Morris Dam does not georeference this model. Its scope ends at Morris Dam, not San Gabriel Dam or the East Fork. No reservoir crossing, property permission or present access is represented.
 
 Anchors: [City of Azusa Gateway Center](https://www.azusaca.gov/Facilities/Facility/Details/San-Gabriel-Canyon-Gateway-Center-22); [ASCE Morris Dam](https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/morris-dam) (1932–34 construction); [JPL 1943 test-facility history](https://www.jpl.nasa.gov/blog/2015/12/morris-dam-test-facility-1943/); [Library of Congress HAER CA-169](https://www.loc.gov/item/ca2094/) for the Variable Angle Launcher Complex. None supplies this model’s terrain.
+
+## Big Dalton → Baldy / actual USGS terrain
+
+Open **Dalton → Baldy** from the existing SGV collection, or
+`public/apps/sgv-screensaver/dalton/index.html`. This separate world uses the
+retained **819 × 635 Float32 USGS 3DEP export** in EPSG:32611 at 30m grid spacing,
+not the artistic Azusa terrain. Its browser and VRML share **32,960 exact source
+heights and 65,190 faces**, at typical 120m decimated spacing and **1× vertical
+scale**. Export/display spacing is not native source resolution or accuracy.
+
+Twenty-five evidence-qualified cards start with **Dalton Hotshots, then Mail
+Box BBS / John Hentsch**. Thirteen official City GIS trail features are drawn;
+the City sign's separate 14-trail usage/length register is not silently merged
+with it. The actual historical Tanbark facility schematic is retained as an
+**ungeoreferenced search-retrieved reproduction**, not current building geometry.
+Five source-qualified public place points are marked; unsupported huts, archery,
+apiary, chair, tunnel entrances, private homes and resort structures are not
+invented. **SDEF is closed to public recreation**; no public through-route is
+implied. The BBS's remembered adjacency remains unverified.
+
+See [the terrain/evidence report](dalton-canyon-terrain.md) for raster hashes,
+original acquisition versus preservation runs, immutable runner/provider dates,
+trail-source discrepancies, historical-map limits and reproducible tests.
+The eight illustrated DjVu pages and the older authored Azusa world are unchanged.
 
 ## Los Angeles places, Castle Park and the souvenir lead
 
@@ -74,6 +98,7 @@ The research used the requested [SearX instance directory](https://searx.space/)
 ```sh
 npm ci
 node scripts/build-azusa-canyon.mjs
+node scripts/build-dalton-canyon.mjs     # retained actual USGS DEM; no new requests
 node scripts/build-sgv-atlas.mjs         # stage canonical DjVu and local dependencies
 node scripts/build-godseye-network.mjs --xdc
 node scripts/build-vincennes-xdc.mjs
@@ -85,4 +110,4 @@ JAVA_HOME=/path/to/jdk node tools/wiki-workspace/build.mjs --field-atlas
 
 To rerasterize/re-encode the eight color pages, install ImageMagick and DjVuLibre’s `c44` / `djvm`, then run `node scripts/build-sgv-atlas.mjs --encode`. `C44` and `DJVM` can select encoder paths. The encoder source pin is recorded in the atlas manifest; no native encoder or Java runtime is needed to **read** the finished collection. The historical 0.8 patch builder also copies the atlas as an image document if supplied its original release ZIP; that legacy package has not been rebuilt in this pass.
 
-The Android inventories are now **102 public / 105 network / 2 private**. New bundles keep every runtime dependency under their own per-app origin. No microphone policy, private allowlist or offline network permission was widened. These are source/staging changes, not a newly built or device-tested APK.
+The Android inventories are now **106 public / 109 network / 2 private**. New bundles keep every runtime dependency under their own per-app origin. No microphone policy, private allowlist or offline network permission was widened. These are source/staging changes, not a newly built or device-tested APK.

@@ -137,7 +137,7 @@
     {
       "slug": "cyberchef-merged",
       "name": "CyberChef Kitchen (Html5 merged)",
-      "description": "Offline HTML5 CyberChef build — 525 operations after the Html5 / Html5-sync-incoming recipe merge.",
+      "description": "Offline HTML5 CyberChef build — 526 operations after the Html5 / Html5-sync-incoming recipe merge.",
       "href": "./cyberchef-merged/index.html"
     },
     {
@@ -491,7 +491,7 @@
     {
       "slug": "sgv-screensaver",
       "name": "San Gabriel Valley · Field Atlas",
-      "description": "Offline plants and animals screensaver, original illustrations, two schematic maps, source notes and an illustrated multipage DjVu companion.",
+      "description": "Offline plants and animals screensaver, original illustrations, two schematic maps, source notes, illustrated DjVu, and real USGS Dalton-to-Baldy terrain with VRML.",
       "href": "./sgv-screensaver/index.html"
     },
     {

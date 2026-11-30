@@ -1,0 +1,32 @@
+{
+  "schema": "ebook-converter-libraries/1",
+  "djvu": "djvujs-dist@0.5.4",
+  "sourceLock": "e30e6d5dec3c50b817713a69cd98a70d3c80ee3722b8d4b431a392a8fd737431",
+  "license": "GPL-2.0-only; fflate MIT",
+  "files": {
+    "djvu.js": {
+      "bytes": 248652,
+      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+    },
+    "djvu-corresponding-source.zip": {
+      "bytes": 221706,
+      "sha256": "70ab8c0858d73ec4cab9a5239fe8dc6818f5d78b9ee585c757c94c5ebcd05762"
+    },
+    "GPL-2.0.txt": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "fflate.mjs": {
+      "bytes": 5523,
+      "sha256": "16ff1edaf44b58a383cf98b7c06f475d0b69ce2dd9abba5776986faafb6cc9c8"
+    },
+    "fflate-LICENSE": {
+      "bytes": 1069,
+      "sha256": "0a1df3a083d0c010560aa342e87959c8c1070e6fd54545741f083f22d0c8b551"
+    },
+    "raster.js": {
+      "bytes": 3046,
+      "sha256": "cb0af160564dec66c67e3bd5f87b886eb0e144a45179691a25890a22b12e6e5c"
+    }
+  }
+}

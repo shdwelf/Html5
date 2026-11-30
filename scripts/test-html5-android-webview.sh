@@ -4,6 +4,7 @@
 set -u
 mkdir -p app/build
 : > app/build/android-webview-tests.log
+: > app/build/android-webview-logcat.log
 adb logcat -c || true
 adb logcat -v threadtime > app/build/android-webview-logcat.log 2>&1 &
 logcat_pid=$!
@@ -42,10 +43,13 @@ host_evidence() {
   } >> app/build/android-webview-host.log 2>&1
 }
 run_tests() {
-  local label="$1" limit="$2" task="$3" test_class="$4" code=0 flavor=public
+  local label="$1" limit="$2" task="$3" test_class="$4" code=0 flavor=public gradle_start logcat_start
   if [[ "$task" == *Network* ]]; then flavor=network; fi
-  # Reports from an earlier invocation must not be counted as this one's run.
-  rm -rf "app/build/outputs/androidTest-results/connected/debug/flavors/$flavor"
+  # Reports or diagnostic copies from an earlier invocation are not this run.
+  rm -rf "app/build/outputs/androidTest-results/connected/debug/flavors/$flavor" "app/build/instrumentation-reports/$label"
+  rm -f "app/build/android-webview-$label-gradle.log" "app/build/android-webview-$label-logcat.log"
+  gradle_start="$(wc -c < app/build/android-webview-tests.log)"
+  logcat_start="$(wc -c < app/build/android-webview-logcat.log)"
   printf '\n=== %s ===\n' "$label" >> app/build/android-webview-tests.log
   # APKs are already compiled. Do not reserve a build-sized 2-GiB Gradle heap
   # alongside the Android guest and its WASM/WebView workload.
@@ -55,6 +59,10 @@ run_tests() {
     -Pandroid.testInstrumentationRunnerArguments.timeout_msec=120000 \
     >> app/build/android-webview-tests.log 2>&1 || code=$?
   printf '=== %s exit=%s ===\n' "$label" "$code" >> app/build/android-webview-tests.log
+  # Freeze bounded ranges now, not after four later phases can evict this one
+  # from the global log tail. Capturing diagnostics never changes the test code
+  # or deadline; only actual per-phase XML and five zero exits can pass the gate.
+  python3 ../../scripts/report-html5-android-runner.py --capture-phase app/build "$label" "$gradle_start" "$logcat_start" || true
   if [[ -d "app/build/outputs/androidTest-results/connected/debug/flavors/$flavor" ]]; then
     mkdir -p "app/build/instrumentation-reports/$label"
     cp -R "app/build/outputs/androidTest-results/connected/debug/flavors/$flavor/." "app/build/instrumentation-reports/$label/"

@@ -25,15 +25,18 @@ if(new Set(repos.map(r=>r.id)).size!==repos.length)throw new Error('Duplicate re
 if(fixture)repos[0].files=['README.md','src/lib/vaultfile.ts','wikiinajar.html','tools/wikiinajar/test/fixtures/boy.djvu','tools/wiki-workspace/README.md'];
 if(fieldAtlas&&(fixture||repos.length!==1))throw new Error('--field-atlas uses a fixed public source list; do not combine it with --fixture or --repo.');
 if(fieldAtlas)repos[0].files=[
-  'docs/san-gabriel-valley-field-atlas.md','wikiinajar.html','webxdc.js',
+  'docs/san-gabriel-valley-field-atlas.md','docs/dalton-canyon-terrain.md','docs/github-wiki/Document-Workshop.md','wikiinajar.html','webxdc.js',
+  'scripts/build-ebook-converter.mjs','scripts/build-book-templates.mjs',
   'js/sgv-collection.js','js/sgv-illustrations.js',
   'scripts/build-sgv-atlas.mjs','scripts/build-azusa-canyon.mjs',
+  'scripts/build-dalton-canyon.mjs','scripts/lib/dalton-terrain.mjs',
+  'tools/acquire-dalton-dem.py','tools/verify-dalton-dem.py','tools/requirements-dalton.txt',
   'tools/wikiinajar/stage-field-atlas.mjs','tools/wikiinajar/THIRD_PARTY_NOTICES.md',
   'tools/wikiinajar/test/fixtures/boy.djvu','tools/wikiinajar/test/fixtures/ATTRIBUTION.md',
   'tools/wiki-workspace/build.mjs','tools/wiki-workspace/pack.py','tools/wiki-workspace/catalog.mjs',
   'tools/wiki-workspace/deps.mjs','tools/wiki-workspace/THIRD_PARTY_NOTICES.md',
   'tools/wiki-workspace/java/org/html5/wiki/WikiServer.java',
-  ...['assets/sgv','public/apps/sgv-screensaver','public/apps/djvu-reader','public/apps/azusa-canyon'].flatMap(dir=>walk(path.join(ROOT,dir)).map(file=>path.relative(ROOT,file).split(path.sep).join('/')))
+  ...['assets/sgv','apps/dalton-canyon','public/apps/sgv-screensaver','public/apps/djvu-reader','public/apps/azusa-canyon'].flatMap(dir=>walk(path.join(ROOT,dir)).map(file=>path.relative(ROOT,file).split(path.sep).join('/')))
 ];
 const editionDirectory=fixture?'wiki-fixture':fieldAtlas?'wiki-field-atlas':'wiki';
 const editionDate=fieldAtlas?'2026-11-17T00:00:00.000Z':SOURCE_DATE;
@@ -87,7 +90,7 @@ const extra=[home,
   {title:'Repository index',text:'! All source pages\n<$list filter="[tag[Repository]sort[title]]"><div><$link><$view field="title"/></$link></div></$list>'},
   {title:'Edition guide',text:'! Editions and provenance\n\n* wiki.in.a.jar: classic browser wiki hosted by ACME/TJWS.\n* more.wiki.in.a.jar: repository library, revisions and encrypted vault exchange.\n* tiddlywiki.in.a.jar: this native TiddlyWiki as the landing page.\n* tiddlywiki.xdc: offline text previews with conservative plain-text chat updates.\n* [[Sample files and vault]]: where previews, demo files and exact source bytes live.\n\nThese are new 2026 repository editions, not the historic More Wiki 0.9.9 release. The historical patch remains in tools/wikiinajar/. JavaCardOS is a separate constrained applet target, not a JVM web server.\n\nThe companion conversion report lists excluded private paths and MediaWiki dialect caveats. No cloud sites have been changed.'},
   {title:'Sample files and vault',text:'! Sample files and the vault\n\nThe bundled demonstration and repository source-file vault are local, public assets. User-owned Drive links, file inventories, hashes, and source-derived passages are intentionally omitted from this public build. Use only an authorized local export for private backups.\n\nSee the public-safe note in docs/wiki-samples-vault-drive-map-2026-10-16.md.'},
-  {title:'San Gabriel Valley Field Atlas',text:'! Plants, animals and two maps\n\nEight real color-image DjVu pages, with Swinney and Humboldt references. Static companion, not animation.\n\n* <a href="wiki/index.html#/page/San%20Gabriel%20Valley%20Field%20Atlas">Read the DjVu in the classic wiki</a>\n* <a href="wiki/field-atlas/index.html">Animated HTML screensaver and map gallery</a>\n* <a href="wiki/djvu-reader/index.html">Local DjVu file reader</a>\n* <a href="wiki/azusa-canyon/index.html">Conceptual Azusa Canyon / VRML97</a>\n\nAll assets are local. Maps and terrain are authored, not surveyed or for navigation.'},
+  {title:'San Gabriel Valley Field Atlas',text:'! Plants, animals and two maps\n\nEight real color-image DjVu pages, with Swinney and Humboldt references. Static companion, not animation.\n\n* <a href="wiki/index.html#/page/San%20Gabriel%20Valley%20Field%20Atlas">Read the DjVu in the classic wiki</a>\n* <a href="wiki/field-atlas/index.html">Animated HTML screensaver and map gallery</a>\n* <a href="wiki/djvu-reader/index.html">Local DjVu file reader</a>\n* <a href="wiki/azusa-canyon/index.html">Conceptual Azusa Canyon / VRML97</a>\n\n* <a href="wiki/field-atlas/dalton/index.html">Big Dalton to Baldy / actual USGS DEM + VRML97</a>\n\nAll assets are local. The illustrated maps and Azusa terrain are authored; the separate Dalton world uses retained USGS elevation. None is a survey or navigation map.'},
   {title:'DjVu demo',text:'! Offline DjVu decoder\n\nThe bundled sample is rendered by djvu-rs WebAssembly, not by the JVM.\n\n<iframe src="djvu-demo.html" title="DjVu sample viewer" width="100%" height="520" style="border:1px solid #ccc;"></iframe>\n\nSource: tools/wikiinajar/test/fixtures/ATTRIBUTION.md.'},
   {title:'$:/SiteTitle',text:'Repository Wiki'}, {title:'$:/SiteSubtitle',text:'Source • references • revisions'},
   {title:'$:/DefaultTiddlers',text:'[[Repository Home]]'},

@@ -157,7 +157,7 @@ function filesFor(app) {
     files.set('index.html', restoreCybervault(read(app.source))); files.set('README.md', desktopReadme);
     for (const [name, content] of createWorkbenchFiles()) files.set('workbench/' + name, content);
   } else {
-    for (const name of ['index.html', 'app.mjs', 'core.mjs', 'styles.css', 'README.md']) files.set(name, read(`apps/network-topology/${name}`));
+    for (const name of ['index.html', 'app.mjs', 'core.mjs', 'source-desk.mjs', 'news-evidence.mjs', 'styles.css', 'README.md']) files.set(name, read(`apps/network-topology/${name}`));
     if (app.slug === 'netscope') files.set('index.html', files.get('index.html').replace('data-default-panel="topology"', 'data-default-panel="subnet"').replace('<title>Network Topology — Local Evidence Workbench</title>', '<title>NetScope — IPv4/IPv6 Subnet Detective</title>'));
   }
   files.set('manifest.toml', `name = ${JSON.stringify(app.name)}\ndescription = ${JSON.stringify(app.description)}\nsource_code_url = "https://github.com/shdwelf/Html5"\n`);

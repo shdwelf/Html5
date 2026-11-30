@@ -13,3 +13,7 @@ public/network-apps/godseye/vendor/satellite-v6/LICENSE.md -text whitespace=cr-a
 # The original upload is immutable; do not trim its shader literals to tidy a diff.
 public/apps/haiku-workbench/index.html whitespace=-blank-at-eol
 public/apps/cybervault/workbench/index.html whitespace=-blank-at-eol
+
+# Exact vendored DjVu.js/GPL corresponding-source bytes retain upstream spacing.
+# Do not trim or normalize pinned sources to fix authored-code lint warnings.
+apps/postcard-forge/vendor/djvujs/** -text whitespace=-blank-at-eol,-blank-at-eof

@@ -20,6 +20,12 @@ on:
       - 'public/network-apps/**'
       - 'scripts/build-*sgv*'
       - 'scripts/build-azusa-canyon.mjs'
+      - 'scripts/build-dalton-canyon.mjs'
+      - 'scripts/lib/dalton-terrain.mjs'
+      - 'apps/dalton-canyon/**'
+      - 'tools/*dalton*'
+      - 'tests/*dalton*'
+      - 'docs/dalton-canyon-terrain.md'
       - 'scripts/build-godseye-network.mjs'
       - 'scripts/build-html5*'
       - 'scripts/build-vincennes-xdc.mjs'
@@ -30,6 +36,10 @@ on:
       - 'tests/wikiinajar*.mjs'
       - 'tests/html5-offline-launcher.test.mjs'
       - 'tests/lib-browser.mjs'
+      - 'tests/lib-ebook-ui.mjs'
+      - 'tests/ebook-converter*'
+      - 'tests/fixtures-ebook.mjs'
+      - 'scripts/build-ebook-converter.mjs'
       - 'sw.js'
       - 'apps/html5-offline-launcher/**'
       - 'tools/godseye*'
@@ -142,6 +152,15 @@ jobs:
           java-version: '17'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify retained real USGS evidence offline, without another acquisition
+        run: |
+          python -m pip install --disable-pip-version-check -r tools/requirements-dalton.txt
+          python -m unittest discover -s tests -p 'test_*dalton.py' -v
+          python tools/verify-dalton-dem.py assets/sgv/dalton-dem
+          node scripts/build-dalton-canyon.mjs --check
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=moderate
       - name: Check generated GodEye assets and network catalog
@@ -152,9 +171,11 @@ jobs:
       - name: Check TypeScript integration
         run: npx --no-install tsc --noEmit --pretty false
       - name: Run scoped offline regressions
-        run: node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
+        run: node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
       - name: Check the existing catalog consumer in Chromium
         run: node tests/armstrong-madison-browser.mjs
+      - name: Check actual local USGS terrain in Chromium (all external requests denied)
+        run: node tests/dalton-terrain-browser.mjs
       - name: Check real Chromium with synthetic providers only
         run: node tests/sgv-atlas-browser.mjs
       - name: Check the extracted classic XDC in Chromium

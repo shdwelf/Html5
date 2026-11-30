@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "file": "tanbark-facilities.jpg",
+  "bytes": 26998,
+  "sha256": "b4b7cf3cda27bfe21ee6e388d40905a99be07393668a1e2f80d09c2dad2c53d9",
+  "width": 700,
+  "height": 416,
+  "title": "Tanbark Flat, SDEF \u00b7 historical facility schematic",
+  "sourcePage": "https://fireimaging.com/sdef/maps/tanbarkflat.htm",
+  "referencedImageUrl": "https://fireimaging.com/sdef/maps/maptbk.jpg",
+  "retrievalMethod": "image_search result reproduction; source page previously read, direct image fetch returned HTTP 500. These are not claimed to be byte-identical to a current origin-host response.",
+  "sourcePageReportedModified": "2003-04-29",
+  "attribution": "San Dimas Experimental Forest historical facility map, hosted by the Fire Imaging SDEF legacy mirror. Individual cartographer and reuse license not stated in the viewed image.",
+  "georeferencing": "None. Schematic with north arrow but no established scale/control points. No features traced into UTM or treated as current facility positions.",
+  "interpretation": "The visible labels include Lysimeter Tunnel, Lysimeter Instrument Building, Soil Storage Building, Barracks, Mess Hall, Fire Climate Building, Lab/Office, CCC Bunkhouse and support buildings. The Lysimeter Tunnel label does not identify the Caltech/Benioff tunnel or the remembered Goatman tunnels.",
+  "access": "Historical study only. SDEF closure and permit rules are not superseded by this map."
+}

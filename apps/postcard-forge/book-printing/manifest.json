@@ -1,0 +1,275 @@
+{
+  "schema": "booklet-calibration/1",
+  "license": "GPL-2.0-only; original artwork",
+  "scope": "Blank 2-up saddle-stitch calibration forms, not an arbitrary PDF imposer or physical printer acceptance.",
+  "templates": [
+    {
+      "id": "a4-8-page",
+      "paper": "A4",
+      "landscapeMm": [
+        297,
+        210
+      ],
+      "signaturePages": 8,
+      "sheets": 2,
+      "print": "a4-8-page.html",
+      "faces": [
+        {
+          "file": "a4-8-page-sheet-1-front.svg",
+          "sheet": 1,
+          "side": "front",
+          "pages": [
+            8,
+            1
+          ]
+        },
+        {
+          "file": "a4-8-page-sheet-1-back.svg",
+          "sheet": 1,
+          "side": "back",
+          "pages": [
+            2,
+            7
+          ]
+        },
+        {
+          "file": "a4-8-page-sheet-2-front.svg",
+          "sheet": 2,
+          "side": "front",
+          "pages": [
+            6,
+            3
+          ]
+        },
+        {
+          "file": "a4-8-page-sheet-2-back.svg",
+          "sheet": 2,
+          "side": "back",
+          "pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a4-16-page",
+      "paper": "A4",
+      "landscapeMm": [
+        297,
+        210
+      ],
+      "signaturePages": 16,
+      "sheets": 4,
+      "print": "a4-16-page.html",
+      "faces": [
+        {
+          "file": "a4-16-page-sheet-1-front.svg",
+          "sheet": 1,
+          "side": "front",
+          "pages": [
+            16,
+            1
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-1-back.svg",
+          "sheet": 1,
+          "side": "back",
+          "pages": [
+            2,
+            15
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-2-front.svg",
+          "sheet": 2,
+          "side": "front",
+          "pages": [
+            14,
+            3
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-2-back.svg",
+          "sheet": 2,
+          "side": "back",
+          "pages": [
+            4,
+            13
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-3-front.svg",
+          "sheet": 3,
+          "side": "front",
+          "pages": [
+            12,
+            5
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-3-back.svg",
+          "sheet": 3,
+          "side": "back",
+          "pages": [
+            6,
+            11
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-4-front.svg",
+          "sheet": 4,
+          "side": "front",
+          "pages": [
+            10,
+            7
+          ]
+        },
+        {
+          "file": "a4-16-page-sheet-4-back.svg",
+          "sheet": 4,
+          "side": "back",
+          "pages": [
+            8,
+            9
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letter-8-page",
+      "paper": "US Letter",
+      "landscapeMm": [
+        279.4,
+        215.9
+      ],
+      "signaturePages": 8,
+      "sheets": 2,
+      "print": "letter-8-page.html",
+      "faces": [
+        {
+          "file": "letter-8-page-sheet-1-front.svg",
+          "sheet": 1,
+          "side": "front",
+          "pages": [
+            8,
+            1
+          ]
+        },
+        {
+          "file": "letter-8-page-sheet-1-back.svg",
+          "sheet": 1,
+          "side": "back",
+          "pages": [
+            2,
+            7
+          ]
+        },
+        {
+          "file": "letter-8-page-sheet-2-front.svg",
+          "sheet": 2,
+          "side": "front",
+          "pages": [
+            6,
+            3
+          ]
+        },
+        {
+          "file": "letter-8-page-sheet-2-back.svg",
+          "sheet": 2,
+          "side": "back",
+          "pages": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "letter-16-page",
+      "paper": "US Letter",
+      "landscapeMm": [
+        279.4,
+        215.9
+      ],
+      "signaturePages": 16,
+      "sheets": 4,
+      "print": "letter-16-page.html",
+      "faces": [
+        {
+          "file": "letter-16-page-sheet-1-front.svg",
+          "sheet": 1,
+          "side": "front",
+          "pages": [
+            16,
+            1
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-1-back.svg",
+          "sheet": 1,
+          "side": "back",
+          "pages": [
+            2,
+            15
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-2-front.svg",
+          "sheet": 2,
+          "side": "front",
+          "pages": [
+            14,
+            3
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-2-back.svg",
+          "sheet": 2,
+          "side": "back",
+          "pages": [
+            4,
+            13
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-3-front.svg",
+          "sheet": 3,
+          "side": "front",
+          "pages": [
+            12,
+            5
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-3-back.svg",
+          "sheet": 3,
+          "side": "back",
+          "pages": [
+            6,
+            11
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-4-front.svg",
+          "sheet": 4,
+          "side": "front",
+          "pages": [
+            10,
+            7
+          ]
+        },
+        {
+          "file": "letter-16-page-sheet-4-back.svg",
+          "sheet": 4,
+          "side": "back",
+          "pages": [
+            8,
+            9
+          ]
+        }
+      ]
+    }
+  ]
+}

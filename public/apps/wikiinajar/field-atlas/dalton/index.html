@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2c4839">
+  <meta name="description" content="Big Dalton Canyon to Mount Baldy: real USGS 3DEP terrain, official City trail geometry and a carefully sourced memory atlas. Includes downloadable VRML.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Big Dalton → Baldy · Terrain & Memory</title>
+  <link rel="stylesheet" href="./terrain.css"><script type="module" src="./viewer.js"></script>
+</head>
+<body>
+  <header class="masthead"><a class="wordmark" href="../index.html"><span class="brand-mark" aria-hidden="true">✳</span><span><b>FIELD MEMORY</b><small>SAN GABRIEL MOUNTAINS, CALIFORNIA</small></span></a><nav aria-label="Atlas navigation"><a href="../index.html">THE SGV COLLECTION</a><a href="./research.html">SOURCES & LIMITS ↗</a></nav></header>
+  <main>
+    <section class="intro"><div><p class="eyebrow">A CANYON-SCALE PORTRAIT / 01</p><h1>Big Dalton.<br><em>All the way to Baldy.</em></h1></div><div class="intro-note"><p>A place to remember, with a landscape<br class="desktop-break"> we don’t have to invent.</p><span class="data-badge"><i></i> REAL USGS 3DEP ELEVATION</span><small>30 m export grid · 120 m display sampling · true 1× vertical scale<br>Not a survey, historical building reconstruction or navigation map.</small></div></section>
+    <section class="terrain-layout" aria-label="Interactive terrain and place register">
+      <div class="landscape-panel">
+        <div class="map-topline"><span>DALTON CANYONS → SAN DIMAS → MT BALDY</span><span id="meshCount">READING THE LANDSCAPE…</span></div>
+        <div class="viewport" id="viewport">
+          <canvas id="terrain" aria-label="USGS elevation terrain: drag to orbit, scroll or pinch to zoom" tabindex="0"></canvas>
+          <img id="planMap" class="plan-map" src="./dalton-map.svg" alt="North-up USGS-derived relief map with official City trail lines and source-qualified point markers" hidden>
+          <div id="labels" class="labels" aria-label="Approximate, source-qualified place points"></div>
+          <div class="compass" aria-hidden="true"><div id="compassArrow"><b>N</b><span>↑</span></div><small>UTM GRID</small></div>
+          <div class="view-controls"><label><span class="sr-only">Regional camera view</span><select id="viewSelect"><option value="dalton">Dalton canyons</option><option value="overview">Whole landscape</option><option value="dam">Big Dalton Dam</option><option value="tanbark">SDEF / Tanbark</option><option value="baldy">Mount Baldy region</option></select></label><button id="planToggle" type="button" aria-pressed="false">PLAN MAP</button><button id="resetView" type="button" aria-label="Reset the whole landscape view">↺</button></div>
+        </div>
+        <div class="map-bottomline"><span id="status" role="status" aria-live="polite">Loading retained local data…</span><div><label><input id="showTrails" type="checkbox" checked> Trails</label><label><input id="showLabels" type="checkbox" checked> Places</label><label><input id="wireframe" type="checkbox"> Mesh</label></div></div>
+      </div>
+      <aside class="field-note" aria-labelledby="entryTitle">
+        <div class="note-top"><span>THE MEMORY REGISTER</span><b id="entryCount">01 / 25</b></div>
+        <div class="entry-scroll" aria-live="polite"><p id="entryCategory" class="eyebrow">FIRE / LOWER CANYON</p><h2 id="entryTitle">Dalton Hotshots</h2><span id="entryEvidence" class="evidence-pill">PUBLIC HISTORY</span><p id="entrySummary">A sourced canyon history accompanies the terrain. Open the research register if JavaScript or 3D is unavailable.</p><p id="entryPlacement" class="placement"></p><p id="entryAccess" class="access-note"></p><div id="entrySources" class="source-chips"></div></div>
+        <div class="tour-controls"><button id="previousEntry" type="button" aria-label="Previous place">←</button><button id="tour" type="button" aria-pressed="false">PLAY THE ATLAS</button><button id="nextEntry" type="button" aria-label="Next place">→</button></div><p class="tour-note">Hotshots first. Mail Box BBS second.<br>A sequence of stories, not a public walking route.</p>
+      </aside>
+    </section>
+    <div class="terrain-footnote"><span><i class="legend-line multi"></i> MULTI-USE ON CITY SIGN <i class="legend-line hike"></i> HIKING-ONLY ON CITY SIGN</span><span>Elevation tint, not satellite imagery. Point symbols are not buildings.</span></div>
+    <p class="access-warning"><b>VIRTUAL ACCESS ≠ PUBLIC ACCESS.</b> San Dimas Experimental Forest is closed to public recreation. No public through-route, guessed tunnel entrances or private homes are drawn. <a href="./research.html#source-CLOSURE">Read the source →</a></p>
+    <section class="downloads" aria-label="Keep this landscape"><div><p class="eyebrow">THE KEEPABLE LANDSCAPE</p><h2>Take the terrain with you.</h2><p>Real elevation, open formats. All viewer assets are local; source links need a connection.</p></div><div class="download-links"><a class="primary-download" href="./dalton-baldy.wrl" download>VRML97 WORLD <span>↓</span><small>SAME MESH AS THIS VIEWER</small></a><a href="./dalton-map.svg" download>SHADED MAP ↓</a><a href="./usgs-3dep.tif" download>USGS GEOTIFF ↓</a><a href="./dem-provenance.json" download>PROVENANCE ↓</a></div></section>
+    <section class="register" aria-labelledby="registerTitle"><div class="register-heading"><div><p class="eyebrow">HISTORY, RECOLLECTION & THE SPACE BETWEEN</p><h2 id="registerTitle">Find a familiar name.</h2></div><label class="search-label">SEARCH THE REGISTER<input id="search" type="search" placeholder="Hotshots, Colby, Tanbark…" autocomplete="off"></label></div><div id="filters" class="filters" aria-label="Filter register"><button type="button" data-filter="all" aria-pressed="true">All stories</button><button type="button" data-filter="trail" aria-pressed="false">Trails</button><button type="button" data-filter="water" aria-pressed="false">Water</button><button type="button" data-filter="science" aria-pressed="false">Research</button><button type="button" data-filter="memory" aria-pressed="false">Unresolved memories</button><button type="button" data-filter="baldy" aria-pressed="false">Baldy</button></div><p id="resultCount" class="result-count" role="status"></p><div id="entryList" class="entry-list"></div></section>
+    <section class="method-band"><p class="eyebrow">THE HONEST EDGES</p><h2>Some places are still<br><em>waiting for their evidence.</em></h2><p>The chair, archery range, beekeeper setup and remembered huts stay in the register without invented positions. The BBS is documented; its remembered adjacency is not. A retained historical Tanbark facility map is available in the source register, without turning its schematic into falsely precise buildings.</p><a href="./research.html">OPEN THE COMPLETE SOURCE & TRAIL REGISTER ↗</a></section>
+  </main>
+  <footer class="footer"><span>FIELD MEMORY / USGS + CITY OF GLENDORA / REPOSITORY EDITION</span><span>Made to be kept. Not made for navigation.</span></footer>
+  <noscript><p class="access-warning">JavaScript enables the interactive terrain. The <a href="./research.html">complete research register</a>, <a href="./dalton-map.svg">derived map</a> and all downloads remain available.</p></noscript>
+</body>
+</html>

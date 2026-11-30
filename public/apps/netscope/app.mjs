@@ -1,9 +1,10 @@
 import { DEMO, LIMITS, parseTopology, sameSubnet, subnet, validateTopology } from './core.mjs';
+import './source-desk.mjs';
 const $ = (id) => document.getElementById(id), ns = 'http://www.w3.org/2000/svg';
 let report = null, revision = 0;
 const status = (message) => { $('status').textContent = message; };
 function panel(name) {
-  for (const id of ['topology', 'subnet']) { $(id + '-panel').hidden = id !== name; $('tab-' + id).setAttribute('aria-pressed', String(id === name)); }
+  for (const id of ['topology', 'subnet', 'sources']) { $(id + '-panel').hidden = id !== name; $('tab-' + id).setAttribute('aria-pressed', String(id === name)); }
 }
 function svgNode(tag, attrs, content) {
   const node = document.createElementNS(ns, tag);
@@ -78,7 +79,7 @@ $('export-svg').addEventListener('click', () => {
   graph.append(svgNode('text', { x: 20, y: 504 }, 'Schematic layout. Dashed edges are reported links / trace hops, not proven physical links.'));
   download(new XMLSerializer().serializeToString(graph), 'network-topology.svg', 'image/svg+xml');
 });
-for (const name of ['topology', 'subnet']) $('tab-' + name).addEventListener('click', () => panel(name));
+for (const name of ['topology', 'subnet', 'sources']) $('tab-' + name).addEventListener('click', () => panel(name));
 function invalidate() { $('subnet-results').replaceChildren(); $('subnet-heading').textContent = 'Input changed — calculate again'; $('membership').textContent = ''; $('subnet-caveat').textContent = ''; }
 for (const id of ['cidr', 'candidate']) $(id).addEventListener('input', invalidate);
 $('calculate').addEventListener('click', () => {

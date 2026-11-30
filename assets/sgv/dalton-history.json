@@ -1,0 +1,720 @@
+{
+  "schemaVersion": 1,
+  "referenceDate": "2026-11-17",
+  "title": "Big Dalton Canyon to Mount Baldy · Terrain & memory atlas",
+  "scope": "A real USGS elevation surface with official City trail geometry, public history and explicitly unplaced recollections. Not a reconstruction of private residences, a survey, a current trail-access service or an emergency map.",
+  "accessWarning": "San Dimas Experimental Forest is closed to public recreation under the Forest Service closure notice. This virtual landscape is not a public through-route to Tanbark Flats or Mount Baldy. Check current agency conditions before any visit.",
+  "sources": [
+    {
+      "id": "DEM",
+      "title": "USGS · 3DEP bare-earth elevation service",
+      "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+      "kind": "primary data",
+      "note": "Actual bounded Float32 GeoTIFF, retained source responses and hashes. Thirty-meter export spacing is not native source resolution or positional accuracy. Provider/runner dates are retained separately from this atlas reference date."
+    },
+    {
+      "id": "GIS",
+      "title": "City of Glendora · Hiking_Trails GIS layer",
+      "url": "https://gis.cityofglendora.org/arcgis/rest/services/Data/HikingTrails_Glendora/FeatureServer/0",
+      "kind": "primary geometry",
+      "note": "Official polylines requested in EPSG:4326, reprojected into local UTM 11N coordinates and draped on the display mesh. City GIS geometry is not surveyed trail width or current access permission."
+    },
+    {
+      "id": "CITY",
+      "title": "City of Glendora · Trails & wilderness areas",
+      "url": "https://www.cityofglendora.gov/Explore/Recreation/Trails",
+      "kind": "primary",
+      "note": "Identifies the Girl Scout Hut, campground and day-camp facilities; does not identify every remembered cabin."
+    },
+    {
+      "id": "SIGN",
+      "title": "City of Glendora · Big Dalton trail sign and map",
+      "url": "https://www.cityofglendora.gov/files/content/city/v/14/explore/recreation/trails/big-dalton-trail-sign.pdf",
+      "kind": "primary map",
+      "note": "Fourteen trails with published usage and segment lengths. Poop-Out is hiking-only. These lengths are the sign's scope, not the entire Monroe road or a newly measured route."
+    },
+    {
+      "id": "HOT",
+      "title": "US Forest Service · Dalton Hotshots history",
+      "url": "https://www.fs.usda.gov/r05/fire/resources/hotshots",
+      "kind": "primary agency history",
+      "note": "Dalton section: organized September 1953; old CCC camp; Tanbark Flats in 1959 and 1965–1969; present facility opened in 1970. Distinguish CCC-era buildings from the later Hotshot crew."
+    },
+    {
+      "id": "STATION",
+      "title": "Mapcarta / OpenStreetMap · Dalton Camp Fire Station",
+      "url": "https://mapcarta.com/W470524777",
+      "kind": "secondary place point",
+      "note": "OSM way 470524777; 34.15528, -117.83712. Used as an approximate public-facility marker only, not a building footprint. OpenStreetMap contributors, ODbL; no copied imagery or bulk OSM database."
+    },
+    {
+      "id": "BBS",
+      "title": "FidoNet nodelist · 12 December 1997",
+      "url": "https://nodelist.fidonet.cc/download/nodelist/fidonet/1997/nodelist.346",
+      "kind": "contemporaneous directory",
+      "note": "Indexed entries identify Mail_Box_BBS, Glendora_CA and John_Hentsch (nodes 901 and 907). The listing establishes no street address or Hotshots adjacency. Telephone numbers and the full copyrighted compilation are not republished."
+    },
+    {
+      "id": "DAM",
+      "title": "Library of Congress · Big Dalton Dam, HAER CA-227",
+      "url": "https://www.loc.gov/item/ca2546/",
+      "kind": "primary archive",
+      "note": "1927–1929 construction and 1958 work; flood control and water conservation; catalog point 34.17265, -117.80834. Photographs and five data pages are available. The catalog coordinate is not surveyed crest geometry."
+    },
+    {
+      "id": "PSW104",
+      "title": "US Forest Service · SDEF: 50 Years of Research (1988)",
+      "url": "https://www.fs.usda.gov/psw/publications/documents/psw_gtr104/psw_gtr104.pdf",
+      "kind": "primary research report",
+      "note": "Physical description and watershed map; Tanbark headquarters published at 34°12′N, 117°46′W, whole-minute precision. Big Dalton and San Dimas watersheds, lysimeters and research instruments."
+    },
+    {
+      "id": "PSW119",
+      "title": "US Forest Service · SDEF map and description (1990)",
+      "url": "https://www.fs.usda.gov/psw/publications/documents/psw_gtr119/psw_gtr119Fsdimas.pdf",
+      "kind": "primary historical map",
+      "note": "Map and report pp.28 onward; Tanbark climatic station, research flumes and debris basins; a seismograph in Fern Canyon. Historical inventory, not a present instrument-status feed."
+    },
+    {
+      "id": "CLOSURE",
+      "title": "US Forest Service · SDEF occupancy and use closure",
+      "url": "https://www.fs.usda.gov/r05/angeles/alerts/san-dimas-experimental-forest-closure",
+      "kind": "primary access notice",
+      "note": "Order executed 23 March 2026; prohibits entry except specified permit and official-duty exemptions. No public route through the research forest is modeled."
+    },
+    {
+      "id": "FACILITIES",
+      "title": "SDEF Facilities Master Plan · June 1999 (legacy mirror)",
+      "url": "https://fireimaging.com/sdef/plan/facilities.html",
+      "kind": "historical agency-plan mirror",
+      "note": "Describes 23 Tanbark buildings/structures and links a facility map. A mirror of historical material, not a current agency facility inventory."
+    },
+    {
+      "id": "TANMAP",
+      "title": "Tanbark Flat · historical facility map page",
+      "url": "https://fireimaging.com/sdef/maps/tanbarkflat.htm",
+      "kind": "historical map page",
+      "note": "Page reports last modification 29 April 2003 and links maptbk.jpg. A 700 × 416 search-retrieved reproduction has now been viewed and retained with its own hash/retrieval caveat. It labels the lysimeter tunnel, instrument building and historical support structures. Ungeoreferenced and not proof of present buildings, the Benioff tunnel or any remembered Goatman entrance."
+    },
+    {
+      "id": "CALTECH",
+      "title": "Caltech · Earthquakes—Recorded on Tape (1951)",
+      "url": "https://calteches.library.caltech.edu/1232/1/Earthquakes.pdf",
+      "kind": "primary contemporary publication",
+      "note": "Lists Big Dalton among 13 auxiliary stations sending photographic records to Pasadena. The experimental sound-tape recorder described in the article was at the Pasadena laboratory, not proved to be at Dalton."
+    },
+    {
+      "id": "BENIOFF",
+      "title": "Matthias Dörries · The Art of Listening (2021)",
+      "url": "https://online.ucpress.edu/hsns/article/51/4/468/118596/The-Art-of-ListeningHugo-Benioff-Seismology-and",
+      "kind": "scholarly history",
+      "note": "Section Listening to the Vibrations of the Earth places a new strain instrument in a Flood Control District tunnel near Big Dalton Reservoir in early 1952 (note 101). No precise tunnel entrance is established or published here."
+    },
+    {
+      "id": "GAGEBIG",
+      "title": "USGS · Dalton Creek monitoring location 11086000",
+      "url": "https://waterdata.usgs.gov/monitoring-location/USGS-11086000/",
+      "kind": "primary station metadata",
+      "note": "Historic discharge record 1919–1962. Coordinate method: map interpolation, accuracy ±5 arc seconds; altitude NGVD29. Not a live streamflow observation, seismograph or debris-basin boundary."
+    },
+    {
+      "id": "GAGELITTLE",
+      "title": "USGS · Little Dalton Creek monitoring location 11086500",
+      "url": "https://waterdata.usgs.gov/monitoring-location/USGS-11086500/",
+      "kind": "primary station metadata",
+      "note": "Historic discharge record 1939–1971. Coordinate method: map interpolation, accuracy ±5 arc seconds; altitude NGVD29. Not a present water-level or access report."
+    },
+    {
+      "id": "PARK1977",
+      "title": "Swinney & Mann · Big Dalton Wilderness Park report (1977)",
+      "url": "http://www.glendoranaturalhistory.com/BDWP_FnlRpt77.html",
+      "kind": "historical local report",
+      "note": "Separate Little Dalton and Big Dalton debris-basin sites, spreading grounds, camp programs and proposed equestrian connections. A historical planning report, not a current route/access map."
+    },
+    {
+      "id": "PARK1989",
+      "title": "Dick Swinney · Glendora Wilderness Park report (1989)",
+      "url": "http://www.glendoranaturalhistory.com/GWP_Rpt89.html",
+      "kind": "historical local report",
+      "note": "Camp Miller / YMCA and Girl Scout facility are separate historical leads. No equivalence with the remembered Boy Scout hut or archery range is asserted."
+    },
+    {
+      "id": "IDA",
+      "title": "San Gabriel Valley Tribune · Ida Theresa Meacham civic remembrance (2004)",
+      "url": "https://www.sgvtribune.com/obituaries/ida-theresa-meacham-ca/",
+      "kind": "published historical remembrance",
+      "note": "Originally published 5–7 June 2004, despite later migrated-page metadata. Describes Historical Society service, canyon cleanups and Wren–Meacham trail honor. No home coordinate or family dossier is retained."
+    },
+    {
+      "id": "RESORT",
+      "title": "Mt Baldy Resort · official trail map",
+      "url": "https://mtbaldyresort.com/trail-map-and-mountain-stats",
+      "kind": "operator map",
+      "note": "Map distinguishes Sugar Pine, The Gulch, Thunder Mountain and West Side chairs. The pictorial map is not georeferenced lift geometry and is not traced as surveyed infrastructure."
+    },
+    {
+      "id": "HARWOOD",
+      "title": "Sierra Club · Harwood Lodge",
+      "url": "https://www.sierraclub.org/angeles/harwood-lodge",
+      "kind": "operator history",
+      "note": "Road-access lodge built in 1930 to honor Aurelia Harwood. Separate from the higher San Antonio Ski Hut; reservations and operator rules apply."
+    },
+    {
+      "id": "SKIHUT",
+      "title": "Sierra Club · San Antonio Ski Hut",
+      "url": "https://www.sierraclub.org/angeles/san-antonio-ski-hut",
+      "kind": "operator history",
+      "note": "Dedicated hut page says built 1936, elevation 8300 feet. The general lodge directory differs (1937, 8200 feet); use the dedicated page with the discrepancy disclosed, not false precision."
+    },
+    {
+      "id": "MBZC",
+      "title": "Mount Baldy Zen Center · location",
+      "url": "https://www.mbzc.org/our-location/",
+      "kind": "operator",
+      "note": "Confirms the center and its public directions. Conflicting secondary coordinates were not adopted; no private or restricted interior geometry is shown."
+    },
+    {
+      "id": "TROUT",
+      "title": "David Allen / Daily Bulletin · Mt Baldy Trout Pools (23 April 2020)",
+      "url": "https://www.dailybulletin.com/2020/04/23/mt-baldy-trout-pools-close-after-decades-of-family-friendly-fishing/",
+      "kind": "contemporary local reporting",
+      "note": "Reports the owners' announced permanent closure, a business operated since 1974, and earlier family memories. A historical lead, not a claim that the pools are open now or a match to any Dalton trout site."
+    },
+    {
+      "id": "HIVES2010",
+      "title": "My Own 100 Hikes · Hike 49: Big Dalton Canyon (23 April 2010)",
+      "url": "https://myown100hikes.blogspot.com/2010/04/hike-49-big-dalton-canyon.html?m=1",
+      "kind": "dated personal eyewitness account",
+      "note": "Post dated 23 April reports a hike on 21 April 2010 and stacks of honeybee hive boxes in a debris basin after a side-road climb. The page links a bees.jpg photograph; that photograph was not independently downloaded or inspected here. Narrative distances do not identify a surveyed basin, operator, permit or the user’s childhood site. A historical gate restriction is also reported; this is not a current route or access recommendation."
+    },
+    {
+      "id": "APIARY2011",
+      "title": "Dan’s Hiking Blog · Lower Monroe Road Hike (27 February 2011)",
+      "url": "https://danshikingblog.blogspot.com/2011/03/lower-monroe-road-hike-february-27-2011.html?m=1",
+      "kind": "dated personal eyewitness account",
+      "note": "The account describes walking past an apiary near the ridge north of the summit the author calls 3397, explicitly with no beehives present. This is a distinct Monroe-area historical lead, not evidence that this and the 2010 Big Dalton debris-basin hives were one site. No operator or association identified; no coordinates inferred."
+    },
+    {
+      "id": "LACBA2016",
+      "title": "LACBA · Bee Booth, 2016 Labor Day weekend",
+      "url": "https://www.losangelescountybeekeepers.com/blog/2016/9/7/bee-booth-2016-labor-day-weekend.html",
+      "kind": "primary association event report",
+      "note": "Identifies the Los Angeles County Fair at Pomona Fairgrounds, 1101 West McKinley Avenue, 2–25 September 2016, with the Bee Booth across from the Big Red Barn. This establishes a Pomona fair/club research lead, not a State Fair identification or a Dalton apiary affiliation."
+    },
+    {
+      "id": "LACBA2019",
+      "title": "LACBA · The 2019 LA County Fair Bee Booth",
+      "url": "https://www.losangelescountybeekeepers.com/blog/2019/10/4/cts7g57st5l3whdqpl27htqxhhon23",
+      "kind": "primary association event report",
+      "note": "Credits volunteers from both the Los Angeles County Beekeepers Association (LACBA) and Beekeepers Association of Southern California (BASC). The named associations are leads for historical booth records; volunteer membership does not identify a canyon keeper. Linked photos/albums were not independently inspected."
+    },
+    {
+      "id": "COUNTYBEES",
+      "title": "LA County ACWM · Pollinator Information Resources (2015 resource sheet)",
+      "url": "https://file.lacounty.gov/SDSInter/acwm/235365_PollinatorInformationResources8-15.pdf",
+      "kind": "primary county resource directory",
+      "note": "Lists BASC, LACBA and Antelope Valley Beekeepers separately under local beekeeper association sources. A county-hosted directory does not make these a county-operated apiary or establish any fair exhibit, Dalton site or shared operator."
+    },
+    {
+      "id": "AVFAIR",
+      "title": "Antelope Valley Fair and Event Center · About us",
+      "url": "https://avfair.com/about-us-cloned-287679/",
+      "kind": "primary venue history",
+      "note": "Official fair page identifies the Lancaster venue at 2551 West Avenue H. Keep this separate from Pomona’s LA County Fair/Fairplex. The inspected page does not establish an Antelope Valley Beekeepers exhibit or a Dalton connection."
+    },
+    {
+      "id": "AVHONEY2016",
+      "title": "Lee’s Bees · Raw Honey / Antelope Valley Fair award report",
+      "url": "http://www.lees-bees.com/Raw-Honey.html",
+      "kind": "producer self-report, not independent fair results",
+      "note": "The producer reports first, second and third comb-honey places at the August 2016 Antelope Valley Fair and Alfalfa Festival. This is a fair honey-competition lead only, not independent verification of the awards, an association booth or the remembered Dalton keeper. No personal contact details or private apiary position republished."
+    },
+    {
+      "id": "AVBEEREF",
+      "title": "Antelope Valley Mosquito and Vector Control District · Bee resources",
+      "url": "https://www.avmosquito.org/bee-resources",
+      "kind": "primary public-district referral",
+      "note": "Refers readers to Antelope Valley Beekeepers. It does not identify that association with the Antelope Valley Fair or any Dalton hives. A direct fetch of avbeekeepers.com failed; that failure is not evidence that the organization or its historical records do not exist."
+    },
+    {
+      "id": "MEMORY",
+      "title": "User's childhood recollections",
+      "kind": "oral-history lead",
+      "note": "Valuable leads preserved distinctly from independently documented events or locations. No invented coordinates, buildings, tunnel entrances, private homes or biographical associations."
+    }
+  ],
+  "entries": [
+    {
+      "id": "hotshots",
+      "title": "Dalton Hotshots",
+      "category": "fire",
+      "region": "dalton",
+      "evidence": "documented",
+      "sources": [
+        "HOT",
+        "STATION"
+      ],
+      "summary": "Begin at the crew's home in the lower canyon. The Forest Service dates its organization to September 1953 and records moves between the old CCC camp and Tanbark Flats before the new facility opened in 1970.",
+      "placement": "Approximate OSM-derived public-station point; no building footprint, yard layout or visitor invitation.",
+      "position": {
+        "lon": -117.83712,
+        "lat": 34.15528,
+        "source": "STATION",
+        "quality": "secondary place point"
+      },
+      "access": "Operational fire facility; this atlas grants no entry."
+    },
+    {
+      "id": "mail-box-bbs",
+      "title": "Mail Box BBS · John Hentsch",
+      "category": "community",
+      "region": "dalton",
+      "evidence": "directory-indexed; location unresolved",
+      "sources": [
+        "BBS",
+        "MEMORY"
+      ],
+      "summary": "An indexed excerpt of the 1997 FidoNet directory identifies Mail_Box_BBS in Glendora with John_Hentsch. Your recollection places it next to the Hotshots. The directory-indexed pairing is a public BBS-history lead, not evidence of that adjacency or a street address; the full relevant directory passage has not been retained and independently inspected.",
+      "placement": "Intentionally unplaced. The camera frames the lower canyon, not a guessed residence or BBS building.",
+      "access": "Historical digital-community record; no telephone numbers or private home location republished."
+    },
+    {
+      "id": "girl-scout-hut",
+      "title": "Girl Scout Hut",
+      "category": "community",
+      "region": "dalton",
+      "evidence": "documented; geometry pending",
+      "sources": [
+        "CITY",
+        "PARK1989"
+      ],
+      "summary": "The City explicitly lists the Girl Scout Hut among the wilderness area's facilities. Historical park reports also discuss the Girl Scout facility. A georeferenced footprint has not been verified.",
+      "placement": "No invented hut is placed on the terrain.",
+      "access": "Consult the City for facility use and current conditions."
+    },
+    {
+      "id": "boy-scout-hut",
+      "title": "Remembered Boy Scout hut",
+      "category": "memory",
+      "region": "dalton",
+      "evidence": "recollection; unresolved",
+      "sources": [
+        "MEMORY",
+        "PARK1989"
+      ],
+      "summary": "Kept as its own lead. A historical YMCA / Camp Miller reference and modern scout camping accounts do not prove which building you remember as the Boy Scout hut.",
+      "placement": "Unplaced pending a dated map, photograph or identified structure.",
+      "access": "No current structure or permission is inferred."
+    },
+    {
+      "id": "archery",
+      "title": "Remembered archery range",
+      "category": "memory",
+      "region": "dalton",
+      "evidence": "recollection; unresolved",
+      "sources": [
+        "MEMORY"
+      ],
+      "summary": "A distinct childhood-place lead. Searches have not established its dates or location. Andy Dalton range results from Missouri are unrelated and were excluded.",
+      "placement": "No targets, shooting lanes or coordinates invented.",
+      "access": "Not a current archery recommendation."
+    },
+    {
+      "id": "chair",
+      "title": "King Manahunee’s chair",
+      "category": "memory",
+      "region": "dalton",
+      "evidence": "recollection / folklore; unresolved",
+      "sources": [
+        "MEMORY"
+      ],
+      "summary": "The remembered name is preserved in your spelling. No independent local source has yet established the rock, chair, name origin or exact location. It is not equated with unrelated Hawaiian legends.",
+      "placement": "Unplaced; no invented chair or rock formation.",
+      "access": "A memory lead, not a destination instruction."
+    },
+    {
+      "id": "goatman",
+      "title": "Eddie Goatman tunnels",
+      "category": "memory",
+      "region": "dalton",
+      "evidence": "recollection / folklore; unresolved",
+      "sources": [
+        "MEMORY",
+        "BENIOFF"
+      ],
+      "summary": "Preserved as a local oral-history lead. The independently documented Benioff instrument tunnel is not evidence for the remembered name, person or any connected tunnel system.",
+      "placement": "No tunnel entrance, underground route or real-person identity inferred.",
+      "access": "Do not enter flood-control or research tunnels."
+    },
+    {
+      "id": "bees",
+      "title": "Remembered beekeeper setup",
+      "category": "memory",
+      "region": "dalton",
+      "evidence": "dated hive observations; keeper and memory match unresolved",
+      "sources": [
+        "MEMORY",
+        "HIVES2010",
+        "APIARY2011",
+        "LACBA2016",
+        "LACBA2019",
+        "COUNTYBEES",
+        "AVFAIR",
+        "AVHONEY2016",
+        "AVBEEREF"
+      ],
+      "summary": "A personal hike account published 23 April 2010 reports honeybee hive boxes in a Big Dalton debris basin on 21 April. A separate Monroe-area account records an apiary site with no hives present in February 2011; these are not assumed to be one site. For the fairground lead, LACBA documents Pomona’s LA County Fair Bee Booth in 2016 and LACBA/BASC volunteers in 2019. The county separately lists Antelope Valley Beekeepers; Lancaster’s Antelope Valley Fair is a different venue. None of these inspected sources identifies the keeper or proves a match to your childhood installation.",
+      "placement": "Still unplaced. No basin, summit, fairground or private operator point is substituted for the remembered apiary; no route is traced from narrative distances.",
+      "access": "Historical observations only: no current hives, keeper identity, association affiliation, permit or public access asserted."
+    },
+    {
+      "id": "big-dam",
+      "title": "Big Dalton Dam",
+      "category": "water",
+      "region": "dam",
+      "evidence": "documented",
+      "sources": [
+        "DAM"
+      ],
+      "summary": "HAER documents a 1927–1929 multiple-arch concrete buttress dam built for flood control and water conservation, with later work in 1958. The Library of Congress supplies photographs and data pages.",
+      "placement": "Archive catalog point only. A bare-earth DEM does not resolve the dam's arches, crest, chambers or operational geometry.",
+      "position": {
+        "lon": -117.80834,
+        "lat": 34.17265,
+        "source": "DAM",
+        "quality": "archive catalog point; accuracy unspecified"
+      },
+      "access": "Flood-control infrastructure; no access or operating instructions."
+    },
+    {
+      "id": "basins",
+      "title": "Big & Little Dalton debris basins",
+      "category": "water",
+      "region": "dalton",
+      "evidence": "historical documentation; geometry pending",
+      "sources": [
+        "PARK1977",
+        "PSW119"
+      ],
+      "summary": "The 1977 park report treats Big Dalton and Little Dalton debris basins and spreading grounds as distinct sites. SDEF research debris basins and flumes are another system; they must not be merged into one generic reservoir.",
+      "placement": "No guessed basin polygons, dam cross sections or water surfaces. Historical stream-gage points shown separately are not basin boundaries.",
+      "access": "Flood-control and research restrictions apply."
+    },
+    {
+      "id": "dalton-gage",
+      "title": "Dalton Creek · historical stream gage",
+      "category": "water",
+      "region": "dalton",
+      "evidence": "documented station metadata",
+      "sources": [
+        "GAGEBIG"
+      ],
+      "summary": "USGS station 11086000 has a historic discharge record spanning 1919–1962. This is a hydrologic station, not a Caltech seismograph or a live gauge feed.",
+      "placement": "USGS map-interpolated location, published accuracy ±5 arc seconds. Marker height is display-mesh elevation, not the NGVD29 station altitude.",
+      "position": {
+        "lon": -117.828671127964,
+        "lat": 34.1583404173115,
+        "source": "GAGEBIG",
+        "quality": "map interpolation; source states ±5 arc seconds"
+      },
+      "access": "Historical record only; no current flow value or public access inferred."
+    },
+    {
+      "id": "little-dalton",
+      "title": "Little Dalton Creek · historical stream gage",
+      "category": "water",
+      "region": "dalton",
+      "evidence": "documented station metadata",
+      "sources": [
+        "GAGELITTLE"
+      ],
+      "summary": "USGS station 11086500 preserves historic discharge data from 1939–1971 and helps keep Little Dalton geographically distinct from Big Dalton.",
+      "placement": "USGS map-interpolated location, published accuracy ±5 arc seconds; not the debris-basin outline.",
+      "position": {
+        "lon": -117.838393711078,
+        "lat": 34.1675067207268,
+        "source": "GAGELITTLE",
+        "quality": "map interpolation; source states ±5 arc seconds"
+      },
+      "access": "No present-day stream observation or access guarantee."
+    },
+    {
+      "id": "caltech",
+      "title": "Caltech instruments · three different stories",
+      "category": "science",
+      "region": "dam",
+      "evidence": "documented history; exact siting unresolved",
+      "sources": [
+        "CALTECH",
+        "BENIOFF",
+        "PSW119"
+      ],
+      "summary": "Caltech lists a Big Dalton auxiliary seismic station in 1951. Dörries describes Benioff's strain instrument in a Flood Control District tunnel near the reservoir in early 1952. A 1990 Forest Service report separately mentions a Fern Canyon seismograph and hydrologic instruments.",
+      "placement": "The Pasadena sound-tape recorder is not relocated to Dalton. None of these records identifies the remembered Goatman tunnels. No tunnel entrance or active instrument coordinates are published.",
+      "access": "Research and flood-control areas are not public instrument exhibits."
+    },
+    {
+      "id": "poop-out",
+      "title": "Poop-Out Trail",
+      "category": "trail",
+      "region": "dalton",
+      "evidence": "official trail map + GIS",
+      "sources": [
+        "SIGN",
+        "GIS"
+      ],
+      "summary": "The City's sign lists a 0.7-mile, hiking-only, very strenuous trail. The official GIS alignment is draped over the DEM; it is not converted into a horse trail.",
+      "placement": "Only matching City GIS polylines are drawn. Display elevation is approximated on the 120m terrain mesh.",
+      "access": "Hiking only on the cited sign; check current closures."
+    },
+    {
+      "id": "monroe",
+      "title": "Lower Monroe Truck Trail",
+      "category": "trail",
+      "region": "dalton",
+      "evidence": "official trail map + GIS",
+      "sources": [
+        "SIGN",
+        "GIS"
+      ],
+      "summary": "The City's sign lists a 2.2-mile multi-use segment. Longer Monroe Truck Trail descriptions elsewhere use a broader scope; this atlas does not silently substitute those lengths or invent a complete alignment to the ridge.",
+      "placement": "Official City GIS coverage only; no invented extension into SDEF or to Baldy.",
+      "access": "Multi-use as signed; current restrictions take precedence."
+    },
+    {
+      "id": "colby",
+      "title": "Colby & Colby–Dalton",
+      "category": "trail",
+      "region": "dalton",
+      "evidence": "official trail map + GIS",
+      "sources": [
+        "SIGN",
+        "GIS"
+      ],
+      "summary": "The sign distinguishes Colby (0.7 miles) from Colby–Dalton (0.9 miles), both multi-use. They are separate named segments, not an implied new canyon-to-Baldy route.",
+      "placement": "City GIS linework, not hand-drawn switchbacks or surveyed widths.",
+      "access": "Multi-use as signed; check current conditions."
+    },
+    {
+      "id": "horse-trail",
+      "title": "Horse-trail connections",
+      "category": "trail",
+      "region": "dalton",
+      "evidence": "documented multi-use network; remembered route unresolved",
+      "sources": [
+        "CITY",
+        "SIGN",
+        "PARK1977",
+        "MEMORY"
+      ],
+      "summary": "The City documents equestrian/multi-use trails. The exact horse route in your memory remains open; the historical report's proposed connections are not assumed to have been built or to remain open.",
+      "placement": "Only acquired official GIS lines appear. Hiking-only paths remain distinguished in the register.",
+      "access": "Poop-Out is not an equestrian route. Obtain current local rules."
+    },
+    {
+      "id": "wren-meacham",
+      "title": "Wren–Meacham · Ida’s canyon stewardship",
+      "category": "community",
+      "region": "dalton",
+      "evidence": "documented civic history + official trail",
+      "sources": [
+        "IDA",
+        "SIGN",
+        "GIS"
+      ],
+      "summary": "Ida Meacham's 2004 published remembrance describes her Historical Society service, years of canyon cleanup and the trail named in her honor. The City's sign lists Wren–Meacham as a 1.1-mile hiking-only trail.",
+      "placement": "Trail geometry only; no home, relatives or residential associations mapped.",
+      "access": "Historical civic contribution, not a resident dossier."
+    },
+    {
+      "id": "sdef",
+      "title": "San Dimas Experimental Forest",
+      "category": "science",
+      "region": "tanbark",
+      "evidence": "primary research history + closure",
+      "sources": [
+        "PSW104",
+        "PSW119",
+        "CLOSURE"
+      ],
+      "summary": "The research landscape encompasses the upper Big Dalton and San Dimas watersheds. Studies include streamflow, sediment, vegetation and fire. Research began in 1933; the 1990 account distinguishes formal establishment on 28 March 1934.",
+      "placement": "The DEM covers the landscape but no unverified research-boundary polygon or public through-route is drawn.",
+      "access": "Closed to public recreation; permit and official-duty exceptions only under the cited notice."
+    },
+    {
+      "id": "tanbark",
+      "title": "Tanbark Flats · field headquarters",
+      "category": "science",
+      "region": "tanbark",
+      "evidence": "documented; coarse published location",
+      "sources": [
+        "PSW104",
+        "PSW119",
+        "FACILITIES",
+        "TANMAP",
+        "HOT"
+      ],
+      "summary": "Tanbark holds the field headquarters and historic lysimeter installation. The 1999 facilities plan describes 23 structures. The retained historical schematic labels the lysimeter tunnel, instrument building, barracks, mess hall and support buildings. Hotshots history records the crew here in 1959 and 1965–1969.",
+      "placement": "Marker follows the 1988 report’s whole-minute coordinates, deliberately labeled coarse. The historical facility map can be read in the source register, but lacks established scale/control points and has not been traced into UTM or treated as a current inventory.",
+      "position": {
+        "lon": -117.76666666666667,
+        "lat": 34.2,
+        "source": "PSW104",
+        "quality": "published whole-arc-minute coordinate; coarse regional anchor"
+      },
+      "access": "Inside restricted research forest; virtual visit only."
+    },
+    {
+      "id": "baldy-resort",
+      "title": "Mount Baldy ski resort",
+      "category": "baldy",
+      "region": "baldy",
+      "evidence": "operator map; detailed geometry pending",
+      "sources": [
+        "RESORT"
+      ],
+      "summary": "The operator's map distinguishes Sugar Pine, The Gulch, Thunder Mountain and West Side chairs. The terrain extends to the Baldy area without converting a pictorial ski map into falsely precise lift lines.",
+      "placement": "Regional camera framing only. Lift terminals, towers, runs and resort buildings await georeferenced source geometry.",
+      "access": "Check operator and Forest Service conditions; alpine hazards and closures are not represented by this static atlas."
+    },
+    {
+      "id": "harwood",
+      "title": "Sierra Club · Harwood Lodge",
+      "category": "baldy",
+      "region": "baldy",
+      "evidence": "operator-confirmed; geometry pending",
+      "sources": [
+        "HARWOOD"
+      ],
+      "summary": "Harwood Lodge is the road-access lodge built in 1930 in honor of Aurelia Harwood. It is not the high San Antonio Ski Hut. Both are retained as candidates for your remembered Sierra Club cabin.",
+      "placement": "No guessed footprint or false match to your memory.",
+      "access": "Operator reservations and use rules apply."
+    },
+    {
+      "id": "ski-hut",
+      "title": "Sierra Club · San Antonio Ski Hut",
+      "category": "baldy",
+      "region": "baldy",
+      "evidence": "operator-confirmed; geometry pending",
+      "sources": [
+        "SKIHUT"
+      ],
+      "summary": "The dedicated hut page describes the higher hut below Baldy Bowl, built in 1936. Its general lodge directory gives differing year/elevation details; the discrepancy is disclosed rather than averaged into false precision.",
+      "placement": "A distinct facility from Harwood Lodge, not a generic invented cabin.",
+      "access": "Contact the operator and check current trail and mountain conditions."
+    },
+    {
+      "id": "mbzc",
+      "title": "MBZC · Mount Baldy Zen Center",
+      "category": "baldy",
+      "region": "baldy",
+      "evidence": "operator-confirmed; geometry pending",
+      "sources": [
+        "MBZC"
+      ],
+      "summary": "MBZC is the Mount Baldy Zen Center. Its own location page confirms the institution. Conflicting secondary location points are not used as surveyed compound geometry.",
+      "placement": "Regional card only; no interiors, resident information or guessed buildings.",
+      "access": "A working religious community, not an unrestricted sightseeing site."
+    },
+    {
+      "id": "trout-pools",
+      "title": "Mt Baldy Trout Pools · historical place",
+      "category": "baldy",
+      "region": "baldy",
+      "evidence": "documented history; memory match unresolved",
+      "sources": [
+        "TROUT",
+        "MEMORY"
+      ],
+      "summary": "Local reporting in April 2020 records the owners' announced permanent closure of the family fishing pools. This is a strong Baldy historical lead, but does not identify any separately remembered ponds in Big Dalton.",
+      "placement": "No guessed pool shape, water level or current business status.",
+      "access": "Historical account, not an assertion that fishing is available now."
+    }
+  ],
+  "trailRegister": [
+    {
+      "name": "Big Dalton Trail",
+      "miles": 0.7,
+      "use": "hiking only",
+      "difficulty": "easy"
+    },
+    {
+      "name": "Colby Trail",
+      "miles": 0.7,
+      "use": "multi-use",
+      "difficulty": "moderate–strenuous"
+    },
+    {
+      "name": "Colby-Dalton Trail",
+      "miles": 0.9,
+      "use": "multi-use",
+      "difficulty": "moderate–strenuous"
+    },
+    {
+      "name": "Coulter Pine Trail",
+      "miles": 1.2,
+      "use": "hiking only",
+      "difficulty": "moderate–strenuous"
+    },
+    {
+      "name": "Dunn Canyon Trail",
+      "miles": 0.1,
+      "use": "hiking only",
+      "difficulty": "moderate"
+    },
+    {
+      "name": "Glendora Mtn. Rd Trail",
+      "miles": 0.6,
+      "use": "multi-use",
+      "difficulty": "easy"
+    },
+    {
+      "name": "Keiser Trail",
+      "miles": 0.4,
+      "use": "hiking only",
+      "difficulty": "moderate"
+    },
+    {
+      "name": "Lower Monroe Truck Trail",
+      "miles": 2.2,
+      "use": "multi-use",
+      "difficulty": "moderate"
+    },
+    {
+      "name": "Mystic Canyon Trail",
+      "miles": 1.0,
+      "use": "multi-use",
+      "difficulty": "strenuous"
+    },
+    {
+      "name": "Palm Drive Trail",
+      "miles": 0.06,
+      "use": "multi-use",
+      "difficulty": "easy"
+    },
+    {
+      "name": "Pavil Canyon Trail",
+      "miles": 0.3,
+      "use": "hiking only",
+      "difficulty": "moderate"
+    },
+    {
+      "name": "Poop-Out Trail",
+      "miles": 0.7,
+      "use": "hiking only",
+      "difficulty": "very strenuous"
+    },
+    {
+      "name": "Swinney Trail",
+      "miles": 0.2,
+      "use": "hiking only",
+      "difficulty": "moderate–strenuous"
+    },
+    {
+      "name": "Wren-Meacham Trail",
+      "miles": 1.1,
+      "use": "hiking only",
+      "difficulty": "strenuous"
+    }
+  ]
+}

@@ -4,7 +4,7 @@ export const COLLECTION = Object.freeze({
   edition: "2026-11-17",
   scope: "An illustrated selection from the valley's foothills, washes and urban canopy, grounded chiefly in Dick Swinney's Glendora records. Not a complete valley inventory or an identification guide.",
   artCredit: "Original, stylized SVG illustrations made for this repository; not specimen photographs or copies of a naturalist's artwork.",
-  djvu: "san-gabriel-valley-field-atlas.djvu",
+  djvu: "../media/san-gabriel-valley-field-atlas.djvu",
 });
 
 export const SOURCES = Object.freeze([

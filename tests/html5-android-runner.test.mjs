@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { chmodSync, copyFileSync, existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync, rmSync, statSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
@@ -98,6 +98,103 @@ test("lost-emulator and bounded host evidence are retained without treating norm
   assert.match(output, /Android-runner-host/);
   assert.match(output, /oom_kill 1/);
   assert.doesNotMatch(output, /lmkd updated properties successfully|closing lmkd data connection/);
+});
+
+test("phase capture freezes only its bounded byte ranges before later phases overwrite the global tail", () => {
+  const dir = mkdtempSync(join(tmpdir(), "synthetic-android-phase-"));
+  try {
+    const earlier = "earlier unrelated phase\n";
+    const gradle = "=== public-local-files ===\nsynthetic public output\n=== public-local-files exit=124 ===\n";
+    const logcat = "x".repeat(2 * 1024 * 1024 + 64) + "\nHtml5LocalFileSmoke: public still waiting for synthetic picker\n";
+    writeFileSync(join(dir, "android-webview-tests.log"), earlier + gradle);
+    writeFileSync(join(dir, "android-webview-logcat.log"), earlier + logcat);
+    const result = spawnSync("python3", [reporter.pathname, "--capture-phase", dir, "public-local-files", String(Buffer.byteLength(earlier)), String(Buffer.byteLength(earlier))], { encoding: "utf8", timeout: 10000 });
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(readFileSync(join(dir, "android-webview-public-local-files-gradle.log"), "utf8"), gradle);
+    const captured = join(dir, "android-webview-public-local-files-logcat.log");
+    assert.equal(statSync(captured).size, 2 * 1024 * 1024);
+    assert.match(readFileSync(captured, "utf8"), /public still waiting/);
+    assert.doesNotMatch(readFileSync(captured, "utf8"), /earlier unrelated/);
+    writeFileSync(join(dir, "android-webview-logcat.log"), "Html5LocalFileSmoke: later network-only milestone\n".repeat(50000));
+    const output = spawnSync("python3", [reporter.pathname, dir], { encoding: "utf8", timeout: 10000 });
+    assert.equal(output.status, 0, output.stderr);
+    const first = output.stdout.split("\n")[0];
+    assert.match(first, /Android-runner-phase/); assert.match(first, /public-local-files: host exit=124/);
+    assert.match(first, /public still waiting/); assert.doesNotMatch(first, /network-only/);
+    assert.match(first, /not test counts or an established cause/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("phase capture rejects unknown names, negative/stale offsets and symlinked inputs or outputs", () => {
+  const dir = mkdtempSync(join(tmpdir(), "synthetic-android-phase-negative-"));
+  const capture = (label = "public-local-files", start = "0") => spawnSync("python3", [reporter.pathname, "--capture-phase", dir, label, start, "0"], { encoding: "utf8", timeout: 10000 });
+  try {
+    const source = join(dir, "android-webview-tests.log"), target = join(dir, "android-webview-public-local-files-gradle.log");
+    writeFileSync(source, "synthetic\n"); writeFileSync(join(dir, "android-webview-logcat.log"), "synthetic\n");
+    for (const [label, offset] of [["../../outside", "0"], ["public-local-files", "-1"], ["public-local-files", "999"], ["public-local-files", "not-a-number"]]) assert.equal(capture(label, offset).status, 1);
+    symlinkSync(source, target); assert.equal(capture().status, 1); rmSync(target);
+    const other = join(dir, "synthetic-other.log"); writeFileSync(other, "do not overwrite\n"); rmSync(source); symlinkSync(other, source);
+    assert.equal(capture().status, 1); assert.equal(readFileSync(other, "utf8"), "do not overwrite\n");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("failed phase milestones take annotation priority over many XML reports and later passing phases", () => {
+  const files = {
+    "android-webview-public-local-files-gradle.log": "=== public-local-files exit=124 ===\n",
+    "android-webview-public-local-files-logcat.log": "Html5LocalFileSmoke: public synthetic wait before timeout\nHtml5GestureSmoke: public native picker requested\n",
+    "android-webview-network-local-files-gradle.log": "=== network-local-files exit=0 ===\n",
+    "android-webview-network-local-files-logcat.log": "Html5LocalFileSmoke: network completed\n",
+    "android-webview-logcat.log": "Html5GestureSmoke: later game event\n".repeat(60000),
+  };
+  for (let i = 0; i < 28; i++) files[`instrumentation-reports/synthetic/${i}.xml`] = '<testsuite><system-err>unrelated synthetic suite diagnostics</system-err></testsuite>';
+  const lines = report(files).trimEnd().split("\n");
+  assert.equal(lines.length, 12); assert.match(lines[0], /Android-runner-phase/);
+  assert.match(lines[0], /public synthetic wait before timeout/); assert.match(lines[0], /public native picker requested/);
+  assert.doesNotMatch(lines[0], /network completed|later game event/);
+  assert.ok(lines.every(line => line.length < 4000));
+});
+
+test("real shell runner preserves a mocked exit 124, clears stale XML and isolates all five phase copies without device claims", () => {
+  const dir = mkdtempSync(join(tmpdir(), "synthetic-android-shell-"));
+  const cwd = join(dir, "apps/html5-offline-launcher");
+  const executable = (path, text) => { mkdirSync(join(path, ".."), { recursive: true }); writeFileSync(path, text); chmodSync(path, 0o755); };
+  try {
+    mkdirSync(join(cwd, "app/build/instrumentation-reports/public-local-files"), { recursive: true });
+    writeFileSync(join(cwd, "app/build/instrumentation-reports/public-local-files/stale.xml"), "<testsuite/>");
+    mkdirSync(join(dir, "scripts"), { recursive: true }); copyFileSync(reporter, join(dir, "scripts/report-html5-android-runner.py"));
+    executable(join(dir, "bin/adb"), "#!/usr/bin/env bash\nexit 0\n");
+    executable(join(dir, "bin/sudo"), "#!/usr/bin/env bash\nexit 1\n");
+    executable(join(cwd, "gradlew"), `#!/usr/bin/env bash
+set -eu
+count=0
+if [[ -f app/build/synthetic-count ]]; then read -r count < app/build/synthetic-count; fi
+count=$((count + 1)); printf '%s\\n' "$count" > app/build/synthetic-count
+labels=(public-local-files network-local-files public-openpgp-recovery public-audio-policy public-headline-harry)
+label="\${labels[count - 1]}"
+printf 'synthetic Gradle: %s\\n' "$label"
+printf 'Html5LocalFileSmoke: synthetic %s milestone\\n' "$label" >> app/build/android-webview-logcat.log
+if [[ "$count" == 1 ]]; then exit 124; fi
+flavor=public; if [[ "$count" == 2 ]]; then flavor=network; fi
+output="app/build/outputs/androidTest-results/connected/debug/flavors/$flavor"
+mkdir -p "$output"; printf '<testsuite><testcase name="synthetic-only"/></testsuite>\\n' > "$output/result.xml"
+`);
+    const runner = new URL("../scripts/test-html5-android-webview.sh", import.meta.url);
+    const result = spawnSync("bash", [runner.pathname], { cwd, env: { ...process.env, PATH: join(dir, "bin") + ":" + process.env.PATH }, encoding: "utf8", timeout: 15000 });
+    assert.equal(result.status, 1, result.stderr);
+    const log = readFileSync(join(cwd, "app/build/android-webview-tests.log"), "utf8");
+    assert.match(log, /public-local-files exit=124/); assert.match(log, /public-headline-harry exit=0/);
+    assert.equal((log.match(/=== [^\n]+ exit=/g) || []).length, 5);
+    assert.equal(existsSync(join(cwd, "app/build/instrumentation-reports/public-local-files/stale.xml")), false);
+    for (const phase of ["public-local-files", "network-local-files", "public-openpgp-recovery", "public-audio-policy", "public-headline-harry"]) {
+      for (const kind of ["gradle", "logcat"]) {
+        const text = readFileSync(join(cwd, `app/build/android-webview-${phase}-${kind}.log`), "utf8");
+        assert.match(text, new RegExp(phase));
+        for (const other of ["public-local-files", "network-local-files", "public-openpgp-recovery", "public-audio-policy", "public-headline-harry"].filter(p => p !== phase)) assert.ok(!text.includes(other), `${phase} must not include ${other}`);
+      }
+    }
+    const workflow = readFileSync(new URL("../.github/workflows/html5-offline-launcher-build.yml", import.meta.url), "utf8");
+    assert.match(workflow, /app\/build\/android-webview-\*\.log/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
 const buildWrapper = new URL("../scripts/run-html5-android-ci.sh", import.meta.url);

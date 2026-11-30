@@ -8,6 +8,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { javaTool } from '../tools/wiki-workspace/deps.mjs';
 import { browserDeps, ROOT, withBrowser } from './lib-browser.mjs';
+import { assertEmbeddedEbook } from './lib-ebook-ui.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
 test('actual focused JAR runs from an empty directory and renders the embedded atlas and local companions',{
@@ -31,6 +32,11 @@ test('actual focused JAR runs from an empty directory and renders the embedded a
   const catalog=await(await get('/repository.json')).json();assert.equal(catalog.snapshot,release.sourceSnapshot);assert.match(catalog.scope,/Focused public/);assert.equal(catalog.sourceDate,'2026-11-17T00:00:00.000Z');assert.ok(!catalog.pages.some(p=>/gusd|greeran|\.cache|google_drive/i.test(p.path)));
   const atlasResponse=await get('/wiki/media/san-gabriel-valley-field-atlas.djvu');assert.equal(atlasResponse.status,200);assert.equal(atlasResponse.headers.get('content-type'),'image/vnd.djvu');assert.equal(hash(new Uint8Array(await atlasResponse.arrayBuffer())),release.atlas.sha256);
   for(const [file,mime]of [['/wiki/media/valley-map.svg','image/svg+xml'],['/wiki/azusa-canyon/azusa-canyon-gateway-morris.wrl','model/vrml'],['/wiki/djvu-reader/vendor/djvu-rs/scalar/djvu_rs_bg.wasm','application/wasm']]){const response=await get(file);assert.equal(response.status,200,file);assert.equal(response.headers.get('content-type'),mime,file);}
+  const dalton=JSON.parse(readFileSync(path.join(ROOT,'public/apps/sgv-screensaver/dalton/manifest.json')));
+  for(const file of ['dem-grid.f32','dalton-baldy.wrl','usgs-3dep.tif','tanbark-facilities.jpg']){
+    const response=await get('/wiki/field-atlas/dalton/'+file);assert.equal(response.status,200,file);
+    assert.equal(hash(new Uint8Array(await response.arrayBuffer())),dalton.files[file].sha256,'exact embedded Dalton '+file);
+  }
   assert.ok([400,404].includes((await get('/.git/config')).status));assert.equal((await get('/org/html5/wiki/WikiServer.class')).status,404);
   const atlasSource=catalog.pages.find(p=>p.path==='assets/sgv/san-gabriel-valley-field-atlas.djvu');assert.ok(atlasSource);assert.equal(hash(new Uint8Array(await(await get('/vault/'+atlasSource.sha256)).arrayBuffer())),release.atlas.sha256);
   const mapSource=catalog.pages.find(p=>p.path==='public/apps/sgv-screensaver/valley-map.svg');assert.ok(mapSource);assert.equal((await get('/media/'+mapSource.sha256)).status,404,'arbitrary vault SVG remains download-only');
@@ -49,8 +55,13 @@ test('actual focused JAR runs from an empty directory and renders the embedded a
       await page.screenshot({path:path.join(ROOT,'.cache/sgv-jar-wiki.png')});
       for(const [app,ready]of [['field-atlas',()=>document.querySelectorAll('[data-scene]').length===5],['djvu-reader',()=>document.getElementById('atlasButton')!==null],['azusa-canyon',()=>document.getElementById('status')?.textContent.startsWith('Local concept loaded')]]){
         await page.goto(origin+'/wiki/'+app+'/index.html',{waitUntil:'load'});await page.waitForFunction(ready);
-        if(app==='djvu-reader'){await page.click('#atlasButton');await page.waitForFunction(()=>document.getElementById('status').textContent==='Page 1 of 8 rendered locally.');}
+        if(app==='djvu-reader'){await page.click('#atlasButton');await page.waitForFunction(()=>document.getElementById('status').textContent==='Page 1 of 8 rendered locally.');await assertEmbeddedEbook(page);}
       }
+      await page.goto(origin+'/wiki/field-atlas/dalton/index.html',{waitUntil:'load'});
+      await page.waitForFunction(()=>document.body.dataset.ready==='true'&&Number(document.body.dataset.frames)>2);
+      assert.equal(await page.evaluate(()=>document.body.dataset.mode),'3d');
+      assert.equal(await page.evaluate(()=>document.body.dataset.hashCheck),'sample SHA-256 verified');
+      assert.equal(await page.evaluate(()=>document.body.dataset.vertices),'32960');
       await page.goto(origin+'/library/index.html',{waitUntil:'load'});await page.waitForFunction(()=>document.querySelector('#intro h2').textContent==='A valley in a jar.');
       assert.deepEqual(errors,[]);assert.deepEqual(bad,[],'no missing JAR asset or bad MIME/module route');assert.deepEqual(external,[],'no external dependency while reading the JAR');
     }finally{await context.close();}

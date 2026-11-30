@@ -60,6 +60,21 @@ export function parseSanbornManifest(text) {
   return rows;
 }
 
+// One local path is shared by the HTML loader and Webxdc builder. Renaming
+// the restaurant/title never changes this asset reference. Move/rename the
+// companion by updating the restaurant-scene meta tag, then rebuild.
+export function normalizeSanbornScenePath(value) {
+  if (typeof value !== "string" || !value.trim() || value.length > 512) {
+    throw new Error("Set the restaurant-scene meta tag to a local .wrl file.");
+  }
+  const path = value.trim().replace(/^\.\//, "");
+  const parts = path.split("/");
+  if (/[\\:%?#<>"'&\u0000-\u001f\u007f]/u.test(path) || parts.some(part => !part || part.startsWith(".") || part.trim() !== part) || !/\.wrl$/iu.test(path)) {
+    throw new Error("Scene source must be a relative local .wrl path without traversal, URL schemes, queries or fragments.");
+  }
+  return "./" + parts.join("/");
+}
+
 export function lightIntensity(light, enabled) {
   if (!enabled) return 0;
   const intensity = Number(light?.intensity);

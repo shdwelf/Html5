@@ -1,0 +1,13 @@
+{
+  "name": "forge-vendored-djvu-source",
+  "private": true,
+  "version": "0.5.4",
+  "type": "module",
+  "license": "GPL-2.0-only",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

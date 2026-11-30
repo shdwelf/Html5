@@ -1,0 +1,453 @@
+{
+  "schema": "postcard-forge-package/1",
+  "offlineRuntime": true,
+  "sourceLicense": "GPL-2.0-only",
+  "djvuVersion": "0.5.4",
+  "bundleSha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922",
+  "files": {
+    "LICENSE": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "README.md": {
+      "bytes": 6281,
+      "sha256": "b154b8f3acf466899a077602e3d71eaa8ec5bf895d3dcd0354d217016b249daf"
+    },
+    "book-printing/a4-16-page-sheet-1-back.svg": {
+      "bytes": 1034,
+      "sha256": "30f343241c5e5c877f7a489b32f0f41ae9adb385fee55ebde03acedb2ac0870c"
+    },
+    "book-printing/a4-16-page-sheet-1-front.svg": {
+      "bytes": 1036,
+      "sha256": "4ca4dacfabf6e054bffe7a1c3c26b69441c35b4ed90f5e4cc20a3c540dcefbd7"
+    },
+    "book-printing/a4-16-page-sheet-2-back.svg": {
+      "bytes": 1034,
+      "sha256": "98cef3a0dc3b8818241a52e3b9d246a5b699a259ced6c763026fcc01363a12ab"
+    },
+    "book-printing/a4-16-page-sheet-2-front.svg": {
+      "bytes": 1036,
+      "sha256": "ffc510cf3127adab0e0439dd989df956e42ffa83abef54cd091e120d9000c24d"
+    },
+    "book-printing/a4-16-page-sheet-3-back.svg": {
+      "bytes": 1034,
+      "sha256": "2160a27a2f1a632e584fc5207cbda2c1b1d9f74bcec6112df9bef12695c1a21a"
+    },
+    "book-printing/a4-16-page-sheet-3-front.svg": {
+      "bytes": 1036,
+      "sha256": "db68cfc2180fddc0d782d7399bf08ea0572996ff804f258852fa881fef466f1a"
+    },
+    "book-printing/a4-16-page-sheet-4-back.svg": {
+      "bytes": 1032,
+      "sha256": "714412ccc9e066a644466e0bd93f1044431635d035e0b501a3e14769bf6b0d62"
+    },
+    "book-printing/a4-16-page-sheet-4-front.svg": {
+      "bytes": 1036,
+      "sha256": "d3d79f99886ec42e5355b30f155666e030018563342eaeecefe665b814e81e54"
+    },
+    "book-printing/a4-16-page.html": {
+      "bytes": 10380,
+      "sha256": "8d334ac464586b668221172a08c0c26ac65cd35c255bd2c0a71672995b917510"
+    },
+    "book-printing/a4-8-page-sheet-1-back.svg": {
+      "bytes": 1030,
+      "sha256": "e932b9d60c8f6d1bd4aa2bf08f3f6a2324a5d703fc6ce5975a9c2cda81375df6"
+    },
+    "book-printing/a4-8-page-sheet-1-front.svg": {
+      "bytes": 1032,
+      "sha256": "c92f7fc36b4dcd70a372808fcc816e30a12892d5bf0517d7437731d17b55e789"
+    },
+    "book-printing/a4-8-page-sheet-2-back.svg": {
+      "bytes": 1030,
+      "sha256": "c93bf9b6e7a370fb87e779329c17bba67e951c0eb2eeeba8d2e680936256ec4d"
+    },
+    "book-printing/a4-8-page-sheet-2-front.svg": {
+      "bytes": 1032,
+      "sha256": "b2151413ae8bf95aa8e95c11c85ab4d8ade46a1e3c330e04328e6a940b807c33"
+    },
+    "book-printing/a4-8-page.html": {
+      "bytes": 6091,
+      "sha256": "76da827658f336e8b69e279de75cc535e08bc99db5fde65dc83ead1db1db509a"
+    },
+    "book-printing/index.html": {
+      "bytes": 3260,
+      "sha256": "61eeee720b39b911285300da73800a4fb64995187d374e3f242b2d2ce62bd0a1"
+    },
+    "book-printing/letter-16-page-sheet-1-back.svg": {
+      "bytes": 1104,
+      "sha256": "c4eee2301e8397ed8c3f244a3fa799aca4538454d036e7258157ca9e128fe4bc"
+    },
+    "book-printing/letter-16-page-sheet-1-front.svg": {
+      "bytes": 1106,
+      "sha256": "a49d62c5590df65280c1d8f44c49651d5a9ccd33fc9469f2a2aeb6e968e18e1b"
+    },
+    "book-printing/letter-16-page-sheet-2-back.svg": {
+      "bytes": 1104,
+      "sha256": "1ec3d7b0b202990fc7552dbfebe58cf2f222b46ca4e56616feef10139235bf91"
+    },
+    "book-printing/letter-16-page-sheet-2-front.svg": {
+      "bytes": 1106,
+      "sha256": "eabc66314476d5e5646046cbff2c122d1be52ac26893f33d99d92c191870401b"
+    },
+    "book-printing/letter-16-page-sheet-3-back.svg": {
+      "bytes": 1104,
+      "sha256": "e172d63fa52776d58708bd7b8308967b7d56a5bda5a029f5cf3eb7e68703f768"
+    },
+    "book-printing/letter-16-page-sheet-3-front.svg": {
+      "bytes": 1106,
+      "sha256": "3f140b77f588f0b86b34e64339cdaf14e1d69609f93698cd4982cc7a6520c51a"
+    },
+    "book-printing/letter-16-page-sheet-4-back.svg": {
+      "bytes": 1102,
+      "sha256": "b9be5b477a09e38bd9e9c61bbc6b6d949ee4690a4e2b3511171f34a79b3a4fa8"
+    },
+    "book-printing/letter-16-page-sheet-4-front.svg": {
+      "bytes": 1106,
+      "sha256": "616a7710288e96bf4203c727585c9b185b2cbca9dc0b81e7c14bd1be58ee5b74"
+    },
+    "book-printing/letter-16-page.html": {
+      "bytes": 10966,
+      "sha256": "b544c301811ab30a07c930dab3ee41b1b1fb858713d045daa91e6a110e1344c6"
+    },
+    "book-printing/letter-8-page-sheet-1-back.svg": {
+      "bytes": 1100,
+      "sha256": "f4ecd332aa6c8f65f18c1d5f2f7d533b6a59b27712d3c52b5ad9b4bca104536c"
+    },
+    "book-printing/letter-8-page-sheet-1-front.svg": {
+      "bytes": 1102,
+      "sha256": "038a1e2731f3bb9f99102a62c42db23b1321e70b1f368f754613237dc062382d"
+    },
+    "book-printing/letter-8-page-sheet-2-back.svg": {
+      "bytes": 1100,
+      "sha256": "cdd0da09eae92aeaae3b029960098e664e07f0932cf2c86ff710c1b9dc66019b"
+    },
+    "book-printing/letter-8-page-sheet-2-front.svg": {
+      "bytes": 1102,
+      "sha256": "8395e21e5d4e53aeb6d1aa659b6c074da1076bcec63a674a4990b94e82db59eb"
+    },
+    "book-printing/letter-8-page.html": {
+      "bytes": 6397,
+      "sha256": "abe30312a781219aa8eb584502d6b7c89b6c1c640d79e93169fc6a986d69c057"
+    },
+    "book-printing/manifest.json": {
+      "bytes": 5545,
+      "sha256": "cb0ee2b84be66922fd6be55fcf61f09630b06209ec09054baf9bcff521c7ae07"
+    },
+    "core.js": {
+      "bytes": 16209,
+      "sha256": "100572501b2cdab5bbd49726f65795f76cdef2bf38a28a58cdba00fe1db3cbb8"
+    },
+    "data/letterwriters-downloads.json": {
+      "bytes": 4889,
+      "sha256": "3bcd45d1ebfa93be21401481348906bf4fba54bca8bcb4b3c4364179860e5331"
+    },
+    "data/postal-reference.json": {
+      "bytes": 2812,
+      "sha256": "a6774a5096ba341a46d7babc637db40a5ec40b0d0d8d52a9aa232f3d53ff7a44"
+    },
+    "data/usgs-earth-sitemap.json": {
+      "bytes": 10231,
+      "sha256": "db86161da4a52b6332fc034e6e93286d48099513ab4d6890d66ffd1ae25c2a49"
+    },
+    "formats.js": {
+      "bytes": 10198,
+      "sha256": "f73169ebad08d9eef6963e86628a7b84fd8fd22ac7d40a55ebcdea9cb0bcba8c"
+    },
+    "icon.svg": {
+      "bytes": 458,
+      "sha256": "0a8487b9ac9e007f4e7d940ba9ae5bfd4dd55a51d0a989d24e50d301c2f84c4b"
+    },
+    "image-input.js": {
+      "bytes": 3027,
+      "sha256": "a4fd3d20b3a3c9dd03baf1287f7d1e40f84291738e42686563c548df6b31ca4b"
+    },
+    "index.html": {
+      "bytes": 17254,
+      "sha256": "1b833cfc250c2ed78dbce47df67a9c2f6d603774f045071289c192b025ccc1d7"
+    },
+    "manifest.toml": {
+      "bytes": 123,
+      "sha256": "588d615a527c3c297aab4d5b079e99932f89fe10a2f54ec1a3d671c92b1b32bc"
+    },
+    "stationery.js": {
+      "bytes": 6594,
+      "sha256": "c3d1508a42df0cae4523712c66c1c07f15c048858392ca0b5c0a2fe0380918e8"
+    },
+    "studio.css": {
+      "bytes": 21563,
+      "sha256": "712a26306a9d6ff04b5db66f93f9da095d4ad8568f0188d26dc4d68490d0d01f"
+    },
+    "studio.js": {
+      "bytes": 19881,
+      "sha256": "16a1dac3483a3da787f38ca2a92ebf9780d5baba05b7f253ae264da2fe442c05"
+    },
+    "vendor/djvujs/GNU_GPL_v2": {
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    "vendor/djvujs/README.md": {
+      "bytes": 6423,
+      "sha256": "ea802a268d79b1efa426400d7ad32776b19deb529b60dcacc49325e34824c6b3"
+    },
+    "vendor/djvujs/build.mjs": {
+      "bytes": 1456,
+      "sha256": "b6de64e9c8d10c689c6d5bcb74dcca0aa63ad7d411e5605213df20004c91e4af"
+    },
+    "vendor/djvujs/djvu.js": {
+      "bytes": 248652,
+      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+    },
+    "vendor/djvujs/package.json": {
+      "bytes": 235,
+      "sha256": "e4dac96f03c2feeebd7a0b9c4c3965a14bbb157d8e4240ea64885b3d0d967b0c"
+    },
+    "vendor/djvujs/pngjs/LICENSE": {
+      "bytes": 1151,
+      "sha256": "176b07a18c0bb3836aaeb61088fd0bf11a38f66e6f15e3fbda85faa225250d6e"
+    },
+    "vendor/djvujs/pngjs/browser.js": {
+      "bytes": 480994,
+      "sha256": "99450bad8923cd4f3e9133faaf961bdb4ff4836246501b76033ff1e88aeece50"
+    },
+    "vendor/djvujs/pngjs/lib/bitmapper.js": {
+      "bytes": 6477,
+      "sha256": "3f2f720e3a2b4e41cdc03e9f58bb1794bec26dcd1b22568e41ce0b84ab20aeb5"
+    },
+    "vendor/djvujs/pngjs/lib/bitpacker.js": {
+      "bytes": 4670,
+      "sha256": "3f7bfabcbc82bedd0cc8551bc210b44dc1fb179fa2ce3b8b1d39fa307d8af204"
+    },
+    "vendor/djvujs/pngjs/lib/chunkstream.js": {
+      "bytes": 4249,
+      "sha256": "43c5507901554a29c5a29e555aaeb3c3987b84fb3aa8c681c1b30794a477aa85"
+    },
+    "vendor/djvujs/pngjs/lib/constants.js": {
+      "bytes": 662,
+      "sha256": "9e3b4f994ac93751e9ccb4d453e85e4f25a0b086a9f24ec92c7dcb06995bdf6c"
+    },
+    "vendor/djvujs/pngjs/lib/crc.js": {
+      "bytes": 853,
+      "sha256": "57e2328cfa361fb54f1f4b3a59e071c1ccc864095e4f3759a957cd15aa2a8b65"
+    },
+    "vendor/djvujs/pngjs/lib/filter-pack.js": {
+      "bytes": 4279,
+      "sha256": "500c1b3b34702c895e9e689143f44280687cac363447523679ec13d12bd564f6"
+    },
+    "vendor/djvujs/pngjs/lib/filter-parse-async.js": {
+      "bytes": 558,
+      "sha256": "328b6173f1a2a4d91425220a0fa421699552f254006a57ede9f4018ced50a7ee"
+    },
+    "vendor/djvujs/pngjs/lib/filter-parse-sync.js": {
+      "bytes": 483,
+      "sha256": "201a08dfab26a2903c0dabcbdfe0406b3fa33d60f59b591878329f590fac48ff"
+    },
+    "vendor/djvujs/pngjs/lib/filter-parse.js": {
+      "bytes": 4798,
+      "sha256": "b8aad6f29371f5b13b232643781a7c49f7d36d565136ddda1ed7fbaca987ce2c"
+    },
+    "vendor/djvujs/pngjs/lib/format-normaliser.js": {
+      "bytes": 2329,
+      "sha256": "1a6602c8fd0ecbe2c340954af4ae4e3446c98acd98c8211ab4b27a7553fb4a7f"
+    },
+    "vendor/djvujs/pngjs/lib/interlace.js": {
+      "bytes": 2004,
+      "sha256": "3bb5d57153078ff586667e9a9d2c06db993c8ff1638e0521a9883cdeea6e1e3f"
+    },
+    "vendor/djvujs/pngjs/lib/packer-async.js": {
+      "bytes": 1162,
+      "sha256": "f50df0610749ce7b1a99abbe9e4596df7c16f96efd3848f12dd632b22cb02b45"
+    },
+    "vendor/djvujs/pngjs/lib/packer-sync.js": {
+      "bytes": 1193,
+      "sha256": "1b516238168a42704e62ba44528406188864a6ddda2ae92d1b91e5e078cdaa2d"
+    },
+    "vendor/djvujs/pngjs/lib/packer.js": {
+      "bytes": 3723,
+      "sha256": "b5f9956364c80d67c28d615ace639a5fb4d4d79d3acb235237f3050dca220e03"
+    },
+    "vendor/djvujs/pngjs/lib/paeth-predictor.js": {
+      "bytes": 372,
+      "sha256": "48555b909af708593dade8e8df75d18ecdffdb6577e362eac01eae357ef1e0e9"
+    },
+    "vendor/djvujs/pngjs/lib/parser-async.js": {
+      "bytes": 4317,
+      "sha256": "3f9f14c61e5c313e522d21352eb4ed1dc6ce9f3f62e02e59df0340c0c431eefd"
+    },
+    "vendor/djvujs/pngjs/lib/parser-sync.js": {
+      "bytes": 2543,
+      "sha256": "040cba5289f75be9946076c19d1310b86bf4113a4257b09133c61e04d0b7f0c0"
+    },
+    "vendor/djvujs/pngjs/lib/parser.js": {
+      "bytes": 7720,
+      "sha256": "574e43fea28a28cc6feb7ab62a480a86bb75411ee4bfaba76a7e9d7310b6e94c"
+    },
+    "vendor/djvujs/pngjs/lib/png-sync.js": {
+      "bytes": 252,
+      "sha256": "867b1a78dcd3e45458eb4f0af01acd48f38d3a31225bd7cb8dd8ee3966ab54be"
+    },
+    "vendor/djvujs/pngjs/lib/png.js": {
+      "bytes": 4418,
+      "sha256": "e02cecbd36327829758386dc3f0ca4a36a2339ccb5d5e824ca3556e2c3f89726"
+    },
+    "vendor/djvujs/pngjs/lib/sync-inflate.js": {
+      "bytes": 3751,
+      "sha256": "08cb8afb79a4c0ab58e94601dab22261daf6638382b211d6a7f6bfbc16d27a0b"
+    },
+    "vendor/djvujs/pngjs/lib/sync-reader.js": {
+      "bytes": 1116,
+      "sha256": "fa8997f47f5dcd998b6a0873099de7f575673ea2af6eac9517be4abb180761c5"
+    },
+    "vendor/djvujs/pngjs/package.json": {
+      "bytes": 1805,
+      "sha256": "1f3fbe71a51c03470a83044efb2f7dfcca4877f22f1d54f9d952081cb28fbedf"
+    },
+    "vendor/djvujs/rollup.config.js": {
+      "bytes": 731,
+      "sha256": "b7278a92fb0d2c9e01a49894b9ca44783e4eee2cf0d4110f0d8084dbc2a91785"
+    },
+    "vendor/djvujs/source-lock.json": {
+      "bytes": 3888,
+      "sha256": "af42cbed0a18c0d6f753a95c7b5afb2fb75adee2cb662810adc01ca5cf5fad64"
+    },
+    "vendor/djvujs/src/ByteStream.js": {
+      "bytes": 3748,
+      "sha256": "7bbc4ce145ae0a0a8d8b6596e8377b2df26df9f461cb4173356293b83a5080e7"
+    },
+    "vendor/djvujs/src/ByteStreamWriter.js": {
+      "bytes": 4304,
+      "sha256": "458b031a3081617c97bf374e5818f8116d4ef91c05dfacb9771826b6150d4279"
+    },
+    "vendor/djvujs/src/DjVu.js": {
+      "bytes": 4682,
+      "sha256": "76354b34880be8c65e8afb2a020682a08d86e5cb814c2a8f00c9d3e202168308"
+    },
+    "vendor/djvujs/src/DjVuDocument.js": {
+      "bytes": 18215,
+      "sha256": "31c029b0ee16a1074fe1b20627354f140d1598cea7f0a679de252c3116cbc923"
+    },
+    "vendor/djvujs/src/DjVuErrors.js": {
+      "bytes": 4237,
+      "sha256": "9e96bfdbe4b325c2848d3453f1966f7f87aa63f004672eb1b9dd905fc723b036"
+    },
+    "vendor/djvujs/src/DjVuPage.js": {
+      "bytes": 19493,
+      "sha256": "bd8f938dc86a833cde7691c5003dbf95317242d3db4d8192cf6b98858b07c27b"
+    },
+    "vendor/djvujs/src/DjVuWorker.js": {
+      "bytes": 12009,
+      "sha256": "d1727d23963245e8c1e4def8fce04789fba3886ebce86af1be4699a01f0350a3"
+    },
+    "vendor/djvujs/src/DjVuWorkerScript.js": {
+      "bytes": 6001,
+      "sha256": "e882b0ec59f1714126531f7c7f340aacc7c3ffa5d5057eee500e6a4ec2b9e2ac"
+    },
+    "vendor/djvujs/src/DjVuWriter.js": {
+      "bytes": 3993,
+      "sha256": "11798d8f2b03d0f4a92871dfbc6c575ea01a361c23185ad37f3b9ac8b6e55998"
+    },
+    "vendor/djvujs/src/ZPCodec.js": {
+      "bytes": 18061,
+      "sha256": "d86e9a6109ec505ed9ba30d79c4c53e268a8228704081a9ff5783ee4477ae342"
+    },
+    "vendor/djvujs/src/bzz/BZZDecoder.js": {
+      "bytes": 8398,
+      "sha256": "5e96b1f2a898bb725552a6594c1b4d40c097cacf188ce18107574472bee53686"
+    },
+    "vendor/djvujs/src/bzz/BZZEncoder.js": {
+      "bytes": 8386,
+      "sha256": "7fb182f69fec7026f0cede27a8affabb3c46f965b3e3086f8b3b95c7e5bea615"
+    },
+    "vendor/djvujs/src/chunks/DirmChunk.js": {
+      "bytes": 3025,
+      "sha256": "3a520ceabc78dae6ca646932dec95e6e4a7c7bef08aa3c4ada99eaf52551e423"
+    },
+    "vendor/djvujs/src/chunks/DjViChunk.js": {
+      "bytes": 1447,
+      "sha256": "3ceef74c57d1ae3b23a8b222d7dfeebc8ee982df16ebf062331bab823f25b66c"
+    },
+    "vendor/djvujs/src/chunks/DjVuAnno.js": {
+      "bytes": 91,
+      "sha256": "eed41717bd46e2dc4fcae24423d948cb862bee51873bbbbe960a23e1dcac5dc9"
+    },
+    "vendor/djvujs/src/chunks/DjVuPalette.js": {
+      "bytes": 1925,
+      "sha256": "58498ad60130787b19ecc62d8df3eeb8835933c27c20510856ec5c3b49073234"
+    },
+    "vendor/djvujs/src/chunks/DjVuText.js": {
+      "bytes": 5001,
+      "sha256": "554a4ab649cc2e7526afc30108729f4087beffe24caeba0b097d1819df57b1c0"
+    },
+    "vendor/djvujs/src/chunks/IFFChunks.js": {
+      "bytes": 5129,
+      "sha256": "bbac1bd6982ae6e72714655332f64d5eec4cdac84511af3ba5001122f320ec4e"
+    },
+    "vendor/djvujs/src/chunks/NavmChunk.js": {
+      "bytes": 2362,
+      "sha256": "a228bf27318b99d0e55ee76168dc9b18cb7194e4fb15f6c3f0e75b5964bc61f4"
+    },
+    "vendor/djvujs/src/chunks/ThumChunk.js": {
+      "bytes": 104,
+      "sha256": "ad3947f06db049d3377aa51467f517a024477bd397708349305a884cb2aabbd1"
+    },
+    "vendor/djvujs/src/index.js": {
+      "bytes": 785,
+      "sha256": "fd1969e75c06908c8256265a9bea85f8221f8857223db33211e78676031eba16"
+    },
+    "vendor/djvujs/src/iw44/IWCodecBaseClass.js": {
+      "bytes": 11749,
+      "sha256": "1603c27e022ed8d8423dd42534ed5acd383c84a66a7236d4327e0911d7e96ab0"
+    },
+    "vendor/djvujs/src/iw44/IWDecoder.js": {
+      "bytes": 14008,
+      "sha256": "1817a504733e7f5b8da11cce884bd70caa60707a99cff0bef82df8751726722e"
+    },
+    "vendor/djvujs/src/iw44/IWEncoder.js": {
+      "bytes": 14021,
+      "sha256": "af407a21883b89b17961fa9c59a20c1c79825a738218a2e449d44c43317a52fe"
+    },
+    "vendor/djvujs/src/iw44/IWImage.js": {
+      "bytes": 3710,
+      "sha256": "acede2beafd59b8db97510ae9968e7a5db65cff8afa3fa2a244f4aea6fa38cc7"
+    },
+    "vendor/djvujs/src/iw44/IWImageWriter.js": {
+      "bytes": 10033,
+      "sha256": "647f6a2c68da01aee93e63a3f07f56e27acd1a52ac0e3b290a99e65474000717"
+    },
+    "vendor/djvujs/src/iw44/IWStructures.js": {
+      "bytes": 8467,
+      "sha256": "c8037909b6936e01c80987f28e356b126f1ab94185da0a44a1283ac7b71b143a"
+    },
+    "vendor/djvujs/src/jb2/JB2Codec.js": {
+      "bytes": 8657,
+      "sha256": "3dc9d4866b5bd8b6408846ed26319c819c9a8e6253b5a6c53d9d5edb721cc21d"
+    },
+    "vendor/djvujs/src/jb2/JB2Dict.js": {
+      "bytes": 3144,
+      "sha256": "b2fee517f000a1ceb8f61a2ebbc93eacf38524e5d1f76bb89ce49ed196d4e798"
+    },
+    "vendor/djvujs/src/jb2/JB2Image.js": {
+      "bytes": 14537,
+      "sha256": "564ef88788a3b93005516bc4c174a05fdfa35fcaa625f1167cd34723a85f8e8d"
+    },
+    "vendor/djvujs/src/jb2/JB2Structures.js": {
+      "bytes": 5184,
+      "sha256": "50a8658e77812651f138dff9496b7996e82bf39421629bd78890b0bc4c886d08"
+    },
+    "vendor/djvujs/src/methods/bundle.js": {
+      "bytes": 2798,
+      "sha256": "14cb15a485644f183b4b4e4f7c4136dc56d03552b5d5a84eda1076a8d7f7b8e2"
+    },
+    "vendor/djvujs/src/methods/load.js": {
+      "bytes": 2101,
+      "sha256": "ef8594fdfded64c137f234a5395a09c57d212bc8eb4af57292b86fc2e32cfe33"
+    },
+    "vendor/djvujs/upstream-package.json": {
+      "bytes": 447,
+      "sha256": "e398f3eed4d59e9357098ec113a0b1bb1d4c95ff9847773fba89706f87ca477b"
+    },
+    "source/build-postcard-forge.mjs": {
+      "bytes": 4542,
+      "sha256": "36ccdfd8ef374fa3f4c5ad65feb69208c7ecb1147ece9b83eb537dbdd9bbfbb3"
+    }
+  }
+}

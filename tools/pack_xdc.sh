@@ -81,6 +81,52 @@ for app in sgv-screensaver djvu-reader azusa-canyon; do
   test -f "public/apps/$app/index.html" || { echo "stage the field atlas first: node scripts/build-sgv-atlas.mjs" >&2; exit 1; }
   cp -R "public/apps/$app" "$tmp/public/apps/"
 done
+# These companions share the canonical retained atlas already copied under
+# assets/sgv/. Rewrite only the PACKAGE copies, never the standalone apps.
+# This avoids two redundant 2 MiB payloads without dropping offline content.
+node --input-type=module - "$tmp" <<'JS'
+import { readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
+import { join } from 'node:path';
+import { createHash } from 'node:crypto';
+const root=process.argv[2],name='san-gabriel-valley-field-atlas.djvu';
+const source=readFileSync(join(root,'assets/sgv',name));
+for(const app of ['sgv-screensaver','djvu-reader']){
+  const dir=join(root,'public/apps',app);
+  if(!readFileSync(join(dir,name)).equals(source))throw new Error('SITE-K atlas copies differ: '+app);
+  let references=0;
+  for(const file of ['index.html','companion.html','reader.js','sgv-collection.js']){
+    const path=join(dir,file);if(!existsSync(path))continue;
+    const before=readFileSync(path,'utf8');
+    const after=before.replaceAll('"./'+name+'"','"../../../assets/sgv/'+name+'"').replaceAll('"'+name+'"','"../../../assets/sgv/'+name+'"');
+    if(after!==before){references++;writeFileSync(path,after);}
+  }
+  if(!references)throw new Error('SITE-K atlas reference not found: '+app);
+  rmSync(join(dir,name));
+}
+// The retained USGS source is likewise already present in assets/. Share only
+// the TIFF download (not terrain samples); update package-specific metadata so
+// every remaining declared file/hash and every download still resolves.
+const dalton=join(root,'public/apps/sgv-screensaver/dalton');
+const tiff='usgs-3dep.tif',target='../../../../assets/sgv/dalton-dem/'+tiff;
+if(!readFileSync(join(dalton,tiff)).equals(readFileSync(join(root,'assets/sgv/dalton-dem',tiff))))throw new Error('SITE-K GeoTIFF copies differ');
+const manifest=JSON.parse(readFileSync(join(dalton,'manifest.json'),'utf8'));
+const changed=[];
+for(const name of ['index.html','research.html']){
+  const file=join(dalton,name),before=readFileSync(file,'utf8');
+  const after=before.replaceAll('href="./'+tiff+'"','href="'+target+'"');
+  if(before===after)throw new Error('SITE-K GeoTIFF download link missing: '+name);
+  writeFileSync(file,after);changed.push(name);
+}
+const scene=JSON.parse(readFileSync(join(dalton,'scene.json'),'utf8'));
+if(scene.dem.rasterFile!==tiff)throw new Error('SITE-K GeoTIFF model reference changed');
+scene.dem.rasterFile=target;writeFileSync(join(dalton,'scene.json'),JSON.stringify(scene,null,2)+'\n');changed.push('scene.json');
+manifest.sharedResources={[tiff]:{...manifest.files[tiff],path:target}};
+delete manifest.files[tiff];
+for(const name of changed){const bytes=readFileSync(join(dalton,name));manifest.files[name]={bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};}
+manifest.packageNote='SITE-K shares the byte-identical retained GeoTIFF under assets/sgv/dalton-dem; standalone canonical app remains unchanged.';
+writeFileSync(join(dalton,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+rmSync(join(dalton,tiff));
+JS
 # Keyspace's offline address selector needs the market snapshot and its separate
 # curated token-network identities. Do not sweep unrelated config into SITE-K.
 mkdir -p "$tmp/config"
