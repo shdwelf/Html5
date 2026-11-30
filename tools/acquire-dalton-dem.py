@@ -233,7 +233,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    acquire(args.output)
+    try:
+        acquire(args.output)
+    except Exception as error:
+        print("::error title=Official DEM acquisition::" + type(error).__name__ + ": " + str(error).replace("\n", " ").replace("\r", " "))
+        raise
 
 
 if __name__ == "__main__":

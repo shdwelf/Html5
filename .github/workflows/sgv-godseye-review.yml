@@ -54,6 +54,11 @@ on:
         type: boolean
         required: false
         default: false
+      reuse_dalton_run:
+        description: 'Optional successful same-branch acquisition run ID; verify and preserve its artifact instead of requesting new data'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -67,13 +72,14 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.acquire_dalton_dem == true
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.ref_name }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install pinned acquisition-only raster readers
@@ -81,7 +87,23 @@ jobs:
       - name: Check URL, size and geometry rejection rules without network
         run: python -m unittest discover -s tests -p test_acquire_dalton.py -v
       - name: Acquire and verify actual official elevation and trail data
+        if: inputs.reuse_dalton_run == ''
         run: python tools/acquire-dalton-dem.py --output .cache/dalton-acquired
+      - name: Restore an already successful same-branch acquisition when requested
+        if: inputs.reuse_dalton_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.reuse_dalton_run }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]{8,14}$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .head_branch)" = "$GITHUB_REF_NAME"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .conclusion)" = 'success'
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts" --jq '.artifacts[] | select(.name | startswith("dalton-usgs-dem-")) | .name')"
+          [[ "$artifact" =~ ^dalton-usgs-dem-[a-f0-9]{40}$ ]]
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir .cache/dalton-acquired
+      - name: Independently verify saved GeoTIFF and exact mesh samples before preservation
+        run: python tools/verify-dalton-dem.py .cache/dalton-acquired
       - name: Preserve the exact bounded DEM and provenance
         uses: actions/upload-artifact@v4
         with:
