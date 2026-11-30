@@ -158,6 +158,10 @@ test("v6 Android save fixtures stay explicitly allowlisted and real gestures req
   assert.match(gestures, /postVisualStateCallback/);
   assert.match(gestures, /web\.postOnAnimation\(\(\) -> web\.postOnAnimation\(drawn::countDown\)\)/);
   assert.match(gestures, /document\.elementFromPoint\(x,y\)/);
+  assert.match(gestures, /e\.scrollIntoView\(\{behavior:'instant',block:'center',inline:'center'\}\)/);
+  assert.doesNotMatch(gestures, /frame\.scrollIntoView\(/, 'do not undo target scrolling by re-centering a taller ancestor iframe');
+  assert.match(gestures, /hit=frame\.ownerDocument\.elementFromPoint\(x,y\);valid=valid&&hit===frame/);
+  assert.match(gestures, /framed control must be nonempty, enabled and hit-testable through every ancestor/);
   assert.match(gestures, /gesture must hit the enabled HTML control/);
   assert.match(gestures, /MotionEvent\.obtain\(now, SystemClock\.uptimeMillis\(\), MotionEvent\.ACTION_UP/);
   assert.doesNotMatch(gestures, /MotionEvent\.obtain\(now, now \+ 80/);

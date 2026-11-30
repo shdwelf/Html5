@@ -63,8 +63,10 @@ final class WebViewTestInput {
         String walk = "const ids=" + new JSONArray(frameIds).toString() + ";let doc=window.document;const chain=[];" +
                 "for(const id of ids){const frame=doc.getElementById(id);if(!frame?.contentDocument)throw new Error('Same-origin frame is not ready');" +
                 "chain.push(frame);doc=frame.contentDocument;}const e=doc.getElementById(" + JSONObject.quote(id) + ");";
-        evaluate(web, "(()=>{" + walk + "e.scrollIntoView({behavior:'instant',block:'center',inline:'center'});" +
-                "for(const frame of chain.reverse())frame.scrollIntoView({behavior:'instant',block:'center',inline:'center'});return 'scrolled';})()");
+        // CSSOM scrollIntoView propagates the TARGET through ancestor frames.
+        // Re-centering a tall iframe afterward undoes that work and can move
+        // the actual input offscreen. Retain all ancestor/visibility hit tests.
+        evaluate(web, "(()=>{" + walk + "e.scrollIntoView({behavior:'instant',block:'center',inline:'center'});return 'scrolled';})()");
         awaitVisualState(instrumentation, web);
         JSONArray point = new JSONArray(evaluate(web, "JSON.stringify((()=>{" + walk +
                 "const r=e.getBoundingClientRect();let x=r.left+Math.min(r.width/2,24),y=r.top+r.height/2,hit=doc.elementFromPoint(x,y);" +
