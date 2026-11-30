@@ -16,6 +16,7 @@ try {
     ["tests/keyspace-coin-map-browser.mjs"],
     ["tests/sound-apps-browser.mjs"],
     ["tests/backlog-apps-browser.mjs"],
+    ["tests/haiku-workbench-browser.mjs"],
     ["tests/07-browser.mjs", `http://127.0.0.1:${port}/keyspace.html`],
     ["tests/10-lens3d-wasm.mjs"],
     ["tests/openpgp-workbench-browser.mjs"],

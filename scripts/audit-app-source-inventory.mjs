@@ -7,7 +7,8 @@ import { dirname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCatalog, NETWORK_APP_SOURCES } from "./build-html5-offline-launcher-assets.mjs";
 import { SOUND_SNAPSHOTS } from "./build-sound-apps.mjs";
-import { RESTORED_APPS } from "./build-backlog-apps.mjs";
+import { RESTORED_APPS, LEGACY_WALLET_ALIASES } from "./build-backlog-apps.mjs";
+import { WORKBENCH_SOURCE } from './lib/haiku-workbench.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PRIVATE_MARKERS = /(?:dna|genetic|family|greeran|seize[-_ ]?quartiers|gedcom|ahnentafel|resume|portfolio|lisa[-_])/i;
@@ -16,21 +17,26 @@ const REMOTE_RESOURCE = /<(?:script|link|img|iframe|source|audio|video|object)\b
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 
 export function auditAppSources() {
-  const tracked = execFileSync("git", ["ls-files", "-z", "--", "apps"], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean);
+  const duplicateWorkbench = WORKBENCH_SOURCE.replace(/\.html$/, ' (1).html');
+  // Deliberately named root sources, not a blanket publication/review of root HTML.
+  const rootSources = new Set([WORKBENCH_SOURCE, duplicateWorkbench]);
+  const tracked = execFileSync("git", ["ls-files", "-z", "--", "apps", ...rootSources], { cwd: ROOT, encoding: "utf8" }).split("\0").filter(Boolean);
   const publicCatalog = buildCatalog("public"), networkCatalog = buildCatalog("network");
   const publicSlugs = new Set(publicCatalog.map((app) => app.slug));
   const reviewed = new Map(SOUND_SNAPSHOTS.map((snapshot) => [snapshot.source, { slug: snapshot.slug, file: snapshot.output }]));
   reviewed.set("apps/anc-studio-ultra-html5-active-noise-control-lab", { slug: "anc-studio", file: "index.html", note: "Maintained offline mirror; local Tailwind build." });
   reviewed.set("apps/cyberchef.html", { slug: "cyberchef", file: "index.html", note: "Legacy redirect; maintained bundled app is used." });
   for (const app of RESTORED_APPS) reviewed.set(app.source, { slug: app.slug, file: 'index.html', replacement: true, note: 'Maintained reviewed replacement with bounded offline scope and explicit capability limits; original preserved. Not an unchanged runtime/security approval.' });
-  reviewed.set('apps/poetic-wallet/index.html', { slug: 'zen-wallet', file: 'index.html', maintained: true, note: 'Canonical shared research-only wallet template; no private material or automatic persistence.' });
+  for (const app of LEGACY_WALLET_ALIASES) reviewed.set(app.source, { slug: 'haiku-workbench', file: 'research/index.html', alias: true, note: 'Historical brand source preserved. Old public URL/XDC is an explicit compatibility alias to ONE integrated research tab, not a faithful independent restoration of this original.' });
+  reviewed.set(duplicateWorkbench, { slug: 'haiku-workbench', file: 'index.html', duplicate: true, note: 'Byte-identical uploaded Gen2 copy; retained for provenance, not another restored app.' });
+  reviewed.set('apps/poetic-wallet/index.html', { slug: 'haiku-workbench', file: 'research/index.html', maintained: true, note: 'Canonical shared research-only tab template; no private material or automatic persistence.' });
   const network = new Map(NETWORK_APP_SOURCES.map((app) => [app.sourcePath, app.slug]));
   const entries = [];
   for (const source of tracked) {
     const parts = source.split("/");
     // Top-level imported documents and canonical directory entrypoints only,
     // not Android fixtures, JS module strings or every HTML help subresource.
-    if (!(parts.length === 2 || (parts.length === 3 && parts[2] === "index.html"))) continue;
+    if (!(rootSources.has(source) || parts.length === 2 || (parts.length === 3 && parts[2] === "index.html"))) continue;
     const bytes = readFileSync(join(ROOT, source));
     const html = bytes.toString("utf8");
     if (!/(?:<!doctype\s+html|<html)\b/i.test(html.slice(0, 4096)) && !source.endsWith(".html")) continue;
@@ -38,7 +44,7 @@ export function auditAppSources() {
     let disposition = "review-required", reason = "Preserved source; privacy, completeness and runtime dependencies are not approved for public packaging.";
     let packaged;
     if (reviewed.has(source)) {
-      packaged = reviewed.get(source); disposition = packaged.maintained ? 'bundled-maintained-app' : packaged.replacement ? 'bundled-reviewed-replacement' : 'bundled-reviewed-snapshot'; reason = packaged.note ?? "Complete snapshot preserved; deterministic sanitized public copy included.";
+      packaged = reviewed.get(source); disposition = packaged.maintained ? 'bundled-maintained-app' : packaged.alias ? 'preserved-legacy-alias' : packaged.duplicate ? 'preserved-identical-duplicate' : packaged.replacement ? 'bundled-reviewed-replacement' : 'bundled-reviewed-snapshot'; reason = packaged.note ?? "Complete snapshot preserved; deterministic sanitized public copy included.";
     } else if (network.has(join(ROOT, source))) {
       packaged = { slug: network.get(join(ROOT, source)), file: "index.html" }; disposition = "network-only"; reason = "Explicit opt-in network source; not copied into offline profiles.";
     } else if (parts.length === 3 && publicSlugs.has(parts[1])) {
@@ -60,7 +66,7 @@ export function auditAppSources() {
   for (const entry of entries) counts[entry.disposition] = (counts[entry.disposition] ?? 0) + 1;
   return {
     schema: 1,
-    scope: "Tracked apps/ top-level HTML documents (including extensionless imports) and canonical directory index.html files; public catalog is audited independently.",
+    scope: "Tracked apps/ top-level HTML documents (including extensionless imports), canonical directory index.html files, and the two explicitly named root Gen2 uploads. Root coverage is not publication permission; public identities and compatibility aliases are audited independently.",
     policy: "Unapproved means preserved for review, NOT deleted and NOT approved for public packaging. Filename classifications are triage, not a content/privacy certification. Full inventory stays in an ignored local directory.",
     publicApps: publicCatalog.length, networkApps: networkCatalog.length, privateAndroidApps: buildCatalog("private").length,
     sources: entries.length, counts, inventorySha256: hash(JSON.stringify(entries)), entries,

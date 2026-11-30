@@ -23,7 +23,7 @@ public final class SyntheticDocumentProvider extends ContentProvider {
         if (!"export.asc".equals(name) && !"import.asc".equals(name) &&
                 !"corrupt.asc".equals(name) && !"denied.asc".equals(name) &&
                 !"v6-full.asc".equals(name) && !"v6-reduced.asc".equals(name) &&
-                !"research.haikuvault".equals(name) && !"topology.json".equals(name) &&
+                !"research.haikuvault".equals(name) && !"banano-research.bananovault".equals(name) && !"topology.json".equals(name) &&
                 !"diagram.svg".equals(name)) throw new FileNotFoundException();
         File directory = new File(getContext().getCacheDir(), "synthetic-picker-documents");
         if (!directory.isDirectory() && !directory.mkdirs()) throw new FileNotFoundException();
@@ -42,7 +42,7 @@ public final class SyntheticDocumentProvider extends ContentProvider {
     }
     @Override public String getType(Uri uri) {
         String name = uri.getLastPathSegment();
-        if ("research.haikuvault".equals(name)) return "text/plain";
+        if ("research.haikuvault".equals(name) || "banano-research.bananovault".equals(name)) return "text/plain";
         if ("topology.json".equals(name)) return "application/json";
         if ("diagram.svg".equals(name)) return "image/svg+xml";
         return "application/pgp-keys";

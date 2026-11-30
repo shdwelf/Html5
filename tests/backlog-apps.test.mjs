@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom';
 import { entropyToMnemonic as independentMnemonic, validateMnemonic as independentValidate } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
 import { unzipSync } from '../vendor/fflate/index.mjs';
-import { RESTORED_APPS, buildBacklogApps, createBacklogBuild, restoreCybervault } from '../scripts/build-backlog-apps.mjs';
+import { RESTORED_APPS, LEGACY_WALLET_ALIASES, buildBacklogApps, createBacklogBuild, restoreCybervault } from '../scripts/build-backlog-apps.mjs';
 import { buildCatalog, REVIEWED_PUBLIC_APP_SLUGS, verifyReviewedPublicApps } from '../scripts/build-html5-offline-launcher-assets.mjs';
 import { auditAppSources } from '../scripts/audit-app-source-inventory.mjs';
 import { DEMO, LIMITS, address, parseIPv4, parseIPv6, parseTopology, sameSubnet, subnet, validateTopology } from '../apps/network-topology/core.mjs';
@@ -19,10 +19,10 @@ const payload = { schema: 1, records: [{ mnemonic: vector }] };
 const passphrase = 'synthetic public test passphrase';
 const clone = (value) => structuredClone(value);
 
-test('six specific reviewed additions have immutable original receipts and deterministic complete archives', () => {
-  assert.equal(RESTORED_APPS.length, 6);
+test('four unique restorations have immutable original receipts and deterministic complete archives', () => {
+  assert.equal(RESTORED_APPS.length, 4);
   const first = createBacklogBuild(), second = createBacklogBuild();
-  assert.deepEqual([...first], [...second]); assert.equal(buildBacklogApps({ check: true }).apps, 6);
+  assert.deepEqual([...first], [...second]); assert.equal(buildBacklogApps({ check: true }).apps, 4);
   for (const app of RESTORED_APPS) {
     assert.equal(sha(read(app.source)), app.sha256, 'never rewrite the user-supplied imported source');
     const zip = unzipSync(read(`${app.slug}.xdc`));
@@ -32,11 +32,23 @@ test('six specific reviewed additions have immutable original receipts and deter
     for (const [name, info] of Object.entries(receipt.outputs)) { assert.equal(zip[name].length, info.bytes); assert.equal(sha(zip[name]), info.sha256); }
   }
 });
+test('old branded URLs are explicit unlisted aliases; legacy XDCs are complete portable copies, not broken redirects', () => {
+  assert.equal(LEGACY_WALLET_ALIASES.length, 3);
+  const canonical = unzipSync(read('haiku-workbench.xdc'));
+  for (const alias of LEGACY_WALLET_ALIASES) {
+    assert.equal(sha(read(alias.source)), alias.sha256);
+    assert.equal(buildCatalog().some((app) => app.slug === alias.slug), false);
+    const receipt = JSON.parse(read(`public/apps/${alias.slug}/provenance.json`));
+    assert.equal(receipt.disposition, 'compatibility-alias-not-unique-app'); assert.equal(receipt.canonicalSlug, 'haiku-workbench');
+    const zip = unzipSync(read(`${alias.slug}.xdc`)); for (const [name, bytes] of Object.entries(canonical)) assert.deepEqual(zip[name], bytes);
+    assert.ok(zip['LEGACY-ALIAS.txt']);
+  }
+});
 test('archives and output receipts do not depend on the builder timezone', () => {
-  for (const TZ of ['Pacific/Auckland', 'America/Los_Angeles']) assert.match(execFileSync(process.execPath, ['scripts/build-backlog-apps.mjs', '--check'], { encoding: 'utf8', env: { ...process.env, TZ } }), /"apps":6/u);
+  for (const TZ of ['Pacific/Auckland', 'America/Los_Angeles']) assert.match(execFileSync(process.execPath, ['scripts/build-backlog-apps.mjs', '--check'], { encoding: 'utf8', env: { ...process.env, TZ } }), /"apps":4/u);
 });
 test('public packaging verifies exact approved identities, not merely another app-count constant', () => {
-  const catalog = buildCatalog(); assert.equal(catalog.length, 108); assert.equal(buildCatalog('network').length, 111);
+  const catalog = buildCatalog(); assert.equal(catalog.length, 106); assert.equal(buildCatalog('network').length, 109);
   assert.deepEqual(catalog.map((app) => app.slug).sort(), [...REVIEWED_PUBLIC_APP_SLUGS].sort());
   assert.throws(() => verifyReviewedPublicApps(catalog.slice(1)), /identities/u);
   assert.throws(() => verifyReviewedPublicApps([{ slug: 'unreviewed-same-count-substitution' }, ...catalog.slice(1)]), /identities/u);
@@ -44,7 +56,7 @@ test('public packaging verifies exact approved identities, not merely another ap
   for (const app of RESTORED_APPS) for (const profile of ['public', 'network']) assert.equal(buildCatalog(profile).find((row) => row.slug === app.slug)?.hasRemoteResources, false);
   assert.deepEqual(buildCatalog('private').map((app) => app.slug).sort(), ['helios-observatory', 'prime-viewer']);
 });
-test('the complete imported-source inventory distinguishes six reviewed replacements from unreviewed material', () => {
+test('source inventory includes the exact root suite and distinguishes aliases/duplicates from restored apps', () => {
   const report = auditAppSources();
   for (const app of RESTORED_APPS) assert.equal(report.entries.find((entry) => entry.source === app.source)?.disposition, 'bundled-reviewed-replacement');
   assert.equal(report.entries.find((entry) => entry.source === 'apps/dna_dashboard.html')?.disposition, 'private-review-required');
@@ -175,7 +187,7 @@ test('public preview accepts preview hostnames but denies private/dot paths, POS
   const head = await fetch(origin + '/apps/index.html', { method: 'HEAD' }); assert.equal(head.status, 200); assert.equal(await head.text(), '');
 });
 
-test('restoration backlog distinguishes six completions, source artifacts and unperformed device/security acceptance', async () => {
+test('restoration backlog distinguishes four unique apps, three aliases and unperformed device/security acceptance', async () => {
   const backlog = JSON.parse(read('docs/app-restoration-backlog.json'));
   assert.deepEqual(backlog.deliveredApps.map((row) => row.slug).sort(), RESTORED_APPS.map((row) => row.slug).sort());
   assert.equal(backlog.sourceAccounting.remainingTriage.reduce((sum, row) => sum + row.count, 0), backlog.sourceAccounting.pendingSourceArtifacts);
@@ -196,7 +208,7 @@ test('Android keeps fresh restored runtime bytes and requires the new real picke
   assert.ok(binding.includes('if profile != "private":'));
   for (const app of RESTORED_APPS) assert.ok(binding.includes(`"${app.slug}"`), app.slug + ' fresh APK byte binding');
   const smoke = read('apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/LocalFileExportSmokeTest.java').toString();
-  for (const marker of ['restoredAppsUseRealSubnetMathAndNativeEncryptedFileRoundTrips', 'app-netscope.invalid', 'app-network-topology.invalid', 'app-cybervault.invalid', '"zen-wallet", "bip39-haiku", "haikuie"', 'WebViewTestInput.tapElement(instrumentation, web, "vault-file")', 'read-back verified', 'Authenticated and validated 1 records.']) assert.ok(smoke.includes(marker), marker);
+  for (const marker of ['restoredAppsUseRealSubnetMathAndNativeEncryptedFileRoundTrips', 'app-netscope.invalid', 'app-network-topology.invalid', 'app-cybervault.invalid', '"haiku-workbench", "cybervault"', 'WebViewTestInput.tapFramedElement(instrumentation, web, frames, "vault-file")', 'banano-research.bananovault', 'Authenticated and re-derived one account.', 'pickerTrusted', 'read-back verified', 'Authenticated and validated 1 records.']) assert.ok(smoke.includes(marker), marker);
   assert.equal((smoke.match(/@Test\b/gu) ?? []).length, 8);
   const runner = read('scripts/test-html5-android-webview.sh').toString();
   for (const marker of ['run_tests public-local-files', 'run_tests network-local-files', 'org.arena.html5launcher.LocalFileExportSmokeTest']) assert.ok(runner.includes(marker));

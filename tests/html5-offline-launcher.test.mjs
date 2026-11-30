@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { zipSync } from "../vendor/fflate/index.mjs";
-import { buildCatalog, discoverApps } from "../scripts/build-html5-offline-launcher-assets.mjs";
+import { buildCatalog, discoverApps, PUBLIC_APP_COMPATIBILITY_ALIASES } from "../scripts/build-html5-offline-launcher-assets.mjs";
 
 const ROOT = resolve(new URL("..", import.meta.url).pathname);
 const PROJECT = join(ROOT, "apps", "html5-offline-launcher");
@@ -34,7 +34,7 @@ const ANDROID_SMOKE_TEST = readFileSync(
 const ANDROID_WORKFLOW = readFileSync(join(ROOT, ".github", "workflows", "html5-offline-launcher-build.yml"), "utf8");
 
 const expectedSlugs = readdirSync(join(ROOT, "public", "apps"), { withFileTypes: true })
-  .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, "public", "apps", entry.name, "index.html")))
+  .filter((entry) => !PUBLIC_APP_COMPATIBILITY_ALIASES.some((alias) => alias.slug === entry.name) && entry.isDirectory() && existsSync(join(ROOT, "public", "apps", entry.name, "index.html")))
   .map((entry) => entry.name)
   .sort();
 
@@ -42,10 +42,10 @@ const expectedSlugs = readdirSync(join(ROOT, "public", "apps"), { withFileTypes:
 test("catalog includes every current HTML entrypoint and no data-only sibling", () => {
   const discovered = discoverApps().map((app) => app.slug).sort();
   const catalog = buildCatalog();
-  assert.equal(expectedSlugs.length, 108);
+  assert.equal(expectedSlugs.length, 106);
   assert.deepEqual(discovered, expectedSlugs);
   assert.deepEqual(catalog.map((app) => app.slug).sort(), expectedSlugs);
-  assert.equal(catalog.length, 108);
+  assert.equal(catalog.length, 106);
   assert.ok(expectedSlugs.includes("newyork-subsurface"));
   assert.ok(expectedSlugs.includes("helios-observatory"));
   assert.ok(expectedSlugs.includes("prime-viewer"));
@@ -70,7 +70,7 @@ test("private Android profile contains only its fixed two-app allowlist", () => 
 
 test("opt-in network profile adds RadarScope, News Globe and GodEye without changing offline inventories", () => {
   const network = buildCatalog("network");
-  assert.equal(network.length, 111);
+  assert.equal(network.length, 109);
   assert.ok(network.some((app) => app.slug === "ads-b-radar-scope"));
   assert.match(RADAR_SCOPE, /feed: 'combined'/);
   assert.doesNotMatch(RADAR_SCOPE, /opensky-network\.org|OpenSky Network|feedOpenSky/);
@@ -83,7 +83,7 @@ test("opt-in network profile adds RadarScope, News Globe and GodEye without chan
   const networkPublicSlugs = network
     .filter((app) => !["ads-b-radar-scope", "news-globe", "godseye"].includes(app.slug))
     .map((app) => app.slug);
-  assert.equal(publicSlugs.length, 108);
+  assert.equal(publicSlugs.length, 106);
   assert.deepEqual(networkPublicSlugs, publicSlugs, "network profile retains every approved public app, including existing coin apps");
   assert.deepEqual(buildCatalog("private").map((app) => app.slug).sort(), ["helios-observatory", "prime-viewer"]);
   assert.match(GRADLE, /create\('network'\)/);
@@ -258,7 +258,7 @@ test("Android emulator tests exercise microphone capture and Headline Harry boot
   }
   assert.match(ANDROID_WORKFLOW, /timeout-minutes: 20/);
   assert.match(README, /private Android[\s\S]*?two-app[\s\S]*?Helios Observatory and Prime Viewer/);
-  assert.match(README, /108\*\* HTML entrypoints/);
+  assert.match(README, /106\*\* HTML entrypoints/);
   assert.match(README, /Sound Sanctuary/);
   assert.match(README, /AURA Sound Studio/);
   assert.match(README, /ANC Studio microphone capture is opt-in/);

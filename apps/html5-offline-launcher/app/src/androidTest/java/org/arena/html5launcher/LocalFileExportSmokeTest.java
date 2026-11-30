@@ -408,50 +408,100 @@ public final class LocalFileExportSmokeTest {
         }
         evaluate(web, "document.getElementById('clear').click(); 'cleared'");
 
-        for (String slug : new String[] { "zen-wallet", "bip39-haiku", "haikuie" }) {
+        // ONE canonical suite, plus the same suite nested inside Cybervault.
+        // The three historical brands are not distinct apps or Android origins.
+        for (String slug : new String[] { "haiku-workbench", "cybervault" }) {
             load(web, "https://app-" + slug + ".invalid/index.html");
-            evaluate(web, "document.getElementById('public-vector').click(); 'public fixture'");
-            await(web, "String(document.getElementById('candidate').hidden)", "false");
-            evaluate(web, "document.getElementById('keep').click();" +
+            boolean desktop = "cybervault".equals(slug);
+            String suite = desktop ? "window.document.getElementById('cybervault-workbench')?.contentDocument" : "window.document";
+            await(web, "String(!!(" + suite + ")?.querySelector('[role=tab]'))", "true");
+            evaluate(web, inDocument(suite, "[...document.querySelectorAll('[role=tab]')].find(node=>node.textContent.includes('Haiku Research')).click();return 'research tab';"));
+            String research = "(" + suite + ").getElementById('haiku-research-frame')?.contentDocument";
+            await(web, "String(!!(" + research + ")?.getElementById('public-vector'))", "true");
+            evaluate(web, inDocument(research, "document.getElementById('public-vector').click();return 'public fixture';"));
+            await(web, "String((" + research + ").getElementById('candidate').hidden)", "false");
+            evaluate(web, inDocument(research, "document.getElementById('keep').click();" +
                     "document.getElementById('passphrase').value='synthetic Android research only';" +
-                    "document.getElementById('passphrase').dispatchEvent(new Event('input',{bubbles:true})); 'ready'");
+                    "document.getElementById('passphrase').dispatchEvent(new Event('input',{bubbles:true}));return 'ready';"));
             Uri destination = document("research.haikuvault");
-            Instrumentation.ActivityMonitor saving = picker(Intent.ACTION_CREATE_DOCUMENT, Activity.RESULT_OK, destination);
             try {
-                evaluate(web, "document.getElementById('export').click(); 'requested'");
-                await(web, "document.getElementById('html5-local-save-status')?.textContent || ''", "Saved ");
-                assertEquals("one completed native encrypted-file save per tool", 1, saving.getHits());
-                String saved = new String(read(destination), StandardCharsets.UTF_8);
-                assertTrue(saved.startsWith("haiku-vault-v1."));
-                assertFalse(saved.contains("abandon"));
-                assertFalse(saved.contains("synthetic Android research only"));
-            } finally { instrumentation.removeMonitor(saving); }
-            try {
-                evaluate(web, "document.getElementById('lock').click();" +
+                Instrumentation.ActivityMonitor saving = picker(Intent.ACTION_CREATE_DOCUMENT, Activity.RESULT_OK, destination);
+                try {
+                    evaluate(web, "document.getElementById('html5-local-save-status')?.remove();'clear receipt'");
+                    evaluate(web, inDocument(research, "document.getElementById('export').click();return 'requested';"));
+                    await(web, "document.getElementById('html5-local-save-status')?.textContent || ''", "Saved ");
+                    assertEquals("one top-adapter native encrypted-file save from nested research", 1, saving.getHits());
+                    String saved = new String(read(destination), StandardCharsets.UTF_8);
+                    assertTrue(saved.startsWith("haiku-vault-v1."));
+                    assertFalse(saved.contains("abandon")); assertFalse(saved.contains("synthetic Android research only"));
+                    assertTrue(evaluate(web, "document.getElementById('html5-local-save-status').textContent").contains("read-back verified"));
+                } finally { instrumentation.removeMonitor(saving); }
+                evaluate(web, inDocument(research, "document.getElementById('lock').click();" +
                         "document.getElementById('passphrase').value='synthetic Android research only';" +
-                        "document.getElementById('passphrase').dispatchEvent(new Event('input',{bubbles:true})); 'cleared'");
-                assertEquals("0", evaluate(web, "String(document.querySelectorAll('#records .record').length)"));
+                        "document.getElementById('passphrase').dispatchEvent(new Event('input',{bubbles:true}));" +
+                        "document.getElementById('vault-file').addEventListener('click',event=>{document.documentElement.dataset.pickerTrusted=String(event.isTrusted&&navigator.userActivation.isActive)});return 'cleared';"));
+                assertEquals("0", evaluate(web, "String((" + research + ").querySelectorAll('#records .record').length)"));
                 Instrumentation.ActivityMonitor opening = picker(Intent.ACTION_OPEN_DOCUMENT, Activity.RESULT_OK, destination);
                 try {
-                    WebViewTestInput.tapElement(instrumentation, web, "vault-file");
-                    await(web, "document.getElementById('status').textContent", "Authenticated and validated 1 records.");
-                    assertEquals("one trusted selected-file import", 1, opening.getHits());
-                    assertEquals("1", evaluate(web, "String(document.querySelectorAll('#records .record').length)"));
-                    assertEquals("", evaluate(web, "document.getElementById('passphrase').value"));
-                    assertEquals("0", evaluate(web, "String(localStorage.length + sessionStorage.length)"));
+                    String[] frames = desktop ? new String[] { "cybervault-workbench", "haiku-research-frame" } : new String[] { "haiku-research-frame" };
+                    WebViewTestInput.tapFramedElement(instrumentation, web, frames, "vault-file");
+                    await(web, "(" + research + ").getElementById('status').textContent", "Authenticated and validated 1 records.");
+                    assertEquals("one real selected-file picker from iframe", 1, opening.getHits());
+                    assertEquals("true", evaluate(web, "(" + research + ").documentElement.dataset.pickerTrusted"));
+                    assertEquals("1", evaluate(web, "String((" + research + ").querySelectorAll('#records .record').length)"));
+                    assertEquals("", evaluate(web, "(" + research + ").getElementById('passphrase').value"));
+                } finally { instrumentation.removeMonitor(opening); }
+            } finally { activity.getContentResolver().delete(destination, null, null); }
+
+            evaluate(web, inDocument(suite, "[...document.querySelectorAll('[role=tab]')].find(node=>node.textContent.includes('Banano Lab')).click();return 'Banano tab';"));
+            await(web, "String(!!(" + suite + ").getElementById('banano-fixture'))", "true");
+            evaluate(web, inDocument(suite, "document.getElementById('banano-fixture').click();" +
+                    "document.getElementById('banano-password').value='synthetic Android Banano only';" +
+                    "document.getElementById('banano-password').dispatchEvent(new Event('input',{bubbles:true}));return 'public Banano fixture';"));
+            String address = "ban_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7";
+            assertEquals(address, evaluate(web, "(" + suite + ").getElementById('banano-address').textContent"));
+            Uri banano = document("banano-research.bananovault");
+            try {
+                Instrumentation.ActivityMonitor saving = picker(Intent.ACTION_CREATE_DOCUMENT, Activity.RESULT_OK, banano);
+                try {
+                    evaluate(web, "document.getElementById('html5-local-save-status')?.remove();'clear receipt'");
+                    evaluate(web, inDocument(suite, "document.getElementById('banano-export').click();return 'export';"));
+                    await(web, "document.getElementById('html5-local-save-status')?.textContent || ''", "Saved ");
+                    assertEquals("one actual encrypted Banano save", 1, saving.getHits());
+                    String saved = new String(read(banano), StandardCharsets.UTF_8);
+                    assertTrue(saved.startsWith("banano-lab-v1:")); assertFalse(saved.contains("synthetic Android Banano only"));
+                    assertFalse(saved.contains("0000000000000000"));
+                    assertTrue(evaluate(web, "document.getElementById('html5-local-save-status').textContent").contains("read-back verified"));
+                } finally { instrumentation.removeMonitor(saving); }
+                evaluate(web, inDocument(suite, "document.getElementById('banano-clear').click();" +
+                        "document.getElementById('banano-password').value='synthetic Android Banano only';" +
+                        "document.getElementById('banano-password').dispatchEvent(new Event('input',{bubbles:true}));return 'cleared';"));
+                Instrumentation.ActivityMonitor opening = picker(Intent.ACTION_OPEN_DOCUMENT, Activity.RESULT_OK, banano);
+                try {
+                    WebViewTestInput.tapFramedElement(instrumentation, web, desktop ? new String[] { "cybervault-workbench" } : new String[0], "banano-file");
+                    await(web, "(" + suite + ").getElementById('banano-status').textContent", "Authenticated and re-derived one account.");
+                    assertEquals("one actual Banano selected-file import", 1, opening.getHits());
+                    assertEquals(address, evaluate(web, "(" + suite + ").getElementById('banano-address').textContent"));
+                    assertEquals("", evaluate(web, "(" + suite + ").getElementById('banano-password').value"));
                 } finally { instrumentation.removeMonitor(opening); }
             } finally {
-                activity.getContentResolver().delete(destination, null, null);
-                evaluate(web, "document.getElementById('lock').click(); 'cleared'");
+                activity.getContentResolver().delete(banano, null, null);
+                evaluate(web, inDocument(suite, "document.getElementById('banano-clear').click();return 'cleared';"));
             }
+            assertEquals("[\"zen-theme-id\"]", evaluate(web, "JSON.stringify(Object.keys(localStorage).sort())"));
+            assertEquals("0", evaluate(web, "String(sessionStorage.length)"));
         }
+        // The desktop opens a useful tool immediately; unconnected finance stays gated.
         load(web, "https://app-cybervault.invalid/index.html");
-        assertEquals("0", evaluate(web, "String(document.querySelectorAll('input[type=password]').length)"));
-        evaluate(web, "document.getElementById('enter-local-desktop').click(); 'entered demo'");
+        assertEquals("false", evaluate(web, "String(!!document.getElementById('enter-local-desktop'))"));
+        evaluate(web, "if(![...document.querySelectorAll('button')].some(node=>node.textContent.trim()==='Waves Exchange'))document.querySelector('button[aria-label=\\\"Toggle sidebar\\\"]').click();'sidebar ready'");
         await(web, "String([...document.querySelectorAll('button')].some(node=>node.textContent.trim()==='Waves Exchange'))", "true");
         evaluate(web, "[...document.querySelectorAll('button')].find(node=>node.textContent.trim()==='Waves Exchange').click(); 'gate'");
         await(web, "String(!!document.querySelector('[data-restoration-gate=\"Waves is not connected\"]'))", "true");
-        assertEquals("0", evaluate(web, "String(localStorage.length + sessionStorage.length)"));
+    }
+
+    private static String inDocument(String documentExpression, String statements) {
+        return "(()=>{const document=" + documentExpression + ";" + statements + "})()";
     }
 
     private Uri document(String name) throws Exception {

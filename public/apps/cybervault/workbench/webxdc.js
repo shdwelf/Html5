@@ -1,0 +1,1 @@
+/* A real Webxdc host injects its API. Browser preview intentionally does not fake one. */

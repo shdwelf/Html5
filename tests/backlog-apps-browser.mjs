@@ -46,10 +46,10 @@ try {
       await page.goto(origin + path, { waitUntil: 'networkidle0' });
       return { page, errors, external, missing, downloadDir, async close() { await context.close(); assert.deepEqual(errors, [], 'uncaught page errors'); assert.deepEqual(external, [], 'no remote requests'); assert.deepEqual(missing, [], 'all required local assets exist'); } };
     }
-    await test('the complete 108-app browser library includes all six additions, with searchable direct links', async () => {
+    await test('the 106-app library lists four unique restorations, not three duplicate wallet brands', async () => {
       const r = await boot('/public/apps/index.html');
       try {
-        await r.page.waitForFunction(() => document.querySelectorAll('#app-list .card').length === 108);
+        await r.page.waitForFunction(() => document.querySelectorAll('#app-list .card').length === 106);
         for (const app of RESTORED_APPS) { await set(r.page, '#app-search', app.slug.replaceAll('-', ' ')); const links = await r.page.$$eval('#app-list a', (rows) => rows.map((row) => row.getAttribute('href'))); assert.ok(links.includes(`./${app.slug}/index.html`), 'Searchable entry ' + app.slug); }
       } finally { await r.close(); }
     });
@@ -91,24 +91,28 @@ try {
         await page.setViewport({ width: 320, height: 800 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true); await page.screenshot({ path: join(screenshots, 'netscope-320px.png'), fullPage: true });
       } finally { await r.close(); }
     });
-    for (const app of RESTORED_APPS.filter((row) => row.family === 'wallet')) {
-      await test(`${app.slug}: actual encrypted download, authenticated file re-import, wrong-password preservation and no persistence`, async () => {
-        const r = await boot(`/public/apps/${app.slug}/index.html`), page = r.page;
-        try {
-          await page.click('details.fixture summary'); await page.click('#public-vector'); await page.waitForFunction(() => !document.getElementById('candidate').hidden); await page.click('#keep'); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 1);
-          await set(page, '#passphrase', 'short'); await page.click('#export'); await page.waitForFunction(() => document.getElementById('status').textContent.includes('Export refused'));
-          const password = 'synthetic browser fixture passphrase'; await set(page, '#passphrase', password); const before = new Set(await readdir(r.downloadDir)); await page.click('#export'); const saved = await downloaded(before, '.haikuvault', r.downloadDir); assert.ok(saved.text.startsWith(VAULT_MAGIC)); assert.doesNotMatch(saved.text, /abandon|passphrase/u);
-          const packet = Buffer.from(saved.text.trim().slice(VAULT_MAGIC.length), 'base64'), key = pbkdf2Sync(password, packet.subarray(1, 17), 120000, 32, 'sha256'), decipher = createDecipheriv('aes-256-gcm', key, packet.subarray(17, 29)); decipher.setAuthTag(packet.subarray(-16)); const plain = Buffer.concat([decipher.update(packet.subarray(29, -16)), decipher.final()]); assert.equal(JSON.parse(plain).records[0].mnemonic.endsWith('about'), true);
-          await page.waitForFunction(() => !document.getElementById('export').disabled); await set(page, '#passphrase', 'wrong password'); await (await page.$('#vault-file')).uploadFile(saved.path); await page.waitForFunction(() => document.getElementById('status').textContent.includes('Import refused; session unchanged')); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 1);
-          await page.click('#lock'); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 0); await set(page, '#passphrase', password); await (await page.$('#vault-file')).uploadFile(saved.path); await page.waitForFunction(() => document.getElementById('status').textContent.includes('Authenticated and validated 1')); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 1);
-          assert.equal(await page.$eval('#passphrase', (node) => node.value), ''); assert.equal(await page.evaluate(() => window.__persistentWrites), 0); assert.equal(await page.evaluate(() => Object.keys(localStorage).length), 0);
-          await page.setViewport({ width: 390, height: 844 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true); await page.screenshot({ path: join(screenshots, `${app.slug}-mobile.png`), fullPage: true });
-          await page.reload({ waitUntil: 'networkidle0' }); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 0);
-        } finally { await r.close(); }
-      });
-    }
+    await test('single integrated Haiku Research tab: actual encrypted download, authenticated re-import and wrong-password preservation', async () => {
+      const r = await boot('/public/apps/haiku-workbench/index.html#tool=research');
+      const page = await (await r.page.waitForSelector('#haiku-research-frame')).contentFrame();
+      try {
+        await page.waitForSelector('#public-vector');
+        const storageBefore = await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } }));
+        assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['zen-theme-id']);
+        await page.click('details.fixture summary'); await page.click('#public-vector'); await page.waitForFunction(() => !document.getElementById('candidate').hidden); await page.click('#keep');
+        assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 1);
+        await set(page, '#passphrase', 'short'); await page.click('#export'); await page.waitForFunction(() => document.getElementById('status').textContent.includes('Export refused'));
+        const password = 'synthetic browser fixture passphrase'; await set(page, '#passphrase', password); const before = new Set(await readdir(r.downloadDir)); await page.click('#export'); const saved = await downloaded(before, '.haikuvault', r.downloadDir); assert.ok(saved.text.startsWith(VAULT_MAGIC)); assert.doesNotMatch(saved.text, /abandon|passphrase/u);
+        const packet = Buffer.from(saved.text.trim().slice(VAULT_MAGIC.length), 'base64'), key = pbkdf2Sync(password, packet.subarray(1, 17), 120000, 32, 'sha256'), decipher = createDecipheriv('aes-256-gcm', key, packet.subarray(17, 29)); decipher.setAuthTag(packet.subarray(-16)); const plain = Buffer.concat([decipher.update(packet.subarray(29, -16)), decipher.final()]); assert.equal(JSON.parse(plain).records[0].mnemonic.endsWith('about'), true);
+        await page.waitForFunction(() => !document.getElementById('export').disabled); await set(page, '#passphrase', 'wrong password'); await (await page.$('#vault-file')).uploadFile(saved.path); await page.waitForFunction(() => document.getElementById('status').textContent.includes('Import refused; session unchanged')); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 1);
+        await page.click('#lock'); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 0); await set(page, '#passphrase', password); await (await page.$('#vault-file')).uploadFile(saved.path); await page.waitForFunction(() => document.getElementById('status').textContent.includes('Authenticated and validated 1')); assert.equal(await page.$$eval('#records .record', (nodes) => nodes.length), 1);
+        assert.equal(await page.$eval('#passphrase', (node) => node.value), ''); assert.equal(await page.evaluate(() => JSON.stringify({ local: { ...localStorage }, session: { ...sessionStorage } })), storageBefore, 'research must not change the suite’s theme-only storage');
+        await r.page.setViewport({ width: 390, height: 844 }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true); await r.page.screenshot({ path: join(screenshots, 'haiku-research-mobile.png'), fullPage: true });
+        await r.page.reload({ waitUntil: 'load' }); const fresh = await (await r.page.waitForSelector('#haiku-research-frame')).contentFrame(); await fresh.waitForSelector('#records'); assert.equal(await fresh.$$eval('#records .record', (nodes) => nodes.length), 0);
+      } finally { await r.close(); }
+    });
     await test('wallet mining cancellation prevents a late candidate from returning after the user clears it', async () => {
-      const r = await boot('/public/apps/haikuie/index.html'), page = r.page;
+      const r = await boot('/public/apps/haiku-workbench/index.html#tool=research'), page = await (await r.page.waitForSelector('#haiku-research-frame')).contentFrame();
+      await page.waitForSelector('#mine');
       try {
         await page.evaluate(() => { const digest = crypto.subtle.digest.bind(crypto.subtle); crypto.subtle.digest = async (...args) => { await new Promise((resolve) => setTimeout(resolve, 200)); return digest(...args); }; });
         await page.click('#research-ack'); await page.click('#mine'); await page.click('#cancel'); await delay(350);
@@ -118,34 +122,35 @@ try {
     await test('Cybervault boots credential-free, runs notes and exposes honest financial/network capability gates', async () => {
       const r = await boot('/public/apps/cybervault/index.html'), page = r.page;
       try {
-        assert.equal(await page.$('input[type=password]'), null); await page.click('#enter-local-desktop'); await page.waitForFunction(() => [...document.querySelectorAll('button')].some((node) => node.textContent.trim() === 'Waves Exchange'));
+        assert.equal(await page.$('input[type=password]'), null); await clickText(page, 'App Store'); await page.waitForFunction(() => [...document.querySelectorAll('button')].some((node) => node.textContent.trim() === 'Waves Exchange'));
         assert.equal(await page.$eval('button[title^="External URL importing"]', (node) => node.disabled), true);
         await clickText(page, 'Waves Exchange'); await page.waitForSelector('[data-restoration-gate="Waves is not connected"]'); assert.equal(await page.$('input[type=password]'), null);
         await clickText(page, 'Traceroute'); await page.waitForSelector('[data-restoration-gate="Network Topology"]');
         await clickText(page, 'Notepad'); await page.waitForSelector('textarea'); await page.click('textarea'); await page.keyboard.down('Control'); await page.keyboard.press('A'); await page.keyboard.up('Control'); await page.type('textarea', 'Synthetic public note, not a credential.');
         assert.equal(await page.$eval('textarea', (node) => node.value), 'Synthetic public note, not a credential.');
         const before = new Set(await readdir(r.downloadDir)); await page.click('button[title="Export plaintext notes (unencrypted)"]'); const notes = await downloaded(before, '.json', r.downloadDir); assert.equal(JSON.parse(notes.text)[0].content, 'Synthetic public note, not a credential.');
-        assert.equal(await page.evaluate(() => window.__persistentWrites), 0); assert.equal(await page.evaluate(() => Object.keys(localStorage).length), 0);
+        assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['zen-theme-id'], 'only the bundled suite theme is persisted, not desktop notes'); assert.equal(await page.evaluate(() => sessionStorage.length), 0);
+        assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage }).includes('Synthetic public note')), false);
         await page.setViewport({ width: 1400, height: 1000 }); await page.screenshot({ path: join(screenshots, 'cybervault-desktop.png'), fullPage: true });
-        await page.reload({ waitUntil: 'networkidle0' }); await page.click('#enter-local-desktop'); await clickText(page, 'Notepad'); await page.waitForSelector('textarea'); assert.notEqual(await page.$eval('textarea', (node) => node.value), 'Synthetic public note, not a credential.');
+        await page.reload({ waitUntil: 'networkidle0' }); await clickText(page, 'Notepad'); await page.waitForSelector('textarea'); assert.notEqual(await page.$eval('textarea', (node) => node.value), 'Synthetic public note, not a credential.');
       } finally { await r.close(); }
     });
     await test('Cybervault screensaver draws real canvas pixels and exits without presenting a security lock', async () => {
       const r = await boot('/public/apps/cybervault/index.html'), page = r.page;
       try {
-        await page.click('#enter-local-desktop'); await clickText(page, 'Screensavers');
+        await clickText(page, 'Screensavers');
         const handle = await page.evaluateHandle(() => [...document.querySelectorAll('button')].find((node) => node.textContent.trim().startsWith('The Matrix Digital Rain')));
         assert.ok(handle.asElement()); await handle.asElement().click(); await handle.dispose(); await page.waitForSelector('canvas'); await delay(1000);
         const lit = await page.$eval('canvas', (canvas) => { const data = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data; let count = 0; for (let i = 0; i < data.length; i += 4) if (data[i] + data[i + 1] + data[i + 2] > 30) count++; return count; }); assert.ok(lit > 1000, 'actual nonblank matrix pixels');
         await page.screenshot({ path: join(screenshots, 'cybervault-matrix-canvas.png'), fullPage: true }); await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('canvas'));
         assert.equal(await page.$('input[type=password]'), null); assert.match(await page.$eval('#desktop-safety', (node) => node.textContent), /No real authentication/u);
-        await page.setViewport({ width: 390, height: 844 }); await page.reload({ waitUntil: 'networkidle0' }); await page.click('#enter-local-desktop'); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true); await page.screenshot({ path: join(screenshots, 'cybervault-mobile.png'), fullPage: true });
+        await page.setViewport({ width: 390, height: 844 }); await page.reload({ waitUntil: 'networkidle0' }); assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true); await page.screenshot({ path: join(screenshots, 'cybervault-mobile.png'), fullPage: true });
       } finally { await r.close(); }
     });
     await test('every actual XDC boots after extraction, without reaching back into source directories', async () => {
       for (const app of RESTORED_APPS) {
         const r = await boot(`/.cache/app-backlog/browser/unpacked/${app.slug}/index.html`);
-        try { await r.page.waitForSelector(app.family === 'desktop' ? '#enter-local-desktop' : '#app-title'); assert.match(await r.page.title(), new RegExp(app.slug === 'bip39-haiku' ? 'BIP-39' : app.slug === 'network-topology' ? 'Network Topology' : app.slug === 'netscope' ? 'NetScope' : app.slug === 'haikuie' ? 'Haikuie' : app.slug === 'zen-wallet' ? 'Zen Wallet' : 'Cybervault', 'u')); }
+        try { await r.page.waitForSelector(app.family === 'desktop' ? '#cybervault-workbench' : app.family === 'suite' ? '[role=tab]' : '#app-title'); assert.match(await r.page.title(), new RegExp(app.slug === 'network-topology' ? 'Network Topology' : app.slug === 'netscope' ? 'NetScope' : app.family === 'suite' ? 'Haiku Workbench' : 'Cybervault', 'u')); }
         finally { await r.close(); }
       }
     });

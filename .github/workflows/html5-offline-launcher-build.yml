@@ -32,6 +32,11 @@ on:
       - 'config/public-app-inventory.json'
       - 'apps/network-topology/**'
       - 'apps/poetic-wallet/**'
+      - 'apps/haiku-workbench/**'
+      - 'scripts/lib/haiku-workbench.mjs'
+      - 'tests/haiku-workbench*.mjs'
+      - 'tests/fixtures/haiku-workbench/**'
+      - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
       - 'tests/backlog-apps*.mjs'
       - 'scripts/test-html5-android-webview.sh'
       - 'scripts/report-html5-android-runner.py'
@@ -84,6 +89,11 @@ on:
       - 'config/public-app-inventory.json'
       - 'apps/network-topology/**'
       - 'apps/poetic-wallet/**'
+      - 'apps/haiku-workbench/**'
+      - 'scripts/lib/haiku-workbench.mjs'
+      - 'tests/haiku-workbench*.mjs'
+      - 'tests/fixtures/haiku-workbench/**'
+      - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
       - 'tests/backlog-apps*.mjs'
       - 'scripts/test-html5-android-webview.sh'
       - 'scripts/report-html5-android-runner.py'
@@ -197,7 +207,7 @@ jobs:
         run: node scripts/build-armstrong-madison.mjs --check && node --test tests/armstrong-madison.test.mjs && node tests/armstrong-madison-browser.mjs
 
       - name: Validate restored topology and research apps without weakening device gates
-        run: node scripts/build-backlog-apps.mjs --check && node --test tests/backlog-apps.test.mjs && node tests/backlog-apps-browser.mjs
+        run: node scripts/build-backlog-apps.mjs --check && node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs && node tests/backlog-apps-browser.mjs && node tests/haiku-workbench-browser.mjs
 
       - name: Validate public app inventory
         run: node scripts/build-html5-offline-launcher-assets.mjs --check --profile public
@@ -382,7 +392,7 @@ jobs:
                   if any(name.rsplit("/", 1)[-1] in {"openpgp-recovery-smoke.js", "openpgp-message-smoke.json"} for name in apk.namelist()):
                       raise SystemExit("Synthetic recovery fixture leaked into a production APK")
                   if profile != "private":
-                      for app in ("openpgp-workbench", "torrent-atlas", "armstrong-madison", "network-topology", "netscope", "cybervault", "zen-wallet", "bip39-haiku", "haikuie"):
+                      for app in ("openpgp-workbench", "torrent-atlas", "armstrong-madison", "network-topology", "netscope", "cybervault", "haiku-workbench"):
                           source_root = Path("public/apps") / app
                           for source in source_root.rglob("*"):
                               if source.is_file() and apk.read(f"assets/apps/{app}/"+source.relative_to(source_root).as_posix()) != source.read_bytes():

@@ -50,7 +50,10 @@ test("source audit accounts for every imported app without silently publishing p
   }
   assert.equal(report.entries.find((entry) => entry.source === "apps/aura-soundstudio-pro-thx-dolby-atmos-bose-anc-real")?.disposition, "unbuilt-placeholder");
   assert.equal(report.entries.find((entry) => entry.source === "apps/dna_dashboard.html")?.disposition, "private-review-required");
-  assert.equal(report.entries.find((entry) => entry.source === "apps/HAIKU_WALLETv3.html")?.disposition, "bundled-reviewed-replacement");
+  const legacyWallet = report.entries.find((entry) => entry.source === "apps/HAIKU_WALLETv3.html");
+  assert.equal(legacyWallet?.disposition, "preserved-legacy-alias");
+  assert.equal(legacyWallet?.packaged.slug, "haiku-workbench");
+  assert.equal(legacyWallet?.packaged.file, "research/index.html");
   assert.equal(report.entries.find((entry) => entry.source === "apps/ads-b-radar-scope")?.disposition, "network-only");
   assert.match(report.inventorySha256, /^[a-f0-9]{64}$/);
 });

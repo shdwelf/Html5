@@ -8,3 +8,8 @@ public/apps/armstrong-madison/evidence/gutenberg-*.txt -text whitespace=cr-at-eo
 # The pinned satellite.js license retains upstream CRLF bytes for provenance.
 vendor/satellite-v6/LICENSE.md -text whitespace=cr-at-eol
 public/network-apps/godseye/vendor/satellite-v6/LICENSE.md -text whitespace=cr-at-eol
+
+# Guarded generated Gen2 copies retain embedded upstream GLSL template spacing.
+# The original upload is immutable; do not trim its shader literals to tidy a diff.
+public/apps/haiku-workbench/index.html whitespace=-blank-at-eol
+public/apps/cybervault/workbench/index.html whitespace=-blank-at-eol

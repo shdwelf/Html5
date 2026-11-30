@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "apps/netscope.html",
   "sourceSha256": "5348549f5dfd7c030a354675d2db63362b6ef4e176687686f93f6d23c3f984ed",
-  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
+  "implementation": "Maintained local core; not an unchanged imported build",
   "limitations": "Exact local IPv4/IPv6 subnet detective, gateway membership and imported observations. No Nmap execution, browser port-state inference or bypass claims.",
   "outputs": {
     "index.html": {

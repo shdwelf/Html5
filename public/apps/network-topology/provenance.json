@@ -2,7 +2,7 @@
   "schema": 1,
   "source": "apps/network-topology-scanner (1).html",
   "sourceSha256": "a4e4341d6dffa675ab5ab85ff5946f4ed526b60e00263e9301da1e919c6031ca",
-  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
+  "implementation": "Maintained local core; not an unchanged imported build",
   "limitations": "Local topology from imported JSON/Nmap evidence; schematic graph, port observations and real SVG/JSON exports. No LAN scanning or guessed devices.",
   "outputs": {
     "index.html": {

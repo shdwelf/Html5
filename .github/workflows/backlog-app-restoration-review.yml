@@ -7,6 +7,14 @@ on:
       - '.github/workflows/html5-offline-launcher-build.yml'
       - 'apps/network-topology/**'
       - 'apps/poetic-wallet/**'
+      - 'apps/haiku-workbench/**'
+      - 'scripts/lib/haiku-workbench.mjs'
+      - 'src/components/CodebaseWorkbench.tsx'
+      - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
+      - 'tests/haiku-workbench*.mjs'
+      - 'tests/fixtures/haiku-workbench/**'
+      - 'docs/research/creative-suite/**'
+      - 'haiku-workbench.xdc'
       - 'apps/network-topology-scanner (1).html'
       - 'apps/netscope.html'
       - 'apps/cybervault-1781736948866.html'
@@ -70,11 +78,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .cache/app-backlog
-          node --test tests/backlog-apps.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-recipient-inputs.test.mjs tests/html5-android-runner.test.mjs tests/sound-apps.test.mjs 2>&1 | tee .cache/app-backlog/node-validation.log
+          node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs tests/local-file-exports.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-recipient-inputs.test.mjs tests/html5-android-runner.test.mjs tests/sound-apps.test.mjs 2>&1 | tee .cache/app-backlog/node-validation.log
       - name: Require actual browser imports, cancellation, saved downloads and extracted XDC boots
         shell: bash
         run: |
           set -euo pipefail
+          node tests/haiku-workbench-browser.mjs 2>&1 | tee .cache/app-backlog/haiku-browser-validation.log
           node tests/backlog-apps-browser.mjs 2>&1 | tee .cache/app-backlog/browser-validation.log
       - name: Retain synthetic public-fixture diagnostics only
         if: ${{ always() }}
@@ -85,6 +94,7 @@ jobs:
             .cache/app-backlog/browser/screenshots/*.png
             .cache/app-backlog/node-validation.log
             .cache/app-backlog/browser-validation.log
+            .cache/app-backlog/haiku-browser-validation.log
           if-no-files-found: warn
           retention-days: 7
       # Deliberately exclude downloaded vault files and the complete mixed/private

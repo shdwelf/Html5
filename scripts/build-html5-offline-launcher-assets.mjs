@@ -31,6 +31,20 @@ const PUBLIC_APPS = join(ROOT, "public", "apps");
 const reviewedInventory = JSON.parse(readFileSync(join(ROOT, 'config/public-app-inventory.json'), 'utf8'));
 if (reviewedInventory.schema !== 1 || !Array.isArray(reviewedInventory.slugs) || !reviewedInventory.slugs.length || reviewedInventory.slugs.some((slug) => typeof slug !== 'string') || new Set(reviewedInventory.slugs).size !== reviewedInventory.slugs.length) throw new Error('Invalid exact reviewed public inventory.');
 export const REVIEWED_PUBLIC_APP_SLUGS = Object.freeze(reviewedInventory.slugs);
+export const PUBLIC_APP_COMPATIBILITY_ALIASES = Object.freeze(reviewedInventory.compatibilityAliases ?? []);
+if (PUBLIC_APP_COMPATIBILITY_ALIASES.some((alias) => !/^[a-z0-9-]+$/.test(alias.slug) || !REVIEWED_PUBLIC_APP_SLUGS.includes(alias.canonicalSlug) || REVIEWED_PUBLIC_APP_SLUGS.includes(alias.slug) || alias.disposition !== 'compatibility-alias-not-unique-app') || new Set(PUBLIC_APP_COMPATIBILITY_ALIASES.map((alias) => alias.slug)).size !== PUBLIC_APP_COMPATIBILITY_ALIASES.length) throw new Error('Invalid reviewed app compatibility aliases.');
+export function verifyReviewedPublicAliases() {
+  for (const alias of PUBLIC_APP_COMPATIBILITY_ALIASES) {
+    const directory = join(PUBLIC_APPS, alias.slug), receipt = JSON.parse(readFileSync(join(directory, 'provenance.json'), 'utf8'));
+    if (!existsSync(join(directory, 'index.html')) || receipt.disposition !== alias.disposition || receipt.canonicalSlug !== alias.canonicalSlug) throw new Error('Unreviewed compatibility alias: ' + alias.slug);
+    for (const [name, info] of Object.entries(receipt.outputs)) {
+      if (!/^[A-Za-z0-9.-]+$/.test(name)) throw new Error('Invalid compatibility alias output path.');
+      const content = readFileSync(join(directory, name));
+      if (content.length !== info.bytes || createHash('sha256').update(content).digest('hex') !== info.sha256) throw new Error('Stale compatibility alias output: ' + alias.slug + '/' + name);
+    }
+  }
+  return PUBLIC_APP_COMPATIBILITY_ALIASES;
+}
 const EXPECTED_ENTRYPOINTS = REVIEWED_PUBLIC_APP_SLUGS.length;
 export function verifyReviewedPublicApps(apps) {
   const actual = apps.map((app) => app.slug).sort(), expected = [...REVIEWED_PUBLIC_APP_SLUGS].sort();
@@ -130,8 +144,9 @@ export function discoverApps() {
     throw new Error(`Apps directory not found: ${PUBLIC_APPS}`);
   }
 
+  const aliases = new Set(verifyReviewedPublicAliases().map((alias) => alias.slug));
   const apps = readdirSync(PUBLIC_APPS, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory() && existsSync(join(PUBLIC_APPS, entry.name, "index.html")))
+    .filter((entry) => entry.isDirectory() && !aliases.has(entry.name) && existsSync(join(PUBLIC_APPS, entry.name, "index.html")))
     .map((entry) => {
       checkAppSlug(entry.name);
       const directory = join(PUBLIC_APPS, entry.name);

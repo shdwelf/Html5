@@ -2,36 +2,24 @@
   "schema": 1,
   "source": "apps/HAIKU_WALLETv3.html",
   "sourceSha256": "a1e97aa8a5c83cef3efa8cf51c9c5d51983e1b87b8e0ef95b9337013fc3cc1de",
-  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
-  "limitations": "Standard 12-word checksum experiments with heuristic 5–7–5 filtering, cancellation and encrypted session export. Shared maintained engine, not the legacy wallet build. Not for funds.",
+  "disposition": "compatibility-alias-not-unique-app",
+  "canonicalSlug": "haiku-workbench",
   "outputs": {
     "index.html": {
-      "bytes": 4522,
-      "sha256": "2ce5f5f58ad371d862ca8aabc41c908efc7b39ea633dd5fc62046ebf8ad12b98"
+      "bytes": 746,
+      "sha256": "cbad7370b7231ca860c53142fd1f7f3e72aacf82f9e35029ab0931b3aec8fd87"
     },
-    "app.mjs": {
-      "bytes": 7772,
-      "sha256": "632193a440e2a9cb9b649e97a3445c9aa022eea8d9d56381d89471b2172e3924"
-    },
-    "core.mjs": {
-      "bytes": 9884,
-      "sha256": "4adf8e8728a3b2c38625d15d06d8c0b431c93168d76c62855ce5c7208b0a0fdd"
-    },
-    "styles.css": {
-      "bytes": 3764,
-      "sha256": "bf6156bbd242b806c07b410f0f70b672e78ee6b6acc80e5e1702f9107861fbfe"
-    },
-    "README.md": {
-      "bytes": 4113,
-      "sha256": "a424d8e1dcaf5233780f38eebb05bbf529ba2fdceaa7fa0b0614a77109dc77af"
-    },
-    "bip39-en.js": {
-      "bytes": 19367,
-      "sha256": "1cbd2422cf05837034388f66c1b7bded9ddedb83cc4f673871e48328d706fc16"
+    "redirect.mjs": {
+      "bytes": 65,
+      "sha256": "db9a400f20322a409a8600a734a3db3d50461fa9fe16a1d55d7dc68f8f9fcec5"
     },
     "manifest.toml": {
-      "bytes": 296,
-      "sha256": "7024ddff7b7ee6aabdea5e890dec1ac787fb9a0e8c7e8f9c79a9325ed48336ef"
+      "bytes": 42,
+      "sha256": "93142158e313b683281f84d111c16ae59ca5f28681e425268cc6e6775346fff8"
+    },
+    "README.md": {
+      "bytes": 359,
+      "sha256": "80ac17a57a22f6fa802cabe5394717a2a4f531b151fbe0069583fc0209353f6f"
     }
   }
 }

@@ -69,12 +69,6 @@
       "href": "./bbs-viewer/index.html"
     },
     {
-      "slug": "bip39-haiku",
-      "name": "BIP-39 Haiku — Research Only",
-      "description": "Standard 12-word checksum experiments with heuristic 5–7–5 filtering, cancellation and encrypted session export. Shared maintained engine, not the legacy wallet build. Not for funds.",
-      "href": "./bip39-haiku/index.html"
-    },
-    {
       "slug": "buffalo-subsurface",
       "name": "BUFFALO SUBSURFACE 4Dwm",
       "description": "Lake Erie · Niagara River · Erie Canal · Downtown — Erie County, New York. Schematic city subsurface theater with an offline gazetteer and a separate geocache source tier.",
@@ -143,7 +137,7 @@
     {
       "slug": "cybervault",
       "name": "Cybervault — Local Desktop",
-      "description": "Restored desktop, BBS, notes, spreadsheet, games and screensavers. Demo-only entry; misleading financial/network widgets replaced by honest gates or maintained local tools.",
+      "description": "Working desktop opens the complete original Haiku Workbench, with art, fantasy cards, Fridge Magnets, Files, Cryptomonopoly and Banano Lab bundled offline. Notes and spreadsheet remain; unavailable external services are explicitly gated.",
       "href": "./cybervault/index.html"
     },
     {
@@ -213,10 +207,10 @@
       "href": "./guam-subsurface/index.html"
     },
     {
-      "slug": "haikuie",
-      "name": "Haikuie — Research Only",
-      "description": "Runnable maintained replacement for the broken flattened Haikuie script. Local mnemonic research, fail-closed vault import and memory-only sessions. Not for funds.",
-      "href": "./haikuie/index.html"
+      "slug": "haiku-workbench",
+      "name": "Haiku Workbench — Gen2 Tabbed Suite",
+      "description": "Original integrated art, poetry, board game and Files tools, plus bounded mnemonic research and vector-tested Banano derivation. Not for funds.",
+      "href": "./haiku-workbench/index.html"
     },
     {
       "slug": "hawaii-subsurface",
@@ -643,12 +637,6 @@
       "name": "Yubnub",
       "description": "Yubnub — a (social) command line for the web, rebuilt as an offline HTML5 / webxdc app. Type",
       "href": "./yubnub/index.html"
-    },
-    {
-      "slug": "zen-wallet",
-      "name": "Zen Wallet — Research Only",
-      "description": "Research-only, bounded BIP-39 haiku search and authenticated encrypted-file exchange. Canonical bundled wordlist; no cookies or secret persistence. Not for funds.",
-      "href": "./zen-wallet/index.html"
     }
   ]
 }

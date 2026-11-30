@@ -3,13 +3,14 @@ import { useMemo, useState } from "react";
 // These are the uploaded applications themselves, not React reimplementations.
 // Keeping them as raw documents lets each bundle retain its own CSS, storage,
 // workers, downloads, and duplicate element ids without leaking into a sibling.
-// The canonical Gen2 document receives one signature-guarded Poetry bug fix.
+// The canonical Gen2 document uses the SAME reviewed deterministic build as the
+// public catalog/Cybervault/XDC. Historical source bytes remain separately available.
+import reviewedGen2 from "../../public/apps/haiku-workbench/index.html?raw";
 import gen2August23 from "../../bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z.html?raw";
 import gen2August14 from "../../bip39-haiku-workbench-gen2-2026-08-14T20-01-22-058Z.html?raw";
 import quipBuild from "../../bip39-haiku-workbench-quip.html?raw";
 import classicWallet from "../../bip39_haiku_wallet.html?raw";
 import patternValidator from "../../haikubip39.html?raw";
-import { patchGen2Poetry } from "../lib/poetryPatch";
 
 export type CodebaseId = "gen2" | "suite" | "gen2-aug14" | "quip" | "wallet-classic" | "validator-classic";
 
@@ -21,7 +22,7 @@ export interface ArchivedCodebase {
   filename: string;
   /** Original uploaded document, retained for provenance and digest checks. */
   originalHtml: string;
-  /** Runnable document; only Gen2 Aug 23 receives the targeted Poetry repair. */
+  /** Runnable document; Gen2 Aug 23 receives the guarded integrated-suite repairs. */
   html: string;
 }
 
@@ -37,10 +38,12 @@ export const ARCHIVED_CODEBASES: readonly ArchivedCodebase[] = [
     id: "gen2",
     label: "Gen2 Workbench · 23 Aug 2026",
     shortLabel: "Gen2 · Aug 23",
-    description: "The complete 12-tool Webxdc/quine build, with strict Poetry syllable validation.",
-    filename: "bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z.html",
+    description: "The original 12-tab suite, with Poetry/Files/export repairs and integrated Haiku Research + Banano Lab.",
+    filename: "haiku-workbench-reviewed.html",
     originalHtml: gen2August23,
-    html: patchGen2Poetry(gen2August23),
+    // srcDoc has no file path: do not accidentally load the repository's browser
+    // stub. A real outer Webxdc host supplies the API via the guarded parent path.
+    html: reviewedGen2.replace('<script src="webxdc.js"></script>', ''),
   },
   {
     id: "gen2-aug14",
@@ -112,7 +115,7 @@ const WORKSPACES: readonly WorkspaceOption[] = [
     id: codebase.id,
     label: codebase.shortLabel,
     description: codebase.description,
-    provenance: codebase.id === "gen2" ? "upload + validator fix" : "exact uploaded HTML",
+    provenance: codebase.id === "gen2" ? "original suite + reviewed repairs" : "exact uploaded HTML",
   })),
   {
     id: "suite",
