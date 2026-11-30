@@ -3,10 +3,10 @@
   "referenceDate": "2026-11-17",
   "referenceDateMeaning": "Session/backlog label, not a certified acquisition or device-test timestamp.",
   "request": "Continue backlog add network topology and the rest of the apps.",
-  "scope": "Six maintained public app entries and standalone XDCs. Original imported bytes are preserved; the rest of the mixed source archive remains separately triaged, not automatically approved.",
+  "scope": "Four unique reviewed restorations, including ONE original Gen2 tabbed suite; three old wallet brands are compatibility aliases, not independently restored apps. Original imports remain immutable. Broader mixed/private archives remain separately triaged.",
   "catalogs": {
-    "public": 108,
-    "network": 111,
+    "public": 106,
+    "network": 109,
     "privateAndroid": 2,
     "exactPublicAllowlist": "config/public-app-inventory.json",
     "networkOnlyAdditions": [
@@ -15,14 +15,15 @@
       "godseye"
     ],
     "privateAllowlistChanged": false,
-    "microphoneAllowlistChanged": false
+    "microphoneAllowlistChanged": false,
+    "compatibilityAliasDirectories": 3
   },
   "deliveredApps": [
     {
       "slug": "network-topology",
       "source": "apps/network-topology-scanner (1).html",
       "status": "implemented-browser-package",
-      "scope": "Authorized JSON/Nmap imports, schematic graph, reported ports and real sanitized JSON/SVG downloads. No LAN discovery."
+      "scope": "Authorized JSON/Nmap imports, schematic graph, reported ports and real sanitized JSON/SVG downloads. No LAN discovery. Source Desk additionally separates six historical sources and nineteen attributed news/UCSB/UUCP claims from imported observations; no live peer/port result."
     },
     {
       "slug": "netscope",
@@ -34,31 +35,18 @@
       "slug": "cybervault",
       "source": "apps/cybervault-1781736948866.html",
       "status": "implemented-browser-package",
-      "scope": "Credential-free local desktop/BBS, memory-only notes, explicit plaintext-note export and illustrative widgets. Fake finance/network/AI components replaced by capability gates."
+      "scope": "Boots directly into the complete original Gen2 tabbed suite in one maximized window. Art/cards, Files, magnets, Cryptomonopoly, research and Banano are interactive; shortcuts focus the same suite. Notes are session-only; finance/network/AI remain truthfully gated."
     },
     {
-      "slug": "zen-wallet",
-      "source": "apps/Zen_Walletv1.html",
-      "status": "implemented-browser-package",
-      "scope": "Research-only standard 12-word BIP-39, bounded heuristic-haiku search and authenticated encrypted-file exchange. Not for funds."
-    },
-    {
-      "slug": "bip39-haiku",
-      "source": "apps/HAIKU_WALLETv3.html",
-      "status": "implemented-browser-package",
-      "scope": "Maintained shared mnemonic-research engine, not unchanged legacy batch/address derivation. Not for funds."
-    },
-    {
-      "slug": "haikuie",
-      "source": "apps/HAIKUIEv6.html",
-      "status": "implemented-browser-package",
-      "scope": "Runnable maintained replacement for the flattened broken script; memory-only research and fail-closed file import. Not for funds."
+      "slug": "haiku-workbench",
+      "source": "bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z.html",
+      "status": "implemented-integrated-suite-native-retest-required",
+      "scope": "Original twelve-tab app with nested fantasy cards, guarded Poetry/VFS/export/offline repairs, plus integrated Haiku Research and protocol-tested Banano Lab. Not a custody wallet or separate per-feature apps."
     }
   ],
   "sourceAccounting": {
     "originalTrackedArtifactSlice": 189,
     "newMaintainedSourceTemplates": 2,
-    "combinedVersionedArtifacts": 191,
     "pendingSourceArtifacts": 173,
     "countsAreUniqueApps": false,
     "fullMixedPrivateInventoryPublished": false,
@@ -89,7 +77,13 @@
         "count": 29,
         "gate": "Recover or reconstruct a real authorized payload, not just an entry shell."
       }
-    ]
+    ],
+    "previousCombinedAppsOnlyArtifacts": 191,
+    "explicitRootGen2Artifacts": 2,
+    "combinedVersionedArtifacts": 193,
+    "reviewedOriginalReplacements": 4,
+    "preservedLegacyBrandAliases": 3,
+    "preservedIdenticalRootDuplicate": 1
   },
   "nextTranche": [
     {
@@ -119,80 +113,362 @@
     }
   ],
   "validation": {
-    "nodeContracts": "Run node --test tests/backlog-apps.test.mjs plus launcher/recipient/runner/sound/workflow regressions.",
-    "realBrowser": "Run node tests/backlog-apps-browser.mjs; missing Chromium is a failure, not a skip.",
+    "nodeContracts": "Run node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs plus launcher/local-export/recipient/runner/sound/workflow regressions.",
+    "realBrowser": "Run node tests/backlog-apps-browser.mjs AND node tests/haiku-workbench-browser.mjs; missing Chromium is a failure, not a skip.",
     "determinism": "npm run check:backlog-apps; independent archive contents and timezone contracts.",
-    "androidAssetStaging": "Check all six app files byte-for-byte in staged public/network assets and exact private roots.",
-    "androidInstrumentation": "Implemented in LocalFileExportSmokeTest for both public and network. Not locally compiled or executed for this batch.",
+    "androidAssetStaging": "Byte-compare every runtime file of the four unique apps in public/network; exclude the three alias roots from APKs and keep the private roots exact.",
+    "androidInstrumentation": "Existing eighth LocalFileExportSmokeTest case in BOTH public/network checks canonical and nested Cybervault research/Banano saves plus real foreground same-origin iframe touchscreen file pickers. Source/Java syntax is not Android execution; consult exact-head CI checks.",
     "androidCompletionGate": "Requires all 21 actual cases, zero failures/skips and all five phase exits zero; an old 19-case result is insufficient.",
-    "remoteCiForThisBatch": "require-current-head-checks-and-Android-summary",
+    "remoteCiForThisBatch": "Consult the checks and 21-case summary attached to the exact code head; this documentation is not a CI result.",
     "physicalDeviceForThisBatch": "not-run",
     "walletSecurityAudit": "not-performed",
     "liveNetworkScan": "not-performed",
+    "toolchainFollowup": "docs/android-sdk-toolchain-followup.md",
+    "previousBatchResults": {
+      "head": "e92cc635f8cb6c5f5bcc0bed5a3541baba01c094",
+      "meaning": "Historical results before integrated-suite repairs; NOT current-head Android or browser acceptance.",
+      "local": {
+        "selectedNodeRegression": {
+          "status": "passed",
+          "tests": 205,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/app-backlog/node-validation-final.log"
+        },
+        "newAppCoreContracts": {
+          "status": "passed",
+          "tests": 21,
+          "includedInSelectedNodeRegression": true
+        },
+        "restoredAppsChromium": {
+          "status": "passed",
+          "tests": 11,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/app-backlog/browser-validation-final.log"
+        },
+        "soundAudioAndDownloadsChromium": {
+          "status": "passed",
+          "tests": 4,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/app-backlog/sound-browser-final.log"
+        },
+        "deterministicOutputs": {
+          "apps": 6,
+          "filesIncludingRootArchives": 48,
+          "bytesIncludingRootArchives": 1760744,
+          "sourceReceiptsUnchanged": true,
+          "freshnessAndTimezoneChecks": "passed"
+        },
+        "androidAssetStaging": {
+          "status": "passed",
+          "publicApps": 108,
+          "networkApps": 111,
+          "privateApps": 2,
+          "restoredFilesComparedPerPublicNetworkProfile": 42,
+          "compiledApk": false,
+          "deviceExecuted": false
+        },
+        "livePublicRootPreview": {
+          "status": "passed",
+          "port": 4230,
+          "searchableApps": 108,
+          "topologyNavigation": "passed",
+          "privatePathAndSymlinkBoundaries": "passed"
+        },
+        "workflowAndJavaSyntax": {
+          "status": "passed",
+          "meaning": "YAML, shell/Python heredocs and Java syntax parsing only; not Android compilation or a remote CI run."
+        },
+        "temurinJdkProbe": {
+          "status": "passed",
+          "implementation": "Eclipse Temurin OpenJDK 21.0.12.1+1",
+          "officialReleaseDigestMatched": true,
+          "compiledTarget": "Java 17",
+          "executed": true,
+          "androidCompilationReached": false
+        }
+      },
+      "android": {
+        "url": "https://github.com/shdwelf/Html5/actions/runs/46303173576",
+        "actualPassed": 21,
+        "failed": 0,
+        "skipped": 0,
+        "phaseExitCodes": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
     "localResults": {
+      "status": "local-gates-passed-native-ci-required",
       "selectedNodeRegression": {
         "status": "passed",
-        "tests": 205,
+        "tests": 103,
         "failed": 0,
         "skipped": 0,
-        "log": ".cache/app-backlog/node-validation-final.log"
+        "log": ".cache/app-backlog/pr260-review/hash-navigation-node.log",
+        "scope": "Ten selected suites: integrated/backlog, launcher/local export/runner/recovery/recipient/Drive/OpenPGP v6/sound; includes exact readiness-script negative controls."
       },
-      "newAppCoreContracts": {
+      "integratedCoreContracts": {
         "status": "passed",
-        "tests": 21,
-        "includedInSelectedNodeRegression": true
+        "tests": 16,
+        "includedInSelectedNodeRegression": true,
+        "log": ".cache/app-backlog/haiku-node-png.log"
       },
-      "restoredAppsChromium": {
+      "restoredSuiteChromium": {
         "status": "passed",
-        "tests": 11,
+        "tests": 10,
         "failed": 0,
         "skipped": 0,
-        "log": ".cache/app-backlog/browser-validation-final.log"
+        "log": ".cache/app-backlog/haiku-browser-png-full.log"
+      },
+      "backlogChromium": {
+        "status": "passed",
+        "tests": 9,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/backlog-browser-png-full.log"
+      },
+      "reactArchiveAndPoetry": {
+        "status": "passed",
+        "tests": 9,
+        "failed": 0,
+        "log": ".cache/app-backlog/codebase-png-vitest.log"
+      },
+      "typeScript": {
+        "status": "passed",
+        "command": "npx tsc --noEmit --pretty false"
+      },
+      "webProductionBuild": {
+        "status": "passed",
+        "command": "npm run build:web",
+        "log": ".cache/app-backlog/integrated-web-build.log"
+      },
+      "independentBananoReference": {
+        "status": "passed",
+        "generatedDerivations": 6,
+        "publishedAddressFixtures": 2,
+        "command": "node tools/check-banano-reference.mjs --fetch"
+      },
+      "deterministicOutputs": {
+        "status": "passed",
+        "canonicalApps": 4,
+        "legacyAliases": 3,
+        "filesIncludingRootArchives": 52,
+        "bytesIncludingRootArchives": 6307188,
+        "sourceReceiptsUnchanged": true,
+        "freshnessAndTimezoneChecks": "passed"
+      },
+      "androidAssetStaging": {
+        "status": "passed",
+        "publicApps": 106,
+        "networkApps": 109,
+        "privateApps": 2,
+        "canonicalFilesByteComparedPerPublicNetworkProfile": 30,
+        "legacyAliasesPackaged": false,
+        "privateAllowlistChanged": false
+      },
+      "sourceAudit": {
+        "sources": 193,
+        "inventorySha256": "b815c0f7b6f22ddddb32caf2a4cea0d050fcb38e5e003575a64bf6f96dfc53cd"
+      },
+      "androidLocalSandbox": {
+        "sdkPresent": false,
+        "compiled": false,
+        "deviceExecuted": false,
+        "physicalDeviceExecuted": false,
+        "javaSyntaxOnly": "all three modified Java files parse; not Android compilation"
       },
       "soundAudioAndDownloadsChromium": {
         "status": "passed",
         "tests": 4,
         "failed": 0,
         "skipped": 0,
-        "log": ".cache/app-backlog/sound-browser-final.log"
+        "log": ".cache/app-backlog/sound-browser-integrated.log"
       },
-      "deterministicOutputs": {
-        "apps": 6,
-        "filesIncludingRootArchives": 48,
-        "bytesIncludingRootArchives": 1760744,
-        "sourceReceiptsUnchanged": true,
-        "freshnessAndTimezoneChecks": "passed"
-      },
-      "androidAssetStaging": {
+      "keyspace500VisualsChromium": {
         "status": "passed",
-        "publicApps": 108,
-        "networkApps": 111,
-        "privateApps": 2,
-        "restoredFilesComparedPerPublicNetworkProfile": 42,
-        "compiledApk": false,
-        "deviceExecuted": false
+        "tests": 8,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/keyspace-browser-integrated.log"
       },
-      "livePublicRootPreview": {
+      "workflowSyntax": {
         "status": "passed",
-        "port": 4230,
-        "searchableApps": 108,
-        "topologyNavigation": "passed",
-        "privatePathAndSymlinkBoundaries": "passed"
+        "meaning": "Both changed YAML workflows parse; three modified Java files parse. Syntax is not Android compilation."
       },
-      "workflowAndJavaSyntax": {
+      "crossLibraryNodeRegression": {
         "status": "passed",
-        "meaning": "YAML, shell/Python heredocs and Java syntax parsing only; not Android compilation or a remote CI run."
+        "tests": 72,
+        "failed": 0,
+        "skipped": 0,
+        "scope": "Armstrong-Madison, SGV and GodEye, including exact 106/109 catalog expectations",
+        "log": ".cache/app-backlog/cross-library-node-integrated.log"
       },
-      "temurinJdkProbe": {
+      "armstrongMadisonChromium": {
         "status": "passed",
-        "implementation": "Eclipse Temurin OpenJDK 21.0.12.1+1",
-        "officialReleaseDigestMatched": true,
-        "compiledTarget": "Java 17",
-        "executed": true,
-        "androidCompilationReached": false
+        "tests": 22,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/armstrong-browser-integrated.log"
+      },
+      "sgvAtlasGodEyeChromium": {
+        "status": "passed",
+        "tests": 8,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/sgv-browser-integrated.log"
+      },
+      "phaseDiagnostics": {
+        "status": "local-host-regressions-passed-not-native-execution",
+        "tests": 38,
+        "failed": 0,
+        "skipped": 0,
+        "command": "node --test tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-offline-launcher.test.mjs",
+        "log": ".cache/app-backlog/pr260-review/phase-diagnostics-tests.log",
+        "logSha256": "135fe19b965e5b1bc9169f8963cc76495ac7435fef605cf1030e37aa55b05431",
+        "scope": "Bounded phase log capture and priority, stale report cleanup, invalid offsets/symlinks, mocked timeout shell run, launcher and unchanged 21-case completion/permission/trusted-touch gates.",
+        "remoteRunOfDiagnosticPatch": false,
+        "phaseDeadlinesMinutes": [
+          3,
+          3,
+          3,
+          2,
+          2
+        ]
       }
     },
-    "toolchainFollowup": "docs/android-sdk-toolchain-followup.md"
+    "earlierIntegratedNativeAttempt": {
+      "head": "5c306733ba58a2ded44a13bc8b0442b3cc9de745",
+      "url": "https://github.com/shdwelf/Html5/actions/runs/46425508559",
+      "allThreeProfilesBuilt": true,
+      "publicNetworkInstrumentationCompiled": true,
+      "actualPassed": 19,
+      "failed": 2,
+      "skipped": 0,
+      "phaseExitCodes": [
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "acceptance": "FAILED: do not treat 19 passes as the required 21.",
+      "cause": "Both new integrated cases stopped in the navigation-readiness helper when the real suite added #tool=workbench. The encrypted Research/Banano round trips were not yet reached.",
+      "followup": "Helper removes only the fragment, preserving exact origin/path/query plus unique navigation nonce in native history, WebView URL and DOM readiness. Deadlines, all 21 cases and five zero-exit gates unchanged. Consult the corrected exact-head CI receipt."
+    },
+    "subsequentNativeTimeout": {
+      "head": "517a65783714e833084e60b96188b9c38f10171d",
+      "url": "https://github.com/shdwelf/Html5/actions/runs/46429611658",
+      "status": "historical-failure-not-acceptance",
+      "publicLocalFiles": {
+        "hostExit": 124,
+        "reportedXmlCases": 0,
+        "executedCasesKnown": false
+      },
+      "otherPhasesActualPassed": 13,
+      "phaseExitCodes": [
+        124,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rootCause": "not-established; bounded inspected annotations did not retain a conclusive public-phase cause; no host OOM diagnosis inferred"
+    },
+    "nativeResultsAtCommittedHead": {
+      "head": "42b4d7fe25be9d4d3bc7cb21af19f546a07d09f9",
+      "runId": 46464730640,
+      "jobId": 142057641922,
+      "url": "https://github.com/shdwelf/Html5/actions/runs/46464730640",
+      "status": "completed",
+      "conclusion": "success",
+      "runStartedAtAsReported": "2026-11-30T17:52:21Z",
+      "jobCompletedAtAsReported": "2026-11-30T18:07:57Z",
+      "dateNote": "Source API clocks are retained as reported, not backdated to the editorial referenceDate.",
+      "evidenceMethod": "GitHub run/jobs API plus Android-WebView-results check annotation; raw job-log download failed at the external log-storage host.",
+      "annotationApi": "https://api.github.com/repos/shdwelf/Html5/check-runs/142057641922/annotations",
+      "annotationMessageSha256": "5f7ca2c4ac4d68c21f27a42a1d1df6c3bf8d6218fe6c3c7e0db9096a0c325630",
+      "actualPassed": 21,
+      "failed": 0,
+      "skipped": 0,
+      "phaseExitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "resultAnnotation": {
+        "schema": 1,
+        "phases": [
+          {
+            "phase": "public-local-files",
+            "exit": 0,
+            "tests": 8,
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "firstFailure": null
+          },
+          {
+            "phase": "network-local-files",
+            "exit": 0,
+            "tests": 8,
+            "passed": 8,
+            "failed": 0,
+            "skipped": 0,
+            "firstFailure": null
+          },
+          {
+            "phase": "public-openpgp-recovery",
+            "exit": 0,
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "firstFailure": null
+          },
+          {
+            "phase": "public-audio-policy",
+            "exit": 0,
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "firstFailure": null
+          },
+          {
+            "phase": "public-headline-harry",
+            "exit": 0,
+            "tests": 1,
+            "passed": 1,
+            "failed": 0,
+            "skipped": 0,
+            "firstFailure": null
+          }
+        ]
+      },
+      "completionGateRevalidatedLocally": true,
+      "limits": "Committed head only; no acceptance of later uncommitted Dalton or diagnostic changes, physical devices, actual messenger/Webxdc host, recipient encryption/private uploads or other workflows.",
+      "earlierTimeoutRootCauseResolved": false
+    },
+    "documentWorkshopLocal": {
+      "status": "local-passed-exact-head-remote-gates-required",
+      "receipt": "artifacts/document-workshop/verification.json",
+      "nodeTests": 232,
+      "chromiumAndDeliveryGroups": 39,
+      "pythonTests": 17,
+      "bookletDigitalFaces": 4,
+      "physicalPrinterRun": false,
+      "catalogsUnchanged": "106 public / 109 network / 2 private; Forge is a separate candidate, not a registered restoration",
+      "nativeGate": "Old 42b4d7fe success does not certify this code. Subsequent exact-head CI is required; consult PR260."
+    }
   },
   "standingGates": [
     "Preserve original sources and provenance; deterministic archives are not device acceptance.",
@@ -201,5 +477,50 @@
     "Exact-recipient encryption, ciphertext-only private uploads and reduced private permissions remain mandatory.",
     "Real sound/download tests, all 500 genuine Keyspace states and the SoCal Subsurface survey provenance remain intact.",
     "Broader WAX/book/school/Keybase/SASIxp work remains open as previously scoped; do not re-close the original 31-task register."
-  ]
+  ],
+  "compatibilityAliases": [
+    {
+      "slug": "zen-wallet",
+      "canonicalSlug": "haiku-workbench",
+      "publicTarget": "haiku-workbench/index.html#tool=research",
+      "xdc": "complete portable copy of the same suite plus alias notice",
+      "countsAsUniqueApp": false
+    },
+    {
+      "slug": "bip39-haiku",
+      "canonicalSlug": "haiku-workbench",
+      "publicTarget": "haiku-workbench/index.html#tool=research",
+      "xdc": "complete portable copy of the same suite plus alias notice",
+      "countsAsUniqueApp": false
+    },
+    {
+      "slug": "haikuie",
+      "canonicalSlug": "haiku-workbench",
+      "publicTarget": "haiku-workbench/index.html#tool=research",
+      "xdc": "complete portable copy of the same suite plus alias notice",
+      "countsAsUniqueApp": false
+    }
+  ],
+  "research": {
+    "maintainedPrimitivesAndCmvp": "docs/research/creative-suite/crypto-module-review.md",
+    "fullPolicyInstallationReview": "Read complete OpenSSL/BoringCrypto sections 10/11 through pinned hash-recorded GitHub PDF copies; live NIST status and directly readable portions cross-checked. Full live-NIST PDF binary equality, vendor recipe-gap resolution, prescribed source-archive/build verification and installation remain unperformed.",
+    "legacyRecoveryCryptoJsSdkMigration": "not-completed; callsites explicitly listed in research document",
+    "noAppCmvpClaim": true,
+    "documentWorkshop": {
+      "report": "docs/document-workshop-research.md",
+      "selectedWikiDraft": "docs/github-wiki/Document-Workshop.md",
+      "copilotReminder": ".github/copilot-instructions.md",
+      "ebookStatus": "Bounded lossy local conversion in existing reader, actual standalone/XDC/JAR readback; not all-type universal conversion/DRM removal.",
+      "printingStatus": "Four original A4/Letter 8/16-page calibration sets and independent real PDF page-box check; no physical proof. Historical reference acquisition configured, not locally completed.",
+      "ramrodStatus": "Restricted canonical item not acquired/imported/decrypted; unrelated rrr.ZIP and existing web-wrapper distinguished. Integrity gate repaired and tested with synthetic bytes.",
+      "geeStatus": "CentOS Dockerfile unbuilt; no installed encrypted bootable QCOW2; retained USGS source bytes 2,809,013, actual Fusion import zero, built database unknown.",
+      "stillOpen": [
+        "Massey district-office/GHS-lab identification",
+        "Original LWA V-mail PDF recovery/rights",
+        "Address API and USGS art pipeline",
+        "Physical printing/native messenger and device acceptance",
+        "Remote GitHub Wiki initialization/publication"
+      ]
+    }
+  }
 }

@@ -30,7 +30,7 @@ remain unchanged.
 
 **[Six restored apps](../../docs/app-restoration-backlog.md):** Network Topology and NetScope inspect authorized imported observations and calculate exact IPv4/IPv6 subnets; they perform no LAN scanning. Cybervault is a credential-free local desktop demo with session-only notes, explicit plaintext-note export and capability gates instead of fabricated financial/network results. Zen Wallet, BIP-39 Haiku and Haikuie share a maintained memory-only mnemonic research engine and authenticated encrypted-file exchange; they are **not for funds**. Each also has a standalone root XDC. Original imports are preserved. The exact reviewed public identities live in `config/public-app-inventory.json`, which is also a Gradle asset-task input.
 
-- The current builder discovers **108** HTML entrypoints, including the supplied
+- The current builder discovers **106** HTML entrypoints, including the supplied
   Armstrong–Madison workbench and its source-checked offline dossier. The staging
   command reports measured file counts and uncompressed bytes for the current
   tree rather than relying on a stale size estimate. It excludes data-only
@@ -162,14 +162,14 @@ cd apps/html5-offline-launcher
 On Windows, use `gradlew.bat` instead of `./gradlew`. The first wrapper run
 fetches the pinned Gradle 8.7 distribution and validates its SHA-256 before use.
 
-The **public** profile packages all 108 approved local HTML entrypoints. The
+The **public** profile packages all 106 approved local HTML entrypoints. The
 **private Android** profile is a separate, reduced build with a fixed two-app
 allowlist (Helios Observatory and Prime Viewer), a distinct application ID, and
 no audio permissions. This Android allowlist is separate from the four-app
 private browser bundle. Both profiles omit network permission.
 
-The **network Android** profile keeps the same 108 public apps and adds
-RadarScope, News Globe and God’s Eye View (111 catalog entries total), with a distinct
+The **network Android** profile keeps the same 106 public apps and adds
+RadarScope, News Globe and God’s Eye View (109 catalog entries total), with a distinct
 application ID and the only `INTERNET` permission. Build/install this APK only
 when the user wants live network access; its network warning must be accepted
 at startup. Public and private flavor behavior remains offline. All APKs are
@@ -227,7 +227,7 @@ it; the captured host snapshot had ample available memory and no matching OOM
 kernel evidence. A related external renderer-crash report [1](https://github.com/expo/eas-cli/issues/4928)
 is a discovery clue, not proof of our exact native crash or universal hardware
 compatibility. The renderer change passed the original 14-case, zero-skip gate
-in PR239. The subsequent 19-case gate added password-message binary-file selection/decryption/save. The current **21-case** gate retains those 19 and adds one complete six-app restoration case per public/network profile: exact IPv6 math, native topology JSON/SVG saves, encrypted save/real-touch file re-import for all three mnemonic tools, and the credential-free Cybervault capability gate. Acceptance requires a green **current-head** 21-case CI result for this follow-up, not a historical run or the mere presence of a test definition. No preceding test, deadline or graphics-success assertion is removed or weakened.
+in PR239. The subsequent 19-case gate added password-message binary-file selection/decryption/save. The current **21-case** gate retains those 19 and adds one complete restoration case per public/network profile: exact IPv6 math, native topology JSON/SVG saves, and authenticated research/Banano save + real-touch file re-import in **both the canonical original tabbed suite and its nested Cybervault copy**. The three former wallet brands are compatibility aliases, not three distinct app origins. Cybervault boots into the live suite; unavailable finance remains honestly gated. Acceptance requires a green **current-head** 21-case CI result for this follow-up, not a historical run or the mere presence of a test definition. No preceding test, deadline or graphics-success assertion is removed or weakened.
 
 The three additional recovery cases exercise protected v4 legacy-25519 and
 v6 Ed25519/X25519 exact two-candidate checks, full-fingerprint refusal, explicit
@@ -251,7 +251,7 @@ sidecar. Before either artifact is uploaded, CI verifies the sidecar against the
 APK bytes and enforces a **100,000,000-byte per-APK limit** for Dropbox-sized
 handoffs. This is a conservative source-file gate, not a claim about the size of
 a service-generated archive. Separate artifacts avoid combining both profiles
-in one 120 MB handoff. The network package retains all 108 approved public apps
+in one 120 MB handoff. The network package retains all 106 approved public apps
 plus RadarScope, News Globe and God’s Eye View. The private APK is never published as plaintext.
 A recipient dispatch disables **all plaintext APK uploads** and encrypts each of
 the three profiles separately. To back up **all three profiles**, manually

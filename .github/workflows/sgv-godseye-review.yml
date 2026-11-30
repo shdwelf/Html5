@@ -20,6 +20,12 @@ on:
       - 'public/network-apps/**'
       - 'scripts/build-*sgv*'
       - 'scripts/build-azusa-canyon.mjs'
+      - 'scripts/build-dalton-canyon.mjs'
+      - 'scripts/lib/dalton-terrain.mjs'
+      - 'apps/dalton-canyon/**'
+      - 'tools/*dalton*'
+      - 'tests/*dalton*'
+      - 'docs/dalton-canyon-terrain.md'
       - 'scripts/build-godseye-network.mjs'
       - 'scripts/build-html5*'
       - 'scripts/build-vincennes-xdc.mjs'
@@ -30,6 +36,10 @@ on:
       - 'tests/wikiinajar*.mjs'
       - 'tests/html5-offline-launcher.test.mjs'
       - 'tests/lib-browser.mjs'
+      - 'tests/lib-ebook-ui.mjs'
+      - 'tests/ebook-converter*'
+      - 'tests/fixtures-ebook.mjs'
+      - 'scripts/build-ebook-converter.mjs'
       - 'sw.js'
       - 'apps/html5-offline-launcher/**'
       - 'tools/godseye*'
@@ -43,6 +53,22 @@ on:
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:
+    inputs:
+      acquire_dalton_dem:
+        description: 'Explicitly acquire a bounded USGS DEM and official City trail geometry (not the offline review)'
+        type: boolean
+        required: false
+        default: false
+      publish_dalton_dem:
+        description: 'Commit the small validated evidence files to this session branch only (explicit acquisition required)'
+        type: boolean
+        required: false
+        default: false
+      reuse_dalton_run:
+        description: 'Optional successful same-branch acquisition run ID; verify and preserve its artifact instead of requesting new data'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -52,7 +78,67 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  acquire-dalton-dem:
+    if: github.event_name == 'workflow_dispatch' && inputs.acquire_dalton_dem == true
+    permissions:
+      contents: write
+      actions: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install pinned acquisition-only raster readers
+        run: python -m pip install --disable-pip-version-check -r tools/requirements-dalton.txt
+      - name: Check URL, size and geometry rejection rules without network
+        run: python -m unittest discover -s tests -p test_acquire_dalton.py -v
+      - name: Acquire and verify actual official elevation and trail data
+        if: inputs.reuse_dalton_run == ''
+        run: python tools/acquire-dalton-dem.py --output .cache/dalton-acquired
+      - name: Restore an already successful same-branch acquisition when requested
+        if: inputs.reuse_dalton_run != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ inputs.reuse_dalton_run }}
+        run: |
+          set -euo pipefail
+          [[ "$SOURCE_RUN" =~ ^[0-9]{8,14}$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .head_branch)" = "$GITHUB_REF_NAME"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN" --jq .conclusion)" = 'success'
+          artifact="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN/artifacts" --jq '.artifacts[] | select(.name | startswith("dalton-usgs-dem-")) | .name')"
+          [[ "$artifact" =~ ^dalton-usgs-dem-[a-f0-9]{40}$ ]]
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir .cache/dalton-acquired
+      - name: Independently verify saved GeoTIFF and exact mesh samples before preservation
+        run: python tools/verify-dalton-dem.py .cache/dalton-acquired
+      - name: Preserve the exact bounded DEM and provenance
+        uses: actions/upload-artifact@v4
+        with:
+          name: dalton-usgs-dem-${{ github.sha }}
+          path: .cache/dalton-acquired/
+          retention-days: 90
+          if-no-files-found: error
+      - name: Preserve bounded evidence on the same session branch when explicitly requested
+        if: inputs.publish_dalton_dem == true
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'arena/74f27a74-html5'
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test ! -e assets/sgv/dalton-dem/acquisition-manifest.json
+          test "$(du -sb .cache/dalton-acquired | cut -f1)" -lt 20000000
+          mkdir -p assets/sgv/dalton-dem
+          cp .cache/dalton-acquired/* assets/sgv/dalton-dem/
+          printf '{"runId":"%s","headSha":"%s","delivery":"Same-branch Git evidence; original acquisition artifact also retained"}\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > assets/sgv/dalton-dem/github-acquisition.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/sgv/dalton-dem
+          git commit -m 'Preserve validated USGS Dalton DEM and official trail source data'
+          git push origin "$GITHUB_REF_NAME"
   offline-review:
+    if: github.event_name != 'workflow_dispatch' || inputs.acquire_dalton_dem != true
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -66,6 +152,15 @@ jobs:
           java-version: '17'
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify retained real USGS evidence offline, without another acquisition
+        run: |
+          python -m pip install --disable-pip-version-check -r tools/requirements-dalton.txt
+          python -m unittest discover -s tests -p 'test_*dalton.py' -v
+          python tools/verify-dalton-dem.py assets/sgv/dalton-dem
+          node scripts/build-dalton-canyon.mjs --check
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=moderate
       - name: Check generated GodEye assets and network catalog
@@ -76,9 +171,11 @@ jobs:
       - name: Check TypeScript integration
         run: npx --no-install tsc --noEmit --pretty false
       - name: Run scoped offline regressions
-        run: node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
+        run: node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
       - name: Check the existing catalog consumer in Chromium
         run: node tests/armstrong-madison-browser.mjs
+      - name: Check actual local USGS terrain in Chromium (all external requests denied)
+        run: node tests/dalton-terrain-browser.mjs
       - name: Check real Chromium with synthetic providers only
         run: node tests/sgv-atlas-browser.mjs
       - name: Check the extracted classic XDC in Chromium

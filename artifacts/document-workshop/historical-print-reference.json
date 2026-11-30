@@ -1,0 +1,55 @@
+{
+  "schema": "document-workshop-remote-reference/1",
+  "scope": "A completed remote Actions download/parser/render result at the identified earlier PR head; not local PDF acquisition, physical printing, a worldwide rights ruling or later-head CI certification.",
+  "workflow": {
+    "run": 46503425235,
+    "headSha": "71755fdbbfcba812ef96c730fcfb269738e2cc31",
+    "checkoutMergeSha": "688eac510a3806b3fe0643c28c6f270ebef6c1a3",
+    "job": 142147215476,
+    "jobName": "print-reference",
+    "conclusion": "success",
+    "url": "https://github.com/shdwelf/Html5/actions/runs/46503425235/job/142147215476"
+  },
+  "download": {
+    "schema": "printing-reference/1",
+    "title": "Hints on imposition",
+    "creator": "Tom Burton Williams",
+    "publicationYear": 1895,
+    "source": "https://archive.org/download/hintsonimpositio00will/hintsonimpositio00will.pdf",
+    "metadata": "https://archive.org/metadata/hintsonimpositio00will",
+    "file": "hintsonimpositio00will.pdf",
+    "bytes": 3988335,
+    "sha1": "fda3e089a8b3200fcea4ae13f6e10fb106f4d498",
+    "sha256": "28d14ed6bee809940b2f09a45a9c36c2ebfc5e3c686b13f4df1377de74e17dd0",
+    "rightsAssessment": "Historical 1895 work; verify applicable local law. Archive availability is not a new worldwide license.",
+    "scope": "Downloaded historical guide with book-form diagrams, not a modern printer-driver template or tested duplex preset."
+  },
+  "inspection": {
+    "parser": "pypdf 5.9.0",
+    "pages": 104,
+    "firstPageBox": [
+      0.0,
+      0.0,
+      245.0,
+      415.0
+    ],
+    "scope": "Parsing/rendering is not a physical printing or worldwide rights determination."
+  },
+  "render": {
+    "tool": "Poppler pdftoppm",
+    "page": 17,
+    "format": "PNG",
+    "scaleToMaxPixels": 1200,
+    "stepConclusion": "success",
+    "visualReviewPerformed": false
+  },
+  "artifact": {
+    "id": 15417109744,
+    "name": "historical-imposition-reference-688eac510a3806b3fe0643c28c6f270ebef6c1a3",
+    "compressedBytes": 4197054,
+    "archiveSha256": "4f74a0ccdd5715d42d0c499da5a82e4a2aea7bd87657f022cac3f23d8ebcd2cd",
+    "url": "https://github.com/shdwelf/Html5/actions/runs/46503425235/artifacts/15417109744",
+    "retentionDays": 90,
+    "note": "PDF, receipt, inspection and PNG retained by Actions; artifact may expire. No binary duplicated in Git/JAR."
+  }
+}

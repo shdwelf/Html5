@@ -1,4 +1,6 @@
 import { checkedPageIndex, MAX_FILE_BYTES } from "./reader-core.js";
+import { initEbookDesk } from './ebook/desk.js';
+let ebookDesk = null;
 
 const $ = (id) => document.getElementById(id);
 let worker = null, generation = 0, requestId = 0, watchdog = null;
@@ -77,6 +79,7 @@ function acceptMessage({ data }) {
   } catch { fail("This browser could not display the decoded page."); }
 }
 async function openFile(file) {
+  ebookDesk?.cancel();
   reset();
   if (!file) { status("No file selected."); return; }
   if (!file.size || file.size > MAX_FILE_BYTES) { status("Choose a nonempty DjVu file no larger than 64 MiB.", "error"); return; }
@@ -98,7 +101,7 @@ async function openFile(file) {
 }
 
 $("fileInput").addEventListener("change", (event) => openFile(event.target.files[0]));
-$("clearButton").addEventListener("click", () => { reset(); status("Document closed; local decoder terminated."); });
+$("clearButton").addEventListener("click", () => { ebookDesk?.clear(); reset(); status("Document closed; local decoder terminated."); });
 $("previousButton").addEventListener("click", () => render(pageIndex - 1));
 $("nextButton").addEventListener("click", () => render(pageIndex + 1));
 $("pageForm").addEventListener("submit", (event) => { event.preventDefault(); render(Number($("pageNumber").value) - 1); });
@@ -142,5 +145,6 @@ dropZone.addEventListener("drop", (event) => {
 });
 // Prevent the browser replacing the library with a dropped document outside the target.
 for (const type of ["dragover", "drop"]) document.addEventListener(type, (event) => event.preventDefault());
-window.addEventListener("pagehide", reset);
+ebookDesk = initEbookDesk({openFile, closeDocument:reset});
+window.addEventListener("pagehide", () => { ebookDesk?.clear(); reset(); });
 controls();

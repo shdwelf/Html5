@@ -146,7 +146,10 @@ test("v6 Android save fixtures stay explicitly allowlisted and real gestures req
   assert.match(gestures, /instrumentation\.sendPointerSync\(down\)/);
   assert.match(smoke, /appendQueryParameter\("__androidSmokeNavigation"/);
   assert.match(smoke, /web\.copyBackForwardList\(\)\.getCurrentItem\(\)/);
-  assert.match(smoke, /requested\.equals\(current\.getUrl\(\)\)/);
+  assert.match(smoke, /requested\.equals\(documentUrlWithoutFragment\(current\.getUrl\(\)\)\)/);
+  assert.match(smoke, /requested\.equals\(documentUrlWithoutFragment\(web\.getUrl\(\)\)\)/);
+  assert.match(smoke, /Uri\.parse\(value\)\.buildUpon\(\)\.fragment\(null\)\.build\(\)\.toString\(\)/);
+  assert.doesNotMatch(smoke, /clearQuery\(|\.query\(null\)/);
   assert.match(smoke, /web\.getProgress\(\) == 100/);
   assert.ok(smoke.indexOf("requested packaged document must finish native navigation") < smoke.indexOf("complete|\" + requested"));
   assert.match(gestures, /web\.requestFocus\(\); viewFocused\[0\] = web\.hasFocus\(\)/);
@@ -155,6 +158,10 @@ test("v6 Android save fixtures stay explicitly allowlisted and real gestures req
   assert.match(gestures, /postVisualStateCallback/);
   assert.match(gestures, /web\.postOnAnimation\(\(\) -> web\.postOnAnimation\(drawn::countDown\)\)/);
   assert.match(gestures, /document\.elementFromPoint\(x,y\)/);
+  assert.match(gestures, /e\.scrollIntoView\(\{behavior:'instant',block:'center',inline:'center'\}\)/);
+  assert.doesNotMatch(gestures, /frame\.scrollIntoView\(/, 'do not undo target scrolling by re-centering a taller ancestor iframe');
+  assert.match(gestures, /hit=frame\.ownerDocument\.elementFromPoint\(x,y\);valid=valid&&hit===frame/);
+  assert.match(gestures, /framed control must be nonempty, enabled and hit-testable through every ancestor/);
   assert.match(gestures, /gesture must hit the enabled HTML control/);
   assert.match(gestures, /MotionEvent\.obtain\(now, SystemClock\.uptimeMillis\(\), MotionEvent\.ACTION_UP/);
   assert.doesNotMatch(gestures, /MotionEvent\.obtain\(now, now \+ 80/);
@@ -164,6 +171,31 @@ test("v6 Android save fixtures stay explicitly allowlisted and real gestures req
   assert.doesNotMatch(smoke, /@Ignore|Assume\.|assumeTrue/);
   assert.match(smoke, /Remembered PUBLIC certificates restored after revalidation/);
   assert.match(smoke, /v6PublicSubsetExportsSaveTwoPublicFilesAndRememberOnlyTheValidatedSubset/);
+});
+
+test("Android readiness tolerates hash tabs but still binds the exact document, query nonce and adapter", () => {
+  const smoke = readFileSync(new URL("../apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/LocalFileExportSmokeTest.java", import.meta.url), "utf8");
+  const literal = smoke.match(/private static final String DOCUMENT_READY = ("[^\n]+");/u)?.[1];
+  assert.ok(literal, "execute the exact JavaScript used by native readiness, not an independent substitute");
+  const expression = JSON.parse(literal);
+  const ready = new Function("URL", "location", "document", "Html5LocalFiles", `return ${expression};`);
+  const requested = "https://app-haiku-workbench.invalid/index.html?__androidSmokeNavigation=unique-test-nonce";
+  const expected = `complete|${requested}|object`;
+  for (const fragment of ["", "#tool=workbench", "#tool=banano", "#query=%23kept"]) {
+    assert.equal(ready(URL, { href: requested + fragment }, { readyState: "complete" }, {}), expected);
+  }
+  for (const href of [
+    requested.replace("haiku-workbench", "cybervault"),
+    requested.replace("https:", "http:"),
+    requested.replace("/index.html", "/other.html"),
+    requested.replace("unique-test-nonce", "old-test-nonce"),
+    requested.replace("?__androidSmokeNavigation=unique-test-nonce", ""),
+    requested + "&unrequested=1#tool=workbench",
+    requested + "%23not-a-fragment",
+  ]) assert.notEqual(ready(URL, { href }, { readyState: "complete" }, {}), expected, `must not accept ${href}`);
+  assert.notEqual(ready(URL, { href: requested }, { readyState: "loading" }, {}), expected);
+  assert.notEqual(ready(URL, { href: requested }, { readyState: "complete" }, undefined), expected);
+  assert.match(smoke, /await\(web, DOCUMENT_READY, "complete\|" \+ requested \+ "\|object"\)/);
 });
 
 test("Android message round-trip cleanup preserves primary failures and never swallows a cleanup-only failure", () => {

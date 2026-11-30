@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "source": "bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z.html",
+  "sourceSha256": "e410f0b57bf53c8bbde711f99d3a899eefd046a98b63eff47791d93c3e7e5b08",
+  "identity": "One integrated original suite, not separate per-tab apps",
+  "originalTabs": [
+    "workbench",
+    "zen",
+    "enso",
+    "studio",
+    "life",
+    "monopoly",
+    "solvers",
+    "poetry",
+    "magnets",
+    "pim",
+    "files",
+    "quine"
+  ],
+  "addedTabs": [
+    "research",
+    "banano"
+  ],
+  "repairs": [
+    "Existing strict Poetry validator/generator fix",
+    "Bounded public-art forge (10000 total attempts per batch, yields between assets); no wallet entropy claim",
+    "No implicit propagation of workbench mnemonics into art; separate public art seeds",
+    "Working cross-tab card/poem saves; bounded prevalidated VFS imports and small text-file edits",
+    "Bounded CPU-backed PNG export preserves SVG aspect ratio and reports encoding failures",
+    "Browser preview does not simulate Webxdc APIs; explicit sharing consent",
+    "No external fonts/analytics or connections; same-origin nested Android exports retain existing native receipt checks"
+  ],
+  "newAdapterDependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0",
+    "composition": "Custom Banano Ed25519-Blake2b derivation; not within an asserted independent audit or CMVP boundary"
+  },
+  "outputs": {
+    "index.html": {
+      "bytes": 1300815,
+      "sha256": "a5a33560feeff6a22713cfc7e38c9e1d8278f02e0bfe166ec120834de83fc167"
+    },
+    "research/index.html": {
+      "bytes": 39379,
+      "sha256": "17c6ce39f78d2bb09c8927dd0873f24494831c6dbc03a3dd808a53030daade0a"
+    },
+    "webxdc.js": {
+      "bytes": 91,
+      "sha256": "e811d316ec8e369b32a3412afbec0cea74df267ededb990735611de52aa06ca6"
+    },
+    "manifest.toml": {
+      "bytes": 260,
+      "sha256": "5a6349a00cc4f19b1e477eefedaa9f14f8425df91702a15979382cd107156abb"
+    },
+    "README.md": {
+      "bytes": 6777,
+      "sha256": "a430e9872ba50089d52728ca4acc8501689ee27defd15460b91ce89efd7441d2"
+    }
+  }
+}

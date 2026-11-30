@@ -1,0 +1,188 @@
+name: Document workshop review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/document-workshop-review.yml'
+      - 'apps/postcard-forge/**'
+      - 'apps/network-topology/**'
+      - 'public/apps/djvu-reader/**'
+      - 'public/apps/cyberchef/**'
+      - 'scripts/build-ebook-converter.mjs'
+      - 'scripts/build-postcard-forge.mjs'
+      - 'scripts/build-book-templates.mjs'
+      - 'tests/ebook-converter*'
+      - 'tests/book-printing.test.mjs'
+      - 'tests/cyberchef-document-workshop.test.mjs'
+      - 'tests/fixtures-ebook.mjs'
+      - 'tests/lib-ebook-ui.mjs'
+      - 'tests/postcard-forge*'
+      - 'tests/test_document_workshop.py'
+      - 'tools/document-workshop/**'
+      - 'tools/earthenterprise/**'
+      - 'tools/usgs-storage-inventory.mjs'
+      - 'casefiles*'
+      - 'js/casefiles*'
+      - 'js/krome-catalog.js'
+      - 'tests/casefiles*'
+      - 'tools/build_casefiles.mjs'
+      - 'scripts/build-casefiles-xdc.mjs'
+      - 'tools/pack_xdc.sh'
+  workflow_dispatch:
+    inputs:
+      fetch_print_reference:
+        description: 'Download fixed 1895 Archive.org imposition guide (no software/driver downloads)'
+        type: boolean
+        default: false
+      ghidra_control:
+        description: 'Run pinned Ghidra + Temurin 21 on original synthetic DOS control only; NOT Ramrod'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  offline-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check canonical/generated alignment and passive inspection gates
+        run: |
+          node scripts/build-book-templates.mjs --check
+          node scripts/build-postcard-forge.mjs --check
+          node scripts/build-ebook-converter.mjs --check
+          node scripts/build-backlog-apps.mjs --check
+          python -m unittest discover -s tests -p test_document_workshop.py -v
+          bash -n tools/document-workshop/run-ghidra.sh
+          npm run check:casefiles
+          node --test tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs
+      - name: Check local document conversion and postcard exports
+        run: |
+          node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
+          node tests/ebook-converter-browser.mjs
+          node tests/postcard-forge-browser.mjs
+          node tests/casefiles-recovery-browser.mjs
+  print-reference:
+    # Fixed 1895 reference requested for this PR, never a driver/demo download.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.fetch_print_reference)
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch one bounded hash-pinned historical printing guide
+        run: |
+          set -euo pipefail
+          python tools/document-workshop/fetch-print-reference.py 2>&1 | tee "$RUNNER_TEMP/print-fetch.log"
+      - name: Install explicit independent PDF readers
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check pypdf==5.9.0
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends poppler-utils
+          command -v pdftoppm
+      - name: Independently inspect pages and render a diagram proof
+        run: |
+          set -euo pipefail
+          python - <<'PY' 2>&1 | tee "$RUNNER_TEMP/print-inspect.log"
+          import json
+          from pathlib import Path
+          from pypdf import PdfReader
+          folder=Path('.cache/document-workshop/print-reference')
+          reader=PdfReader(folder/'hintsonimpositio00will.pdf')
+          assert not reader.is_encrypted and 90 <= len(reader.pages) <= 120
+          info={'parser':'pypdf 5.9.0','pages':len(reader.pages),'firstPageBox':[float(x) for x in reader.pages[0].mediabox], 'scope':'Parsing/rendering is not a physical printing or worldwide rights determination.'}
+          (folder/'inspection.json').write_text(json.dumps(info,indent=2)+'\n')
+          print('::notice title=Historical printing reference::'+json.dumps(info))
+          PY
+          pdftoppm -f 17 -l 17 -scale-to 1200 -singlefile -png .cache/document-workshop/print-reference/hintsonimpositio00will.pdf .cache/document-workshop/print-reference/diagram-page-17
+      - name: Retain bounded public-reference diagnostics
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          folder=Path('.cache/document-workshop/print-reference')
+          for name in ['receipt.json','inspection.json']:
+              p=folder/name
+              if p.is_file(): print('::notice title=Print reference '+name+'::'+json.dumps(json.loads(p.read_text())))
+          for name in ['print-fetch.log','print-inspect.log']:
+              p=Path(os.environ['RUNNER_TEMP'])/name
+              if p.is_file():
+                  text=p.read_text(errors='replace')[-6000:]
+                  text=text.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+                  print('::notice title=Public reference diagnostic '+name+'::'+text)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-imposition-reference-${{ github.sha }}
+          path: .cache/document-workshop/print-reference/
+          retention-days: 90
+          if-no-files-found: error
+  ghidra-control:
+    # Original synthetic MZ control only, never an acquired game executable.
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.ghidra_control)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GHIDRA_VERSION: '12.1.4'
+      GHIDRA_DATE: '20260921'
+      GHIDRA_SHA256: 'ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install official integrity-pinned Ghidra
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/ghidra.zip"
+          curl -fL --retry 3 --connect-timeout 30 "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_${GHIDRA_VERSION}_build/ghidra_${GHIDRA_VERSION}_PUBLIC_${GHIDRA_DATE}.zip" -o "$archive"
+          echo "$GHIDRA_SHA256  $archive" | sha256sum --check --strict
+          unzip -q "$archive" -d "$RUNNER_TEMP"
+          echo "GHIDRA_HOME=$RUNNER_TEMP/ghidra_${GHIDRA_VERSION}_PUBLIC" >> "$GITHUB_ENV"
+      - name: Real native DOS loader and decompiler control (not game bytes)
+        run: |
+          set -euo pipefail
+          python3 tools/document-workshop/make-ghidra-control.py --output "$RUNNER_TEMP/control.exe"
+          bash tools/document-workshop/run-ghidra.sh --authorized-local-file "$RUNNER_TEMP/control.exe" 35ff0d98f100f951e95b5a4961426f1d7bec7e97504efa28198d6bbd74ae4fcb .cache/document-workshop/ghidra-control
+          rm "$RUNNER_TEMP/control.exe"
+      - name: Retain bounded synthetic-control diagnostics
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          folder=Path('.cache/document-workshop/ghidra-control')
+          for p in sorted(folder.glob('*.ghidra.json')):
+              data=json.loads(p.read_text())
+              summary={k:data.get(k) for k in ['program','sha256','ghidraVersion','language','executableFormat','instructions','functions','decompilations']}
+              print('::notice title=Synthetic Ghidra report::'+json.dumps(summary))
+          for name in ['java-version.txt','headless.log']:
+              p=folder/name
+              if p.is_file():
+                  text=p.read_text(errors='replace')[-12000:]
+                  text=text.replace('%','%25').replace('\r','%0D').replace('\n','%0A')
+                  print('::notice title=Synthetic Ghidra diagnostic '+name+'::'+text)
+          PY
+      - name: Preserve reports, never source binaries or project databases
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-ghidra-control-${{ github.sha }}
+          path: .cache/document-workshop/ghidra-control/
+          retention-days: 30
+          if-no-files-found: error

@@ -1,0 +1,16 @@
+{
+ "href": "https://elevation.nationalmap.gov/arcgis/rest/directories/elevation_output/3DEPElevation_ImageServer/_ags_5b01779b_6bb6_42b1_9f89_77b3e8905484.tif",
+ "width": 819,
+ "height": 635,
+ "extent": {
+  "xmin": 420690,
+  "ymin": 3778380,
+  "xmax": 445260,
+  "ymax": 3797430,
+  "spatialReference": {
+   "wkid": 32611,
+   "latestWkid": 32611
+  }
+ },
+ "scale": 0
+}

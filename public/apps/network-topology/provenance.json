@@ -2,28 +2,36 @@
   "schema": 1,
   "source": "apps/network-topology-scanner (1).html",
   "sourceSha256": "a4e4341d6dffa675ab5ab85ff5946f4ed526b60e00263e9301da1e919c6031ca",
-  "implementation": "Maintained replacement using shared local core; not an unchanged imported build",
+  "implementation": "Maintained local core; not an unchanged imported build",
   "limitations": "Local topology from imported JSON/Nmap evidence; schematic graph, port observations and real SVG/JSON exports. No LAN scanning or guessed devices.",
   "outputs": {
     "index.html": {
-      "bytes": 5487,
-      "sha256": "6c6208346eb70c17efe522479f794e1e25caf0bf7e786c9168e1b38e9b0eabc3"
+      "bytes": 8062,
+      "sha256": "f1827046d3304aedacf4bbdb85cd1188ed05d6e3ca53818873b676c86a1854ac"
     },
     "app.mjs": {
-      "bytes": 9100,
-      "sha256": "c412a5366bc8222194161ea64f41a7d81336955017a0c7c17fc593cab5d1c366"
+      "bytes": 9150,
+      "sha256": "20347b4f3d1a61378a6a7cc2329db3b54438068021b8d21b926e5a6ed6f6ce29"
     },
     "core.mjs": {
       "bytes": 10482,
       "sha256": "f2401857a7dd132238b1e6d1cf322376a663c1a79b6d1917b92ce601348a5321"
     },
+    "source-desk.mjs": {
+      "bytes": 3175,
+      "sha256": "21ac420a61bfbd426dbf6d22b6aa7ae72b10d17dbc8f211da2681f7eb8706b9e"
+    },
+    "news-evidence.mjs": {
+      "bytes": 7422,
+      "sha256": "10b8683f3c8a9ef14a8afccd9519be5fc83cba5e81928c6b71c88a5d37dcb115"
+    },
     "styles.css": {
-      "bytes": 5405,
-      "sha256": "3fe12ee86cfa1ab90a82db5b8420277f87ea8ec6a222717f00ea6a4f84b81c7b"
+      "bytes": 5715,
+      "sha256": "b8ffb65943f37fe70162e18beeb93e685fa61ea4077ba6c820bba22c08301c16"
     },
     "README.md": {
-      "bytes": 2926,
-      "sha256": "77278e75c6f56d9c1670faca9baa745452dccfea4a6af8bf0c9a5f1c60902e6d"
+      "bytes": 4016,
+      "sha256": "03b636defb3ff8a8717288b871be76040b4d31b7e3f9a11debfef397b74f4c5e"
     },
     "manifest.toml": {
       "bytes": 242,

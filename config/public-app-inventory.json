@@ -16,7 +16,6 @@
     "aura-sound-studio",
     "azusa-canyon",
     "bbs-viewer",
-    "bip39-haiku",
     "buffalo-subsurface",
     "california-subsurface",
     "cheyenne",
@@ -39,7 +38,7 @@
     "glendora-high-4dwm",
     "greeran-subsurface",
     "guam-subsurface",
-    "haikuie",
+    "haiku-workbench",
     "hawaii-subsurface",
     "headline-harry",
     "helios-observatory",
@@ -108,7 +107,23 @@
     "wikiinajar",
     "wisconsin-subsurface",
     "wyoming-subsurface",
-    "yubnub",
-    "zen-wallet"
+    "yubnub"
+  ],
+  "compatibilityAliases": [
+    {
+      "slug": "bip39-haiku",
+      "canonicalSlug": "haiku-workbench",
+      "disposition": "compatibility-alias-not-unique-app"
+    },
+    {
+      "slug": "haikuie",
+      "canonicalSlug": "haiku-workbench",
+      "disposition": "compatibility-alias-not-unique-app"
+    },
+    {
+      "slug": "zen-wallet",
+      "canonicalSlug": "haiku-workbench",
+      "disposition": "compatibility-alias-not-unique-app"
+    }
   ]
 }

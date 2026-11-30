@@ -31,7 +31,9 @@ were reproduced.
 
 DjVuLibre's GPL-2.0-or-later `c44` and `djvm` were used as **build tools only**;
 no DjVuLibre executable or native decoder is distributed in this app. The
-bundled runtime decoder is the separately licensed MIT djvu-rs build. Native
+bundled runtime decoder is the separately licensed MIT djvu-rs build.
+
+The new `ebook/` converter separately bundles **DjVu.js 0.5.4 under GPL-2.0-only** for real IW44 encoding, with `ebook/GPL-2.0.txt`, `djvu-corresponding-source.zip`, the exact source lock and esbuild recipe, plus the MIT fflate ZIP helper and its license. The reader's MIT decoder does not relicense this GPL converter. The converter's source files are GPL-2.0-only. See `ebook/README.md` for a reproducible build and the explicit raster/reflow limitations. Native
 encoder source revision and output SHA-256 are recorded in
 `assets/sgv/atlas-manifest.json` in the repository. DjVu pages are static; the
 animated screensaver is a separate HTML app.

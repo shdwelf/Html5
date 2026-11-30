@@ -2,20 +2,44 @@
   "schema": 1,
   "source": "apps/cybervault-1781736948866.html",
   "sourceSha256": "05abf152e2b856ddca71d01cfad13ef1a0df026e46db8030e09eec0163dbca99",
-  "implementation": "Preserved desktop with reviewed AST capability replacements and privacy/CSP repairs",
-  "limitations": "Restored desktop, BBS, notes, spreadsheet, games and screensavers. Demo-only entry; misleading financial/network widgets replaced by honest gates or maintained local tools.",
+  "implementation": "Original desktop with a complete bundled original Gen2 suite, guarded component repairs and privacy/CSP boundaries",
+  "limitations": "Working desktop opens the complete original Haiku Workbench, with art, fantasy cards, Fridge Magnets, Files, Cryptomonopoly and Banano Lab bundled offline. Notes and spreadsheet remain; unavailable external services are explicitly gated.",
   "outputs": {
     "index.html": {
-      "bytes": 1129528,
-      "sha256": "fafa14fac649c6755ba13cd6ad84250bc4158780834945cdea017cf557e64546"
+      "bytes": 1106479,
+      "sha256": "61071c7186044053dc45ee506609ecab8c0c48fd2f1963a559d6addafdd05169"
     },
     "README.md": {
-      "bytes": 1956,
-      "sha256": "4608a2e8923751ce41f416d81d0abae24202fb9f5bd2bea714d20156bd10546c"
+      "bytes": 3036,
+      "sha256": "9d42e97082fd9f63fc411fbc8dcab370822f3101b1131c6a494019a0a243b622"
+    },
+    "workbench/index.html": {
+      "bytes": 1300815,
+      "sha256": "a5a33560feeff6a22713cfc7e38c9e1d8278f02e0bfe166ec120834de83fc167"
+    },
+    "workbench/research/index.html": {
+      "bytes": 39379,
+      "sha256": "17c6ce39f78d2bb09c8927dd0873f24494831c6dbc03a3dd808a53030daade0a"
+    },
+    "workbench/webxdc.js": {
+      "bytes": 91,
+      "sha256": "e811d316ec8e369b32a3412afbec0cea74df267ededb990735611de52aa06ca6"
+    },
+    "workbench/manifest.toml": {
+      "bytes": 260,
+      "sha256": "5a6349a00cc4f19b1e477eefedaa9f14f8425df91702a15979382cd107156abb"
+    },
+    "workbench/README.md": {
+      "bytes": 6777,
+      "sha256": "a430e9872ba50089d52728ca4acc8501689ee27defd15460b91ce89efd7441d2"
+    },
+    "workbench/provenance.json": {
+      "bytes": 2063,
+      "sha256": "907c15c7350fbf39cda7e9a59be0b465d50b6ea1a031ba5d075a4182dd52834d"
     },
     "manifest.toml": {
-      "bytes": 280,
-      "sha256": "17ada3ac3db6842cf434a5f155155495bbb75099fb47c9f429c2662826eba2c0"
+      "bytes": 345,
+      "sha256": "96cd2d9cc1db8d81a94c64b21fdcfe8a8c93d9b44f1fca4fe855cf1729c718f9"
     }
   }
 }

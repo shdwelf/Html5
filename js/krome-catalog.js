@@ -389,13 +389,14 @@ export const RAMROD = {
     sha1: "40154b55114302155ea19ffeb63102e7959ed98f",
     crc32: "af02c1c1",
     filecount: 16,
-    access: "stream_only — plays in the archive's emulator, direct download is refused",
+    access: "access-restricted / stream_only — direct request may be refused; no bypass",
     url: "https://archive.org/details/msdos_Rodger_Ramrod_1996",
+    fetchUrl: "https://archive.org/download/msdos_Rodger_Ramrod_1996/Rodger_Ramrod_1996.zip",
   },
 
-  /** The eXoDOS repack is byte-identical to the shareware zip (same MD5), and
-   *  its parent item is a public torrent — this is the copy the browser can
-   *  actually fetch. */
+  /** Historical eXoDOS metadata lead only. Equal listed hashes do not establish
+   *  current access, local byte equality or redistribution permission. This is
+   *  not used as a fallback around the canonical item's restrictions. */
   exodos: {
     item: "exov5_2",
     path: "eXo/eXoDOS/Rodger Ramrod (1996).zip",
@@ -404,7 +405,7 @@ export const RAMROD = {
     md5: "d09be88736b388ea4dbb0887db8adfec",
     sha1: "40154b55114302155ea19ffeb63102e7959ed98f",
     crc32: "af02c1c1",
-    note: "byte-identical to the stream-only shareware zip (same MD5/SHA-1/CRC-32)",
+    note: "equal metadata MD5/SHA-1/CRC-32; not a fresh local-byte comparison or access/rights determination",
   },
 
   full: {
@@ -433,9 +434,10 @@ export const RAMROD = {
   whyItMatters:
     "A four-step batch chain — RRR.BAT → STKRUN.EXE → MAIN.EXE — wrapping a DOS4GW " +
     "protected-mode game built by three brothers in St Charles, Illinois. The " +
-    "shareware zip is the same artifact the 2016 4chan thread dug up, the same bytes " +
-    "eXoDOS repacked; the archive.org metadata API lets us pin all of it to MD5, " +
-    "SHA-1 and CRC-32 before a single instruction is disassembled.",
+    "shareware and eXoDOS records list matching MD5, SHA-1 and CRC-32, an identity " +
+    "lead rather than a new byte comparison. The canonical item is restricted. " +
+    "No Ramrod bytes were acquired/imported here; no encryption or decryption " +
+    "was established. Railroad Runner's unrelated rrr.ZIP is not this game.",
 };
 
 /* ------------------------------------------------------------------ riddle */

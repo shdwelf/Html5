@@ -1,5 +1,7 @@
 # CASEFILES — kr0me corp & Rodger Ramrod under Ghidra-WASM
 
+> **2026-11-17 follow-up:** this is an older implementation record, not a fresh target-analysis receipt. [Current research and native Ghidra route](document-workshop-research.md) distinguish the restricted Ramrod item from unrelated **Railroad Runner** `rrr.ZIP`. The current Archive metadata marks Ramrod `access-restricted-item:true` / `stream_only`; no game executable was acquired, imported or decrypted in the follow-up. Earlier eXoDOS hash equality is metadata equality, not a new local comparison. An uploader public-domain mark does not establish rights or permission to bypass restrictions. DOS4GW, packing, entropy and ZIP flags must not be conflated with proved encryption. The new headless control is an original synthetic MZ, **not Ramrod**.
+
 *Built 2026-09-13 · page: `casefiles.html` · controller: `js/casefiles.js` ·
 data: `js/krome-catalog.js` · headless proof: `tools/verify_casefiles.mjs`*
 
@@ -57,7 +59,7 @@ The design that survived contact with reality:
 | copy | item | size | md5 | sha1 | access |
 |---|---|---|---|---|---|
 | shareware ZIP | `msdos_Rodger_Ramrod_1996` | 8,433,873 B (16 files) | `d09be88736b388ea4dbb0887db8adfec` | `40154b55114302155ea19ffeb63102e7959ed98f` | **stream_only** |
-| eXoDOS repack | `exov5_2` → `eXo/eXoDOS/Rodger Ramrod (1996).zip` | 8,433,873 B | **same md5** — byte-identical | same | public torrent item; this is the copy the page fetches |
+| eXoDOS repack | `exov5_2` → `eXo/eXoDOS/Rodger Ramrod (1996).zip` | 8,433,873 B | **same metadata md5** — no fresh local byte comparison | same | public torrent item; this is the copy the page fetches |
 | full game RAR | `cdfwps` ("Nonaz.com and Barneghetto Piratesoft", 1996) | 78,051,394 B (34 files) | `37c882b3e8b740c2ca5e6466dca947fc` | `aa7393ee651214879e1fcc3710772a6c285f8ea9` | public, `publicdomain/mark/1.0` — RAR, so no in-browser unpack here |
 
 The eXoDOS zip unzips to the `rodger/` package already documented in

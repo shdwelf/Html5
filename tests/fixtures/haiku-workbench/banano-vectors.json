@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "warning": "Public synthetic protocol fixtures, never use for funds.",
+  "upstream": {
+    "repository": "https://github.com/BananoCoin/bananojs",
+    "commit": "2a41620da92c2c4e80e206a593f62e06dfac5bef",
+    "publishedFixture": "test/unit/banano-test.json",
+    "publishedFixtureSha256": "05badc92251fe3b91030fdbc4136daebfe3783b1c1baba313c0debcf06cec412",
+    "referenceAlgorithm": "app/scripts/banano-util.js + libraries/tweetnacl/nacl.js + libraries/blake2b/blake2b.js (not noble)",
+    "generatedFixtures": true,
+    "note": "Published accountPublicKey/bananoAccount are an address encoding fixture; the separate privateKey field is NOT its paired private key."
+  },
+  "published": {
+    "publicKey": "5D1AA8A45F8736519D707FCB375976A7F9AF795091021D7E9C7548D6F45DD8D5",
+    "address": "ban_1qato4k7z3spc8gq1zyd8xeqfbzsoxwo36a45ozbrxcatut7up8ohyardu1z",
+    "seed0Address": "ban_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7"
+  },
+  "vectors": [
+    {
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "index": 0,
+      "privateKey": "9F0E444C69F77A49BD0BE89DB92C38FE713E0963165CCA12FAF5712D7657120F",
+      "publicKey": "C008B814A7D269A1FA3C6528B19201A24D797912DB9996FF02A1FF356E45552B",
+      "address": "ban_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7"
+    },
+    {
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "index": 1,
+      "privateKey": "B73B723BF7BD042B66AD3332718BA98DE7312F95ED3D05A130C9204552A7AFFF",
+      "publicKey": "E30D22B7935BCC25412FC07427391AB4C98A4AD68BAA733300D23D82C9D20AD3",
+      "address": "ban_3rrf6cus8pye6o1kzi5n6wwjof8bjb7ff4xcgesi3njxid6x64pms6onw1f9"
+    },
+    {
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "index": 256,
+      "privateKey": "4660991A1C34ECC32D1D7ACBE7F66ED866D01FED3C45A3BAEA4E18F5DF78EFE5",
+      "publicKey": "94E9A3350D39941A453C70D9889EFB14726B9881582433AAD145E67D25AE6236",
+      "address": "ban_379bnetitgen5b4mrw8sj4hhp75kfgea4p368gof4jh8hnktwrjpub3w4z9n"
+    },
+    {
+      "seed": "0000000000000000000000000000000000000000000000000000000000000000",
+      "index": 4294967295,
+      "privateKey": "7FD49E2BC5FB13ADD7CA976B0C83F982EA2D9C73C0586F8870CB833F7D18691D",
+      "publicKey": "D25BEC353E71869B219694AC8562C63B1459316AEEC35D7E0755F34B636BBBBA",
+      "address": "ban_3nkuxitmwwe8meisf77eiojeegrnd6rpoup5doz1gohmbfjpqgxtscu5nxbc"
+    },
+    {
+      "seed": "0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF0123456789ABCDEF",
+      "index": 2,
+      "privateKey": "E4DFC389313A9012D333B6F976E4BACC1B2ACA057701A1F3DF5A1663BCA83A94",
+      "publicKey": "0369AF05FEA73C49BFD4B1394EE9E32233F9CF1D2CB1225ED2B1A85F34B7AFF6",
+      "address": "ban_11ubow4zxbswb8zxbebsbuny8ajmz99jtd7j6bhf7efadwtdhdzpim3ub9c3"
+    },
+    {
+      "seed": "FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      "index": 17,
+      "privateKey": "EB616FABF5D203933300C0FE0766801B6C17DE6BDAA4D47B72458F74F84E0F66",
+      "publicKey": "7F3E38D7D72983BDF8FA5E660F89329EE1BBD0E463E67BB9A419F5C7339040D7",
+      "address": "ban_1zsy95dxgce5qqwhnqm83y6m79q3qhagarz8hgwta8horwss1i8qr4fh1xpf"
+    }
+  ]
+}

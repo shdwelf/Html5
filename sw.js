@@ -1,7 +1,7 @@
 /* SITE-K HTML5 app cache. Ghidra's WASM module is precached so the first
    visit to the lab works offline too; it is already part of the SITE-K XDC. */
 const CACHE_PREFIX = "sitek-html5-";
-const CACHE = `${CACHE_PREFIX}v51`;
+const CACHE = `${CACHE_PREFIX}v52`;
 const PRECACHE = [
   "./",
   "./index.html",
@@ -205,6 +205,7 @@ const PRECACHE = [
   "./js/x86dis.js",
   "./js/ghidra-wasm.js",
   "./js/casefiles.js",
+  "./js/casefiles-archive.js",
   "./js/casefiles-4dwm.js",
   "./js/krome-catalog.js",
   "./js/artifacts.js",

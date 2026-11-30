@@ -1,0 +1,357 @@
+{
+  "schema": 1,
+  "referenceDate": "2026-11-17",
+  "scope": "Local working-tree evidence before the publication commit; exact artifact/source hashes, not a remote CI/native-device or physical-printer certificate. Later exact-head Actions evidence is linked from PR260.",
+  "checks": [
+    {
+      "id": "scoped-node",
+      "command": "node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/cyberchef-archive-headers.test.mjs tests/cyberchef-cookbook.test.mjs tests/cyberchef-2600-snapsafe.test.mjs tests/fhe-mask.test.mjs tests/html5-android-runner.test.mjs tests/sanborn-restaurant-viewer.test.mjs",
+      "passed": 205,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/scoped-node.log",
+      "logSha256": "1a179a81c349030a8abed93f3318c769c5670fd985bcda6273bd5ef7cb837195"
+    },
+    {
+      "id": "casefiles-node",
+      "command": "node --test tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/casefiles-node.log",
+      "logSha256": "0a8579611c68c2be7ead8ad19939dc511d3ef5c141994ab5753c30442668b9d4"
+    },
+    {
+      "id": "ebook-converter-chromium",
+      "command": "node tests/ebook-converter-browser.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/ebook-converter-browser.log",
+      "logSha256": "e0e588eb8fec01e60dff7ba0de783398d9b6f4aa6fa2c2572bc457526db20237"
+    },
+    {
+      "id": "postcard-forge-chromium",
+      "command": "node tests/postcard-forge-browser.mjs",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/postcard-forge-browser.log",
+      "logSha256": "63428ffc3f08b22b4ccee1e5c7a0e763d48b5e123d2557c4d83171ce32eaaaee"
+    },
+    {
+      "id": "dalton-terrain-chromium",
+      "command": "node tests/dalton-terrain-browser.mjs",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/dalton-terrain-browser.log",
+      "logSha256": "53b1e02e6ddf8e94e154ebb4292af5065907927695bd438054edc4bd054abc70"
+    },
+    {
+      "id": "sgv-atlas-chromium",
+      "command": "node tests/sgv-atlas-browser.mjs",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/sgv-atlas-browser.log",
+      "logSha256": "95f2371c9c9d83dae1eb285d84e8fc6305ec983c9b26ed4beb31cdf4ad16a1e2"
+    },
+    {
+      "id": "sgv-wiki-xdc-chromium",
+      "command": "node tests/sgv-wiki-xdc-browser.mjs",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/sgv-wiki-xdc-browser.log",
+      "logSha256": "8e558eb6b32afae11a69b8f0eaae6416dec2b9514654bda275530503d3cccb56"
+    },
+    {
+      "id": "sanborn-restaurant-chromium",
+      "command": "node tests/sanborn-restaurant-browser.mjs",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/sanborn-restaurant-browser.log",
+      "logSha256": "cc4da2f3f1d3ec8658df413f1cc9f5b529886f601b5b7cfdb7ccf8e4ff65bbad"
+    },
+    {
+      "id": "casefiles-and-sitek-chromium",
+      "command": "node tests/casefiles-recovery-browser.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/casefiles-browser.log",
+      "logSha256": "47598fba538616da14892c974df7e9b721e6e7bafde475ce024e0a60234f4f84"
+    },
+    {
+      "id": "actual-focused-jar",
+      "command": "JAVA_HOME=/path/to/jdk SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/jar-runtime.log",
+      "logSha256": "08979e23b793ca13ca7f148a2914c4b0d3dbe1e59f971ce591ac6d6990613ffa"
+    },
+    {
+      "id": "workshop-python",
+      "command": "python3 -m unittest discover -s tests -p test_document_workshop.py -v",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/python-tests.log",
+      "logSha256": "74660497b30bb6b94ce1a41beb4059161a4e86a761ca11fbdd3609fef6cc3d30"
+    },
+    {
+      "id": "dalton-python",
+      "command": "PYTHONPATH=.cache/dalton-python python3 -m unittest discover -s tests -p 'test_*dalton.py' -v",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/dalton-python.log",
+      "logSha256": "cdbd0a91183041b92217d92138c428d6d587819640d10e22558ee4cea15ff239"
+    }
+  ],
+  "countNote": "232 targeted Node tests (205 scoped plus 27 distinct CASEFILES/package tests), 39 Chromium/delivery test groups (including one actual executable JAR and one extracted wiki XDC), and 17 Python tests. Counts are not the full repository suite. No Node subtotal is added twice.",
+  "artifacts": [
+    {
+      "file": "artifacts/sgv/wiki.in.a.jar",
+      "bytes": 16791149,
+      "sha256": "7a9ea3dc5f0a3ff74e19bc07785f66253198920ed8c530bf86366a1eab7ee87a"
+    },
+    {
+      "file": "wikiinajar.xdc",
+      "bytes": 8492701,
+      "sha256": "dbed2ba0e3f1133adc08178482f6f1e857a34687f39673d578f1046e166459b7"
+    },
+    {
+      "file": "postcard-forge.xdc",
+      "bytes": 386914,
+      "sha256": "ba72fc9d9b9c5d4cb2ed1410b00d7b5ec841aa8743b30980bf0b5bd842b1359e"
+    },
+    {
+      "file": "cyberchef.xdc",
+      "bytes": 1106951,
+      "sha256": "df5b40a462f35e6d36504696b7086a7231f2e63b266c01ae44c4518a8fa6c4b8"
+    },
+    {
+      "file": "casefiles.xdc",
+      "bytes": 2566973,
+      "sha256": "be03d78b7350902e18cd3cbfd0b96d7eb28691627397cb74bb131f4d0a4b6527"
+    },
+    {
+      "file": "casefiles-inlined.html",
+      "bytes": 2977164,
+      "sha256": "225d8254116c4715a28ca62a4599497494d17446e879634236a1cb2987842bc6"
+    },
+    {
+      "file": "sitek.xdc",
+      "bytes": 23020461,
+      "sha256": "e6fadd441c6072f885ff0152503c3207aa4ada0f03071fc9e3b89e3bc8337e60"
+    },
+    {
+      "file": "sanborn-restaurant-4dwm.xdc",
+      "bytes": 210263,
+      "sha256": "bc7211f92f910dbee88528c220e87c87285ae29053e2aa1308560b34c13e02b9"
+    }
+  ],
+  "changedRuntimeSources": [
+    {
+      "file": "js/casefiles.js",
+      "bytes": 92883,
+      "sha256": "8d70c833f98d1dee902b0fbe7f718059489f9888c187faa3073150c75e6f4fe6"
+    },
+    {
+      "file": "js/casefiles-archive.js",
+      "bytes": 4358,
+      "sha256": "edcb80a1b33e2d0b418e94930ee8e583b10e5f7f1d23c05d13d76c4536cd2017"
+    },
+    {
+      "file": "js/krome-catalog.js",
+      "bytes": 76132,
+      "sha256": "2aac2d127718e598646ee6582fe96fd92df79900afb9436b6aefd1bb3fad6404"
+    },
+    {
+      "file": "public/apps/djvu-reader/ebook/core.js",
+      "bytes": 12904,
+      "sha256": "68e9246778456f2fc1779488eafcc7ef5862171d9702a7f6cfc5c3f131f42e50"
+    },
+    {
+      "file": "public/apps/djvu-reader/ebook/convert.js",
+      "bytes": 4200,
+      "sha256": "556beb5593121cb795a0eb4f2f1e7bf510fd75ab3a6b323236597f831afa1706"
+    },
+    {
+      "file": "public/apps/djvu-reader/ebook/desk.js",
+      "bytes": 2826,
+      "sha256": "914fdc29c216540663b0995dc510083a27083349a011e1b07cdeccb5859fcaca"
+    },
+    {
+      "file": "apps/postcard-forge/studio.js",
+      "bytes": 19881,
+      "sha256": "16a1dac3483a3da787f38ca2a92ebf9780d5baba05b7f253ae264da2fe442c05"
+    },
+    {
+      "file": "apps/network-topology/source-desk.mjs",
+      "bytes": 3175,
+      "sha256": "21ac420a61bfbd426dbf6d22b6aa7ae72b10d17dbc8f211da2681f7eb8706b9e"
+    },
+    {
+      "file": "tools/pack_xdc.sh",
+      "bytes": 7270,
+      "sha256": "12a0018dff50c628c12174a02ab99f29b2d00b16406e591e7e7e8bbb085bfd2c"
+    }
+  ],
+  "staticChecks": {
+    "typeScriptNoEmit": "passed",
+    "workflowYaml": "3 passed",
+    "authoredShellSyntax": "passed",
+    "canonicalGeneratedChecks": "passed: book templates, Forge, ebook libraries, backlog apps, browser catalog, restaurant, CASEFILES",
+    "canonicalMergedKitchenIdentical": true
+  },
+  "bookletPdf": {
+    "parser": "pypdf 5.9.0",
+    "file": "letter-8-page-calibration.pdf",
+    "bytes": 20207,
+    "sha256": "14fe516f2ad1f8d220fb5c873a2f5856afd24e6c32f5a4e26917e8d371828d61",
+    "pages": 4,
+    "pageBoxes": [
+      [
+        0.0,
+        0.0,
+        792.0,
+        612.0
+      ],
+      [
+        0.0,
+        0.0,
+        792.0,
+        612.0
+      ],
+      [
+        0.0,
+        0.0,
+        792.0,
+        612.0
+      ],
+      [
+        0.0,
+        0.0,
+        792.0,
+        612.0
+      ]
+    ],
+    "scope": "Independent parser verifies real print PDF and landscape Letter boxes; not physical duplex/binding acceptance."
+  },
+  "ramrod": {
+    "targetAcquired": false,
+    "targetImportedInGhidra": false,
+    "encryptionEstablished": false,
+    "decryptionEstablished": false,
+    "canonicalExpectedSha1": "40154b55114302155ea19ffeb63102e7959ed98f",
+    "source": "Archive metadata only; unrelated Railroad Runner filename match is not identity. Canonical-only user request, no mirror/session bypass. Hash mismatch never invokes ZIP parser; prior record and member actions are cleared.",
+    "existingWrapper": {
+      "bytes": 48418,
+      "sha256": "41b54ff107733271d08d0aef29fff4e2df177ac7d5e3a38d5a1451db990b84ac",
+      "members": 8,
+      "exeMembers": 0,
+      "kind": "Previously retained HTML wrapper ZIP; metadata-only inspection, no images opened."
+    }
+  },
+  "nativeGhidra": {
+    "localStatus": "not-run; official release redirect blocked at release-assets host",
+    "expectedVersion": "12.1.4",
+    "officialArchiveSha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db",
+    "java": "Cached Temurin JDK21 runs; CI uses Temurin JDK21, not a JRE",
+    "syntheticControlSha256": "35ff0d98f100f951e95b5a4961426f1d7bec7e97504efa28198d6bbd74ae4fcb",
+    "remoteStatusAtReceipt": "configured for PR review, not yet evidence of a completed job; consult exact-head checks",
+    "meaning": "Original synthetic MZ toolchain control only, never Ramrod and never executable execution/emulation"
+  },
+  "historicalPrintReference": {
+    "localStatus": "not-downloaded; fixed download/parser/render job configured for PR review",
+    "expectedBytes": 3988335,
+    "expectedSha1": "fda3e089a8b3200fcea4ae13f6e10fb106f4d498",
+    "source": "1895 Hints on imposition, not ClickBook/LWA proprietary templates",
+    "retention": "Separate Actions PDF/PNG artifact, no PDF copied into Git/JAR"
+  },
+  "usgsStorage": {
+    "schema": "usgs-local-storage/1",
+    "scope": "Retained Dalton evidence only; not all USGS, a nationwide estimate or Fusion database measurement.",
+    "files": [
+      {
+        "name": "acquisition-manifest.json",
+        "bytes": 1076,
+        "sha256": "9dcae5e8e408d99c810cc31eee4cb96555c93765c67d91782ba93a5ea469a215",
+        "role": "metadata/provenance/verification"
+      },
+      {
+        "name": "city-trails-response.json",
+        "bytes": 130368,
+        "sha256": "177e1a1c77ecf619d0d12b96d733e9acb6f5ecb93af8a1db29901834dae6d4ee",
+        "role": "non-USGS City trail source evidence"
+      },
+      {
+        "name": "city-trails-schema.json",
+        "bytes": 14449,
+        "sha256": "9a97595bbf8e175b3f79d17802efa72142af3f9de22a9f4f5ed4f6a459f252ee",
+        "role": "non-USGS City trail source evidence"
+      },
+      {
+        "name": "dem-grid.f32",
+        "bytes": 131840,
+        "sha256": "826fa8cb50429a2e32666d16c8bf35b080769f0087397bbeb0ef5c7c4cd894cb",
+        "role": "sampled USGS elevation derivative"
+      },
+      {
+        "name": "dem-provenance.json",
+        "bytes": 12596,
+        "sha256": "be90f66a074b72238e2a4ec87cd8816a3ab60fa1fade95ad9e370d29baa67f24",
+        "role": "metadata/provenance/verification"
+      },
+      {
+        "name": "github-acquisition.json",
+        "bytes": 160,
+        "sha256": "43ca6e640d1883f5fd7637468c95e370a4661fea03605e20693e4d0f8e008382",
+        "role": "metadata/provenance/verification"
+      },
+      {
+        "name": "usgs-3dep.tif",
+        "bytes": 2295179,
+        "sha256": "7d789e4d8425961ef83c661ab1ef0ccab6276373fdded0a2f4a43fcfffc8a9e2",
+        "role": "USGS service-export elevation raster"
+      },
+      {
+        "name": "usgs-export-response.json",
+        "bytes": 365,
+        "sha256": "c7567095ea1e79343b700adb526153abf6ddbb3d244a68075701c21efb78a670",
+        "role": "metadata/provenance/verification"
+      },
+      {
+        "name": "usgs-service.json",
+        "bytes": 12985,
+        "sha256": "5a30d163fa04d038ebac91d12e931aa95745748c4ba2e35df1622e8afadd4885",
+        "role": "metadata/provenance/verification"
+      },
+      {
+        "name": "usgs-source-catalog.json",
+        "bytes": 209995,
+        "sha256": "3b82a835c0fefc4cd68ca01c7b81a86198154339ea8497dcdc6c605df251bc88",
+        "role": "metadata/provenance/verification"
+      }
+    ],
+    "totalRetainedBytes": 2809013,
+    "elevationRasterBytes": 2295179,
+    "sampledDerivativeBytes": 131840,
+    "fusionImportedSourceBytes": 0,
+    "fusionAssetDatabaseBytes": null,
+    "publishedDatabaseBytes": null,
+    "encryptedBootableGuest": false,
+    "nullMeaning": "No Fusion/Server import, build or publish has been executed; unknown is not zero."
+  },
+  "remaining": [
+    "No installed encrypted bootable Earth Enterprise QCOW2; CentOS Dockerfile is unbuilt; Fusion imports zero, database size unknown.",
+    "No physical printing, actual messenger-host, physical Android-device or independent security acceptance.",
+    "No unrestricted ebook/DRM/OCR/layout-preservation guarantee.",
+    "Massey role and original V-mail PDF recovery remain unresolved; remote GitHub Wiki not published (selected draft plus Copilot reminder supplied)."
+  ]
+}

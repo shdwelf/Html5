@@ -114,7 +114,7 @@
 
 <header>
   <button id="btn-hamburger" title="Toggle operations panel">☰</button><div class="brand">Cyber<span>Chef</span></div>
-  <div class="sub">HTML5 · 525 recipes · safe-source encoding / cipher labs · Ghidra static preflight · offline virus encyclopedia</div>
+  <div class="sub">HTML5 · 526 recipes · safe-source encoding / cipher labs · Ghidra static preflight · offline virus encyclopedia</div>
   <div class="spacer"></div>
   <button class="btn" id="btn-clear">Clear Recipe</button>
   <button class="btn" id="btn-load-examples">Load Examples</button>
@@ -34314,7 +34314,7 @@ RECIPE_PACKS["Full Coverage — Boxentriq"] = [["doubleTransposition",{}],["homo
 RECIPE_PACKS["Full Coverage — Calculator"] = [["calc",{}],["convert",{}],["worldclock",{}]];
 RECIPE_PACKS["Full Coverage — Classical"] = [["caesar",{}],["vigenere",{}],["gronsfeld",{}],["vic",{}],["atbash",{}],["rot13",{}],["railfence",{}],["coltrans",{}],["playfair",{}],["hill",{}],["a1z26",{}],["bacon",{}],["morse",{}],["porta",{}],["fourSquare",{}],["bifid",{}]];
 RECIPE_PACKS["Full Coverage — Coins"] = [["nanoAddr",{}],["sapling",{}],["solana",{}],["stellar",{}],["algorand",{}],["polkadot",{}],["monero",{}],["ripple",{}],["bch",{}],["kaspa",{}],["tezos",{}]];
-RECIPE_PACKS["Full Coverage — Data"] = [["snapSafeSecv",{}],["toB62",{}],["fromB62",{}],["dataUri",{}],["toBinary",{}],["fromBinary",{}],["toASCII",{}],["fromASCII",{}]];
+RECIPE_PACKS["Full Coverage — Data"] = [["dosExecutableHeader",{}],["snapSafeSecv",{}],["toB62",{}],["fromB62",{}],["dataUri",{}],["toBinary",{}],["fromBinary",{}],["toASCII",{}],["fromASCII",{}]];
 RECIPE_PACKS["Full Coverage — Educational"] = [["fheMaskLab",{}],["hashtheory",{}],["turingcomplete",{}],["fheKitchenLab",{}],["fheArchitectureLab",{}]];
 RECIPE_PACKS["Full Coverage — Electronics"] = [["icAND",{}],["icOR",{}],["icXOR",{}],["icNAND",{}],["icNOR",{}],["icXNOR",{}],["icNOT",{}],["icAdder",{}],["ic7seg",{}],["icTruth",{}]];
 RECIPE_PACKS["Full Coverage — Encoding"] = [["toEntities",{}],["fromEntities",{}],["reverse",{}]];
@@ -35199,6 +35199,33 @@ addOp('paranoidUnzip','ZIP central-directory audit (no extraction)','Data',
     return archHdrReport('ZIP central-directory audit', entries.length + ' entries · ' + warnings.length + ' warning(s)', lines);
   })
 
+/* Document workshop: passive DOS-header triage, not a Ghidra/decryption engine.
+   Only user-supplied local bytes are inspected. See tools/document-workshop/. */
+addOp('dosExecutableHeader','DOS / Ghidra executable preflight','Data',
+  'Reports MZ load-module bounds, entry CS:IP and an in-range NE/LE/LX/PE signature from local hex or latin1 bytes. No import into Ghidra, execution, emulation, extraction or decryption. A DOS extender, overlay, entropy or XOR does not prove encryption. Maximum 1 MiB.',
+  ARCH_HDR_FMT_ARG,
+  function(t,a){
+    const text=String(t==null?'':t),fmt=(a&&a.inputfmt)||'auto';
+    if(text.length>3*1024*1024)throw new Error('Executable preflight input exceeds the 1 MiB byte / 3 MiB text bound.');
+    if(fmt==='hex'&&(!/^[\da-fA-F\s]*$/.test(text)||text.replace(/\s/g,'').length%2))throw new Error('Use complete hexadecimal bytes.');
+    const b=archHdrBytes(text,a);
+    if(b.length>1024*1024)throw new Error('Executable preflight is bounded to 1 MiB.');
+    if(b.length<28||b[0]!==77||b[1]!==90)throw new Error('Not a complete DOS MZ header. A filename is not executable identity.');
+    const last=archHdrU16(b,2),pages=archHdrU16(b,4),header=archHdrU16(b,8)*16;
+    const claimed=pages?(pages-1)*512+(last||512):0;
+    const consistent=last<=511&&header>=28&&header<=claimed&&claimed<=b.length;
+    const lines=['DOS EXECUTABLE PREFLIGHT — STATIC HEADERS ONLY','bytes: '+b.length,
+      'MZ header bytes: '+header,'MZ claimed load-module end: '+claimed,
+      'bounds consistent: '+consistent,'relocation count: '+archHdrU16(b,6),
+      'entry CS:IP (relative to DOS load segment): '+archHdrHex(archHdrU16(b,22),4)+':'+archHdrHex(archHdrU16(b,20),4),
+      'bytes after claimed MZ module: '+Math.max(0,b.length-claimed)];
+    if(b.length>=64){const off=archHdrU32(b,60);if(off>=64&&off+4<=b.length){const s=String.fromCharCode(...b.slice(off,off+4));const kind=s==='PE\0\0'?'PE':/^(NE|LE|LX)/.test(s)?s.slice(0,2):'unrecognized';lines.push('secondary header @'+off+': '+kind);if(kind==='LE'||kind==='LX')lines.push('DOS extender candidate: do not disassemble the entire payload as 16-bit real mode.');}else lines.push('no in-range secondary header pointer (not proof that no overlay exists)');}
+    lines.push('','Ghidra is an external JDK-based static analysis tool, not this recipe.','Verify license, local SHA-256, loader, segments and entry points independently.','Encryption: NOT ESTABLISHED. ZIP encryption flags, packing and DOS extenders are distinct.','No bytes executed, modified, extracted or decrypted.');
+    return archHdrReport('DOS / Ghidra preflight',consistent?'MZ bounds consistent':'MZ bounds warning',lines);
+  });
+RECIPE_PACKS['Documents — EPUB / CBZ ZIP preflight (not conversion)']=[['paranoidUnzip',{inputfmt:'hex'}]];
+RECIPE_PACKS['Ghidra — DOS executable headers (not decryption)']=[['dosExecutableHeader',{inputfmt:'hex'}]];
+
 const recipePackOp=OPERATIONS.find(op=>op.id==='recipePack');
 
 RECIPE_PACKS['Aztec Code — direct symbol']=[['aztecCode',{txt:'AZTEC 123',ec:'23'}]];
@@ -35207,6 +35234,7 @@ RECIPE_PACKS['Avery LabelPro — Aztec Code']=[['averyLabels',{tpl:'5392',sym:'a
 RECIPE_PACKS['CueCat — modified Base64 scan decoder']=[['cuecatDecode',{format:'full'}]];
 
 const recipePackArg=recipePackOp&&recipePackOp.args.find(arg=>arg.key==='pack');
+if(recipePackArg)recipePackArg.options=Object.keys(RECIPE_PACKS).map(name=>[name,name]);
 
 
 

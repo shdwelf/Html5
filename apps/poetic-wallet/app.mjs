@@ -1,5 +1,5 @@
 import { MAX_FILE_BYTES, MAX_RECORDS, decryptVault, encryptVault, mineHaiku, poemFor, validateMnemonic } from './core.mjs';
-const $ = (id) => document.getElementById(id), names = { 'zen-wallet': 'Zen Wallet', 'bip39-haiku': 'BIP-39 Haiku', haikuie: 'Haikuie' };
+const $ = (id) => document.getElementById(id), names = { research: 'Haiku Research', 'zen-wallet': 'Zen Wallet (legacy alias)', 'bip39-haiku': 'BIP-39 Haiku (legacy alias)', haikuie: 'Haikuie (legacy alias)' };
 $('app-title').textContent = names[document.body.dataset.variant] ?? 'Poetic Mnemonic Research';
 let records = [], candidate = null, revision = 0, controller = null, busy = false;
 const status = (message) => { $('status').textContent = message; };
@@ -77,4 +77,4 @@ window.addEventListener('pagehide', clear);
 window.addEventListener('pageshow', (event) => { if (event.persisted) clear(); });
 render(); controls();
 
-if (globalThis.webxdc) { const back = document.querySelector('header a'); back.removeAttribute('href'); back.textContent = 'STANDALONE OFFLINE ARCHIVE'; }
+if (globalThis.webxdc) { const back = document.querySelector('header a'); if (back) { back.removeAttribute('href'); back.textContent = 'STANDALONE OFFLINE ARCHIVE'; } }

@@ -251,10 +251,12 @@ test('CI watches the archive and verifies the current source tree in both public
 
 test('the reviewed app is discoverable in public/network catalogs without relaxing the private profile', () => {
   const catalog = buildCatalog();
-  assert.equal(catalog.length, 108);
+  assert.equal(catalog.length, 106);
   const app = catalog.find((item) => item.slug === 'armstrong-madison');
   assert.ok(app); assert.equal(app.hasRemoteResources, false);
-  assert.equal(buildCatalog('network').length, 111);
+  assert.equal(buildCatalog('network').length, 109);
+  assert.ok(catalog.some((item) => item.slug === 'haiku-workbench'));
+  assert.ok(!catalog.some((item) => ['zen-wallet', 'bip39-haiku', 'haikuie'].includes(item.slug)), 'compatibility brands are not unique app restorations');
   assert.deepEqual(buildCatalog('private').map((item) => item.slug).sort(), ['helios-observatory', 'prime-viewer']);
   assert.match(read('public/apps/index.html'), /href="\.\/armstrong-madison\/index.html"/u);
   const browser = JSON.parse(read('public/apps/catalog.json'));

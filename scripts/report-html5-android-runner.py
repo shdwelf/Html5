@@ -37,8 +37,62 @@ def tail(path):
     return data.decode("utf-8", errors="replace")
 
 
+def capture_phase(base, label, gradle_start, logcat_start):
+    """Freeze only this phase's bounded byte ranges before later phases run.
+
+    These are diagnostic copies, never a substitute for actual JUnit results.
+    Offsets are recorded by the runner immediately before the phase starts.
+    """
+    if label not in EXPECTED or any(type(n) is not int or n < 0 for n in (gradle_start, logcat_start)):
+        raise ValueError("Unknown phase or invalid log offset")
+    base = Path(base).resolve()
+    for source, suffix, start in (("android-webview-tests.log", "gradle", gradle_start),
+                                  ("android-webview-logcat.log", "logcat", logcat_start)):
+        path = base / source
+        destination = base / f"android-webview-{label}-{suffix}.log"
+        if path.is_symlink() or not path.is_file() or destination.is_symlink():
+            raise ValueError("Missing or symlinked synthetic phase log")
+        with path.open("rb") as stream:
+            end = stream.seek(0, 2)
+            if start > end:
+                raise ValueError("Synthetic phase log was truncated during capture")
+            stream.seek(max(start, end - MAX_BYTES))
+            data = stream.read(min(end - start, MAX_BYTES))
+        destination.write_bytes(data)
+
+
+def failed_phase_evidence(base):
+    """Give a failed/unfinished phase priority over noisy later global tails."""
+    evidence = []
+    for label in EXPECTED:
+        gradle = tail(base / f"android-webview-{label}-gradle.log")
+        logcat = tail(base / f"android-webview-{label}-logcat.log")
+        if not gradle and not logcat:
+            continue  # Older runs have only global logs; retain that fallback.
+        exits = re.findall(r"^=== " + re.escape(label) + r" exit=(\d+) ===$", gradle, re.MULTILINE)
+        code = exits[-1] if exits else "not recorded"
+        if code == "0":
+            continue
+        lines = logcat.splitlines()
+        local = [line for line in lines if "Html5LocalFileSmoke" in line]
+        stages = [line for line in lines if STAGES.search(line) and "Html5LocalFileSmoke" not in line]
+        critical = [line for line in lines if CRITICAL.search(line)]
+        text = f"{label}: host exit={code}. Diagnostic phase tail, not test counts or an established cause."
+        if local:
+            text += "\n[phase local-file milestones]\n" + "\n".join(local[-8:])[-800:]
+        if stages:
+            text += "\n[phase native milestones]\n" + "\n".join(stages[-8:])[-700:]
+        if critical:
+            text += "\n[phase process messages]\n" + "\n".join(critical[:1] + critical[-2:])[-450:]
+        if gradle:
+            text += "\n[phase Gradle tail]\n" + gradle[-550:]
+        evidence.append(("Android-runner-phase", text))
+    return evidence
+
+
 def collect(base):
     base = Path(base).resolve()
+    phase_evidence = failed_phase_evidence(base)
     evidence = []
     for path in sorted((base / "instrumentation-reports").glob("**/*.xml"))[:MAX_REPORTS]:
         if path.is_symlink() or not path.resolve().is_relative_to(base) or path.stat().st_size > MAX_BYTES:
@@ -86,8 +140,9 @@ def collect(base):
         stages = [line for line in lines if STAGES.search(line)]
         if stages:
             evidence.append(("Android-runner-stages", name + "\n" + "\n".join(stages[-24:])[-CHUNK + 100:]))
-    # Reserve room for suite-level causes AND last gesture phases before noisy
-    # repeated process messages can use the annotation budget.
+    # Failed phase copies come first: a later network/game run must not crowd
+    # the public timeout out of the byte tail or the annotation budget. Keep
+    # suite-level causes and host evidence ahead of repeated process messages.
     cases = [item for item in evidence if item[0] == "Android-runner-testcase"]
     xml = [item for item in evidence if item[0] == "Android-runner-XML"]
     stages = [item for item in evidence if item[0] == "Android-runner-stages"]
@@ -96,7 +151,7 @@ def collect(base):
     if len(host) > 2600:
         host = host[:1200] + "\n[bounded middle omitted]\n" + host[-1200:]
     hosts = [("Android-runner-host", host)] if host else []
-    return (cases[:4] + xml[:4] + stages + hosts + processes + xml[4:])[:MAX_ANNOTATIONS]
+    return (phase_evidence + cases[:4] + xml[:2] + hosts + stages + processes + xml[2:])[:MAX_ANNOTATIONS]
 
 
 EXPECTED = {"public-local-files": 8, "network-local-files": 8,
@@ -130,6 +185,14 @@ def annotation(title, text):
 
 
 def main():
+    if len(sys.argv) == 6 and sys.argv[1] == "--capture-phase":
+        try:
+            capture_phase(sys.argv[2], sys.argv[3], int(sys.argv[4]), int(sys.argv[5]))
+        except (OSError, ValueError) as error:
+            print(annotation("Android-runner-phase-capture", str(error)))
+            return 1
+        print("Captured bounded synthetic phase logs; this does not confirm a test result.")
+        return 0
     if len(sys.argv) == 3 and sys.argv[1] == "--require-complete":
         try:
             path = Path(sys.argv[2])
@@ -144,7 +207,7 @@ def main():
             print("All five Android WebView phases: 21 passed, zero failed/skipped, all exits zero.")
         return 1 if errors else 0
     if len(sys.argv) != 2:
-        raise SystemExit("usage: report-html5-android-runner.py <synthetic app/build directory> | --require-complete <summary.json>")
+        raise SystemExit("usage: report-html5-android-runner.py <synthetic app/build directory> | --require-complete <summary.json> | --capture-phase <build directory> <phase> <Gradle byte offset> <logcat byte offset>")
     evidence = collect(sys.argv[1])
     for title, text in evidence:
         print(annotation(title, text))

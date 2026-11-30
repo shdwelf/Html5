@@ -1,0 +1,34 @@
+{
+  "city-trails-response.json": {
+    "bytes": 130368,
+    "sha256": "177e1a1c77ecf619d0d12b96d733e9acb6f5ecb93af8a1db29901834dae6d4ee"
+  },
+  "city-trails-schema.json": {
+    "bytes": 14449,
+    "sha256": "9a97595bbf8e175b3f79d17802efa72142af3f9de22a9f4f5ed4f6a459f252ee"
+  },
+  "dem-grid.f32": {
+    "bytes": 131840,
+    "sha256": "826fa8cb50429a2e32666d16c8bf35b080769f0087397bbeb0ef5c7c4cd894cb"
+  },
+  "dem-provenance.json": {
+    "bytes": 12596,
+    "sha256": "be90f66a074b72238e2a4ec87cd8816a3ab60fa1fade95ad9e370d29baa67f24"
+  },
+  "usgs-3dep.tif": {
+    "bytes": 2295179,
+    "sha256": "7d789e4d8425961ef83c661ab1ef0ccab6276373fdded0a2f4a43fcfffc8a9e2"
+  },
+  "usgs-export-response.json": {
+    "bytes": 365,
+    "sha256": "c7567095ea1e79343b700adb526153abf6ddbb3d244a68075701c21efb78a670"
+  },
+  "usgs-service.json": {
+    "bytes": 12985,
+    "sha256": "5a30d163fa04d038ebac91d12e931aa95745748c4ba2e35df1622e8afadd4885"
+  },
+  "usgs-source-catalog.json": {
+    "bytes": 209995,
+    "sha256": "3b82a835c0fefc4cd68ca01c7b81a86198154339ea8497dcdc6c605df251bc88"
+  }
+}

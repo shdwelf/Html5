@@ -15,7 +15,8 @@ import {
   mnemonicHistogram, stringsIn, hex,
 } from "./x86dis.js";
 import { GhidraWasm } from "./ghidra-wasm.js";
-import { unzipSync, unzlibSync } from "../vendor/fflate/index.mjs";
+import { unzipSync, unzlibSync } from "../vendor/fflate/browser.mjs";
+import { fetchVerifiedCaseZip } from "./casefiles-archive.js";
 import { dissect } from "./artifacts.js";
 import {
   SITE, LIBRARY, NOT_CAPTURED, CURATED, RAMROD, METHOD, REFERENCES,
@@ -525,12 +526,13 @@ function selectCase(id) {
 
 function renderRamrodPanel(host) {
   const panel = el("section", { class: "panel" });
-  panel.append(el("div", { class: "panel-head" }, el("h2", { text: "eXoDOS package" }), el("span", { class: "panel-tag", text: "fetch + verify" })));
+  panel.append(el("div", { class: "panel-head" }, el("h2", { text: "Restricted canonical ZIP" }), el("span", { class: "panel-tag", text: "metadata ≠ acquired bytes" })));
   const body = el("div", { class: "recovery-body" });
   body.append(el("p", { class: "panel-note", html:
-    `Fetch <b>${esc(RAMROD.exodos.path)}</b> (${fmtBytes(RAMROD.exodos.bytes)}) from the public eXoDOS torrent item, ` +
-    `SHA-1 it against the archive metadata (<code>${RAMROD.exodos.sha1.slice(0, 16)}…</code>), unzip in memory and list the DOS files. ` +
-    `Byte-identical to the stream-only shareware zip. The 22&nbsp;MB <code>RRR.DAT</code> stays unopened.` }));
+    `Archive metadata lists <b>${esc(RAMROD.shareware.file)}</b> (${fmtBytes(RAMROD.shareware.bytes)}), ` +
+    `<b>access-restricted / stream-only</b>. A user-triggered request may be refused. No mirror, player-session or access-control bypass is attempted. ` +
+    `Only an exact byte-count and SHA-1 match (<code>${RAMROD.shareware.sha1.slice(0, 16)}…</code>) can expose member actions; a local SHA-256 is also recorded. ` +
+    `The 22&nbsp;MB <code>RRR.DAT</code> remains metadata-only. A hash match proves neither permission, safety nor encryption. No Ramrod import/decryption result is claimed.` }));
   body.append(el("div", { class: "field-row" },
     el("button", { type: "button", class: "mini on", id: "btnFetchRamrod", onclick: fetchRamrod, text: "FETCH + VERIFY" }),
     el("span", { class: "mini-note dim", id: "ramrodStatus", text: "idle" }),
@@ -538,34 +540,34 @@ function renderRamrodPanel(host) {
   panel.append(body);
   panel.append(el("div", { id: "ramrodMembers", class: "members" }));
   host.append(panel);
-  host.append(renderDropPanel("Or drop the files here — the shareware zip, an extracted STKRUN.EXE / MAIN.EXE, or any DOS image."));
+  host.append(el("p", { class: "panel-note", text: "Use the local file input above for files you are entitled to possess. Local drops are not archive-verified; nothing is executed or uploaded." }));
   const existing = state.recovered.get("ramrod");
   if (existing) renderRamrodMembers(existing);
 }
 
 async function fetchRamrod() {
-  const status = $("ramrodStatus");
+  const status = $("ramrodStatus"), button = $("btnFetchRamrod"), host = $("ramrodMembers");
+  if (button.disabled) return;
+  button.disabled = true;
+  state.recovered.delete("ramrod");
+  host.textContent = "";
+  renderDossier();
   try {
-    status.textContent = "fetching 8.4 MB …";
-    const res = await fetch(RAMROD.exodos.fetchUrl);
-    if (!res.ok) throw new Error(`HTTP ${res.status} — ${res.status === 403 ? "the archive refused this client (try the drop zone or cdfwps.rar)" : res.statusText}`);
-    const bytes = new Uint8Array(await res.arrayBuffer());
-    status.textContent = "hashing …";
-    const hexdigest = [...new Uint8Array(await crypto.subtle.digest("SHA-1", bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
-    const verified = hexdigest === RAMROD.exodos.sha1;
-    logTo(`Rodger_Ramrod_1996.zip · sha1 ${hexdigest} · ${verified ? "MATCHES archive.org metadata" : "MISMATCH — expected " + RAMROD.exodos.sha1}`, verified ? "ok" : "error");
-    status.textContent = verified ? "sha1 ✓ verified" : "sha1 ✗ mismatch";
-    const members = unzipSync(bytes);
-    state.recovered.set("ramrod", { members, verified, expected: RAMROD.exodos.sha1, src: RAMROD.exodos.fetchUrl });
-    renderRamrodMembers(state.recovered.get("ramrod"));
+    status.textContent = "requesting canonical ZIP; verifying before unpacking …";
+    const record = await fetchVerifiedCaseZip(RAMROD.shareware);
+    state.recovered.set("ramrod", record);
+    status.textContent = "byte count + sha1 ✓ verified";
+    logTo(`${RAMROD.shareware.file} · sha1 ${record.sha1} MATCHES metadata · locally measured SHA-256 ${record.sha256}`, "ok");
+    renderRamrodMembers(record);
     renderDossier();
   } catch (err) {
-    status.textContent = "failed";
+    state.recovered.delete("ramrod");
+    status.textContent = "refused — no members opened";
     logTo(`ramrod fetch: ${err.message}`, "error");
-    $("ramrodMembers").append(el("p", { class: "placeholder", html:
-      `${esc(err.message)}<br/>The stream-only item needs the archive's player session; use <b>FETCH + VERIFY</b> again later, ` +
-      `or drop the zip / binaries below if you already have them.` }));
-  }
+    host.replaceChildren(el("p", { class: "placeholder", text:
+      `${err.message} No archive member actions are available. Respect the archive's restrictions; only inspect local files you are entitled to possess. No alternate archive or player-session bypass is offered.` }));
+    renderDossier();
+  } finally { button.disabled = false; }
 }
 
 /* ---- kr0me corp panel ---- */
@@ -573,16 +575,16 @@ async function fetchRamrod() {
 /** Member list under the ramrod panel, shared by fetch + reselect paths. */
 function renderRamrodMembers(rec) {
   const host = $("ramrodMembers");
-  if (!host || !rec?.members) return;
+  if (!host || rec?.verified !== true || !rec.members) return;
   host.textContent = "";
   host.append(el("p", { class: "panel-note", html:
-    `<b>Rodger Ramrod (1996).zip</b> — ${Object.keys(rec.members).length} members · sha1 ${rec.verified ? "✓" : "✗"} <code>${esc(rec.expected)}</code>` }));
+    `<b>${esc(RAMROD.shareware.file)}</b> — ${rec.entries.length} indexed; ${Object.keys(rec.members).length} bounded code/text members opened · sha1 ✓ <code>${esc(rec.sha1)}</code> · local SHA-256 <code>${esc(rec.sha256)}</code>. Other members remain metadata-only.` }));
   const list = el("div", { class: "members" });
   for (const [name, bytes] of Object.entries(rec.members)) {
     const meta = sniff(bytes);
     list.append(el("button", {
       type: "button", class: "member-row",
-      onclick: () => loadArtifact(name, bytes, "eXoDOS Rodger Ramrod (1996).zip · sha1 ✓"),
+      onclick: () => loadArtifact(name, bytes, `canonical Archive ZIP · sha1 ✓ ${rec.sha1} · SHA-256 ${rec.sha256}`),
     },
       el("span", { class: "member-name", text: name }),
       el("span", { class: "member-meta", text: `${fmtBytes(bytes.length)} · ${meta.kind}` }),
@@ -1435,8 +1437,8 @@ function renderRamrodDossier(host) {
   ));
   host.append(renderHashTable("The three archive copies", [
     ["shareware ZIP (stream-only)", R.shareware, R.shareware.url],
-    ["eXoDOS repack (fetchable)", R.exodos, R.exodos.fetchUrl],
-    ["full game RAR (public domain mark)", R.full, R.full.url],
+    ["eXoDOS metadata lead (access/rights unverified)", R.exodos, "https://archive.org/details/" + R.exodos.item],
+    ["full RAR (uploader rights label unverified)", R.full, R.full.url],
   ]));
   const man = el("table", { class: "hash-table" });
   man.append(el("thead", {}, el("tr", {}, el("th", { text: "file" }), el("th", { text: "size" }), el("th", { text: "role" }))));
@@ -1446,13 +1448,13 @@ function renderRamrodDossier(host) {
   man.append(tb);
   host.append(el("section", { class: "case-block" }, el("h3", { text: "Package manifest (src-62)" }), man));
   const rec = state.recovered.get("ramrod");
-  if (rec) {
+  if (rec?.verified === true) {
     const list = el("div", { class: "members" });
     for (const [name, bytes] of Object.entries(rec.members)) {
       const meta = sniff(bytes);
       list.append(el("button", {
         type: "button", class: "member-row",
-        onclick: () => loadArtifact(name, bytes, `eXoDOS Rodger Ramrod (1996).zip · sha1 ✓`),
+        onclick: () => loadArtifact(name, bytes, `canonical Archive ZIP · sha1 ✓ ${rec.sha1} · SHA-256 ${rec.sha256}`),
       },
         el("span", { class: "member-name", text: name }),
         el("span", { class: "member-meta", text: `${fmtBytes(bytes.length)} · ${meta.kind}` }),

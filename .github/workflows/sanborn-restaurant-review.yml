@@ -1,0 +1,66 @@
+name: Restaurant scene loading and solid Blueprint review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sanborn-restaurant-review.yml'
+      - 'sanborn-restaurant-4dwm.html'
+      - '**/*.wrl'
+      - 'sanborn-restaurant-4dwm.xdc'
+      - 'js/sanborn-restaurant-manifest.js'
+      - 'scripts/build-sanborn-restaurant-xdc.mjs'
+      - 'public/apps/sanborn-restaurant-4dwm/**'
+      - 'public/apps/_shared/4dwm-window-manager.js'
+      - 'research/jim-sanborn-source-check.md'
+      - 'vendor/three.module.min.js'
+      - 'vendor/OrbitControls.js'
+      - 'vendor/fflate/**'
+      - 'tests/sanborn-restaurant*.mjs'
+      - 'tests/sanborn-codex-lighting.test.mjs'
+      - 'tests/lib-sanborn-restaurant.mjs'
+      - 'tests/lib-browser.mjs'
+      - 'tools/run-browser-tests.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: restaurant-scene-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scene-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install locked tests and actual Chromium
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check exact packaged bytes, local paths, rename and failure contracts
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/app-backlog/sanborn-restaurant
+          npm run check:sanborn-restaurant
+          node --test tests/sanborn-restaurant-viewer.test.mjs tests/sanborn-codex-lighting.test.mjs 2>&1 | tee .cache/app-backlog/sanborn-restaurant/node.log
+      - name: Require real solid Blueprint, renamed extracted packages and source-error recovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/sanborn-restaurant-browser.mjs 2>&1 | tee .cache/app-backlog/sanborn-restaurant/browser.log
+      - name: Retain only synthetic public viewer diagnostics
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-scene-public-browser-diagnostics
+          path: .cache/app-backlog/sanborn-restaurant/
+          if-no-files-found: warn
+          retention-days: 7
+      # Browser/extracted-package evidence never replaces native APK, physical
+      # device, actual messenger-host or recipient/private-upload acceptance.

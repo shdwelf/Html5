@@ -1,65 +1,174 @@
 {
-  "version": 1,
+  "version": 3,
   "referenceDate": "2026-11-17",
-  "scope": "Local working-tree verification, not a published release, full-repository test, APK/device or messenger-host check.",
+  "scope": "Local working-tree verification of the retained data, generated browser/VRML and separately rebuilt JAR/XDC. Not a published release, remote-CI result, full-repository test, APK/device or messenger-host acceptance.",
+  "dateNote": "Editorial reference date is not acquisition time. Original runner/server and GitHub clocks report 2026-11-30 and remain immutable in the source receipts/evidence chain; these data are not represented as an as-of-17-November dataset.",
   "editions": {
     "actualJar": {
       "file": "artifacts/sgv/wiki.in.a.jar",
-      "bytes": 12640728,
-      "sha256": "c9277100ca03d7d0b1efd9875114f2833f036e765dddfca50b743db881826043",
-      "sourceSnapshot": "8427c0385434e30de83f42d46c063ce0edd178eacdda6bd2c3da7f5378fd4304",
-      "kind": "new 2026 executable ACME/TJWS JAR, tested from an empty directory"
+      "bytes": 16791149,
+      "sha256": "7a9ea3dc5f0a3ff74e19bc07785f66253198920ed8c530bf86366a1eab7ee87a",
+      "sourceSnapshot": "9f3e1d5e479c75db97b73e9efaaf805909e880d43ee8bc110fd68da439121384",
+      "kind": "New 2026 executable ACME/TJWS JAR, tested from an empty directory; exact embedded Dalton hashes, 3D, eight atlas pages and real embedded ebook conversion/independent readback verified."
     },
     "classicXdc": {
       "file": "wikiinajar.xdc",
-      "bytes": 9029456,
-      "sha256": "3f6b8ca2a2309fca684cd0641eba7f9103ba0feae320f2ad8df5f0574e416cc3",
-      "kind": "classic browser wiki/webxdc client; separately extracted and browser-tested",
-      "verified": "eight illustrated DjVu pages including both maps; local gallery/reader; canyon scene/VRML/JS hashes equal current authored model"
+      "bytes": 8492701,
+      "sha256": "dbed2ba0e3f1133adc08178482f6f1e857a34687f39673d578f1046e166459b7",
+      "kind": "classic browser wiki/Webxdc client, separately extracted and browser-tested; not an actual chat-host acceptance test",
+      "verified": "Eight DjVu pages; shared media/ atlas; all Dalton source hashes; DEM 3D; actual embedded synthetic ebook conversion and independent decoder readback."
     },
     "djvu": {
       "file": "assets/sgv/san-gabriel-valley-field-atlas.djvu",
       "pages": 8,
       "bytes": 2088015,
-      "sha256": "d843c1a092c7519981a22795f5dd4bf212395679bb1364adb5dec9b2b62fd674"
+      "sha256": "d843c1a092c7519981a22795f5dd4bf212395679bb1364adb5dec9b2b62fd674",
+      "unchanged": true
     },
     "legacy08": "separate historical patch edition, not rebuilt or validated in this pass"
   },
+  "dalton": {
+    "path": "public/apps/sgv-screensaver/dalton/index.html",
+    "raster": [
+      819,
+      635
+    ],
+    "rasterSha256": "7d789e4d8425961ef83c661ab1ef0ccab6276373fdded0a2f4a43fcfffc8a9e2",
+    "meshSampleSha256": "826fa8cb50429a2e32666d16c8bf35b080769f0087397bbeb0ef5c7c4cd894cb",
+    "vrmlSha256": "67dca5e21962147914ed0809b022456154a2d4fd5101ea619fd55215b44c161c",
+    "mapSha256": "cd504c4fd7cdde3876f1afe186c06ee58714a61be8f2a461f83ad900096e5759",
+    "vertices": 32960,
+    "faces": 65190,
+    "units": "meters",
+    "verticalExaggeration": 1,
+    "trailFeatures": 13,
+    "qualifiedPoints": 5,
+    "unplacedEntries": 20,
+    "firstEntries": [
+      "hotshots",
+      "mail-box-bbs"
+    ],
+    "evidenceChain": "assets/sgv/dalton-evidence-chain.json",
+    "originalReceiptFilesUnchanged": true
+  },
   "checks": [
     {
-      "id": "scoped-regressions",
-      "command": "node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs",
-      "passed": 88,
+      "id": "scoped-node",
+      "command": "node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/cyberchef-archive-headers.test.mjs tests/cyberchef-cookbook.test.mjs tests/cyberchef-2600-snapsafe.test.mjs tests/fhe-mask.test.mjs tests/html5-android-runner.test.mjs tests/sanborn-restaurant-viewer.test.mjs",
+      "passed": 205,
       "failed": 0,
-      "logSha256": "fd08c654b0a78875e608573dbc957c925bf2439801fb45ce64dcd196d517173f"
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/scoped-node.log",
+      "logSha256": "1a179a81c349030a8abed93f3318c769c5670fd985bcda6273bd5ef7cb837195"
     },
     {
-      "id": "chromium-eight-groups",
+      "id": "casefiles-node",
+      "command": "node --test tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs",
+      "passed": 27,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/casefiles-node.log",
+      "logSha256": "0a8579611c68c2be7ead8ad19939dc511d3ef5c141994ab5753c30442668b9d4"
+    },
+    {
+      "id": "ebook-converter-chromium",
+      "command": "node tests/ebook-converter-browser.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/ebook-converter-browser.log",
+      "logSha256": "e0e588eb8fec01e60dff7ba0de783398d9b6f4aa6fa2c2572bc457526db20237"
+    },
+    {
+      "id": "postcard-forge-chromium",
+      "command": "node tests/postcard-forge-browser.mjs",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/postcard-forge-browser.log",
+      "logSha256": "63428ffc3f08b22b4ccee1e5c7a0e763d48b5e123d2557c4d83171ce32eaaaee"
+    },
+    {
+      "id": "dalton-terrain-chromium",
+      "command": "node tests/dalton-terrain-browser.mjs",
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/dalton-terrain-browser.log",
+      "logSha256": "53b1e02e6ddf8e94e154ebb4292af5065907927695bd438054edc4bd054abc70"
+    },
+    {
+      "id": "sgv-atlas-chromium",
       "command": "node tests/sgv-atlas-browser.mjs",
       "passed": 8,
       "failed": 0,
-      "logSha256": "426519dffce428ee1aeddeba216d0631669f7d9bc24000a7f709804f94043c4e"
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/sgv-atlas-browser.log",
+      "logSha256": "95f2371c9c9d83dae1eb285d84e8fc6305ec983c9b26ed4beb31cdf4ad16a1e2"
     },
     {
-      "id": "actual-jar",
-      "command": "JAVA_HOME=/path/to/jdk SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs",
-      "passed": 1,
-      "failed": 0,
-      "logSha256": "0a7cda67fcea53685b0f879b746f0cb98983dcf1da5a601516838336689b6035"
-    },
-    {
-      "id": "classic-xdc",
+      "id": "sgv-wiki-xdc-chromium",
       "command": "node tests/sgv-wiki-xdc-browser.mjs",
       "passed": 1,
       "failed": 0,
-      "logSha256": "4ee8350fd9f8ec841ccca17bf17f9b09972da672e1196e66cc202a74e4702867"
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/sgv-wiki-xdc-browser.log",
+      "logSha256": "8e558eb6b32afae11a69b8f0eaae6416dec2b9514654bda275530503d3cccb56"
+    },
+    {
+      "id": "sanborn-restaurant-chromium",
+      "command": "node tests/sanborn-restaurant-browser.mjs",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/sanborn-restaurant-browser.log",
+      "logSha256": "cc4da2f3f1d3ec8658df413f1cc9f5b529886f601b5b7cfdb7ccf8e4ff65bbad"
+    },
+    {
+      "id": "casefiles-and-sitek-chromium",
+      "command": "node tests/casefiles-recovery-browser.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/casefiles-browser.log",
+      "logSha256": "47598fba538616da14892c974df7e9b721e6e7bafde475ce024e0a60234f4f84"
+    },
+    {
+      "id": "actual-focused-jar",
+      "command": "JAVA_HOME=/path/to/jdk SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/jar-runtime.log",
+      "logSha256": "08979e23b793ca13ca7f148a2914c4b0d3dbe1e59f971ce591ac6d6990613ffa"
+    },
+    {
+      "id": "workshop-python",
+      "command": "python3 -m unittest discover -s tests -p test_document_workshop.py -v",
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/python-tests.log",
+      "logSha256": "74660497b30bb6b94ce1a41beb4059161a4e86a761ca11fbdd3609fef6cc3d30"
+    },
+    {
+      "id": "dalton-python",
+      "command": "PYTHONPATH=.cache/dalton-python python3 -m unittest discover -s tests -p 'test_*dalton.py' -v",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "localLog": ".cache/document-workshop/dalton-python.log",
+      "logSha256": "cdbd0a91183041b92217d92138c428d6d587819640d10e22558ee4cea15ff239"
     }
   ],
-  "countNote": "The 88 scoped regressions already include 40 GodEye deterministic tests; do not add those counts twice. The eight browser entries are groups, not the full repository browser suite.",
-  "liveFeedLimit": "GodEye genuine runtime requests were unavailable under sandbox egress; synthetic feed responses do not prove live access. See GODSEYE-SOURCE-REVIEW.md and docs/research/godseye/runtime-checks.json.",
-  "geometryLimit": "Azusa Canyon terrain, river and road are authored in arbitrary units, not survey/navigation/engineering data.",
+  "countNote": "232 targeted Node tests (205 scoped plus 27 distinct CASEFILES/package tests), 39 Chromium/delivery test groups (including one actual executable JAR and one extracted wiki XDC), and 17 Python tests. Counts are not the full repository suite. No Node subtotal is added twice.",
+  "geometryLimit": "Azusa terrain remains authored arbitrary-unit geometry. Dalton uses the exact decimated USGS grid, but export/display spacing is not native resolution or survey accuracy. Five source-qualified points are not building footprints; 20 unresolved stories have no invented facility geometry. Historical Tanbark map reproduction remains ungeoreferenced.",
+  "accessLimit": "SDEF closure, flood-control and operator restrictions are not superseded by the virtual viewer. No public canyon-to-Baldy route or tunnel entrance is drawn.",
+  "liveFeedLimit": "GodEye existing browser tests use synthetic provider replies. They do not establish genuine live provider access or AIS coverage; no live-feed success is inferred from this terrain work.",
   "compiler": {
     "command": "node node_modules/typescript/bin/tsc --noEmit --pretty false",
-    "passed": true
-  }
+    "passed": true,
+    "javaBuild": "Temurin 21.0.12.1, existing --release 11 application / --release 8 upstream compatibility targets"
+  },
+  "pr260Gate": "This is a local working-tree receipt, not new-head native Android or remote CI acceptance. The earlier 42b4d7fe native success is historical. Read the checks attached to the subsequent exact committed PR260 head for publication/merge acceptance; physical devices, messenger hosting and private delivery remain separate."
 }

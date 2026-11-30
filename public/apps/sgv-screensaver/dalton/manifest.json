@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "build": "node scripts/build-dalton-canyon.mjs",
+  "source": "Actual USGS 3DEP export; exact decoded samples independently verified by tools/verify-dalton-dem.py",
+  "units": "meters",
+  "verticalExaggeration": 1,
+  "vertices": 32960,
+  "faces": 65190,
+  "trailFeatures": 13,
+  "pointMarkers": 5,
+  "unplacedEntries": 20,
+  "files": {
+    "index.html": {
+      "bytes": 7624,
+      "sha256": "b9a207cd13ce7826678c39411cba9ff8b75b7de7f238757ee445ab9e72db1d51"
+    },
+    "terrain.css": {
+      "bytes": 14739,
+      "sha256": "148ef55bbfb01c2a32dffdcdebadb3cf537d476fa4270b8b3f40ad9e920c7f2a"
+    },
+    "viewer.js": {
+      "bytes": 13200,
+      "sha256": "8f7efb06bef4e292fed7ead5fe7a726102636d27e8f7482e7c70f35ce6620804"
+    },
+    "terrain-core.js": {
+      "bytes": 1700,
+      "sha256": "59f2bbbe099bfce921ea571287a79269db60913f6d5bfbd081a292b3e2a52534"
+    },
+    "scene.json": {
+      "bytes": 99274,
+      "sha256": "30566072c8feb3211f7edbf6511c67ff02aa0daf830fde4ff79b53e6cc9c5379"
+    },
+    "dem-grid.f32": {
+      "bytes": 131840,
+      "sha256": "826fa8cb50429a2e32666d16c8bf35b080769f0087397bbeb0ef5c7c4cd894cb"
+    },
+    "dem-provenance.json": {
+      "bytes": 12596,
+      "sha256": "be90f66a074b72238e2a4ec87cd8816a3ab60fa1fade95ad9e370d29baa67f24"
+    },
+    "source-catalog.json": {
+      "bytes": 209995,
+      "sha256": "3b82a835c0fefc4cd68ca01c7b81a86198154339ea8497dcdc6c605df251bc88"
+    },
+    "usgs-3dep.tif": {
+      "bytes": 2295179,
+      "sha256": "7d789e4d8425961ef83c661ab1ef0ccab6276373fdded0a2f4a43fcfffc8a9e2"
+    },
+    "research.html": {
+      "bytes": 40916,
+      "sha256": "c5e3ebdd233a6905d7e668431ba8e7b031ab78f7272d7f8d333789aa5b6da6b6"
+    },
+    "tanbark-facilities.jpg": {
+      "bytes": 26998,
+      "sha256": "b4b7cf3cda27bfe21ee6e388d40905a99be07393668a1e2f80d09c2dad2c53d9"
+    },
+    "historical-map-provenance.json": {
+      "bytes": 1433,
+      "sha256": "1eb02abd709d5c479b0c857bc2a9560784eeff88e18232dc8b9603ab65883065"
+    },
+    "evidence-chain.json": {
+      "bytes": 2031,
+      "sha256": "d50dd33bbf9f196fa108d3acea1c9d39acd7292f233e1ebe866d870ceb2c6ae4"
+    },
+    "dalton-baldy.wrl": {
+      "bytes": 3030022,
+      "sha256": "67dca5e21962147914ed0809b022456154a2d4fd5101ea619fd55215b44c161c"
+    },
+    "dalton-map.svg": {
+      "bytes": 504187,
+      "sha256": "cd504c4fd7cdde3876f1afe186c06ee58714a61be8f2a461f83ad900096e5759"
+    },
+    "vendor/three.module.min.js": {
+      "bytes": 691648,
+      "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
+    },
+    "vendor/OrbitControls.js": {
+      "bytes": 32150,
+      "sha256": "e9c4f26866d39a36c8c9e8215e7d2a90a8a0b50ea6d44a005906e3d1fc726b8f"
+    },
+    "vendor/THREE_LICENSE": {
+      "bytes": 1081,
+      "sha256": "4c40a1ef62450b857c3b2aaf294936304cd552d965fbcd9d32d4c5bcf4ba4454"
+    }
+  }
+}

@@ -24,7 +24,7 @@ test("Kitchen v2 is a separate bounded plaintext reference with explicit trust b
   const packs = JSON.parse(JSON.stringify(dom.window.eval("RECIPE_PACKS")));
   assert.deepEqual(packs["FHE Study — Masked aggregation v2 (plaintext reference, BFV companion CLI)"], [["fheMaskLab", {}]]);
   assert.ok(packs["Full Coverage — Educational"].some(([id]) => id === "fheMaskLab"));
-  assert.equal(dom.window.eval("OPERATIONS.length"), 525);
+  assert.equal(dom.window.eval("OPERATIONS.length"), 526);
 });
 
 test("browser/reference agree over selection boundaries and reject malformed workloads", () => {
