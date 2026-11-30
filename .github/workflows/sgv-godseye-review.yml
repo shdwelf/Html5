@@ -49,6 +49,11 @@ on:
         type: boolean
         required: false
         default: false
+      publish_dalton_dem:
+        description: 'Commit the small validated evidence files to this session branch only (explicit acquisition required)'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -60,10 +65,14 @@ concurrency:
 jobs:
   acquire-dalton-dem:
     if: github.event_name == 'workflow_dispatch' && inputs.acquire_dalton_dem == true
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -80,6 +89,22 @@ jobs:
           path: .cache/dalton-acquired/
           retention-days: 90
           if-no-files-found: error
+      - name: Preserve bounded evidence on the same session branch when explicitly requested
+        if: inputs.publish_dalton_dem == true
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'arena/74f27a74-html5'
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+          test ! -e assets/sgv/dalton-dem/acquisition-manifest.json
+          test "$(du -sb .cache/dalton-acquired | cut -f1)" -lt 20000000
+          mkdir -p assets/sgv/dalton-dem
+          cp .cache/dalton-acquired/* assets/sgv/dalton-dem/
+          printf '{"runId":"%s","headSha":"%s","delivery":"Same-branch Git evidence; original acquisition artifact also retained"}\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > assets/sgv/dalton-dem/github-acquisition.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- assets/sgv/dalton-dem
+          git commit -m 'Preserve validated USGS Dalton DEM and official trail source data'
+          git push origin "$GITHUB_REF_NAME"
   offline-review:
     if: github.event_name != 'workflow_dispatch' || inputs.acquire_dalton_dem != true
     runs-on: ubuntu-latest
