@@ -96,10 +96,11 @@ test('shared wiki staging carries the actual atlas, both maps and three complete
   assert.ok(exclusionReason('artifacts/sgv/wiki.in.a.jar'),'delivery must not recursively include itself in a repository vault');
 });
 
-test('library integration has 108 public/111 network/2 private apps, with GodEye only in network',()=>{
-  assert.equal(buildCatalog('public').length,108);assert.equal(buildCatalog('network').length,111);assert.equal(buildCatalog('private').length,2);
-  for(const slug of ['sgv-screensaver','djvu-reader','azusa-canyon','vincennes-command-viewer'])assert.ok(buildCatalog('public').some(a=>a.slug===slug));
+test('library integration has 106 unique public/109 network/2 private apps, with GodEye only in network',()=>{
+  assert.equal(buildCatalog('public').length,106);assert.equal(buildCatalog('network').length,109);assert.equal(buildCatalog('private').length,2);
+  for(const slug of ['sgv-screensaver','djvu-reader','azusa-canyon','vincennes-command-viewer','haiku-workbench'])assert.ok(buildCatalog('public').some(a=>a.slug===slug));
+  assert.ok(!buildCatalog('public').some(a=>['zen-wallet','bip39-haiku','haikuie'].includes(a.slug)),'legacy brands are aliases, not distinct apps');
   assert.ok(!buildCatalog('public').some(a=>a.slug==='godseye'));assert.ok(buildCatalog('network').some(a=>a.slug==='godseye'));
   assert.equal(browserCatalog('network').apps.find(a=>a.slug==='godseye').href,'../network-apps/godseye/index.html');
-  assert.equal(buildBrowserCatalog({check:true}),108);
+  assert.equal(buildBrowserCatalog({check:true}),106);
 });

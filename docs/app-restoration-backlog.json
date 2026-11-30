@@ -300,6 +300,28 @@
       "workflowSyntax": {
         "status": "passed",
         "meaning": "Both changed YAML workflows parse; three modified Java files parse. Syntax is not Android compilation."
+      },
+      "crossLibraryNodeRegression": {
+        "status": "passed",
+        "tests": 72,
+        "failed": 0,
+        "skipped": 0,
+        "scope": "Armstrong-Madison, SGV and GodEye, including exact 106/109 catalog expectations",
+        "log": ".cache/app-backlog/cross-library-node-integrated.log"
+      },
+      "armstrongMadisonChromium": {
+        "status": "passed",
+        "tests": 22,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/armstrong-browser-integrated.log"
+      },
+      "sgvAtlasGodEyeChromium": {
+        "status": "passed",
+        "tests": 8,
+        "failed": 0,
+        "skipped": 0,
+        "log": ".cache/app-backlog/sgv-browser-integrated.log"
       }
     }
   },
