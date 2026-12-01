@@ -1,6 +1,6 @@
 # CASEFILES — kr0me corp & Rodger Ramrod under Ghidra-WASM
 
-> **2026-11-17 follow-up:** this is an older implementation record, not a fresh target-analysis receipt. [Current research and native Ghidra route](document-workshop-research.md) distinguish the restricted Ramrod item from unrelated **Railroad Runner** `rrr.ZIP`. The current Archive metadata marks Ramrod `access-restricted-item:true` / `stream_only`; no game executable was acquired, imported or decrypted in the follow-up. Earlier eXoDOS hash equality is metadata equality, not a new local comparison. An uploader public-domain mark does not establish rights or permission to bypass restrictions. DOS4GW, packing, entropy and ZIP flags must not be conflated with proved encryption. The new headless control is an original synthetic MZ, **not Ramrod**.
+> **Follow-up status (editorial reference 2026-11-17, not a runner clock):** this is an older implementation record. [Current research](document-workshop-research.md) and [the private local receipt](../artifacts/document-workshop/ramrod-private-review.json) supersede its original no-acquisition boundary. The user supplied `cdfwps.rar`; exact size/MD5/SHA-1 matched locally and SHA-256 was measured. Passive private inspection identified MAIN.EXE as MZ + LE; the original DOS chain reached **initial graphics** in separate js-dos/DOSBox-WASM, with no external requests/browser errors. No target Ghidra import/decryption or all-level/complete-edition/safety acceptance is claimed. **READ.ME forbids full-version redistribution**: archive, extracted files and the ~109 MB player remain ignored private cache, not public Git/CI assets. The bundled Windows DOSBox/SDL host was never executed. CASEFILES still refuses RAR, keeps local input unverified and preserves all ZIP/member limits. The canonical demo remains restricted; unrelated Railroad Runner and eXoDOS metadata are not recovery fallbacks.
 
 *Built 2026-09-13 · page: `casefiles.html` · controller: `js/casefiles.js` ·
 data: `js/krome-catalog.js` · headless proof: `tools/verify_casefiles.mjs`*
@@ -32,7 +32,7 @@ winnuke, c2myazz, boink, land, teardrop, newtear, nestea, jolt, synk4 — plus
 `winGateScan95`, ICQ attack tools, and `kr0menfo.zip`, the group's own info
 file. Footer: *"Copyright © 1995-98 Kr0me Corp - All rights reserved."*
 
-## The recovery problem, and the hash-gated answer
+## Historical recovery problem, and the hash-gated answer
 
 The build sandbox can reach `github.com`, `api.github.com` and
 `registry.npmjs.org` only — `web.archive.org` and `archive.org` are egress-
@@ -59,18 +59,24 @@ The design that survived contact with reality:
 | copy | item | size | md5 | sha1 | access |
 |---|---|---|---|---|---|
 | shareware ZIP | `msdos_Rodger_Ramrod_1996` | 8,433,873 B (16 files) | `d09be88736b388ea4dbb0887db8adfec` | `40154b55114302155ea19ffeb63102e7959ed98f` | **stream_only** |
-| eXoDOS repack | `exov5_2` → `eXo/eXoDOS/Rodger Ramrod (1996).zip` | 8,433,873 B | **same metadata md5** — no fresh local byte comparison | same | public torrent item; this is the copy the page fetches |
-| full game RAR | `cdfwps` ("Nonaz.com and Barneghetto Piratesoft", 1996) | 78,051,394 B (34 files) | `37c882b3e8b740c2ca5e6466dca947fc` | `aa7393ee651214879e1fcc3710772a6c285f8ea9` | public, `publicdomain/mark/1.0` — RAR, so no in-browser unpack here |
+| eXoDOS repack | `exov5_2` → `eXo/eXoDOS/Rodger Ramrod (1996).zip` | 8,433,873 B | **same metadata md5** — no fresh local byte comparison | same | metadata-only lead; **not** a current recovery fallback |
+| uploader-described full RAR | `cdfwps` (item date 1996; folder `[1997]`) | 78,051,394 B (34 files) | `37c882b3e8b740c2ca5e6466dca947fc` | `aa7393ee651214879e1fcc3710772a6c285f8ea9` | public item; uploader mark **not permission**; matching supplied copy inspected privately; RAR unsupported in CASEFILES |
 
-The eXoDOS zip unzips to the `rodger/` package already documented in
-`resources/src-62-rodger-ramrod-html5-app.md`: `RRR.BAT → STKRUN.EXE
-(39 KB, 16-bit MZ loader) → MAIN.EXE (642 KB)`, `RRR.DAT` (22 MB data),
-`READ.ME`, `*.DWM` music. The page hashes the fetched zip against the
-metadata-API SHA-1, unzips in memory, sniffs each member (MZ / NE / LE / PE)
-and routes: **STKRUN.EXE** decompiles as `x86:LE:16:Real Mode`; **MAIN.EXE**
-gets header routing — 16-bit stub or a mapped PE32 image through
-`x86:LE:32:default`. If archive.org refuses the fetch client-side (403), the
-page says so and offers the drop zone instead of pretending.
+The older `resources/src-62-rodger-ramrod-html5-app.md` documents a **demo**
+`rodger/` manifest (`RRR.BAT → STKRUN.EXE → MAIN.EXE`, `RRR.DAT`, `READ.ME`,
+`*.DWM`). Its sizes and inferred loader choices are **not** a fresh inspection
+of either candidate, nor the `cdfwps` listing. [Current full-candidate listing](https://archive.org/download/cdfwps/cdfwps.rar/)
+includes MAIN.EXE **1,007,839 B**, RRR.DAT **22,196,140 B** and RRR2.DAT
+**265,609,506 B**, plus a Windows DOSBox wrapper. These began as listing metadata; the later private supplied-copy inspection verified sizes, read the launch/config/legal files and used only DOS game files in separate WASM. No game bytes are bundled into CASEFILES.
+
+The current page requests **only the canonical demo ZIP**, gates on exact
+length/SHA-1 before bounded selected-member extraction, and has no eXoDOS or
+full-RAR fallback. A real-mode MZ could use `x86:LE:16:Real Mode`; an actual
+mapped PE32 can use `x86:LE:32:default`. LE/LX/NE protected-mode images need an
+appropriate loader, **not just a language dropdown**. The later supplied MAIN.EXE has an LE secondary header at 11,408; no target decompiler import established a complete protected-mode mapping. A refused fetch leaves no recovered-member
+actions. Authorized local inputs remain unverified; RAR and oversized input
+are explicitly refused rather than presented as COM disassembly. Ghidra-WASM
+is not the separate js-dos gameplay runtime.
 
 ## What ships in the repo
 
@@ -93,7 +99,7 @@ page says so and offers the drop zone instead of pretending.
   `js/casefiles.js`, `js/krome-catalog.js`, `css/casefiles.css`, `demo.exe`.
   (`vendor/fflate/index.mjs` was already precached.)
 
-## Verification status of this session
+## Historical implementation verification (not current target acceptance)
 
 * `tools/verify_casefiles.mjs` — **ALL CHECKS PASSED** (catalog 199/199,
   base32 vectors, MZ math, zip round-trip, 2 real wasm decompiles).
@@ -108,9 +114,7 @@ page says so and offers the drop zone instead of pretending.
 
 ## Honest limits
 
-* Sandbox egress means no Kr0me Corp or Ramrod bytes were downloaded *here*;
-  the first real recovery happens in a visitor's browser, with the verdict
-  badge as the receipt.
+* At the original implementation stage, sandbox egress prevented byte-exact recovery here. The later **user-supplied Drive archive** changed Ramrod acquisition status only; it did not establish a Kr0me Corp recovery, target Ghidra decompilation, redistribution right or full-game completion. The CASEFILES browser still uses its own unchanged hash-before-parser canonical gate.
 * Twelve files the site linked (`phAse-0.zip`, `euthan.zip`, `scythe.zip`,
   `deshadow.zip`, `ether.zip`, `theta.zip`, `pin-g.zip`, `spoofit.zip`,
   `ctelec1/3.zip`, `radcommo.zip`, `ciasws.zip`) were never captured with

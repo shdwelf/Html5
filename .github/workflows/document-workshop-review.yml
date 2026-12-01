@@ -18,6 +18,10 @@ on:
       - 'tests/lib-ebook-ui.mjs'
       - 'tests/postcard-forge*'
       - 'tests/test_document_workshop.py'
+      - 'tests/test_booklet_imposition.py'
+      - 'tests/booklet-imposition-render.py'
+      - 'tests/ramrod-local.test.mjs'
+      - 'tests/ramrod-player-browser.mjs'
       - 'tools/document-workshop/**'
       - 'tools/earthenterprise/**'
       - 'tools/usgs-storage-inventory.mjs'
@@ -64,13 +68,39 @@ jobs:
           python -m unittest discover -s tests -p test_document_workshop.py -v
           bash -n tools/document-workshop/run-ghidra.sh
           npm run check:casefiles
-          node --test tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs
+          node --test tests/casefiles-recovery.test.mjs tests/casefiles-local-input.test.mjs tests/casefiles-4dwm.test.mjs tests/ramrod-local.test.mjs
       - name: Check local document conversion and postcard exports
         run: |
           node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
           node tests/ebook-converter-browser.mjs
           node tests/postcard-forge-browser.mjs
           node tests/casefiles-recovery-browser.mjs
+          # ORIGINAL synthetic COM only; never acquire or upload the private game.
+          node tests/ramrod-player-browser.mjs
+  booklet-imposition:
+    # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install hash-pinned parser and independent test renderer
+        run: |
+          python -m pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes -r tools/document-workshop/requirements-test.txt
+      - name: Exercise bounded CLI, original vector content and independent rendering
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_booklet_imposition.py -v
+          python tests/booklet-imposition-render.py --output .cache/document-workshop/booklet-proof
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: original-booklet-content-proof-${{ github.sha }}
+          path: .cache/document-workshop/booklet-proof/
+          retention-days: 30
+          if-no-files-found: error
   print-reference:
     # Fixed 1895 reference requested for this PR, never a driver/demo download.
     if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.fetch_print_reference)

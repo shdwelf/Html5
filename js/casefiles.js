@@ -16,7 +16,7 @@ import {
 } from "./x86dis.js";
 import { GhidraWasm } from "./ghidra-wasm.js";
 import { unzipSync, unzlibSync } from "../vendor/fflate/browser.mjs";
-import { fetchVerifiedCaseZip } from "./casefiles-archive.js";
+import { fetchVerifiedCaseZip, readLocalCaseInput } from "./casefiles-archive.js";
 import { dissect } from "./artifacts.js";
 import {
   SITE, LIBRARY, NOT_CAPTURED, CURATED, RAMROD, METHOD, REFERENCES,
@@ -540,7 +540,14 @@ function renderRamrodPanel(host) {
   panel.append(body);
   panel.append(el("div", { id: "ramrodMembers", class: "members" }));
   host.append(panel);
-  host.append(el("p", { class: "panel-note", text: "Use the local file input above for files you are entitled to possess. Local drops are not archive-verified; nothing is executed or uploaded." }));
+  host.append(el("section", { class: "panel", id: "ramrodFullReference" },
+    el("div", { class: "panel-head" }, el("h2", { text: "cdfwps — uploader-described full game" }), el("span", { class: "panel-tag", text: "read-only catalog · no game bundled" })),
+    el("p", { class: "panel-note", text: `${RAMROD.full.file}: ${RAMROD.full.bytes.toLocaleString("en-US")} bytes. ${RAMROD.full.note}` }),
+    el("p", { class: "panel-note", text: "The listing includes a 265,609,506-byte RRR2.DAT and a different-size MAIN.EXE. Those differences support a distinct full-game candidate, not a verified completeness, version, encryption or safety result. The bundled DOSBOX/DOSBox.exe is a Windows host program, not our WASM." }),
+    el("p", { class: "panel-note", text: "Reuse the existing Ghidra-WASM only for bounded, lawfully obtained extracted code. It is a static decompiler, not the separate js-dos/DOSBox-WASM gameplay runtime. LE/LX/NE payloads require an appropriate loader; selecting 32-bit mode alone does not map them. No automatic RAR fetch, game launch or limit increase." }),
+    el("a", { href: RAMROD.full.url, target: "_blank", rel: "noopener noreferrer", text: "Archive item / uploader claim ↗" }),
+  ));
+  host.append(el("p", { class: "panel-note", text: "Use the local file input above for files you are entitled to possess: ZIP ≤16 MiB, expansion ≤64 MiB, selected code/text or raw file ≤8 MiB, 256 entries. RAR is refused, never treated as COM code. Local drops are not archive-verified; nothing is executed or uploaded." }));
   const existing = state.recovered.get("ramrod");
   if (existing) renderRamrodMembers(existing);
 }
@@ -1438,7 +1445,7 @@ function renderRamrodDossier(host) {
   host.append(renderHashTable("The three archive copies", [
     ["shareware ZIP (stream-only)", R.shareware, R.shareware.url],
     ["eXoDOS metadata lead (access/rights unverified)", R.exodos, "https://archive.org/details/" + R.exodos.item],
-    ["full RAR (uploader rights label unverified)", R.full, R.full.url],
+    ["uploader-described full RAR (edition/rights unverified)", R.full, R.full.url],
   ]));
   const man = el("table", { class: "hash-table" });
   man.append(el("thead", {}, el("tr", {}, el("th", { text: "file" }), el("th", { text: "size" }), el("th", { text: "role" }))));
@@ -1446,7 +1453,19 @@ function renderRamrodDossier(host) {
   for (const m of R.manifest) tb.append(el("tr", {},
     el("td", { text: m.file }), el("td", { text: fmtBytes(m.bytes) }), el("td", { text: m.role })));
   man.append(tb);
-  host.append(el("section", { class: "case-block" }, el("h3", { text: "Package manifest (src-62)" }), man));
+  host.append(el("section", { class: "case-block" }, el("h3", { text: "Historical demo manifest (src-62; not cdfwps)" }), man));
+  const fullListing = el("table", { class: "hash-table" });
+  fullListing.append(el("thead", {}, el("tr", {}, el("th", { text: "listed file" }), el("th", { text: "bytes" }), el("th", { text: "metadata interpretation" }))));
+  const fullRows = el("tbody");
+  for (const member of R.full.listedMembers) fullRows.append(el("tr", {},
+    el("td", { text: member.file }), el("td", { text: member.bytes.toLocaleString("en-US") }), el("td", { text: member.role })));
+  fullListing.append(fullRows);
+  host.append(el("section", { class: "case-block", id: "ramrodFullListing" },
+    el("h3", { text: "cdfwps — selected metadata rows, not in-page extracted members" }),
+    el("p", { class: "panel-note", text: `Root: ${R.full.listingRoot}. ${R.full.dateConflict} ${R.full.note}` }),
+    fullListing,
+    el("a", { href: R.full.listing, target: "_blank", rel: "noopener noreferrer", text: "Source listing (no member download) ↗" }),
+  ));
   const rec = state.recovered.get("ramrod");
   if (rec?.verified === true) {
     const list = el("div", { class: "members" });
@@ -1774,17 +1793,19 @@ function wireDrop() {
 }
 
 async function ingestLocal(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
-    let members;
-    try { members = unzipSync(bytes); } catch (err) { logTo(`${file.name}: not a zip we can open (${err.message})`, "error"); return; }
-    state.caseId = state.caseId || "local";
-    const names = Object.keys(members);
-    logTo(`${file.name} — ${names.length} members, local drop (not hash-verified)`, "info");
-    const pick = names.filter((n) => /\.(exe|com|sys|ovl)$/i.test(n));
-    openLocalPicker(file.name, members, pick);
-  } else {
-    loadArtifact(file.name, bytes, "local drop (not hash-verified)");
+  try {
+    const input = await readLocalCaseInput(file);
+    if (input.kind === "zip") {
+      state.caseId = state.caseId || "local";
+      const names = Object.keys(input.members);
+      logTo(`${file.name} — ${input.entries.length} indexed; ${names.length} bounded code/text members opened, local drop (not hash-verified). Other members remain metadata-only.`, "info");
+      const pick = names.filter((n) => /\.(exe|com|sys|ovl)$/i.test(n));
+      openLocalPicker(file.name, input.members, pick);
+    } else {
+      loadArtifact(file.name, input.bytes, "local drop (not hash-verified)");
+    }
+  } catch (err) {
+    logTo(`${file.name}: not opened — ${err.message}`, "error");
   }
 }
 
@@ -1792,7 +1813,7 @@ function openLocalPicker(zipName, members, suggested) {
   const host = $("dossierBody");
   const block = el("section", { class: "case-block" },
     el("h3", { text: `${zipName} — ${Object.keys(members).length} members` }),
-    el("p", { class: "panel-note", text: suggested.length ? `Executables: ${suggested.slice(0, 12).join(", ")}` : "No .exe/.com names detected — pick any member:" }));
+    el("p", { class: "panel-note", text: !Object.keys(members).length ? "No bounded code/text members selected. Other entries remain metadata-only; nothing sent to static analysis." : suggested.length ? `Executables: ${suggested.slice(0, 12).join(", ")}` : "No executable names detected — select a bounded text/static member:" }));
   const list = el("div", { class: "members" });
   const order = [...suggested, ...Object.keys(members).filter((n) => !suggested.includes(n))];
   for (const name of order.slice(0, 200)) {

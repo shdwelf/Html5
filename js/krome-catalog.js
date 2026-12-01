@@ -418,7 +418,19 @@ export const RAMROD = {
     filecount: 34,
     license: "publicdomain/mark/1.0",
     url: "https://archive.org/details/cdfwps",
-    note: "RAR container — no in-browser unrar here, so the dossier lists it for provenance only",
+    note: "Uploader calls this the full game; completeness/edition and rights are not independently verified. A matching user-supplied RAR was inspected privately and reached initial graphics in separate DOSBox-WASM, not all-level acceptance. READ.ME forbids full-version redistribution. CASEFILES still does not unpack/launch RAR and keeps its 16 MiB archive limit; no game bytes are bundled here.",
+    listing: "https://archive.org/download/cdfwps/cdfwps.rar/",
+    listingRoot: "cdfwps/Rodger Ramrod [1997]/RRR/",
+    dateConflict: "Item date 1996; folder label [1997] and many member timestamps 1997-05-28. Neither establishes an exact release/version.",
+    listedMembers: [
+      { file: "STKRUN.EXE", bytes: 39229, role: "private bounded header inspection: MZ; no target decompiler import/packing verdict" },
+      { file: "MAIN.EXE", bytes: 1007839, role: "private header inspection: MZ + LE at offset 11408; protected-mode loader not validated in the lab" },
+      { file: "DOS4GW.EXE", bytes: 265396, role: "DOS extender, not proof of encryption" },
+      { file: "RRR.BAT", bytes: 29, role: "private launcher inspection: STKRUN MAIN.EXE; run only in separate DOSBox-WASM" },
+      { file: "RRR.DAT", bytes: 22196140, role: "game data; preserved privately, not a CASEFILES input" },
+      { file: "RRR2.DAT", bytes: 265609506, role: "additional large data file; alone exceeds the lab's 64 MiB expanded ZIP limit" },
+      { file: "DOSBOX/DOSBox.exe", bytes: 3727360, role: "bundled Windows host executable; not the game or our browser WASM" },
+    ],
   },
 
   /** Package manifest as documented in resources/src-62 (extracted from the eXoDOS zip). */
@@ -436,8 +448,9 @@ export const RAMROD = {
     "protected-mode game built by three brothers in St Charles, Illinois. The " +
     "shareware and eXoDOS records list matching MD5, SHA-1 and CRC-32, an identity " +
     "lead rather than a new byte comparison. The canonical item is restricted. " +
-    "No Ramrod bytes were acquired/imported here; no encryption or decryption " +
-    "was established. Railroad Runner's unrelated rrr.ZIP is not this game.",
+    "A matching user-supplied full-candidate RAR was inspected and initially booted " +
+    "privately in DOSBox-WASM, not imported into this static lab. No encryption " +
+    "or decryption was established. Railroad Runner's unrelated rrr.ZIP is not this game.",
 };
 
 /* ------------------------------------------------------------------ riddle */
@@ -1397,7 +1410,7 @@ export const REFERENCES = [
   { label: "Kr0me Corp archive catalogue (May 8, 1999)", url: "https://web.archive.org/web/19990508015502/http://members.tripod.com/~retrotech/files.html" },
   { label: "GeoCities hacking links page indexing kr0mecorp", url: "https://www.oocities.org/timessquare/lair/6606/hacks1.html" },
   { label: "Internet Archive — Rodger Ramrod (shareware, stream-only)", url: "https://archive.org/details/msdos_Rodger_Ramrod_1996" },
-  { label: "Internet Archive — Rodger Ramrod full game (public domain mark)", url: "https://archive.org/details/cdfwps" },
-  { label: "Internet Archive — eXoDOS v5.2 (the byte-identical repack)", url: "https://archive.org/details/exov5_2" },
+  { label: "Internet Archive — uploader full-game/public-domain claims (not verified rights)", url: "https://archive.org/details/cdfwps" },
+  { label: "Internet Archive — eXoDOS v5.2 (metadata-match lead; not fresh byte comparison)", url: "https://archive.org/details/exov5_2" },
   { label: "src-62 — the Rodger Ramrod HTML5 wrapper in this repository", url: "https://github.com/shdwelf/Html5/blob/arena/01a098c1-html5/resources/src-62-rodger-ramrod-html5-app.md" },
 ];

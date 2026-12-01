@@ -467,7 +467,61 @@
       "bookletDigitalFaces": 4,
       "physicalPrinterRun": false,
       "catalogsUnchanged": "106 public / 109 network / 2 private; Forge is a separate candidate, not a registered restoration",
-      "nativeGate": "Old 42b4d7fe success does not certify this code. Subsequent exact-head CI is required; consult PR260."
+      "nativeGate": "Historical local receipt. PR260 exact-head acceptance and merge subsequently completed; neither that head nor the prior 42b4d7fe result certifies this follow-up's later edits."
+    },
+    "cdfwpsBookletLocal": {
+      "status": "historical-pre-acquisition-local-proof",
+      "receipt": "artifacts/document-workshop/cdfwps-booklet-follow-up.json",
+      "nodeTests": 62,
+      "pythonUnitGroups": 12,
+      "chromiumAndDeliveryGroups": 4,
+      "independentPdfRenderCases": 4,
+      "pdfFaces": 28,
+      "contentPlacements": 52,
+      "countNote": "Distinct checks within this receipt, not additive to overlapping historical receipts. No new native/device or remote CI acceptance.",
+      "contentImpositionTool": "tools/document-workshop/impose-booklet.py; separate bounded POSIX host CLI, not an in-browser Forge feature",
+      "fullGameResult": "At this historical receipt stage only metadata was inspected. Later user-supplied archive acquisition/private initial WASM run is recorded separately in ramrodPrivateLocal; do not relabel the earlier tests.",
+      "casefilesResult": "RAR extension/magic refused before full read/raw-COM; local ZIP uses unchanged canonical bounds and remains unverified; standalone/XDC/SITE-K rebuilt",
+      "jarWikiAndForge": "Unchanged previous deliverables, not newly refreshed",
+      "physicalPrinterRun": false,
+      "nativeDeviceRun": false,
+      "catalogsUnchanged": "106 public / 109 network / 2 private; no new registered restoration"
+    },
+    "ramrodPrivateLocal": {
+      "status": "local-passed-exact-head-pr-checks-required",
+      "receipt": "artifacts/document-workshop/ramrod-private-review.json",
+      "sourceBytes": 78051394,
+      "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+      "archiveFiles": 34,
+      "archiveDirectories": 4,
+      "declaredExpandedBytes": 294945105,
+      "selectedDosMusicFiles": 23,
+      "privateNodeTests": 11,
+      "originalSyntheticComBrowserControl": true,
+      "targetScope": "Original DOS chain/banner and operator-paced keyboard responses to initial graphics/reset only, not all-level/full-edition/device/host/security acceptance. Earlier capture/idle failures retained; root cause unestablished.",
+      "runtimeBannerObserved": "RRR Ver:1.20 05/28/97",
+      "redistribution": "Included READ.ME forbids full-version redistribution. Game, archive, extracted bytes and generated player stay in ignored cache; no CI acquisition/upload or public catalog addition.",
+      "staticTarget": "Passive MAIN.EXE MZ + LE at offset 11408. No Ramrod Ghidra import/decompile, encryption proof or successful decryption.",
+      "casefilesBoundsUnchanged": true,
+      "allLevelsAccepted": false,
+      "physicalPrinterRun": false,
+      "nativeDeviceRun": false,
+      "realWebxdcHostAccepted": false,
+      "remoteCi": "Read the actual new PR exact-head checks; historical PR260 results do not certify this follow-up.",
+      "freshScopedCounts": {
+        "nodeTests": 73,
+        "pythonUnitGroups": 12,
+        "chromiumAndDeliveryGroups": 15,
+        "independentPdfRenderCases": 4,
+        "pdfFaces": 28,
+        "contentPlacements": 52
+      },
+      "privatePackage": {
+        "bytes": 109286705,
+        "sha256": "5ddd9446d57ccb4cecbd20bbb510e24989a702f3641e5edfb4ccb97ebbcb904b",
+        "fullRebuildByteIdentical": true,
+        "gitTracked": false
+      }
     }
   },
   "standingGates": [
@@ -511,8 +565,8 @@
       "selectedWikiDraft": "docs/github-wiki/Document-Workshop.md",
       "copilotReminder": ".github/copilot-instructions.md",
       "ebookStatus": "Bounded lossy local conversion in existing reader, actual standalone/XDC/JAR readback; not all-type universal conversion/DRM removal.",
-      "printingStatus": "Four original A4/Letter 8/16-page calibration sets and independent real PDF page-box check; no physical proof. Historical reference acquisition configured, not locally completed.",
-      "ramrodStatus": "Restricted canonical item not acquired/imported/decrypted; unrelated rrr.ZIP and existing web-wrapper distinguished. Integrity gate repaired and tested with synthetic bytes.",
+      "printingStatus": "Four original calibration sets remain blank. New bounded POSIX CLI actually imposes supplied static PDF content into A4/Letter 8/16-page signatures; four independent render cases/28 faces/52 placements passed locally. No physical proof or in-browser imposition. Historical reference has prior remote PR260 evidence, no new local acquisition.",
+      "ramrodStatus": "Supplied cdfwps.rar acquired/hash-verified privately; 34 files+4 directories, 23 DOS/music members CRC-checked and packaged with existing DOSBox-WASM. Original banner/input/initial graphics/reset observed, not all-level/full-edition/device acceptance. READ.ME prohibits full-version redistribution; bytes stay outside Git/CI. MAIN.EXE has LE secondary header; no target Ghidra/decryption result. CASEFILES RAR refusal/local ZIP bounds/unverified provenance unchanged.",
       "geeStatus": "CentOS Dockerfile unbuilt; no installed encrypted bootable QCOW2; retained USGS source bytes 2,809,013, actual Fusion import zero, built database unknown.",
       "stillOpen": [
         "Massey district-office/GHS-lab identification",
