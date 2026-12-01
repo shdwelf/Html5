@@ -27,13 +27,21 @@ assert.ok(lstatSync(app).isDirectory());
 const output = validatePrivateOutput(args[4]);
 const provenance = JSON.parse(readFileSync(regularFile(path.join(app, 'provenance.json')), 'utf8'));
 assert.equal(provenance.source.sha256, RAMROD_RAR_PIN.sha256);
+assert.equal(provenance.schema, 'private-ramrod-conversion/2');
+assert.ok(['all-files', 'dos-only'].includes(provenance.contents));
+if (provenance.contents === 'all-files') {
+  assert.equal(provenance.preservation.files, 34); assert.equal(provenance.preservation.directories, 4);
+  assert.deepEqual(provenance.excluded, []); assert.equal(provenance.preservation.originalPaths, true);
+}
+assert.equal(provenance.startup.windowsWrapperExecuted, false);
+assert.equal(provenance.startup.originalInstallerExecuted, false);
 const bundle = regularFile(path.join(app, 'roms/ramrod.jsdos'), provenance.bundle.bytes);
 const hash = async file => { const digest = createHash('sha256'); for await (const part of createReadStream(file)) digest.update(part); return digest.digest('hex'); };
 assert.equal(await hash(bundle), provenance.bundle.sha256, 'Actual local bundle identity differs');
 const deps = await browserDeps(); assert.ok(deps, 'Pinned browser dependencies required');
 mkdirSync(output, { mode: 0o700 });
 const requests = [], external = [], errors = [], consoleErrors = [];
-const receipt = { schema: 'private-ramrod-initial-runtime/1', sourceSha256: provenance.source.sha256, bundleSha256: provenance.bundle.sha256, scope: 'Initial banner/content-gate keyboard responses and first graphical frames only; NOT all-level gameplay, complete edition, real Webxdc host, physical device/audio or a security acceptance', allLevelsAccepted: false, steps: [] };
+const receipt = { schema: 'private-ramrod-initial-runtime/2', contents: provenance.contents, preservedOriginalFiles: provenance.preservation.files, preservedOriginalDirectories: provenance.preservation.directories, sourceSha256: provenance.source.sha256, bundleSha256: provenance.bundle.sha256, scope: 'Initial banner/content-gate keyboard responses and first graphical frames only; NOT all-level gameplay, complete edition, real Webxdc host, physical device/audio or a security acceptance', allLevelsAccepted: false, steps: [] };
 const server = createServer((req, res) => {
   if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405).end(); return; }
   let name;
@@ -64,6 +72,11 @@ try {
     await page.goto(origin, { waitUntil: 'networkidle0' });
     assert.ok(await page.$eval('#boot', el => el.disabled));
     assert.ok(!requests.some(name => name.endsWith('.jsdos')));
+    await page.click('summary'); await page.click('#inventoryButton');
+    await page.waitForFunction(expected => document.getElementById('inventoryStatus').textContent.includes(expected), {}, provenance.preservation.files + ' files + ' + provenance.preservation.directories + ' directories');
+    assert.ok(!requests.some(name => name.endsWith('.jsdos')), 'Reading inventory must not start the game');
+    receipt.steps.push({ localInventoryReadWithoutExecution: true, originalFiles: provenance.preservation.files, originalDirectories: provenance.preservation.directories });
+    await page.click('summary');
     await page.click('#consent'); await page.click('#boot');
     await page.waitForFunction(() => window.ramrodDiagnostics.ready && window.ramrodDiagnostics.stdout.join('').includes('Press any key to start'), { timeout: 90000 });
     receipt.steps.push({ initialDosBanner: true, bannerObserved: await page.evaluate(() => window.ramrodDiagnostics.stdout.find(text => text.startsWith('RRR Ver:'))?.trim()) });

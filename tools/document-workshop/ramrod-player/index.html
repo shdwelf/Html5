@@ -5,13 +5,14 @@
 <link rel="stylesheet" href="./js-dos/js-dos.css"><link rel="stylesheet" href="./player.css">
 <script src="./webxdc.js"></script><script src="./js-dos/js-dos.js"></script><script src="./player.js" defer></script>
 </head><body>
-<header><div><h1>Rodger Ramrod</h1><p>User-supplied archive · local DOSBox-WASM · not Ghidra</p></div><button id="reset" type="button">Stop / reset</button></header>
+<header><div><h1>Rodger Ramrod</h1><p>Headline Harry-style js-dos · local DOSBox-WASM · not Ghidra</p></div><button id="reset" type="button">Stop / reset</button></header>
 <main id="stage"><div id="dosbox" tabindex="0" aria-label="DOS game display"></div><section id="gate">
-<h2>Local preservation copy</h2><p>This package uses the user's supplied <code>cdfwps.rar</code> game files and the repository's existing js-dos runtime. The bundled Windows DOSBox/SDL programs are excluded. No torrent, archive download, cloud save or external service is used.</p>
-<p><strong>Adult-content title.</strong> Launch only if appropriate for you. The original <code>READ.ME</code> explicitly forbids full-version redistribution; this private conversion does not grant publishing rights. Do not publicly redistribute the game or this package.</p>
+<div class="gate-content"><h2>Local archive player</h2><p>This player uses the same local js-dos runtime and boot/focus pattern as Headline Harry. The default <strong>all-files</strong> build preserves all 34 files and four directory entries from the supplied <code>cdfwps.rar</code>, with their original paths. Legacy Windows programs, original configs, source archive, logs and screenshots are retained as data; they are <strong>not</strong> the browser runtime or startup.</p>
+<details><summary>Packaged files and preservation receipt</summary><p class="small">Read the prepared local inventory without starting the emulator. This is a build receipt, not a fresh browser hash verification, rights grant or safety verdict. An explicitly requested legacy DOS-only build has a smaller inventory.</p><button id="inventoryButton" type="button">Read packaged inventory</button><p id="inventoryStatus" role="status" aria-live="polite"></p><pre id="inventoryText"></pre></details>
+<p><strong>Adult-content title.</strong> Launch only if appropriate for you. The original <code>READ.ME</code> explicitly forbids full-version redistribution. Keep this supplied-file conversion private.</p>
 <label><input id="consent" type="checkbox"> I choose to run this supplied adult-content DOS game locally.</label>
 <button id="boot" type="button" disabled>Start DOSBox-WASM</button>
-<p class="small">Large local bundle: allow time for loading. A ready emulator is not proof of full-game completeness, all-level compatibility or security. Use Stop / reset to terminate this page's emulator.</p>
-</section></main>
-<footer><p id="status" role="status" aria-live="polite">Stopped. No game code has run in this page.</p><p class="small">Click the display to focus keyboard/mouse. The js-dos sidebar supplies an on-screen keyboard. This app keeps no cloud/save-account credentials; host/device and physical controls still require testing.</p></footer>
+<p class="small">The DOS batch is mounted directly; the outer Windows launcher and installer are never started automatically. No torrent, remote archive download or cloud service is used. A ready emulator is not full-game, device or security acceptance. Stop / reset unloads it.</p>
+</div></section></main>
+<footer><p id="status" role="status" aria-live="polite">Stopped. No game code has run in this page.</p><p class="small">Click the display to focus keyboard/mouse. The js-dos sidebar supplies an on-screen keyboard. No cloud/account credentials or durable-save guarantee; real host/device controls still need testing.</p></footer>
 </body></html>

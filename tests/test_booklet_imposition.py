@@ -63,6 +63,45 @@ class BookletImposition(unittest.TestCase):
             with self.assertRaises(ValueError):
                 booklet.signature_plan(*args)
 
+    def test_right_binding_mirrors_every_face_without_changing_signatures_or_source_order(self):
+        for count in range(1,65):
+            for signature in (8,16):
+                left=booklet.signature_plan(count,signature,'left')
+                right=booklet.signature_plan(count,signature,'right')
+                self.assertEqual(len(left),len(right))
+                for l,r in zip(left,right):
+                    self.assertEqual({k:v for k,v in l.items() if k!='pages'},
+                                     {k:v for k,v in r.items() if k!='pages'})
+                    self.assertEqual(r['pages'],list(reversed(l['pages'])))
+                self.assertEqual(sorted(n for face in right for n in face['pages'] if n is not None),list(range(1,count+1)))
+        self.assertEqual([f['pages'] for f in booklet.signature_plan(7,8,'right')],[[1,None],[7,2],[3,6],[5,4]])
+        self.assertEqual([f['pages'] for f in booklet.signature_plan(19,16,'right')][-2:],[[17,None],[19,18]])
+        for binding in ('rtl','top','',None,False):
+            with self.assertRaises(ValueError):booklet.signature_plan(7,8,binding)
+            with self.assertRaises(ValueError):booklet.impose_pdf(source_pdf(1),'a4',8,binding)
+
+    def test_right_bound_real_content_uses_the_mirrored_slot_not_mirrored_text(self):
+        data=source_pdf()
+        left,_,_=booklet.impose_pdf(data,'letter',8,'left')
+        output,order,receipt=booklet.impose_pdf(data,'letter',8,'right')
+        self.assertNotEqual(left,output)
+        self.assertEqual(output,booklet.impose_pdf(data,'letter',8,'right')[0])
+        self.assertEqual(receipt['binding'],'right'); self.assertEqual(order['binding'],'right')
+        self.assertEqual(receipt['source']['sha256'],booklet.sha256(data).hexdigest())
+        reader=PdfReader(BytesIO(output))
+        for page,face in zip(reader.pages,order['faces']):
+            self.assertEqual(page.extract_text().split(),[f'SOURCE-PAGE-{n:02}' for n in face['pages'] if n is not None])
+            for slot,placement in enumerate(face['placements']):
+                if placement:
+                    self.assertEqual(placement['sourcePage'],face['pages'][slot])
+                    self.assertEqual(placement['slot'],slot)
+                    self.assertGreater(placement['scale'],0,'text/content is not reflected with a negative scale')
+                    if slot==0:
+                        self.assertLess(placement['x'],396)
+                    else:
+                        self.assertGreater(placement['x'],396)
+        self.assertIn('no bidi/text reshaping',receipt['scope'])
+
     def test_real_vector_pdf_has_physical_faces_correct_text_and_deterministic_receipt(self):
         data=source_pdf()
         for paper,size in booklet.PAPERS.items():
@@ -141,14 +180,21 @@ class BookletImposition(unittest.TestCase):
             source=base/'source.pdf'
             source.write_bytes(source_pdf())
             out=base/'output'
-            def run(path=source,dest=out):
+            def run(path=source,dest=out,binding='left'):
                 return subprocess.run([sys.executable,str(ROOT/'tools/document-workshop/impose-booklet.py'),str(path),
-                                       '--output',str(dest),'--paper','letter','--signature','8'],
+                                       '--output',str(dest),'--paper','letter','--signature','8','--binding',binding],
                                       capture_output=True,text=True,env=os.environ.copy(),timeout=70)
             result=run()
             self.assertEqual(result.returncode,0,result.stderr)
             receipt=json.loads(result.stdout)
             self.assertEqual(receipt,json.loads((out/'receipt.json').read_text()))
+            self.assertEqual(receipt['binding'],'left')
+            right=run(dest=base/'right-bound',binding='right')
+            self.assertEqual(right.returncode,0,right.stderr)
+            self.assertEqual(json.loads(right.stdout)['binding'],'right')
+            self.assertEqual(json.loads((base/'right-bound/page-order.json').read_text())['faces'][0]['pages'],[1,None])
+            self.assertNotEqual(run(dest=base/'invalid-binding',binding='rtl').returncode,0)
+            self.assertFalse((base/'invalid-binding').exists())
             self.assertEqual(sorted(p.name for p in out.iterdir()),['booklet.pdf','page-order.json','receipt.json'])
             before=(out/'booklet.pdf').read_bytes()
             self.assertNotEqual(run().returncode,0)

@@ -43,8 +43,16 @@ export function validateRamrodListing(rows) {
     if (!/^\d+$/u.test(row.Size)) throw Error('Invalid RAR member length');
     const bytes = Number(row.Size);
     if (!Number.isSafeInteger(bytes) || bytes > RAMROD_PRIVATE_LIMITS.member || row.Folder === '+' && bytes !== 0) throw Error('RAR member bound exceeded');
+    if (row.Folder === '-' && !/^[a-fA-F0-9]{8}$/u.test(row.CRC || '')) throw Error('Invalid RAR CRC');
     expanded += bytes;
     if (expanded > RAMROD_PRIVATE_LIMITS.expanded) throw Error('RAR expansion bound exceeded');
+  }
+  for (const row of rows) {
+    const parts = row.Path.split('/');
+    for (let i = 1; i < parts.length; i++) {
+      const parent = rows.find(r => r.Path.toLowerCase() === parts.slice(0, i).join('/').toLowerCase());
+      if (parent && parent.Folder !== '+') throw Error('RAR file/directory parent conflict');
+    }
   }
   return { entries: rows.length, files: rows.filter(r => r.Folder === '-').length, expanded };
 }
@@ -63,7 +71,7 @@ export function planRamrodGame(rows) {
   return { summary, files: chosen.sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0) };
 }
 
-export const RAMROD_DOSBOX_CONF = `[jsdos]
+export const RAMROD_DOS_ONLY_CONF = `[jsdos]
 # Local user-supplied DOS game; no bundled Windows host is used.
 [sdl]
 fullscreen=false
@@ -102,3 +110,21 @@ c:
 cd RRR
 RRR.BAT
 `;
+
+// Preserve the source paths (including spaces/brackets); mount the host-side
+// VFS path directly, not a guessed DOS 8.3 alias or the Windows wrapper BAT.
+export const RAMROD_DOSBOX_CONF = RAMROD_DOS_ONLY_CONF.replace(
+  'mount c .\nc:\ncd RRR\n', 'mount c "./cdfwps/Rodger Ramrod [1997]/RRR"\nc:\n');
+
+export function planRamrodArchive(rows, { contents = 'all-files' } = {}) {
+  if (!['all-files', 'dos-only'].includes(contents)) throw Error('Contents must be all-files or dos-only');
+  const game = planRamrodGame(rows); // Required DOS launch/data members in both modes.
+  if (contents === 'dos-only') return { ...game, contents, directories: [], config: RAMROD_DOS_ONLY_CONF };
+  return {
+    contents, summary: game.summary, config: RAMROD_DOSBOX_CONF,
+    files: rows.filter(row => row.Folder === '-').map(row => ({
+      source: row.Path, name: row.Path, bytes: Number(row.Size), crc32: row.CRC.toLowerCase(),
+    })).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0),
+    directories: rows.filter(row => row.Folder === '+').map(row => row.Path + '/').sort(),
+  };
+}

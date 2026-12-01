@@ -27,9 +27,9 @@ GUTTER = 12.0
 REQUIRED_PYPDF = '7.2.0'
 
 
-def signature_plan(pages, signature=16):
-    if type(pages) is not int or not 1 <= pages <= MAX_PAGES or signature not in (8, 16):
-        raise ValueError('Require 1–64 source pages and 8- or 16-page signatures')
+def signature_plan(pages, signature=16, binding='left'):
+    if type(pages) is not int or not 1 <= pages <= MAX_PAGES or signature not in (8, 16) or binding not in ('left', 'right'):
+        raise ValueError('Require 1–64 source pages, 8- or 16-page signatures and left/right binding')
     faces = []
     for offset in range(0, pages, signature):
         actual = min(signature, pages - offset)
@@ -40,7 +40,7 @@ def signature_plan(pages, signature=16):
             for side, pair in [('front', (padded - 2 * sheet, 1 + 2 * sheet)),
                                ('back', (2 + 2 * sheet, padded - 1 - 2 * sheet))]:
                 faces.append({'signature': offset // signature + 1, 'sheet': sheet + 1,
-                              'side': side, 'pages': [number(n) for n in pair]})
+                              'side': side, 'pages': [number(n) for n in (pair if binding == 'left' else reversed(pair))]})
     return faces
 
 
@@ -110,7 +110,7 @@ def checked_box(page):
     return values, unit
 
 
-def impose_pdf(data, paper='letter', signature=16):
+def impose_pdf(data, paper='letter', signature=16, binding='left'):
     import pypdf
     if pypdf.__version__ != REQUIRED_PYPDF:
         raise ValueError('Install the exact hash-pinned tools/document-workshop/requirements.txt')
@@ -129,13 +129,13 @@ def impose_pdf(data, paper='letter', signature=16):
         page_tree_maximum_page_entries=MAX_OBJECTS,
     ):
         try:
-            return _impose_pdf(data, paper, signature)
+            return _impose_pdf(data, paper, signature, binding)
         except pypdf.errors.PyPdfError as error:
             # Do not echo document-supplied object names/text as diagnostics.
             raise ValueError(f'Static PDF parser/bounds refusal ({type(error).__name__})') from None
 
 
-def _impose_pdf(data, paper, signature):
+def _impose_pdf(data, paper, signature, binding):
     from pypdf import PdfReader, PdfWriter, Transformation
     from pypdf.generic import ArrayObject, ByteStringObject
     if paper not in PAPERS or not 1 <= len(data) <= MAX_INPUT or not data.startswith(b'%PDF-'):
@@ -145,7 +145,7 @@ def _impose_pdf(data, paper, signature):
     if reader.is_encrypted:
         raise ValueError('Encrypted PDF refused; no password or decryption route')
     count = len(reader.pages)
-    faces = signature_plan(count, signature)
+    faces = signature_plan(count, signature, binding)
     check_static_graph(reader)
     pages = []
     # pypdf 7 requires a writer-owned page when normalizing rotation/content.
@@ -184,22 +184,22 @@ def _impose_pdf(data, paper, signature):
                                        'scale': scale, 'x': x, 'y': y,
                                        'width': (right - left) * scale, 'height': (top - bottom) * scale})
     writer.add_metadata({'/Title': 'Local 2-up saddle-stitch booklet', '/Producer': f'Html5 booklet tool / pypdf {REQUIRED_PYPDF}'})
-    ident = sha256(data + f'{paper}/{signature}'.encode('ascii')).digest()[:16]
+    ident = sha256(data + f'{paper}/{signature}/{binding}'.encode('ascii')).digest()[:16]
     writer._ID = ArrayObject([ByteStringObject(ident), ByteStringObject(ident)])
     stream = BytesIO()
     writer.write(stream)
     output = stream.getvalue()
     if not 1 <= len(output) <= MAX_OUTPUT:
         raise ValueError('Output exceeds 32 MiB')
-    receipt = {'schema': 'local-booklet-imposition/1', 'pypdf': REQUIRED_PYPDF,
+    receipt = {'schema': 'local-booklet-imposition/2', 'pypdf': REQUIRED_PYPDF,
                'source': {'bytes': len(data), 'sha256': sha256(data).hexdigest(), 'pages': count},
                'output': {'file': 'booklet.pdf', 'bytes': len(output), 'sha256': sha256(output).hexdigest(), 'faces': len(faces)},
-               'paper': paper, 'pageSizePoints': [width, height], 'signatureMaxPages': signature,
+               'paper': paper, 'binding': binding, 'pageSizePoints': [width, height], 'signatureMaxPages': signature,
                'blankSlots': sum(n is None for face in faces for n in face['pages']),
                'marginPoints': MARGIN, 'gutterPoints': GUTTER, 'autoUpscale': False,
-               'scope': 'Static local PDF vector imposition, left-to-right saddle stitch only. New document; source metadata, outlines and document-level features are not preserved. No OCR, DRM removal, archival/accessibility fidelity or malicious-PDF safety certification.',
+               'scope': 'Static local PDF vector imposition, left- or right-bound saddle stitch. Right binding mirrors page-slot pairs only; no bidi/text reshaping, reflow or source-page reversal. New document; source metadata, outlines and document-level features are not preserved. No OCR, DRM removal, archival/accessibility fidelity or malicious-PDF safety certification.',
                'print': 'Print landscape at actual size, in face order, duplex short edge as an initial trial only. No second booklet mode. Nest sheets within EACH signature; physically proof scale/orientation/page order. Creep, trim, binding compensation and physical acceptance are not implemented.'}
-    return output, {'schema': 'booklet-face-order/1', 'faces': faces}, receipt
+    return output, {'schema': 'booklet-face-order/2', 'binding': binding, 'faces': faces}, receipt
 
 
 def worker(args):
@@ -210,7 +210,7 @@ def worker(args):
     resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_OUTPUT + 1024 ** 2,) * 2)
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     data = read_input(args.input)
-    output, order, receipt = impose_pdf(data, args.paper, args.signature)
+    output, order, receipt = impose_pdf(data, args.paper, args.signature, args.binding)
     # Output folder was newly created by the parent; never overwrite a file.
     for name, content in [('booklet.pdf', output), ('page-order.json', (json.dumps(order, indent=2) + '\n').encode()),
                           ('receipt.json', (json.dumps(receipt, indent=2) + '\n').encode())]:
@@ -225,6 +225,8 @@ def main():
     parser.add_argument('--output', type=Path, required=True, help='NEW local directory; existing paths refused')
     parser.add_argument('--paper', choices=PAPERS, default='letter')
     parser.add_argument('--signature', choices=(8, 16), type=int, default=16)
+    parser.add_argument('--binding', choices=('left', 'right'), default='left',
+                        help='spine side; right mirrors page-slot pairs, NOT source text/bidi layout')
     parser.add_argument('--worker', action='store_true', help=argparse.SUPPRESS)
     args = parser.parse_args()
     if os.name != 'posix' or not hasattr(os, 'O_NOFOLLOW'):
@@ -240,7 +242,7 @@ def main():
     try:
         result = subprocess.run([sys.executable, str(Path(__file__).resolve()), str(args.input),
                                  '--output', str(args.output), '--paper', args.paper,
-                                 '--signature', str(args.signature), '--worker'],
+                                 '--signature', str(args.signature), '--binding', args.binding, '--worker'],
                                 capture_output=True, text=True, timeout=60)
         if result.returncode:
             raise ValueError('PDF refused or bounded worker failed; no output retained.\n' + result.stderr[-2400:])
