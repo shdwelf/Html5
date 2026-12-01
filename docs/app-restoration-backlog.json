@@ -488,7 +488,7 @@
       "catalogsUnchanged": "106 public / 109 network / 2 private; no new registered restoration"
     },
     "ramrodPrivateLocal": {
-      "status": "local-passed-exact-head-pr-checks-required",
+      "status": "historical-selective-23-file-PR261-merged",
       "receipt": "artifacts/document-workshop/ramrod-private-review.json",
       "sourceBytes": 78051394,
       "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
@@ -507,7 +507,7 @@
       "physicalPrinterRun": false,
       "nativeDeviceRun": false,
       "realWebxdcHostAccepted": false,
-      "remoteCi": "Read the actual new PR exact-head checks; historical PR260 results do not certify this follow-up.",
+      "remoteCi": "Historical PR261 head 8b58c160015e2326801bc43e25c0e6478a473148: seven successful jobs; merged as 866d44f46ceb94a336ef1d3a429f2e963d18d498. Not acceptance of later all-files edits.",
       "freshScopedCounts": {
         "nodeTests": 73,
         "pythonUnitGroups": 12,
@@ -522,6 +522,61 @@
         "fullRebuildByteIdentical": true,
         "gitTracked": false
       }
+    },
+    "ramrodAllFilesLocal": {
+      "status": "local-all-files-verified-new-exact-head-PR-checks-separate",
+      "receipt": "artifacts/document-workshop/ramrod-all-files-review.json",
+      "sourceUrlReference": "https://archive.org/download/cdfwps/cdfwps.rar",
+      "source": "Existing user-supplied hash-matching local copy, no new network/magnet acquisition",
+      "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+      "contentsDefault": "all-files",
+      "legacySubsetRequires": "--contents dos-only",
+      "preservedOriginalFiles": 34,
+      "preservedOriginalDirectories": 4,
+      "excludedOriginalFiles": 0,
+      "originalPathsPreserved": true,
+      "originalFileBytesPatched": false,
+      "windowsWrapperInstallerAndOriginalConfigs": "Preserved as data, never automatically executed; local DOS chain only",
+      "timestampPolicy": "Original listing modification times recorded; ZIP timestamps fixed for reproducible delivery, not a bit-identical RAR container",
+      "headlineHarryRuntimeAssetsByteIdentical": 7,
+      "independentVerification": "Python standard-library ZIP decoder checks every member CRC/SHA/length against extracted files/listing/receipt. RAR extraction CRCs come from 7-Zip, not a second RAR decoder.",
+      "privateBundle": {
+        "bytes": 111582088,
+        "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5",
+        "entries": 40
+      },
+      "privatePackage": {
+        "bytes": 112363850,
+        "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c",
+        "entries": 15,
+        "fullRebuildByteIdenticalUtcAndBerlin": true,
+        "gitTracked": false
+      },
+      "targetScope": "Fresh all-files local inventory/banner/operator-paced warning/input/first graphics/reset only; no full-level, authenticated edition, real host/device or security acceptance.",
+      "freshScopedCounts": {
+        "nodeTests": 79,
+        "pythonUnitGroups": 14,
+        "chromiumAndDeliveryGroups": 17,
+        "independentPdfRenderCases": 8,
+        "pdfFaces": 56,
+        "contentPlacements": 104,
+        "sampledPixels": 69368,
+        "blankSlots": 8
+      },
+      "browserControls": "Original COM/data only: full-tree desktop, full-tree 390x740 DPR2 simulation, explicit legacy layout. Not game/device/host tests; the earlier DPR1 absolute-pixel-gate failure is disclosed.",
+      "continuedBacklog": {
+        "id": "right-bound-booklet-layout",
+        "tool": "tools/document-workshop/impose-booklet.py --binding right",
+        "bindingDefault": "left",
+        "scope": "Mirror whole page-slot pairs, not text/bidi shaping, source logical order or artwork; static PDF bounds unchanged",
+        "physicalPrintingAccepted": false
+      },
+      "allLevelsAccepted": false,
+      "nativeDeviceRun": false,
+      "realWebxdcHostAccepted": false,
+      "publicPackageRebuilt": false,
+      "remoteCi": "Inspect the new follow-up PR exact-head jobs; previous PR261 success is historical, not these edits.",
+      "catalogsUnchanged": "106 public / 109 network / 2 private; no public/private allowlist change"
     }
   },
   "standingGates": [
@@ -565,8 +620,8 @@
       "selectedWikiDraft": "docs/github-wiki/Document-Workshop.md",
       "copilotReminder": ".github/copilot-instructions.md",
       "ebookStatus": "Bounded lossy local conversion in existing reader, actual standalone/XDC/JAR readback; not all-type universal conversion/DRM removal.",
-      "printingStatus": "Four original calibration sets remain blank. New bounded POSIX CLI actually imposes supplied static PDF content into A4/Letter 8/16-page signatures; four independent render cases/28 faces/52 placements passed locally. No physical proof or in-browser imposition. Historical reference has prior remote PR260 evidence, no new local acquisition.",
-      "ramrodStatus": "Supplied cdfwps.rar acquired/hash-verified privately; 34 files+4 directories, 23 DOS/music members CRC-checked and packaged with existing DOSBox-WASM. Original banner/input/initial graphics/reset observed, not all-level/full-edition/device acceptance. READ.ME prohibits full-version redistribution; bytes stay outside Git/CI. MAIN.EXE has LE secondary header; no target Ghidra/decryption result. CASEFILES RAR refusal/local ZIP bounds/unverified provenance unchanged.",
+      "printingStatus": "Four original calibration sets remain blank. Bounded POSIX CLI imposes supplied static PDF content into A4/Letter 8/16-page signatures with left/default or right binding; eight independent digital render cases/56 faces/104 placements pass locally. Slot ordering only, no bidi/reflow, physical proof or in-browser imposition.",
+      "ramrodStatus": "Supplied cdfwps.rar hash-verified privately. New all-files default preserves all 34 files/four directories, full paths and bytes; old 23-file selection requires explicit dos-only. Existing Headline Harry runtime assets are byte-identical; original DOS chain/initial graphics/reset observed. Windows/installer/config/source/log/PCX retained as inert data. No full-level/edition/device/host/security or target Ghidra/decryption acceptance. READ.ME forbids redistribution; no game bytes in Git/CI; CASEFILES bounds unchanged.",
       "geeStatus": "CentOS Dockerfile unbuilt; no installed encrypted bootable QCOW2; retained USGS source bytes 2,809,013, actual Fusion import zero, built database unknown.",
       "stillOpen": [
         "Massey district-office/GHS-lab identification",

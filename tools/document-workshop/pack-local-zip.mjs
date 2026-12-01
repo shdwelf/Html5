@@ -5,12 +5,21 @@ import { Zip, ZipDeflate, ZipPassThrough } from '../../vendor/fflate/index.mjs';
 /** Streaming, stable local ZIP writer. Callers own new-directory/entry policies.
  * Files are opened without following a final symlink; no shell/system unzip. */
 export function packLocalZip(output, entries, { maxBytes = 100 * 1024 ** 2 } = {}) {
-  const seen = new Set();
+  if (!Array.isArray(entries) || !Number.isSafeInteger(maxBytes) || maxBytes < 22) throw Error('Invalid ZIP entries/output bound');
+  const seen = new Map();
   for (const e of entries) {
-    if (!e || typeof e.name !== 'string' || /[\u0000-\u001f\\:]/u.test(e.name) ||
-        e.name.split('/').some(p => !p || p === '.' || p === '..') || seen.has(e.name.toLowerCase())) throw Error('Unsafe/duplicate ZIP name');
-    seen.add(e.name.toLowerCase());
-    if (Object.hasOwn(e, 'path') === Object.hasOwn(e, 'data')) throw Error('ZIP entry needs exactly one source');
+    if (!e || typeof e.name !== 'string' || e.directory !== undefined && typeof e.directory !== 'boolean') throw Error('Unsafe ZIP name');
+    const key = (e.directory === true ? e.name.slice(0, -1) : e.name).toLowerCase();
+    if (/[\u0000-\u001f\\:]/u.test(e.name) || key.split('/').some(p => !p || p === '.' || p === '..') ||
+        e.directory === true && !e.name.endsWith('/') || seen.has(key)) throw Error('Unsafe/duplicate ZIP name');
+    seen.set(key, e.directory === true);
+    if (e.directory === true) {
+      if (Object.hasOwn(e, 'path') || Object.hasOwn(e, 'data')) throw Error('ZIP directory cannot carry a file source');
+    } else if (Object.hasOwn(e, 'path') === Object.hasOwn(e, 'data')) throw Error('ZIP entry needs exactly one source');
+  }
+  for (const name of seen.keys()) {
+    const parts = name.split('/');
+    for (let i = 1; i < parts.length; i++) if (seen.get(parts.slice(0, i).join('/')) === false) throw Error('ZIP file/directory parent conflict');
   }
   const handle = openSync(output, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL | constants.O_NOFOLLOW, 0o600);
   let count = 0, complete = false;
@@ -31,15 +40,17 @@ export function packLocalZip(output, entries, { maxBytes = 100 * 1024 ** 2 } = {
       if (final) complete = true;
     });
     for (const e of [...entries].sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
-      const stream = e.store ? new ZipPassThrough(e.name) : new ZipDeflate(e.name, { level: 6 });
+      const stream = e.store || e.directory ? new ZipPassThrough(e.name) : new ZipDeflate(e.name, { level: 6 });
       // fflate encodes local date fields; a fixed local date is TZ-independent.
       stream.mtime = new Date(2000, 0, 1, 0, 0, 0);
       stream.os = 3;
-      stream.attrs = 0o100600 << 16;
+      stream.attrs = e.directory ? (0o040700 << 16) | 0x10 : 0o100600 << 16;
       zip.add(stream);
       const sourceHash = createHash('sha256');
       let length = 0;
-      if (e.path) {
+      if (e.directory) {
+        stream.push(new Uint8Array(), true);
+      } else if (e.path) {
         const before = lstatSync(e.path);
         if (!before.isFile() || before.isSymbolicLink()) throw Error('Nonregular ZIP source');
         const input = openSync(e.path, constants.O_RDONLY | constants.O_NOFOLLOW);
@@ -64,7 +75,7 @@ export function packLocalZip(output, entries, { maxBytes = 100 * 1024 ** 2 } = {
         sourceHash.update(data);
         stream.push(data, true);
       }
-      members.push({ name: e.name, bytes: length, sha256: sourceHash.digest('hex'), crc32: (stream.crc >>> 0).toString(16).padStart(8, '0') });
+      members.push({ name: e.name, directory: e.directory === true, bytes: length, sha256: sourceHash.digest('hex'), crc32: (stream.crc >>> 0).toString(16).padStart(8, '0') });
     }
     zip.end();
     if (!complete) throw Error('ZIP stream did not complete');

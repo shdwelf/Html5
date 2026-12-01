@@ -13,11 +13,34 @@
   window.ramrodDiagnostics = diagnostics;
   function focus() {
     const canvas = container.querySelector('canvas');
-    if (canvas) { canvas.tabIndex = 0; canvas.focus({ preventScroll: true }); }
+    if (canvas) {
+      canvas.tabIndex = 0;
+      try { canvas.focus({ preventScroll: true }); } catch { canvas.focus(); }
+    }
   }
   function clean(value) { return String(value).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').slice(0, 300); }
   consent.addEventListener('change', () => { boot.disabled = !consent.checked || started; });
-  container.addEventListener('pointerdown', focus);
+  container.addEventListener('pointerdown', focus, true);
+  container.addEventListener('keydown', focus, true); // Same iframe-focus fence as Headline Harry.
+  document.getElementById('inventoryButton').addEventListener('click', async () => {
+    const label = document.getElementById('inventoryStatus');
+    const text = document.getElementById('inventoryText');
+    text.textContent = ''; label.textContent = 'Reading local build receipt…';
+    try {
+      const response = await fetch('./provenance.json', { credentials: 'omit' });
+      if (!response.ok || Number(response.headers.get('content-length')) > 128 * 1024) throw Error('Inventory unavailable/oversize');
+      const raw = await response.text();
+      if (raw.length > 128 * 1024) throw Error('Inventory exceeds display bound');
+      const data = JSON.parse(raw), members = data.preservation?.members;
+      if (!Array.isArray(members) || !members.length || members.length > 64 || !['all-files', 'dos-only'].includes(data.contents)) throw Error('Unsupported inventory');
+      for (const member of members) {
+        if (typeof member.source !== 'string' || member.source.length > 256 || typeof member.directory !== 'boolean' || !Number.isSafeInteger(member.bytes) || member.bytes < 0 || !/^[a-f0-9]{64}$/.test(member.sha256 || '')) throw Error('Malformed inventory entry');
+      }
+      const files = members.filter(member => !member.directory).length;
+      label.textContent = data.contents + ': ' + files + ' files + ' + (members.length - files) + ' directories recorded. No game code started by this action.';
+      text.textContent = members.map(member => (member.directory ? 'DIR  ' : 'FILE ') + member.source + '\n  ' + member.bytes + ' bytes · SHA-256 ' + member.sha256).join('\n');
+    } catch (error) { label.textContent = 'Could not read inventory: ' + clean(error.message); }
+  });
   document.getElementById('reset').addEventListener('click', () => {
     try { api?.stop?.(); } finally { window.location.reload(); }
   });
@@ -68,6 +91,7 @@
           }
         },
       });
+      setTimeout(focus, 0); // Headline Harry's post-render focus, plus ci-ready below.
     } catch (error) {
       diagnostics.errors.push(clean(error.message));
       status.textContent = 'Could not start local DOSBox-WASM. No gameplay acceptance is claimed.';

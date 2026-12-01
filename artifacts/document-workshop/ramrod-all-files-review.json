@@ -1,0 +1,1134 @@
+{
+  "schema": "ramrod-all-files-local-review/1",
+  "editorialReferenceDate": "2026-11-17",
+  "dateMeaning": "Session editorial label, not a claimed acquisition/runner/merge timestamp. Preserve external clocks separately.",
+  "branch": "arena/74f27a74-html5",
+  "startingHead": "8b58c160015e2326801bc43e25c0e6478a473148",
+  "fetchedMainBeforeFollowup": "866d44f46ceb94a336ef1d3a429f2e963d18d498",
+  "scope": "Local pre-commit source/payload/log snapshot for the ALL-FILES refresh, then right-bound booklet-layout backlog work. The new PR exact-head checks/merge must be read separately; historical PR261 success is not future-head acceptance.",
+  "priorReceipt": {
+    "file": "artifacts/document-workshop/ramrod-private-review.json",
+    "meaning": "Historical 23-file selection, not this request fulfillment",
+    "historicalPr": "https://github.com/shdwelf/Html5/pull/261",
+    "historicalMerge": "866d44f46ceb94a336ef1d3a429f2e963d18d498",
+    "historicalHead": "8b58c160015e2326801bc43e25c0e6478a473148",
+    "historicalJobsSucceeded": 7
+  },
+  "requestOrder": [
+    "Prepare all-files Headline Harry-style private js-dos player",
+    "Verify all original bytes/paths, copied runtime assets, actual initial runtime and reproducible packaging",
+    "Continue the documented right-bound booklet layout backlog",
+    "Commit/push this same branch, check the new PR exact head, merge only after success"
+  ],
+  "source": {
+    "urlReference": "https://archive.org/download/cdfwps/cdfwps.rar",
+    "used": "Existing user-supplied hash-matching local archive; no fresh network transfer or magnet",
+    "file": ".cache/document-workshop/ramrod-drive/cdfwps.rar",
+    "bytes": 78051394,
+    "sha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+    "md5": "37c882b3e8b740c2ca5e6466dca947fc",
+    "sha1": "aa7393ee651214879e1fcc3710772a6c285f8ea9",
+    "md5Sha1SizeMatchPublishedIdentity": true,
+    "sha256MeasuredLocally": true,
+    "rarEncryptedOrSplitFlagsObserved": false,
+    "gameBytesPatched": false,
+    "rights": "READ.ME prohibits copying/distributing the full version; uploader public-domain mark is not rightsholder permission. Supplied-file private conversion only."
+  },
+  "archive": {
+    "entries": 38,
+    "files": 34,
+    "expanded": 294945105
+  },
+  "preservation": {
+    "allFiles": true,
+    "originalPaths": true,
+    "files": 34,
+    "directories": 4,
+    "members": [
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/Rodger Ramrod.bat",
+        "directory": false,
+        "bytes": 107,
+        "sha256": "a7859d5828a5a56ffb1e03300a41fbfda66de77ef4ec10da6f2235a274db44a6",
+        "crc32": "ed92ded8",
+        "source": "cdfwps/Rodger Ramrod [1997]/Rodger Ramrod.bat",
+        "originalModified": "2016-07-05 04:37:04.5781221"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/ASTRAL.DWM",
+        "directory": false,
+        "bytes": 6194,
+        "sha256": "dc82aa83d3715afb90ccf9933c40c4f1752a0df37a97c9ba03d6c82587ffe302",
+        "crc32": "0460b777",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/ASTRAL.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/BOP27.DWM",
+        "directory": false,
+        "bytes": 4806,
+        "sha256": "87381d0c1ecf1e265782277ce0f58b6f1d79d09db47a60c85aaa0bd70b8b6c56",
+        "crc32": "07071022",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/BOP27.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/BRIDE.DWM",
+        "directory": false,
+        "bytes": 5588,
+        "sha256": "4844e5df9880c884e85062d0ba1a5ca72f748e334915a01f2d1582dcd7569925",
+        "crc32": "cb3fe78c",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/BRIDE.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOS4GW.EXE",
+        "directory": false,
+        "bytes": 265396,
+        "sha256": "b8265123ac8a189637448618409ef3ecd2e9f3e1a47062c685a02240f688dec1",
+        "crc32": "5cc34b0f",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOS4GW.EXE",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/dosbox-0.74.tar.gz",
+        "directory": false,
+        "bytes": 1265711,
+        "sha256": "13f74916e2d4002bad1978e55727f302ff6df3d9be2f9b0e271501bd0a938e05",
+        "crc32": "b818f4ec",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/dosbox-0.74.tar.gz",
+        "originalModified": "2012-09-13 22:55:58.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/DOSBox.exe",
+        "directory": false,
+        "bytes": 3727360,
+        "sha256": "e09f78e60b5be25a6af0381b71a90b8aa625f2ea42ecd427638edf2abb7130f0",
+        "crc32": "d2cec958",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/DOSBox.exe",
+        "originalModified": "2012-09-13 22:55:58.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/SDL.dll",
+        "directory": false,
+        "bytes": 448231,
+        "sha256": "69037ebc43755296c0cc292d57d560028d7f2265f7b86ca84e714835c19bbd58",
+        "crc32": "a320b5e0",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/SDL.dll",
+        "originalModified": "2012-09-13 22:55:58.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/SDL_net.dll",
+        "directory": false,
+        "bytes": 13312,
+        "sha256": "2f39dc04acbecf47efa45034891602b6ea7bf6fd2f27b5c0a5ca8d7fb155c929",
+        "crc32": "e90bedaa",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/SDL_net.dll",
+        "originalModified": "2012-09-13 22:55:58.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/stdout.txt",
+        "directory": false,
+        "bytes": 430,
+        "sha256": "c17b51c8037c78fe320ab85d711c722258233fedc317a5cbe5012eb1333813a4",
+        "crc32": "8b8a6897",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/stdout.txt",
+        "originalModified": "2016-11-04 22:38:47.6033744"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/dosboxRRR.conf",
+        "directory": false,
+        "bytes": 473,
+        "sha256": "4418f6a5512146157f5e46fd343bf55a3d66f120aa4c152aa5ff2930bc8ce1f7",
+        "crc32": "aa889740",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/dosboxRRR.conf",
+        "originalModified": "2013-05-14 07:38:44.7417160"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/dosboxRRR_single.conf",
+        "directory": false,
+        "bytes": 57,
+        "sha256": "b95627024653b6a6e276c62adb1b4678f5a47e7cd072e5625ddb5e46941eaf9e",
+        "crc32": "fe72a2f4",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/dosboxRRR_single.conf",
+        "originalModified": "2016-07-02 10:19:30.9054453"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/ELUSIVE.DWM",
+        "directory": false,
+        "bytes": 11608,
+        "sha256": "b8807220385ffd07188188e2bb49f65290f88effd813e31fc2c135ee85d496d3",
+        "crc32": "4eaa4767",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/ELUSIVE.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/INDY.DWM",
+        "directory": false,
+        "bytes": 26890,
+        "sha256": "18887629397f1711ca58dbfb47350d2fb91fe6b2d0de9d3e16154315e033bb72",
+        "crc32": "53a7c24f",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/INDY.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/INSTALL.BAT",
+        "directory": false,
+        "bytes": 455,
+        "sha256": "83b280f99fe9ec7b065c6eb26b929a0c7069084e027fb7f4f0db773aa0d258d9",
+        "crc32": "08a1530b",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/INSTALL.BAT",
+        "originalModified": "1997-05-28 08:00:02.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/MAIN.EXE",
+        "directory": false,
+        "bytes": 1007839,
+        "sha256": "51252226c8c3bd6eeb056ea47842dfbe46c24af945e9574322a8a9b2dc1e7f87",
+        "crc32": "da376029",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/MAIN.EXE",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/PINBAR.DWM",
+        "directory": false,
+        "bytes": 6510,
+        "sha256": "7e9edba4be1560a8e444aa4688d7dd81284bd3007dea471cd6c55f3995ea172c",
+        "crc32": "5a87243c",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/PINBAR.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/READ.ME",
+        "directory": false,
+        "bytes": 7199,
+        "sha256": "d42eeccce06bb60a67e5d2aaa42a85276426393162ecd4375eb9399c8b2905d6",
+        "crc32": "f6f0bb17",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/READ.ME",
+        "originalModified": "1997-05-28 08:00:02.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RIFF.DWM",
+        "directory": false,
+        "bytes": 18697,
+        "sha256": "cb69a92700787a4ffc1b529f21d760cea27f481bb9d8b394cd074dbdf967f285",
+        "crc32": "249159e3",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RIFF.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RIFF2.DWM",
+        "directory": false,
+        "bytes": 6216,
+        "sha256": "a3f336c137321a18c6b0c4479de9f0cb89746cb44ee5a800a5fcd100e655281e",
+        "crc32": "05bbc37e",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RIFF2.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RRR.BAT",
+        "directory": false,
+        "bytes": 29,
+        "sha256": "f38196ecf44d9c585726c14248ae92ffea7bf7cb58287324c0eaae190dba243b",
+        "crc32": "9fc96ded",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RRR.BAT",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RRR.DAT",
+        "directory": false,
+        "bytes": 22196140,
+        "sha256": "54bc7f82053542ca2d8dc3a3f68f598b4d7790ff207b21e1b108ec079557d80e",
+        "crc32": "a0105278",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RRR.DAT",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RRR00.PCX",
+        "directory": false,
+        "bytes": 115049,
+        "sha256": "49018f5db9ebece3ae1c990a6f63f0e20b338394733b36131eb1d45c93eddfb0",
+        "crc32": "effd79ac",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RRR00.PCX",
+        "originalModified": "2016-07-02 10:35:19.3611923"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RRR01.PCX",
+        "directory": false,
+        "bytes": 112427,
+        "sha256": "24ce2eea6ec4138384fc1c0b595f55f3bddcd22564af7c6716e495e075561adb",
+        "crc32": "7216cced",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RRR01.PCX",
+        "originalModified": "2016-07-02 10:45:03.0384269"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/RRR2.DAT",
+        "directory": false,
+        "bytes": 265609506,
+        "sha256": "131b88e524e7105a111f3a42f4d2d2eaf528ddb6a2cb7a8ea8f33ce99f9c37db",
+        "crc32": "b7511480",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/RRR2.DAT",
+        "originalModified": "1997-05-28 08:00:02.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/SINI.DWM",
+        "directory": false,
+        "bytes": 3987,
+        "sha256": "cdae0817a126917ab704bfe33d4a0c9cf10656291414ba92fd190f337290df36",
+        "crc32": "57f41034",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/SINI.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/SINISTER.DWM",
+        "directory": false,
+        "bytes": 8730,
+        "sha256": "536bef7a7b7b408a6a3b5e28b5699e185544d451a74d8696cc6ea1ce8eac81be",
+        "crc32": "ffb5b74c",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/SINISTER.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/STKRUN.EXE",
+        "directory": false,
+        "bytes": 39229,
+        "sha256": "ecaa8c47d11016b3cde948c52cacd470921122242362a13bb9e92ea545f41672",
+        "crc32": "1267b102",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/STKRUN.EXE",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/THEME.DWM",
+        "directory": false,
+        "bytes": 3624,
+        "sha256": "912d18b25e1df7f4d184112e3b8cb31698dd00bf465ac77edfbe8f4388fc4e09",
+        "crc32": "d474ef44",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/THEME.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/THEME2A.DWM",
+        "directory": false,
+        "bytes": 8315,
+        "sha256": "7522a8783039d5c362a9d4106e4c6795604d1ceb1e9bcd1b1d82f77bceb98b32",
+        "crc32": "74ad6752",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/THEME2A.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/VALH.DWM",
+        "directory": false,
+        "bytes": 5059,
+        "sha256": "e76315ce6f0c3c873dbbb68eead2a2ffd88e24998be4cba615ffe5b30d1208e1",
+        "crc32": "28460229",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/VALH.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/VALHALLA.DWM",
+        "directory": false,
+        "bytes": 6387,
+        "sha256": "2a861a39fe75bdd899da9167766d5cf7268ec5f7a2f4102d6466385e34dbbb2f",
+        "crc32": "11abf105",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/VALHALLA.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/WRAITH.DWM",
+        "directory": false,
+        "bytes": 8718,
+        "sha256": "b496d8e27d245572cb06409e6593e753d6c0a66465db3a79efe8de233c1ea3e3",
+        "crc32": "1ebb94db",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/WRAITH.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/WRAITH2.DWM",
+        "directory": false,
+        "bytes": 4826,
+        "sha256": "254b1473cae235a64a58a98be16958094a2f19bb4aadaabbde518e79eda7e8af",
+        "crc32": "fd9e0098",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/WRAITH2.DWM",
+        "originalModified": "1997-05-28 08:00:06.0000000"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX/",
+        "directory": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR/DOSBOX",
+        "originalModified": "2016-11-04 22:38:47.1123968"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/RRR/",
+        "directory": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000",
+        "source": "cdfwps/Rodger Ramrod [1997]/RRR",
+        "originalModified": "2016-11-04 21:44:44.9113612"
+      },
+      {
+        "name": "cdfwps/Rodger Ramrod [1997]/",
+        "directory": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000",
+        "source": "cdfwps/Rodger Ramrod [1997]",
+        "originalModified": "2016-11-04 21:44:39.9881348"
+      },
+      {
+        "name": "cdfwps/",
+        "directory": true,
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "crc32": "00000000",
+        "source": "cdfwps",
+        "originalModified": "2016-11-04 22:40:01.9558780"
+      }
+    ],
+    "timestamps": "ZIP delivery uses fixed deterministic timestamps; original listing timestamps are recorded in this inventory. This is not a bit-identical RAR container."
+  },
+  "extraction": {
+    "tool": "7z-wasm 1.2.0 / 7-Zip 24.09",
+    "exit": 0,
+    "preservedFiles": 34,
+    "preservedDirectories": 4,
+    "crcChecked": true
+  },
+  "excludedOriginalFiles": [],
+  "startup": {
+    "dosBatch": "RRR.BAT -> STKRUN.EXE MAIN.EXE -> DOS4GW.EXE",
+    "config": "[jsdos]\n# Local user-supplied DOS game; no bundled Windows host is used.\n[sdl]\nfullscreen=false\n[dosbox]\nmachine=svga_s3\nmemsize=16\n[cpu]\ncore=auto\ncputype=auto\ncycles=max\n[mixer]\nrate=22050\n[sblaster]\nsbtype=sb16\nsbbase=220\nirq=5\ndma=1\nhdma=5\n[speaker]\npcspeaker=true\n[dos]\nxms=true\nems=true\numb=true\n[serial]\nserial1=disabled\nserial2=disabled\nserial3=disabled\nserial4=disabled\n[ipx]\nipx=false\n[autoexec]\n@echo off\nmount c \"./cdfwps/Rodger Ramrod [1997]/RRR\"\nc:\nRRR.BAT\n",
+    "windowsWrapperExecuted": false,
+    "originalInstallerExecuted": false
+  },
+  "headlineHarry": {
+    "page": "public/apps/headline-harry/index.html",
+    "pageSha256": "46d4fa6ac064669233265775033fd2915d84ca5018484632489519dffd41843f",
+    "runtimeSource": "public/apps/headline-harry/js-dos/",
+    "pattern": "Local Dos(container, options), autoStart, noCloud and canvas focus on boot/ready/pointerdown/keydown"
+  },
+  "runtimeFiles": [
+    {
+      "name": "emulators.js",
+      "bytes": 83916,
+      "sha256": "5d9ca14da8fe75d2f1abb5a374aee14774fafd9f87c159cbcc411ca80c51c645"
+    },
+    {
+      "name": "js-dos.css",
+      "bytes": 118628,
+      "sha256": "3c3e0512901781f3076deb31027e2f4528662617527ccb72da661a7cdda98fbf"
+    },
+    {
+      "name": "js-dos.js",
+      "bytes": 322695,
+      "sha256": "9e083d840e4de87d9089463faff596b41beb56d5181ff3bd5b7c12b4c07b7982"
+    },
+    {
+      "name": "wdosbox.js",
+      "bytes": 111919,
+      "sha256": "836605d2f9ae18707088926694cffefa6c50f3e780af8b8865b1a27dc2d0ab8e"
+    },
+    {
+      "name": "wdosbox.wasm",
+      "bytes": 1459705,
+      "sha256": "aea62e7ea836424ce912728692d3168df63828b5fabfebc2b18cd1d2b19beda2"
+    },
+    {
+      "name": "wlibzip.js",
+      "bytes": 72957,
+      "sha256": "b8e55c2aa4c96e961c9965f289c0f40b5d44f02a557dcf980ddc29787b493842"
+    },
+    {
+      "name": "wlibzip.wasm",
+      "bytes": 112483,
+      "sha256": "25064d970c42ca7ea0fdb8b058204d6e41cc8826a676219677772f5591e8337b"
+    }
+  ],
+  "privateDeliverables": {
+    "bundle": {
+      "file": ".cache/document-workshop/ramrod-all-files-final/player/roms/ramrod.jsdos",
+      "bytes": 111582088,
+      "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5",
+      "entries": 40,
+      "generatedEntries": [
+        ".jsdos/",
+        ".jsdos/dosbox.conf"
+      ]
+    },
+    "outer": {
+      "file": ".cache/document-workshop/ramrod-all-files-final/ramrod-local-player.xdc",
+      "bytes": 112363850,
+      "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c",
+      "entries": 15
+    },
+    "gitTracked": false,
+    "publicCataloged": false,
+    "ciAcquiredOrUploaded": false,
+    "cachePayloadsPersistedByGitSnapshot": false,
+    "realWebxdcHostAcceptance": false
+  },
+  "independentZipVerification": {
+    "checks": [
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-all-files-final/independent-verification.json",
+          "bytes": 1120,
+          "sha256": "127714465a1d3ca76f7333cf78387df9d262e6aa59bd3a7d3f0cc1cdc86dfbff"
+        },
+        "result": {
+          "schema": "private-all-files-independent-verification/1",
+          "passed": true,
+          "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+          "originalFiles": 34,
+          "originalDirectories": 4,
+          "excluded": 0,
+          "runtimeAssetsByteIdenticalToHeadlineHarry": 7,
+          "zipDecoder": "Python standard-library zipfile; CRC checked while streaming each member to EOF",
+          "rarEvidence": "7-Zip source listing and successful extraction CRC checks; not a second independent RAR decoder",
+          "outputs": [
+            {
+              "file": "player/roms/ramrod.jsdos",
+              "entries": 40,
+              "expandedBytes": 294945576,
+              "bytes": 111582088,
+              "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5",
+              "everyMemberCrcShaSizeVerified": true
+            },
+            {
+              "file": "ramrod-local-player.xdc",
+              "entries": 15,
+              "expandedBytes": 113904790,
+              "bytes": 112363850,
+              "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c",
+              "everyMemberCrcShaSizeVerified": true
+            }
+          ],
+          "gameExecutedByVerifier": false,
+          "safetyOrFullGameAcceptance": false
+        }
+      },
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-all-files-repro/independent-verification.json",
+          "bytes": 1120,
+          "sha256": "127714465a1d3ca76f7333cf78387df9d262e6aa59bd3a7d3f0cc1cdc86dfbff"
+        },
+        "result": {
+          "schema": "private-all-files-independent-verification/1",
+          "passed": true,
+          "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+          "originalFiles": 34,
+          "originalDirectories": 4,
+          "excluded": 0,
+          "runtimeAssetsByteIdenticalToHeadlineHarry": 7,
+          "zipDecoder": "Python standard-library zipfile; CRC checked while streaming each member to EOF",
+          "rarEvidence": "7-Zip source listing and successful extraction CRC checks; not a second independent RAR decoder",
+          "outputs": [
+            {
+              "file": "player/roms/ramrod.jsdos",
+              "entries": 40,
+              "expandedBytes": 294945576,
+              "bytes": 111582088,
+              "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5",
+              "everyMemberCrcShaSizeVerified": true
+            },
+            {
+              "file": "ramrod-local-player.xdc",
+              "entries": 15,
+              "expandedBytes": 113904790,
+              "bytes": 112363850,
+              "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c",
+              "everyMemberCrcShaSizeVerified": true
+            }
+          ],
+          "gameExecutedByVerifier": false,
+          "safetyOrFullGameAcceptance": false
+        }
+      }
+    ],
+    "script": {
+      "file": ".cache/document-workshop/ramrod-drive/verify-all-files.py",
+      "bytes": 6636,
+      "sha256": "88f89a1f538252c52ccd72df3bd331203bd0e34278fc1cae7ea13502022a3cd9"
+    },
+    "scope": "Python standard-library ZIP decoder streams every entry to EOF, independently checks ZIP CRC/SHA/size and compares all originals with extracted files and the 7-Zip source listing. Source RAR MD5/SHA1/SHA256 are rehashed. Not a second independent RAR decoder; not malware/rights/full-edition acceptance."
+  },
+  "reproducibility": {
+    "byteIdenticalBundleAndOuter": true,
+    "builds": [
+      {
+        "build": ".cache/document-workshop/ramrod-all-files-final",
+        "bundle": {
+          "file": ".cache/document-workshop/ramrod-all-files-final/player/roms/ramrod.jsdos",
+          "bytes": 111582088,
+          "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5"
+        },
+        "package": {
+          "file": ".cache/document-workshop/ramrod-all-files-final/ramrod-local-player.xdc",
+          "bytes": 112363850,
+          "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c"
+        }
+      },
+      {
+        "build": ".cache/document-workshop/ramrod-all-files-repro",
+        "bundle": {
+          "file": ".cache/document-workshop/ramrod-all-files-repro/player/roms/ramrod.jsdos",
+          "bytes": 111582088,
+          "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5"
+        },
+        "package": {
+          "file": ".cache/document-workshop/ramrod-all-files-repro/ramrod-local-player.xdc",
+          "bytes": 112363850,
+          "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c"
+        }
+      },
+      {
+        "build": ".cache/document-workshop/ramrod-all-files-current-source",
+        "bundle": {
+          "file": ".cache/document-workshop/ramrod-all-files-current-source/player/roms/ramrod.jsdos",
+          "bytes": 111582088,
+          "sha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5"
+        },
+        "package": {
+          "file": ".cache/document-workshop/ramrod-all-files-current-source/ramrod-local-player.xdc",
+          "bytes": 112363850,
+          "sha256": "4c2de48a77f8410f09b0c8eaff49d8688bf06c189ce5dd8faa91fed19b761a1c"
+        }
+      }
+    ],
+    "timezones": [
+      "Initial UTC",
+      "Europe/Berlin reproduction",
+      "Final current-source default all-files UTC build"
+    ],
+    "logs": [
+      {
+        "file": ".cache/document-workshop/ramrod-all-files-build.log",
+        "bytes": 463,
+        "sha256": "050cd5b55d83c09411f8bad5f146e58b3914baee0af4f17c55260b48b76b495c"
+      },
+      {
+        "file": ".cache/document-workshop/ramrod-all-files-build-repro.log",
+        "bytes": 463,
+        "sha256": "e147f1f749279ba005570964d3f5a0901b42533a2cb001a891adb03c496bc14b"
+      },
+      {
+        "file": ".cache/document-workshop/ramrod-all-files-build-current-source.log",
+        "bytes": 472,
+        "sha256": "9b54a8a2070f2e58525feca32fe61f2a7da76c97730d2d849aab08c77e99a118"
+      }
+    ]
+  },
+  "initialRuntime": {
+    "receipt": {
+      "file": ".cache/document-workshop/ramrod-smoke-all-files-final/initial-runtime.json",
+      "bytes": 2100,
+      "sha256": "e76ec2f450d303ead7e9952ad505c40ca47047edcfb9a4721abd007a0466137f"
+    },
+    "result": {
+      "schema": "private-ramrod-initial-runtime/2",
+      "contents": "all-files",
+      "preservedOriginalFiles": 34,
+      "preservedOriginalDirectories": 4,
+      "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+      "bundleSha256": "444398fd870329b0ae87429277cd5114f22e9c757599b89ae76061f39aad75f5",
+      "scope": "Initial banner/content-gate keyboard responses and first graphical frames only; NOT all-level gameplay, complete edition, real Webxdc host, physical device/audio or a security acceptance",
+      "allLevelsAccepted": false,
+      "steps": [
+        {
+          "localInventoryReadWithoutExecution": true,
+          "originalFiles": 34,
+          "originalDirectories": 4
+        },
+        {
+          "initialDosBanner": true,
+          "bannerObserved": "RRR Ver:1.20 05/28/97"
+        },
+        {
+          "originalContentWarningReachedByKeyboard": true
+        },
+        {
+          "firstGraphicalFrame": true,
+          "pixels": {
+            "lit": 566167,
+            "w": 976,
+            "h": 610,
+            "total": 595360
+          },
+          "screenshotRetained": false,
+          "captureAttempts": 1,
+          "screenshotSha256": "6263764d2fae448c6af30708ebbffeca62e8d30ec7f8fef987d086486ec7d161",
+          "frames": 80,
+          "dimensions": [
+            640,
+            400
+          ]
+        },
+        {
+          "stopResetReturnedToUnstartedGate": true
+        }
+      ],
+      "frameAtWarning": 73,
+      "lastFrameObservation": {
+        "pixels": {
+          "lit": 566167,
+          "w": 976,
+          "h": 610,
+          "total": 595360
+        },
+        "attempts": 1,
+        "frames": 80
+      },
+      "runtimeMessages": {
+        "count": 33,
+        "note": "DOSBox debug messages use an error tag even for successful command parsing and device setup. Not reclassified as browser failures or hidden."
+      },
+      "requests": [
+        "/",
+        "/js-dos/emulators.js",
+        "/js-dos/js-dos.css",
+        "/js-dos/js-dos.js",
+        "/js-dos/wdosbox.js",
+        "/js-dos/wdosbox.wasm",
+        "/js-dos/wlibzip.js",
+        "/js-dos/wlibzip.wasm",
+        "/player.css",
+        "/player.js",
+        "/provenance.json",
+        "/roms/ramrod.jsdos",
+        "/webxdc.js"
+      ],
+      "externalRequests": [],
+      "browserErrors": [],
+      "consoleErrors": [],
+      "passed": true
+    },
+    "earlierSelectiveFailures": "Kept in historical ramrod-private-review.json; not claimed root-cause fixed by this all-files preservation change. No full-level/fast-input/device/host/audio/security acceptance."
+  },
+  "checks": [
+    {
+      "command": "node --test tests/casefiles-local-input.test.mjs tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/ramrod-local.test.mjs",
+      "kind": "Targeted Node tests, including 17 private-builder/player groups; synthetic controls, no game input",
+      "passed": 79,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-node-final.log",
+        "bytes": 19043,
+        "sha256": "9d9c1e453f4751aa0c7361dfe66beb559a99af6d05009211b11406559071e189"
+      }
+    },
+    {
+      "command": "node tests/ramrod-player-browser.mjs",
+      "kind": "Real Chromium/delivery groups using original synthetic COM/data or authorized document fixtures, not the game",
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-browser-local.log",
+        "bytes": 1936,
+        "sha256": "b9e8eac4407bbc1ec166d6fdf5a37806dcba2b0c3d6729afd877592b59ebf5a0"
+      }
+    },
+    {
+      "command": "node tests/casefiles-recovery-browser.mjs",
+      "kind": "Real Chromium/delivery groups using original synthetic COM/data or authorized document fixtures, not the game",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-casefiles-browser.log",
+        "bytes": 1259,
+        "sha256": "e09c8d768f87cffb4046f5c96b719638f1e8a3ff92f057d7cb5d5c4822d75ff3"
+      }
+    },
+    {
+      "command": "node tests/ebook-converter-browser.mjs",
+      "kind": "Real Chromium/delivery groups using original synthetic COM/data or authorized document fixtures, not the game",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-ebook-browser.log",
+        "bytes": 1189,
+        "sha256": "edd5059e8bee84df9b644e299fd202b516837688f712964a8f88a0bf56ce1015"
+      }
+    },
+    {
+      "command": "node tests/postcard-forge-browser.mjs",
+      "kind": "Real Chromium/delivery groups using original synthetic COM/data or authorized document fixtures, not the game",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-forge-browser.log",
+        "bytes": 1650,
+        "sha256": "770318ff7251af9461da0d10bdb6400784521c4853bde8018dc9f0fb5e7353c7"
+      }
+    },
+    {
+      "command": "PYTHONPATH=.cache/document-workshop/booklet-test-python python3 -m unittest discover -s tests -p test_booklet_imposition.py -v",
+      "kind": "Python unit groups",
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-booklet-unit-final.log",
+        "bytes": 1704,
+        "sha256": "652193c4af5246b26f1f0e0ef01d34784c3c51c8463c44ca600a25d5c8177faa"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_document_workshop.py -v",
+      "kind": "Python unit groups",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-all-files-workshop-unit.log",
+        "bytes": 1082,
+        "sha256": "ca654b7fe608640b1c409bcd1d19aa17ee48a6f354b9d4ebce104c4a42768406"
+      }
+    }
+  ],
+  "counts": {
+    "nodeTests": 79,
+    "pythonUnitGroups": 14,
+    "chromiumAndDeliveryGroups": 17,
+    "independentPdfRenderCases": 8,
+    "privateTargetInitialRuntimeProbesAccepted": 1,
+    "meaning": "Distinct scoped checks in this batch, not additions to overlapping historical totals. Browser=3 original COM +4 CASEFILES +4 ebook +6 Forge. Target probe is initial graphics/reset only."
+  },
+  "originalComControls": {
+    "sha256": "0a37a1752b972aa6e087efede1f34403430bab109b11039c6727eeb95f6d81cd",
+    "profiles": [
+      "Full-tree desktop",
+      "Full-tree 390x740/DPR2 phone-size simulation",
+      "Explicit legacy flat DOS-only layout"
+    ],
+    "gate": "Same >1000 lit composited pixels within 10 seconds, trusted K acknowledgement, reset and zero external requests. Not game or physical-device acceptance.",
+    "initialDevelopmentFailureLogs": [
+      {
+        "file": ".cache/document-workshop/ramrod-all-files-browser-first.log",
+        "bytes": 3041,
+        "sha256": "bcef4fd079772e7999402c2eebc6bc2f9a242639ee7749b865615b85dfcca8dd"
+      },
+      {
+        "file": ".cache/document-workshop/ramrod-all-files-browser-probe.log",
+        "bytes": 2459,
+        "sha256": "121a35687385bae4086a8936900c732de41c868d1d63fbb412201d2a27da40c5"
+      }
+    ],
+    "failureDisclosure": "The initial inert-path assertion also matched legitimate wdosbox runtime asset names; fixed to match inert archive paths/extensions. A phone-size DPR1 control visibly rendered text but only 457 pixels, below the unchanged absolute >1000 threshold. The explicitly labeled DPR2 simulation passes with 1914; this is not DPR1 or universal density/device acceptance."
+  },
+  "continuedBacklog": {
+    "item": "Right-bound saddle-stitch page-slot layout",
+    "tool": "tools/document-workshop/impose-booklet.py --binding right",
+    "leftBindingStillDefault": true,
+    "semantics": "Mirror whole page-slot pairs only for an already laid-out source; never mirror drawing/text transforms, reverse logical source pages, add bidi/text shaping or reflow. Preserve all static-PDF refusals/parser/process limits.",
+    "proof": {
+      "schema": "synthetic-booklet-render-proof/2",
+      "renderer": "PyMuPDF 1.26.6",
+      "scope": "Original synthetic vector/text/asymmetric-raster PDF fixtures only. Independent digital text/placement/pixel checks; no physical printer, driver, native device or hostile-document safety acceptance.",
+      "cases": [
+        {
+          "paper": "letter",
+          "binding": "left",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "1c4878063b0d64c5a54f3db92a4fc24e072fd189787446d059e4ae8928de0f1a",
+          "outputBytes": 5994
+        },
+        {
+          "paper": "letter",
+          "binding": "right",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "5749ad0fb90d661e4ecbc6ad812aa95cd5cba33e88ae1e2339d595b043621b9c",
+          "outputBytes": 5987
+        },
+        {
+          "paper": "a4",
+          "binding": "left",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "7f9611e1c1201a37809928a5faaae33b85557a5dbfda2c4ae4ee2059ccf0dcc6",
+          "outputBytes": 6102
+        },
+        {
+          "paper": "a4",
+          "binding": "right",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "cffd3aebabd0c747103974f0f6023f31377c0c6f5f4f6e698eaa0b96d3130162",
+          "outputBytes": 6099
+        },
+        {
+          "paper": "letter",
+          "binding": "left",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "7b01445dcaa1070cca730d73b98dd9b666b6fb0a91f362429c1edc59f2fb0b96",
+          "outputBytes": 15534
+        },
+        {
+          "paper": "letter",
+          "binding": "right",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "fb08e7a862dc8f500116674f3b05f79b9aff80906dda375956a3bf7e3869fe5e",
+          "outputBytes": 15515
+        },
+        {
+          "paper": "a4",
+          "binding": "left",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "8778defd5986b0a0c5bb21af15718bfc82cfff153a9f65fe21067da36b343f0a",
+          "outputBytes": 15800
+        },
+        {
+          "paper": "a4",
+          "binding": "right",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "df62e9967142b8b29028a44717f7720ebea40a2e3148c6c8ec948a537f65f5a0",
+          "outputBytes": 15791
+        }
+      ]
+    },
+    "totals": {
+      "faces": 56,
+      "contentPlacements": 104,
+      "sampledPixels": 69368,
+      "blankSlots": 8
+    },
+    "verification": {
+      "file": ".cache/document-workshop/booklet-proof-right-binding-final/verification.json",
+      "bytes": 3645,
+      "sha256": "7ecf8eff41f4c3e754bfc826e9fdaa11f10da4e40a6b38411f46ca2147e60e1b"
+    },
+    "renderLog": {
+      "file": ".cache/document-workshop/ramrod-all-files-booklet-render.log",
+      "bytes": 3645,
+      "sha256": "7ecf8eff41f4c3e754bfc826e9fdaa11f10da4e40a6b38411f46ca2147e60e1b"
+    },
+    "independentOrder": "Hand-worked 7-page/19-page folding references; MuPDF verifies the expected label in the physical slot and original raster/vector paint, not just generated JSON.",
+    "visualSampling": [
+      {
+        "file": ".cache/document-workshop/booklet-proof-right-binding-final/a4-7-sig8-right/face-01.png",
+        "bytes": 8305,
+        "sha256": "1ec31ed03fddcf75e09014edde53b5c6a0c505ebb993deb9a88fa2ca9be0daff"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-proof-right-binding-final/a4-7-sig8-right/face-02.png",
+        "bytes": 13219,
+        "sha256": "d1536615dfdef626d96a41e1b334f32ea23c5c7d55a995993785d7571c67d881"
+      }
+    ],
+    "physicalPrinterOrBindingAccepted": false
+  },
+  "canonicalChecks": {
+    "file": ".cache/document-workshop/ramrod-all-files-build-checks.log",
+    "bytes": 937,
+    "sha256": "ef41803e38433d991a56bbe7ed5b66811eac87caadff47046890539b14e6d2d7"
+  },
+  "unchangedPublicDeliveries": [
+    {
+      "file": "casefiles-inlined.html",
+      "bytes": 2983416,
+      "sha256": "f76fe48647d9c561fe8790bb693b0dd202793b45a47b993fccf3bddceb2f54f4"
+    },
+    {
+      "file": "casefiles.xdc",
+      "bytes": 2569248,
+      "sha256": "e504685c2cc503cd9583ba136e84f661ee2454e2c300e99d4ba365f2260b22cf"
+    },
+    {
+      "file": "sitek.xdc",
+      "bytes": 23023212,
+      "sha256": "526490d6975c172621f34132988dd0566267276aeef5ec416e43ad782c4bde82"
+    },
+    {
+      "file": "artifacts/sgv/wiki.in.a.jar",
+      "bytes": 16791149,
+      "sha256": "7a9ea3dc5f0a3ff74e19bc07785f66253198920ed8c530bf86366a1eab7ee87a"
+    },
+    {
+      "file": "wikiinajar.xdc",
+      "bytes": 8492701,
+      "sha256": "dbed2ba0e3f1133adc08178482f6f1e857a34687f39673d578f1046e166459b7"
+    },
+    {
+      "file": "postcard-forge.xdc",
+      "bytes": 386914,
+      "sha256": "ba72fc9d9b9c5d4cb2ed1410b00d7b5ec841aa8743b30980bf0b5bd842b1359e"
+    }
+  ],
+  "catalogs": {
+    "public": 106,
+    "network": 109,
+    "privateAndroid": 2,
+    "addedApp": false,
+    "allowlistsChanged": false
+  },
+  "sourceSnapshot": [
+    {
+      "file": ".github/copilot-instructions.md",
+      "bytes": 6391,
+      "sha256": "50c18635b29eba151c7127b9fb48386623b23d108b9ccc55d0460b2f0c515e9a"
+    },
+    {
+      "file": ".github/workflows/document-workshop-review.yml",
+      "bytes": 10183,
+      "sha256": "7e3800e0ade848d2618aaaae5920c2777da6e24769eb750d3f8ecbd39ed01439"
+    },
+    {
+      "file": "docs/app-restoration-backlog.json",
+      "bytes": 28916,
+      "sha256": "511a87668d4a475711b0f07c5f2477f2e4cb6b729ef63da8f13792bc161f9d35"
+    },
+    {
+      "file": "docs/app-restoration-backlog.md",
+      "bytes": 31649,
+      "sha256": "948c5e03cc5948f173b1df9021f4db8c4cda22d9bee321085c846c36b81f2b2b"
+    },
+    {
+      "file": "docs/document-workshop-research.md",
+      "bytes": 20714,
+      "sha256": "719b30a95cd0565e95a914076e6f538f6975b1d2fdbd7ad2e748eda662ecc2ca"
+    },
+    {
+      "file": "docs/kromecorp-rodger-ramrod-casefile.md",
+      "bytes": 9389,
+      "sha256": "4fefe29de57199e3e13f79e7eb8bb263406665beff3ab3e31b991b713c9fa1c5"
+    },
+    {
+      "file": "tests/booklet-imposition-render.py",
+      "bytes": 9037,
+      "sha256": "657c1c4646867b9f05a8039727e021788bec1997028497383a231736878fbc63"
+    },
+    {
+      "file": "tests/fixtures-ramrod.mjs",
+      "bytes": 1361,
+      "sha256": "322460035f0872f593a8a18516ef12d49a94fb061e763190772a95fb1ced24b1"
+    },
+    {
+      "file": "tests/ramrod-local.test.mjs",
+      "bytes": 21575,
+      "sha256": "ed5ef02e2c33d0d264bd736e26c52bc57cc13cb3a3b4177d29e2b1ac3b6b86fa"
+    },
+    {
+      "file": "tests/ramrod-player-browser.mjs",
+      "bytes": 8974,
+      "sha256": "54a623ce7f2bac1f25db8efcbeb84285b2bd7aafc63f2151a56f38c110e129a7"
+    },
+    {
+      "file": "tests/test_booklet_imposition.py",
+      "bytes": 13067,
+      "sha256": "15957cacf3f27fd139019717868b270395d0b4a448ca4add19d168f0bc553901"
+    },
+    {
+      "file": "tools/document-workshop/README.md",
+      "bytes": 14984,
+      "sha256": "9e46e5cade1dc539a6362263359d62f45ef15cd0807f7df7f91145783a06a57b"
+    },
+    {
+      "file": "tools/document-workshop/build-ramrod-local.mjs",
+      "bytes": 13769,
+      "sha256": "6271244826e48b1e60fcd1bcdf2e4b3705f9f051becc32bd94b10968ce0fee81"
+    },
+    {
+      "file": "tools/document-workshop/impose-booklet.py",
+      "bytes": 14297,
+      "sha256": "45845284811fa856f08f2db3b835380882e53d00711ec6939b8ce5e70f7af8f5"
+    },
+    {
+      "file": "tools/document-workshop/pack-local-zip.mjs",
+      "bytes": 4598,
+      "sha256": "3c86d071573b22ed567b2782361206ca608bd8c006fa38c118a556427de38fe5"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/README.txt",
+      "bytes": 2556,
+      "sha256": "ff2c6acea8a9e76c1407496c409d7c344efa5ac10a72ec110ddc489a580cfc9d"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/index.html",
+      "bytes": 2989,
+      "sha256": "18fddfc0d0378c87a3ef14ba2cad2ef81f7840141efb0a239e3bb37dca2ac3c5"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/player.css",
+      "bytes": 1488,
+      "sha256": "7ac29da0d8861aaab517efd617886f005fc2018bfa4af92a49ea555509f3b122"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/player.js",
+      "bytes": 5710,
+      "sha256": "b83db449510410220eedd279759618b3d4e35afcabe5609846184d9a6c4255d6"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-profile.mjs",
+      "bytes": 5987,
+      "sha256": "eae073c46d7495d0f6c7012d09a2a0b9be8d80b8ba1cf8b4226a281fc462ded6"
+    },
+    {
+      "file": "tools/document-workshop/smoke-ramrod-local.mjs",
+      "bytes": 10607,
+      "sha256": "65e275bae7f663b8de29d6d6414b752a1092333521b55ba15a43f7500a903a14"
+    }
+  ],
+  "notAccepted": [
+    "All-level gameplay, authenticated complete/registered edition, fast-input compatibility or malware security",
+    "Windows host DOSBox/SDL or original installer execution (not performed)",
+    "Target Ghidra import/decompile, validated LE loader, encryption proof or decryption",
+    "Physical/native devices, DPR1/mobile density universality, audio/controller, real messenger/Webxdc host or persistent saves",
+    "Physical duplex/printer/binding/creep/trim, document text reshaping/bidi/reflow or arbitrary PDF fidelity/security",
+    "Installed encrypted bootable Earth Enterprise guest, Fusion import/database, original V-mail rights/recovery, Massey, address API/USGS art, remote Wiki publication",
+    "Fresh exact-head remote CI from this pre-commit local receipt alone"
+  ]
+}

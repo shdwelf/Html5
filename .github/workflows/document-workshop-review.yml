@@ -22,6 +22,7 @@ on:
       - 'tests/booklet-imposition-render.py'
       - 'tests/ramrod-local.test.mjs'
       - 'tests/ramrod-player-browser.mjs'
+      - 'tests/fixtures-ramrod.mjs'
       - 'tools/document-workshop/**'
       - 'tools/earthenterprise/**'
       - 'tools/usgs-storage-inventory.mjs'
