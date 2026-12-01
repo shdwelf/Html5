@@ -247,11 +247,19 @@ OpenKeychain, PGPony, Kleopatra or guaranteed-memory-erasure acceptance. See
 Normal CI uploads the public and opt-in network APKs as separate 30-day
 artifacts: `html5-offline-launcher-public-debug-apk` and
 `html5-offline-launcher-network-debug-apk`. Each includes its APK and SHA-256
-sidecar. Before either artifact is uploaded, CI verifies the sidecar against the
-APK bytes and enforces a **100,000,000-byte per-APK limit** for Dropbox-sized
-handoffs. This is a conservative source-file gate, not a claim about the size of
-a service-generated archive. Separate artifacts avoid combining both profiles
-in one 120 MB handoff. The network package retains all 106 approved public apps
+sidecar. Every app-profile assemble task (public/network/private, debug/release)
+fails if an output APK is empty or exceeds the **100,000,000-byte per-APK limit**
+(100 decimal MB, inclusive). CI additionally verifies all three debug APKs and
+their exact SHA-256 sidecars **before any encryption, artifact or cloud upload**.
+This gate is unconditional: recipient dispatches and the private profile cannot
+skip it. Missing APKs/sidecars or stale checksums also stop export. Do not raise
+the cap or drop an app silently to make a build pass. Instrumentation/test APKs
+are not separately installable app volumes.
+
+This is a project source-APK budget, **not** a GitHub or Dropbox service limit.
+Encryption and service-generated artifact archives can add overhead; a transport
+that also caps encrypted files needs separate headroom/chunking. Separate
+artifacts avoid combining both source profiles in one 120 MB handoff. The network package retains all 106 approved public apps
 plus RadarScope, News Globe and God’s Eye View. The private APK is never published as plaintext.
 A recipient dispatch disables **all plaintext APK uploads** and encrypts each of
 the three profiles separately. To back up **all three profiles**, manually
@@ -314,6 +322,54 @@ that old revision's workflow. A 403
 not a subkey parsing error: reconnect the GitHub integration in Arena rather
 than supplying a private key, access token or passphrase in chat. Build success,
 device-test success, artifact upload and owner decryption are separate results.
+
+### Larger-file choices and post-merge automation
+
+GitHub does not have a universal 50 MB upload limit. Its repository browser
+accepts up to 25 MiB per file; ordinary Git warns above 50 MiB and blocks above
+100 MiB. Release assets must each be under 2 GiB. See the official
+[large-file guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+and [release quotas](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).
+Prefer Actions artifacts for temporary build review or private cloud storage for
+backups, not APK blobs in Git. Public releases are not permission to redistribute
+private or restricted content. Git LFS is an alternative for suitable licensed
+versioned assets, with separate storage/bandwidth costs; it is not required for
+an Actions artifact or release asset.
+
+If an APK would exceed the project cap, fail the build. Options for a reviewed next
+change are genuinely separate, independently installable catalog-volume apps
+(with distinct application IDs), a small shell importing separately retained
+local content, or Android App Bundles/Play Asset Delivery for a Play-distributed
+app. None is implemented by cutting an APK into byte chunks. A transport split
+must be rejoined and the original hash verified **before** installation/use;
+renaming a chunk `volume-2.apk` does not make it installable. Do not redesign the
+catalog or remove members without an explicit volume/content plan.
+
+The separately built, authorized all-files DOS player is an XDC, not this
+launcher's private APK. The latter still contains only Helios Observatory and
+Prime Viewer. Private game bytes must stay out of Git, public releases and CI.
+Cloud backups must be unshared at the item **and ancestor** levels; an otherwise
+unshared Dropbox folder may still be reachable through a public ancestor link.
+The Arena workspace-upload connector's per-file staging cap is separate from
+the cloud provider's native limits. Ordered transport parts plus whole/part
+checksums are a backup option, not an APK-size fix.
+
+Copilot/Actions encryption needs only an approved **public** certificate and its
+independently checked full fingerprint/profile. Leave repeatable instructions
+and reviewed code in the repository, not a private key or a remembered chat
+secret. A public certificate may be kept in a reviewed file or supplied through
+repository configuration, with attention to the personal User IDs it contains.
+This workflow currently uses explicit manual recipient inputs: a merge does not
+automatically persist a recipient or enable encrypted post-merge dispatches.
+Future push/reusable-workflow automation needs a separately reviewed trigger,
+pinned recipient and fail-closed validation; do not rely on an agent's memory.
+Keep owner private keys/passphrases and long-lived cloud account credentials out
+of Copilot, Actions and chat. Upload authority is a separate credential: prefer
+short-lived, destination-scoped capabilities in protected Actions configuration
+with approval, never in code/logs or an agent-visible environment. Remove them
+after use. Do not waive future-dated, expired, revoked or unbound key checks to
+make automation run; resolve the certificate/clock issue first. Artifact export,
+private cloud copy and owner-local decryption/restore remain separate gates.
 
 ### Coin/network coverage in this build
 

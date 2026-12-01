@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/validate-html5-recipient-inputs.mjs'
       - 'tests/html5-recipient-inputs.test.mjs'
+      - 'scripts/verify-html5-apk-backup.mjs'
+      - 'tests/html5-apk-backup.test.mjs'
       - 'apps/html5-offline-launcher/**'
       - 'apps/ads-b-radar-scope'
       - 'apps/news-globe.html'
@@ -63,6 +65,8 @@ on:
     paths:
       - 'scripts/validate-html5-recipient-inputs.mjs'
       - 'tests/html5-recipient-inputs.test.mjs'
+      - 'scripts/verify-html5-apk-backup.mjs'
+      - 'tests/html5-apk-backup.test.mjs'
       - 'apps/html5-offline-launcher/**'
       - 'apps/ads-b-radar-scope'
       - 'apps/news-globe.html'
@@ -178,7 +182,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Test launcher inventory and offline policy
-        run: node --test tests/html5-offline-launcher.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
+        run: node --test tests/html5-offline-launcher.test.mjs tests/html5-apk-backup.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
 
       - name: Validate synthetic Android recovery fixture with actual Chromium workers
         run: REQUIRE_OPENPGP_BROWSER=1 node tests/html5-android-recovery-browser.mjs
@@ -407,6 +411,22 @@ jobs:
           print("Fresh synthetic recovery source is in test APKs only; no generated private fixture is packaged.")
           PY
 
+      # This project budget is independent of GitHub/cloud upload limits.
+      # Preflight ALL profiles before ANY APK encryption/export, including a
+      # recipient dispatch. Never split bytes and call the parts installable APKs.
+      - name: Generate all three APK checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          for profile in public network private; do
+            apk="apps/html5-offline-launcher/app/build/outputs/apk/${profile}/debug/app-${profile}-debug.apk"
+            test -s "$apk"
+            sha256sum "$apk" > "${apk}.sha256"
+          done
+
+      - name: Verify all three APK size and SHA-256 gates
+        run: node scripts/verify-html5-apk-backup.mjs
+
       # Export verified builds before device tests. An emulator timeout must
       # not discard successful build/encryption work or expose a private APK.
       - name: Encrypt all three APK profiles for supplied OpenPGP recipient
@@ -468,20 +488,6 @@ jobs:
           test -s "$apk"
           ls -lh "$apk"
           sha256sum "$apk"
-
-      - name: Generate public and network APK checksums
-        shell: bash
-        run: |
-          set -euo pipefail
-          for profile in public network; do
-            apk="apps/html5-offline-launcher/app/build/outputs/apk/${profile}/debug/app-${profile}-debug.apk"
-            test -s "$apk"
-            sha256sum "$apk" > "${apk}.sha256"
-          done
-
-      - name: Verify public and network APK backup files (non-recipient builds only)
-        if: ${{ inputs.recipient_public_key == '' }}
-        run: node scripts/verify-html5-apk-backup.mjs
 
       - name: Upload public APK for backup (non-recipient builds only)
         if: ${{ inputs.recipient_public_key == '' }}

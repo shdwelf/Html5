@@ -92,6 +92,33 @@ tasks.named('preBuild').configure {
     dependsOn(assetTasks)
 }
 
+// The 100 MB decimal APK budget is a project policy, not a host upload limit.
+// Fail local/CI assemble tasks for every app flavor and both build types, even
+// when no backup/export is requested. Instrumentation APKs are not app volumes.
+// Keep this literal aligned with APK_LIMIT_BYTES in verify-html5-apk-backup.mjs.
+def maxApkBytes = 100000000L
+assetProfiles.each { profile ->
+    ['debug', 'release'].each { buildType ->
+        def assembleName = "assemble${profile.capitalize()}${buildType.capitalize()}"
+        tasks.matching { it.name == assembleName }.configureEach {
+            doLast {
+                def apkDirectory = layout.buildDirectory.dir("outputs/apk/${profile}/${buildType}").get().asFile
+                def apkFiles = fileTree(apkDirectory) { include '**/*.apk' }.files
+                if (apkFiles.isEmpty()) {
+                    throw new GradleException("No ${profile}/${buildType} APK found for size verification")
+                }
+                apkFiles.each { apk ->
+                    def bytes = apk.length()
+                    if (bytes == 0L || bytes > maxApkBytes) {
+                        throw new GradleException("APK must be nonempty and <= ${maxApkBytes} bytes: ${apk.name} (${bytes} bytes)")
+                    }
+                    logger.lifecycle("APK size verified: ${apk.name}: ${bytes} / ${maxApkBytes} bytes")
+                }
+            }
+        }
+    }
+}
+
 dependencies {
     androidTestImplementation 'androidx.test:runner:1.6.2'
     androidTestImplementation 'androidx.test:rules:1.6.1'
