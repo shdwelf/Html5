@@ -1,0 +1,996 @@
+{
+  "schema": "ramrod-private-local-review/1",
+  "editorialReferenceDate": "2026-11-17",
+  "dateMeaning": "Session editorial label, not an acquisition/CI/device timestamp. Preserve external source clocks separately.",
+  "branch": "arena/74f27a74-html5",
+  "startingHead": "99b9aa14d18c0eadbf46c1b730d63a3eef7e7ce1",
+  "scope": "Pre-commit local source/payload/log snapshot. Exact-head remote PR checks must be read separately from GitHub; no historical PR260 result is reused as acceptance of these edits. Full game, native device, real Webxdc host and physical printing/security gates remain open.",
+  "counts": {
+    "nodeTests": 73,
+    "pythonUnitGroups": 12,
+    "chromiumAndDeliveryGroups": 15,
+    "independentPdfRenderCases": 4,
+    "privateTargetInitialRuntimeProbesAccepted": 1,
+    "note": "Distinct scoped checks in this batch, not additions to overlapping historical totals. Chromium=1 original COM +4 CASEFILES +4 ebook +6 Forge. The separate acquired-game probe is initial runtime only."
+  },
+  "acquisition": {
+    "source": "User-provided Drive cdfwps/cdfwps.rar; no public/restricted archive fallback or torrent acquisition",
+    "file": ".cache/document-workshop/ramrod-drive/cdfwps.rar",
+    "bytes": 78051394,
+    "sha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+    "md5": "37c882b3e8b740c2ca5e6466dca947fc",
+    "sha1": "aa7393ee651214879e1fcc3710772a6c285f8ea9",
+    "prefixHex": "526172211a0700cf",
+    "localSizeMd5Sha1ComparedWithPublishedMetadata": true,
+    "sha256MeasuredLocally": true,
+    "magnetUsed": false,
+    "gitTracked": false,
+    "rights": "Included READ.ME explicitly forbids full-version redistribution. Archive uploader public-domain mark is not rightsholder permission. Personal supplied-file conversion only; do not publicly redistribute payload/player."
+  },
+  "listing": {
+    "entries": 38,
+    "files": 34,
+    "expanded": 294945105,
+    "encryptedOrSplitFlagsObserved": false,
+    "selectedDosMusicFiles": 23,
+    "extractionTool": "7z-wasm 1.2.0 / 7-Zip 24.09",
+    "extractionExit": 0,
+    "allSelectedCrcsCompared": true,
+    "excluded": [
+      "Windows DOSBox.exe",
+      "SDL DLLs",
+      "DOSBox source archive/log",
+      "host wrapper/configs and INSTALL.BAT",
+      "old PCX screenshots"
+    ],
+    "independentVerification": {
+      "file": ".cache/document-workshop/ramrod-drive/zip-independent-final.log",
+      "bytes": 315,
+      "sha256": "0e6ce76e992797c305541652a6f4a704b8d49fc72402bbd9a418add14b4e1345"
+    }
+  },
+  "passiveHeaders": {
+    "DOS4GW.EXE": {
+      "bytes": 265396,
+      "sha256": "b8265123ac8a189637448618409ef3ecd2e9f3e1a47062c685a02240f688dec1",
+      "format": "DOS MZ",
+      "encryption": "not established by header inspection",
+      "headerBytes": 512,
+      "mzClaimedBytes": 62580,
+      "relocations": 78,
+      "entryCS": 445,
+      "entryIP": 9090,
+      "overlayBytes": 202816,
+      "headerConsistent": true,
+      "recognizedMarkers": [
+        "DOS/4G",
+        "DOS4GW"
+      ],
+      "wholeFileEntropyBitsPerByte": 6.75516
+    },
+    "MAIN.EXE": {
+      "bytes": 1007839,
+      "sha256": "51252226c8c3bd6eeb056ea47842dfbe46c24af945e9574322a8a9b2dc1e7f87",
+      "format": "DOS MZ",
+      "encryption": "not established by header inspection",
+      "headerBytes": 96,
+      "mzClaimedBytes": 11404,
+      "relocations": 6,
+      "entryCS": 0,
+      "entryIP": 908,
+      "overlayBytes": 996435,
+      "headerConsistent": true,
+      "secondaryHeaderOffset": 11408,
+      "secondaryFormat": "LE",
+      "recognizedMarkers": [],
+      "wholeFileEntropyBitsPerByte": 3.78899
+    },
+    "STKRUN.EXE": {
+      "bytes": 39229,
+      "sha256": "ecaa8c47d11016b3cde948c52cacd470921122242362a13bb9e92ea545f41672",
+      "format": "DOS MZ",
+      "encryption": "not established by header inspection",
+      "headerBytes": 768,
+      "mzClaimedBytes": 39229,
+      "relocations": 0,
+      "entryCS": 2327,
+      "entryIP": 18,
+      "overlayBytes": 0,
+      "headerConsistent": true,
+      "recognizedMarkers": [],
+      "wholeFileEntropyBitsPerByte": 6.91056
+    }
+  },
+  "gameBytesPatched": false,
+  "privatePackage": {
+    "bundle": {
+      "bytes": 108508550,
+      "sha256": "83f2a4c195a4980558ebc90b29c4bd74149047ed83b1b14a3e2ef67d19e8d3bd"
+    },
+    "outer": {
+      "file": ".cache/document-workshop/ramrod-local-final/ramrod-local-player.xdc",
+      "bytes": 109286705,
+      "sha256": "5ddd9446d57ccb4cecbd20bbb510e24989a702f3641e5edfb4ccb97ebbcb904b"
+    },
+    "entries": 15,
+    "fullRebuildByteIdentical": true,
+    "rebuildLog": {
+      "file": ".cache/document-workshop/ramrod-drive/build-repro.log",
+      "bytes": 380,
+      "sha256": "06a41c97a0b205b5c9c1d4492c203214e4e97adc3d6a8f1e378aa0fdec879990"
+    },
+    "gitTracked": false,
+    "cachePayloadsPersistedByGitSnapshot": false,
+    "webxdcHostAcceptance": false,
+    "members": [
+      {
+        "name": ".jsdos/dosbox.conf",
+        "bytes": 444,
+        "sha256": "618eb1c59f902d0cb02891678b203e84ab0d7f5d45fe082dc7368cf002c4c1f5",
+        "crc32": "011e5a5b"
+      },
+      {
+        "name": "RRR/ASTRAL.DWM",
+        "bytes": 6194,
+        "sha256": "dc82aa83d3715afb90ccf9933c40c4f1752a0df37a97c9ba03d6c82587ffe302",
+        "crc32": "0460b777"
+      },
+      {
+        "name": "RRR/BOP27.DWM",
+        "bytes": 4806,
+        "sha256": "87381d0c1ecf1e265782277ce0f58b6f1d79d09db47a60c85aaa0bd70b8b6c56",
+        "crc32": "07071022"
+      },
+      {
+        "name": "RRR/BRIDE.DWM",
+        "bytes": 5588,
+        "sha256": "4844e5df9880c884e85062d0ba1a5ca72f748e334915a01f2d1582dcd7569925",
+        "crc32": "cb3fe78c"
+      },
+      {
+        "name": "RRR/DOS4GW.EXE",
+        "bytes": 265396,
+        "sha256": "b8265123ac8a189637448618409ef3ecd2e9f3e1a47062c685a02240f688dec1",
+        "crc32": "5cc34b0f"
+      },
+      {
+        "name": "RRR/ELUSIVE.DWM",
+        "bytes": 11608,
+        "sha256": "b8807220385ffd07188188e2bb49f65290f88effd813e31fc2c135ee85d496d3",
+        "crc32": "4eaa4767"
+      },
+      {
+        "name": "RRR/INDY.DWM",
+        "bytes": 26890,
+        "sha256": "18887629397f1711ca58dbfb47350d2fb91fe6b2d0de9d3e16154315e033bb72",
+        "crc32": "53a7c24f"
+      },
+      {
+        "name": "RRR/MAIN.EXE",
+        "bytes": 1007839,
+        "sha256": "51252226c8c3bd6eeb056ea47842dfbe46c24af945e9574322a8a9b2dc1e7f87",
+        "crc32": "da376029"
+      },
+      {
+        "name": "RRR/PINBAR.DWM",
+        "bytes": 6510,
+        "sha256": "7e9edba4be1560a8e444aa4688d7dd81284bd3007dea471cd6c55f3995ea172c",
+        "crc32": "5a87243c"
+      },
+      {
+        "name": "RRR/READ.ME",
+        "bytes": 7199,
+        "sha256": "d42eeccce06bb60a67e5d2aaa42a85276426393162ecd4375eb9399c8b2905d6",
+        "crc32": "f6f0bb17"
+      },
+      {
+        "name": "RRR/RIFF.DWM",
+        "bytes": 18697,
+        "sha256": "cb69a92700787a4ffc1b529f21d760cea27f481bb9d8b394cd074dbdf967f285",
+        "crc32": "249159e3"
+      },
+      {
+        "name": "RRR/RIFF2.DWM",
+        "bytes": 6216,
+        "sha256": "a3f336c137321a18c6b0c4479de9f0cb89746cb44ee5a800a5fcd100e655281e",
+        "crc32": "05bbc37e"
+      },
+      {
+        "name": "RRR/RRR.BAT",
+        "bytes": 29,
+        "sha256": "f38196ecf44d9c585726c14248ae92ffea7bf7cb58287324c0eaae190dba243b",
+        "crc32": "9fc96ded"
+      },
+      {
+        "name": "RRR/RRR.DAT",
+        "bytes": 22196140,
+        "sha256": "54bc7f82053542ca2d8dc3a3f68f598b4d7790ff207b21e1b108ec079557d80e",
+        "crc32": "a0105278"
+      },
+      {
+        "name": "RRR/RRR2.DAT",
+        "bytes": 265609506,
+        "sha256": "131b88e524e7105a111f3a42f4d2d2eaf528ddb6a2cb7a8ea8f33ce99f9c37db",
+        "crc32": "b7511480"
+      },
+      {
+        "name": "RRR/SINI.DWM",
+        "bytes": 3987,
+        "sha256": "cdae0817a126917ab704bfe33d4a0c9cf10656291414ba92fd190f337290df36",
+        "crc32": "57f41034"
+      },
+      {
+        "name": "RRR/SINISTER.DWM",
+        "bytes": 8730,
+        "sha256": "536bef7a7b7b408a6a3b5e28b5699e185544d451a74d8696cc6ea1ce8eac81be",
+        "crc32": "ffb5b74c"
+      },
+      {
+        "name": "RRR/STKRUN.EXE",
+        "bytes": 39229,
+        "sha256": "ecaa8c47d11016b3cde948c52cacd470921122242362a13bb9e92ea545f41672",
+        "crc32": "1267b102"
+      },
+      {
+        "name": "RRR/THEME.DWM",
+        "bytes": 3624,
+        "sha256": "912d18b25e1df7f4d184112e3b8cb31698dd00bf465ac77edfbe8f4388fc4e09",
+        "crc32": "d474ef44"
+      },
+      {
+        "name": "RRR/THEME2A.DWM",
+        "bytes": 8315,
+        "sha256": "7522a8783039d5c362a9d4106e4c6795604d1ceb1e9bcd1b1d82f77bceb98b32",
+        "crc32": "74ad6752"
+      },
+      {
+        "name": "RRR/VALH.DWM",
+        "bytes": 5059,
+        "sha256": "e76315ce6f0c3c873dbbb68eead2a2ffd88e24998be4cba615ffe5b30d1208e1",
+        "crc32": "28460229"
+      },
+      {
+        "name": "RRR/VALHALLA.DWM",
+        "bytes": 6387,
+        "sha256": "2a861a39fe75bdd899da9167766d5cf7268ec5f7a2f4102d6466385e34dbbb2f",
+        "crc32": "11abf105"
+      },
+      {
+        "name": "RRR/WRAITH.DWM",
+        "bytes": 8718,
+        "sha256": "b496d8e27d245572cb06409e6593e753d6c0a66465db3a79efe8de233c1ea3e3",
+        "crc32": "1ebb94db"
+      },
+      {
+        "name": "RRR/WRAITH2.DWM",
+        "bytes": 4826,
+        "sha256": "254b1473cae235a64a58a98be16958094a2f19bb4aadaabbde518e79eda7e8af",
+        "crc32": "fd9e0098"
+      }
+    ],
+    "runtimeFiles": [
+      {
+        "name": "emulators.js",
+        "bytes": 83916,
+        "sha256": "5d9ca14da8fe75d2f1abb5a374aee14774fafd9f87c159cbcc411ca80c51c645"
+      },
+      {
+        "name": "js-dos.css",
+        "bytes": 118628,
+        "sha256": "3c3e0512901781f3076deb31027e2f4528662617527ccb72da661a7cdda98fbf"
+      },
+      {
+        "name": "js-dos.js",
+        "bytes": 322695,
+        "sha256": "9e083d840e4de87d9089463faff596b41beb56d5181ff3bd5b7c12b4c07b7982"
+      },
+      {
+        "name": "wdosbox.js",
+        "bytes": 111919,
+        "sha256": "836605d2f9ae18707088926694cffefa6c50f3e780af8b8865b1a27dc2d0ab8e"
+      },
+      {
+        "name": "wdosbox.wasm",
+        "bytes": 1459705,
+        "sha256": "aea62e7ea836424ce912728692d3168df63828b5fabfebc2b18cd1d2b19beda2"
+      },
+      {
+        "name": "wlibzip.js",
+        "bytes": 72957,
+        "sha256": "b8e55c2aa4c96e961c9965f289c0f40b5d44f02a557dcf980ddc29787b493842"
+      },
+      {
+        "name": "wlibzip.wasm",
+        "bytes": 112483,
+        "sha256": "25064d970c42ca7ea0fdb8b058204d6e41cc8826a676219677772f5591e8337b"
+      }
+    ]
+  },
+  "initialRuntime": {
+    "receipt": {
+      "file": ".cache/document-workshop/ramrod-smoke-final-package/initial-runtime.json",
+      "bytes": 1859,
+      "sha256": "8e219f9b483e7829ec9f7efb3ca389ca2e04ecd8d73af7ea1ba33bf60056e76f"
+    },
+    "result": {
+      "schema": "private-ramrod-initial-runtime/1",
+      "sourceSha256": "0b959dcae808bf04c1ea7486c553e1c214303c08f71336e676e931b55bfb3f9e",
+      "bundleSha256": "83f2a4c195a4980558ebc90b29c4bd74149047ed83b1b14a3e2ef67d19e8d3bd",
+      "scope": "Initial banner/content-gate keyboard responses and first graphical frames only; NOT all-level gameplay, complete edition, real Webxdc host, physical device/audio or a security acceptance",
+      "allLevelsAccepted": false,
+      "steps": [
+        {
+          "initialDosBanner": true,
+          "bannerObserved": "RRR Ver:1.20 05/28/97"
+        },
+        {
+          "originalContentWarningReachedByKeyboard": true
+        },
+        {
+          "firstGraphicalFrame": true,
+          "pixels": {
+            "lit": 566167,
+            "w": 976,
+            "h": 610,
+            "total": 595360
+          },
+          "screenshotRetained": false,
+          "captureAttempts": 1,
+          "screenshotSha256": "6263764d2fae448c6af30708ebbffeca62e8d30ec7f8fef987d086486ec7d161",
+          "frames": 79,
+          "dimensions": [
+            640,
+            400
+          ]
+        },
+        {
+          "stopResetReturnedToUnstartedGate": true
+        }
+      ],
+      "frameAtWarning": 72,
+      "lastFrameObservation": {
+        "pixels": {
+          "lit": 566167,
+          "w": 976,
+          "h": 610,
+          "total": 595360
+        },
+        "attempts": 1,
+        "frames": 79
+      },
+      "runtimeMessages": {
+        "count": 35,
+        "note": "DOSBox debug messages use an error tag even for successful command parsing and device setup. Not reclassified as browser failures or hidden."
+      },
+      "requests": [
+        "/",
+        "/js-dos/emulators.js",
+        "/js-dos/js-dos.css",
+        "/js-dos/js-dos.js",
+        "/js-dos/wdosbox.js",
+        "/js-dos/wdosbox.wasm",
+        "/js-dos/wlibzip.js",
+        "/js-dos/wlibzip.wasm",
+        "/player.css",
+        "/player.js",
+        "/roms/ramrod.jsdos",
+        "/webxdc.js"
+      ],
+      "externalRequests": [],
+      "browserErrors": [],
+      "consoleErrors": [],
+      "passed": true
+    },
+    "earlierDevelopmentProbeFailures": [
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-smoke-first/initial-runtime.json",
+          "bytes": 767,
+          "sha256": "c960d1ae86ca9ac7f6155f73e920da0f1ad43caa62d036a4b1bbf54c8c9e3783"
+        },
+        "outcome": "failed development probe, not acceptance",
+        "failure": "The expression evaluated to a falsy value:\n\n  assert.ok(pixels && pixels.lit > pixels.total / 2)\n",
+        "frameAtWarning": null,
+        "lastFrameObservation": null
+      },
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-smoke-final/initial-runtime.json",
+          "bytes": 699,
+          "sha256": "6f8e29a1c6428639356dac4da1943177192f36ccbda259c671b7391ed3064a35"
+        },
+        "outcome": "failed development probe, not acceptance",
+        "failure": "Waiting failed: 19293ms exceeded",
+        "frameAtWarning": null,
+        "lastFrameObservation": null
+      },
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-smoke-settled/initial-runtime.json",
+          "bytes": 1068,
+          "sha256": "618650c3a7cf6df244e1681f918bffcf657d7936193e9d56049d50d971ae0f1d"
+        },
+        "outcome": "failed development probe, not acceptance",
+        "failure": "Waiting failed: 20000ms exceeded",
+        "frameAtWarning": null,
+        "lastFrameObservation": null
+      },
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-smoke-operator/initial-runtime.json",
+          "bytes": 1254,
+          "sha256": "4b661651d5f0787f106eeed767ff37674d3039e50b71b86911cfde1e9cbbc445"
+        },
+        "outcome": "failed development probe, not acceptance",
+        "failure": "Waiting failed: 19399ms exceeded",
+        "frameAtWarning": 21,
+        "lastFrameObservation": {
+          "pixels": {
+            "lit": 0,
+            "w": 976,
+            "h": 610,
+            "total": 595360
+          },
+          "attempts": 2,
+          "frames": 28
+        }
+      },
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-smoke-canvas/initial-runtime.json",
+          "bytes": 1258,
+          "sha256": "01e601393d3f71788971d3f00c818035ddc440ba4018a3a61700fa98c192c44d"
+        },
+        "outcome": "failed development probe, not acceptance",
+        "failure": "Waiting failed: 19355ms exceeded",
+        "frameAtWarning": 17,
+        "lastFrameObservation": {
+          "pixels": {
+            "lit": 37267,
+            "w": 976,
+            "h": 610,
+            "total": 595360
+          },
+          "attempts": 1,
+          "frames": 23
+        }
+      },
+      {
+        "receipt": {
+          "file": ".cache/document-workshop/ramrod-smoke-read-pauses/initial-runtime.json",
+          "bytes": 1254,
+          "sha256": "43966ba827fc76b47d3f87ac3d6f2d0790dbf7b1b97e91d29e93c52ac1fab100"
+        },
+        "outcome": "failed development probe, not acceptance",
+        "failure": "Waiting failed: 19017ms exceeded",
+        "frameAtWarning": 70,
+        "lastFrameObservation": {
+          "pixels": {
+            "lit": 0,
+            "w": 976,
+            "h": 610,
+            "total": 595360
+          },
+          "attempts": 3,
+          "frames": 78
+        }
+      }
+    ],
+    "interpretation": "Final current-shell package passed with the observed operator-paced sequence and unchanged >50% lit-pixel gate. Earlier captures/frame-idle assumptions failed, including a temporary canvas-renderer experiment that was reverted. No root cause or fast-input/whole-game fix is established. No target screenshot/audio/transcript is copied into Git. Banner version is an observation, not authenticated exact edition."
+  },
+  "checks": [
+    {
+      "command": "node --test tests/casefiles-local-input.test.mjs tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/ramrod-local.test.mjs",
+      "kind": "Node tests",
+      "passed": 73,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-node.log",
+        "bytes": 17494,
+        "sha256": "dd47faae5090424ccc40f68f5df3b9d7c33c9d7a059e5bbe797a6f0481dc6720"
+      }
+    },
+    {
+      "command": "node tests/ramrod-player-browser.mjs",
+      "kind": "real Chromium groups; synthetic/authorized document fixtures, not the acquired game",
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-control-browser-final.log",
+        "bytes": 647,
+        "sha256": "87a9412d7314f4f96d81877db6892d8edaa6c4bf1ffcbcd1599a694f70956919"
+      }
+    },
+    {
+      "command": "node tests/casefiles-recovery-browser.mjs",
+      "kind": "real Chromium groups; synthetic/authorized document fixtures, not the acquired game",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-casefiles-browser.log",
+        "bytes": 1258,
+        "sha256": "3ea6fa582572a2524448cc7b674d5d796fbf725d535a046e4ff8727f9be59cf6"
+      }
+    },
+    {
+      "command": "node tests/ebook-converter-browser.mjs",
+      "kind": "real Chromium groups; synthetic/authorized document fixtures, not the acquired game",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-ebook-browser.log",
+        "bytes": 1188,
+        "sha256": "b21e62f2f6a726d5286cfe064dea2f15a657160b36471ec0fbeee9c572a4ef8b"
+      }
+    },
+    {
+      "command": "node tests/postcard-forge-browser.mjs",
+      "kind": "real Chromium groups; synthetic/authorized document fixtures, not the acquired game",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-forge-browser.log",
+        "bytes": 1651,
+        "sha256": "460d90a6b452168d6a1d90382d0cc3e0db073bb7367f318fa083c87668262643"
+      }
+    },
+    {
+      "command": "PYTHONPATH=.cache/document-workshop/booklet-test-python python3 -m unittest discover -s tests -p test_booklet_imposition.py -v",
+      "kind": "Python unit groups",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-booklet-unit.log",
+        "bytes": 1296,
+        "sha256": "b5997a4c55e6c18dad789bc5092206948aad5e248c347dccb217de933f011d2e"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_document_workshop.py -v",
+      "kind": "Python unit groups",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": ".cache/document-workshop/ramrod-review-workshop-unit.log",
+        "bytes": 1082,
+        "sha256": "eeb2acabfa72adcf7ccbd701276344d2e53496fd66059a732231e35b7255fa8c"
+      }
+    }
+  ],
+  "originalComControl": {
+    "log": {
+      "file": ".cache/document-workshop/ramrod-review-control-browser-final.log",
+      "bytes": 647,
+      "sha256": "87a9412d7314f4f96d81877db6892d8edaa6c4bf1ffcbcd1599a694f70956919"
+    },
+    "earlierFailureLog": {
+      "file": ".cache/document-workshop/ramrod-review-control-browser.log",
+      "bytes": 1101,
+      "sha256": "2bd1ef6a14e3438138d496fd42c1d65a031282d88353456371e3f3ddcc07d2fa"
+    },
+    "earlierFailure": "Synchronous stdout-to-screenshot capture did not meet the pixel gate. Final control waits up to 10 seconds for actual composited pixels, without lowering the >1000 pixel requirement; keyboard acknowledgement and reset remain mandatory. Not a target-game result."
+  },
+  "booklet": {
+    "tool": "tools/document-workshop/impose-booklet.py",
+    "proof": {
+      "schema": "synthetic-booklet-render-proof/1",
+      "renderer": "PyMuPDF 1.26.6",
+      "scope": "Original synthetic vector/text/asymmetric-raster PDF fixtures only. Independent digital text/placement/pixel checks; no physical printer, driver, native device or hostile-document safety acceptance.",
+      "cases": [
+        {
+          "paper": "letter",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "1c4878063b0d64c5a54f3db92a4fc24e072fd189787446d059e4ae8928de0f1a",
+          "outputBytes": 5994
+        },
+        {
+          "paper": "a4",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "7f9611e1c1201a37809928a5faaae33b85557a5dbfda2c4ae4ee2059ccf0dcc6",
+          "outputBytes": 6102
+        },
+        {
+          "paper": "letter",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "7b01445dcaa1070cca730d73b98dd9b666b6fb0a91f362429c1edc59f2fb0b96",
+          "outputBytes": 15534
+        },
+        {
+          "paper": "a4",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "8778defd5986b0a0c5bb21af15718bfc82cfff153a9f65fe21067da36b343f0a",
+          "outputBytes": 15800
+        }
+      ]
+    },
+    "verificationFile": {
+      "file": ".cache/document-workshop/booklet-content-proof-review-final/verification.json",
+      "bytes": 1877,
+      "sha256": "09c1ec678923f8829f3e386547d270504bab9e34228594417f1d0be03b0d5487"
+    },
+    "renderLog": {
+      "file": ".cache/document-workshop/ramrod-review-booklet-render-final.log",
+      "bytes": 1877,
+      "sha256": "09c1ec678923f8829f3e386547d270504bab9e34228594417f1d0be03b0d5487"
+    },
+    "totals": {
+      "faces": 28,
+      "contentPlacements": 52,
+      "sampledPixels": 34684,
+      "blankSlots": 4
+    },
+    "visualSampling": "A4 7-page faces 1 and 2 were visually sampled in the byte-identical prior render; source labels, asymmetric raster marker and blank/occupied layout visible. All-case digital checks remain distinct from physical paper/duplex acceptance.",
+    "proofFiles": [
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-19-sig16/booklet.pdf",
+        "bytes": 15800,
+        "sha256": "8778defd5986b0a0c5bb21af15718bfc82cfff153a9f65fe21067da36b343f0a"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-19-sig16/page-order.json",
+        "bytes": 6027,
+        "sha256": "712505de6c26d4c7112bf73864b5e8b873584d4eb7849a82b437d600b3f89a28"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-19-sig16/receipt.json",
+        "bytes": 1126,
+        "sha256": "e5e1585076d551fd7ebfdcc29ea407715f674a0157974eed65660a33822deed5"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/booklet.pdf",
+        "bytes": 6102,
+        "sha256": "7f9611e1c1201a37809928a5faaae33b85557a5dbfda2c4ae4ee2059ccf0dcc6"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/face-01.png",
+        "bytes": 8168,
+        "sha256": "e5cece2e89ca2da7f06ee17aab63aa9df5b46caa0300643049fcebd2cfdd6951"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/face-02.png",
+        "bytes": 13699,
+        "sha256": "f998864f5019e47ab90dc4ead976f3e78214916258f8b390ae6b68d7a2739af0"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/face-03.png",
+        "bytes": 14039,
+        "sha256": "d1276913df8ec7b200d5fc5a85af66003be8b93b7a2ccf7065c07725c97cde37"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/face-04.png",
+        "bytes": 13571,
+        "sha256": "e4e51651db0e7ea8a6bf7c258bb01826b1a9bc4fafd43c597a91c0e11db006e9"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/page-order.json",
+        "bytes": 2295,
+        "sha256": "b4cd7a00917ad92183c52c05269c39339685443895ddf481a1cd0ed6a1a097bf"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/a4-7-sig8/receipt.json",
+        "bytes": 1121,
+        "sha256": "d7165a2c57fd4aabf50167f8023f3ad22a984fca135a12e50d09777f2fee2f2e"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-19-sig16/booklet.pdf",
+        "bytes": 15534,
+        "sha256": "7b01445dcaa1070cca730d73b98dd9b666b6fb0a91f362429c1edc59f2fb0b96"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-19-sig16/page-order.json",
+        "bytes": 5632,
+        "sha256": "a83b4655b04f2582e9668c7a777f069e27e9e73720ac1bfce0396e820b24c39f"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-19-sig16/receipt.json",
+        "bytes": 1106,
+        "sha256": "d60d3b6e78cd821434fac65826ea11e4cfa582b7da9c132966bf70d7e6c3215d"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/booklet.pdf",
+        "bytes": 5994,
+        "sha256": "1c4878063b0d64c5a54f3db92a4fc24e072fd189787446d059e4ae8928de0f1a"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/face-01.png",
+        "bytes": 10490,
+        "sha256": "0cf1ddf6c3182d37b812d1483bbc10fe9715d42019f1af74790796738213ea25"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/face-02.png",
+        "bytes": 15202,
+        "sha256": "962556852fb7d533b774945b2fb1d12601dd781e3f8bbb7690628f5be55848b1"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/face-03.png",
+        "bytes": 13689,
+        "sha256": "24651fed7ed0135c3c40219e9b2c0f1f5c957083ebf6deb8876184f691dd2320"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/face-04.png",
+        "bytes": 15128,
+        "sha256": "a57bc92605ec65a3c1764a02c73f95ac03df8e36001957af0af19000e24d2887"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/page-order.json",
+        "bytes": 2141,
+        "sha256": "357b10c4896546c147db8ed08368e930cf41142cf6d635d69803fb2bec871749"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/letter-7-sig8/receipt.json",
+        "bytes": 1101,
+        "sha256": "92eb2f69bcaf3341f065615bc07a31e420c5bb63c2beade63c5b961863ebd4c8"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/original-19-pages.pdf",
+        "bytes": 13937,
+        "sha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/original-7-pages.pdf",
+        "bytes": 5346,
+        "sha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-review-final/verification.json",
+        "bytes": 1877,
+        "sha256": "09c1ec678923f8829f3e386547d270504bab9e34228594417f1d0be03b0d5487"
+      }
+    ]
+  },
+  "publicArtifacts": [
+    {
+      "file": "casefiles-inlined.html",
+      "bytes": 2983416,
+      "sha256": "f76fe48647d9c561fe8790bb693b0dd202793b45a47b993fccf3bddceb2f54f4"
+    },
+    {
+      "file": "casefiles.xdc",
+      "bytes": 2569248,
+      "sha256": "e504685c2cc503cd9583ba136e84f661ee2454e2c300e99d4ba365f2260b22cf"
+    },
+    {
+      "file": "sitek.xdc",
+      "bytes": 23023212,
+      "sha256": "526490d6975c172621f34132988dd0566267276aeef5ec416e43ad782c4bde82"
+    }
+  ],
+  "unchangedEarlierDeliveries": [
+    {
+      "file": "artifacts/sgv/wiki.in.a.jar",
+      "bytes": 16791149,
+      "sha256": "7a9ea3dc5f0a3ff74e19bc07785f66253198920ed8c530bf86366a1eab7ee87a"
+    },
+    {
+      "file": "wikiinajar.xdc",
+      "bytes": 8492701,
+      "sha256": "dbed2ba0e3f1133adc08178482f6f1e857a34687f39673d578f1046e166459b7"
+    },
+    {
+      "file": "postcard-forge.xdc",
+      "bytes": 386914,
+      "sha256": "ba72fc9d9b9c5d4cb2ed1410b00d7b5ec841aa8743b30980bf0b5bd842b1359e"
+    }
+  ],
+  "additionalGates": {
+    "buildChecks": {
+      "file": ".cache/document-workshop/ramrod-review-build-checks.log",
+      "bytes": 522,
+      "sha256": "d299b8f72bde66c8516844bac301667371d0cab61801ed32c9a111c4a18a1854"
+    },
+    "casefilesBuild": {
+      "file": ".cache/document-workshop/ramrod-review-casefiles-build.log",
+      "bytes": 1018,
+      "sha256": "a0060f2fb36973dca8b8cb6f1d4a1a1126b2bdab63a7a517a61aa5cb3a888a90"
+    },
+    "casefilesCheck": {
+      "file": ".cache/document-workshop/ramrod-review-casefiles-check.log",
+      "bytes": 312,
+      "sha256": "84854363af573af2d37811571f7e6863ca45e9010841c4a3e2efd9d8e2e64f7a"
+    },
+    "sitekBuild": {
+      "file": ".cache/document-workshop/ramrod-review-sitek-build.log",
+      "bytes": 137,
+      "sha256": "da1191d69806fa461cb817135ce8476941a87cc9a05000001790a9606d363b27"
+    },
+    "catalogs": "106 public / 109 network / 2 private, no added public app",
+    "workflow": "YAML valid; offline-review has original synthetic-COM control, booklet-imposition has pinned independent renderer; native Ghidra job remains ORIGINAL synthetic MZ only. Game is never acquired/uploaded by CI."
+  },
+  "sourceSnapshot": [
+    {
+      "file": ".github/copilot-instructions.md",
+      "bytes": 5844,
+      "sha256": "d742edceb1d3bb585c882a089c5073377d98e171b9a6af42fffb17b421d552c0"
+    },
+    {
+      "file": ".github/workflows/document-workshop-review.yml",
+      "bytes": 10147,
+      "sha256": "74a9383e499ecd2f73508d2a1de255a6de2f292d65497057eb00dbadf636424f"
+    },
+    {
+      "file": "artifacts/document-workshop/cdfwps-booklet-follow-up.json",
+      "bytes": 19590,
+      "sha256": "51208da53acec8b6ecaf072af0a9f6c561d2b19abceaac21b997b147771364a8"
+    },
+    {
+      "file": "casefiles.html",
+      "bytes": 12664,
+      "sha256": "fc29eb1600a771f6d928e5a26426014d51c9317503e29d068398c549a23b0b01"
+    },
+    {
+      "file": "docs/app-restoration-backlog.json",
+      "bytes": 25649,
+      "sha256": "54aab74c092f7ec64f1f38347c86ac50aac7258529ba7ef7fc9a120a73ec1b73"
+    },
+    {
+      "file": "docs/app-restoration-backlog.md",
+      "bytes": 27616,
+      "sha256": "568611e5a9e43eab8a1668ed8be6b5abd5a063149a2701d42003eebc23679819"
+    },
+    {
+      "file": "docs/document-workshop-research.md",
+      "bytes": 18904,
+      "sha256": "6dc9ec9d07af49b5f257da72691e6a7b8684116382979d57efa54582118d68c8"
+    },
+    {
+      "file": "docs/kromecorp-rodger-ramrod-casefile.md",
+      "bytes": 9257,
+      "sha256": "128d39eb84e8337058adf33c22c01d56562341c24bdaffe3f351a14fe0e9da15"
+    },
+    {
+      "file": "js/casefiles-archive.js",
+      "bytes": 6347,
+      "sha256": "7f3d450b46f075ec0ab37a9b05fbdb1174be407a6cce61401c8b528fd5084a95"
+    },
+    {
+      "file": "js/casefiles.js",
+      "bytes": 95434,
+      "sha256": "f441dd9a4650faddd2d27c9ea2cc697f95b1bc7c7b071c903d34a569a587f2fa"
+    },
+    {
+      "file": "js/krome-catalog.js",
+      "bytes": 77735,
+      "sha256": "c8d6cd4aceaf09aaedc4ff74c5a7a614ca2ac0e4c7f2985b80f1b2cdda062b9e"
+    },
+    {
+      "file": "tests/booklet-imposition-render.py",
+      "bytes": 7674,
+      "sha256": "85a74c4b6537f1d591e55c95a19e5b1e6bc73f1cb1dfb838111820f366176589"
+    },
+    {
+      "file": "tests/casefiles-local-input.test.mjs",
+      "bytes": 4706,
+      "sha256": "9a77989d77f1a51fc47c1426675f72c91011f4cd68276230e67b7f612ec5a425"
+    },
+    {
+      "file": "tests/casefiles-recovery-browser.mjs",
+      "bytes": 12595,
+      "sha256": "133d835371096dec0ba32ba4f71f9497fa0785f1016892aba5768f6125a028a3"
+    },
+    {
+      "file": "tests/ramrod-local.test.mjs",
+      "bytes": 14213,
+      "sha256": "e5e47fbdf0974497478806434552832a8285755553b9b7dced90312a982443ca"
+    },
+    {
+      "file": "tests/ramrod-player-browser.mjs",
+      "bytes": 5605,
+      "sha256": "fdf5911ada32c3fa1ce81ae08d08f7cdc552e87bc2d334bb587398e8d816f0c9"
+    },
+    {
+      "file": "tests/test_booklet_imposition.py",
+      "bytes": 9906,
+      "sha256": "69110610578321265d6c4965b17cbe3a0d7f8980421601ee18d16deedf9e07c4"
+    },
+    {
+      "file": "tools/document-workshop/README.md",
+      "bytes": 12209,
+      "sha256": "1884901727219b25551b79624ef0b5253477b83cc7671c38e7541c5ec3327734"
+    },
+    {
+      "file": "tools/document-workshop/build-ramrod-local.mjs",
+      "bytes": 10335,
+      "sha256": "cfc9091448a5d1c7e2e4d7921ee56e57c3765ccbdc0eaee3ade16ebe36619f26"
+    },
+    {
+      "file": "tools/document-workshop/impose-booklet.py",
+      "bytes": 13763,
+      "sha256": "8b31460d7a0cdcd170f8d63df353876b419d32fdb53294f6e2f968ba3eb580b0"
+    },
+    {
+      "file": "tools/document-workshop/pack-local-zip.mjs",
+      "bytes": 3697,
+      "sha256": "f4e15f9b289dcb5efb4124e4e50d1234cbacc51830b4166c48fe41586e259e57"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/README.txt",
+      "bytes": 1897,
+      "sha256": "2af366b179f939f3ada0b5989f4da848c11fcfa3a18806e2a766f993170def07"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/index.html",
+      "bytes": 2285,
+      "sha256": "3d409bccd7383ac414bc9c146e11b7b31bb03fdcba6ad5e0edcdc75a87f6a5a4"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/manifest.toml",
+      "bytes": 145,
+      "sha256": "5c331e2257ccb321d4134caf13480c7b8a5b5b84138f289f318e0e3c12f36386"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/player.css",
+      "bytes": 1054,
+      "sha256": "b8cc744d07519ca193798d5d7c83bddc59fa25a364ed984394e08844befc0416"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/player.js",
+      "bytes": 3760,
+      "sha256": "490e260ff502eb78375eeaa48e9fc74799e21979687bba439838e48c5f7a3c43"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-player/webxdc.js",
+      "bytes": 157,
+      "sha256": "3123345e2a5ad675e1e26755e090c9db322f4af05709bde367c4b73ddac8e3c3"
+    },
+    {
+      "file": "tools/document-workshop/ramrod-profile.mjs",
+      "bytes": 4472,
+      "sha256": "54768c555a256875298814bbaed3c0c3a1d0574118e256ba82e08a4fe32add38"
+    },
+    {
+      "file": "tools/document-workshop/requirements-test.txt",
+      "bytes": 267,
+      "sha256": "60714620434fafc815632c5ddf9be47f4aa90751d759c2ba43df154becfc207f"
+    },
+    {
+      "file": "tools/document-workshop/requirements.txt",
+      "bytes": 267,
+      "sha256": "cefb2f7e3a1cb529f95aaf995e9ca21e34144ee79b0e934a3fb88d0029e6bd7b"
+    },
+    {
+      "file": "tools/document-workshop/smoke-ramrod-local.mjs",
+      "bytes": 9327,
+      "sha256": "ab7671882400c9530d535f36f9e96341b67a7623781fa079770dbf044397e419"
+    }
+  ],
+  "notAccepted": [
+    "Full/all-level playthrough or independently authenticated complete/registered edition",
+    "Target Ghidra import/decompilation, encryption proof or successful decryption",
+    "Malware/hostile-archive/PDF security audit",
+    "Native/physical device, audio/controller, actual Webxdc host and persistent saves",
+    "Physical printer/duplex/binding/creep/trim acceptance",
+    "Installed encrypted bootable Earth Enterprise guest, actual Fusion import/database",
+    "Original V-mail PDF/rights, Massey identification, address API/USGS art integration, remote Wiki publication"
+  ]
+}

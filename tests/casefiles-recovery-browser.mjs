@@ -61,6 +61,36 @@ try {
         await page.waitForFunction(() => document.getElementById("engineChip")?.textContent === "GHIDRA WASM · ready", { timeout: 45000 });
         await page.click('[data-case="ramrod"]');
         assert.match(await page.$eval("#casePanel", node => node.textContent), /access-restricted \/ stream-only/u);
+        assert.match(await page.$eval("#ramrodFullReference", node => node.textContent), /uploader-described full game.*static decompiler.*No automatic RAR fetch/su);
+        assert.equal(await page.$$eval("#ramrodFullListing tbody tr", nodes => nodes.length), 7);
+        assert.equal(await page.$$eval("#ramrodFullListing button", nodes => nodes.length), 0, "listing rows are not recovered-member actions");
+        const drop = async (data, name) => page.evaluate((data, name) => {
+          const transfer = new DataTransfer();
+          transfer.items.add(new File([new Uint8Array(data)], name));
+          const input = document.getElementById("fileInput");
+          input.files = transfer.files;
+          input.dispatchEvent(new Event("change", { bubbles: true }));
+        }, data, name);
+        const beforeRefusal = await page.$eval("#statLine", node => node.textContent);
+        for (const name of ["synthetic.rar", "rar-renamed.bin"]) {
+          await drop([82, 97, 114, 33, 26, 7, 1, 0], name);
+          await page.waitForFunction(name => document.getElementById("engineLog").lastElementChild?.textContent.includes(`${name}: not opened`), {}, name);
+          assert.match(await page.$eval("#engineLog .line:last-child", node => node.textContent), /RAR container not supported.*Nothing unpacked/u);
+          assert.equal(await page.$eval("#statLine", node => node.textContent), beforeRefusal, "RAR never replaces the current artifact with raw COM analysis");
+        }
+        await drop([0xb8, 0, 0x4c, 0xcd, 0x21], "local-control.com");
+        await page.waitForFunction(() => document.getElementById("engineLog").lastElementChild?.textContent.startsWith("loaded local-control.com"));
+        assert.match(await page.$eval("#statLine", node => node.textContent), /local drop \(not hash-verified\)/u);
+        await drop([...bytes], "local-control.zip");
+        await page.waitForFunction(() => document.querySelector("#dossierBody > .case-block h3")?.textContent.startsWith("local-control.zip"));
+        assert.equal(await page.$$eval("#dossierBody > .case-block:first-child .member-row", nodes => nodes.length), 1, "game data remains metadata-only in local ZIP too");
+        assert.doesNotMatch(await page.$eval("#dossierBody > .case-block:first-child", node => node.textContent), /RRR\.DAT/u);
+        await drop([...zipSync({ "assets.dat": new Uint8Array([1, 2, 3]) })], "assets-only.zip");
+        await page.waitForFunction(() => document.querySelector("#dossierBody > .case-block h3")?.textContent.startsWith("assets-only.zip"));
+        assert.equal(await page.$$eval("#dossierBody > .case-block:first-child .member-row", nodes => nodes.length), 0);
+        assert.match(await page.$eval("#dossierBody > .case-block:first-child", node => node.textContent), /No bounded code\/text members selected.*nothing sent to static analysis/u);
+        assert.equal(archives.length, 0, "listing display and local inputs never fetch the full RAR or any archive");
+        await page.click('[data-case="ramrod"]');
         await page.click("#btnFetchRamrod");
         await page.waitForFunction(() => document.getElementById("ramrodStatus")?.textContent === "byte count + sha1 ✓ verified");
         assert.equal(await page.$$eval("#ramrodMembers .member-row", nodes => nodes.length), 1);

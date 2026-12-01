@@ -1,0 +1,456 @@
+{
+  "schema": "cdfwps-booklet-local-follow-up/1",
+  "referenceDate": "2026-11-17",
+  "branch": "arena/74f27a74-html5",
+  "startingHead": "99b9aa14d18c0eadbf46c1b730d63a3eef7e7ce1",
+  "scope": "Historical pre-user-supplied-archive local snapshot. Acquisition statements and source hashes below describe THAT stage; later acquisition/private initial runtime and fresh validation are in ramrod-private-review.json. No native Android/device, actual messenger host, physical printer/binding or hostile-parser security acceptance. Historical PR260 checks are not acceptance of later edits.",
+  "counts": {
+    "distinctTargetedNodeTests": 62,
+    "pythonUnitGroups": 12,
+    "chromiumAndDeliveryGroups": 4,
+    "independentRenderCases": 4,
+    "pdfFaces": 28,
+    "contentPlacements": 52,
+    "note": "No addition to historical overlapping receipts. Node=33 CASEFILES plus 29 document/wiki regression tests; Python=6 booklet plus 6 existing passive workshop tests."
+  },
+  "checks": [
+    {
+      "command": "node --test tests/casefiles-local-input.test.mjs tests/casefiles-recovery.test.mjs tests/casefiles-4dwm.test.mjs",
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "Node tests",
+      "log": {
+        "file": ".cache/document-workshop/cdfwps-casefiles-node.log",
+        "bytes": 7429,
+        "sha256": "fa6b938827028093985d52a8c7c082ac06fe632f71ef8e10a40295b988302c12"
+      }
+    },
+    {
+      "command": "node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/wikiinajar-docs-sync.test.mjs",
+      "passed": 29,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "Node tests",
+      "log": {
+        "file": ".cache/document-workshop/cdfwps-regression-node.log",
+        "bytes": 7381,
+        "sha256": "9ca5b9af3dc3285a78e676ed88d5c838b90d9d8973b1d9c68f4500f58799f2c4"
+      }
+    },
+    {
+      "command": "node tests/casefiles-recovery-browser.mjs",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "Chromium groups; real WASM, authored/standalone/extracted XDC plus SITE-K atlas/ebook/terrain",
+      "log": {
+        "file": ".cache/document-workshop/cdfwps-casefiles-browser.log",
+        "bytes": 1259,
+        "sha256": "ba6be574b64f7a608566873f0ea0172ca11d87825ea02bb6d777fba0b389f410"
+      }
+    },
+    {
+      "command": "PYTHONPATH=.cache/document-workshop/booklet-test-python python3 -m unittest discover -s tests -p test_booklet_imposition.py -v",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "Python unit groups including actual bounded worker CLI",
+      "log": {
+        "file": ".cache/document-workshop/booklet-unit.log",
+        "bytes": 1296,
+        "sha256": "7c903f073162aabfb81084b57f0763d780b414ea695e5070af026320e6829ebb"
+      }
+    },
+    {
+      "command": "python3 -m unittest discover -s tests -p test_document_workshop.py -v",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "Python passive-workshop regression groups",
+      "log": {
+        "file": ".cache/document-workshop/cdfwps-workshop-python.log",
+        "bytes": 1082,
+        "sha256": "8773d1ac8179154d2fccfd675074ed1d2d133c7f3f5f97b6a2f3aee7a1cad8b8"
+      }
+    },
+    {
+      "command": "PYTHONPATH=.cache/document-workshop/booklet-test-python python3 tests/booklet-imposition-render.py --output .cache/document-workshop/booklet-content-proof-final",
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "kind": "Independent MuPDF render cases with text/vector/image paint, boxes and blank slots",
+      "log": {
+        "file": ".cache/document-workshop/booklet-render.log",
+        "bytes": 1847,
+        "sha256": "456c1a60d4ea056409bd9234bf4c437510d1fa8485e4884f54aedb738bf8d2e2"
+      }
+    }
+  ],
+  "additionalLocalGates": [
+    "python3 -m pip install --disable-pip-version-check --no-deps --only-binary=:all: --require-hashes --target .cache/document-workshop/booklet-test-python -r tools/document-workshop/requirements-test.txt: passed; pypdf 7.2.0 and PyMuPDF 1.26.6",
+    "npm run build:casefiles; SITEK_ONLY=1 sh tools/pack_xdc.sh; npm run check:casefiles: passed",
+    "build-book-templates, build-postcard-forge, build-ebook-converter and build-backlog-apps --check: passed",
+    "node scripts/build-html5-browser-catalog.mjs --check: 106 approved entrypoints; counts 106 public / 109 network / 2 private unchanged",
+    "Changed JS syntax, Python compile, workshop workflow YAML parser and explicit proof job, backlog JSON parse, git diff --check: passed"
+  ],
+  "cdfwps": {
+    "sources": [
+      "https://archive.org/details/cdfwps",
+      "https://archive.org/metadata/cdfwps",
+      "https://archive.org/download/cdfwps/cdfwps.rar/",
+      "https://ia801606.us.archive.org/view_archive.php?archive=/25/items/cdfwps/cdfwps.rar"
+    ],
+    "evidenceLevel": "Public uploader full-game claim plus text metadata/member listing only; no RAR/member acquired, hashed locally, imported, decrypted or run",
+    "archiveBytesClaimed": 78051394,
+    "membersClaimed": 34,
+    "sha1ClaimedNotMeasured": "aa7393ee651214879e1fcc3710772a6c285f8ea9",
+    "listedMainExeBytes": 1007839,
+    "listedRrr2DatBytes": 265609506,
+    "completenessVerified": false,
+    "exactEditionVerified": false,
+    "redistributionRightsVerified": false,
+    "runtimeCompatibilityVerified": false,
+    "capability": "Existing Ghidra-WASM is static analysis, not gameplay. Separate js-dos/DOSBox-WASM exists; no Ramrod-specific packaging/launch or validated LE/LX/NE loader added.",
+    "localFix": "RAR extension and magic under renamed extension refused before whole-file/raw-COM path; oversize inputs rejected before prefix read. Local ZIP shares unchanged 16 MiB archive/64 MiB expansion/8 MiB selected or raw member/256-entry bounds. Local provenance remains unverified; canonical demo length/SHA-1 gate/no-fallback unchanged."
+  },
+  "booklet": {
+    "implementation": "tools/document-workshop/impose-booklet.py",
+    "platform": "Separate bounded POSIX Python CLI, not in-browser Forge or printer driver",
+    "format": "Authorized local static PDF to actual A4/Letter 2-up saddle-stitch content imposition; maximum 8-/16-page signatures, last padded to four, explicit page/placement map and SHA-256 receipt",
+    "parser": "Hash-pinned pypdf 7.2.0; pure-Python runtime, optional native JBIG2 helper disabled",
+    "bounds": {
+      "inputBytes": 16777216,
+      "pages": 64,
+      "streamDecodedBytes": 8388608,
+      "totalDecodedBytes": 67108864,
+      "objects": 20000,
+      "outputBytes": 33554432,
+      "workerAddressSpaceBytes": 1073741824,
+      "workerCpuSoftSeconds": 50,
+      "workerCpuHardSeconds": 55,
+      "workerWallSeconds": 60
+    },
+    "refusals": [
+      "encrypted PDF including empty password",
+      "actions/interactive forms/annotations including links",
+      "attachments/external streams",
+      "non-orthogonal rotation or unsupported page boxes",
+      "existing output directory and symlink/nonregular input"
+    ],
+    "limitations": "New static document, source metadata/document structure not preserved. Not universal PDF fidelity, OCR, DRM removal, malicious-PDF security, in-browser PDF imposition or physical duplex/creep/trim/binding acceptance.",
+    "digitalRenderSummary": {
+      "schema": "synthetic-booklet-render-proof/1",
+      "renderer": "PyMuPDF 1.26.6",
+      "scope": "Original synthetic vector pages only. Independent digital text/placement/pixel checks; no physical printer, driver, native device or hostile-document safety acceptance.",
+      "cases": [
+        {
+          "paper": "letter",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "1c4878063b0d64c5a54f3db92a4fc24e072fd189787446d059e4ae8928de0f1a",
+          "outputBytes": 5994
+        },
+        {
+          "paper": "a4",
+          "sourcePages": 7,
+          "signature": 8,
+          "faces": 4,
+          "contentPlacements": 7,
+          "sampledPixels": 4669,
+          "blankSlots": 1,
+          "sourceSha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3",
+          "outputSha256": "7f9611e1c1201a37809928a5faaae33b85557a5dbfda2c4ae4ee2059ccf0dcc6",
+          "outputBytes": 6102
+        },
+        {
+          "paper": "letter",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "7b01445dcaa1070cca730d73b98dd9b666b6fb0a91f362429c1edc59f2fb0b96",
+          "outputBytes": 15534
+        },
+        {
+          "paper": "a4",
+          "sourcePages": 19,
+          "signature": 16,
+          "faces": 10,
+          "contentPlacements": 19,
+          "sampledPixels": 12673,
+          "blankSlots": 1,
+          "sourceSha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573",
+          "outputSha256": "8778defd5986b0a0c5bb21af15718bfc82cfff153a9f65fe21067da36b343f0a",
+          "outputBytes": 15800
+        }
+      ]
+    },
+    "localProofFiles": [
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-19-sig16/booklet.pdf",
+        "bytes": 15800,
+        "sha256": "8778defd5986b0a0c5bb21af15718bfc82cfff153a9f65fe21067da36b343f0a"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-19-sig16/page-order.json",
+        "bytes": 6027,
+        "sha256": "712505de6c26d4c7112bf73864b5e8b873584d4eb7849a82b437d600b3f89a28"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-19-sig16/receipt.json",
+        "bytes": 1126,
+        "sha256": "e5e1585076d551fd7ebfdcc29ea407715f674a0157974eed65660a33822deed5"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/booklet.pdf",
+        "bytes": 6102,
+        "sha256": "7f9611e1c1201a37809928a5faaae33b85557a5dbfda2c4ae4ee2059ccf0dcc6"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/face-01.png",
+        "bytes": 8168,
+        "sha256": "e5cece2e89ca2da7f06ee17aab63aa9df5b46caa0300643049fcebd2cfdd6951"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/face-02.png",
+        "bytes": 13699,
+        "sha256": "f998864f5019e47ab90dc4ead976f3e78214916258f8b390ae6b68d7a2739af0"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/face-03.png",
+        "bytes": 14039,
+        "sha256": "d1276913df8ec7b200d5fc5a85af66003be8b93b7a2ccf7065c07725c97cde37"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/face-04.png",
+        "bytes": 13571,
+        "sha256": "e4e51651db0e7ea8a6bf7c258bb01826b1a9bc4fafd43c597a91c0e11db006e9"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/page-order.json",
+        "bytes": 2295,
+        "sha256": "b4cd7a00917ad92183c52c05269c39339685443895ddf481a1cd0ed6a1a097bf"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/a4-7-sig8/receipt.json",
+        "bytes": 1121,
+        "sha256": "d7165a2c57fd4aabf50167f8023f3ad22a984fca135a12e50d09777f2fee2f2e"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-19-sig16/booklet.pdf",
+        "bytes": 15534,
+        "sha256": "7b01445dcaa1070cca730d73b98dd9b666b6fb0a91f362429c1edc59f2fb0b96"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-19-sig16/page-order.json",
+        "bytes": 5632,
+        "sha256": "a83b4655b04f2582e9668c7a777f069e27e9e73720ac1bfce0396e820b24c39f"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-19-sig16/receipt.json",
+        "bytes": 1106,
+        "sha256": "d60d3b6e78cd821434fac65826ea11e4cfa582b7da9c132966bf70d7e6c3215d"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/booklet.pdf",
+        "bytes": 5994,
+        "sha256": "1c4878063b0d64c5a54f3db92a4fc24e072fd189787446d059e4ae8928de0f1a"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/face-01.png",
+        "bytes": 10490,
+        "sha256": "0cf1ddf6c3182d37b812d1483bbc10fe9715d42019f1af74790796738213ea25"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/face-02.png",
+        "bytes": 15202,
+        "sha256": "962556852fb7d533b774945b2fb1d12601dd781e3f8bbb7690628f5be55848b1"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/face-03.png",
+        "bytes": 13689,
+        "sha256": "24651fed7ed0135c3c40219e9b2c0f1f5c957083ebf6deb8876184f691dd2320"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/face-04.png",
+        "bytes": 15128,
+        "sha256": "a57bc92605ec65a3c1764a02c73f95ac03df8e36001957af0af19000e24d2887"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/page-order.json",
+        "bytes": 2141,
+        "sha256": "357b10c4896546c147db8ed08368e930cf41142cf6d635d69803fb2bec871749"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/letter-7-sig8/receipt.json",
+        "bytes": 1101,
+        "sha256": "92eb2f69bcaf3341f065615bc07a31e420c5bb63c2beade63c5b961863ebd4c8"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/original-19-pages.pdf",
+        "bytes": 13937,
+        "sha256": "2621a6ed04302803e119437789da78e072a9a852b8bfd3d4621785369b6a5573"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/original-7-pages.pdf",
+        "bytes": 5346,
+        "sha256": "d5351d213e752bb8b8b1a82d620bfc862aebebd8d169a220137baf0aef19dad3"
+      },
+      {
+        "file": ".cache/document-workshop/booklet-content-proof-final/verification.json",
+        "bytes": 1847,
+        "sha256": "456c1a60d4ea056409bd9234bf4c437510d1fa8485e4884f54aedb738bf8d2e2"
+      }
+    ]
+  },
+  "changedSources": [
+    {
+      "file": "casefiles.html",
+      "bytes": 12664,
+      "sha256": "fc29eb1600a771f6d928e5a26426014d51c9317503e29d068398c549a23b0b01"
+    },
+    {
+      "file": "js/casefiles-archive.js",
+      "bytes": 6347,
+      "sha256": "7f3d450b46f075ec0ab37a9b05fbdb1174be407a6cce61401c8b528fd5084a95"
+    },
+    {
+      "file": "js/casefiles.js",
+      "bytes": 95415,
+      "sha256": "be1b6ff1b1df08f910a30280aa54481f3cf9fa3318dc26836731d5a63df3d5c7"
+    },
+    {
+      "file": "js/krome-catalog.js",
+      "bytes": 77347,
+      "sha256": "c3a37d828aa69b69088a33a6fc48e228b64773981a66fc24072dfb3984909e94"
+    },
+    {
+      "file": "tools/document-workshop/impose-booklet.py",
+      "bytes": 13763,
+      "sha256": "8b31460d7a0cdcd170f8d63df353876b419d32fdb53294f6e2f968ba3eb580b0"
+    },
+    {
+      "file": "tools/document-workshop/requirements.txt",
+      "bytes": 267,
+      "sha256": "cefb2f7e3a1cb529f95aaf995e9ca21e34144ee79b0e934a3fb88d0029e6bd7b"
+    },
+    {
+      "file": "tools/document-workshop/requirements-test.txt",
+      "bytes": 267,
+      "sha256": "60714620434fafc815632c5ddf9be47f4aa90751d759c2ba43df154becfc207f"
+    },
+    {
+      "file": "tools/document-workshop/README.md",
+      "bytes": 7711,
+      "sha256": "45d59e4b8cb90a36be081bb2824dcc2e641e7c41a57ed7a7c3e0c787ee14c81a"
+    },
+    {
+      "file": "tests/casefiles-local-input.test.mjs",
+      "bytes": 4569,
+      "sha256": "03ce359b0c223b68634dd9617af2d0b08339664054c6fe5dfc6e38f938424806"
+    },
+    {
+      "file": "tests/casefiles-recovery-browser.mjs",
+      "bytes": 12595,
+      "sha256": "133d835371096dec0ba32ba4f71f9497fa0785f1016892aba5768f6125a028a3"
+    },
+    {
+      "file": "tests/test_booklet_imposition.py",
+      "bytes": 9906,
+      "sha256": "69110610578321265d6c4965b17cbe3a0d7f8980421601ee18d16deedf9e07c4"
+    },
+    {
+      "file": "tests/booklet-imposition-render.py",
+      "bytes": 7644,
+      "sha256": "9f355ad1c8d62df7e35486b99ae5ae2a9804a95f74cb245a615c77655604ea9c"
+    },
+    {
+      "file": ".github/workflows/document-workshop-review.yml",
+      "bytes": 9909,
+      "sha256": "319689e6a79e599757496e019e9c8b75344a88dd5e43cc7c7e8b970d4ad6bc5d"
+    },
+    {
+      "file": ".github/copilot-instructions.md",
+      "bytes": 5182,
+      "sha256": "8e9f8a686bb002a3b6db7283a0515cdd1feadc9b307c8359bd909b9b2a1db0eb"
+    },
+    {
+      "file": "docs/document-workshop-research.md",
+      "bytes": 16936,
+      "sha256": "5206952dad7ba56b6802f62373ad8dd826cc4cfbd56bfb1dbdcf394a8ca208e9"
+    },
+    {
+      "file": "docs/kromecorp-rodger-ramrod-casefile.md",
+      "bytes": 8850,
+      "sha256": "f47df4ec05e7f6b21f3e27ee595b66f6156da227d575c254c706f9355fc24773"
+    },
+    {
+      "file": "docs/app-restoration-backlog.md",
+      "bytes": 24084,
+      "sha256": "9ea8dbf5d6ab737a3646ad35aedbec3b501cf9314fda6f2f9b6bb3ba66ed0f31"
+    },
+    {
+      "file": "docs/app-restoration-backlog.json",
+      "bytes": 23558,
+      "sha256": "b035e7e6893090abcf698605da1c78403b29f5508f3f7aeb0d379359dcb7f181"
+    }
+  ],
+  "rebuiltArtifacts": [
+    {
+      "file": "casefiles-inlined.html",
+      "bytes": 2983009,
+      "sha256": "999c940b487af057d8c3e0f42e2075f3162e6a4b578a39b2593a0a4e5f9bd0c5"
+    },
+    {
+      "file": "casefiles.xdc",
+      "bytes": 2569087,
+      "sha256": "368fb064820253c1a019c22bd27d3cab63e6559a60aac6814e20e12e625bfad3"
+    },
+    {
+      "file": "sitek.xdc",
+      "bytes": 23022857,
+      "sha256": "9a516fd624d1f8914a648d1b48b44b0d01d9d28efaca1754066c4ce084a31515"
+    }
+  ],
+  "unchangedEarlierDeliveries": [
+    {
+      "file": "artifacts/sgv/wiki.in.a.jar",
+      "bytes": 16791149,
+      "sha256": "7a9ea3dc5f0a3ff74e19bc07785f66253198920ed8c530bf86366a1eab7ee87a"
+    },
+    {
+      "file": "wikiinajar.xdc",
+      "bytes": 8492701,
+      "sha256": "dbed2ba0e3f1133adc08178482f6f1e857a34687f39673d578f1046e166459b7"
+    },
+    {
+      "file": "postcard-forge.xdc",
+      "bytes": 386914,
+      "sha256": "ba72fc9d9b9c5d4cb2ed1410b00d7b5ec841aa8743b30980bf0b5bd842b1359e"
+    }
+  ],
+  "notCompleted": [
+    "Game acquisition/full-version verification, target import/encryption analysis or launch",
+    "New remote exact-head CI, native device/actual Webxdc host and independent security review",
+    "Physical printer/duplex/binding proof",
+    "Installed encrypted bootable Earth Enterprise guest, Fusion import and measured database",
+    "Original LWA V-mail PDF recovery/rights, Massey identification, address API/USGS art integration, remote GitHub Wiki publication"
+  ],
+  "dependencyInstallLog": {
+    "file": ".cache/document-workshop/booklet-install-test.log",
+    "bytes": 277,
+    "sha256": "43419634b8a0f7ef9a30dec4143f1262e079658d929f084a3c4bcda96b50b93a"
+  },
+  "historicalSnapshot": true,
+  "supersededForAcquisitionBy": "artifacts/document-workshop/ramrod-private-review.json",
+  "referenceDateMeaning": "Editorial session label, not an acquisition/CI clock. Source hashes/checks below belong to the PRE-acquisition stage; later changed files are not retroactively certified."
+}

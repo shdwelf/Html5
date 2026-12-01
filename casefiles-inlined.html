@@ -1077,7 +1077,7 @@ body:not(.cf4-on) #cf4PipLayer, body:not(.cf4-on) #cf4Desk { display: none; }
           <section class="panel">
             <div class="panel-head"><h2>Load a binary</h2></div>
             <label class="file-drop">
-              <input type="file" id="fileInput" multiple accept=".zip,.exe,.com,.sys,.ovl,.bin,.dat,.rar,application/octet-stream" />
+              <input type="file" id="fileInput" multiple accept=".zip,.exe,.com,.sys,.ovl,.bin,.dat,application/octet-stream" />
               <span>choose file(s)…</span>
             </label>
             <div class="field-row">
@@ -1088,7 +1088,7 @@ body:not(.cf4-on) #cf4PipLayer, body:not(.cf4-on) #cf4Desk { display: none; }
               <label for="compSelect">compiler</label>
               <select id="compSelect"></select>
             </div>
-            <p class="panel-note">Dropped zips open without hash verification (provenance is yours). Recovered archives are verified before the engine sees them.</p>
+            <p class="panel-note">Local ZIP ≤16 MiB, expansion ≤64 MiB / 256 entries, selected code/text or raw binary ≤8 MiB. RAR is unsupported and refused, never treated as COM. Local drops are not hash-verified; nothing is executed or uploaded. Ghidra-WASM is static analysis, not a DOS game player.</p>
           </section>
 
           <section class="panel">
@@ -5594,7 +5594,19 @@ const RAMROD = {
     filecount: 34,
     license: "publicdomain/mark/1.0",
     url: "https://archive.org/details/cdfwps",
-    note: "RAR container — no in-browser unrar here, so the dossier lists it for provenance only",
+    note: "Uploader calls this the full game; completeness/edition and rights are not independently verified. A matching user-supplied RAR was inspected privately and reached initial graphics in separate DOSBox-WASM, not all-level acceptance. READ.ME forbids full-version redistribution. CASEFILES still does not unpack/launch RAR and keeps its 16 MiB archive limit; no game bytes are bundled here.",
+    listing: "https://archive.org/download/cdfwps/cdfwps.rar/",
+    listingRoot: "cdfwps/Rodger Ramrod [1997]/RRR/",
+    dateConflict: "Item date 1996; folder label [1997] and many member timestamps 1997-05-28. Neither establishes an exact release/version.",
+    listedMembers: [
+      { file: "STKRUN.EXE", bytes: 39229, role: "private bounded header inspection: MZ; no target decompiler import/packing verdict" },
+      { file: "MAIN.EXE", bytes: 1007839, role: "private header inspection: MZ + LE at offset 11408; protected-mode loader not validated in the lab" },
+      { file: "DOS4GW.EXE", bytes: 265396, role: "DOS extender, not proof of encryption" },
+      { file: "RRR.BAT", bytes: 29, role: "private launcher inspection: STKRUN MAIN.EXE; run only in separate DOSBox-WASM" },
+      { file: "RRR.DAT", bytes: 22196140, role: "game data; preserved privately, not a CASEFILES input" },
+      { file: "RRR2.DAT", bytes: 265609506, role: "additional large data file; alone exceeds the lab's 64 MiB expanded ZIP limit" },
+      { file: "DOSBOX/DOSBox.exe", bytes: 3727360, role: "bundled Windows host executable; not the game or our browser WASM" },
+    ],
   },
 
   /** Package manifest as documented in resources/src-62 (extracted from the eXoDOS zip). */
@@ -5612,8 +5624,9 @@ const RAMROD = {
     "protected-mode game built by three brothers in St Charles, Illinois. The " +
     "shareware and eXoDOS records list matching MD5, SHA-1 and CRC-32, an identity " +
     "lead rather than a new byte comparison. The canonical item is restricted. " +
-    "No Ramrod bytes were acquired/imported here; no encryption or decryption " +
-    "was established. Railroad Runner's unrelated rrr.ZIP is not this game.",
+    "A matching user-supplied full-candidate RAR was inspected and initially booted " +
+    "privately in DOSBox-WASM, not imported into this static lab. No encryption " +
+    "or decryption was established. Railroad Runner's unrelated rrr.ZIP is not this game.",
 };
 
 /* ------------------------------------------------------------------ riddle */
@@ -6573,8 +6586,8 @@ const REFERENCES = [
   { label: "Kr0me Corp archive catalogue (May 8, 1999)", url: "https://web.archive.org/web/19990508015502/http://members.tripod.com/~retrotech/files.html" },
   { label: "GeoCities hacking links page indexing kr0mecorp", url: "https://www.oocities.org/timessquare/lair/6606/hacks1.html" },
   { label: "Internet Archive — Rodger Ramrod (shareware, stream-only)", url: "https://archive.org/details/msdos_Rodger_Ramrod_1996" },
-  { label: "Internet Archive — Rodger Ramrod full game (public domain mark)", url: "https://archive.org/details/cdfwps" },
-  { label: "Internet Archive — eXoDOS v5.2 (the byte-identical repack)", url: "https://archive.org/details/exov5_2" },
+  { label: "Internet Archive — uploader full-game/public-domain claims (not verified rights)", url: "https://archive.org/details/cdfwps" },
+  { label: "Internet Archive — eXoDOS v5.2 (metadata-match lead; not fresh byte comparison)", url: "https://archive.org/details/exov5_2" },
   { label: "src-62 — the Rodger Ramrod HTML5 wrapper in this repository", url: "https://github.com/shdwelf/Html5/blob/arena/01a098c1-html5/resources/src-62-rodger-ramrod-html5-app.md" },
 ];
 
@@ -8879,6 +8892,52 @@ const CASE_ZIP_LIMITS = Object.freeze({
   member: 8 * 1024 * 1024, entries: 256, timeoutMs: 30000,
 });
 
+/** Shared structural limits, NOT archive identity verification. Only selected
+ * static-code/text members are inflated; data/images/music stay metadata-only. */
+function inspectCaseZip(bytes, { unzip = unzipSync } = {}) {
+  if (!(bytes instanceof Uint8Array) || bytes.byteLength < 4 || bytes.byteLength > CASE_ZIP_LIMITS.archive) {
+    throw new Error("ZIP exceeds the 16 MiB archive bound or is empty");
+  }
+  const entries = [], names = new Set();
+  let expanded = 0;
+  const members = unzip(bytes, { filter(file) {
+    const { name, originalSize } = file;
+    expanded += originalSize;
+    const key = name.replace(/\/$/u, "").toLowerCase();
+    if (entries.length >= CASE_ZIP_LIMITS.entries || !Number.isSafeInteger(originalSize) || originalSize < 0 || expanded > CASE_ZIP_LIMITS.expanded ||
+        !name || /[\u0000-\u001f\\]/u.test(name) || name.startsWith("/") || /^[a-z]:/iu.test(name) || name.split("/").includes("..") || names.has(key)) {
+      throw new Error("ZIP name, entry or expansion bound exceeded");
+    }
+    names.add(key);
+    const selected = originalSize <= CASE_ZIP_LIMITS.member && /\.(?:exe|com|sys|ovl|bat|txt|nfo|me)$/iu.test(name);
+    entries.push({ name, bytes: originalSize, selected });
+    return selected;
+  } });
+  if (!entries.length) throw new Error("ZIP contains no indexed entries");
+  for (const row of entries) if (row.selected && members[row.name]?.byteLength !== row.bytes) throw new Error("ZIP member byte count mismatch");
+  return { members, entries };
+}
+
+/** A local drop is never archive-verified. Refuse large/unsupported containers
+ * BEFORE arrayBuffer allocation or raw-COM routing. No fetch, RAR extraction,
+ * new decoder or silent increase of the established ZIP/member limits. */
+async function readLocalCaseInput(file, { unzip = unzipSync } = {}) {
+  if (!Number.isSafeInteger(file?.size) || file.size < 1 || file.size > CASE_ZIP_LIMITS.archive) {
+    throw new Error("Local input exceeds the 16 MiB archive / 8 MiB raw-file limits or is empty. RAR containers are not supported; select a bounded extracted executable for static analysis.");
+  }
+  const prefix = new Uint8Array(await file.slice(0, 8).arrayBuffer());
+  if (/\.rar$/iu.test(file.name) || (prefix[0] === 0x52 && prefix[1] === 0x61 && prefix[2] === 0x72 && prefix[3] === 0x21 && prefix[4] === 0x1a && prefix[5] === 0x07)) {
+    throw new Error("RAR container not supported by CASEFILES. Nothing unpacked or sent to the decompiler. Use an authorized, separately extracted bounded EXE; Ghidra-WASM analyzes code, it does not run the game.");
+  }
+  const zip = prefix[0] === 0x50 && prefix[1] === 0x4b;
+  if (/\.zip$/iu.test(file.name) && !zip) throw new Error("ZIP extension does not match its header; nothing opened");
+  if (!zip && file.size > CASE_ZIP_LIMITS.member) throw new Error("Raw input exceeds the 8 MiB member bound; nothing opened");
+  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (bytes.byteLength !== file.size) throw new Error("Local input length changed; nothing opened");
+  return zip ? { kind: "zip", ...inspectCaseZip(bytes, { unzip }), verified: false }
+    : { kind: "raw", bytes, verified: false };
+}
+
 async function fetchVerifiedCaseZip(source, {
   fetchImpl = globalThis.fetch, unzip = unzipSync, timeoutMs = CASE_ZIP_LIMITS.timeoutMs,
 } = {}) {
@@ -8923,25 +8982,7 @@ async function fetchVerifiedCaseZip(source, {
     // CRITICAL: no ZIP parser, allocation, recovery record or member action on a
     // mismatch. SHA-256 is locally measured, not a rightsholder signature.
     if (sha1 !== source.sha1) throw new Error(`SHA-1 mismatch — got ${sha1}, expected ${source.sha1}; SHA-256 ${sha256}. Nothing unpacked.`);
-    const entries = [], names = new Set();
-    let expanded = 0;
-    const members = unzip(bytes, { filter(file) {
-      const { name, originalSize } = file;
-      expanded += originalSize;
-      const key = name.replace(/\/$/u, "").toLowerCase();
-      if (entries.length >= CASE_ZIP_LIMITS.entries || !Number.isSafeInteger(originalSize) || originalSize < 0 || expanded > CASE_ZIP_LIMITS.expanded ||
-          !name || /[\u0000-\u001f\\]/u.test(name) || name.startsWith("/") || /^[a-z]:/iu.test(name) || name.split("/").includes("..") || names.has(key)) {
-        throw new Error("ZIP name, entry or expansion bound exceeded");
-      }
-      names.add(key);
-      // RRR.DAT, music and other assets remain metadata-only. This is not an
-      // arbitrary archive extractor; only bounded static-code/text candidates.
-      const selected = originalSize <= CASE_ZIP_LIMITS.member && /\.(?:exe|com|sys|ovl|bat|txt|nfo|me)$/iu.test(name);
-      entries.push({ name, bytes: originalSize, selected });
-      return selected;
-    } });
-    if (!entries.length) throw new Error("ZIP contains no indexed entries");
-    for (const row of entries) if (row.selected && members[row.name]?.byteLength !== row.bytes) throw new Error("ZIP member byte count mismatch");
+    const { members, entries } = inspectCaseZip(bytes, { unzip });
     return { members, entries, verified: true, expected: source.sha1, sha1, sha256, src: source.fetchUrl };
   } finally { clearTimeout(timer); }
 }
@@ -9477,7 +9518,14 @@ function renderRamrodPanel(host) {
   panel.append(body);
   panel.append(el("div", { id: "ramrodMembers", class: "members" }));
   host.append(panel);
-  host.append(el("p", { class: "panel-note", text: "Use the local file input above for files you are entitled to possess. Local drops are not archive-verified; nothing is executed or uploaded." }));
+  host.append(el("section", { class: "panel", id: "ramrodFullReference" },
+    el("div", { class: "panel-head" }, el("h2", { text: "cdfwps — uploader-described full game" }), el("span", { class: "panel-tag", text: "read-only catalog · no game bundled" })),
+    el("p", { class: "panel-note", text: `${RAMROD.full.file}: ${RAMROD.full.bytes.toLocaleString("en-US")} bytes. ${RAMROD.full.note}` }),
+    el("p", { class: "panel-note", text: "The listing includes a 265,609,506-byte RRR2.DAT and a different-size MAIN.EXE. Those differences support a distinct full-game candidate, not a verified completeness, version, encryption or safety result. The bundled DOSBOX/DOSBox.exe is a Windows host program, not our WASM." }),
+    el("p", { class: "panel-note", text: "Reuse the existing Ghidra-WASM only for bounded, lawfully obtained extracted code. It is a static decompiler, not the separate js-dos/DOSBox-WASM gameplay runtime. LE/LX/NE payloads require an appropriate loader; selecting 32-bit mode alone does not map them. No automatic RAR fetch, game launch or limit increase." }),
+    el("a", { href: RAMROD.full.url, target: "_blank", rel: "noopener noreferrer", text: "Archive item / uploader claim ↗" }),
+  ));
+  host.append(el("p", { class: "panel-note", text: "Use the local file input above for files you are entitled to possess: ZIP ≤16 MiB, expansion ≤64 MiB, selected code/text or raw file ≤8 MiB, 256 entries. RAR is refused, never treated as COM code. Local drops are not archive-verified; nothing is executed or uploaded." }));
   const existing = state.recovered.get("ramrod");
   if (existing) renderRamrodMembers(existing);
 }
@@ -10375,7 +10423,7 @@ function renderRamrodDossier(host) {
   host.append(renderHashTable("The three archive copies", [
     ["shareware ZIP (stream-only)", R.shareware, R.shareware.url],
     ["eXoDOS metadata lead (access/rights unverified)", R.exodos, "https://archive.org/details/" + R.exodos.item],
-    ["full RAR (uploader rights label unverified)", R.full, R.full.url],
+    ["uploader-described full RAR (edition/rights unverified)", R.full, R.full.url],
   ]));
   const man = el("table", { class: "hash-table" });
   man.append(el("thead", {}, el("tr", {}, el("th", { text: "file" }), el("th", { text: "size" }), el("th", { text: "role" }))));
@@ -10383,7 +10431,19 @@ function renderRamrodDossier(host) {
   for (const m of R.manifest) tb.append(el("tr", {},
     el("td", { text: m.file }), el("td", { text: fmtBytes(m.bytes) }), el("td", { text: m.role })));
   man.append(tb);
-  host.append(el("section", { class: "case-block" }, el("h3", { text: "Package manifest (src-62)" }), man));
+  host.append(el("section", { class: "case-block" }, el("h3", { text: "Historical demo manifest (src-62; not cdfwps)" }), man));
+  const fullListing = el("table", { class: "hash-table" });
+  fullListing.append(el("thead", {}, el("tr", {}, el("th", { text: "listed file" }), el("th", { text: "bytes" }), el("th", { text: "metadata interpretation" }))));
+  const fullRows = el("tbody");
+  for (const member of R.full.listedMembers) fullRows.append(el("tr", {},
+    el("td", { text: member.file }), el("td", { text: member.bytes.toLocaleString("en-US") }), el("td", { text: member.role })));
+  fullListing.append(fullRows);
+  host.append(el("section", { class: "case-block", id: "ramrodFullListing" },
+    el("h3", { text: "cdfwps — selected metadata rows, not in-page extracted members" }),
+    el("p", { class: "panel-note", text: `Root: ${R.full.listingRoot}. ${R.full.dateConflict} ${R.full.note}` }),
+    fullListing,
+    el("a", { href: R.full.listing, target: "_blank", rel: "noopener noreferrer", text: "Source listing (no member download) ↗" }),
+  ));
   const rec = state.recovered.get("ramrod");
   if (rec?.verified === true) {
     const list = el("div", { class: "members" });
@@ -10711,17 +10771,19 @@ function wireDrop() {
 }
 
 async function ingestLocal(file) {
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
-    let members;
-    try { members = unzipSync(bytes); } catch (err) { logTo(`${file.name}: not a zip we can open (${err.message})`, "error"); return; }
-    state.caseId = state.caseId || "local";
-    const names = Object.keys(members);
-    logTo(`${file.name} — ${names.length} members, local drop (not hash-verified)`, "info");
-    const pick = names.filter((n) => /\.(exe|com|sys|ovl)$/i.test(n));
-    openLocalPicker(file.name, members, pick);
-  } else {
-    loadArtifact(file.name, bytes, "local drop (not hash-verified)");
+  try {
+    const input = await readLocalCaseInput(file);
+    if (input.kind === "zip") {
+      state.caseId = state.caseId || "local";
+      const names = Object.keys(input.members);
+      logTo(`${file.name} — ${input.entries.length} indexed; ${names.length} bounded code/text members opened, local drop (not hash-verified). Other members remain metadata-only.`, "info");
+      const pick = names.filter((n) => /\.(exe|com|sys|ovl)$/i.test(n));
+      openLocalPicker(file.name, input.members, pick);
+    } else {
+      loadArtifact(file.name, input.bytes, "local drop (not hash-verified)");
+    }
+  } catch (err) {
+    logTo(`${file.name}: not opened — ${err.message}`, "error");
   }
 }
 
@@ -10729,7 +10791,7 @@ function openLocalPicker(zipName, members, suggested) {
   const host = $("dossierBody");
   const block = el("section", { class: "case-block" },
     el("h3", { text: `${zipName} — ${Object.keys(members).length} members` }),
-    el("p", { class: "panel-note", text: suggested.length ? `Executables: ${suggested.slice(0, 12).join(", ")}` : "No .exe/.com names detected — pick any member:" }));
+    el("p", { class: "panel-note", text: !Object.keys(members).length ? "No bounded code/text members selected. Other entries remain metadata-only; nothing sent to static analysis." : suggested.length ? `Executables: ${suggested.slice(0, 12).join(", ")}` : "No executable names detected — select a bounded text/static member:" }));
   const list = el("div", { class: "members" });
   const order = [...suggested, ...Object.keys(members).filter((n) => !suggested.includes(n))];
   for (const name of order.slice(0, 200)) {

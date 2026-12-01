@@ -85,7 +85,7 @@
           <section class="panel">
             <div class="panel-head"><h2>Load a binary</h2></div>
             <label class="file-drop">
-              <input type="file" id="fileInput" multiple accept=".zip,.exe,.com,.sys,.ovl,.bin,.dat,.rar,application/octet-stream" />
+              <input type="file" id="fileInput" multiple accept=".zip,.exe,.com,.sys,.ovl,.bin,.dat,application/octet-stream" />
               <span>choose file(s)…</span>
             </label>
             <div class="field-row">
@@ -96,7 +96,7 @@
               <label for="compSelect">compiler</label>
               <select id="compSelect"></select>
             </div>
-            <p class="panel-note">Dropped zips open without hash verification (provenance is yours). Recovered archives are verified before the engine sees them.</p>
+            <p class="panel-note">Local ZIP ≤16 MiB, expansion ≤64 MiB / 256 entries, selected code/text or raw binary ≤8 MiB. RAR is unsupported and refused, never treated as COM. Local drops are not hash-verified; nothing is executed or uploaded. Ghidra-WASM is static analysis, not a DOS game player.</p>
           </section>
 
           <section class="panel">
