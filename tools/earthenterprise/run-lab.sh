@@ -38,7 +38,7 @@ trap finish EXIT
 docker build --progress=plain -f tools/earthenterprise/lab.Dockerfile \
   -t "$image" tools/earthenterprise 2>&1 | tee "$build_log"
 docker image inspect "$image" > "$evidence/image-inspect.json"
-docker create --name "$container" --hostname opengee-lab --network none \
+docker create --name "$container" --hostname opengee-lab --add-host opengee-lab:127.0.0.1 --network none \
   --cap-add DAC_READ_SEARCH --memory 5g --pids-limit 1024 \
   --ulimit nofile=500000:500000 "$image" > "$evidence/container-id.txt"
 container_created=1

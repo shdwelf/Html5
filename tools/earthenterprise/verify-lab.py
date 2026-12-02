@@ -58,6 +58,7 @@ def validate(folder):
     require(not instance['State'].get('OOMKilled', False), 'Container was OOM-killed')
     host = instance['HostConfig']
     require(host['NetworkMode'] == 'none', 'EOL installation must have no external network')
+    require(host.get('ExtraHosts') == ['opengee-lab:127.0.0.1'], 'Only the fixed loopback hostname is allowed')
     require(not host['Privileged'], 'Privileged installation container refused')
     require(host.get('CapAdd') == ['DAC_READ_SEARCH'], 'Unexpected added capabilities')
     require(not host.get('Binds') and not instance.get('Mounts'), 'Host mounts refused')

@@ -24,7 +24,12 @@ def emit(folder):
         with path.open('rb') as handle:
             handle.seek(max(0, path.stat().st_size - 12000))
             text = handle.read(12000).decode('utf-8', errors='replace')
-        print('::notice title=Open GEE lab ' + name + '::' + escape(text), flush=True)
+        # Check annotations can be truncated to 4096 characters by the API.
+        # Emit ordered smaller chunks so the final error/receipt is preserved.
+        chunks = [text[i:i + 3000] for i in range(0, len(text), 3000)] or ['']
+        for index, chunk in enumerate(chunks, 1):
+            title = 'Open GEE lab ' + name + ' part ' + str(index) + '/' + str(len(chunks))
+            print('::notice title=' + title + '::' + escape(chunk), flush=True)
 
 
 if __name__ == '__main__':

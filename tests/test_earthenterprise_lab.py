@@ -40,6 +40,7 @@ def fixture(folder):
             'Config': {'Hostname': 'opengee-lab'}, 'Mounts': [],
             'NetworkSettings': {'Ports': {}},
             'HostConfig': {'NetworkMode': 'none', 'Privileged': False,
+                           'ExtraHosts': ['opengee-lab:127.0.0.1'],
                            'CapAdd': ['DAC_READ_SEARCH'], 'Binds': None, 'PortBindings': {}},
         }]),
     }
@@ -99,6 +100,7 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         changes = [
             lambda c: c['HostConfig'].update(NetworkMode='bridge'),
             lambda c: c['HostConfig'].update(Privileged=True),
+            lambda c: c['HostConfig'].update(ExtraHosts=['external:192.0.2.1']),
             lambda c: c['HostConfig'].update(CapAdd=['SYS_ADMIN']),
             lambda c: c['HostConfig'].update(Binds=['/:/host']),
             lambda c: c.update(Mounts=[{'Type': 'bind'}]),
