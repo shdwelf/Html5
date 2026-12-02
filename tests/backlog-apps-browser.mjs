@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { test } from 'node:test';
 import { unzipSync } from '../vendor/fflate/index.mjs';
+import { CYBERVAULT_COMPANIONS } from '../scripts/lib/cybervault-companions.mjs';
 import { RESTORED_APPS } from '../scripts/build-backlog-apps.mjs';
 import { VAULT_MAGIC } from '../apps/poetic-wallet/core.mjs';
 import { browserDeps, serve, withBrowser, ROOT } from './lib-browser.mjs';
@@ -41,7 +42,7 @@ try {
       await page.evaluateOnNewDocument(() => { window.__persistentWrites = 0; const original = Storage.prototype.setItem; Storage.prototype.setItem = function (...args) { window.__persistentWrites++; return original.apply(this, args); }; });
       const downloadDir = await mkdtemp(join(downloads, 'case-'));
       const session = await page.createCDPSession(); await session.send('Browser.setDownloadBehavior', { behavior: 'allow', browserContextId: context.id, downloadPath: downloadDir });
-      if (path.includes('/unpacked/')) await page.evaluateOnNewDocument(() => { globalThis.webxdc = {}; });
+      if (path.includes('/unpacked/')) await page.evaluateOnNewDocument(() => { globalThis.webxdc = { selfAddr: 'synthetic@example.invalid', selfName: 'Synthetic test', sendUpdate() {}, setUpdateListener: async () => 0, getAllUpdates: async () => [] }; });
       await page.setViewport({ width: 1280, height: 900 });
       await page.goto(origin + path, { waitUntil: 'networkidle0' });
       return { page, errors, external, missing, downloadDir, async close() { await context.close(); assert.deepEqual(errors, [], 'uncaught page errors'); assert.deepEqual(external, [], 'no remote requests'); assert.deepEqual(missing, [], 'all required local assets exist'); } };
@@ -125,7 +126,7 @@ try {
         assert.equal(await page.$('input[type=password]'), null); await clickText(page, 'App Store'); await page.waitForFunction(() => [...document.querySelectorAll('button')].some((node) => node.textContent.trim() === 'Waves Exchange'));
         assert.equal(await page.$eval('button[title^="External URL importing"]', (node) => node.disabled), true);
         await clickText(page, 'Waves Exchange'); await page.waitForSelector('[data-restoration-gate="Waves is not connected"]'); assert.equal(await page.$('input[type=password]'), null);
-        await clickText(page, 'Traceroute'); await page.waitForSelector('[data-restoration-gate="Network Topology"]');
+        await clickText(page, 'Network Topology'); await page.waitForSelector('iframe[data-local-companion="network-topology"]');
         await clickText(page, 'Notepad'); await page.waitForSelector('textarea'); await page.click('textarea'); await page.keyboard.down('Control'); await page.keyboard.press('A'); await page.keyboard.up('Control'); await page.type('textarea', 'Synthetic public note, not a credential.');
         assert.equal(await page.$eval('textarea', (node) => node.value), 'Synthetic public note, not a credential.');
         const before = new Set(await readdir(r.downloadDir)); await page.click('button[title="Export plaintext notes (unencrypted)"]'); const notes = await downloaded(before, '.json', r.downloadDir); assert.equal(JSON.parse(notes.text)[0].content, 'Synthetic public note, not a credential.');
@@ -133,6 +134,53 @@ try {
         assert.equal(await page.evaluate(() => JSON.stringify({ ...localStorage }).includes('Synthetic public note')), false);
         await page.setViewport({ width: 1400, height: 1000 }); await page.screenshot({ path: join(screenshots, 'cybervault-desktop.png'), fullPage: true });
         await page.reload({ waitUntil: 'networkidle0' }); await clickText(page, 'Notepad'); await page.waitForSelector('textarea'); assert.notEqual(await page.$eval('textarea', (node) => node.value), 'Synthetic public note, not a credential.');
+      } finally { await r.close(); }
+    });
+    for (const mode of ['public', 'standalone']) await test(`Cybervault ${mode}: all seven tools run inside the desktop; real encoding, scan conversion and card downloads`, async () => {
+      const path = mode === 'public' ? '/public/apps/cybervault/index.html' : '/.cache/app-backlog/browser/unpacked/cybervault/index.html';
+      const r = await boot(path), page = r.page;
+      try {
+        const textFile = join(directory, 'synthetic-cybervault-book.txt');
+        await writeFile(textFile, 'Synthetic offline Cybervault ebook. No upload or external service.');
+        for (const app of CYBERVAULT_COMPANIONS) {
+          await clickText(page, app.name);
+          const element = await page.waitForSelector(`iframe[data-local-companion="${app.slug}"]`), frame = await element.contentFrame();
+          await frame.waitForFunction(() => document.readyState === 'complete');
+          assert.ok(frame.url().startsWith(origin + path.slice(0, path.lastIndexOf('/') + 1) + `companions/${app.slug}/`));
+          assert.equal(await frame.$('[data-restoration-gate]'), null);
+          if (app.slug === 'cyberchef') {
+            await frame.waitForSelector('#ops-search'); await set(frame, '#ops-search', 'To Base64');
+            await frame.click('#ops-list .op'); await set(frame, '#input', 'Cybervault offline'); await frame.click('#bake');
+            await frame.waitForFunction(() => document.getElementById('output').value === 'Q3liZXJ2YXVsdCBvZmZsaW5l');
+          } else if (app.slug === 'wikiinajar') {
+            await frame.waitForFunction(() => Number(document.getElementById('statPages').textContent) > 20);
+            await frame.evaluate(() => { location.hash = '#/search?q=DjVu'; });
+            await frame.waitForFunction(() => document.body.textContent.includes('DjVu') && location.hash.includes('/search'));
+          } else if (app.slug === 'yubnub') {
+            await frame.waitForSelector('#cmdInput'); await set(frame, '#cmdInput', 'man random'); await frame.click('#btnGo');
+            await frame.waitForFunction(() => document.body.textContent.includes('random'));
+          } else if (app.slug === 'network-topology') {
+            await frame.waitForSelector('#demo'); await frame.click('#demo');
+            assert.equal(await frame.$eval('#host-count', node => node.textContent), '4');
+          } else if (app.slug === 'netscope') {
+            await frame.waitForSelector('#cidr'); await set(frame, '#cidr', '2001:db8::23/64'); await frame.click('#calculate');
+            assert.match(await frame.$eval('#subnet-results', node => node.textContent), /18446744073709551616/u);
+          } else if (app.slug === 'djvu-reader') {
+            await frame.waitForSelector('#ebookFormats tr'); await (await frame.$('#ebookInput')).uploadFile(textFile); await frame.click('#ebookConvert');
+            await frame.waitForFunction(() => ['ready', 'error'].includes(document.getElementById('ebookStatus').dataset.state), { timeout: 60000 });
+            assert.equal(await frame.$eval('#ebookStatus', node => node.dataset.state), 'ready');
+            const before = new Set(await readdir(r.downloadDir)); await frame.click('#ebookSave'); const out = await downloaded(before, '.djvu', r.downloadDir);
+            assert.equal((await readFile(out.path)).subarray(0, 8).toString(), 'AT&TFORM');
+            await frame.click('#ebookView'); await frame.waitForFunction(() => document.getElementById('status').textContent === 'Page 1 of 1 rendered locally.', { timeout: 30000 });
+            assert.ok(await frame.$eval('#pageCanvas', canvas => !canvas.hidden && canvas.width > 100));
+          } else if (app.slug === 'postcard-forge') {
+            await frame.waitForSelector('#caption'); await set(frame, '#caption', 'Synthetic Cybervault card'); await frame.select('#exportFormat', 'svg');
+            const before = new Set(await readdir(r.downloadDir)); await frame.click('#exportCard'); const svg = await downloaded(before, '.svg', r.downloadDir);
+            assert.match(svg.text, /Synthetic Cybervault card/u); assert.match(svg.text, /width="6in"/u);
+          }
+          assert.equal(await page.$('[data-restoration-gate]'), null, 'local app selection never substitutes a capability note');
+        }
+        await page.screenshot({ path: join(screenshots, `cybervault-${mode}-embedded-forge.png`), fullPage: true });
       } finally { await r.close(); }
     });
     await test('Cybervault screensaver draws real canvas pixels and exits without presenting a security lock', async () => {

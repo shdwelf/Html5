@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "offline": true,
+  "apps": [
+    {
+      "id": "cyberChef",
+      "slug": "cyberchef",
+      "name": "CyberChef",
+      "source": "public/apps/cyberchef",
+      "files": 5,
+      "bytes": 3327926,
+      "treeSha256": "4252a64fa758d359603098a2e39bb89a379903ed44c194e6ba1bc64e0e89261f"
+    },
+    {
+      "id": "wikiInAJar",
+      "slug": "wikiinajar",
+      "name": "Wiki in a Jar",
+      "source": "public/apps/wikiinajar",
+      "files": 281,
+      "bytes": 21797510,
+      "treeSha256": "768b7fed7ffecf87faf23e040fbf5562ee56720a04d400876d040e8496644480"
+    },
+    {
+      "id": "yubNub",
+      "slug": "yubnub",
+      "name": "YubNub CLI",
+      "source": "public/apps/yubnub",
+      "files": 4,
+      "bytes": 194912,
+      "treeSha256": "baf8785094fa4074e63e1091d426253ba92be2e33ca5fab93be6bc45a279cb05"
+    },
+    {
+      "id": "traceroute",
+      "slug": "network-topology",
+      "name": "Network Topology",
+      "source": "public/apps/network-topology",
+      "files": 9,
+      "bytes": 49743,
+      "treeSha256": "caed23badddc96e5772de9555d416181ad67960c546ebef9e07e643f477b3074"
+    },
+    {
+      "id": "netScope",
+      "slug": "netscope",
+      "name": "NetScope",
+      "source": "public/apps/netscope",
+      "files": 9,
+      "bytes": 49717,
+      "treeSha256": "9e9d80da5d7300d6bed1531aaeede6662b82988c684196c451c6af6c665796b4"
+    },
+    {
+      "id": "djvuReader",
+      "slug": "djvu-reader",
+      "name": "DjVu Reader & Ebook Converter",
+      "source": "public/apps/djvu-reader",
+      "files": 227,
+      "bytes": 8440099,
+      "treeSha256": "25f41edb23f1464f9ad74a59c4d4236adbdbdc443e4ed721811dcc05ce7f5fdf"
+    },
+    {
+      "id": "postcardForge",
+      "slug": "postcard-forge",
+      "name": "Postcard Forge",
+      "source": "apps/postcard-forge",
+      "files": 113,
+      "bytes": 1289970,
+      "treeSha256": "7a8d74b29ce0b8021f4be2a8b01591c0c727c57ceee2071e22496c9a68b13086"
+    }
+  ]
+}

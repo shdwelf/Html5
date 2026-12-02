@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 export const APK_LIMIT_BYTES = 100_000_000;
 // Retained for callers of the earlier, public/network-only backup verifier.
 export const DROPBOX_APK_LIMIT_BYTES = APK_LIMIT_BYTES;
-export const APK_PROFILES = Object.freeze(["public", "network", "private"]);
+export const APK_PROFILES = Object.freeze(["public", "volume2", "network", "private"]);
 
 async function sha256File(filePath) {
   const digest = createHash("sha256");
@@ -43,7 +43,7 @@ export async function verifyApkBackup(
 }
 
 // No recipient/profile filter: normal builds and recipient builds must preflight
-// ALL three source APKs before the first encryption, artifact or cloud upload.
+// ALL four source APKs before the first encryption, artifact or cloud upload.
 export async function verifyApkProfiles(repoRoot) {
   const results = [];
   for (const profile of APK_PROFILES) {

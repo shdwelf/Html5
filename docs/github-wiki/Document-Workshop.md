@@ -4,8 +4,8 @@ The maintained instructions also live in `.github/copilot-instructions.md`; this
 
 ## Local books and printing
 
-- `public/apps/djvu-reader/` is the canonical reader. Its ebook desk converts bounded local TXT/Markdown/HTML, unencrypted EPUB/FB2 and PNG/JPEG/WebP/CBZ into real lossy IW44 DjVu. Keep the original accessible ebook. It does not add OCR, preserve complex layout or remove DRM.
-- The GPL DjVu.js encoder and exact corresponding source accompany every delivery; MIT djvu-rs is the separate viewer. Run `scripts/build-ebook-converter.mjs --check`, the Node converter suite and `tests/ebook-converter-browser.mjs` after changes.
+- `public/apps/djvu-reader/` is the canonical reader. Its ebook desk converts bounded local TXT/Markdown/HTML, unencrypted EPUB/FB2 and PNG/JPEG/WebP/CBZ into real lossy IW44 DjVu. It also bundles the locked PDF.js runtime/fonts/codecs, body-text DOCX/ODT/RTF, bounded raw/PalmDOC MOBI6/PalmDOC and single-document HTMLZ/TXTZ routes. Unsupported KF8/KFX/HUFF, DRM and older Office/PostScript are not silently converted. Keep the original accessible ebook. It does not add OCR, preserve complex layout or remove DRM.
+- The pinned GPL-2.0-only DjVu.js encoder and exact corresponding source accompany current rebuilt converter deliveries; MIT djvu-rs is the separate viewer. See `docs/djvu-source-review.md` for version/API, patent and distribution caveats, including PDF.js license compatibility review. Prepare the ignored PDF.js assets first with `node scripts/build-ebook-converter.mjs --prepare-dependencies`. Run `scripts/build-ebook-converter.mjs --check`, the Node converter suite and `tests/ebook-converter-browser.mjs` after changes.
 - `apps/postcard-forge/` supplies original 6×4-inch postcard masters, local image/DjVu import and PDF/PNG/SVG/DjVu output. It is a candidate, not an accepted native printer/Android/Webxdc-host release.
 - Booklet calibration forms under `apps/postcard-forge/book-printing/` are original, not copies of commercial ClickBook layouts. Print at 100%, proof duplex orientation, fold and verify every page before printing a book.
 - ClickBook is proprietary software still advertised commercially by Blue Squirrel. An archived demo or the term “abandonware” does not authorize copying its driver or templates. Bookbinder-JS is a separately licensed open-source PDF-imposition lead, not a bundled dependency.
@@ -23,7 +23,7 @@ node scripts/build-html5-browser-catalog.mjs
 SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs
 ```
 
-The focused executable JAR is under `artifacts/sgv/`. Browser wiki and JAR share one hash-verified atlas payload in `media/`, with all runtime assets local. Public corpus exclusions must remain in force; never publish the whole docs directory as a wiki.
+The focused executable JAR is generated under `artifacts/sgv/` (ignored binary, retained locally and as the successful SGV review workflow artifact, not a second committed source archive). Browser wiki and JAR share one hash-verified atlas payload in `media/`, with all runtime assets local. Public corpus exclusions must remain in force; never publish the whole docs directory as a wiki.
 
 ## Evidence, not implied execution
 

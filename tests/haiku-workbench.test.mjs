@@ -131,7 +131,7 @@ test('PNG rasterizer uses CPU backing, retains card aspect ratio, bounds work an
 });
 const panelBundle = buildSync({ entryPoints: [new URL('../apps/haiku-workbench/banano-panel.mjs', import.meta.url).pathname], bundle: true, write: false, format: 'iife', globalName: '__panel', platform: 'browser', target: 'es2022' }).outputFiles[0].text;
 function panel() {
-  const dom = new JSDOM('<div id="container"></div>', { runScripts: 'outside-only', url: 'https://app-haiku-workbench.invalid/index.html' }), w = dom.window, downloads = [];
+  const dom = new JSDOM('<div id="container"></div>', { runScripts: 'outside-only', pretendToBeVisual: true, url: 'https://app-haiku-workbench.invalid/index.html' }), w = dom.window, downloads = [];
   Object.assign(w, { TextEncoder, TextDecoder, Blob }); Object.defineProperty(w, 'crypto', { value: webcrypto });
   w.URL.createObjectURL = (blob) => { downloads.push(blob); return 'blob:https://app-haiku-workbench.invalid/' + downloads.length; }; w.URL.revokeObjectURL = () => {};
   w.HTMLAnchorElement.prototype.click = () => {}; w.eval(panelBundle + '\nglobalThis.__panel = __panel;'); const dispose = w.__panel.mount(w.document.getElementById('container'));

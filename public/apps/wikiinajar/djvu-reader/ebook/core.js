@@ -3,10 +3,28 @@
 import { unzipSync } from './fflate.mjs';
 export const BOOK_LIMITS=Object.freeze({input:16*1024*1024,expanded:32*1024*1024,entry:8*1024*1024,entries:256,text:300000,pages:64,pixels:6000000,output:32*1024*1024});
 export const BOOK_FORMATS=Object.freeze([
- ['TXT / Markdown','Browser','UTF-8 text; Markdown syntax retained, not rendered.'],['HTML / XHTML / HTM','Browser','Text-only extraction; no scripts, styles, embedded media or remote requests.'],['EPUB 2 / 3','Browser','Unencrypted ZIP package, OPF spine order; text-only. No CSS, images, navigation, fixed layout or original pagination retained.'],['FB2 / FB2.ZIP','Browser','FictionBook body text only; no embedded artwork.'],['CBZ','Browser','PNG/JPEG/WebP image pages in natural filename order, at most 64. No RAR extraction.'],['PNG / JPEG / WebP','Browser','One locally flattened raster page.'],['DjVu / DJV','Reader','Already supported; bundled or single page, no conversion required.'],['PDF / PostScript / EPS','External','pdf2djvu or DjVuLibre djvudigital. PDF text/links may survive pdf2djvu; inspect output.'],['MOBI / AZW / AZW3 / PRC / PalmDOC','External','Unencrypted variants via Calibre → PDF → pdf2djvu. Not every PRC is an ebook.'],['KFX / AZW4 / Kindle Print Replica','External / conditional','No bundled browser decoder. Calibre support depends on format/version and separately reviewed plugins. DRM removal is not supplied.'],['DOCX / ODT / RTF','External','Calibre or LibreOffice → PDF → pdf2djvu. Confirm installed input plugins and fonts.'],['DOC / WPD / Pages','External / conditional','Office format-specific tools → PDF; not universal Calibre input support.'],['FBZ / FB3','External / conditional','Not FB2. Need a separately verified parser or an authorized EPUB/PDF export.'],['CBR / CB7 / CBT / CBA','External','RAR / 7z / TAR / ACE comic archives need separately sandboxed archive tools; never rename them CBZ.'],['CHM / LIT / PDB / RB / SNB / TCR / LRF','External / conditional','Some are supported by installed Calibre plugins. PDB is a container family, not one ebook format.'],['LRX / PDB eReader DRM / ACSM / LCPL','Not a local book payload','Protected formats or acquisition/license documents. Obtain an authorized DRM-free export; no bypass or online fulfillment here.'],['DJV / XPS / OXPS / OEBZIP / ZIP / HTMLZ / TXTZ / PMLZ','External / conditional','DJV is already DjVu. Other containers need their real format parser; only the explicitly listed EPUB/FB2.ZIP/CBZ browser routes are enabled.'],['DAISY / DTBook / BBeB / iBooks / audiobooks','External / conditional','Use appropriate accessible readers/converters; speech, timing, accessibility and interactive features are not preserved by raster DjVu.']
+ ['TXT / Markdown','Browser · bundled','UTF-8 text; Markdown syntax retained, not rendered.'],
+ ['HTML / XHTML / HTM','Browser · bundled','Text only; no scripts, styles, media, or remote document requests.'],
+ ['EPUB 2 / 3','Browser · bundled','Unencrypted ZIP/OPF spine text only; no source CSS, images, fixed layout or original pagination.'],
+ ['FB2 / FB2.ZIP','Browser · bundled','FictionBook body text, no embedded artwork.'],
+ ['PDF','Browser · bundled PDF.js','1–64 unencrypted pages rasterized locally. Fonts/CMaps/WASM included; no actions, annotations, OCR, selectable text or links. Large/complex PDFs can be refused.'],
+ ['DOCX / ODT / RTF','Browser · text subset','Unencrypted UTF-8 document XML / Windows-1252 or Unicode RTF body text only. No macros, fields, drawings, styles, pagination, or office-suite fidelity.'],
+ ['MOBI / AZW / PRC / PalmDOC PDB','Browser · bounded subset','DRM-free MOBI6/PalmDOC raw or PalmDOC compression, UTF-8/CP1252. No HUFF/CDIC, KF8, KFX or arbitrary PRC/PDB records.'],
+ ['HTMLZ / TXTZ','Browser · bounded subset','ZIP containing exactly one HTML/XHTML or TXT/Markdown document. No multi-document order guessing.'],
+ ['CBZ','Browser · bundled','PNG/JPEG/WebP pages, natural filename order, at most 64. Not RAR/7z/TAR.'],
+ ['PNG / JPEG / WebP','Browser · bundled','One locally flattened raster page, bounded by actual dimensions.'],
+ ['DjVu / DJV','Reader','Already supported, no conversion required.'],
+ ['PostScript / EPS','Not ported','Ghostscript/DjVuLibre remains native external tooling. PDF is a separate working browser route.'],
+ ['AZW3 / KF8 / KFX / AZW4 / Print Replica','Not ported','Need their real format decoder or an authorized EPUB/PDF export; not handled by renaming them MOBI. No DRM removal.'],
+ ['DOC / WPD / Pages / XPS / OXPS','Not ported','Format-specific native/export tooling still required. Not a claim of universal Calibre support.'],
+ ['FBZ / FB3 / OEBZIP / ZIP / PMLZ','Not ported','Only explicitly listed archive variants are enabled. Generic ZIP is not necessarily an ebook.'],
+ ['CBR / CB7 / CBT / CBA','Not ported','RAR/7z/TAR/ACE need separately bounded archive decoders; never rename them CBZ.'],
+ ['CHM / LIT / RB / SNB / TCR / LRF / other PDB','Not ported','No decoder bundled. Some Calibre plugins may support an authorized export; check actual format/version.'],
+ ['LRX / eReader DRM / ACSM / LCPL','Not a supported local book payload','Protected format or acquisition/license file. Obtain authorized DRM-free content; no bypass or online fulfillment.'],
+ ['DAISY / DTBook / BBeB / iBooks / audio','Not ported','Use appropriate accessible readers/export tools. Speech/timing/accessibility are not retained by raster DjVu.']
 ]);
 const decode=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
-export function ebookKind(name){const n=String(name).toLowerCase();if(n.endsWith('.fb2.zip'))return'fb2zip';const ext=n.split('.').at(-1);return({txt:'text',md:'text',markdown:'text',html:'html',htm:'html',xhtml:'html',fb2:'fb2',epub:'epub',cbz:'cbz',png:'image',jpg:'image',jpeg:'image',webp:'image'})[ext]??'external';}
+export function ebookKind(name){const n=String(name).toLowerCase();if(n.endsWith('.fb2.zip'))return'fb2zip';const ext=n.split('.').at(-1);return({txt:'text',md:'text',markdown:'text',html:'html',htm:'html',xhtml:'html',fb2:'fb2',epub:'epub',cbz:'cbz',png:'image',jpg:'image',jpeg:'image',webp:'image',pdf:'pdf',docx:'docx',odt:'odt',rtf:'rtf',mobi:'palm',azw:'palm',prc:'palm',pdb:'palm',htmlz:'htmlz',txtz:'txtz'})[ext]??'external';}
 export function zipDirectory(input){
  const b=input instanceof Uint8Array?input:new Uint8Array(input),v=new DataView(b.buffer,b.byteOffset,b.byteLength),items=[];
  if(b.length<22||b.length>BOOK_LIMITS.input)throw new Error('Archive is empty, truncated or over 16 MiB.');let end=-1;
@@ -52,8 +70,11 @@ export function textPages(text,measure,maxWidth=760,linesPerPage=38){
  for(const paragraph of normalizeText(text).split('\n')){if(!paragraph){line('');continue;}let current='';for(const char of paragraph){if(current&&(current.length>=256||measure(current+char)>maxWidth)){const boundary=current.lastIndexOf(' ');if(boundary>current.length*.45){line(current.slice(0,boundary));current=current.slice(boundary+1)+char;}else{line(current);current=char;}}else current+=char;}if(current)line(current);}
  return pages;
 }
-export async function readBook(file){
+export async function readBook(file,{signal}={}){
  if(!file?.size||file.size>BOOK_LIMITS.input)throw new Error('Choose a nonempty ebook of at most 16 MiB.');const kind=ebookKind(file.name),bytes=new Uint8Array(await file.arrayBuffer());
+ if(signal?.aborted)throw new DOMException('Conversion cancelled.','AbortError');
+ if(kind==='pdf')return(await import('./pdf.js')).readPdf(bytes,file.name,{signal});
+ if(['docx','odt','rtf','palm','htmlz','txtz'].includes(kind)){const formats=await import('./local-formats.js');if(signal?.aborted)throw new DOMException('Conversion cancelled.','AbortError');const book=['docx','odt'].includes(kind)?formats.readOffice(bytes,kind):kind==='rtf'?formats.readRtf(bytes):kind==='palm'?formats.readPalmBook(bytes):formats.readTextArchive(bytes,kind);return{kind:'text',title:file.name.slice(0,200),...book};}
  if(kind==='external')throw new Error('This format needs an external recipe; it is not a browser-supported ebook. No conversion was performed.');
  if(kind==='epub')return{kind:'text',...parseEpub(bytes)};if(kind==='fb2')return{kind:'text',...parseFb2(bytes)};
  if(kind==='fb2zip'){const files=unpackBook(bytes),names=Object.keys(files).filter(n=>/\.fb2$/iu.test(n));if(names.length!==1)throw new Error('FB2.ZIP must contain exactly one FB2 document.');return{kind:'text',...parseFb2(files[names[0]])};}

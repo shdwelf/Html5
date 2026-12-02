@@ -61,3 +61,16 @@ public/vendor/7z-wasm/
 
 # Same-job, synthetic PUBLIC-only OpenPGP browser import control (never a fixture).
 /.openpgp-synthetic-large-PUBLIC.asc
+
+# Cybervault's full companion desktop is regenerated from reviewed canonical
+# sources. Avoid a second 25+ MB source tree and a 14 MB binary in Git.
+/public/apps/cybervault/companions/
+/cybervault.xdc
+
+# Locked PDF.js runtime/fonts/CMaps/WASM are prepared from npm, like 7z above.
+/public/apps/djvu-reader/ebook/pdfjs/
+
+# Generated wiki PDF.js copy and executable field-atlas JAR. Runtime is copied
+# from the exact npm lock; JAR is built/tested and retained by SGV review CI.
+/public/apps/wikiinajar/djvu-reader/ebook/pdfjs/
+/artifacts/sgv/wiki.in.a.jar

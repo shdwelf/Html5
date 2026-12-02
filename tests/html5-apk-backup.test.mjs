@@ -20,7 +20,7 @@ async function profilesFixture(t) {
   const root = await mkdtemp(path.join(os.tmpdir(), "html5-apk-profiles-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   const paths = {};
-  for (const profile of ["public", "network", "private"]) {
+  for (const profile of ["public", "volume2", "network", "private"]) {
     const label = `apps/html5-offline-launcher/app/build/outputs/apk/${profile}/debug/app-${profile}-debug.apk`;
     const apkPath = path.join(root, label);
     await mkdir(path.dirname(apkPath), { recursive: true });
@@ -54,10 +54,10 @@ test("APK backup cap is inclusive at the exact byte limit", async (t) => {
   await assert.rejects(verifyApkBackup(apkPath, { maxBytes: 4 }), /exceeds the 4-byte per-APK limit/);
 });
 
-test("the project per-APK cap is 100 decimal megabytes for exactly three profiles", () => {
+test("the project per-APK cap is 100 decimal megabytes for exactly four profiles", () => {
   assert.equal(APK_LIMIT_BYTES, 100_000_000);
   assert.equal(DROPBOX_APK_LIMIT_BYTES, APK_LIMIT_BYTES);
-  assert.deepEqual(APK_PROFILES, ["public", "network", "private"]);
+  assert.deepEqual(APK_PROFILES, ["public", "volume2", "network", "private"]);
   assert.ok(Object.isFrozen(APK_PROFILES));
 });
 
@@ -104,14 +104,14 @@ test("empty inputs and directories are not accepted as compiled APKs", async (t)
   await assert.rejects(verifyApkBackup(path.dirname(apkPath)), /non-empty regular file/);
 });
 
-test("all-profile gate checks all three APK bytes and repository-relative sidecars", async (t) => {
+test("all-profile gate checks all four APK bytes and repository-relative sidecars", async (t) => {
   const { root } = await profilesFixture(t);
   const results = await verifyApkProfiles(root);
-  assert.deepEqual(results.map((result) => result.profile), ["public", "network", "private"]);
+  assert.deepEqual(results.map((result) => result.profile), ["public", "volume2", "network", "private"]);
   assert.ok(results.every((result) => result.bytes > 0 && /^[a-f0-9]{64}$/.test(result.sha256)));
 });
 
-for (const profile of ["public", "network", "private"]) {
+for (const profile of ["public", "volume2", "network", "private"]) {
   test(`all-profile gate refuses an oversized ${profile} APK, including recipient builds`, async (t) => {
     const { root, paths } = await profilesFixture(t);
     await truncate(paths[profile], 100_000_001);

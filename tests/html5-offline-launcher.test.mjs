@@ -212,27 +212,27 @@ test("Android emulator tests exercise microphone capture and Headline Harry boot
   assert.match(ANDROID_WORKFLOW, /html5-offline-launcher-public-debug-apk/);
   assert.match(ANDROID_WORKFLOW, /html5-offline-launcher-network-debug-apk/);
   const backupVerification = ANDROID_WORKFLOW.slice(
-    ANDROID_WORKFLOW.indexOf("- name: Verify all three APK size and SHA-256 gates"),
+    ANDROID_WORKFLOW.indexOf("- name: Verify all four APK size and SHA-256 gates"),
     ANDROID_WORKFLOW.indexOf("# Export verified builds before device tests"),
   );
   assert.match(backupVerification, /node scripts\/verify-html5-apk-backup\.mjs/);
   assert.doesNotMatch(backupVerification, /\bif:|recipient_public_key|continue-on-error/);
   const checksumGeneration = ANDROID_WORKFLOW.slice(
-    ANDROID_WORKFLOW.indexOf("- name: Generate all three APK checksums"),
-    ANDROID_WORKFLOW.indexOf("- name: Verify all three APK size and SHA-256 gates"),
+    ANDROID_WORKFLOW.indexOf("- name: Generate all four APK checksums"),
+    ANDROID_WORKFLOW.indexOf("- name: Verify all four APK size and SHA-256 gates"),
   );
-  assert.match(checksumGeneration, /for profile in public network private; do/);
+  assert.match(checksumGeneration, /for profile in public volume2 network private; do/);
   assert.doesNotMatch(checksumGeneration, /\bif:|continue-on-error/);
-  for (const nextStep of ["Encrypt all three APK profiles", "Upload encrypted APKs only", "Upload ciphertext to one-time Drive sessions", "Upload public APK for backup", "Upload network APK for backup"]) {
-    assert.ok(ANDROID_WORKFLOW.indexOf("- name: Verify all three APK size and SHA-256 gates") < ANDROID_WORKFLOW.indexOf(`- name: ${nextStep}`), "all APKs must pass the cap/checksum gate before the first encryption or export");
+  for (const nextStep of ["Encrypt all four APK profiles", "Upload encrypted APKs only", "Upload ciphertext to one-time Drive sessions", "Upload public APK for backup", "Upload network APK for backup"]) {
+    assert.ok(ANDROID_WORKFLOW.indexOf("- name: Verify all four APK size and SHA-256 gates") < ANDROID_WORKFLOW.indexOf(`- name: ${nextStep}`), "all APKs must pass the cap/checksum gate before the first encryption or export");
   }
   assert.match(README, /100,000,000-byte per-APK limit/);
   assert.match(ANDROID_WORKFLOW, /app\/build\/outputs\/apk\/public\/debug\/app-public-debug\.apk/);
   assert.match(ANDROID_WORKFLOW, /app\/build\/outputs\/apk\/network\/debug\/app-network-debug\.apk/);
   assert.match(ANDROID_WORKFLOW, /app\/build\/outputs\/apk\/private\/debug\/app-private-debug\.apk/);
   assert.match(ANDROID_WORKFLOW, /Private APK contains only the two allowlisted apps/);
-  assert.match(ANDROID_WORKFLOW, /Encrypt all three APK profiles for supplied OpenPGP recipient/);
-  assert.match(ANDROID_WORKFLOW, /for profile in public network private; do/);
+  assert.match(ANDROID_WORKFLOW, /Encrypt all four APK profiles for supplied OpenPGP recipient/);
+  assert.match(ANDROID_WORKFLOW, /for profile in public volume2 network private; do/);
   assert.match(ANDROID_WORKFLOW, /node scripts\/encrypt-openpgp-backup\.mjs/);
   assert.match(ANDROID_WORKFLOW, /--expected-fingerprint "\$RECIPIENT_FINGERPRINT"/);
   assert.match(ANDROID_WORKFLOW, /inputs\.recipient_public_key/);

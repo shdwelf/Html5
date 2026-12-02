@@ -4,7 +4,9 @@ plugins {
 
 def repoRoot = rootProject.projectDir.parentFile.parentFile
 def publicAppsDir = new File(repoRoot, 'public/apps')
-def assetProfiles = ['public', 'private', 'network']
+def assetProfiles = ['public', 'private', 'network', 'volume2']
+// Canonical public/browser inventory stays complete; Android public is Volume 1.
+def sourceProfiles = [public: 'volume1', private: 'private', network: 'network', volume2: 'volume2']
 def generatedAssetsByProfile = assetProfiles.collectEntries { profile ->
     [(profile): layout.buildDirectory.dir("generated/html5-assets/${profile}")]
 }
@@ -17,8 +19,8 @@ android {
         applicationId 'org.arena.html5launcher'
         minSdk 24
         targetSdk 34
-        versionCode 2
-        versionName '1.1.0'
+        versionCode 3
+        versionName '1.2.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
@@ -30,6 +32,12 @@ android {
     productFlavors {
         create('public') {
             dimension 'catalog'
+            buildConfigField 'boolean', 'NETWORK_ENABLED', 'false'
+        }
+        create('volume2') {
+            dimension 'catalog'
+            applicationIdSuffix '.volume2'
+            versionNameSuffix '-volume2'
             buildConfigField 'boolean', 'NETWORK_ENABLED', 'false'
         }
         create('private') {
@@ -73,11 +81,13 @@ def registerHtmlAppsAssetsTask = { profile ->
         workingDir repoRoot
         commandLine 'node',
                 'scripts/build-html5-offline-launcher-assets.mjs',
-                '--profile', profile,
+                '--profile', sourceProfiles[profile],
                 '--out-dir', outputDir.get().asFile.absolutePath
         inputs.dir(publicAppsDir)
         inputs.file(new File(repoRoot, 'scripts/build-html5-offline-launcher-assets.mjs'))
         inputs.file(new File(repoRoot, 'config/public-app-inventory.json'))
+        inputs.file(new File(repoRoot, 'config/html5-offline-volumes.json'))
+        inputs.file(new File(repoRoot, 'scripts/lib/html5-offline-volumes.mjs'))
         inputs.file(new File(repoRoot, 'scripts/build-4dwm-window-assets.mjs'))
         inputs.file(new File(repoRoot, 'apps/ads-b-radar-scope'))
         inputs.file(new File(repoRoot, 'apps/news-globe.html'))

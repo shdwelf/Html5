@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-PROFILES = ("public", "network", "private")
+PROFILES = ("public", "volume2", "network", "private")
 CHUNK_BYTES = 4 * 1024 * 1024  # Nonfinal chunks are multiples of 256 KiB.
 SESSION_HOSTS = frozenset(("www.googleapis.com", "upload.googleapis.com", "content.googleapis.com"))
 
@@ -41,7 +41,7 @@ def prepare(raw: str, directory: Path, revision: str, fingerprint: str) -> list:
         raise ValueError("Exact source revision and primary fingerprint are required.")
     sessions = json.loads(raw)
     if sessions.get("schema") != 1 or sessions.get("sourceRevision") != revision or set(sessions.get("profiles", {})) != set(PROFILES):
-        raise ValueError("Upload sessions must match this exact release and all three profiles.")
+        raise ValueError("Upload sessions must match this exact release and all four profiles (including volume2).")
     prepared, seen = [], set()
     for profile in PROFILES:
         item = sessions["profiles"][profile]

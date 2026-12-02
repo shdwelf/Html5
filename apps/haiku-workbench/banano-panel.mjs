@@ -1,9 +1,10 @@
+import { mountMiner } from './banano-miner.mjs';
 import { MAX_BANANO_FILE_BYTES, decryptBananoVault, deriveBanano, encryptBananoVault, randomBananoSeed, validateIndex } from './banano-core.mjs';
 
 /** Mounted inside the ORIGINAL tabbed Gen2 runtime; deliberately no separate app/catalog entry. */
 export function mount(container) {
   container.innerHTML = `<section class="z-panel p-4 sm:p-5" id="banano-lab">
-    <header><h2 class="z-title text-lg font-semibold">Banano Lab · offline generator</h2><p class="z-muted mt-2 text-sm">Legacy Banano seed + 32-bit account index → Blake2b-256 account secret → Ed25519-Blake2b public key → checksummed <code>ban_</code> address. No RPC, balance lookup, signing, proof-of-work or rarity claim.</p></header>
+    <header><h2 class="z-title text-lg font-semibold">Banano Lab · MonKey miner + encrypted files</h2><p class="z-muted mt-2 text-sm">Legacy Banano seed + 32-bit account index → Blake2b-256 account secret → Ed25519-Blake2b public key → checksummed <code>ban_</code> address. Existing seed/index derivation, plus bounded rare-attribute search below. No RPC, balance lookup, signing or proof-of-work.</p></header>
     <p class="suite-warning">Research only; do not use for funds. This is not BIP-39 derivation or ordinary Ed25519. The original imported generator fabricated addresses and is NOT used here. This adapter has test-vector coverage, not an independent security audit or FIPS validation.</p>
     <div class="banano-grid"><div class="z-inset p-3">
       <label for="banano-seed">Legacy seed · exactly 64 hex characters</label><input class="z-inset z-mono w-full p-2" id="banano-seed" type="password" autocomplete="off" spellcheck="false" maxlength="64">
@@ -18,6 +19,7 @@ export function mount(container) {
       <div class="suite-actions"><button class="z-btn" id="banano-copy" disabled>Copy public address</button><button class="z-btn" id="banano-card" disabled>Download public address card</button></div>
       <p class="z-muted text-xs">The public card never contains the seed/private key. There is no automatic storage. Leaving this tab loses this session; downloaded files are not erased by clearing.</p>
     </div></div>
+    <div id="banano-monkey-panel"></div>
     <section class="z-inset p-3 mt-4"><h3 class="z-title font-semibold">Authenticated encrypted file</h3><p class="z-muted text-sm">This stores the legacy seed and index. Use a unique passphrase; PBKDF2-SHA256 (600,000 iterations), random 16-byte salt, AES-256-GCM and random 12-byte IV. This configuration is not a CMVP certificate.</p>
       <label for="banano-password">File passphrase (12–1024 characters for export)</label><input class="z-inset w-full p-2" id="banano-password" type="password" autocomplete="new-password" maxlength="1024">
       <div class="suite-actions"><button class="z-btn" id="banano-export" disabled>Download encrypted .bananovault</button></div>
@@ -25,7 +27,7 @@ export function mount(container) {
     </section><p class="z-inset p-3 mt-4" id="banano-status" role="status" aria-live="polite">Ready. No keys generated.</p>
   </section>`;
   const $ = (id) => container.querySelector('#' + id);
-  let result = null, seed = '', revision = 0, disposed = false, busy = false;
+  let result = null, seed = '', revision = 0, disposed = false, busy = false, miner = null;
   const timers = new Set(), urls = new Set();
   function report(text) { if (!disposed) $('banano-status').textContent = text; }
   function controls() {
@@ -39,6 +41,7 @@ export function mount(container) {
     $('banano-public-key').textContent = result?.publicKey ?? '';
     $('banano-private-key').textContent = result?.privateKey ?? '';
     $('banano-derived-index').textContent = result ? String(result.index) : '';
+    miner?.preview(result?.address);
     controls();
   }
   function invalidate() { revision++; busy = false; result = null; seed = ''; render(); }
@@ -49,11 +52,11 @@ export function mount(container) {
   }
   function derive() {
     invalidate();
-    try { const value = $('banano-seed').value; result = deriveBanano(value, inputIndex()); seed = value.toUpperCase(); render(); report('Derived one checksummed Banano account locally. No funds, balance or official MonKey traits were checked.'); }
+    try { const value = $('banano-seed').value; result = deriveBanano(value, inputIndex()); seed = value.toUpperCase(); render(); report('Derived one checksummed Banano account locally. Offline MonKey preview uses pinned-source selection; live service traits/balances are not verified.'); }
     catch (error) { report('Derivation refused. ' + error.message); }
   }
   function clear() {
-    invalidate(); $('banano-seed').value = $('banano-password').value = $('banano-file').value = '';
+    invalidate(); miner?.clear(); $('banano-seed').value = $('banano-password').value = $('banano-file').value = '';
     $('banano-index').value = '0'; $('banano-reveal').checked = false; $('banano-seed').type = 'password';
     report('Session cleared. JavaScript cannot promise erasure of immutable strings or downloaded files.');
   }
@@ -104,6 +107,7 @@ export function mount(container) {
     } catch (error) { if (!disposed && run === revision) report('Import refused; session unchanged. ' + error.message); }
     finally { if (!disposed && run === revision) { busy = false; $('banano-file').value = ''; controls(); } }
   });
+  miner = mountMiner($('banano-monkey-panel'), { onChooseAccount(nextSeed, index) { invalidate(); $('banano-seed').value = nextSeed; $('banano-index').value = String(index); derive(); } });
   window.addEventListener('pagehide', clear);
-  return () => { clear(); disposed = true; window.removeEventListener('pagehide', clear); for (const timer of timers) clearTimeout(timer); for (const url of urls) URL.revokeObjectURL(url); container.replaceChildren(); };
+  return () => { clear(); miner.dispose(); disposed = true; window.removeEventListener('pagehide', clear); for (const timer of timers) clearTimeout(timer); for (const url of urls) URL.revokeObjectURL(url); container.replaceChildren(); };
 }

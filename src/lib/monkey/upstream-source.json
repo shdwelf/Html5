@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "repository": "https://github.com/appditto/MonKey",
+  "commit": "8cb98f8c6a1eb8557e119b3e48c0d50f5326063a",
+  "note": "Code MIT; artwork expressly restricted and NOT copied. Default server seed is public configuration, not verified live deployment configuration.",
+  "reviewedFiles": {
+    "accessories.go": "81c5cc9b7cb10e26b9519593c1e6e3f2c04881e6361aec8d2f119adcafbfb694",
+    "asset.go": "eb83365ea0daac1a2524031b135204a84cc5e82ca7009c95226d4cad1efc3c89",
+    "hash.go": "0001fd1e08bec5deb2e2bb547c07d33d2457c4f1aba897b7912e99065ceeb691",
+    "controller.go": "e60e80e485dd5f87b2da31c7aae80b3b3ddef1580691d4d293b6839491175058",
+    "main.go": "4087b4aa26144046b7eedc278ebb7aed48691fee7708da2a8040ff9310b1ba3c",
+    "banano.go": "19bbe6a42f6501291965e57bedb7f5ee7fc7db3d012c9f8bf58ce2d7641090d6",
+    "LICENSE": "aa6a18b62b7399bdb19af114f75c367c59f93faf52d75c9c074e0ee7933244b0"
+  },
+  "artworkIncluded": false
+}

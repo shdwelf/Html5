@@ -17,6 +17,7 @@ try {
     ["tests/sound-apps-browser.mjs"],
     ["tests/backlog-apps-browser.mjs"],
     ["tests/haiku-workbench-browser.mjs"],
+    ["tests/cybervault-natal-browser.mjs"],
     ["tests/sanborn-restaurant-browser.mjs"],
     ["tests/casefiles-recovery-browser.mjs"],
     ["tests/ebook-converter-browser.mjs"],

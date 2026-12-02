@@ -401,33 +401,40 @@ the Brand 44 User's Guide; no Geomate.jr binary analysis is claimed.
 
 ## MonKey Miner
 
-The `🐒 MonKey Miner` tab generates real Banano wallets (`bananocurrency-web`)
-and keeps the ones whose monKey wears the accessories you're hunting.
+The typed Recovery suite retains its existing MonKey Miner, and the original
+Gen2 **Banano Lab** now mounts a bounded miner beside its existing account
+and authenticated encrypted-file controls. No replacement wallet generator was
+added. Both use the same maintained trait selector and independently drawn SVG.
 
-The original build called `monkey.banano.cc/api/v1/monkey/dtl/<address>` for every
-candidate, so it needed the network, was rate-limited, and produced no cards at
-all offline. Accessories are now derived **locally from the address**, the same
-way the real service derives them deterministically.
+### Pinned-source selection, not a live-service promise
 
-### Odds are the real ones
+The earlier xmur3/Mulberry trait simulation was **not** the official algorithm,
+and matching nominal weights did not establish matching addresses. That claim
+is withdrawn. The maintained selector now ports the Go code at
+`appditto/MonKey@8cb98f8c6a1eb8557e119b3e48c0d50f5326063a`:
 
-Verified against [appditto/MonKey](https://github.com/appditto/MonKey), whose
-**code** is MIT:
+- Checksum-verify the public `ban_` address; hash its **lowercase public-key hex**
+  plus the configured service seed using SHA-256, not a wallet secret.
+- Preserve filename ordering, inclusive byte thresholds, truncated 12-bit item
+  intervals, the `0xfff` index-zero fallback and variable color-byte consumption.
+- Use exact discrete probabilities. Flamethrower is about **1 in 973** under
+  this model, not the former nominal 1-in-941 claim. Two alternative hats
+  cannot both occur; an impossible All filter is refused.
+- The public upstream default service seed is `1234567890`. The real deployment
+  can override `MONKEY_SEED` or serve special vanity art. **Exact live-service
+  parity has not been verified.** Banano Lab exposes the configuration string
+  separately from private account seeds.
 
-| Source | What it gives |
-| --- | --- |
-| `server/image/accessories.go` | category chances — glasses .25, hat .35, misc .3, shirt/pants .25, shoes .22, tail .2, mouth always |
-| accessory filenames, `[w-N]` | per-item weights |
+`tests/monkey-protocol.test.mjs` compares 130 independently translated Python
+controls and exhausts all 4,096 item choices in each category. The three MonKey
+Vitest files cover all 68 items, a deterministic 100,000-hash distribution,
+real accounts and rendering. These are source/default-model tests, not a live
+API oracle, security audit or statement that an account is safe for funds.
+The integrated miner yields every four accounts and stops at its chosen limit
+(maximum 20,000), 120 seconds or 20 matches. Winning secrets remain memory-only;
+select one to use the **existing** encrypted `.bananovault` export.
 
-`CATEGORY_ODDS` matched the Go constants exactly. The catalog was missing four
-accessories (`beanie`, `beanie-long`, `cap-backwards`, `smile-normal`); with those
-added it now holds all **68** items and each category's weights sum exactly to
-`CATEGORY_TOTAL`, so nothing is unreachable. `test/monkey-catalog.test.tsx` locks
-this to the upstream numbers, and `test/monkey-stats.test.ts` mines 300,000
-addresses and asserts every accessory lands inside a 4-sigma binomial window.
-
-Sampling draws each category at `CATEGORY_ODDS`, then one item at
-`weight / CATEGORY_TOTAL`. A Flamethrower stays 1 in 941 (Epic).
+The integrated browser workflow also checks a selected mined account through real encrypted-file download, independent Node AES-GCM decoding, clear and authenticated re-import. Original vector symbols replace emoji glyphs for all 13 misc items, so the rare Flamethrower remains visibly recognizable without installed emoji fonts.
 
 ### Artwork: why the official assets are not bundled
 
@@ -610,7 +617,7 @@ test/
   vfs.test.ts              filesystem: dedupe, refcounted delete, persistence
   book.test.ts             chapter rendering, escaping, single-file export
   book-import.test.ts      vault recovery, genealogy citations, micro_httpd paths
-  monkey-stats.test.ts     300k-sample rarity distribution check
+  monkey-stats.test.ts     100k-hash pinned-model distribution check
   monkey-miner.test.ts     address generation + end-to-end mining
 public/apps/               recovered HTML5 apps, served over HTTPS
 public/genealogy/          research documents filed as book attachments

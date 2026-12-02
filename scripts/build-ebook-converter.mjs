@@ -8,6 +8,7 @@ import { join,dirname,resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { zipSync } from 'fflate';
 import { build } from 'esbuild';
+import { ebookBrowserDependencies, prepareEbookBrowserDependencies, PDFJS_VERSION } from './lib/ebook-browser-dependencies.mjs';
 import { djvuBundle } from '../apps/postcard-forge/vendor/djvujs/build.mjs';
 const ROOT=fileURLToPath(new URL('../',import.meta.url)),SOURCE=join(ROOT,'apps/postcard-forge/vendor/djvujs'),OUT=join(ROOT,'public/apps/djvu-reader/ebook');
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -21,9 +22,9 @@ export async function buildEbookConverter({check=false}={}){
  // Resolve the locked package's browser condition, not vendor/fflate's Node
  // entrypoint (which imports "module" and cannot initialize in a browser).
  const zipHelper=await build({stdin:{contents:'export { unzipSync } from "fflate";',resolveDir:ROOT,loader:'js'},bundle:true,platform:'browser',format:'esm',minify:true,write:false,legalComments:'none',target:'es2020'});
- const files={'djvu.js':bundle,'djvu-corresponding-source.zip':sourceZip,'GPL-2.0.txt':readFileSync(join(SOURCE,'GNU_GPL_v2')),'fflate.mjs':zipHelper.outputFiles[0].contents,'fflate-LICENSE':readFileSync(join(ROOT,'node_modules/fflate/LICENSE')),'raster.js':Buffer.from(raster)};
- const receipt={schema:'ebook-converter-libraries/1',djvu:'djvujs-dist@0.5.4',sourceLock:lock.npmTarballSha256,license:'GPL-2.0-only; fflate MIT',files:Object.fromEntries(Object.entries(files).map(([name,bytes])=>[name,{bytes:bytes.length,sha256:hash(bytes)}]))};files['library-receipt.json']=Buffer.from(JSON.stringify(receipt,null,2)+'\n');
+ const files={'djvu.js':bundle,'djvu-corresponding-source.zip':sourceZip,'GPL-2.0.txt':readFileSync(join(SOURCE,'GNU_GPL_v2')),'fflate.mjs':zipHelper.outputFiles[0].contents,'fflate-LICENSE':readFileSync(join(ROOT,'node_modules/fflate/LICENSE')),'raster.js':Buffer.from(raster),...Object.fromEntries(ebookBrowserDependencies())};
+ const receipt={schema:'ebook-converter-libraries/2',pdfjs:PDFJS_VERSION,pdfjsSource:'https://github.com/mozilla/pdf.js/tree/v'+PDFJS_VERSION,djvu:'djvujs-dist@0.5.4',sourceLock:lock.npmTarballSha256,license:'DjVu encoder GPL-2.0-only; fflate MIT; separately distributed PDF.js Apache-2.0; fonts/codec notices in pdfjs/standard_fonts and pdfjs/wasm. No dependency is relicensed.',files:Object.fromEntries(Object.entries(files).map(([name,bytes])=>[name,{bytes:bytes.length,sha256:hash(bytes)}]))};files['library-receipt.json']=Buffer.from(JSON.stringify(receipt,null,2)+'\n');
  mkdirSync(OUT,{recursive:true});for(const[name,bytes]of Object.entries(files)){const dest=join(OUT,name);if(check){if(!existsSync(dest)||!readFileSync(dest).equals(bytes))throw new Error('Stale ebook asset '+name);}else{mkdirSync(dirname(dest),{recursive:true});writeFileSync(dest,bytes);}}
  return{files:Object.keys(files).length,bytes:Object.values(files).reduce((n,b)=>n+b.length,0),runtimeSha256:hash(bundle)};
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(await buildEbookConverter({check:process.argv.includes('--check')}),null,2));
+if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url))console.log(JSON.stringify(process.argv.includes('--prepare-dependencies')?prepareEbookBrowserDependencies():await buildEbookConverter({check:process.argv.includes('--check')}),null,2));

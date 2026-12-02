@@ -24,6 +24,7 @@ import {
 } from "node:fs";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { validateOfflineVolumes } from "./lib/html5-offline-volumes.mjs";
 import { sync4dwmWindowAssets } from "./build-4dwm-window-assets.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -51,6 +52,9 @@ export function verifyReviewedPublicApps(apps) {
   if (JSON.stringify(actual) !== JSON.stringify(expected)) throw new Error('Public app identities differ from config/public-app-inventory.json; review additions/removals before packaging.');
   return apps;
 }
+export const OFFLINE_VOLUMES = validateOfflineVolumes(
+  JSON.parse(readFileSync(join(ROOT, "config/html5-offline-volumes.json"), "utf8")), REVIEWED_PUBLIC_APP_SLUGS,
+);
 export const PRIVATE_APP_SLUGS = Object.freeze(["helios-observatory", "prime-viewer"]);
 export const NETWORK_APP_SOURCES = Object.freeze([
   {
@@ -181,6 +185,11 @@ export function discoverApps() {
 export function appsForProfile(profile = "public") {
   const apps = verifyReviewedPublicApps(discoverApps());
   if (profile === "public") return apps;
+  const volume = OFFLINE_VOLUMES.find((item) => item.profile === profile);
+  if (volume) {
+    const selected = new Set(volume.slugs);
+    return apps.filter((app) => selected.has(app.slug));
+  }
   if (profile === "network") {
     const seen = new Set(apps.map((app) => app.slug));
     const extras = NETWORK_APP_SOURCES.map((source) => {
@@ -261,10 +270,29 @@ function catalogFromApps(apps) {
 }
 
 export function buildCatalog(profile = "public") {
+  const volume = OFFLINE_VOLUMES.find((item) => item.profile === profile);
+  if (volume) {
+    // Allocate hosts from the FULL catalog before filtering. Case-only slug
+    // collisions must not change origins just because a volume omits a peer.
+    const selected = new Set(volume.slugs);
+    return catalogFromApps(appsForProfile("public")).filter((app) => selected.has(app.slug));
+  }
   return catalogFromApps(appsForProfile(profile));
 }
 
+export function catalogDocument(profile = "public") {
+  const volume = OFFLINE_VOLUMES.find((item) => item.profile === profile);
+  return {
+    version: 1, profile, networkEnabled: profile === "network",
+    title: volume?.title ?? (profile === "network" ? "HTML5 Network Library" : profile === "private" ? "HTML5 Offline Library (Private)" : "HTML5 Offline Library"),
+    ...(volume ? { volume: { number: volume.number, total: 2, summary: volume.summary, applicationId: volume.applicationId } } : {}),
+    apps: buildCatalog(profile),
+  };
+}
+
 function expectedCount(profile) {
+  const volume = OFFLINE_VOLUMES.find((item) => item.profile === profile);
+  if (volume) return volume.slugs.length;
   if (profile === "public") return EXPECTED_ENTRYPOINTS;
   if (profile === "private") return EXPECTED_PRIVATE_ENTRYPOINTS;
   if (profile === "network") return EXPECTED_NETWORK_ENTRYPOINTS;
@@ -311,7 +339,7 @@ function writeStagedAssets(outDir, profile = "public") {
 
   sync4dwmWindowAssets();
   const sourceApps = appsForProfile(profile);
-  const catalog = catalogFromApps(sourceApps);
+  const catalog = buildCatalog(profile);
   const expected = expectedCount(profile);
   if (catalog.length !== expected) {
     throw new Error(`Expected ${expected} ${profile} HTML app entrypoints; found ${catalog.length}.`);
@@ -328,7 +356,7 @@ function writeStagedAssets(outDir, profile = "public") {
 
   writeFileSync(
     join(output, "launcher", "catalog.json"),
-    `${JSON.stringify({ version: 1, networkEnabled: profile === "network", apps: catalog }, null, 2)}\n`,
+    `${JSON.stringify(catalogDocument(profile), null, 2)}\n`,
     "utf8",
   );
   const fileCount = catalog.reduce((count, app) => {
@@ -358,8 +386,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const profileIndex = args.indexOf("--profile");
   const inlineProfile = args.find((argument) => argument.startsWith("--profile="));
   const profile = profileIndex >= 0 ? args[profileIndex + 1] : inlineProfile?.slice("--profile=".length) ?? "public";
-  if (profile !== "public" && profile !== "private" && profile !== "network") {
-    console.error(`Unknown profile ${JSON.stringify(profile)}. Use --profile public, private, or network.`);
+  if (!["public", "private", "network", "volume1", "volume2"].includes(profile)) {
+    console.error(`Unknown profile ${JSON.stringify(profile)}. Use --profile public, private, network, volume1, or volume2.`);
     process.exitCode = 2;
   } else if (args.includes("--check")) {
     checkInventory(profile);
@@ -368,7 +396,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     const inlineOut = args.find((argument) => argument.startsWith("--out-dir="));
     const outDir = outIndex >= 0 ? args[outIndex + 1] : inlineOut?.slice("--out-dir=".length);
     if (!outDir || outDir.startsWith("--")) {
-      console.error("Usage: build-html5-offline-launcher-assets.mjs [--profile public|private|network] --check | --out-dir <Gradle build path>");
+      console.error("Usage: build-html5-offline-launcher-assets.mjs [--profile public|private|network|volume1|volume2] --check | --out-dir <Gradle build path>");
       process.exitCode = 2;
     } else {
       writeStagedAssets(outDir, profile);

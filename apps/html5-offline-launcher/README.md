@@ -28,7 +28,20 @@ remain unchanged.
 
 **[Armstrong–Madison Cipher Lab](../armstrong-madison/README.md)** preserves the supplied 18-section workbench and adds a source-checked reader and reproducible claim audit. It is not a complete verified decipherment. Working guesses are saved, loaded or shared only by explicit action; the private and microphone allowlists are unchanged.
 
-**[Six restored apps](../../docs/app-restoration-backlog.md):** Network Topology and NetScope inspect authorized imported observations and calculate exact IPv4/IPv6 subnets; they perform no LAN scanning. Cybervault is a credential-free local desktop demo with session-only notes, explicit plaintext-note export and capability gates instead of fabricated financial/network results. Zen Wallet, BIP-39 Haiku and Haikuie share a maintained memory-only mnemonic research engine and authenticated encrypted-file exchange; they are **not for funds**. Each also has a standalone root XDC. Original imports are preserved. The exact reviewed public identities live in `config/public-app-inventory.json`, which is also a Gradle asset-task input.
+**[Four unique restored apps](../../docs/app-restoration-backlog.md):** Network Topology, NetScope, Cybervault and the single original Gen2 Haiku Workbench. The complete suite retains art/cards, Files, magnets, Cryptomonopoly and Poetry; Haiku Research and the bounded Banano/MonKey lab are integrated tabs. Old Zen Wallet/BIP-39 Haiku/Haikuie names are compatibility aliases, not three new apps. Cybervault embeds seven complete local companions instead of “try externally” substitutions. Private remote services remain honestly gated; this does not claim wallet/security/device acceptance.
+
+### Two independent offline installs, not chunks
+
+| Build/profile | Inventory | Android application ID | Network permission |
+|---|---:|---|---|
+| `public` / offline Volume 1 | 38 tools/reference | `org.arena.html5launcher` (existing ID) | None |
+| `volume2` / offline Volume 2 | 68 maps/geography | `org.arena.html5launcher.volume2` | None; no microphone/audio permissions |
+| `network` | 109 (full 106 + 3 network-only) | Existing network ID, unchanged | Explicit separate profile |
+| `private` | Helios + Prime only | Existing private ID, unchanged | None |
+
+`config/html5-offline-volumes.json` partitions **exactly the canonical 106 once**, with stable hosts derived from the full inventory rather than volume position. These are independently installed APKs, never byte chunks. Their app data/storage are independent even when asset origins match. **No automatic data migration** occurs; export/import explicitly. The browser collection remains 106; network 109 and private 2 are not reduced. The existing microphone-origin allowlist is unchanged; Volume 2 has no microphone feature.
+
+**Every compiled APK must be ≤100,000,000 bytes**, including network/private. Source/DEFLATE estimates and synthetic ZIP tests are not compiled-APK acceptance. `scripts/verify-html5-volume-apks.py` requires both compiled volumes and exact canonical source bytes/disjoint catalog identities; `scripts/test-html5-volume-coinstall.sh` adds real co-install acceptance. All-four permission/privacy/content/size gates and the original 21-case/five-zero-exit native checks remain release requirements. Current dirty-tree Volume 2 compilation/co-install acceptance is not established by this README.
 
 - The current builder discovers **106** HTML entrypoints, including the supplied
   Armstrong–Madison workbench and its source-checked offline dossier. The staging
@@ -43,7 +56,7 @@ remain unchanged.
   reserved `.invalid` suffix (`catalog.invalid` and one unique app host per
   entrypoint). Local paths are served from packaged APK assets by
   `OfflineAssetWebViewClient`.
-- The public and private manifests deliberately have **no `INTERNET`
+- The public, Volume 2 and private manifests deliberately have **no `INTERNET`
   permission**. Their unknown hosts, cleartext URLs, external links, popups,
   arbitrary URL downloads, camera access, and geolocation remain blocked. Only the separate
   `network` flavor adds `INTERNET`; it allows HTTPS requests to syntactically

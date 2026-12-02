@@ -40,6 +40,8 @@ on:
       - 'tests/ebook-converter*'
       - 'tests/fixtures-ebook.mjs'
       - 'scripts/build-ebook-converter.mjs'
+      - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'docs/djvu-source-review.md'
       - 'sw.js'
       - 'apps/html5-offline-launcher/**'
       - 'tools/godseye*'
@@ -161,6 +163,14 @@ jobs:
           python -m unittest discover -s tests -p 'test_*dalton.py' -v
           python tools/verify-dalton-dem.py assets/sgv/dalton-dem
           node scripts/build-dalton-canyon.mjs --check
+      - name: Prepare locked runtime assets without rewriting tracked application sources
+        run: |
+          node scripts/build-backlog-apps.mjs --prepare-companions
+          node scripts/build-ebook-converter.mjs --check
+      - name: Rebuild the current wiki and focused executable JAR
+        run: |
+          node scripts/build-wikiinajar-xdc.mjs
+          node scripts/build-sgv-delivery.mjs
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=moderate
       - name: Check generated GodEye assets and network catalog
@@ -186,3 +196,14 @@ jobs:
         run: node --test tests/sgv-jar.test.mjs
       # Genuine provider probing is deliberately NOT a CI step. Passing the
       # synthetic tests does not establish provider access or live AIS coverage.
+
+      - name: Retain the tested focused executable JAR and source receipt
+        uses: actions/upload-artifact@v4
+        with:
+          name: sgv-field-atlas-jar-${{ github.sha }}
+          path: |
+            artifacts/sgv/wiki.in.a.jar
+            artifacts/sgv/SHA256SUMS
+            artifacts/sgv/release.json
+          if-no-files-found: error
+          retention-days: 30

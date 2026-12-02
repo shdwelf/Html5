@@ -9,6 +9,14 @@ on:
       - 'apps/poetic-wallet/**'
       - 'apps/haiku-workbench/**'
       - 'scripts/lib/haiku-workbench.mjs'
+      - 'scripts/lib/cybervault-natal.mjs'
+      - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'src/lib/monkey/**'
+      - 'src/components/Monkey*.tsx'
+      - 'tests/cybervault-natal*.mjs'
+      - 'tests/monkey-protocol.test.mjs'
+      - 'test/monkey*.ts*'
+      - 'tools/monkey-reference-vectors.py'
       - 'src/components/CodebaseWorkbench.tsx'
       - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
       - 'tests/haiku-workbench*.mjs'
@@ -28,6 +36,9 @@ on:
       - 'scripts/report-html5-android-runner.py'
       - 'tests/html5-android-runner.test.mjs'
       - 'tools/wikiinajar/public-corpus-policy.mjs'
+      - 'scripts/lib/cybervault-companions.mjs'
+      - 'apps/postcard-forge/**'
+      - 'scripts/build-postcard-forge.mjs'
       - 'scripts/build-backlog-apps.mjs'
       - 'scripts/build-html5-*.mjs'
       - 'scripts/audit-app-source-inventory.mjs'
@@ -68,6 +79,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check immutable sources, deterministic packages and exact public inventory
         run: |
+          node scripts/build-backlog-apps.mjs --prepare-companions
           node scripts/build-backlog-apps.mjs --check
           node scripts/build-html5-browser-catalog.mjs --check
           node scripts/build-html5-offline-launcher-assets.mjs --check --profile public
@@ -78,13 +90,22 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .cache/app-backlog
-          node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs tests/local-file-exports.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-recipient-inputs.test.mjs tests/html5-android-runner.test.mjs tests/sound-apps.test.mjs 2>&1 | tee .cache/app-backlog/node-validation.log
+          node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs tests/cybervault-natal.test.mjs tests/monkey-protocol.test.mjs tests/local-file-exports.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-recipient-inputs.test.mjs tests/html5-android-runner.test.mjs tests/sound-apps.test.mjs 2>&1 | tee .cache/app-backlog/node-validation.log
       - name: Require actual browser imports, cancellation, saved downloads and extracted XDC boots
         shell: bash
         run: |
           set -euo pipefail
+          npx vitest run test/monkey-stats.test.ts test/monkey-miner.test.ts test/monkey-catalog.test.tsx
+          node tests/cybervault-natal-browser.mjs 2>&1 | tee .cache/app-backlog/natal-browser-validation.log
           node tests/haiku-workbench-browser.mjs 2>&1 | tee .cache/app-backlog/haiku-browser-validation.log
           node tests/backlog-apps-browser.mjs 2>&1 | tee .cache/app-backlog/browser-validation.log
+      - name: Retain complete reviewed offline desktop archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: cybervault-complete-local-desktop
+          path: cybervault.xdc
+          if-no-files-found: error
+          retention-days: 14
       - name: Retain synthetic public-fixture diagnostics only
         if: ${{ always() }}
         uses: actions/upload-artifact@v4
@@ -95,6 +116,8 @@ jobs:
             .cache/app-backlog/node-validation.log
             .cache/app-backlog/browser-validation.log
             .cache/app-backlog/haiku-browser-validation.log
+            .cache/app-backlog/natal-browser-validation.log
+            .cache/app-backlog/natal-browser/natal-*.png
           if-no-files-found: warn
           retention-days: 7
       # Deliberately exclude downloaded vault files and the complete mixed/private

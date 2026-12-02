@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { addressFromPublicKey } from "../apps/haiku-workbench/banano-core.mjs";
 import { describe, expect, it } from "vitest";
 import { wallet } from "bananocurrency-web";
 import { accessoriesFor, monkeySvg } from "../src/lib/monkey/generate";
@@ -38,7 +40,7 @@ describe("MonKey miner end-to-end (offline)", () => {
     // Find an address wearing a crown and confirm the drawing changes.
     let crowned: string | null = null;
     for (let i = 0; i < 20000 && !crowned; i++) {
-      const addr = "ban_probe_" + i;
+      const addr = addressFromPublicKey(createHash("sha256").update("synthetic crown " + i).digest("hex"));
       if (accessoriesFor(addr).some((a) => a.id === "crown")) crowned = addr;
     }
     expect(crowned).not.toBeNull();
@@ -47,7 +49,7 @@ describe("MonKey miner end-to-end (offline)", () => {
     expect(svg.startsWith("<svg")).toBe(true);
     expect(svg).toContain("#fbbf24"); // crown gold
     // A plain monKey should not draw the crown.
-    const plain = monkeySvg("ban_definitely_not_crowned_xyz");
+    const plain = monkeySvg(addressFromPublicKey("00".repeat(32)));
     expect(plain).not.toBe(svg);
   });
 });

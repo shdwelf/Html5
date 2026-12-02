@@ -1,27 +1,9 @@
-// Offline MonKey generation.
-//
-// The official monkey.banano.cc service derives a monKey deterministically from
-// a Banano address. This module reproduces that idea locally so the miner works
-// with no network: the address is hashed into a PRNG stream, and each accessory
-// category is sampled from that stream using the real appditto weights.
-//
-// Because sampling uses `weight / CATEGORY_TOTAL * CATEGORY_ODDS`, the observed
-// frequency of any accessory matches `probability()` in ./accessories — so
-// "mine for a Flamethrower" is as hard here as it is on the real service.
-//
-// The artwork is drawn locally and is NOT the official MonKey art (those SVG
-// assets are not bundled). It is a deterministic stand-in that renders the
-// accessories the address actually rolled.
-
-import {
-  ACCESSORIES,
-  CATEGORY_ODDS,
-  CATEGORY_TOTAL,
-  type AccessoryDef,
-  type Category,
-} from "./accessories";
-
-const CATEGORIES = Object.keys(CATEGORY_ODDS) as Category[];
+// Offline, pinned-source-default MonKey trait selection plus independently drawn SVG.
+// This is NOT Appditto artwork or certified live-service parity: the deployment
+// can choose a different MONKEY_SEED and special vanity overrides. See protocol.ts.
+import { identifyAccessories, type AccessoryDef, type Category } from "./accessories.ts";
+import { traitsForAddress, SOURCE_DEFAULT_SERVICE_SEED } from "./protocol.ts";
+import { miscAccessorySvg } from "./offline-art.ts";
 
 /** 32-bit string hash (xmur3) — one call seeds the PRNG. */
 function xmur3(str: string): () => number {
@@ -53,47 +35,9 @@ export function rngFor(address: string, salt = ""): () => number {
   return mulberry32(xmur3(address + "|" + salt)());
 }
 
-const BY_CATEGORY = new Map<Category, AccessoryDef[]>();
-for (const c of CATEGORIES) {
-  BY_CATEGORY.set(
-    c,
-    ACCESSORIES.filter((a) => a.category === c)
-  );
-}
-
-/**
- * Roll the accessories an address carries.
- *
- * For each category: the category is present with probability CATEGORY_ODDS.
- * If present, one item is drawn with probability weight / CATEGORY_TOTAL.
- * The catalog only lists notable accessories, so the leftover weight forms a
- * "plain" bucket representing the unlisted common items — keeping each listed
- * accessory at its true rate instead of inflating it.
- */
-export function accessoriesFor(address: string): AccessoryDef[] {
-  const rand = rngFor(address, "acc");
-  const out: AccessoryDef[] = [];
-
-  for (const category of CATEGORIES) {
-    if (rand() >= CATEGORY_ODDS[category]) continue; // category absent
-
-    const pool = BY_CATEGORY.get(category) ?? [];
-    const total = CATEGORY_TOTAL[category];
-    let roll = rand() * total;
-
-    let picked: AccessoryDef | null = null;
-    for (const a of pool) {
-      roll -= a.weight;
-      if (roll < 0) {
-        picked = a;
-        break;
-      }
-    }
-    // roll landed in the unlisted "plain" remainder -> nothing notable
-    if (picked) out.push(picked);
-  }
-
-  return out;
+/** Real pinned Go selection, NOT the old xmur3/Mulberry trait simulation. */
+export function accessoriesFor(address: string, serviceSeed = SOURCE_DEFAULT_SERVICE_SEED): AccessoryDef[] {
+  return identifyAccessories(traitsForAddress(address, serviceSeed));
 }
 
 // ---------------------------------------------------------------------------
@@ -111,9 +55,9 @@ function esc(s: string) {
  * Render a deterministic monKey as an inline SVG string.
  * Same address always yields the same drawing, including its accessories.
  */
-export function monkeySvg(address: string, size = 160): string {
+export function monkeySvg(address: string, size = 160, serviceSeed = SOURCE_DEFAULT_SERVICE_SEED): string {
   const rand = rngFor(address, "art");
-  const acc = accessoriesFor(address);
+  const acc = accessoriesFor(address, serviceSeed);
   const has = (id: string) => acc.some((a) => a.id === id);
   const inCat = (c: Category) => acc.find((a) => a.category === c);
 
@@ -275,12 +219,9 @@ export function monkeySvg(address: string, size = 160): string {
     }
   }
 
-  // handheld misc item — emoji keeps 60+ items readable without 60 drawings
-  if (misc) {
-    p.push(
-      `<text x="46" y="150" font-size="26" text-anchor="middle">${esc(misc.emoji)}</text>`
-    );
-  }
+  // Font-independent original symbols: emoji became missing-glyph boxes in
+  // real offline Chromium/WebViews, hiding even a selected Flamethrower.
+  if (misc) p.push(miscAccessorySvg(misc.id));
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${size}" height="${size}" role="img" aria-label="MonKey for ${esc(
     address
