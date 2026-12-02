@@ -123,7 +123,7 @@
     "build:sdr": "node scripts/build-sdr-workbench.mjs && node scripts/build-html5-browser-catalog.mjs",
     "check:sdr": "node scripts/build-sdr-workbench.mjs --check && node scripts/build-html5-browser-catalog.mjs --check",
     "serve:sdr": "node tools/sdr/server.mjs",
-    "test:sdr": "node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs && python3 -m unittest discover -s tests -p test_sdr_firmware.py -v && node tests/sdr-workbench-browser.mjs"
+    "test:sdr": "node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs && python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v && node tests/sdr-workbench-browser.mjs"
   },
   "dependencies": {
     "@noble/ciphers": "^2.4.0",

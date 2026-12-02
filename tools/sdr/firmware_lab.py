@@ -131,6 +131,7 @@ def prepare(root, pins):
 
 def verify_report(root, pins):
     reports = root / 'reports'
+    (reports / 'receipt.json').unlink(missing_ok=True)  # Failed re-verification cannot retain old success.
     def read(name):
         p = reports / name
         if not p.is_file() or p.stat().st_size > 2000000:
@@ -139,6 +140,17 @@ def verify_report(root, pins):
     inventory = read('firmware-inventory.json')
     observed = read('hackrf-one.ghidra.json')
     source = read('source-review.json')
+    jdk = read('jdk-dependency.json')
+    java = pins['java']
+    if (jdk.get('schema') != 'signal-lab-jdk/1'
+            or any(jdk.get(k) is not True for k in ('archiveChecksumVerified', 'fullJdk', 'compilerJarRuntimeRoundtrip'))
+            or any(jdk.get(k) != java[p] for k, p in (('distribution', 'distribution'), ('version', 'version'), ('package', 'package'), ('platform', 'platform'), ('archiveSHA256', 'sha256'), ('archiveBytes', 'bytes')))
+            or jdk.get('tools', {}).get('javac') != 'javac '+java['javaVersion']
+            or jdk.get('runtime', {}).get('java.vendor') != java['vendor']
+            or jdk.get('runtime', {}).get('java.version') != java['javaVersion']
+            or jdk.get('runtime', {}).get('java.runtime.version', '').split('-')[0] != java['version']
+            or jdk.get('runtime', {}).get('sun.arch.data.model') != '64'):
+        raise ValueError('Exact full-JDK checksum/compiler/runtime evidence missing')
     fw = pins['firmware']
     archive_path = root / 'inputs/hackrf-release.tar.xz'
     if not archive_path.is_file() or archive_path.stat().st_size != fw['bytes']:
@@ -172,7 +184,7 @@ def verify_report(root, pins):
     version = reports / 'qemu-version.txt'
     if not machines.is_file() or not version.is_file() or machines.stat().st_size > 100000 or 'mps2-an386' not in machines.read_text() or 'QEMU' not in version.read_text():
         raise ValueError('Real QEMU machine/version readback missing')
-    receipt = {'schema': 'hackrf-static-analysis/1', 'firmwareSHA256': inventory['sha256'], 'officialArchiveSHA256': pins['firmware']['sha256'], 'ghidraVersion': observed['ghidraVersion'], 'instructions': observed['instructions'], 'functions': observed['functions'], 'completedDecompilations': len(decompiled), 'qemuMachineNameMatches': [line for line in machines.read_text().splitlines() if re.search(r'(?i)hackrf|lpc43', line)], 'firmwareExecution': False, 'qemuHackRFVM': False, 'usbEmulation': False, 'radioDecryption': False, 'scope': 'Real static Ghidra import/disassembly/decompiler and QEMU inventory only. No inference of safe/encrypted firmware or recovered keys from indicator absence.'}
+    receipt = {'schema': 'hackrf-static-analysis/1', 'firmwareSHA256': inventory['sha256'], 'officialArchiveSHA256': pins['firmware']['sha256'], 'ghidraVersion': observed['ghidraVersion'], 'jdk': {k: jdk[k] for k in ('distribution', 'version', 'archiveSHA256', 'compilerJarRuntimeRoundtrip')}, 'instructions': observed['instructions'], 'functions': observed['functions'], 'completedDecompilations': len(decompiled), 'qemuMachineNameMatches': [line for line in machines.read_text().splitlines() if re.search(r'(?i)hackrf|lpc43', line)], 'firmwareExecution': False, 'qemuHackRFVM': False, 'usbEmulation': False, 'radioDecryption': False, 'scope': 'Real static Ghidra import/disassembly/decompiler and QEMU inventory only. No inference of safe/encrypted firmware or recovered keys from indicator absence.'}
     (reports / 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps(receipt, indent=2))
     return receipt

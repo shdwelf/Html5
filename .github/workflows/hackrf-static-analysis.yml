@@ -8,8 +8,9 @@ on:
       - 'tools/sdr/firmware_lab.py'
       - 'tools/sdr/research-pins.json'
       - 'tools/sdr/run-ghidra.sh'
+      - 'tools/sdr/jdk.py'
       - 'tools/ghidra_scripts/HackRFFirmware*.java'
-      - 'tests/test_sdr_firmware.py'
+      - 'tests/test_sdr_*.py'
   workflow_dispatch:
   workflow_call: {}
 
@@ -29,16 +30,17 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           persist-credentials: false
-      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
-        with:
-          distribution: temurin
-          java-version: '21'
       - name: Run synthetic/adversarial verifier controls (not firmware evidence)
         run: |
-          python3 -m unittest discover -s tests -p test_sdr_firmware.py -v
+          python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
           bash -n tools/sdr/run-ghidra.sh
       - name: Fetch exact official release and verify pinned source files
         run: python3 tools/sdr/firmware_lab.py prepare --root "$RUNNER_TEMP/sdr-static"
+      - name: Install exact checksum-gated full JDK and prove compiler/JAR/runtime
+        run: |
+          set -euo pipefail
+          python3 tools/sdr/jdk.py --destination "$RUNNER_TEMP/sdr-jdk" --receipt "$RUNNER_TEMP/sdr-static/reports/jdk-dependency.json"
+          echo "JAVA_HOME=$RUNNER_TEMP/sdr-jdk" >> "$GITHUB_ENV"
       - name: Inventory real QEMU machines (do not boot an unrelated board)
         run: |
           set -euo pipefail

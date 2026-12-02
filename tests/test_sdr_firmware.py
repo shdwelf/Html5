@@ -86,6 +86,9 @@ class FirmwareControls(unittest.TestCase):
         (inputs / 'hackrf-release.tar.xz').write_bytes(blob)
         (inputs / 'hackrf_one_usb.bin').write_bytes(synthetic())
         pins = {'firmware': {'bytes': len(blob), 'sha256': lab.sha256(blob), 'memberSuffix': 'firmware-bin/hackrf_one_usb.bin', 'processor': 'ARM:LE:32:Cortex'}, 'ghidra': {'version': '12.1.4'}, 'qemu': {'commit': 'SYNTHETIC-CONTROL-NOT-UPSTREAM'}, 'sourceFiles': []}
+        pins['java'] = {'distribution': 'synthetic-control', 'package': 'jdk', 'version': '21.0.synthetic+1', 'javaVersion': '21.0.synthetic', 'platform': 'linux-x64', 'sha256': '3'*64, 'bytes': 123, 'vendor': 'Original synthetic schema control'}
+        jdk = {'schema': 'signal-lab-jdk/1', 'archiveChecksumVerified': True, 'fullJdk': True, 'compilerJarRuntimeRoundtrip': True, **{key: pins['java'][source] for key, source in [('distribution', 'distribution'), ('version', 'version'), ('package', 'package'), ('platform', 'platform'), ('archiveSHA256', 'sha256'), ('archiveBytes', 'bytes')]}, 'tools': {'javac': 'javac '+pins['java']['javaVersion']}, 'runtime': {'java.vendor': pins['java']['vendor'], 'java.version': pins['java']['javaVersion'], 'java.runtime.version': pins['java']['version']+'-CONTROL', 'sun.arch.data.model': '64'}}
+        (reports / 'jdk-dependency.json').write_text(json.dumps(jdk))
         inv = lab.firmware_inventory(synthetic())
         inv['release'] = {'sha256': pins['firmware']['sha256'], 'archiveChecksumVerified': True}
         observed = {'schema': 'hackrf-ghidra-static/1', 'sha256': inv['sha256'], 'resetAddress': inv['resetAddress'], 'loadBase': 0, 'language': 'ARM:LE:32:Cortex', 'ghidraVersion': '12.1.4', 'instructions': 200, 'functions': 2, 'scriptCompleted': True, 'decompilations': [{'address': 0x420, 'completed': True, 'code': '/* SYNTHETIC verifier fixture, not decompiler evidence. */'}]}
@@ -128,6 +131,25 @@ class FirmwareControls(unittest.TestCase):
             (root / 'inputs/hackrf-release.tar.xz').write_bytes(b'not official archive')
             with self.assertRaises(ValueError):
                 lab.verify_report(root, pins)
+
+    def test_jre_wrong_build_or_uncompiled_java_receipt_refuses_native_acceptance(self):
+        for key, value in [('package', 'jre'), ('version', '21'), ('fullJdk', False), ('archiveChecksumVerified', False), ('archiveSHA256', '0'*64), ('compilerJarRuntimeRoundtrip', False)]:
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as d:
+                root = Path(d)
+                pins, _ = self.fixture(root)
+                path = root/'reports/jdk-dependency.json'
+                jdk = json.loads(path.read_text()); jdk[key] = value
+                path.write_text(json.dumps(jdk))
+                with self.assertRaises(ValueError):
+                    lab.verify_report(root, pins)
+
+    def test_failed_static_reverification_removes_stale_receipt(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d); pins, _ = self.fixture(root)
+            receipt = root/'reports/receipt.json'; receipt.write_text('{"stale":true}')
+            (root/'reports/jdk-dependency.json').unlink()
+            with self.assertRaises(ValueError): lab.verify_report(root, pins)
+            self.assertFalse(receipt.exists())
 
     def test_source_pins_and_workflow_preserve_static_only_boundaries(self):
         pins = json.loads((ROOT / 'tools/sdr/research-pins.json').read_text())

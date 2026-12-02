@@ -21,6 +21,23 @@
     "bytes": 569649598,
     "sha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db"
   },
+  "java": {
+    "distribution": "temurin",
+    "package": "jdk",
+    "version": "21.0.13+9",
+    "javaVersion": "21.0.13",
+    "repo": "adoptium/temurin21-binaries",
+    "tag": "jdk-21.0.13+9",
+    "publishedAt": "2026-10-22T08:58:06Z",
+    "asset": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz",
+    "assetId": 665757550,
+    "bytes": 207858352,
+    "sha256": "d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c",
+    "archiveRoot": "jdk-21.0.13+9",
+    "platform": "linux-x64",
+    "vendor": "Eclipse Adoptium",
+    "scope": "Full 64-bit JDK, not JRE. Release-channel size/SHA-256 pin, not an independent signature audit."
+  },
   "qemu": {
     "tag": "v10.1.0",
     "commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
