@@ -1,4 +1,50 @@
-# Open GEE / encrypted guest: current boundary
+# Open GEE / isolated installation lab and guest boundary
+
+## Selected target: disposable GitHub Actions lab
+
+The selected next step is a **real Fusion and Server installation in a temporary,
+network-isolated container**, not a persistent server or a bootable guest. The
+installation workflow has been added but **has not yet completed successfully**.
+No new installation PR is opened until that run passes.
+
+- `lab.Dockerfile` pins the official Ubuntu 16.04 image by digest and the same
+  upstream source commit as the archival CentOS recipe. It fetches reachable
+  history/tags for upstream version generation, verifies Git LFS objects, and
+  uses upstream's native Qt4/C++11 build configuration.
+- The unmodified upstream `RunAllTests.pl` runs as **non-root**, keeping its own
+  original disabled-test list. The real XML and runner log are retained.
+- `run-lab.sh` builds on an ordinary-network Docker host with at least 15 GiB
+  free space. It then creates a container with **no external network, no ports,
+  no host mounts, no privileged mode**, and only the additional
+  `DAC_READ_SEARCH` capability required by Fusion's asset-root setup.
+- Inside that container, `lab-install.sh` runs both actual upstream installers,
+  initializes an asset root, replaces the default Apache admin password with a
+  disposable random stdin-only value, and requires live non-root Fusion manager
+  RPC, HTTP readback, service stop/restart, and clean shutdown.
+- `verify-lab.py` only emits `receipt.json` after all 19 ordered checks, native
+  test evidence, matching image/source identities, installed ELF hashes,
+  measured directory sizes, and Docker isolation settings pass. Synthetic local
+  validator tests are **not** installation evidence.
+
+Explicit manual invocation (on this branch, before opening the PR):
+
+```sh
+gh workflow run document-workshop-review.yml --ref arena/74f27a74-html5 \
+  -f opengee_install_lab=true
+# Or, on a disposable Docker lab host, not directly in the Debian sandbox:
+bash tools/earthenterprise/run-lab.sh
+```
+
+The manual lab does not run on PR events or automatically on push. Its Actions
+artifact contains non-secret logs, installed-binary hashes, initialized-tree
+sizes and a verified receipt only; **no image, admin password/hash, private
+source data, cloud credentials or encryption key**. Retention is seven days.
+It does not import USGS data, build/publish a globe, exercise the GUI, boot a VM,
+or deliver an encrypted QCOW2. Those acceptance boundaries remain separate.
+The old retained-source inventory's `installed: false` remains the persistent
+local/guest boundary, not a claim about a successful disposable CI run.
+
+## Existing CentOS 7 archival build candidate
 
 `Dockerfile` is the requested **CentOS 7 archival build runbook as executable build instructions**. It pins archived Google Earth Enterprise commit `893f6b470673e2bad4cacdd8eec5ad1f179b6249`, uses the upstream RHEL/CentOS dependency list, Python 2.7/SCons, build, unit-test and `stage_install` targets. It preserves TLS and RPM signature checks. It has **not been built here**; archived repositories, Git LFS, base-image identity and legacy compiler/library compatibility remain unverified. An immutable base-image digest and package snapshot would be needed for a reproducible binary build. This is not a hardened deployment or a maintained CentOS release.
 

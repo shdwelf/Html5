@@ -1,0 +1,221 @@
+"""Synthetic evidence controls only; these do not claim a real GEE installation."""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('gee_lab', ROOT / 'tools/earthenterprise/verify-lab.py')
+lab = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(lab)
+
+
+def fixture(folder):
+    """Entirely invented validator inputs, confined to unittest temporary dirs."""
+    image_id = 'sha256:' + '1' * 64
+    files = {
+        'exit-code.txt': '0\n', 'upstream-commit.txt': lab.SOURCE + '\n',
+        'os-release.txt': 'ID=ubuntu\nVERSION_ID="16.04"\n',
+        'installed-version.txt': '5.3.9.synthetic-test\n',
+        'fusion-version.txt': '5.3.9.synthetic-test\n',
+        'server-version.txt': '5.3.9.synthetic-test\n',
+        'checks.tsv': ''.join(name + '\t0\n' for name in lab.CHECKS),
+        'unit-runner-exit.txt': '0\n',
+        'unit-results.xml': '<testsuites><testsuite name="synthetic" tests="1" failures="0" errors="2" /></testsuites>',
+        'unit-runner.log': 'Running synthetic_test ... SUCCEEDED\nRunning original_disabled_test ... DISABLED\n',
+        'installed-sizes.tsv': ''.join(path + '\t4096\t4096\n' for path in sorted(lab.DIRECTORIES)),
+        'installed-binaries.json': json.dumps([
+            {'path': path, 'bytes': 1234, 'sha256': '2' * 64} for path in sorted(lab.BINARIES)
+        ]),
+        'image-inspect.json': json.dumps([{
+            'Id': image_id, 'Config': {'Labels': {'org.opencontainers.image.revision': lab.SOURCE}},
+        }]),
+        'container-inspect.json': json.dumps([{
+            'Image': image_id, 'State': {'Status': 'exited', 'ExitCode': 0, 'OOMKilled': False},
+            'Config': {'Hostname': 'opengee-lab'}, 'Mounts': [],
+            'NetworkSettings': {'Ports': {}},
+            'HostConfig': {'NetworkMode': 'none', 'Privileged': False,
+                           'CapAdd': ['DAC_READ_SEARCH'], 'Binds': None, 'PortBindings': {}},
+        }]),
+    }
+    for name in lab.CHECKS:
+        files['checks/' + name + '.log'] = 'Synthetic unit-test evidence only\n'
+    for name, text in files.items():
+        path = folder / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+
+
+class EarthEnterpriseLabTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.folder = Path(self.temp.name)
+        fixture(self.folder)
+
+    def rejects(self):
+        with self.assertRaises((ValueError, KeyError, TypeError)):
+            lab.validate(self.folder)
+
+    def update_container(self, modify):
+        path = self.folder / 'container-inspect.json'
+        rows = json.loads(path.read_text())
+        modify(rows[0])
+        path.write_text(json.dumps(rows))
+
+    def test_complete_synthetic_fixture_passes_but_never_claims_vm_or_import(self):
+        result = lab.validate(self.folder)
+        self.assertEqual(len(result['checks']), 19)
+        self.assertEqual(result['nativeTests']['warningLinesLabelledErrorsByUpstream'], 2)
+        self.assertEqual(result['nativeTests']['disabledExecutables'], ['original_disabled_test'])
+        for name in ['persistentServerInstalled', 'virtualMachineBootTested',
+                     'encryptedGuestDelivered', 'fusionGuiTested']:
+            self.assertIs(result[name], False)
+        self.assertEqual(result['usgsImportedBytes'], 0)
+        self.assertIsNone(result['builtDatabaseBytes'])
+        self.assertIsNone(result['publishedDatabaseBytes'])
+
+    def test_staging_or_build_success_cannot_substitute_for_installation(self):
+        (self.folder / 'checks.tsv').write_text('stage-install\t0\n')
+        self.rejects()
+
+    def test_every_failed_or_missing_check_refuses_success(self):
+        for name in lab.CHECKS:
+            with self.subTest(name=name):
+                fixture(self.folder)
+                path = self.folder / 'checks.tsv'
+                path.write_text(path.read_text().replace(name + '\t0\n', name + '\t1\n'))
+                self.rejects()
+                fixture(self.folder)
+                (self.folder / 'checks' / (name + '.log')).unlink()
+                self.rejects()
+
+    def test_no_exposed_network_ports_privilege_or_host_mounts(self):
+        changes = [
+            lambda c: c['HostConfig'].update(NetworkMode='bridge'),
+            lambda c: c['HostConfig'].update(Privileged=True),
+            lambda c: c['HostConfig'].update(CapAdd=['SYS_ADMIN']),
+            lambda c: c['HostConfig'].update(Binds=['/:/host']),
+            lambda c: c.update(Mounts=[{'Type': 'bind'}]),
+            lambda c: c['HostConfig'].update(PortBindings={'80/tcp': [{'HostPort': '8080'}]}),
+            lambda c: c['NetworkSettings'].update(Ports={'80/tcp': [{'HostPort': '8080'}]}),
+        ]
+        for change in changes:
+            fixture(self.folder)
+            self.update_container(change)
+            self.rejects()
+
+    def test_failed_running_oom_wrong_image_and_wrong_source_refused(self):
+        changes = [
+            lambda c: c['State'].update(ExitCode=1),
+            lambda c: c['State'].update(Status='running'),
+            lambda c: c['State'].update(OOMKilled=True),
+            lambda c: c.update(Image='sha256:' + '9' * 64),
+            lambda c: c['Config'].update(Hostname='localhost'),
+        ]
+        for change in changes:
+            fixture(self.folder)
+            self.update_container(change)
+            self.rejects()
+        fixture(self.folder)
+        (self.folder / 'upstream-commit.txt').write_text('not-the-reviewed-source\n')
+        self.rejects()
+
+    def test_native_failure_empty_results_unsafe_xml_and_no_runner_pass_refused(self):
+        bad = [
+            '<testsuites/>', '<other/>',
+            '<testsuites><testsuite tests="1" failures="1"/></testsuites>',
+            '<testsuites><testsuite tests="0" failures="0"/></testsuites>',
+            '<!DOCTYPE testsuites><testsuites/>',
+            '<!ENTITY x "y"><testsuites/>',
+        ]
+        for xml in bad:
+            fixture(self.folder)
+            (self.folder / 'unit-results.xml').write_text(xml)
+            self.rejects()
+        fixture(self.folder)
+        (self.folder / 'unit-runner.log').write_text('FAILED\n')
+        self.rejects()
+        fixture(self.folder)
+        (self.folder / 'unit-runner-exit.txt').write_text('1\n')
+        self.rejects()
+
+    def test_incomplete_zero_byte_or_invalid_binary_manifest_refused(self):
+        original = json.loads((self.folder / 'installed-binaries.json').read_text())
+        bad = [original[:-1], original + [original[0]]]
+        for key, value in [('bytes', 0), ('bytes', True), ('sha256', 'invalid')]:
+            changed = copy.deepcopy(original)
+            changed[0][key] = value
+            bad.append(changed)
+        for rows in bad:
+            (self.folder / 'installed-binaries.json').write_text(json.dumps(rows))
+            self.rejects()
+
+    def test_different_installed_versions_and_missing_size_measurements_refused(self):
+        (self.folder / 'server-version.txt').write_text('5.1.0\n')
+        self.rejects()
+        fixture(self.folder)
+        (self.folder / 'installed-sizes.tsv').write_text('/opt/google\t0\t0\n')
+        self.rejects()
+
+    def test_missing_empty_oversized_and_symlink_logs_refused(self):
+        path = self.folder / 'checks' / 'first-manager-rpc.log'
+        path.write_text('')
+        self.rejects()
+        path.unlink()
+        path.symlink_to(self.folder / 'exit-code.txt')
+        self.rejects()
+        with self.assertRaises(ValueError):
+            lab.read(self.folder, 'checks.tsv', limit=3)
+
+    def test_failed_reverification_removes_stale_success_receipt(self):
+        (self.folder / 'receipt.json').write_text('{"stale": true}\n')
+        (self.folder / 'exit-code.txt').write_text('1\n')
+        result = subprocess.run(['python3', str(ROOT / 'tools/earthenterprise/verify-lab.py'), str(self.folder)], capture_output=True, timeout=10)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse((self.folder / 'receipt.json').exists())
+
+    def test_pinned_source_unmodified_native_tests_and_installer_order(self):
+        docker = (ROOT / 'tools/earthenterprise/lab.Dockerfile').read_text()
+        inner = (ROOT / 'tools/earthenterprise/lab-install.sh').read_text()
+        driver = (ROOT / 'tools/earthenterprise/run-lab.sh').read_text()
+        ignore = (ROOT / 'tools/earthenterprise/.dockerignore').read_text()
+        self.assertIn('FROM ' + lab.BASE, docker)
+        self.assertIn('git fetch --tags origin ' + lab.SOURCE, docker)
+        self.assertIn('git lfs fsck', docker)
+        self.assertIn('USER gee-test\n', docker)
+        self.assertIn('timeout 1800 ./RunAllTests.pl', docker)
+        self.assertLess(docker.index('USER gee-test\n'), docker.index('timeout 1800 ./RunAllTests.pl'))
+        for flag in ['--insecure', '--nogpgcheck', '--allow-unauthenticated', '--privileged']:
+            self.assertNotIn(flag, docker + inner + driver)
+        self.assertIn('[[ $(ls /sys/class/net) == lo ]]', inner)
+        self.assertIn('--network none', driver)
+        create = driver.split('docker create ', 1)[1].split('container_created=1', 1)[0]
+        self.assertNotRegex(create, r'--publish(?:[= ]|$)|\s-p\s|--mount(?:[= ]|$)|\s-v\s')
+        positions = [inner.index('check ' + name + ' ') for name in lab.CHECKS]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('openssl rand -base64 48 |', inner)
+        self.assertIn('-- gequery --reloadconfig', inner)
+        self.assertIn('!lab.Dockerfile', ignore)
+        self.assertIn('!lab-install.sh', ignore)
+        self.assertNotIn('!**', ignore)
+
+    def test_legacy_lab_is_explicit_manual_scoped_and_evidence_only(self):
+        workflow = (ROOT / '.github/workflows/document-workshop-review.yml').read_text()
+        job = workflow.split('  opengee-install-lab:\n', 1)[1]
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab", job)
+        self.assertIn("github.ref == 'refs/heads/arena/74f27a74-html5'", job)
+        self.assertIn('needs: opengee-lab-controls', job)
+        self.assertIn('persist-credentials: false', job)
+        self.assertIn('bash tools/earthenterprise/run-lab.sh', job)
+        self.assertIn('if: always()', job)
+        self.assertIn('retention-days: 7', job)
+        for unsafe in ['continue-on-error', '${{ secrets.', 'packages: write', 'docker push']:
+            self.assertNotIn(unsafe, job)
+
+
+if __name__ == '__main__':
+    unittest.main()

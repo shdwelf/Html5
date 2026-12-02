@@ -28,6 +28,7 @@ on:
       - 'tests/fixtures-ramrod.mjs'
       - 'tools/document-workshop/**'
       - 'tools/earthenterprise/**'
+      - 'tests/test_earthenterprise_lab.py'
       - 'tools/usgs-storage-inventory.mjs'
       - 'casefiles*'
       - 'js/casefiles*'
@@ -38,6 +39,10 @@ on:
       - 'tools/pack_xdc.sh'
   workflow_dispatch:
     inputs:
+      opengee_install_lab:
+        description: 'Explicitly build/test/install Open GEE Fusion and Server in an isolated disposable lab (no persistent VM)'
+        type: boolean
+        default: false
       fetch_print_reference:
         description: 'Download fixed 1895 Archive.org imposition guide (no software/driver downloads)'
         type: boolean
@@ -52,6 +57,7 @@ permissions:
 
 jobs:
   offline-review:
+    if: github.event_name != 'workflow_dispatch' || !inputs.opengee_install_lab
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -84,6 +90,7 @@ jobs:
           # ORIGINAL synthetic COM only; never acquire or upload the private game.
           node tests/ramrod-player-browser.mjs
   booklet-imposition:
+    if: github.event_name != 'workflow_dispatch' || !inputs.opengee_install_lab
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -222,3 +229,49 @@ jobs:
           path: .cache/document-workshop/ghidra-control/
           retention-days: 30
           if-no-files-found: error
+
+  opengee-lab-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Require fail-closed lab evidence and isolated install driver
+        run: |
+          python3 -m unittest discover -s tests -p test_earthenterprise_lab.py -v
+          bash -n tools/earthenterprise/run-lab.sh tools/earthenterprise/lab-install.sh
+
+  opengee-install-lab:
+    # Explicit manual run on this working branch only; never execute legacy
+    # installers on the host, on PR events, or with repository/cloud secrets.
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    needs: opengee-lab-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/earthenterprise
+      - name: Build native binaries, run upstream tests, install and restart real services
+        run: bash tools/earthenterprise/run-lab.sh
+      - name: Record the actual installation result without a VM/encryption claim
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads(Path('.cache/earthenterprise/lab-evidence/receipt.json').read_text())
+          print('::notice title=Open GEE isolated lab::' + json.dumps(result, separators=(',', ':')))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('# Disposable Open GEE installation lab\n\n')
+              summary.write('Fusion and Server installed; native tests, live manager RPC, HTTP readback and stop/restart passed.\n\n')
+              summary.write('No persistent server, booted VM, encrypted guest, USGS import, built globe or published database is claimed.\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: opengee-disposable-install-evidence-${{ github.run_id }}
+          path: .cache/earthenterprise/lab-evidence/
+          if-no-files-found: error
+          retention-days: 7

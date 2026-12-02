@@ -1,3 +1,5 @@
 **
 !Dockerfile
+!lab.Dockerfile
+!lab-install.sh
 !.dockerignore
