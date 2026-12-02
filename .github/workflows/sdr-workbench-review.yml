@@ -50,17 +50,25 @@ jobs:
         run: |
           npm run check:sdr
           node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-offline-volumes.test.mjs
-          python3 -m unittest discover -s tests -p test_sdr_firmware.py -v
+          python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
       - name: Actual Chromium DSP, offline import, capture downloads and synthetic Kiwi protocol roundtrip
-        run: node tests/sdr-workbench-browser.mjs
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/sdr-workbench/browser
+          node tests/sdr-workbench-browser.mjs 2>&1 | tee .cache/sdr-workbench/browser/chromium.tap
+      - name: Preserve explicit pass/fail and bounded original-synthetic failure details
+        if: always()
+        run: python3 tools/sdr/emit-browser-diagnostics.py .cache/sdr-workbench/browser
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: signal-lab-synthetic-browser-evidence-${{ github.sha }}
           path: |
             .cache/sdr-workbench/browser/receipt.json
-            .cache/sdr-workbench/browser/receiver-desktop.png
-            .cache/sdr-workbench/browser/receiver-mobile.png
+            .cache/sdr-workbench/browser/chromium.tap
+            .cache/sdr-workbench/browser/run-*/receiver-desktop.png
+            .cache/sdr-workbench/browser/run-*/receiver-mobile.png
+            .cache/sdr-workbench/browser/run-*/failure-*.png
           if-no-files-found: error
           include-hidden-files: true
           retention-days: 7

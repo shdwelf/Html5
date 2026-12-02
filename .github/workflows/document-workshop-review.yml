@@ -43,8 +43,17 @@ on:
         description: 'Read bounded native SDR receipt and known browser-job failure from a prior run; do not start any lab'
         type: string
         default: ''
+      sdr_lab_target:
+        description: 'Select the SDR checks to run; requires sdr_workbench_lab'
+        type: choice
+        options: [all, browser, firmware]
+        default: all
       sdr_workbench_lab:
         description: 'Run receive-only SDR browser/relay checks and official HackRF static Ghidra analysis (no VM/RF execution)'
+        type: boolean
+        default: false
+      opengee_runtime_probe:
+        description: 'Compare non-root proc-exe visibility in two isolated base containers; no GEE installation'
         type: boolean
         default: false
       opengee_install_lab:
@@ -69,7 +78,7 @@ permissions:
 
 jobs:
   offline-review:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -102,7 +111,7 @@ jobs:
           # ORIGINAL synthetic COM only; never acquire or upload the private game.
           node tests/ramrod-player-browser.mjs
   booklet-imposition:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -257,7 +266,7 @@ jobs:
   opengee-install-lab:
     # Explicit manual run on this working branch only; never execute legacy
     # installers on the host, on PR events, or with repository/cloud secrets.
-    if: github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab && !inputs.opengee_runtime_probe && !inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
     needs: opengee-lab-controls
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -320,11 +329,11 @@ jobs:
   # dispatch entrypoint. New workflow files cannot be dispatched by name until
   # present on the default branch; no premature merge is needed to run them.
   sdr-app-review:
-    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5' && (inputs.sdr_lab_target == 'all' || inputs.sdr_lab_target == 'browser')
     uses: ./.github/workflows/sdr-workbench-review.yml
 
   sdr-firmware-analysis:
-    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5' && (inputs.sdr_lab_target == 'all' || inputs.sdr_lab_target == 'firmware')
     uses: ./.github/workflows/hackrf-static-analysis.yml
 
   sdr-prior-diagnostics:
@@ -344,3 +353,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PREVIOUS_RUN: ${{ inputs.sdr_previous_run }}
         run: python3 tools/sdr/readback.py "$PREVIOUS_RUN" --output .cache/sdr-prior-readback
+
+  opengee-runtime-probe:
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    needs: opengee-lab-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/earthenterprise
+      - name: Compare root and same-user proc-exe visibility; not Fusion installation
+        run: bash tools/earthenterprise/probe-runtime.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: opengee-process-permission-probe-${{ github.run_id }}
+          path: .cache/earthenterprise/runtime-probe/probe.log
+          if-no-files-found: error
+          retention-days: 7

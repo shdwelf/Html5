@@ -36,6 +36,26 @@ def native_summary(root):
         raise ValueError('Actual reset-handler decompilation absent')
     return {'receipt': receipt, 'resetAddress': report['resetAddress'], 'resetDecompilerExcerpt': reset['code'][:1400], 'cryptoStringIndicatorCount': len(inventory.get('cryptoStringIndicators', [])), 'cryptoStringIndicators': [{'offset': r['offset'], 'text': str(r['text'])[:100]} for r in inventory.get('cryptoStringIndicators', [])[:5]], 'cryptoConstantIndicators': inventory.get('cryptoConstantIndicators', [])[:5], 'byteEntropyBits': inventory.get('byteEntropyBits'), 'scope': 'Readback of a prior actual static run, not another analysis or proof of encryption/keys/VM execution.'}
 
+def browser_summary(root):
+    report = read_json(root, 'receipt.json')
+    schema = report.get('schema')
+    if schema not in ('signal-lab-browser-evidence/1', 'signal-lab-browser-evidence/2'):
+        raise ValueError('Unknown browser evidence schema')
+    scenarios = report.get('scenarios', [])
+    explicit_pass = (schema == 'signal-lab-browser-evidence/2'
+                     and report.get('status') == 'passed'
+                     and type(report.get('expectedScenarios')) is int
+                     and report['expectedScenarios'] == 6
+                     and len(scenarios) == 6
+                     and all(row.get('status') == 'passed' for row in scenarios)
+                     and report.get('harnessErrors') == [])
+    return {'schema': schema, 'status': report.get('status', 'legacy report without outcome'),
+            'allSixScenariosPassed': explicit_pass,
+            'scenarios': [{k: row[k] for k in ('name', 'status', 'durationMs', 'error') if k in row} for row in scenarios[:6]],
+            'harnessErrors': report.get('harnessErrors', [])[:3],
+            'completedDownloadKinds': [row.get('kind') for row in report.get('files', [])[:6]],
+            'scope': 'Original synthetic browser evidence only. Legacy receipt/download presence alone is not a passing CI result.'}
+
 def tail(path, limit=10000):
     if not path.is_file() or path.is_symlink():
         return 'Known report/log not present.'
@@ -80,6 +100,15 @@ def main():
         sections.extend([('native receipt', json.dumps(summary['native']['receipt'], indent=2)), ('native indicators', json.dumps({k:v for k,v in summary['native'].items() if k != 'receipt'}, indent=2)), ('Java and QEMU', tail(native/'java-version.txt', 1200)+'\n'+tail(native/'qemu-version.txt', 600))])
     else:
         sections.append(('native artifact', 'Known prior native artifact absent; no native completion inferred.'))
+    browser = args.output / 'browser'
+    r = subprocess.run(['gh', 'run', 'download', args.previous_run, '--repo', REPOSITORY, '--name', 'signal-lab-synthetic-browser-evidence-'+head, '--dir', str(browser)], capture_output=True, timeout=90)
+    if r.returncode == 0:
+        summary['browser'] = browser_summary(browser)
+        sections.insert(0, ('browser receipt', json.dumps(summary['browser'], indent=2)))
+        if (browser/'chromium.tap').is_file():
+            sections.insert(1, ('browser recorded TAP', tail(browser/'chromium.tap', 8000)))
+    else:
+        sections.insert(0, ('browser artifact', 'Known prior browser artifact absent; no passing result inferred.'))
     jobs = gh_json(f'repos/{REPOSITORY}/actions/runs/{args.previous_run}/jobs?per_page=100')['jobs']
     app = next((j for j in jobs if j['name'] == APP_JOB), None)
     if app:

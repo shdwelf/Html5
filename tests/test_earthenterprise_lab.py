@@ -239,6 +239,21 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.assertIn('PROVIDER_CONTROL_FAILURE', text)
         self.assertLess(text.index('MANAGER_CONTROL_FAILURE'), text.index('installation.log'))
 
+    def test_runtime_probe_is_harmless_isolated_and_not_installation(self):
+        probe = (ROOT / 'tools/earthenterprise/probe-runtime.sh').read_text()
+        workflow = (ROOT / '.github/workflows/document-workshop-review.yml').read_text()
+        self.assertIn('readonly base=' + lab.BASE, probe)
+        for text in ['--network none --read-only', '--memory 128m --pids-limit 32',
+                     '--chuid nobody', '--startas /bin/sleep -- 60',
+                     'rootReadlinkExit=', 'sameUidExecutable=', 'comparison=%s']:
+            self.assertIn(text, probe)
+        for text in ['--privileged', '--cap-add SYS_ADMIN', 'install_fusion.sh', 'docker build', 'docker push']:
+            self.assertNotIn(text, probe)
+        job = workflow.split('  opengee-runtime-probe:\n', 1)[1]
+        self.assertIn('inputs.opengee_runtime_probe && !inputs.opengee_install_lab', job)
+        self.assertIn("github.ref == 'refs/heads/arena/74f27a74-html5'", job)
+        self.assertNotIn('verify-lab.py', job)
+
     def test_legacy_lab_is_explicit_manual_scoped_and_evidence_only(self):
         workflow = (ROOT / '.github/workflows/document-workshop-review.yml').read_text()
         job = workflow.split('  opengee-install-lab:\n', 1)[1].split('  opengee-prior-diagnostics:', 1)[0]
