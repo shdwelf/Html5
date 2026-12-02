@@ -147,7 +147,11 @@ final class OfflineAssetWebViewClient extends WebViewClient {
             InputStream stream = assets.open(iconAliases.resolve(assetPath), AssetManager.ACCESS_STREAMING);
             String mimeType = mimeTypeFor(assetPath);
             String encoding = isTextMime(mimeType) ? "UTF-8" : null;
-            return new WebResourceResponse(mimeType, encoding, stream);
+            // The short constructor leaves getStatusCode() at Android's
+            // sentinel 0. Use an explicit successful HTTP response for both
+            // ordinary assets and same-byte icon aliases.
+            return new WebResourceResponse(mimeType, encoding, 200, "OK",
+                    java.util.Collections.emptyMap(), stream);
         } catch (FileNotFoundException missing) {
             return errorResponse(404, "Not Found", "Local asset not found.");
         } catch (IOException error) {

@@ -305,6 +305,8 @@ test("the WebView client serves packaged assets and blocks unknown hosts", () =>
   assert.match(CLIENT, /rootsByHost\.get/);
   assert.match(CLIENT, /Offline mode blocks external requests/);
   assert.match(CLIENT, /resolveAssetPath/);
+  assert.match(CLIENT, /new WebResourceResponse\(mimeType, encoding, 200, "OK"/,
+    "packaged assets explicitly report HTTP 200 rather than Android's unspecified status sentinel");
   assert.match(CLIENT, /"\.\."\.equals\(part\)/);
   assert.match(CLIENT, /CATALOG_HOST/);
   assert.match(CLIENT, /HOME_URL/);

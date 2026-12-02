@@ -64,7 +64,12 @@ async function main() {
   const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
   const results = await verifyApkProfiles(repoRoot);
   for (const { profile, bytes, sha256 } of results) {
-    console.log(`${profile}: ${bytes} bytes; SHA-256 ${sha256}; within ${APK_LIMIT_BYTES}-byte per-APK limit`);
+    const receipt = `${profile}: ${bytes} bytes; SHA-256 ${sha256}; within ${APK_LIMIT_BYTES}-byte per-APK limit`;
+    console.log(receipt);
+    // Only measured public metadata, never APK bytes, owner inputs or secrets.
+    // Checks API annotations retain this evidence when runner log downloads
+    // are unavailable. Emitted only after ALL four real APK gates passed.
+    if (process.env.GITHUB_ACTIONS === "true") console.log(`::notice title=APK-size-SHA256::${receipt}`);
   }
 }
 
