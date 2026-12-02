@@ -84,6 +84,17 @@ not_running() {
      || pgrep -f '^/opt/google/bin/geresourceprovider([ ]|$)' \
      || pgrep -x gehttpd || pgrep -x postgres; then return 1; fi
 }
+wait_stopped() {
+  local attempt
+  # apachectl stop signals asynchronously (upstream restart itself sleeps).
+  # Wait for true absence; never hide an orphan, zombie or still-running daemon.
+  for attempt in {1..30}; do
+    if not_running; then return 0; fi
+    sleep 1
+  done
+  echo 'Fusion/Server shutdown deadline exceeded; residual processes refused' >&2
+  return 1
+}
 check start-server timeout 120 /etc/init.d/geserver start
 check start-fusion timeout 120 /etc/init.d/gefusion start
 check first-readiness wait_ready first-readiness
@@ -92,14 +103,14 @@ check first-readiness wait_ready first-readiness
 check first-manager-rpc timeout 60 runuser -u gefusionuser -- gequery --reloadconfig
 check first-stop-fusion timeout 120 /etc/init.d/gefusion stop
 check first-stop-server timeout 120 /etc/init.d/geserver stop
-check first-stopped not_running
+check first-stopped wait_stopped
 check restart-server timeout 120 /etc/init.d/geserver start
 check restart-fusion timeout 120 /etc/init.d/gefusion start
 check second-readiness wait_ready second-readiness
 check second-manager-rpc timeout 60 runuser -u gefusionuser -- gequery --reloadconfig
 check final-stop-fusion timeout 120 /etc/init.d/gefusion stop
 check final-stop-server timeout 120 /etc/init.d/geserver stop
-check final-stopped not_running
+check final-stopped wait_stopped
 
 cp "$source_root/src/NATIVE-REL-x86_64/bin/tests/Output.xml" "$evidence/unit-results.xml"
 cp "$source_root/src/NATIVE-REL-x86_64/bin/tests/runner.log" "$evidence/unit-runner.log"

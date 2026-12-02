@@ -257,6 +257,30 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.update_container(lambda c: c['HostConfig'].update(CapAdd=['DAC_READ_SEARCH']))
         self.rejects()  # No unreviewed change to the capability contract.
 
+    def test_async_stop_waits_for_every_original_absence_check_or_fails(self):
+        inner = (ROOT/'tools/earthenterprise/lab-install.sh').read_text()
+        function = 'wait_stopped() {' + inner.split('wait_stopped() {', 1)[1].split('\n}\n', 1)[0] + '\n}\n'
+        control = 'calls=0\nnot_running() { calls=$((calls+1)); [[ $calls -ge 3 ]]; }\nsleep() { :; }\n'
+        result = subprocess.run(['bash', '-c', control+function+'wait_stopped && test "$calls" -eq 3'], capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        result = subprocess.run(['bash', '-c', 'not_running() { return 1; }\nsleep() { :; }\n'+function+'wait_stopped'], capture_output=True, timeout=5)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn(b'residual processes refused', result.stderr)
+        for text in ['check first-stopped wait_stopped', 'check final-stopped wait_stopped',
+                     'pgrep -x gehttpd || pgrep -x postgres', 'check first-readiness wait_ready first-readiness']:
+            self.assertIn(text, inner)
+        self.assertNotIn('kill -9', function)
+
+    def test_missing_pid_file_diagnostics_are_python27_compatible(self):
+        spec = importlib.util.spec_from_file_location('gee_runtime', ROOT/'tools/earthenterprise/runtime-diagnostics.py')
+        runtime = importlib.util.module_from_spec(spec); spec.loader.exec_module(runtime)
+        from unittest.mock import patch
+        with patch.object(runtime, 'bounded_read', side_effect=IOError('SYNTHETIC absent pidfile')):
+            result = runtime.snapshot('pre-cleanup')
+        self.assertEqual(len(result['processes']), 2)
+        self.assertTrue(all(row['processExists'] is False and 'diagnosticError' in row for row in result['processes']))
+        self.assertIn('except (IOError, OSError, ValueError)', (ROOT/'tools/earthenterprise/runtime-diagnostics.py').read_text())
+
     def test_runtime_probe_is_harmless_isolated_and_not_installation(self):
         probe = (ROOT / 'tools/earthenterprise/probe-runtime.sh').read_text()
         workflow = (ROOT / '.github/workflows/document-workshop-review.yml').read_text()

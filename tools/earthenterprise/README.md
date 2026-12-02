@@ -84,6 +84,31 @@ gh workflow run document-workshop-review.yml --ref arena/74f27a74-html5 \
   -f opengee_runtime_probe=true
 ```
 
+### Actual retry after the proc-permission fix
+
+[46946704958](https://github.com/shdwelf/Html5/actions/runs/46946704958), head
+`f1a2c7bac8fd3a79d27b123ce19be11af1c3ccef`, **failed**, but passed the
+first 11 ordered checks: both real installers, credential rotation, asset root,
+installed users, service starts, **first readiness/HTTP and live non-root
+manager RPC**, and the two stop commands. The recovered readiness snapshot
+identified both actual daemon executable paths with live PIDs; the proc-read
+fix therefore worked in the real Fusion run, not just the sleep control.
+
+The 12th check, `first-stopped`, refused a still-running Apache process
+immediately after the stop command. No restart or complete 19-check receipt
+was accepted. The pinned [`gehttpd_init`](https://github.com/google/earthenterprise/blob/893f6b470673e2bad4cacdd8eec5ad1f179b6249/earth_enterprise/src/server/gehttpd_init)
+invokes `apachectl stop` asynchronously and explicitly sleeps during its own
+restart path. The lab now waits at most 30 one-second attempts for **all of
+the same init-status and orphan-process absence checks** to pass at both stop
+points. It does not ignore zombies, kill residual daemons to manufacture a
+pass, skip restart/RPC, or change the first/second startup-readiness deadline.
+
+Failure diagnostics now catch Python 2.7 `IOError` for removed PID files (which
+is separate from `OSError` there), prioritize the actual ordered check results,
+and retain Docker inspect/exit/OOM evidence before removing the known container.
+These fixes and synthetic controls are not another successful installation;
+a new actual run must still pass before PR creation/merge.
+
 ## Existing CentOS 7 archival build candidate
 
 `Dockerfile` is the requested **CentOS 7 archival build runbook as executable build instructions**. It pins archived Google Earth Enterprise commit `893f6b470673e2bad4cacdd8eec5ad1f179b6249`, uses the upstream RHEL/CentOS dependency list, Python 2.7/SCons, build, unit-test and `stage_install` targets. It preserves TLS and RPM signature checks. It has **not been built here**; archived repositories, Git LFS, base-image identity and legacy compiler/library compatibility remain unverified. An immutable base-image digest and package snapshot would be needed for a reproducible binary build. This is not a hardened deployment or a maintained CentOS release.

@@ -47,7 +47,7 @@ def snapshot(phase):
             stdout, stderr = helper.communicate()
             row['sameUidReadlinkExit'] = helper.returncode
             row['sameUidExecutable'] = stdout.decode('utf-8', 'replace').strip()[:512]
-        except (OSError, ValueError) as error:
+        except (IOError, OSError, ValueError) as error:
             row['diagnosticError'] = type(error).__name__ + ': ' + str(error)[:200]
         rows.append(row)
     return {'schema': 'opengee-runtime-processes/1', 'phase': phase, 'processes': rows,

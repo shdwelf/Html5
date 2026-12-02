@@ -25,6 +25,9 @@ finish() {
   set +e
   if [[ -f $build_log ]]; then tail -c 8388608 "$build_log" > "$evidence/build-tail.log"; fi
   if [[ $container_created == 1 ]]; then
+    # Preserve exit/OOM/isolation identity on failure as well as on success,
+    # before the one known disposable container is removed.
+    docker inspect "$container" > "$evidence/container-inspect.json"
     docker logs "$container" > "$evidence/container.log" 2>&1
     docker cp "$container:/lab-evidence/." "$evidence/"
     docker rm --force "$container" > "$evidence/container-removal.log" 2>&1

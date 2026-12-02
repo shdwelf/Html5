@@ -6,9 +6,9 @@ import sys
 # GitHub retains at most ten notice annotations from one step. Prefer actual
 # runtime failures/status over a long, already-successful compiler/test tail.
 NAMES = (
-    'host-exit-code.txt', 'exit-code.txt', 'runtime-pre-cleanup.json',
+    'host-exit-code.txt', 'exit-code.txt', 'checks.tsv', 'runtime-pre-cleanup.json',
     'gesystemmanager.log.tail.txt', 'geresourceprovider.log.tail.txt',
-    'receipt.json', 'installation.log', 'container.log', 'build-tail.log',
+    'receipt.json', 'error_log.tail.txt', 'installation.log', 'container.log', 'build-tail.log',
     'unit-runner.log',
 )
 MAX_ANNOTATIONS = 10
