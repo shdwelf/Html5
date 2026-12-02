@@ -4,8 +4,12 @@
 
 The selected next step is a **real Fusion and Server installation in a temporary,
 network-isolated container**, not a persistent server or a bootable guest. The
-installation workflow has been added but **has not yet completed successfully**.
-No new installation PR is opened until that run passes.
+installation **succeeded** in actual run
+[46960779603](https://github.com/shdwelf/Html5/actions/runs/46960779603), head
+`dfa4bf07eeb3199321c31191df0d06def0973394`. The full verified
+`opengee-disposable-install/1` receipt was recovered and inspected before PR
+creation. The required order remains **install → verified evidence → PR → merge**;
+merge also requires the relevant review checks.
 
 - `lab.Dockerfile` pins the official Ubuntu 16.04 image by digest and the same
   upstream source commit as the archival CentOS recipe. It fetches reachable
@@ -48,7 +52,44 @@ or deliver an encrypted QCOW2. Those acceptance boundaries remain separate.
 The old retained-source inventory's `installed: false` remains the persistent
 local/guest boundary, not a claim about a successful disposable CI run.
 
-## Runtime failure diagnosis (not installation acceptance)
+## Actual successful installation receipt
+
+Original installation job **143748245941** and its parent workflow both
+succeeded. The receipt identifies **Fusion / Server 5.3.9**, pinned upstream
+`893f6b470673e2bad4cacdd8eec5ad1f179b6249`, the built/tested Docker image and
+all seven installed native ELF hashes. All **19 ordered checks** passed,
+including real HTTP readback, both live non-root manager RPCs, both service
+readiness identity snapshots, stop/restart and final absence of all daemons.
+The Fusion daemon PIDs changed from **16050 / 16053** on the first startup to
+**16902 / 16905** after restart, with the exact expected executable identities.
+
+The **unmodified upstream native runner** passed **725 reported cases / 88
+suites / 0 failures**. Its original disabled executable
+`parse-raster-project-xml-no-content_unittest` remains disclosed, as do **184
+warning lines labelled “errors” by upstream XML**; those are not invented as
+zero warnings or silently removed. Docker inspect confirms `network=none`,
+private PID namespace, no host mounts, no ports and no privileged mode, with
+only the two approved additional capabilities.
+
+Actual initialized-tree measurements (bytes, **not built/published globe or
+imported-source sizes**):
+
+| Initialized path | Logical bytes | Allocated bytes |
+|---|---:|---:|
+| `/opt/google` | 578,308,409 | 597,102,592 |
+| `/var/opt/google` | 967,071,386 | 967,233,536 |
+| `/gevol/assets` | 22,191 | 36,864 |
+| `/gevol/published_dbs` | 12,305 | 16,384 |
+
+Evidence artifact **15652141231**, 321,212 bytes, SHA-256
+`0d5063a869ced48af70ea4cd0e4dd5b5fa8f808d593198f8251256e5ccd1049b`.
+The original workflow success and complete host-verification JSON were checked,
+not inferred from a watcher exit, a diagnostic job or installer messages alone.
+The receipt explicitly keeps persistent server, GUI, VM boot, encrypted guest,
+USGS import and database build/publish acceptance **false / 0 / unknown**, as
+appropriate. This temporary lab is not available as a running public server.
+
+## Historical runtime failure diagnosis (not substitute acceptance)
 
 Actual retry [46935281171](https://github.com/shdwelf/Html5/actions/runs/46935281171)
 failed the first readiness deadline after native compilation/tests and the
@@ -70,8 +111,8 @@ installed Fusion, mounted the host, exposed ports or had external networking.
 This supports a concrete status-detection failure mechanism; it is not proof
 that the old Fusion daemons stayed alive or that the next install will pass.
 
-The next actual install retains **all 19 status/RPC/HTTP/stop/restart gates**
-and adds bounded known-daemon PID/proc identity snapshots at both readiness
+Subsequent actual installs retained **all 19 status/RPC/HTTP/stop/restart gates**
+and added bounded known-daemon PID/proc identity snapshots at both readiness
 points and before failure cleanup. The verifier requires both successful
 readiness snapshots and the exact reviewed capability/isolation contract.
 No environment, process memory, credentials or arbitrary configuration is
@@ -134,9 +175,11 @@ successful installation run still required before PR creation/merge.
 
 [46960399196](https://github.com/shdwelf/Html5/actions/runs/46960399196) successfully
 revalidated the prior evidence with this exact-name normalization, without
-writing a receipt or changing that failed run. Fresh **actual** installation
-[46960779603](https://github.com/shdwelf/Html5/actions/runs/46960779603), head
-`dfa4bf07eeb3199321c31191df0d06def0973394`, is running; it is not yet accepted.
+writing a receipt or changing that failed run. The subsequent fresh **actual**
+installation [46960779603](https://github.com/shdwelf/Html5/actions/runs/46960779603),
+head `dfa4bf07eeb3199321c31191df0d06def0973394`, **succeeded with its own
+verified receipt**, as documented above. The earlier failed workflow is not
+retroactively relabelled successful.
 
 ## Existing CentOS 7 archival build candidate
 

@@ -9,7 +9,10 @@ The actual Open GEE/Fusion disposable installation is tracked separately in
 [`tools/earthenterprise/README.md`](../tools/earthenterprise/README.md). The
 required **install → verified evidence → PR → merge** order is unchanged.
 A successful SDR/Ghidra job, read-only diagnostic or VM-source search does not
-satisfy that installation gate.
+satisfy that installation gate. Fresh actual
+[46960779603](https://github.com/shdwelf/Html5/actions/runs/46960779603) has now
+passed the full disposable Fusion/Server installation and restart receipt;
+that does **not** change any of the unacquired/unbooted VM boundaries below.
 
 ## 1. Antsle / edgeLinux / antMan: distinguish generations
 
