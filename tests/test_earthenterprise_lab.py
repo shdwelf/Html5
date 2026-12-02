@@ -190,6 +190,7 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.assertIn('FROM ' + lab.BASE, docker)
         self.assertIn('git fetch --tags origin ' + lab.SOURCE, docker)
         self.assertIn('git lfs fsck', docker)
+        self.assertIn('lsb-release', docker)
         self.assertIn('USER gee-test\n', docker)
         self.assertIn('timeout 1800 ./RunAllTests.pl', docker)
         self.assertLess(docker.index('USER gee-test\n'), docker.index('timeout 1800 ./RunAllTests.pl'))

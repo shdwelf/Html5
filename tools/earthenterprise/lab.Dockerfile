@@ -22,7 +22,7 @@ RUN apt-get update \
  libstdc++6 libtool libtiff-dev libgtk2.0-dev libglib2.0-dev libx11-dev \
  libxcursor-dev libxerces-c-dev libxft-dev libxinerama-dev libxml2-dev \
  libxml2-utils libxmu-dev libxrandr-dev libyaml-cpp-dev libpcre3 libpcre3-dev \
- libqt4-dev qt4-default libqt4-opengl-dev openssl procps python-dev python-git \
+ libqt4-dev qt4-default libqt4-opengl-dev lsb-release openssl procps python-dev python-git \
  python-imaging python-setuptools python-psycopg2 python-lxml python-tornado \
  python2.7 python2.7-dev rsync scons shunit2 sudo swig x11-xserver-utils \
  xorg-dev zlib1g-dev \
