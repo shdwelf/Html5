@@ -53,11 +53,19 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Exact build, complex DSP, authenticated vault and receive-only relay controls
+        shell: bash
         run: |
-          npm run check:sdr
-          node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-offline-volumes.test.mjs
-          node --test tests/armstrong-madison.test.mjs tests/backlog-apps.test.mjs tests/sgv-atlas.test.mjs
-          python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
+          set -euo pipefail
+          mkdir -p .cache/sdr-workbench/browser
+          {
+            npm run check:sdr
+            # These catalog regressions verify complete existing desktop archives.
+            # Recreate their ignored, locked dependencies exactly as the desktop CI does.
+            node scripts/build-backlog-apps.mjs --prepare-companions
+            node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-offline-volumes.test.mjs
+            node --test tests/armstrong-madison.test.mjs tests/backlog-apps.test.mjs tests/sgv-atlas.test.mjs
+            python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
+          } 2>&1 | tee .cache/sdr-workbench/browser/controls.log
       - name: Actual Chromium DSP, offline import, capture downloads and synthetic Kiwi protocol roundtrip
         run: |
           set -euo pipefail
@@ -73,6 +81,7 @@ jobs:
           path: |
             .cache/sdr-workbench/browser/receipt.json
             .cache/sdr-workbench/browser/chromium.tap
+            .cache/sdr-workbench/browser/controls.log
             .cache/sdr-workbench/browser/run-*/receiver-desktop.png
             .cache/sdr-workbench/browser/run-*/receiver-mobile.png
             .cache/sdr-workbench/browser/run-*/failure-*.png

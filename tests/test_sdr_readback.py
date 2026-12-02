@@ -5,6 +5,8 @@ import importlib.util
 import io
 import json
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -96,6 +98,21 @@ class ReadbackControls(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             reader.notices([('control', '100%\r\n::error::not a command')])
         self.assertIn('100%25%0D%0A::error::not a command', out.getvalue())
+
+    def test_prebrowser_controls_are_prepared_logged_and_never_claim_browser_acceptance(self):
+        workflow = (ROOT/'.github/workflows/sdr-workbench-review.yml').read_text()
+        self.assertLess(workflow.index('node scripts/build-backlog-apps.mjs --prepare-companions'),
+                        workflow.index('node --test tests/armstrong-madison.test.mjs'))
+        self.assertIn('tee .cache/sdr-workbench/browser/controls.log', workflow)
+        self.assertIn('            .cache/sdr-workbench/browser/controls.log', workflow)
+        (self.root/'controls.log').write_text('X'*20000+'\nnot ok SYNTHETIC pre-browser failure\n::error::not a command\n')
+        result = subprocess.run([sys.executable, str(ROOT/'tools/sdr/emit-browser-diagnostics.py'), str(self.root)],
+                                capture_output=True, text=True, check=True, timeout=5)
+        self.assertIn('No current browser receipt; tests did not establish acceptance.', result.stdout)
+        self.assertIn('SYNTHETIC pre-browser failure%0A::error::not a command', result.stdout)
+        self.assertNotIn('allSixScenariosPassed', result.stdout)
+        self.assertLess(len(result.stdout), 12000)
+        self.assertEqual(len(result.stdout.splitlines()), 5)
 
     def test_fresh_downloads_and_failed_reports_are_retained_by_ci(self):
         browser = (ROOT/'tests/sdr-workbench-browser.mjs').read_text()

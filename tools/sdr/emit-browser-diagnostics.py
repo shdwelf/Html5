@@ -15,4 +15,8 @@ else:
     sections.append(('browser outcome', 'No current browser receipt; tests did not establish acceptance.'))
 if (root/'chromium.tap').is_file():
     sections.append(('browser TAP tail', tail(root/'chromium.tap', 9000)))
+if (root/'controls.log').is_file():
+    # Fresh-checkout/build failures precede Chromium and must not disappear.
+    # This is diagnostic text, not a replacement for a passing browser receipt.
+    sections.append(('pre-browser controls tail', tail(root/'controls.log', 9000)))
 notices(sections)
