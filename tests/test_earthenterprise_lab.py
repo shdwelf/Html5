@@ -118,6 +118,30 @@ class EarthEnterpriseLabTests(unittest.TestCase):
             self.update_container(change)
             self.rejects()
 
+    def test_docker_capability_spelling_is_normalized_but_exact_permissions_stay_required(self):
+        equivalent = [
+            ['DAC_READ_SEARCH', 'SYS_PTRACE'], ['CAP_DAC_READ_SEARCH', 'CAP_SYS_PTRACE'],
+            ['CAP_SYS_PTRACE', 'DAC_READ_SEARCH'],
+        ]
+        for capabilities in equivalent:
+            fixture(self.folder)
+            self.update_container(lambda c: c['HostConfig'].update(CapAdd=capabilities))
+            result = lab.validate(self.folder)
+            self.assertEqual(result['isolation']['addedCapabilities'], ['DAC_READ_SEARCH', 'SYS_PTRACE'])
+            self.assertEqual(result['isolation']['dockerReportedAddedCapabilities'], capabilities)
+            self.assertEqual(result['isolation']['networkMode'], 'none')
+            self.assertIs(result['isolation']['privileged'], False)
+            self.assertIs(result['isolation']['hostMountsPresent'], False)
+            self.assertIs(result['isolation']['publishedPortsPresent'], False)
+        unsafe = [None, 'CAP_SYS_PTRACE', [], ['SYS_PTRACE'], [True, 'CAP_SYS_PTRACE'],
+                  ['CAP_DAC_READ_SEARCH', 'CAP_SYS_PTRACE', 'CAP_SYS_ADMIN'],
+                  ['CAP_SYS_PTRACE', 'CAP_SYS_PTRACE'], ['CAP_CAP_DAC_READ_SEARCH', 'CAP_SYS_PTRACE'],
+                  ['cap_dac_read_search', 'cap_sys_ptrace']]
+        for capabilities in unsafe:
+            fixture(self.folder)
+            self.update_container(lambda c: c['HostConfig'].update(CapAdd=capabilities))
+            self.rejects()
+
     def test_failed_running_oom_wrong_image_and_wrong_source_refused(self):
         changes = [
             lambda c: c['State'].update(ExitCode=1),

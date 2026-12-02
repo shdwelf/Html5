@@ -61,7 +61,14 @@ def validate(folder):
     require(host.get('ExtraHosts') == ['opengee-lab:127.0.0.1'], 'Only the fixed loopback hostname is allowed')
     require(not host['Privileged'], 'Privileged installation container refused')
     require(host.get('PidMode', '') == '', 'Host/shared PID namespace refused')
-    require(host.get('CapAdd') == ['DAC_READ_SEARCH', 'SYS_PTRACE'], 'Unexpected added capabilities')
+    # Docker Engine reports these same capabilities either with or without the
+    # canonical CAP_ prefix. Normalize that spelling only, never a superset,
+    # duplicate, missing capability or an arbitrary alias/case transformation.
+    reported_capabilities = host.get('CapAdd')
+    require(type(reported_capabilities) is list and len(reported_capabilities) == 2
+            and all(type(cap) is str for cap in reported_capabilities), 'Unexpected added capabilities')
+    capabilities = sorted(cap.removeprefix('CAP_') for cap in reported_capabilities)
+    require(capabilities == ['DAC_READ_SEARCH', 'SYS_PTRACE'], 'Unexpected added capabilities')
     require(not host.get('Binds') and not instance.get('Mounts'), 'Host mounts refused')
     require(not host.get('PortBindings') and not instance['NetworkSettings'].get('Ports'), 'Published ports refused')
     require(instance['Config']['Hostname'] == 'opengee-lab', 'Unexpected container hostname')
@@ -118,6 +125,13 @@ def validate(folder):
         'scope': 'Temporary isolated CI container installation and service restart; not a persistent deployment or VM boot.',
         'upstreamCommit': SOURCE, 'baseImage': BASE, 'builtImageId': image_id,
         'installedVersion': versions[0], 'checks': checks,
+        'isolation': {
+            'networkMode': host['NetworkMode'], 'addedCapabilities': capabilities,
+            'dockerReportedAddedCapabilities': reported_capabilities,
+            'privileged': host['Privileged'], 'hostMountsPresent': bool(host.get('Binds') or instance.get('Mounts')),
+            'publishedPortsPresent': bool(host.get('PortBindings') or instance['NetworkSettings'].get('Ports')),
+            'pidMode': host.get('PidMode', ''),
+        },
         'nativeTests': {
             'runnerExitCode': 0, 'suites': len(suites), 'reportedCases': cases,
             'failuresReported': 0,
