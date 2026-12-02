@@ -254,7 +254,10 @@ test('the reviewed app is discoverable in public/network catalogs without relaxi
   assert.equal(catalog.length, 106);
   const app = catalog.find((item) => item.slug === 'armstrong-madison');
   assert.ok(app); assert.equal(app.hasRemoteResources, false);
-  assert.equal(buildCatalog('network').length, 109);
+  const network = buildCatalog('network');
+  assert.equal(network.length, 110);
+  assert.ok(network.some((item) => item.slug === 'sdr-workbench'));
+  assert.ok(!catalog.some((item) => item.slug === 'sdr-workbench'), 'SDR stays out of the approved offline/public profile');
   assert.ok(catalog.some((item) => item.slug === 'haiku-workbench'));
   assert.ok(!catalog.some((item) => ['zen-wallet', 'bip39-haiku', 'haikuie'].includes(item.slug)), 'compatibility brands are not unique app restorations');
   assert.deepEqual(buildCatalog('private').map((item) => item.slug).sort(), ['helios-observatory', 'prime-viewer']);
