@@ -86,9 +86,28 @@ cannot substitute. Archive SHA-256 is an integrity pin obtained from the same
 upstream release channel, **not an independent GPG-signature or reproducible-build
 audit**. The asset's signature/sidecar being listed is not signature verification.
 
-The sandbox cannot access the redirected release-asset download host and has
-no local Java executable. Synthetic installer/verifier tests do not change
-that. Actual installation and the subsequent Ghidra run must pass in the
-explicit disposable CI lab before their new pin is recorded as accepted.
-See [SDR source review](sdr-workbench-source-review.md) for actual run IDs and
-[Open GEE lab](../tools/earthenterprise/README.md) for its independent install gate.
+## Actual acceptance of the selected pin
+
+[CI 46947359281](https://github.com/shdwelf/Html5/actions/runs/46947359281),
+head `6527acf4cbe2ee1cfae53a140f642a82b69d0c14`, **succeeded**. Native job
+**143699262364** passed the exact archive checksum/extraction, original
+compiler/JAR/runtime control and subsequent real Ghidra import/decompilation/
+independent verification. Its recovered receipt explicitly records
+Temurin `21.0.13+9`, the SHA-256 above and
+`compilerJarRuntimeRoundtrip: true`; actual `java -version` reports a 64-bit
+Temurin `21.0.13+9-LTS` VM. The browser job in that run also passed.
+
+Diagnostic-only [46947919236](https://github.com/shdwelf/Html5/actions/runs/46947919236)
+read the original artifact back and exposed its bounded receipt, version and
+reset-decompiler excerpt. It did not perform another installation/analysis.
+Native artifact **15643356146** is 74,508 bytes, digest
+`sha256:eacdf830e9366d302471883ff72de379d7a6a7a2f10551d34ed035a81a76547d`;
+that is the report-artifact digest, **not** the JDK archive hash.
+
+The sandbox still cannot access the redirected release-asset download host
+and has no local Java executable; the actual acceptance above is remote CI,
+not a claimed local install. It does not validate Zulu or resolve OpenSDK,
+and does not establish Fusion startup, firmware execution or a working VM.
+See [SDR source review](sdr-workbench-source-review.md),
+[continued VM-source backlog](virtualization-backlog-source-review.md) and
+[Open GEE lab](../tools/earthenterprise/README.md) for their independent gates.

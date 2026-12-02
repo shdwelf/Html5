@@ -15,7 +15,7 @@
 3. Tool lists and OS/version descriptions remain historical source claims until compared with a specific acquired image.
 4. Ghidra analyzes individual program binaries, not a whole VM appliance; browser or native analysis requires actual per-file evidence. No Buscador program has been analyzed here.
 
-Obtain a maintained publisher channel or independently trusted signature/checksum before trusting or booting an image. A new locally computed SHA-256 is useful for chain of custody but cannot, by itself, authenticate the publisher. Use an isolated disposable analysis environment; read-only mounts still exercise filesystem parsers. See [the continued SDR/VM source review](./docs/sdr-workbench-source-review.md) for the explicit remaining backlog.
+Obtain a maintained publisher channel or independently trusted signature/checksum before trusting or booting an image. A new locally computed SHA-256 is useful for chain of custody but cannot, by itself, authenticate the publisher. Use an isolated disposable analysis environment; read-only mounts still exercise filesystem parsers. See [the continued SDR/VM source review](./docs/sdr-workbench-source-review.md) for the explicit remaining backlog. The [current VM-source follow-up](./docs/virtualization-backlog-source-review.md) identifies **Trace Labs' Debian 13 minimal GitHub appliances separately from its full images and old Kali recipe**; none has been acquired or booted here.
 
 ---
 

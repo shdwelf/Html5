@@ -106,8 +106,37 @@ pass, skip restart/RPC, or change the first/second startup-readiness deadline.
 Failure diagnostics now catch Python 2.7 `IOError` for removed PID files (which
 is separate from `OSError` there), prioritize the actual ordered check results,
 and retain Docker inspect/exit/OOM evidence before removing the known container.
-These fixes and synthetic controls are not another successful installation;
-a new actual run must still pass before PR creation/merge.
+These fixes and synthetic controls are not another successful installation.
+Actual retry [46953548910](https://github.com/shdwelf/Html5/actions/runs/46953548910),
+head `74c731c1f347671c072273ec2255315a89b1fc52`, passed **all 19 actual
+installation/service checks** and the container exited 0. Both readiness and
+non-root manager RPC cycles, stop/restart and final process absence passed;
+the asynchronous-stop fix therefore succeeded without bypassing a gate.
+However, **the host verifier failed and the original workflow remains failed**.
+
+Read-only [46959597129](https://github.com/shdwelf/Html5/actions/runs/46959597129)
+recovered the exact first rejection: `Unexpected added capabilities`. Actual
+Docker inspect reported `CAP_DAC_READ_SEARCH` and `CAP_SYS_PTRACE`, with no
+external network, host PID namespace, mounts, ports or privileged mode. These
+are the same approved Linux capabilities with Docker's canonical `CAP_` prefix.
+The verifier now normalizes that prefix exactly once and sorts the two names;
+**extras, duplicates, missing permissions, lower-case and repeated-prefix
+aliases still fail**. No Docker runtime flag or service check was relaxed.
+Both normalized and actual Docker-reported spellings are recorded in receipts.
+Twenty synthetic controls cover this distinction and all original gates.
+
+`run-lab.sh` now retains `verification.log` even if the host verifier fails.
+The explicit prior-diagnostics `--recheck` explains the first rejection using
+known evidence files and bounded isolation fields only. It never writes a
+receipt, changes an original job conclusion, dumps Docker environment values,
+or runs another installer. A successful diagnostic is **not** the fresh
+successful installation run still required before PR creation/merge.
+
+[46960399196](https://github.com/shdwelf/Html5/actions/runs/46960399196) successfully
+revalidated the prior evidence with this exact-name normalization, without
+writing a receipt or changing that failed run. Fresh **actual** installation
+[46960779603](https://github.com/shdwelf/Html5/actions/runs/46960779603), head
+`dfa4bf07eeb3199321c31191df0d06def0973394`, is running; it is not yet accepted.
 
 ## Existing CentOS 7 archival build candidate
 
