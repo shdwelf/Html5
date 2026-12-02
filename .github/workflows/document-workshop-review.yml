@@ -39,6 +39,10 @@ on:
       - 'tools/pack_xdc.sh'
   workflow_dispatch:
     inputs:
+      sdr_previous_run:
+        description: 'Read bounded native SDR receipt and known browser-job failure from a prior run; do not start any lab'
+        type: string
+        default: ''
       sdr_workbench_lab:
         description: 'Run receive-only SDR browser/relay checks and official HackRF static Ghidra analysis (no VM/RF execution)'
         type: boolean
@@ -65,7 +69,7 @@ permissions:
 
 jobs:
   offline-review:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -98,7 +102,7 @@ jobs:
           # ORIGINAL synthetic COM only; never acquire or upload the private game.
           node tests/ramrod-player-browser.mjs
   booklet-imposition:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -316,9 +320,27 @@ jobs:
   # dispatch entrypoint. New workflow files cannot be dispatched by name until
   # present on the default branch; no premature merge is needed to run them.
   sdr-app-review:
-    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
     uses: ./.github/workflows/sdr-workbench-review.yml
 
   sdr-firmware-analysis:
-    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
     uses: ./.github/workflows/hackrf-static-analysis.yml
+
+  sdr-prior-diagnostics:
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_previous_run != '' && !inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/sdr
+      - name: Read only the known prior native receipt and synthetic-browser job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN: ${{ inputs.sdr_previous_run }}
+        run: python3 tools/sdr/readback.py "$PREVIOUS_RUN" --output .cache/sdr-prior-readback
