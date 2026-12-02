@@ -53,4 +53,4 @@ container_created=1
 timeout 1200 docker start --attach "$container" 2>&1 | tee "$evidence/installation.log"
 docker inspect "$container" > "$evidence/container-inspect.json"
 docker cp "$container:/lab-evidence/." "$evidence/"
-python3 tools/earthenterprise/verify-lab.py "$evidence"
+python3 tools/earthenterprise/verify-lab.py "$evidence" 2>&1 | tee "$evidence/verification.log"

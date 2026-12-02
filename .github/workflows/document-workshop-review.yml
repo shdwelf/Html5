@@ -323,7 +323,7 @@ jobs:
           gh run download "$PREVIOUS_RUN_ID" --repo "$GITHUB_REPOSITORY" \
             --name "opengee-disposable-install-evidence-$PREVIOUS_RUN_ID" \
             --dir .cache/earthenterprise/prior-evidence
-          python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/prior-evidence
+          python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/prior-evidence --recheck
 
   # Reuse branch-local reviewed workflows through this already-registered
   # dispatch entrypoint. New workflow files cannot be dispatched by name until

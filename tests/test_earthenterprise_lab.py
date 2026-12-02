@@ -228,6 +228,28 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.assertIn('%0A::error::not a command%0A100%25%0D%0A', text)
         self.assertLess(len(text), 14000)
 
+    def test_prior_evidence_recheck_explains_first_rejection_without_writing_receipt(self):
+        spec = importlib.util.spec_from_file_location('gee_readonly_diagnostics', ROOT/'tools/earthenterprise/emit-lab-diagnostics.py')
+        diagnostics = importlib.util.module_from_spec(spec); spec.loader.exec_module(diagnostics)
+        result = json.loads(diagnostics.recheck(self.folder))
+        self.assertTrue(result['diagnosticOnly'])
+        self.assertTrue(result['evidenceRevalidated'])
+        self.assertFalse((self.folder/'receipt.json').exists())
+        self.update_container(lambda c: c['HostConfig'].update(CapAdd=['SYS_ADMIN']))
+        self.update_container(lambda c: c['Config'].update(Env=['SYNTHETIC_NEVER_EMIT_ENV']))
+        result = diagnostics.recheck(self.folder)
+        self.assertNotIn('SYNTHETIC_NEVER_EMIT_ENV', result)
+        result = json.loads(result)
+        self.assertFalse(result['evidenceRevalidated'])
+        self.assertEqual(result['firstRejection'], 'Unexpected added capabilities')
+        self.assertFalse((self.folder/'receipt.json').exists())
+        self.update_container(lambda c: c['HostConfig'].update(CapAdd=['SYNTHETIC_OVERSIZED'*1000]*100))
+        self.assertLess(len(diagnostics.recheck(self.folder)), 4000)
+        driver = (ROOT/'tools/earthenterprise/run-lab.sh').read_text()
+        self.assertIn('2>&1 | tee "$evidence/verification.log"', driver)
+        workflow = (ROOT/'.github/workflows/document-workshop-review.yml').read_text()
+        self.assertIn('emit-lab-diagnostics.py .cache/earthenterprise/prior-evidence --recheck', workflow)
+
     def test_runtime_diagnostics_precede_build_noise_within_github_notice_limit(self):
         spec = importlib.util.spec_from_file_location('gee_diagnostics_budget', ROOT / 'tools/earthenterprise/emit-lab-diagnostics.py')
         diagnostics = importlib.util.module_from_spec(spec)
