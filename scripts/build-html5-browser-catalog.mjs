@@ -4,12 +4,14 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCatalog, NETWORK_APP_SOURCES } from "./build-html5-offline-launcher-assets.mjs";
+import { buildSdrWorkbench } from "./build-sdr-workbench.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export function browserCatalog(profile = "public") {
   const networkOnly = new Set(NETWORK_APP_SOURCES.map(app => app.slug));
   return { version: 1, profile, apps: buildCatalog(profile).map(({ slug, name, description }) => ({ slug, name, description, href: profile === "network" && networkOnly.has(slug) ? `../network-apps/${encodeURIComponent(slug)}/index.html` : `./${encodeURIComponent(slug)}/index.html` })) };
 }
 export function buildBrowserCatalog({ check = false } = {}) {
+  buildSdrWorkbench({ check });
   let publicCount = 0;
   for (const profile of ["public", "network"]) {
     const catalog = browserCatalog(profile), content = JSON.stringify(catalog, null, 2) + "\n";

@@ -1,0 +1,3 @@
+name = "Signal Lab · SDR Workbench"
+source_code_url = "https://github.com/shdwelf/Html5/tree/arena/74f27a74-html5/apps/sdr-workbench"
+description = "Receive-only synthetic/local I/Q replay, FFT/waterfall, CS8/SigMF exports and authenticated capture vaults. Optional authorized KiwiSDR requires an allowlisted same-origin backend. No USB or firmware emulation."

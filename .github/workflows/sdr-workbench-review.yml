@@ -1,0 +1,65 @@
+name: Signal Lab · SDR workbench review
+
+on:
+  push:
+    paths:
+      - '.github/workflows/sdr-workbench-review.yml'
+      - 'apps/sdr-workbench/**'
+      - 'public/network-apps/sdr-workbench/**'
+      - 'tools/sdr/server.mjs'
+      - 'tools/sdr/kiwi-protocol.mjs'
+      - 'scripts/build-sdr-workbench.mjs'
+      - 'tests/sdr-*.mjs'
+      - 'tests/fixtures-sdr.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  pull_request:
+    paths:
+      - '.github/workflows/sdr-workbench-review.yml'
+      - 'apps/sdr-workbench/**'
+      - 'public/network-apps/sdr-workbench/**'
+      - 'tools/sdr/**'
+      - 'scripts/build-sdr-workbench.mjs'
+      - 'tests/sdr-*.mjs'
+      - 'tests/fixtures-sdr.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signal-lab-review-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  app-and-relay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Exact build, complex DSP, authenticated vault and receive-only relay controls
+        run: |
+          npm run check:sdr
+          node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-offline-volumes.test.mjs
+          python3 -m unittest discover -s tests -p test_sdr_firmware.py -v
+      - name: Actual Chromium DSP, offline import, capture downloads and synthetic Kiwi protocol roundtrip
+        run: node tests/sdr-workbench-browser.mjs
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: signal-lab-synthetic-browser-evidence-${{ github.sha }}
+          path: |
+            .cache/sdr-workbench/browser/receipt.json
+            .cache/sdr-workbench/browser/receiver-desktop.png
+            .cache/sdr-workbench/browser/receiver-mobile.png
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7

@@ -68,9 +68,9 @@ test("private Android profile contains only its fixed two-app allowlist", () => 
   assert.match(PRIVATE_MANIFEST, /android\.permission\.MODIFY_AUDIO_SETTINGS[\s\S]*?tools:node="remove"/);
 });
 
-test("opt-in network profile adds RadarScope, News Globe and GodEye without changing offline inventories", () => {
+test("opt-in network profile adds RadarScope, News Globe, GodEye and Signal Lab without changing offline inventories", () => {
   const network = buildCatalog("network");
-  assert.equal(network.length, 109);
+  assert.equal(network.length, 110);
   assert.ok(network.some((app) => app.slug === "ads-b-radar-scope"));
   assert.match(RADAR_SCOPE, /feed: 'combined'/);
   assert.doesNotMatch(RADAR_SCOPE, /opensky-network\.org|OpenSky Network|feedOpenSky/);
@@ -79,9 +79,11 @@ test("opt-in network profile adds RadarScope, News Globe and GodEye without chan
   assert.ok(network.some((app) => app.slug === "news-globe"));
   assert.ok(network.some((app) => app.slug === "godseye"));
   assert.ok(!buildCatalog("public").some((app) => app.slug === "godseye"));
+  assert.ok(network.some((app) => app.slug === "sdr-workbench"));
+  assert.ok(!buildCatalog("public").some((app) => app.slug === "sdr-workbench"));
   const publicSlugs = buildCatalog("public").map((app) => app.slug);
   const networkPublicSlugs = network
-    .filter((app) => !["ads-b-radar-scope", "news-globe", "godseye"].includes(app.slug))
+    .filter((app) => !["ads-b-radar-scope", "news-globe", "godseye", "sdr-workbench"].includes(app.slug))
     .map((app) => app.slug);
   assert.equal(publicSlugs.length, 106);
   assert.deepEqual(networkPublicSlugs, publicSlugs, "network profile retains every approved public app, including existing coin apps");

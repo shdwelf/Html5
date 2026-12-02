@@ -27,6 +27,7 @@ try {
     ["tests/openpgp-workbench-browser.mjs"],
     ["tests/openpgp-message-browser.mjs"],
     ["tests/torrent-atlas-browser.mjs"],
+    ["tests/sdr-workbench-browser.mjs"],
     ["tests/armstrong-madison-browser.mjs"],
     ["tests/wax-wallet-book-browser.mjs"],
     ["tests/dalton-terrain-browser.mjs"],
