@@ -36,10 +36,10 @@ remain unchanged.
 |---|---:|---|---|
 | `public` / offline Volume 1 | 38 tools/reference | `org.arena.html5launcher` (existing ID) | None |
 | `volume2` / offline Volume 2 | 68 maps/geography | `org.arena.html5launcher.volume2` | None; no microphone/audio permissions |
-| `network` | 109 (full 106 + 3 network-only) | Existing network ID, unchanged | Explicit separate profile |
+| `network` | 110 (full 106 + 4 network-only) | Existing network ID, unchanged | Explicit separate profile |
 | `private` | Helios + Prime only | Existing private ID, unchanged | None |
 
-`config/html5-offline-volumes.json` partitions **exactly the canonical 106 once**, with stable hosts derived from the full inventory rather than volume position. These are independently installed APKs, never byte chunks. Their app data/storage are independent even when asset origins match. **No automatic data migration** occurs; export/import explicitly. The browser collection remains 106; network 109 and private 2 are not reduced. The existing microphone-origin allowlist is unchanged; Volume 2 has no microphone feature.
+`config/html5-offline-volumes.json` partitions **exactly the canonical 106 once**, with stable hosts derived from the full inventory rather than volume position. These are independently installed APKs, never byte chunks. Their app data/storage are independent even when asset origins match. **No automatic data migration** occurs; export/import explicitly. The browser collection remains 106; network 110 and private 2 are not reduced. The existing microphone-origin allowlist is unchanged; Volume 2 has no microphone feature.
 
 **Every compiled APK must be ≤100,000,000 bytes**, including network/private. Source/DEFLATE estimates and synthetic ZIP tests are not compiled-APK acceptance. `scripts/verify-html5-volume-apks.py` requires both compiled volumes and exact canonical source bytes/disjoint catalog identities; `scripts/test-html5-volume-coinstall.sh` adds real co-install acceptance. All-four permission/privacy/content/size gates and the original 21-case/five-zero-exit native checks remain release requirements. Current-head compilation/co-install acceptance must come from actual CI, not this README.
 
@@ -107,9 +107,16 @@ The network APK stores **byte-identical large top-level PNG icons once**, with a
   No Keybase login, proof-chain verification, secret upload or new permission
   is added. Service availability/CORS and physical-device lookup are not
   established by synthetic browser tests.
-- The `network` flavor stages the same public catalog plus three extra entrypoints:
-  RadarScope (`apps/ads-b-radar-scope`), News Globe (`apps/news-globe.html`), and
-  GodEye (`public/network-apps/godseye`). GodEye starts disconnected, uses only
+- The `network` flavor stages the same public catalog plus four extra entrypoints:
+  RadarScope (`apps/ads-b-radar-scope`), News Globe (`apps/news-globe.html`),
+  GodEye (`public/network-apps/godseye`) and Signal Lab
+  (`public/network-apps/sdr-workbench`). Signal Lab starts with an original
+  synthetic receiver scene; local I/Q replay, FFT/waterfall and capture exports
+  work without an RF device. Authorized KiwiSDR input requires a separately
+  configured same-origin relay: an APK does not start the Node backend. It is
+  not HackRF USB/ABI emulation, a firmware VM or an RF transmitter. See the
+  [SDR usage and boundaries](../../tools/sdr/README.md). It does not widen the
+  microphone or private-profile allowlists. GodEye starts disconnected, uses only
   opt-in real-provider adapters (no simulated contacts), and has separate
   imagery permission. Its recommended same-origin relay requires a separately
   running backend; an APK/static asset origin does not provide Node routes.
@@ -184,7 +191,7 @@ no audio permissions. This Android allowlist is separate from the four-app
 private browser bundle. Both profiles omit network permission.
 
 The **network Android** profile keeps the same 106 public apps and adds
-RadarScope, News Globe and God’s Eye View (109 catalog entries total), with a distinct
+RadarScope, News Globe, God’s Eye View and Signal Lab (110 catalog entries total), with a distinct
 application ID and the only `INTERNET` permission. Build/install this APK only
 when the user wants live network access; its network warning must be accepted
 at startup. Public and private flavor behavior remains offline. All APKs are

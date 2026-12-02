@@ -148,6 +148,26 @@ failure. The full-suite result above is specifically at `637ef890`, before
 this additional one-route client fix; the PR's final current-head checks are
 a separate acceptance gate, not inferred from that earlier pass.
 
+### Android integration: keep the device inventory assertion exact
+
+Actual [46969537891](https://github.com/shdwelf/Html5/actions/runs/46969537891),
+head `f6bc4d42`, compiled all four APKs and passed their original permissions,
+exact source inventory, icon-byte, size and SHA-256 gates. The network APK was
+**96,552,508 bytes**, within the unchanged **100,000,000-byte** cap. Its original
+emulator job nevertheless **failed**: `NetworkIconSmokeTest` expected **109**
+entries, while the actual catalog correctly had **110**. The later five native
+phases therefore had no executed results and are not described as passing.
+
+The correction keeps a mandatory **110-entry** assertion and strengthens that
+same test with the exact `app-sdr-workbench.invalid` origin and actual packaged
+Signal Lab HTML/MIME readback. A fast source contract binds the Android test's
+expectation to the exact staged catalog; it is **not** substituted for real
+compilation/emulator execution. Public/private/microphone allowlists, the five
+mandatory native phases and the no-failure/no-skip criteria remain unchanged.
+The launcher's current documentation now also identifies all four network-only
+apps; historical 109-app receipts stay historical. A fresh current-head Android
+review is still required before merge.
+
 ## Archive.org and SearXNG: discovery was filtered, not counted as payload proof
 
 - [Archive title query](https://archive.org/advancedsearch.php?q=%28title%3A%22HackRF%22+OR+title%3A%22KiwiSDR%22%29&fl%5B%5D=identifier&fl%5B%5D=title&rows=12&page=1&output=json): 95 matching item records at query time; **not 95 usable SDR endpoints or verified IQ captures**. Only the first page was initially inspected.
