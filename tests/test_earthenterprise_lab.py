@@ -222,6 +222,23 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.assertIn('%0A::error::not a command%0A100%25%0D%0A', text)
         self.assertLess(len(text), 14000)
 
+    def test_runtime_diagnostics_precede_build_noise_within_github_notice_limit(self):
+        spec = importlib.util.spec_from_file_location('gee_diagnostics_budget', ROOT / 'tools/earthenterprise/emit-lab-diagnostics.py')
+        diagnostics = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(diagnostics)
+        (self.folder / 'gesystemmanager.log.tail.txt').write_text('MANAGER_CONTROL_FAILURE\n' + 'M' * 5000)
+        (self.folder / 'geresourceprovider.log.tail.txt').write_text('PROVIDER_CONTROL_FAILURE\n' + 'P' * 5000)
+        for name in ['container.log', 'installation.log', 'build-tail.log']:
+            (self.folder / name).write_text('B' * 20000)
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            diagnostics.emit(self.folder)
+        text = output.getvalue()
+        self.assertLessEqual(text.count('::notice title='), 10)
+        self.assertIn('MANAGER_CONTROL_FAILURE', text)
+        self.assertIn('PROVIDER_CONTROL_FAILURE', text)
+        self.assertLess(text.index('MANAGER_CONTROL_FAILURE'), text.index('installation.log'))
+
     def test_legacy_lab_is_explicit_manual_scoped_and_evidence_only(self):
         workflow = (ROOT / '.github/workflows/document-workshop-review.yml').read_text()
         job = workflow.split('  opengee-install-lab:\n', 1)[1].split('  opengee-prior-diagnostics:', 1)[0]

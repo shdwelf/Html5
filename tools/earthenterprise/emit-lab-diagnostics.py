@@ -3,10 +3,16 @@
 from pathlib import Path
 import sys
 
+# GitHub retains at most ten notice annotations from one step. Prefer actual
+# runtime failures/status over a long, already-successful compiler/test tail.
 NAMES = (
-    'build-tail.log', 'installation.log', 'container.log', 'host-exit-code.txt',
-    'exit-code.txt', 'receipt.json', 'unit-runner.log',
+    'host-exit-code.txt', 'exit-code.txt',
+    'gesystemmanager.log.tail.txt', 'geresourceprovider.log.tail.txt',
+    'receipt.json', 'installation.log', 'container.log', 'build-tail.log',
+    'unit-runner.log',
 )
+MAX_ANNOTATIONS = 10
+
 
 
 def escape(text):
@@ -15,6 +21,7 @@ def escape(text):
 
 def emit(folder):
     folder = Path(folder)
+    emitted = 0
     # No glob of configuration/credential files; never publish .htpasswd,
     # environment dumps, container filesystem archives, or arbitrary artifacts.
     for name in NAMES:
@@ -28,6 +35,9 @@ def emit(folder):
         # Emit ordered smaller chunks so the final error/receipt is preserved.
         chunks = [text[i:i + 3000] for i in range(0, len(text), 3000)] or ['']
         for index, chunk in enumerate(chunks, 1):
+            if emitted >= MAX_ANNOTATIONS:
+                return
+            emitted += 1
             title = 'Open GEE lab ' + name + ' part ' + str(index) + '/' + str(len(chunks))
             print('::notice title=' + title + '::' + escape(chunk), flush=True)
 
