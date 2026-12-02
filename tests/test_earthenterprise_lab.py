@@ -1,6 +1,8 @@
 """Synthetic evidence controls only; these do not claim a real GEE installation."""
 import copy
 import importlib.util
+import contextlib
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -203,9 +205,23 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.assertIn('!lab-install.sh', ignore)
         self.assertNotIn('!**', ignore)
 
+    def test_diagnostic_output_is_whitelisted_bounded_and_command_escaped(self):
+        spec = importlib.util.spec_from_file_location('gee_diagnostics', ROOT / 'tools/earthenterprise/emit-lab-diagnostics.py')
+        diagnostics = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(diagnostics)
+        (self.folder / 'build-tail.log').write_text('X' * 20000 + '\n::error::not a command\n100%\r\n')
+        (self.folder / '.htpasswd').write_text('NEVER_EMIT_THIS')
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            diagnostics.emit(self.folder)
+        text = output.getvalue()
+        self.assertNotIn('NEVER_EMIT_THIS', text)
+        self.assertIn('%0A::error::not a command%0A100%25%0D%0A', text)
+        self.assertLess(len(text), 14000)
+
     def test_legacy_lab_is_explicit_manual_scoped_and_evidence_only(self):
         workflow = (ROOT / '.github/workflows/document-workshop-review.yml').read_text()
-        job = workflow.split('  opengee-install-lab:\n', 1)[1]
+        job = workflow.split('  opengee-install-lab:\n', 1)[1].split('  opengee-prior-diagnostics:', 1)[0]
         self.assertIn("github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab", job)
         self.assertIn("github.ref == 'refs/heads/arena/74f27a74-html5'", job)
         self.assertIn('needs: opengee-lab-controls', job)

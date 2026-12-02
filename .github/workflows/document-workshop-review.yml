@@ -43,6 +43,10 @@ on:
         description: 'Explicitly build/test/install Open GEE Fusion and Server in an isolated disposable lab (no persistent VM)'
         type: boolean
         default: false
+      opengee_previous_run:
+        description: 'Read non-secret evidence from this prior lab run instead of starting another installation'
+        type: string
+        default: ''
       fetch_print_reference:
         description: 'Download fixed 1895 Archive.org imposition guide (no software/driver downloads)'
         type: boolean
@@ -57,7 +61,7 @@ permissions:
 
 jobs:
   offline-review:
-    if: github.event_name != 'workflow_dispatch' || !inputs.opengee_install_lab
+    if: github.event_name != 'workflow_dispatch' || (!inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -90,7 +94,7 @@ jobs:
           # ORIGINAL synthetic COM only; never acquire or upload the private game.
           node tests/ramrod-player-browser.mjs
   booklet-imposition:
-    if: github.event_name != 'workflow_dispatch' || !inputs.opengee_install_lab
+    if: github.event_name != 'workflow_dispatch' || (!inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -245,7 +249,7 @@ jobs:
   opengee-install-lab:
     # Explicit manual run on this working branch only; never execute legacy
     # installers on the host, on PR events, or with repository/cloud secrets.
-    if: github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
     needs: opengee-lab-controls
     runs-on: ubuntu-24.04
     timeout-minutes: 240
@@ -268,6 +272,9 @@ jobs:
               summary.write('Fusion and Server installed; native tests, live manager RPC, HTTP readback and stop/restart passed.\n\n')
               summary.write('No persistent server, booted VM, encrypted guest, USGS import, built globe or published database is claimed.\n')
           PY
+      - name: Expose bounded non-secret diagnostics even when installation fails
+        if: always()
+        run: python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/lab-evidence
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
@@ -275,3 +282,28 @@ jobs:
           path: .cache/earthenterprise/lab-evidence/
           if-no-files-found: error
           retention-days: 7
+
+  opengee-prior-diagnostics:
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_previous_run != '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    needs: opengee-lab-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/earthenterprise
+      - name: Read only the named prior lab evidence artifact from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN_ID: ${{ inputs.opengee_previous_run }}
+        run: |
+          set -euo pipefail
+          [[ $PREVIOUS_RUN_ID =~ ^[0-9]{1,20}$ ]]
+          gh run download "$PREVIOUS_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "opengee-disposable-install-evidence-$PREVIOUS_RUN_ID" \
+            --dir .cache/earthenterprise/prior-evidence
+          python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/prior-evidence
