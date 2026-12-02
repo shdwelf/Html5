@@ -6,6 +6,13 @@ The three previous **Zen Wallet / BIP-39 Haiku / Haikuie** replacements were the
 
 The catalog changes **108 → 106 public**, **111 → 109 network**; private Android remains exactly **Helios Observatory + Prime Viewer**. `config/public-app-inventory.json` separately declares canonical identities and compatibility aliases. Aliases are validated but are **not counted or packaged as Android app roots**. No microphone, permission, network-origin, exact-recipient, private-upload or complete-device gate is relaxed.
 
+**Subsequent SDR addition:** the historical restoration counts above and in the
+round-by-round receipts below precede Signal Lab. The current opt-in inventory
+is **110 network = the same 106 public + four network-only apps**; private
+Android remains the same fixed two-app subset, and offline volumes remain
+38 + 68. See the [SDR integration and exact-head acceptance](sdr-workbench-source-review.md).
+No historical 109-app test receipt is relabelled as a 110-app result.
+
 ## What is actually restored
 
 The exact matching uploaded source is `bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z.html`, **1,189,366 bytes**, SHA-256 **`e410f0b57bf53c8bbde711f99d3a899eefd046a98b63eff47791d93c3e7e5b08`**. Its `(1)` copy is byte-identical. Both remain immutable.

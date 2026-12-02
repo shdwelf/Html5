@@ -28,6 +28,7 @@ on:
       - 'tests/fixtures-ramrod.mjs'
       - 'tools/document-workshop/**'
       - 'tools/earthenterprise/**'
+      - 'tests/test_earthenterprise_lab.py'
       - 'tools/usgs-storage-inventory.mjs'
       - 'casefiles*'
       - 'js/casefiles*'
@@ -38,6 +39,31 @@ on:
       - 'tools/pack_xdc.sh'
   workflow_dispatch:
     inputs:
+      sdr_previous_run:
+        description: 'Read bounded native SDR receipt and known browser-job failure from a prior run; do not start any lab'
+        type: string
+        default: ''
+      sdr_lab_target:
+        description: 'Select the SDR checks to run; requires sdr_workbench_lab'
+        type: choice
+        options: [all, browser, firmware]
+        default: all
+      sdr_workbench_lab:
+        description: 'Run receive-only SDR browser/relay checks and official HackRF static Ghidra analysis (no VM/RF execution)'
+        type: boolean
+        default: false
+      opengee_runtime_probe:
+        description: 'Compare non-root proc-exe visibility in two isolated base containers; no GEE installation'
+        type: boolean
+        default: false
+      opengee_install_lab:
+        description: 'Explicitly build/test/install Open GEE Fusion and Server in an isolated disposable lab (no persistent VM)'
+        type: boolean
+        default: false
+      opengee_previous_run:
+        description: 'Read non-secret evidence from this prior lab run instead of starting another installation'
+        type: string
+        default: ''
       fetch_print_reference:
         description: 'Download fixed 1895 Archive.org imposition guide (no software/driver downloads)'
         type: boolean
@@ -52,6 +78,7 @@ permissions:
 
 jobs:
   offline-review:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -77,13 +104,43 @@ jobs:
           node --test tests/casefiles-recovery.test.mjs tests/casefiles-local-input.test.mjs tests/casefiles-4dwm.test.mjs tests/ramrod-local.test.mjs
       - name: Check local document conversion and postcard exports
         run: |
-          node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
-          node tests/ebook-converter-browser.mjs
-          node tests/postcard-forge-browser.mjs
-          node tests/casefiles-recovery-browser.mjs
-          # ORIGINAL synthetic COM only; never acquire or upload the private game.
-          node tests/ramrod-player-browser.mjs
+          set -euo pipefail
+          mkdir -p .cache/document-workshop-review
+          {
+            node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
+            node tests/ebook-converter-browser.mjs
+            node tests/postcard-forge-browser.mjs
+            node tests/casefiles-recovery-browser.mjs
+            # ORIGINAL synthetic COM only; never acquire or upload the private game.
+            node tests/ramrod-player-browser.mjs
+          } 2>&1 | tee .cache/document-workshop-review/conversion-controls.log
+      - name: Report bounded original-synthetic conversion outcome, including failures
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          path = Path('.cache/document-workshop-review/conversion-controls.log')
+          if not path.is_file() or path.is_symlink():
+              print('::notice title=Document conversion outcome::No current test log; no acceptance inferred.')
+          else:
+              with path.open('rb') as stream:
+                  stream.seek(max(0, path.stat().st_size - 9000))
+                  data = stream.read(9000)
+              chunks = [data[i:i+2400].decode('utf-8', errors='replace') for i in range(0, len(data), 2400)] or ['Empty test log; no acceptance inferred.']
+              for index, chunk in enumerate(chunks, 1):
+                  escaped = chunk.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  print(f'::notice title=Document conversion outcome {index}/{len(chunks)}::{escaped}')
+          PY
+      - name: Retain the original-synthetic conversion test log, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-conversion-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache/document-workshop-review/conversion-controls.log
+          if-no-files-found: ignore
+          retention-days: 14
   booklet-imposition:
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -222,3 +279,126 @@ jobs:
           path: .cache/document-workshop/ghidra-control/
           retention-days: 30
           if-no-files-found: error
+
+  opengee-lab-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Require fail-closed lab evidence and isolated install driver
+        run: |
+          python3 -m unittest discover -s tests -p test_earthenterprise_lab.py -v
+          bash -n tools/earthenterprise/run-lab.sh tools/earthenterprise/lab-install.sh
+
+  opengee-install-lab:
+    # Explicit manual run on this working branch only; never execute legacy
+    # installers on the host, on PR events, or with repository/cloud secrets.
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_install_lab && !inputs.opengee_runtime_probe && !inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    needs: opengee-lab-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/earthenterprise
+      - name: Build native binaries, run upstream tests, install and restart real services
+        run: bash tools/earthenterprise/run-lab.sh
+      - name: Record the actual installation result without a VM/encryption claim
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads(Path('.cache/earthenterprise/lab-evidence/receipt.json').read_text())
+          print('::notice title=Open GEE isolated lab::' + json.dumps(result, separators=(',', ':')))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              summary.write('# Disposable Open GEE installation lab\n\n')
+              summary.write('Fusion and Server installed; native tests, live manager RPC, HTTP readback and stop/restart passed.\n\n')
+              summary.write('No persistent server, booted VM, encrypted guest, USGS import, built globe or published database is claimed.\n')
+          PY
+      - name: Expose bounded non-secret diagnostics even when installation fails
+        if: always()
+        run: python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/lab-evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: opengee-disposable-install-evidence-${{ github.run_id }}
+          path: .cache/earthenterprise/lab-evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+  opengee-prior-diagnostics:
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_previous_run != '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    needs: opengee-lab-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/earthenterprise
+      - name: Read only the named prior lab evidence artifact from this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN_ID: ${{ inputs.opengee_previous_run }}
+        run: |
+          set -euo pipefail
+          [[ $PREVIOUS_RUN_ID =~ ^[0-9]{1,20}$ ]]
+          gh run download "$PREVIOUS_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name "opengee-disposable-install-evidence-$PREVIOUS_RUN_ID" \
+            --dir .cache/earthenterprise/prior-evidence
+          python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/prior-evidence --recheck
+
+  # Reuse branch-local reviewed workflows through this already-registered
+  # dispatch entrypoint. New workflow files cannot be dispatched by name until
+  # present on the default branch; no premature merge is needed to run them.
+  sdr-app-review:
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5' && (inputs.sdr_lab_target == 'all' || inputs.sdr_lab_target == 'browser')
+    uses: ./.github/workflows/sdr-workbench-review.yml
+
+  sdr-firmware-analysis:
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5' && (inputs.sdr_lab_target == 'all' || inputs.sdr_lab_target == 'firmware')
+    uses: ./.github/workflows/hackrf-static-analysis.yml
+
+  sdr-prior-diagnostics:
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_previous_run != '' && !inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/sdr
+      - name: Read only the known prior native receipt and synthetic-browser job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_RUN: ${{ inputs.sdr_previous_run }}
+        run: python3 tools/sdr/readback.py "$PREVIOUS_RUN" --output .cache/sdr-prior-readback
+
+  opengee-runtime-probe:
+    if: github.event_name == 'workflow_dispatch' && inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    needs: opengee-lab-controls
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tools/earthenterprise
+      - name: Compare root and same-user proc-exe visibility; not Fusion installation
+        run: bash tools/earthenterprise/probe-runtime.sh
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: opengee-process-permission-probe-${{ github.run_id }}
+          path: .cache/earthenterprise/runtime-probe/probe.log
+          if-no-files-found: error
+          retention-days: 7

@@ -1,0 +1,169 @@
+{
+  "schema": "signal-lab-research/1",
+  "firmware": {
+    "repo": "greatscottgadgets/hackrf",
+    "tag": "v2026.01.3",
+    "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+    "asset": "hackrf-2026.01.3.tar.xz",
+    "assetId": 348024431,
+    "bytes": 25945024,
+    "sha256": "d2b76a1115d9b4df648c29efb2f3c8e80009b7cf9a8adf37abbfdba72101b086",
+    "memberSuffix": "firmware-bin/hackrf_one_usb.bin",
+    "loadBase": 0,
+    "processor": "ARM:LE:32:Cortex",
+    "memoryModel": "LPC4320 shadow at 0, RAM copy/remap; not an emulated memory controller"
+  },
+  "ghidra": {
+    "version": "12.1.4",
+    "date": "20260921",
+    "tag": "Ghidra_12.1.4_build",
+    "asset": "ghidra_12.1.4_PUBLIC_20260921.zip",
+    "bytes": 569649598,
+    "sha256": "ddac49f903da9d5bac833e5cc79395098b9c33cfd3279be5f31bd00387d2d4db"
+  },
+  "java": {
+    "distribution": "temurin",
+    "package": "jdk",
+    "version": "21.0.13+9",
+    "javaVersion": "21.0.13",
+    "repo": "adoptium/temurin21-binaries",
+    "tag": "jdk-21.0.13+9",
+    "publishedAt": "2026-10-22T08:58:06Z",
+    "asset": "OpenJDK21U-jdk_x64_linux_hotspot_21.0.13_9.tar.gz",
+    "assetId": 665757550,
+    "bytes": 207858352,
+    "sha256": "d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c",
+    "archiveRoot": "jdk-21.0.13+9",
+    "platform": "linux-x64",
+    "vendor": "Eclipse Adoptium",
+    "scope": "Full 64-bit JDK, not JRE. Release-channel size/SHA-256 pin, not an independent signature audit."
+  },
+  "qemu": {
+    "tag": "v10.1.0",
+    "commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+    "treeEntries": 11315,
+    "namedBoardPathMatches": [],
+    "scope": "Complete pinned source tree filenames plus ARM build/default-machine lists; not a proof about every future/custom QEMU."
+  },
+  "sourceFiles": [
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/hackrf-common.cmake",
+      "bytes": 9899,
+      "sha256": "f6b7e87a4b797b05c263c6fa72a2a9d228fd8b21990d4ab8762a85175585147b"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/common/LPC4320_M4_memory.ld",
+      "bytes": 1287,
+      "sha256": "9dea0348846d7adc57b486af526b571c376bf75c133be99750256aa750ea50a7"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/common/LPC43xx_M4_memory.ld",
+      "bytes": 1487,
+      "sha256": "7eca8780fc8eebb62b8ed979757fd90eb86dcb808e8330fe69df592eb08d9648"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/common/LPC43xx_M0_memory.ld",
+      "bytes": 946,
+      "sha256": "0b2eb3e8de01c30741a5cd5546cecc23d343ad45f3ae21eb4aa3ffd986f61d13"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/common/LPC43xx_M4_M0_image_from_text.ld",
+      "bytes": 1016,
+      "sha256": "b50ad17fe4bb922ded2b083854c32f7956be907c6fe8d172bf58c1e7f8d164ad"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/hackrf_usb/hackrf_usb.c",
+      "bytes": 10377,
+      "sha256": "3ad6f413068bc54ff004dc96c3835a330e282f947c892ab21a0389dbd3cc12cd"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/hackrf_usb/usb_api_spiflash.c",
+      "bytes": 4723,
+      "sha256": "94c706b08da66687bf43a6998763a5a6e474f8a98373c715761b82c15d6462fd"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "firmware/hackrf_usb/sgpio_m0.s",
+      "bytes": 34905,
+      "sha256": "ffb16963e4195292b06f5fe3597ca8d8a0704b56ef821a237c7c71c93b224baf"
+    },
+    {
+      "repo": "greatscottgadgets/hackrf",
+      "commit": "1cfe7dfe98d333450217d50e3f3a1ad0702e000f",
+      "path": "host/hackrf-tools/src/hackrf_transfer.c",
+      "bytes": 40299,
+      "sha256": "fcc4ed41ee2fd2ae37e98208e50a69e785e3508850d789b885330616a0ae6628"
+    },
+    {
+      "repo": "jks-prv/kiwiclient",
+      "commit": "4eb733e6b6147f7fbeb97ced64cdac029b202d18",
+      "path": "kiwi/client.py",
+      "bytes": 39374,
+      "sha256": "1eff86798a5cad8be20e90baafc569483bab82021e34429a96e44941594353cd"
+    },
+    {
+      "repo": "jks-prv/kiwiclient",
+      "commit": "4eb733e6b6147f7fbeb97ced64cdac029b202d18",
+      "path": "kiwirecorder.py",
+      "bytes": 79519,
+      "sha256": "048cd486fcf0b48d17a445bf4917bf804136aab57ebbd6eacc4e3e96b3e57645"
+    },
+    {
+      "repo": "qemu/qemu",
+      "commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "path": "hw/arm/meson.build",
+      "bytes": 5436,
+      "sha256": "34b59b7a7bb05e4f383db07b8acf984d42985608e408c47cb0c9d2dd7808d412"
+    },
+    {
+      "repo": "qemu/qemu",
+      "commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "path": "hw/arm/mps2.c",
+      "bytes": 22748,
+      "sha256": "ff02ea39f06c64ad4efbcbcb88b7159cb307f655a0993a57abab856ba6afea33"
+    },
+    {
+      "repo": "qemu/qemu",
+      "commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+      "path": "configs/devices/arm-softmmu/default.mak",
+      "bytes": 1026,
+      "sha256": "297b76ae83e99f95417f463c954fa68f617933212cfe87aaa2de55908f7d4d0d"
+    },
+    {
+      "repo": "mossmann/libopencm3",
+      "commit": "cfc2f3451486f6f05cc5e05ff6b5308269980fe3",
+      "path": "lib/lpc43xx/m4/libopencm3_lpc43xx_rom_to_ram.ld",
+      "bytes": 3525,
+      "sha256": "c919f2426ea5c7bf88800670c2764bc61ae89c84bd8fc7474c959fae7ca82f5a"
+    },
+    {
+      "repo": "mossmann/libopencm3",
+      "commit": "cfc2f3451486f6f05cc5e05ff6b5308269980fe3",
+      "path": "lib/lpc43xx/m4/vector_chipset.c",
+      "bytes": 1709,
+      "sha256": "9a3720d879d5799d311eed768eebe10f67da9751b47d334e994e943ba1da79b7"
+    },
+    {
+      "repo": "mossmann/libopencm3",
+      "commit": "cfc2f3451486f6f05cc5e05ff6b5308269980fe3",
+      "path": "lib/cm3/vector.c",
+      "bytes": 3312,
+      "sha256": "189852ad387340928a39c436dd4a8dc72e5dc3213f4a558c8bb9dceeef83b050"
+    }
+  ]
+}

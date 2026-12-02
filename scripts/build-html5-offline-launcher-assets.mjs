@@ -59,6 +59,12 @@ export const OFFLINE_VOLUMES = validateOfflineVolumes(
 export const PRIVATE_APP_SLUGS = Object.freeze(["helios-observatory", "prime-viewer"]);
 export const NETWORK_APP_SOURCES = Object.freeze([
   {
+    slug: "sdr-workbench",
+    sourcePath: join(ROOT, "public/network-apps/sdr-workbench"),
+    name: "Signal Lab · SDR Workbench",
+    description: "Receive-only synthetic/local I/Q replay, FFT/waterfall and encrypted capture exports. Authorized KiwiSDR input requires a configured same-origin backend; no USB/firmware emulation or RF transmit.",
+  },
+  {
     slug: "ads-b-radar-scope",
     sourcePath: join(ROOT, "apps", "ads-b-radar-scope"),
     name: "ADS-B Radar Scope",

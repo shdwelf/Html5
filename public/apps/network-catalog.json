@@ -513,6 +513,12 @@
       "href": "./sanborn-restaurant-4dwm/index.html"
     },
     {
+      "slug": "sdr-workbench",
+      "name": "Signal Lab · SDR Workbench",
+      "description": "Receive-only synthetic/local I/Q replay, FFT/waterfall and encrypted capture exports. Authorized KiwiSDR input requires a configured same-origin backend; no USB/firmware emulation or RF transmit.",
+      "href": "../network-apps/sdr-workbench/index.html"
+    },
+    {
       "slug": "socal-subsurface",
       "name": "SoCal Subsurface 4Dwm",
       "description": "Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches.",

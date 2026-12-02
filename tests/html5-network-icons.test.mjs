@@ -5,8 +5,22 @@ import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import { deduplicateNetworkIcons } from '../scripts/lib/html5-network-icons.mjs';
+import { buildCatalog } from '../scripts/build-html5-offline-launcher-assets.mjs';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
+test('Android icon instrumentation keeps the exact staged network inventory and the new SDR app origin', () => {
+  // Fast source contract only. The unchanged mandatory emulator lane must
+  // compile and execute the actual test; this is not an Android test pass.
+  const source = readFileSync(join(ROOT, 'apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/NetworkIconSmokeTest.java'), 'utf8');
+  const expectation = source.match(/assertEquals\((\d+), apps\.length\(\)\);/u);
+  assert.ok(expectation, 'do not remove the exact inventory assertion');
+  assert.equal(Number(expectation[1]), 110);
+  assert.equal(Number(expectation[1]), buildCatalog('network').length);
+  assert.match(source, /assertEquals\("app-sdr-workbench\.invalid", sdrHost\)/u);
+  assert.match(source, /sdrPage\.getStatusCode\(\)/u);
+  assert.match(source, /sdrPage\.getMimeType\(\)/u);
+  assert.match(source, /contains\("Signal Lab"\)/u);
+});
 test('only identical large top-level network PNG icons are aliased, preserving every logical byte', () => {
   const root = mkdtempSync(join(tmpdir(), 'network-icon-alias-'));
   try {

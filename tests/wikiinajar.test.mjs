@@ -413,6 +413,9 @@ test("bundled documentation applies the public-corpus privacy exclusions", () =>
       assert.ok(allMarkdownSources.has(source), `privacy exclusion must still point at a Markdown source: ${source}`);
     }
   }
+  for (const source of ['docs/java-dependency-source-review.md', 'docs/sdr-workbench-source-review.md', 'docs/virtualization-backlog-source-review.md']) {
+    assert.ok(PUBLIC_CORPUS_EXCLUDED_SOURCES.includes(source), `${source} is operational research, not approved offline manual content`);
+  }
   const excludedFromWiki = PUBLIC_CORPUS_EXCLUDED_SOURCES.filter((source) => eligibleSources.has(source)).length;
   const expectedCount = eligibleSources.size - excludedFromWiki;
   const staged = JSON.parse(readFileSync(path.join(root, "public", "apps", "wikiinajar", "docs.json"), "utf8"));

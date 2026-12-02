@@ -36,13 +36,23 @@ public final class NetworkIconSmokeTest {
             catalog = new JSONObject(new String(read(stream), java.nio.charset.StandardCharsets.UTF_8));
         }
         JSONArray apps = catalog.getJSONArray("apps");
-        assertEquals(109, apps.length());
+        assertEquals(110, apps.length());
         Map<String, String> hosts = new HashMap<>();
+        String sdrHost = null;
         for (int i = 0; i < apps.length(); i++) {
             JSONObject app = apps.getJSONObject(i);
             hosts.put("apps/" + app.getString("slug") + "/icon.png", app.getString("host"));
+            if ("sdr-workbench".equals(app.getString("slug"))) sdrHost = app.getString("host");
         }
+        assertEquals("app-sdr-workbench.invalid", sdrHost);
         OfflineAssetWebViewClient client = new OfflineAssetWebViewClient(context, true);
+        WebResourceResponse sdrPage = client.shouldInterceptRequest(null, "https://" + sdrHost + "/index.html");
+        assertNotNull("Signal Lab is actually staged at its own app origin", sdrPage);
+        assertEquals(200, sdrPage.getStatusCode());
+        assertEquals("text/html", sdrPage.getMimeType());
+        try (InputStream stream = sdrPage.getData()) {
+            assertTrue(new String(read(stream), java.nio.charset.StandardCharsets.UTF_8).contains("Signal Lab"));
+        }
         Iterator<String> names = aliases.keys();
         boolean decoded = false;
         while (names.hasNext()) {

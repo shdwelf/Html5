@@ -1,3 +1,6 @@
 **
 !Dockerfile
+!lab.Dockerfile
+!lab-install.sh
+!runtime-diagnostics.py
 !.dockerignore

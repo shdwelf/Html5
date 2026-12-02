@@ -8,16 +8,14 @@
 
 ## 0. Scope & honesty note
 
-This document was produced inside a sandbox with **no arbitrary outbound network from the shell** and a hard cap on committed artifacts. The Buscador appliance is a **~5 GB OVA**, so it was **not** downloaded into this repository — pulling a 5 GB binary here is neither possible over the available tooling nor appropriate to commit to Git.
+**No Buscador OVA has been downloaded, authenticated, mounted, converted or booted in this session.** The historical walkthrough below is a research/inspection plan, not completed image or native-Ghidra evidence. Reported appliance sizes are multi-gigabyte and are not appropriate Git artifacts.
 
-Instead, "check the buscador image" is answered the rigorous, reproducible way:
+1. The historical MD5 values below are **identification references**, not collision-resistant publisher authentication. Their original publication has not been independently reauthenticated here.
+2. An OVA's unsigned internal `.mf` manifest can check consistency of its own members, but is **not an independent trust anchor**: an attacker can replace both data and manifest.
+3. Tool lists and OS/version descriptions remain historical source claims until compared with a specific acquired image.
+4. Ghidra analyzes individual program binaries, not a whole VM appliance; browser or native analysis requires actual per-file evidence. No Buscador program has been analyzed here.
 
-1. The **authoritative MD5 checksums** published by the author are recorded below so anyone can verify a copy byte-for-byte.
-2. A complete **verification + inspection procedure** is given (how to authenticate the OVA, unpack it, and mount the disk read-only).
-3. The image's **contents and tooling** are documented from primary sources.
-4. A realistic **"Ghidra WASM on Buscador"** workflow is described — because Ghidra decompiles *individual executables*, not whole disk images, the honest task is *extract binaries from the VM, then decompile them* in [`ghidra-lab.html`](./ghidra-lab.html).
-
-Everything asserted here is sourced in [§9](#9-sources). Where sources disagree (notably the base OS and image size across versions), the conflict is called out rather than smoothed over.
+Obtain a maintained publisher channel or independently trusted signature/checksum before trusting or booting an image. A new locally computed SHA-256 is useful for chain of custody but cannot, by itself, authenticate the publisher. Use an isolated disposable analysis environment; read-only mounts still exercise filesystem parsers. See [the continued SDR/VM source review](./docs/sdr-workbench-source-review.md) for the explicit remaining backlog. The [current VM-source follow-up](./docs/virtualization-backlog-source-review.md) identifies **Trace Labs' Debian 13 minimal GitHub appliances separately from its full images and old Kali recipe**; none has been acquired or booted here.
 
 ---
 
@@ -57,7 +55,7 @@ Buscador is **no longer maintained**. Bazzell retired it in favour of teaching i
 
 Buscador 2.0 shipped as two OVA appliances. An **OVA** is simply a `tar` archive containing an `.ovf` (XML descriptor), a `.mf` (manifest of SHA hashes), and one or more `.vmdk` virtual disks.
 
-| Appliance | File | Author-published MD5 |
+| Appliance | File | Reported historical MD5 (not authentication) |
 | --- | --- | --- |
 | **VirtualBox** | `Buscador2VIRTUALBOX.ova` | `09dd771716502771af5f2bb86835e6c2` |
 | **VMware** | `Buscador2VMWARE.ova` | `27f2d1ba37d1a15531ff34a050012ef4` |
@@ -68,20 +66,20 @@ Inside the VirtualBox OVA the primary disk was named:
 Buscador2_export(vbox)(Jan-23-19)-disk001.vmdk
 ```
 
-The `(Jan-23-19)` export date matches the **January 2019** 2.0 release, and is a useful provenance tell when authenticating a copy.
+The reported `(Jan-23-19)` export filename is consistent with the **January 2019** release narrative. A filename/date can be forged and is not authentication.
 
 **Default credentials (documented):** user **`osint`** / password **`osint`**. (Also used for `sudo` during the VMware/VirtualBox guest-additions install steps.)
 
-> Original download links (IntelTechniques page + a Google Drive mirror) are **dead**, and the IntelTechniques host is **excluded from the Wayback Machine**, so the page cannot be replayed there. Nobody appears to have made an authoritative public mirror. The **checksums above are therefore the load-bearing artifact**: any copy you obtain can be proven authentic (or not) against them, regardless of where it came from.
+> Historical download links and mirrors have been reported unavailable. That is not an exhaustive finding that no copy or archived page exists. **Matching the MD5 values above cannot prove publisher authenticity, regardless of the download source.** No replacement mirror has been independently authenticated in this session.
 
 ---
 
 ## 4. Verifying the image (byte-for-byte)
 
-Once you have an OVA, authenticate it before trusting it. Match the whole-file MD5, then verify the internal per-file hashes in the OVA's own manifest.
+Before trusting an OVA, establish publisher provenance independently. The following legacy hash checks are only identification/consistency aids, not authentication. Inspect archives inside a disposable analysis VM; reject path traversal, symlinks/hardlinks, device entries and excessive expanded sizes before extraction. Do not extract an untrusted OVA into your host checkout.
 
 ```bash
-# 1) Whole-appliance integrity — must match the author's published MD5
+# 1) Historical identification only — NOT publisher authentication
 md5sum Buscador2VIRTUALBOX.ova
 # expect: 09dd771716502771af5f2bb86835e6c2  Buscador2VIRTUALBOX.ova
 
@@ -89,24 +87,26 @@ md5sum Buscador2VIRTUALBOX.ova
 md5sum Buscador2VMWARE.ova
 # expect: 27f2d1ba37d1a15531ff34a050012ef4  Buscador2VMWARE.ova
 
-# 2) An OVA is just a tar — list and unpack it
+# 2) Inside a disposable analysis VM only: list the archive first.
+# Do not run arbitrary extraction before reviewing member paths/types/bounds.
 tar tvf Buscador2VIRTUALBOX.ova
-tar xvf Buscador2VIRTUALBOX.ova     # yields .ovf, .mf, and the .vmdk disk(s)
+# Extraction is intentionally not automated by this historical note.
 
 # 3) The .mf is the appliance's *own* manifest of SHA1/SHA256 hashes.
-#    Verify each member against it (independent of the MD5 above):
+#    After safe isolated extraction, check members for internal consistency.
+#    This is NOT independent publisher authentication; manifests are replaceable:
 cat *.mf
 sha1sum -c <(sed -E 's/^SHA1\(([^)]+)\)= (.*)$/\2  \1/' *.mf)   # if SHA1
 sha256sum -c <(sed -E 's/^SHA256\(([^)]+)\)= (.*)$/\2  \1/' *.mf) # if SHA256
 ```
 
-If the whole-file MD5 matches **and** the `.mf` members verify, the disk you are about to mount is bit-identical to what the author packaged. If either fails, stop — the copy is corrupted or tampered with.
+A matching historical MD5 plus a consistent internal manifest does **not** establish a bit-identical authentic publisher image: MD5 is collision-broken and the unsigned manifest is supplied by the same untrusted archive. A mismatch means the copy differs from those references; stop and investigate rather than booting it. Even an independently authenticated old image can contain obsolete or unsafe software.
 
 ---
 
 ## 5. Inspecting the contents (read-only)
 
-You do **not** need to boot Buscador (and shouldn't, for forensic soundness) to inventory it. Mount the disk **read-only** and browse.
+You do **not** need to boot the Buscador guest to inventory it. The following is an **unexecuted plan for a disposable, isolated analysis VM**, not instructions to attach unknown filesystems to the workstation host. Read-only prevents intended writes, not parser exploits; libguestfs-style isolated inspection is preferable.
 
 ```bash
 # Convert the VMware/VirtualBox VMDK to something loopback-friendly (raw or qcow2)
@@ -180,9 +180,9 @@ Buscador's value is its curated bundle. The list below is compiled from the offi
 
 ## 7. "Run Ghidra WASM on Buscador" — the real workflow
 
-Ghidra decompiles **one executable at a time**; you cannot meaningfully "point Ghidra at a VM." A whole appliance is a filesystem of thousands of files. The sensible investigation is: **authenticate → mount read-only → pick binaries of interest → decompile each in the browser.**
+Ghidra decompiles **one executable at a time**; you cannot meaningfully "point Ghidra at a VM." A whole appliance is a filesystem of thousands of files. The sensible investigation is: **establish independent provenance → inspect read-only in isolation → pick binaries of interest → obtain actual per-binary analysis evidence.**
 
-1. **Authenticate & mount** the image ([§4](#4-verifying-the-image-byte-for-byte)–[§5](#5-inspecting-the-contents-read-only)).
+1. **Establish provenance & inspect in isolation** ([§4](#4-verifying-the-image-byte-for-byte)–[§5](#5-inspecting-the-contents-read-only)).
 2. **Select targets.** Good candidates in an OSINT VM are the **custom launcher binaries/scripts** and any **non-package `/opt` or `~/Desktop` executables** that aren't traceable to a distro package — exactly the "what did the author add?" question. Find ELF binaries with:
    ```bash
    sudo find /mnt/buscador -type f -exec sh -c 'file "$1" | grep -q ELF && echo "$1"' _ {} \;

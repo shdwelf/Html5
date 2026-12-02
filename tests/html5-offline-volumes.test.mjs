@@ -37,7 +37,7 @@ test('each offline volume preserves canonical synthetic origins; complete browse
     for (const app of catalog.apps) assert.deepEqual(app, bySlug.get(app.slug));
   }
   assert.equal(complete.length, 106); assert.equal(browserCatalog().apps.length, 106);
-  assert.equal(browserCatalog('network').apps.length, 109); assert.equal(buildCatalog('network').length, 109);
+  assert.equal(browserCatalog('network').apps.length, 110); assert.equal(buildCatalog('network').length, 110);
   assert.deepEqual(buildCatalog('private').map(app => app.slug).sort(), ['helios-observatory', 'prime-viewer']);
 });
 test('Gradle source profiles, IDs, labels, permissions and all-four export paths agree with the split', () => {

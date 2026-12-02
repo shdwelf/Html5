@@ -126,6 +126,11 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/sasixp-legacy-student-system-review.md",
   "docs/app-restoration-backlog.md",
   "docs/document-workshop-research.md",
+  // Dependency/provenance reviews and disposable-lab/VM backlog evidence are
+  // repository research, not approved additions to the public offline manuals.
+  "docs/java-dependency-source-review.md",
+  "docs/sdr-workbench-source-review.md",
+  "docs/virtualization-backlog-source-review.md",
   "docs/android-sdk-toolchain-followup.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",

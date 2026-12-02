@@ -33,7 +33,7 @@
       if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(app.slug) || seen.has(app.slug) || typeof app.name !== "string" || typeof app.description !== "string") throw new Error("catalog invalid");
       const publicHref = `./${encodeURIComponent(app.slug)}/index.html`;
       const networkHref = `../network-apps/${encodeURIComponent(app.slug)}/index.html`;
-      if (app.href !== publicHref && !(profile === "network" && ["godseye", "ads-b-radar-scope", "news-globe"].includes(app.slug) && app.href === networkHref)) throw new Error("catalog path invalid");
+      if (app.href !== publicHref && !(profile === "network" && ["godseye", "ads-b-radar-scope", "news-globe", "sdr-workbench"].includes(app.slug) && app.href === networkHref)) throw new Error("catalog path invalid");
       seen.add(app.slug);
     }
     apps = catalog.apps; ready = true; render();

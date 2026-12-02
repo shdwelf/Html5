@@ -1,0 +1,94 @@
+name: HackRF official firmware · static Ghidra and QEMU inventory
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - '.github/workflows/hackrf-static-analysis.yml'
+      - 'tools/sdr/firmware_lab.py'
+      - 'tools/sdr/research-pins.json'
+      - 'tools/sdr/run-ghidra.sh'
+      - 'tools/sdr/jdk.py'
+      - 'tools/ghidra_scripts/HackRFFirmware*.java'
+      - 'tests/test_sdr_*.py'
+  workflow_dispatch:
+  workflow_call: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hackrf-static-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  static-analysis:
+    if: github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Run synthetic/adversarial verifier controls (not firmware evidence)
+        run: |
+          python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
+          bash -n tools/sdr/run-ghidra.sh
+      - name: Fetch exact official release and verify pinned source files
+        run: python3 tools/sdr/firmware_lab.py prepare --root "$RUNNER_TEMP/sdr-static"
+      - name: Install exact checksum-gated full JDK and prove compiler/JAR/runtime
+        run: |
+          set -euo pipefail
+          python3 tools/sdr/jdk.py --destination "$RUNNER_TEMP/sdr-jdk" --receipt "$RUNNER_TEMP/sdr-static/reports/jdk-dependency.json"
+          echo "JAVA_HOME=$RUNNER_TEMP/sdr-jdk" >> "$GITHUB_ENV"
+      - name: Inventory real QEMU machines (do not boot an unrelated board)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-system-arm
+          qemu-system-arm --version > "$RUNNER_TEMP/sdr-static/reports/qemu-version.txt"
+          qemu-system-arm -machine help > "$RUNNER_TEMP/sdr-static/reports/qemu-machines.txt"
+      - name: Install checksum-pinned official Ghidra
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP" <<'PY'
+          import hashlib,json,pathlib,sys,urllib.request
+          pins=json.loads(pathlib.Path('tools/sdr/research-pins.json').read_text())['ghidra']
+          target=pathlib.Path(sys.argv[1])/'sdr-ghidra.zip'
+          url=f"https://github.com/NationalSecurityAgency/ghidra/releases/download/{pins['tag']}/{pins['asset']}"
+          with urllib.request.urlopen(url, timeout=120) as response, target.open('wb') as out:
+              size=0;digest=hashlib.sha256()
+              while chunk:=response.read(1024*1024):
+                  size+=len(chunk)
+                  if size>pins['bytes']:raise SystemExit('Ghidra archive exceeds manifest size')
+                  digest.update(chunk);out.write(chunk)
+          if size!=pins['bytes'] or digest.hexdigest()!=pins['sha256']:raise SystemExit('Ghidra checksum/size mismatch')
+          PY
+          # Extract only after the exact size and SHA-256 gate; unzip preserves
+          # the official native decompiler and launch-script executable modes.
+          unzip -q "$RUNNER_TEMP/sdr-ghidra.zip" -d "$RUNNER_TEMP"
+          rm -- "$RUNNER_TEMP/sdr-ghidra.zip"
+      - name: Real static import, disassembly, reset-handler decompilation and evidence verification
+        env:
+          GHIDRA_HOME: ${{ runner.temp }}/ghidra_12.1.4_PUBLIC
+        run: bash tools/sdr/run-ghidra.sh "$RUNNER_TEMP/sdr-static"
+      - name: Show bounded non-secret receipt
+        if: always()
+        run: |
+          python3 - "$RUNNER_TEMP/sdr-static/reports" <<'PY'
+          import pathlib,sys
+          root=pathlib.Path(sys.argv[1])
+          receipt=root/'receipt.json'
+          if receipt.is_file():print(receipt.read_text()[:12000])
+          else:
+              log=root/'headless.log'
+              if log.is_file():print(log.read_text(errors='replace')[-10000:])
+              print('No successful static-analysis receipt. This is not a VM/USB/RF acceptance.')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: hackrf-static-reports-${{ github.sha }}
+          path: ${{ runner.temp }}/sdr-static/reports/
+          if-no-files-found: error
+          retention-days: 7

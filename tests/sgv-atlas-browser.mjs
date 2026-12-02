@@ -126,11 +126,12 @@ try{await withBrowser(deps,async instance=>{browser=instance;
     }finally{await r.close();}
   });
 
-  await test('browser catalogs expose Vincennes publicly and GodEye only in the 109-app network library',async()=>{
+  await test('browser catalogs expose Vincennes publicly and GodEye/Signal Lab only in the 110-app network library',async()=>{
     const r=await boot({app:'/public/apps/index.html'}),p=r.page;
     try{await p.waitForFunction(()=>document.getElementById('app-count').textContent==='106 of 106 approved apps');await set(p,'#app-search','Vincennes');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'./vincennes-command-viewer/index.html');
-      await set(p,'#app-search','godseye');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),0);
-      await p.goto(origin+'/public/apps/network.html',{waitUntil:'load'});await p.waitForFunction(()=>document.getElementById('app-count').textContent==='109 of 109 approved apps');await set(p,'#app-search','godseye');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'../network-apps/godseye/index.html');
+      for(const query of ['godseye','Signal Lab']){await set(p,'#app-search',query);assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),0,query+' is not approved for the public offline library');}
+      await p.goto(origin+'/public/apps/network.html',{waitUntil:'load'});await p.waitForFunction(()=>document.getElementById('app-count').textContent==='110 of 110 approved apps');await set(p,'#app-search','godseye');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'../network-apps/godseye/index.html');
+      await set(p,'#app-search','Signal Lab');assert.equal(await p.$$eval('#app-list .card',nodes=>nodes.length),1);assert.equal(await p.$eval('#app-list a',n=>n.getAttribute('href')),'../network-apps/sdr-workbench/index.html');
     }finally{await r.close();}
   });
 

@@ -49,7 +49,10 @@ test('archives and output receipts do not depend on the builder timezone', () =>
   for (const TZ of ['Pacific/Auckland', 'America/Los_Angeles']) assert.match(execFileSync(process.execPath, ['scripts/build-backlog-apps.mjs', '--check'], { encoding: 'utf8', env: { ...process.env, TZ } }), /"apps":4/u);
 });
 test('public packaging verifies exact approved identities, not merely another app-count constant', () => {
-  const catalog = buildCatalog(); assert.equal(catalog.length, 106); assert.equal(buildCatalog('network').length, 109);
+  const catalog = buildCatalog(), network = buildCatalog('network');
+  assert.equal(catalog.length, 106); assert.equal(network.length, 110);
+  const publicSlugs = new Set(catalog.map((app) => app.slug));
+  assert.deepEqual(network.filter((app) => !publicSlugs.has(app.slug)).map((app) => app.slug).sort(), ['ads-b-radar-scope', 'godseye', 'news-globe', 'sdr-workbench']);
   assert.deepEqual(catalog.map((app) => app.slug).sort(), [...REVIEWED_PUBLIC_APP_SLUGS].sort());
   assert.throws(() => verifyReviewedPublicApps(catalog.slice(1)), /identities/u);
   assert.throws(() => verifyReviewedPublicApps([{ slug: 'unreviewed-same-count-substitution' }, ...catalog.slice(1)]), /identities/u);
