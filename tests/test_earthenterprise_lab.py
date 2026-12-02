@@ -41,11 +41,16 @@ def fixture(folder):
             'NetworkSettings': {'Ports': {}},
             'HostConfig': {'NetworkMode': 'none', 'Privileged': False,
                            'ExtraHosts': ['opengee-lab:127.0.0.1'],
-                           'CapAdd': ['DAC_READ_SEARCH'], 'Binds': None, 'PortBindings': {}},
+                           'CapAdd': ['DAC_READ_SEARCH', 'SYS_PTRACE'], 'Binds': None, 'PortBindings': {}},
         }]),
     }
     for name in lab.CHECKS:
         files['checks/' + name + '.log'] = 'Synthetic unit-test evidence only\n'
+    for phase in ('first-readiness', 'second-readiness'):
+        files['runtime-'+phase+'.json'] = json.dumps({'schema': 'opengee-runtime-processes/1', 'phase': phase,
+            'processes': [{'name': name, 'pid': 100+i, 'processExists': True,
+                           'rootExecutable': '/opt/google/bin/'+name, 'expectedExecutable': '/opt/google/bin/'+name}
+                          for i, name in enumerate(('gesystemmanager', 'geresourceprovider'))]})
     for name, text in files.items():
         path = folder / name
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -100,6 +105,7 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         changes = [
             lambda c: c['HostConfig'].update(NetworkMode='bridge'),
             lambda c: c['HostConfig'].update(Privileged=True),
+            lambda c: c['HostConfig'].update(PidMode='host'),
             lambda c: c['HostConfig'].update(ExtraHosts=['external:192.0.2.1']),
             lambda c: c['HostConfig'].update(CapAdd=['SYS_ADMIN']),
             lambda c: c['HostConfig'].update(Binds=['/:/host']),
@@ -238,6 +244,18 @@ class EarthEnterpriseLabTests(unittest.TestCase):
         self.assertIn('MANAGER_CONTROL_FAILURE', text)
         self.assertIn('PROVIDER_CONTROL_FAILURE', text)
         self.assertLess(text.index('MANAGER_CONTROL_FAILURE'), text.index('installation.log'))
+
+    def test_runtime_identity_cannot_be_replaced_by_pid_file_or_failed_proc_read(self):
+        path = self.folder/'runtime-first-readiness.json'
+        original = json.loads(path.read_text())
+        for key, value in [('processExists', False), ('pid', True), ('pid', 1), ('rootExecutable', ''), ('rootExecutable', '/bin/sleep')]:
+            with self.subTest(key=key):
+                data = copy.deepcopy(original); data['processes'][0][key] = value
+                path.write_text(json.dumps(data)); self.rejects()
+        path.write_text(json.dumps({**original, 'processes': original['processes'][:1]})); self.rejects()
+        fixture(self.folder)
+        self.update_container(lambda c: c['HostConfig'].update(CapAdd=['DAC_READ_SEARCH']))
+        self.rejects()  # No unreviewed change to the capability contract.
 
     def test_runtime_probe_is_harmless_isolated_and_not_installation(self):
         probe = (ROOT / 'tools/earthenterprise/probe-runtime.sh').read_text()

@@ -60,7 +60,8 @@ def validate(folder):
     require(host['NetworkMode'] == 'none', 'EOL installation must have no external network')
     require(host.get('ExtraHosts') == ['opengee-lab:127.0.0.1'], 'Only the fixed loopback hostname is allowed')
     require(not host['Privileged'], 'Privileged installation container refused')
-    require(host.get('CapAdd') == ['DAC_READ_SEARCH'], 'Unexpected added capabilities')
+    require(host.get('PidMode', '') == '', 'Host/shared PID namespace refused')
+    require(host.get('CapAdd') == ['DAC_READ_SEARCH', 'SYS_PTRACE'], 'Unexpected added capabilities')
     require(not host.get('Binds') and not instance.get('Mounts'), 'Host mounts refused')
     require(not host.get('PortBindings') and not instance['NetworkSettings'].get('Ports'), 'Published ports refused')
     require(instance['Config']['Hostname'] == 'opengee-lab', 'Unexpected container hostname')
@@ -99,6 +100,18 @@ def validate(folder):
         require(int(logical) > 0 and int(allocated) > 0, 'Invalid installed directory size')
         sizes.append({'path': path, 'logicalBytes': int(logical), 'allocatedBytes': int(allocated)})
     require(len(sizes) == 4 and {r['path'] for r in sizes} == DIRECTORIES, 'Incomplete size measurements')
+    runtime = []
+    for phase in ('first-readiness', 'second-readiness'):
+        observed = json.loads(read(folder, 'runtime-'+phase+'.json', limit=20000))
+        require(observed.get('schema') == 'opengee-runtime-processes/1' and observed.get('phase') == phase, 'Wrong runtime process snapshot')
+        processes = observed.get('processes', [])
+        names = {'gesystemmanager', 'geresourceprovider'}
+        require(len(processes) == 2 and {p.get('name') for p in processes} == names, 'Missing runtime daemon identities')
+        for process in processes:
+            expected = '/opt/google/bin/'+process['name']
+            require(type(process.get('pid')) is int and process['pid'] > 1 and process.get('processExists') is True, 'Daemon process absent')
+            require(process.get('rootExecutable') == expected and process.get('expectedExecutable') == expected, 'Daemon proc-exe/path mismatch')
+        runtime.append(observed)
     # These are initialization trees, NOT imported USGS data or a built globe.
     return {
         'schema': 'opengee-disposable-install/1',
@@ -114,6 +127,7 @@ def validate(folder):
             'disabledExecutables': re.findall(r'^Running (\S+) \.\.\.\s+DISABLED$', native_log, re.M),
         },
         'installedBinaries': binaries, 'initializedDirectorySizes': sizes,
+        'runtimeProcessSnapshots': runtime,
         'fusionInstalledInDisposableLab': True, 'serverInstalledInDisposableLab': True,
         'fusionLiveManagerRpcPassed': True, 'serviceStopRestartPassed': True,
         'httpReadbackPassed': True, 'persistentServerInstalled': False,

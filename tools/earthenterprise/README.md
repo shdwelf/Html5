@@ -15,8 +15,12 @@ No new installation PR is opened until that run passes.
   original disabled-test list. The real XML and runner log are retained.
 - `run-lab.sh` builds on an ordinary-network Docker host with at least 15 GiB
   free space. It then creates a container with **no external network, no ports,
-  no host mounts, no privileged mode**, and only the additional
-  `DAC_READ_SEARCH` capability required by Fusion's asset-root setup.
+  no host mounts, no host PID namespace and no privileged mode**. The exact
+  additional capabilities are `DAC_READ_SEARCH` for asset-root setup and
+  `SYS_PTRACE` for the upstream root-owned service-status script to read the
+  non-root daemons' `/proc/PID/exe`. There is no `SYS_ADMIN` addition. The latter
+  capability was selected only after the isolated comparison described below;
+  it is not a recommendation to grant it to a public/persistent deployment.
 - Inside that container, `lab-install.sh` runs both actual upstream installers,
   initializes an asset root, replaces the default Apache admin password with a
   disposable random stdin-only value, and requires live non-root Fusion manager
@@ -43,6 +47,42 @@ It does not import USGS data, build/publish a globe, exercise the GUI, boot a VM
 or deliver an encrypted QCOW2. Those acceptance boundaries remain separate.
 The old retained-source inventory's `installed: false` remains the persistent
 local/guest boundary, not a claim about a successful disposable CI run.
+
+## Runtime failure diagnosis (not installation acceptance)
+
+Actual retry [46935281171](https://github.com/shdwelf/Html5/actions/runs/46935281171)
+failed the first readiness deadline after native compilation/tests and the
+installers succeeded in its logs. Both Fusion daemons emitted startup notices;
+those notices alone did not show whether they later exited.
+
+The pinned upstream [`gefusion`](https://github.com/google/earthenterprise/blob/893f6b470673e2bad4cacdd8eec5ad1f179b6249/earth_enterprise/src/fusion/autoingest/sysman/gefusion)
+requires root and identifies a daemon only if its PID file exists and root's
+`readlink /proc/PID/exe` exactly matches `command -v daemon`. In the original
+container capability set, root need not be allowed to inspect another UID's
+proc executable link, even when that process is alive.
+
+The **harmless sleep-only** comparison in
+[46945670109](https://github.com/shdwelf/Html5/actions/runs/46945670109) reproduced
+this: the non-root process existed and its own UID resolved `/bin/sleep`, but
+root `readlink` exited 1. Adding only `SYS_PTRACE` in the second comparison
+container made that same root read exit 0 with `/bin/sleep`. Neither container
+installed Fusion, mounted the host, exposed ports or had external networking.
+This supports a concrete status-detection failure mechanism; it is not proof
+that the old Fusion daemons stayed alive or that the next install will pass.
+
+The next actual install retains **all 19 status/RPC/HTTP/stop/restart gates**
+and adds bounded known-daemon PID/proc identity snapshots at both readiness
+points and before failure cleanup. The verifier requires both successful
+readiness snapshots and the exact reviewed capability/isolation contract.
+No environment, process memory, credentials or arbitrary configuration is
+published. `runtime-pre-cleanup.json` is prioritized in failure annotations.
+
+To reproduce only the small comparison (not another installation):
+
+```sh
+gh workflow run document-workshop-review.yml --ref arena/74f27a74-html5 \
+  -f opengee_runtime_probe=true
+```
 
 ## Existing CentOS 7 archival build candidate
 

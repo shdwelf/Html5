@@ -59,8 +59,10 @@ RUN test -s ../../gee_version.txt && test -x ./RunAllTests.pl \
  && test -s Output.xml && printf '0\n' > runner-exit.txt
 USER root
 COPY lab-install.sh /lab/install-check.sh
+COPY runtime-diagnostics.py /lab/runtime-diagnostics.py
 ENV OPEN_GEE_DISPOSABLE_LAB=1
 WORKDIR /lab
 # Installers run only after docker starts with the fixed hostname, no network,
-# and DAC_READ_SEARCH (needed by Fusion); no privileged container or host bind.
+# DAC_READ_SEARCH (asset root) and SYS_PTRACE (root proc-exe status check).
+# Neither privileged mode nor host mounts/ports are permitted.
 ENTRYPOINT ["/bin/bash", "/lab/install-check.sh"]

@@ -13,10 +13,15 @@ readonly evidence=/lab-evidence
 readonly source_root=/opt/earthenterprise/earth_enterprise
 mkdir -p "$evidence/checks"
 : > "$evidence/checks.tsv"
+runtime_snapshot() {
+  timeout 10 python2.7 /lab/runtime-diagnostics.py "$1" "$evidence/runtime-$1.json"
+}
 finish() {
   local result=$?
   trap - EXIT
   set +e
+  # Observe before stopping: a failed root status can be a proc permission issue.
+  runtime_snapshot pre-cleanup > /dev/null 2>&1
   # Cleanup never replaces the original status; no credentials/config archives.
   if [[ -x /etc/init.d/gefusion ]]; then
     /etc/init.d/gefusion stop > "$evidence/cleanup-fusion.log" 2>&1
@@ -57,12 +62,13 @@ check asset-root geconfigureassetroot --listvolumes --assetroot /gevol/assets
 check installed-users bash -c 'id gefusionuser && id geapacheuser && id gepguser'
 
 wait_ready() {
-  local attempt
+  local phase=$1 attempt
   for attempt in {1..45}; do
     if /etc/init.d/gefusion status && /etc/init.d/geserver status \
        && curl --fail --silent --show-error --location --max-time 5 \
             http://127.0.0.1/ -o "$evidence/server-home.html"; then
-      test -s "$evidence/server-home.html"
+      test -s "$evidence/server-home.html" || return 1
+      runtime_snapshot "$phase" || return 1
       return
     fi
     sleep 2
@@ -80,7 +86,7 @@ not_running() {
 }
 check start-server timeout 120 /etc/init.d/geserver start
 check start-fusion timeout 120 /etc/init.d/gefusion start
-check first-readiness wait_ready
+check first-readiness wait_ready first-readiness
 # This is a live RPC to the installed Fusion manager as its own non-root user,
 # not --help, a build-tree binary, an invented imported asset, or a mock service.
 check first-manager-rpc timeout 60 runuser -u gefusionuser -- gequery --reloadconfig
@@ -89,7 +95,7 @@ check first-stop-server timeout 120 /etc/init.d/geserver stop
 check first-stopped not_running
 check restart-server timeout 120 /etc/init.d/geserver start
 check restart-fusion timeout 120 /etc/init.d/gefusion start
-check second-readiness wait_ready
+check second-readiness wait_ready second-readiness
 check second-manager-rpc timeout 60 runuser -u gefusionuser -- gequery --reloadconfig
 check final-stop-fusion timeout 120 /etc/init.d/gefusion stop
 check final-stop-server timeout 120 /etc/init.d/geserver stop
