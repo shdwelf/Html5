@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import { test } from "node:test";
@@ -8,6 +9,22 @@ const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
 const PAGE = readFileSync(join(ROOT, "offline-viewer.html"), "utf8");
 const BUILDER = readFileSync(join(ROOT, "scripts", "build-private-html5-offline-viewer.py"), "utf8");
 const APPS = ["helios-observatory", "prime-viewer", "wikiinajar", "keyspace"];
+const EBOOK_LIBRARIES = JSON.parse(readFileSync(join(ROOT, "public/apps/djvu-reader/ebook/library-receipt.json"), "utf8"));
+
+function reviewedEbookLibrary(path, text) {
+  const prefix = join(ROOT, "public/apps/wikiinajar/djvu-reader/ebook") + sep;
+  if (!path.startsWith(prefix)) return false;
+  const relative = path.slice(prefix.length).split(sep).join("/");
+  if (relative !== "djvu.js" && !relative.startsWith("pdfjs/")) return false;
+  const receipt = EBOOK_LIBRARIES.files[relative];
+  assert.ok(receipt, `bundled ebook dependency must have a reviewed byte receipt: ${relative}`);
+  assert.equal(Buffer.byteLength(text), receipt.bytes, relative);
+  assert.equal(createHash("sha256").update(text).digest("hex"), receipt.sha256, relative);
+  // Pinned decoder libraries expose optional URL/XHR APIs. Their presence is
+  // not an automatic request; actual offline PDF/DjVu browser suites deny all
+  // external requests. Do not extend this exception to our own ebook adapters.
+  return true;
+}
 
 function appFiles(slug) {
   const root = join(ROOT, "public", "apps", slug);
@@ -50,7 +67,9 @@ test("viewer page and selected app entrypoints make no automatic remote requests
       const text = readFileSync(path, "utf8");
       assert.doesNotMatch(text, /<(?:script|link|img|iframe|audio|video)\b[^>]*\b(?:src|href)\s*=\s*["']https?:\/\//i, path);
       assert.doesNotMatch(text, /\bfetch\s*\(\s*(?:new\s+URL\s*\(\s*)?["'`]https?:\/\//i, path);
-      assert.doesNotMatch(text, /\bXMLHttpRequest\b|\bWebSocket\b|\bsendBeacon\b/i, path);
+      if (!reviewedEbookLibrary(path, text)) {
+        assert.doesNotMatch(text, /\bXMLHttpRequest\b|\bWebSocket\b|\bsendBeacon\b/i, path);
+      }
     }
   }
 });

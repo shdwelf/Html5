@@ -10,6 +10,7 @@ import { BROWSER_STORAGE_FILTER, DEFAULT_NATIVE_PREVIEW_BYTES } from './tiddlywi
 import { buildDocs } from '../wikiinajar/md2wiki.mjs';
 import { zipSync } from '../../vendor/fflate/index.mjs';
 import { stageWikiFieldAtlas, WIKI_FIELD_APPS, ATLAS_NAME } from '../wikiinajar/stage-field-atlas.mjs';
+import { prepareEbookBrowserDependencies } from '../../scripts/lib/ebook-browser-dependencies.mjs';
 
 const args=process.argv.slice(2), repos=[{id:'Html5',root:ROOT}];
 let fixture=false, fieldAtlas=false, noJava=false, twPreviewBytes=DEFAULT_NATIVE_PREVIEW_BYTES;
@@ -24,9 +25,12 @@ for(let i=0;i<args.length;i++) {
 if(new Set(repos.map(r=>r.id)).size!==repos.length)throw new Error('Duplicate repository ids');
 if(fixture)repos[0].files=['README.md','src/lib/vaultfile.ts','wikiinajar.html','tools/wikiinajar/test/fixtures/boy.djvu','tools/wiki-workspace/README.md'];
 if(fieldAtlas&&(fixture||repos.length!==1))throw new Error('--field-atlas uses a fixed public source list; do not combine it with --fixture or --repo.');
+// Prepare before collecting source paths so fresh and warm checkouts agree.
+prepareEbookBrowserDependencies();
 if(fieldAtlas)repos[0].files=[
   'docs/san-gabriel-valley-field-atlas.md','docs/dalton-canyon-terrain.md','docs/github-wiki/Document-Workshop.md','wikiinajar.html','webxdc.js',
-  'scripts/build-ebook-converter.mjs','scripts/build-book-templates.mjs',
+  'scripts/build-ebook-converter.mjs','scripts/lib/ebook-browser-dependencies.mjs','scripts/build-book-templates.mjs',
+  'package.json','package-lock.json','docs/djvu-source-review.md',
   'js/sgv-collection.js','js/sgv-illustrations.js',
   'scripts/build-sgv-atlas.mjs','scripts/build-azusa-canyon.mjs',
   'scripts/build-dalton-canyon.mjs','scripts/lib/dalton-terrain.mjs',

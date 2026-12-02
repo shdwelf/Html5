@@ -37,8 +37,8 @@
   },
   "outputs": {
     "index.html": {
-      "bytes": 1300815,
-      "sha256": "a5a33560feeff6a22713cfc7e38c9e1d8278f02e0bfe166ec120834de83fc167"
+      "bytes": 1332318,
+      "sha256": "802db03fd0c9893e001928e341f8d7525c10a76728dd184e748660c0a9f3eb87"
     },
     "research/index.html": {
       "bytes": 39379,
@@ -53,8 +53,8 @@
       "sha256": "5a6349a00cc4f19b1e477eefedaa9f14f8425df91702a15979382cd107156abb"
     },
     "README.md": {
-      "bytes": 6777,
-      "sha256": "a430e9872ba50089d52728ca4acc8501689ee27defd15460b91ce89efd7441d2"
+      "bytes": 8217,
+      "sha256": "429432c602e47df690cedddac32457da85cf8eda3ae4a0ea0217e21eaa7e4989"
     }
   }
 }

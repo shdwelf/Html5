@@ -28,7 +28,22 @@ remain unchanged.
 
 **[Armstrong–Madison Cipher Lab](../armstrong-madison/README.md)** preserves the supplied 18-section workbench and adds a source-checked reader and reproducible claim audit. It is not a complete verified decipherment. Working guesses are saved, loaded or shared only by explicit action; the private and microphone allowlists are unchanged.
 
-**[Six restored apps](../../docs/app-restoration-backlog.md):** Network Topology and NetScope inspect authorized imported observations and calculate exact IPv4/IPv6 subnets; they perform no LAN scanning. Cybervault is a credential-free local desktop demo with session-only notes, explicit plaintext-note export and capability gates instead of fabricated financial/network results. Zen Wallet, BIP-39 Haiku and Haikuie share a maintained memory-only mnemonic research engine and authenticated encrypted-file exchange; they are **not for funds**. Each also has a standalone root XDC. Original imports are preserved. The exact reviewed public identities live in `config/public-app-inventory.json`, which is also a Gradle asset-task input.
+**[Four unique restored apps](../../docs/app-restoration-backlog.md):** Network Topology, NetScope, Cybervault and the single original Gen2 Haiku Workbench. The complete suite retains art/cards, Files, magnets, Cryptomonopoly and Poetry; Haiku Research and the bounded Banano/MonKey lab are integrated tabs. Old Zen Wallet/BIP-39 Haiku/Haikuie names are compatibility aliases, not three new apps. Cybervault embeds seven complete local companions instead of “try externally” substitutions. Private remote services remain honestly gated; this does not claim wallet/security/device acceptance.
+
+### Two independent offline installs, not chunks
+
+| Build/profile | Inventory | Android application ID | Network permission |
+|---|---:|---|---|
+| `public` / offline Volume 1 | 38 tools/reference | `org.arena.html5launcher` (existing ID) | None |
+| `volume2` / offline Volume 2 | 68 maps/geography | `org.arena.html5launcher.volume2` | None; no microphone/audio permissions |
+| `network` | 109 (full 106 + 3 network-only) | Existing network ID, unchanged | Explicit separate profile |
+| `private` | Helios + Prime only | Existing private ID, unchanged | None |
+
+`config/html5-offline-volumes.json` partitions **exactly the canonical 106 once**, with stable hosts derived from the full inventory rather than volume position. These are independently installed APKs, never byte chunks. Their app data/storage are independent even when asset origins match. **No automatic data migration** occurs; export/import explicitly. The browser collection remains 106; network 109 and private 2 are not reduced. The existing microphone-origin allowlist is unchanged; Volume 2 has no microphone feature.
+
+**Every compiled APK must be ≤100,000,000 bytes**, including network/private. Source/DEFLATE estimates and synthetic ZIP tests are not compiled-APK acceptance. `scripts/verify-html5-volume-apks.py` requires both compiled volumes and exact canonical source bytes/disjoint catalog identities; `scripts/test-html5-volume-coinstall.sh` adds real co-install acceptance. All-four permission/privacy/content/size gates and the original 21-case/five-zero-exit native checks remain release requirements. Current-head compilation/co-install acceptance must come from actual CI, not this README.
+
+The network APK stores **byte-identical large top-level PNG icons once**, with an internal `launcher/icon-aliases.json` table. The native client serves each icon at its original app URL with `image/png`; there are no redirects, shared web origins, storage migration, reduced inventories or changed application IDs. Entrypoints, runtimes, notices, corresponding source and the other three APK profiles are not deduplicated. The stager checks exact byte equality before removing a physical duplicate; an independent Python verifier reconstructs every canonical icon, and additional Android instrumentation requires original-URL streams and real PNG decoding. The original native phases/deadlines are unchanged. In the reviewed source tree this removes 78 duplicate physical icons / 10,194,288 raw bytes; only a compiled-APK measurement can establish compliance with the cap.
 
 - The current builder discovers **106** HTML entrypoints, including the supplied
   Armstrong–Madison workbench and its source-checked offline dossier. The staging
@@ -43,7 +58,7 @@ remain unchanged.
   reserved `.invalid` suffix (`catalog.invalid` and one unique app host per
   entrypoint). Local paths are served from packaged APK assets by
   `OfflineAssetWebViewClient`.
-- The public and private manifests deliberately have **no `INTERNET`
+- The public, Volume 2 and private manifests deliberately have **no `INTERNET`
   permission**. Their unknown hosts, cleartext URLs, external links, popups,
   arbitrary URL downloads, camera access, and geolocation remain blocked. Only the separate
   `network` flavor adds `INTERNET`; it allows HTTPS requests to syntactically
@@ -247,11 +262,19 @@ OpenKeychain, PGPony, Kleopatra or guaranteed-memory-erasure acceptance. See
 Normal CI uploads the public and opt-in network APKs as separate 30-day
 artifacts: `html5-offline-launcher-public-debug-apk` and
 `html5-offline-launcher-network-debug-apk`. Each includes its APK and SHA-256
-sidecar. Before either artifact is uploaded, CI verifies the sidecar against the
-APK bytes and enforces a **100,000,000-byte per-APK limit** for Dropbox-sized
-handoffs. This is a conservative source-file gate, not a claim about the size of
-a service-generated archive. Separate artifacts avoid combining both profiles
-in one 120 MB handoff. The network package retains all 106 approved public apps
+sidecar. Every app-profile assemble task (public/network/private, debug/release)
+fails if an output APK is empty or exceeds the **100,000,000-byte per-APK limit**
+(100 decimal MB, inclusive). CI additionally verifies all three debug APKs and
+their exact SHA-256 sidecars **before any encryption, artifact or cloud upload**.
+This gate is unconditional: recipient dispatches and the private profile cannot
+skip it. Missing APKs/sidecars or stale checksums also stop export. Do not raise
+the cap or drop an app silently to make a build pass. Instrumentation/test APKs
+are not separately installable app volumes.
+
+This is a project source-APK budget, **not** a GitHub or Dropbox service limit.
+Encryption and service-generated artifact archives can add overhead; a transport
+that also caps encrypted files needs separate headroom/chunking. Separate
+artifacts avoid combining both source profiles in one 120 MB handoff. The network package retains all 106 approved public apps
 plus RadarScope, News Globe and God’s Eye View. The private APK is never published as plaintext.
 A recipient dispatch disables **all plaintext APK uploads** and encrypts each of
 the three profiles separately. To back up **all three profiles**, manually
@@ -314,6 +337,54 @@ that old revision's workflow. A 403
 not a subkey parsing error: reconnect the GitHub integration in Arena rather
 than supplying a private key, access token or passphrase in chat. Build success,
 device-test success, artifact upload and owner decryption are separate results.
+
+### Larger-file choices and post-merge automation
+
+GitHub does not have a universal 50 MB upload limit. Its repository browser
+accepts up to 25 MiB per file; ordinary Git warns above 50 MiB and blocks above
+100 MiB. Release assets must each be under 2 GiB. See the official
+[large-file guidance](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+and [release quotas](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases#storage-and-bandwidth-quotas).
+Prefer Actions artifacts for temporary build review or private cloud storage for
+backups, not APK blobs in Git. Public releases are not permission to redistribute
+private or restricted content. Git LFS is an alternative for suitable licensed
+versioned assets, with separate storage/bandwidth costs; it is not required for
+an Actions artifact or release asset.
+
+If an APK would exceed the project cap, fail the build. Options for a reviewed next
+change are genuinely separate, independently installable catalog-volume apps
+(with distinct application IDs), a small shell importing separately retained
+local content, or Android App Bundles/Play Asset Delivery for a Play-distributed
+app. None is implemented by cutting an APK into byte chunks. A transport split
+must be rejoined and the original hash verified **before** installation/use;
+renaming a chunk `volume-2.apk` does not make it installable. Do not redesign the
+catalog or remove members without an explicit volume/content plan.
+
+The separately built, authorized all-files DOS player is an XDC, not this
+launcher's private APK. The latter still contains only Helios Observatory and
+Prime Viewer. Private game bytes must stay out of Git, public releases and CI.
+Cloud backups must be unshared at the item **and ancestor** levels; an otherwise
+unshared Dropbox folder may still be reachable through a public ancestor link.
+The Arena workspace-upload connector's per-file staging cap is separate from
+the cloud provider's native limits. Ordered transport parts plus whole/part
+checksums are a backup option, not an APK-size fix.
+
+Copilot/Actions encryption needs only an approved **public** certificate and its
+independently checked full fingerprint/profile. Leave repeatable instructions
+and reviewed code in the repository, not a private key or a remembered chat
+secret. A public certificate may be kept in a reviewed file or supplied through
+repository configuration, with attention to the personal User IDs it contains.
+This workflow currently uses explicit manual recipient inputs: a merge does not
+automatically persist a recipient or enable encrypted post-merge dispatches.
+Future push/reusable-workflow automation needs a separately reviewed trigger,
+pinned recipient and fail-closed validation; do not rely on an agent's memory.
+Keep owner private keys/passphrases and long-lived cloud account credentials out
+of Copilot, Actions and chat. Upload authority is a separate credential: prefer
+short-lived, destination-scoped capabilities in protected Actions configuration
+with approval, never in code/logs or an agent-visible environment. Remove them
+after use. Do not waive future-dated, expired, revoked or unbound key checks to
+make automation run; resolve the certificate/clock issue first. Artifact export,
+private cloud copy and owner-local decryption/restore remain separate gates.
 
 ### Coin/network coverage in this build
 

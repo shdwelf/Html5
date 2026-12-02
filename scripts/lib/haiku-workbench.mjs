@@ -5,6 +5,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSync } from 'esbuild';
 import { parse } from 'acorn';
+import { FILES_INBOX_HELPER } from './cybervault-natal.mjs';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
 const hash = (value) => createHash('sha256').update(value).digest('hex');
@@ -56,7 +57,7 @@ const styles = `
 .z-masthead{margin-bottom:1rem!important}.z-masthead h1{font-size:1.7rem!important;max-width:none!important;line-height:1.2!important}.z-masthead .z-lede{font-size:12px!important;line-height:1.5!important;margin-top:.6rem!important;max-width:none!important}.z-masthead>div{margin-bottom:.6rem!important}#suite-tool-picker-label{display:none}
 .suite-warning{padding:.8rem 1rem;margin:1rem 0;border:1px solid #a88b4f;border-radius:.5rem;background:#342a17;color:#ffe4aa;font:12px/1.5 system-ui}
 .suite-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}.suite-actions button{padding:.6rem .8rem}
-.banano-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
+.monkey-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}.monkey-results p{overflow-wrap:anywhere}.monkey-results svg,.monkey-preview svg{max-width:100%;height:auto}.monkey-preview{margin:0;display:grid;place-items:center;align-content:start;gap:8px}.monkey-preview figcaption{font:12px/1.6 system-ui;max-width:300px}#monkey-targets{min-height:150px}#monkey-results button{padding:8px}.banano-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-top:1rem}
 #banano-lab{font:14px/1.6 system-ui}#banano-lab label{display:block;margin:.7rem 0 .25rem}#banano-lab .suite-check{display:flex;gap:.5rem;align-items:center}#banano-lab dd,#banano-lab p.z-mono{overflow-wrap:anywhere;margin:.3rem 0 .8rem}#banano-lab input[type=file]{max-width:100%}
 #haiku-research-frame{display:block;width:100%;height:1100px;max-height:none;border:0;border-radius:.75rem;background:#111813}
 #suite-sharing{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;font:12px/1.5 system-ui;padding:.7rem 1rem;border:1px solid #3e5670;border-radius:.5rem;margin-bottom:1rem}#suite-sharing button{padding:.4rem .8rem;border:1px solid currentColor;border-radius:.4rem}
@@ -73,7 +74,7 @@ export function createWorkbenchFiles() {
   }
   const research = buildResearchDocument();
   let html = patchGen2Poetry(original), code = html.match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/u)[1];
-  code = repairSymbol(code, 'c6', (body) => body.slice(0, -1) + ',{id:"research",label:"Haiku Research",icon:"🪙",hint:"bounded search + encrypted files"},{id:"banano",label:"Banano Lab",icon:"🍌",hint:"offline seed/index generator"}]');
+  code = repairSymbol(code, 'c6', (body) => body.slice(0, -1) + ',{id:"research",label:"Haiku Research",icon:"🪙",hint:"bounded search + encrypted files"},{id:"banano",label:"Banano Lab",icon:"🍌",hint:"rare MonKey search + encrypted files"}]');
   code = repairSymbol(code, 'Qx', () => 'function Qx(n){return __haikuAddons.validateVfsImage(n)}');
   code = repairSymbol(code, 's6', () => 'async function s6(n){return n==="icon.png"?await xM():null}'); // No failed fetch needed inside offline quines.
   code = repairSymbol(code, 'qk', () => 'async function qk(){return Wk()}');
@@ -126,6 +127,7 @@ export function createWorkbenchFiles() {
   });
   code = repairSymbol(code, 'r8', (body) => replaceOnce(body, 'children:"save .txt"})', 'children:"save .txt"}),h.jsx("button",{className:"z-btn px-2.5 py-1.5 text-[11px]",disabled:!k,onClick:async()=>{try{await co("/vault/poetry/magnet-poem.txt",k,"text/plain");alert("Saved plaintext poem to Files /vault/poetry/magnet-poem.txt")}catch(error){alert(error.message)}},children:"save poem to Files"})'));
   code = repairSymbol(code, 'l6', (body) => {
+    body = replaceOnce(body, 'return h.jsxs("div",{className:"z-panel p-4 sm:p-5",children:[', 'return h.jsxs("div",{className:"z-panel p-4 sm:p-5",children:[h.jsx(__ReviewedDesktopInbox,{onImport:L}),');
     body = repairSymbol(body, 'Y', () => '()=>{if(!c)return;const entry=rx(c),bytes=_o(c);if(entry?.type!=="file"||!bytes)return;go(new Blob([bytes],{type:entry.mime||"application/octet-stream"}),entry.name)}');
     body = replaceOnce(body, 'r.map(O=>h.jsxs("button",{onClick:', 'r.map(O=>h.jsxs("button",{"data-vfs-path":O.path,onClick:');
     body = replaceOnce(body, 'ref:T,type:"file",multiple:!0', 'id:"vfs-upload",ref:T,type:"file",multiple:!0');
@@ -146,7 +148,7 @@ export function createWorkbenchFiles() {
     const after = 'p(!0);void(async()=>{try{const b=[];let R=MR(n.seedId);for(let E=0;E<t;E++){await new Promise(requestAnimationFrame);const T=_R(R,Math.max(1,Math.floor(10000/t))),L=E===0?{...n,seedId:T.seedId}:{...sg(T.seedId),seedId:T.seedId};b.push({cfg:L,wallet:T});R=T.seedIdNum+1>>>0}l(b);d(0);if(b[0])e(b[0].cfg)}finally{p(!1)}})()';
     return replaceOnce(body, before, after, 'bounded original public-art forge');
   });
-  const helpers = `
+  const helpers = FILES_INBOX_HELPER + `
 const __reviewedResearch=${json(research)};
 function __reviewedTool(){const tool=new URLSearchParams(location.hash.slice(1)).get("tool");return ${JSON.stringify(WORKBENCH_TABS)}.includes(tool)?tool:"workbench"}
 function __ReviewedBananoPanel(){const ref=Q.useRef(null);Q.useEffect(()=>__haikuAddons.mountBanano(ref.current),[]);return h.jsx("div",{ref})}

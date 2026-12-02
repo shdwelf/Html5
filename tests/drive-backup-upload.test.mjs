@@ -27,11 +27,11 @@ test("Drive handoff is opt-in dispatch-only with a scoped secret; no account tok
 });
 
 
-test("manual Actions encryption keeps all three builds and exposes an explicit v4/v6 recipient profile without automatic prompting or downgrade", () => {
+test("manual Actions encryption keeps all four builds and exposes an explicit v4/v6 recipient profile without automatic prompting or downgrade", () => {
   const workflow = readFileSync(new URL("../.github/workflows/html5-offline-launcher-build.yml", import.meta.url), "utf8");
   assert.match(workflow, /recipient_profile:[\s\S]*?type: choice[\s\S]*?- classic-v4[\s\S]*?- modern-v6/);
   assert.match(workflow, /40-hex v4 or 64-hex v6/);
-  assert.match(workflow, /for profile in public network private/);
+  assert.match(workflow, /for profile in public volume2 network private/);
   assert.match(workflow, /--profile "\$RECIPIENT_PROFILE"/);
   assert.match(workflow, /run: node scripts\/validate-html5-recipient-inputs\.mjs/);
   // Verify the extracted routing guard's behavior, not the old inline Bash spelling.
@@ -40,5 +40,5 @@ test("manual Actions encryption keeps all three builds and exposes an explicit v
     assert.equal(validateRecipientInputs({ RECIPIENT_PUBLIC_KEY: key, RECIPIENT_FINGERPRINT: "A".repeat(length), RECIPIENT_PROFILE: profile }).profile, profile);
   }
   assert.throws(() => validateRecipientInputs({ RECIPIENT_PUBLIC_KEY: key, RECIPIENT_FINGERPRINT: "A".repeat(64) }), /requires recipient_profile modern-v6/);
-  for (const profile of ["Public", "Private", "Network"]) assert.ok(workflow.includes(`:app:assemble${profile}Debug`));
+  for (const profile of ["Public", "Private", "Network", "Volume2"]) assert.ok(workflow.includes(`:app:assemble${profile}Debug`));
 });

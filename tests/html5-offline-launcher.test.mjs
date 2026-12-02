@@ -212,20 +212,27 @@ test("Android emulator tests exercise microphone capture and Headline Harry boot
   assert.match(ANDROID_WORKFLOW, /html5-offline-launcher-public-debug-apk/);
   assert.match(ANDROID_WORKFLOW, /html5-offline-launcher-network-debug-apk/);
   const backupVerification = ANDROID_WORKFLOW.slice(
-    ANDROID_WORKFLOW.indexOf("- name: Verify public and network APK backup files"),
-    ANDROID_WORKFLOW.indexOf("- name: Upload public APK for backup"),
+    ANDROID_WORKFLOW.indexOf("- name: Verify all four APK size and SHA-256 gates"),
+    ANDROID_WORKFLOW.indexOf("# Export verified builds before device tests"),
   );
-  assert.match(backupVerification, /inputs\.recipient_public_key == ''/);
   assert.match(backupVerification, /node scripts\/verify-html5-apk-backup\.mjs/);
-  assert.ok(ANDROID_WORKFLOW.indexOf("- name: Verify public and network APK backup files") < ANDROID_WORKFLOW.indexOf("- name: Upload public APK for backup"));
-  assert.doesNotMatch(backupVerification, /private-debug\.apk/);
+  assert.doesNotMatch(backupVerification, /\bif:|recipient_public_key|continue-on-error/);
+  const checksumGeneration = ANDROID_WORKFLOW.slice(
+    ANDROID_WORKFLOW.indexOf("- name: Generate all four APK checksums"),
+    ANDROID_WORKFLOW.indexOf("- name: Verify all four APK size and SHA-256 gates"),
+  );
+  assert.match(checksumGeneration, /for profile in public volume2 network private; do/);
+  assert.doesNotMatch(checksumGeneration, /\bif:|continue-on-error/);
+  for (const nextStep of ["Encrypt all four APK profiles", "Upload encrypted APKs only", "Upload ciphertext to one-time Drive sessions", "Upload public APK for backup", "Upload network APK for backup"]) {
+    assert.ok(ANDROID_WORKFLOW.indexOf("- name: Verify all four APK size and SHA-256 gates") < ANDROID_WORKFLOW.indexOf(`- name: ${nextStep}`), "all APKs must pass the cap/checksum gate before the first encryption or export");
+  }
   assert.match(README, /100,000,000-byte per-APK limit/);
   assert.match(ANDROID_WORKFLOW, /app\/build\/outputs\/apk\/public\/debug\/app-public-debug\.apk/);
   assert.match(ANDROID_WORKFLOW, /app\/build\/outputs\/apk\/network\/debug\/app-network-debug\.apk/);
   assert.match(ANDROID_WORKFLOW, /app\/build\/outputs\/apk\/private\/debug\/app-private-debug\.apk/);
   assert.match(ANDROID_WORKFLOW, /Private APK contains only the two allowlisted apps/);
-  assert.match(ANDROID_WORKFLOW, /Encrypt all three APK profiles for supplied OpenPGP recipient/);
-  assert.match(ANDROID_WORKFLOW, /for profile in public network private; do/);
+  assert.match(ANDROID_WORKFLOW, /Encrypt all four APK profiles for supplied OpenPGP recipient/);
+  assert.match(ANDROID_WORKFLOW, /for profile in public volume2 network private; do/);
   assert.match(ANDROID_WORKFLOW, /node scripts\/encrypt-openpgp-backup\.mjs/);
   assert.match(ANDROID_WORKFLOW, /--expected-fingerprint "\$RECIPIENT_FINGERPRINT"/);
   assert.match(ANDROID_WORKFLOW, /inputs\.recipient_public_key/);
@@ -265,6 +272,30 @@ test("Android emulator tests exercise microphone capture and Headline Harry boot
   assert.doesNotMatch(README, /still denies microphone permission/);
 });
 
+test("all app assemble variants enforce the same inclusive source-APK budget locally", () => {
+  const verifier = readFileSync(join(ROOT, "scripts/verify-html5-apk-backup.mjs"), "utf8");
+  const maxBytes = Number(GRADLE.match(/def maxApkBytes = (\d+)L/)?.[1]);
+  const scriptMax = Number(verifier.match(/export const APK_LIMIT_BYTES = ([\d_]+);/)?.[1].replaceAll("_", ""));
+  assert.equal(maxBytes, 100_000_000);
+  assert.equal(scriptMax, maxBytes);
+  assert.match(GRADLE, /assetProfiles\.each \{ profile ->\s*\['debug', 'release'\]\.each \{ buildType ->/);
+  assert.ok(GRADLE.includes('def assembleName = "assemble${profile.capitalize()}${buildType.capitalize()}"'));
+  assert.match(GRADLE, /tasks\.matching \{ it\.name == assembleName \}\.configureEach/);
+  assert.ok(GRADLE.includes('outputs/apk/${profile}/${buildType}'));
+  assert.match(GRADLE, /doLast \{/);
+  assert.match(GRADLE, /apkFiles\.isEmpty\(\)/);
+  assert.match(GRADLE, /bytes == 0L \|\| bytes > maxApkBytes/);
+  assert.doesNotMatch(GRADLE, /bytes >= maxApkBytes/);
+  const eventSections = ANDROID_WORKFLOW.slice(0, ANDROID_WORKFLOW.indexOf("  workflow_dispatch:"))
+    .split(/^  (?:push|pull_request):$/m).slice(1);
+  assert.equal(eventSections.length, 2);
+  for (const section of eventSections) {
+    assert.ok(section.includes("'scripts/verify-html5-apk-backup.mjs'"));
+    assert.ok(section.includes("'tests/html5-apk-backup.test.mjs'"));
+  }
+  assert.match(ANDROID_WORKFLOW, /run: node --test [^\n]*tests\/html5-apk-backup\.test\.mjs/);
+});
+
 test("unreviewed BIP-39 candidates are not added to the offline launcher", () => {
   assert.doesNotMatch(LAUNCHER_BUILDER, /haiku\.xdc|bip39-standalone\.html/);
 });
@@ -274,6 +305,8 @@ test("the WebView client serves packaged assets and blocks unknown hosts", () =>
   assert.match(CLIENT, /rootsByHost\.get/);
   assert.match(CLIENT, /Offline mode blocks external requests/);
   assert.match(CLIENT, /resolveAssetPath/);
+  assert.match(CLIENT, /new WebResourceResponse\(mimeType, encoding, 200, "OK"/,
+    "packaged assets explicitly report HTTP 200 rather than Android's unspecified status sentinel");
   assert.match(CLIENT, /"\.\."\.equals\(part\)/);
   assert.match(CLIENT, /CATALOG_HOST/);
   assert.match(CLIENT, /HOME_URL/);

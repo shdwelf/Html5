@@ -55,7 +55,7 @@ test('actual focused JAR runs from an empty directory and renders the embedded a
       await page.screenshot({path:path.join(ROOT,'.cache/sgv-jar-wiki.png')});
       for(const [app,ready]of [['field-atlas',()=>document.querySelectorAll('[data-scene]').length===5],['djvu-reader',()=>document.getElementById('atlasButton')!==null],['azusa-canyon',()=>document.getElementById('status')?.textContent.startsWith('Local concept loaded')]]){
         await page.goto(origin+'/wiki/'+app+'/index.html',{waitUntil:'load'});await page.waitForFunction(ready);
-        if(app==='djvu-reader'){await page.click('#atlasButton');await page.waitForFunction(()=>document.getElementById('status').textContent==='Page 1 of 8 rendered locally.');await assertEmbeddedEbook(page);}
+        if(app==='djvu-reader'){await page.click('#atlasButton');await page.waitForFunction(()=>document.getElementById('status').textContent==='Page 1 of 8 rendered locally.');await assertEmbeddedEbook(page,{pdf:true});}
       }
       await page.goto(origin+'/wiki/field-atlas/dalton/index.html',{waitUntil:'load'});
       await page.waitForFunction(()=>document.body.dataset.ready==='true'&&Number(document.body.dataset.frames)>2);

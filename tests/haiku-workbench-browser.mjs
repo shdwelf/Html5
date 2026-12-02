@@ -140,6 +140,59 @@ try {
         await page.click('[data-vfs-path="/vault"]'); await page.click('[data-vfs-path="/vault/renamed-poem.txt"]'); assert.equal(await page.$eval('[data-vfs-editor]', (node) => node.value), original + 'Edited locally.');
       } finally { await ui.close(); }
     });
+    await test('existing Banano tab renders a pinned rare MonKey offline, mines real bounded accounts, selects winners and cancels without stale commits', async () => {
+      const ui = await boot(suitePath + '#tool=banano'), page = ui.page;
+      const fixture = JSON.parse(await readFile(join(ROOT, 'tests/fixtures/haiku-workbench/monkey-winning.json'), 'utf8'));
+      try {
+        await page.waitForSelector('#monkey-start');
+        await set(page, '#banano-seed', fixture.seed); await page.click('#banano-derive');
+        await page.waitForFunction(() => document.querySelector('#monkey-preview-label').textContent.includes('Flamethrower'));
+        assert.equal(await page.$eval('#banano-address', node => node.textContent), fixture.address);
+        assert.ok(await page.$('#monkey-preview svg')); assert.match(await page.$eval('#banano-miner', node => node.textContent), /live-service matches are not verified/u);
+        assert.ok(await page.$('#monkey-preview [data-offline-accessory="flamethrower"]'));
+        const flamePixels = await page.$eval('#monkey-preview svg', async svg => {
+          const image = new Image(); image.src = 'data:image/svg+xml;base64,' + btoa(new XMLSerializer().serializeToString(svg)); await image.decode();
+          const canvas = document.createElement('canvas'); canvas.width = canvas.height = 200;
+          const context = canvas.getContext('2d'); context.drawImage(image, 0, 0, 200, 200);
+          const pixels = context.getImageData(0, 104, 28, 40).data; let count = 0;
+          for (let i = 0; i < pixels.length; i += 4) if (pixels[i] > 230 && pixels[i + 1] > 60 && pixels[i + 1] < 170 && pixels[i + 2] < 80) count++;
+          return count;
+        });
+        assert.ok(flamePixels > 60, 'rare item must paint actual fire, not an absent emoji-font box');
+        await page.screenshot({ path: join(screens, 'banano-monkey-offline-flamethrower.png'), fullPage: true });
+        await page.select('#monkey-targets', 'joint', 'cigar', 'pipe', 'tongue', 'confused', 'meh', 'toothy', 'smile');
+        await set(page, '#monkey-limit', '3'); await page.click('#monkey-start');
+        await page.waitForFunction(() => document.getElementById('monkey-status').textContent.includes('Mining finished'));
+        assert.equal(await page.$$eval('#monkey-results article', nodes => nodes.length), 3);
+        assert.match(await page.$eval('#monkey-status', node => node.textContent), /3 candidate\(s\), 3 match/u);
+        const address = await page.$eval('#monkey-results article p.z-mono', node => node.textContent);
+        await page.click('#monkey-results article button'); assert.equal(await page.$eval('#banano-address', node => node.textContent), address);
+        const winner = { schema: 1, seed: await page.$eval('#banano-seed', node => node.value), index: Number(await page.$eval('#banano-index', node => node.value)) };
+        const password = 'synthetic mined winner roundtrip';
+        await set(page, '#banano-password', password);
+        const saved = await downloaded(ui.downloads, () => page.click('#banano-export'), '.bananovault');
+        const magic = 'banano-lab-v1:', packet = Buffer.from(saved.text.trim().slice(magic.length), 'base64');
+        const key = pbkdf2Sync(password, packet.subarray(1, 17), 600000, 32, 'sha256');
+        const decipher = createDecipheriv('aes-256-gcm', key, packet.subarray(17, 29));
+        decipher.setAAD(Buffer.from(magic)); decipher.setAuthTag(packet.subarray(-16));
+        assert.deepEqual(JSON.parse(Buffer.concat([decipher.update(packet.subarray(29, -16)), decipher.final()])), winner);
+        await page.click('#banano-clear'); await set(page, '#banano-password', password);
+        await (await page.$('#banano-file')).uploadFile(saved.path);
+        await page.waitForFunction(() => document.getElementById('banano-status').textContent.includes('Authenticated and re-derived'));
+        assert.equal(await page.$eval('#banano-address', node => node.textContent), address);
+        assert.ok(await page.$('#monkey-preview svg'));
+        assert.equal(await page.$eval('#banano-password', node => node.value), '');
+        assert.deepEqual(await page.evaluate(() => Object.keys(localStorage)), ['zen-theme-id']);
+        await page.select('#monkey-targets', 'crown', 'jester'); await page.select('#monkey-mode', 'all');
+        assert.equal(await page.$eval('#monkey-start', node => node.disabled), true);
+        await page.select('#monkey-mode', 'any'); await page.select('#monkey-targets', 'flamethrower'); await set(page, '#monkey-limit', '20000');
+        await page.click('#monkey-start'); await page.click('#monkey-stop');
+        const stopped = await page.$eval('#monkey-status', node => node.textContent); await delay(120);
+        assert.equal(await page.$eval('#monkey-status', node => node.textContent), stopped); assert.match(stopped, /stopped/u);
+        await page.click('#banano-clear'); assert.equal(await page.$$eval('#monkey-results article', nodes => nodes.length), 0); assert.equal(await page.$('#monkey-preview svg'), null);
+        await page.screenshot({ path: join(screens, 'banano-monkey-offline-miner.png'), fullPage: true });
+      } finally { await ui.close(); }
+    });
     await test('Cryptomonopoly is an actual replayable local game; tabs and mobile picker remain reachable', async () => {
       const ui = await boot(suitePath + '#tool=monopoly'), page = ui.page;
       try {

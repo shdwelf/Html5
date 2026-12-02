@@ -7,6 +7,7 @@ import {
   type Category,
 } from "../src/lib/monkey/accessories";
 import MonkeyAvatar, { officialMonkeyUrl } from "../src/components/MonkeyAvatar";
+import { miscAccessorySvg } from "../src/lib/monkey/offline-art";
 
 /**
  * Ground truth taken from appditto/MonKey (MIT-licensed code and asset
@@ -98,8 +99,21 @@ describe("catalog matches appditto/MonKey", () => {
   });
 });
 
+it("renders all thirteen misc items as distinct original vectors without missing emoji fonts or external assets", () => {
+  const symbols = ACCESSORIES.filter(item => item.category === "misc").map(item => {
+    const svg = miscAccessorySvg(item.id);
+    expect(svg).toContain(`data-offline-accessory="${item.id}"`);
+    expect(svg).not.toMatch(/<(?:text|image|foreignObject)\b/i);
+    expect(svg).toMatch(/<(?:path|rect|circle|ellipse)\b/);
+    return svg;
+  });
+  expect(symbols).toHaveLength(13);
+  expect(new Set(symbols).size).toBe(13);
+  expect(() => miscAccessorySvg('unregistered"><script>')).toThrow(/No independent vector/);
+});
+
 describe("MonkeyAvatar", () => {
-  const ADDR = "ban_1bananobh5rat99qfgt1ptpieie5swmoth1p1jayjjbss1hjm9fh1x3ig6hb";
+  const ADDR = "ban_3i1aq1cchnmbn9x5rsbap8b15akfh7wj7pwskuzi7ahz8oq6cobd99d4r3b7";
 
   it("builds an official URL against the public endpoint", () => {
     const url = officialMonkeyUrl(ADDR, 200);

@@ -7,6 +7,7 @@ import { JSDOM } from 'jsdom';
 import { entropyToMnemonic as independentMnemonic, validateMnemonic as independentValidate } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
 import { unzipSync } from '../vendor/fflate/index.mjs';
+import { CYBERVAULT_COMPANIONS, createCybervaultCompanionFiles } from '../scripts/lib/cybervault-companions.mjs';
 import { RESTORED_APPS, LEGACY_WALLET_ALIASES, buildBacklogApps, createBacklogBuild, restoreCybervault } from '../scripts/build-backlog-apps.mjs';
 import { buildCatalog, REVIEWED_PUBLIC_APP_SLUGS, verifyReviewedPublicApps } from '../scripts/build-html5-offline-launcher-assets.mjs';
 import { auditAppSources } from '../scripts/audit-app-source-inventory.mjs';
@@ -204,12 +205,30 @@ test('Android keeps fresh restored runtime bytes and requires the new real picke
   const gradle = read('apps/html5-offline-launcher/app/build.gradle').toString();
   assert.ok(gradle.includes("inputs.file(new File(repoRoot, 'config/public-app-inventory.json'))"));
   const workflow = read('.github/workflows/html5-offline-launcher-build.yml').toString();
-  const binding = workflow.split('name: Verify synthetic recovery harness is confined to test APKs')[1]?.split('name: Encrypt all three APK profiles')[0];
-  assert.ok(binding.includes('if profile != "private":'));
+  const binding = workflow.split('name: Verify synthetic recovery harness is confined to test APKs')[1]?.split('name: Encrypt all four APK profiles')[0];
+  assert.ok(binding.includes('if profile != "private" and profile != "volume2":'));
   for (const app of RESTORED_APPS) assert.ok(binding.includes(`"${app.slug}"`), app.slug + ' fresh APK byte binding');
   const smoke = read('apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/LocalFileExportSmokeTest.java').toString();
   for (const marker of ['restoredAppsUseRealSubnetMathAndNativeEncryptedFileRoundTrips', 'app-netscope.invalid', 'app-network-topology.invalid', 'app-cybervault.invalid', '"haiku-workbench", "cybervault"', 'WebViewTestInput.tapFramedElement(instrumentation, web, frames, "vault-file")', 'banano-research.bananovault', 'Authenticated and re-derived one account.', 'pickerTrusted', 'read-back verified', 'Authenticated and validated 1 records.']) assert.ok(smoke.includes(marker), marker);
   assert.equal((smoke.match(/@Test\b/gu) ?? []).length, 8);
   const runner = read('scripts/test-html5-android-webview.sh').toString();
   for (const marker of ['run_tests public-local-files', 'run_tests network-local-files', 'org.arena.html5launcher.LocalFileExportSmokeTest']) assert.ok(runner.includes(marker));
+});
+
+// A link/gate saying a tool exists is not an integrated application.
+test('Cybervault contains all seven complete local apps, including codec corresponding source, in its real portable archive', () => {
+  const archive = unzipSync(read('cybervault.xdc'));
+  const receipt = JSON.parse(Buffer.from(archive['companions.json']).toString());
+  assert.equal(receipt.offline, true); assert.equal(receipt.apps.length, 7);
+  assert.deepEqual(receipt.apps.map(app => app.slug), CYBERVAULT_COMPANIONS.map(app => app.slug));
+  const expected = createCybervaultCompanionFiles();
+  for (const [name, bytes] of expected) assert.deepEqual(Buffer.from(archive[name]), bytes, name + ' exact canonical bytes');
+  assert.ok(archive['companions/djvu-reader/ebook/djvu-corresponding-source.zip']);
+  assert.ok(archive['companions/postcard-forge/vendor/djvujs/src/DjVuWorker.js']);
+  assert.ok(archive['companions/postcard-forge/LICENSE']);
+  assert.ok(archive['companions/wikiinajar/docs.json']);
+  const html = Buffer.from(archive['index.html']).toString();
+  for (const app of CYBERVAULT_COMPANIONS) assert.ok(html.includes('./companions/' + app.slug + '/index.html'));
+  assert.doesNotMatch(html, /Open maintained local tool|try externally|requires the full app library|not bundled inside this standalone archive/iu);
+  assert.ok(!Object.keys(archive).some(name => /cdfwps|ramrod-local-player|recipient-public|dna_dashboard/iu.test(name)), 'no private archive/owner key/family source');
 });

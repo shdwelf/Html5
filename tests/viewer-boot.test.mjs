@@ -92,10 +92,18 @@ async function bootPage(pageFile, tickMs = 600) {
   let rafN = 0;
   window.requestAnimationFrame = (cb) => (rafN++ > 60 ? 0 : setTimeout(() => cb(Date.now()), 0));
   window.cancelAnimationFrame = (id) => clearTimeout(id);
-  window.matchMedia = window.matchMedia || (() => ({ matches: false, addEventListener() {}, addListener() {} }));
+  window.matchMedia = window.matchMedia || ((query) => ({
+    media: String(query),
+    get matches() {
+      const maxWidth = String(query).match(/\(max-width:\s*(\d+)px\)/);
+      return maxWidth ? globalThis.innerWidth <= Number(maxWidth[1]) : false;
+    },
+    addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {},
+  }));
 
   globalThis.window = window;
   globalThis.document = window.document;
+  globalThis.matchMedia = window.matchMedia.bind(window);
   globalThis.requestAnimationFrame = window.requestAnimationFrame;
   globalThis.cancelAnimationFrame = window.cancelAnimationFrame;
   try { Object.defineProperty(globalThis, "navigator", { value: window.navigator, configurable: true }); } catch {}

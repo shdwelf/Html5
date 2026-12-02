@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/validate-html5-recipient-inputs.mjs'
       - 'tests/html5-recipient-inputs.test.mjs'
+      - 'scripts/verify-html5-apk-backup.mjs'
+      - 'tests/html5-apk-backup.test.mjs'
       - 'apps/html5-offline-launcher/**'
       - 'apps/ads-b-radar-scope'
       - 'apps/news-globe.html'
@@ -28,12 +30,34 @@ on:
       - 'scripts/build-html5-offline-launcher-assets.mjs'
       - 'scripts/build-sound-apps.mjs'
       - 'scripts/build-html5-browser-catalog.mjs'
+      - 'scripts/lib/cybervault-companions.mjs'
+      - 'apps/postcard-forge/**'
+      - 'scripts/build-postcard-forge.mjs'
       - 'scripts/build-backlog-apps.mjs'
       - 'config/public-app-inventory.json'
+      - 'config/html5-offline-volumes.json'
+      - 'scripts/lib/html5-offline-volumes.mjs'
+      - 'scripts/lib/html5-network-icons.mjs'
+      - 'scripts/verify-html5-network-icons.py'
+      - 'scripts/test-html5-network-icons.sh'
+      - 'tests/html5-network-icons*'
+      - 'tests/fixtures/PackagedIconAliasesTest.java'
+      - 'scripts/verify-html5-volume-apks.py'
+      - 'scripts/test-html5-volume-coinstall.sh'
+      - 'tests/html5-offline-volumes*'
+      - 'tests/html5-volume-apks.py'
       - 'apps/network-topology/**'
       - 'apps/poetic-wallet/**'
       - 'apps/haiku-workbench/**'
       - 'scripts/lib/haiku-workbench.mjs'
+      - 'scripts/lib/cybervault-natal.mjs'
+      - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'src/lib/monkey/**'
+      - 'src/components/Monkey*.tsx'
+      - 'tests/cybervault-natal*.mjs'
+      - 'tests/monkey-protocol.test.mjs'
+      - 'test/monkey*.ts*'
+      - 'tools/monkey-reference-vectors.py'
       - 'tests/haiku-workbench*.mjs'
       - 'tests/fixtures/haiku-workbench/**'
       - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
@@ -63,6 +87,8 @@ on:
     paths:
       - 'scripts/validate-html5-recipient-inputs.mjs'
       - 'tests/html5-recipient-inputs.test.mjs'
+      - 'scripts/verify-html5-apk-backup.mjs'
+      - 'tests/html5-apk-backup.test.mjs'
       - 'apps/html5-offline-launcher/**'
       - 'apps/ads-b-radar-scope'
       - 'apps/news-globe.html'
@@ -85,12 +111,34 @@ on:
       - 'scripts/build-html5-offline-launcher-assets.mjs'
       - 'scripts/build-sound-apps.mjs'
       - 'scripts/build-html5-browser-catalog.mjs'
+      - 'scripts/lib/cybervault-companions.mjs'
+      - 'apps/postcard-forge/**'
+      - 'scripts/build-postcard-forge.mjs'
       - 'scripts/build-backlog-apps.mjs'
       - 'config/public-app-inventory.json'
+      - 'config/html5-offline-volumes.json'
+      - 'scripts/lib/html5-offline-volumes.mjs'
+      - 'scripts/lib/html5-network-icons.mjs'
+      - 'scripts/verify-html5-network-icons.py'
+      - 'scripts/test-html5-network-icons.sh'
+      - 'tests/html5-network-icons*'
+      - 'tests/fixtures/PackagedIconAliasesTest.java'
+      - 'scripts/verify-html5-volume-apks.py'
+      - 'scripts/test-html5-volume-coinstall.sh'
+      - 'tests/html5-offline-volumes*'
+      - 'tests/html5-volume-apks.py'
       - 'apps/network-topology/**'
       - 'apps/poetic-wallet/**'
       - 'apps/haiku-workbench/**'
       - 'scripts/lib/haiku-workbench.mjs'
+      - 'scripts/lib/cybervault-natal.mjs'
+      - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'src/lib/monkey/**'
+      - 'src/components/Monkey*.tsx'
+      - 'tests/cybervault-natal*.mjs'
+      - 'tests/monkey-protocol.test.mjs'
+      - 'test/monkey*.ts*'
+      - 'tools/monkey-reference-vectors.py'
       - 'tests/haiku-workbench*.mjs'
       - 'tests/fixtures/haiku-workbench/**'
       - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
@@ -119,7 +167,7 @@ on:
   workflow_dispatch:
     inputs:
       recipient_public_key:
-        description: 'Optional armored OpenPGP public key: encrypt public, network and private APKs; only ciphertext is exported on this dispatch.'
+        description: 'Optional armored OpenPGP public key: encrypt both offline volumes plus network and private APKs; only ciphertext is exported on this dispatch.'
         required: false
         type: string
         default: ''
@@ -137,7 +185,7 @@ on:
           - modern-v6
         default: classic-v4
       upload_to_drive:
-        description: 'Opt-in ciphertext-only transfer through three one-time Drive upload sessions held in HTML5_RELEASE_UPLOAD_SESSIONS; no account token.'
+        description: 'Opt-in ciphertext-only transfer through four one-time Drive upload sessions held in HTML5_RELEASE_UPLOAD_SESSIONS; no account token.'
         required: false
         type: boolean
         default: false
@@ -177,8 +225,14 @@ jobs:
       - name: Install locked OpenPGP encryption dependency
         run: npm ci --ignore-scripts --no-audit --no-fund
 
+      - name: Prepare full local Cybervault companions from canonical sources
+        run: node scripts/build-backlog-apps.mjs --prepare-companions
+
       - name: Test launcher inventory and offline policy
-        run: node --test tests/html5-offline-launcher.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
+        run: node --test tests/html5-network-icons.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-apk-backup.test.mjs tests/html5-offline-volumes.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
+
+      - name: Test independent compiled-volume content verifier
+        run: python3 tests/html5-volume-apks.py
 
       - name: Validate synthetic Android recovery fixture with actual Chromium workers
         run: REQUIRE_OPENPGP_BROWSER=1 node tests/html5-android-recovery-browser.mjs
@@ -207,10 +261,13 @@ jobs:
         run: node scripts/build-armstrong-madison.mjs --check && node --test tests/armstrong-madison.test.mjs && node tests/armstrong-madison-browser.mjs
 
       - name: Validate restored topology and research apps without weakening device gates
-        run: node scripts/build-backlog-apps.mjs --check && node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs && node tests/backlog-apps-browser.mjs && node tests/haiku-workbench-browser.mjs
+        run: node scripts/build-backlog-apps.mjs --check && node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs tests/cybervault-natal.test.mjs tests/monkey-protocol.test.mjs && node tests/backlog-apps-browser.mjs && node tests/haiku-workbench-browser.mjs && node tests/cybervault-natal-browser.mjs
 
       - name: Validate public app inventory
         run: node scripts/build-html5-offline-launcher-assets.mjs --check --profile public
+
+      - name: Validate exact offline volume partition and desktop catalog UI
+        run: node scripts/build-html5-offline-launcher-assets.mjs --check --profile volume1 && node scripts/build-html5-offline-launcher-assets.mjs --check --profile volume2 && node tests/html5-offline-volumes-browser.mjs
 
       - name: Validate private app allowlist
         run: node scripts/build-html5-offline-launcher-assets.mjs --check --profile private
@@ -239,9 +296,33 @@ jobs:
         working-directory: apps/html5-offline-launcher
         run: bash ../../scripts/run-html5-android-ci.sh app/build/android-public-build.log -- ./gradlew --no-daemon --stacktrace :app:assemblePublicDebug
 
+      - name: Build independently installable Volume 2 debug APK
+        working-directory: apps/html5-offline-launcher
+        run: bash ../../scripts/run-html5-android-ci.sh app/build/android-volume2-build.log -- ./gradlew --no-daemon --stacktrace :app:assembleVolume2Debug
+
+      - name: Verify both offline volume APK identities, permissions and source bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          for profile in public volume2; do
+            apk="apps/html5-offline-launcher/app/build/outputs/apk/$profile/debug/app-$profile-debug.apk"
+            expected=org.arena.html5launcher
+            source_profile=volume1
+            if [ "$profile" = volume2 ]; then expected="$expected.volume2"; source_profile=volume2; fi
+            aapt="$ANDROID_HOME/build-tools/34.0.0/aapt"
+            "$aapt" dump badging "$apk" | grep -F "package: name='$expected' "
+            permissions="$("$aapt" dump permissions "$apk")"
+            ! grep -Fq 'android.permission.INTERNET' <<< "$permissions"
+            if [ "$profile" = volume2 ]; then
+              ! grep -Fq 'android.permission.RECORD_AUDIO' <<< "$permissions"
+              ! grep -Fq 'android.permission.MODIFY_AUDIO_SETTINGS' <<< "$permissions"
+            fi
+            python3 scripts/verify-html5-volume-apks.py --profile "$source_profile" --apk "$apk"
+          done
+
       - name: Compile public and network WebView instrumentation
         working-directory: apps/html5-offline-launcher
-        run: bash ../../scripts/run-html5-android-ci.sh app/build/android-instrumentation-compile.log -- ./gradlew --no-daemon --stacktrace :app:assemblePublicDebugAndroidTest :app:assembleNetworkDebugAndroidTest
+        run: bash ../../scripts/run-html5-android-ci.sh app/build/android-instrumentation-compile.log -- ./gradlew --no-daemon --stacktrace :app:assemblePublicDebugAndroidTest :app:assembleNetworkDebugAndroidTest :app:assembleVolume2DebugAndroidTest
 
       - name: Verify public APK permissions
         shell: bash
@@ -376,6 +457,9 @@ jobs:
           print(f"Network APK matches all {len(expected)} reviewed apps, current coin/OpenPGP assets and INTERNET.")
           PY
 
+      - name: Independently verify every direct and aliased network icon against canonical bytes
+        run: python3 scripts/verify-html5-network-icons.py --apk apps/html5-offline-launcher/app/build/outputs/apk/network/debug/app-network-debug.apk
+
       - name: Verify synthetic recovery harness is confined to test APKs
         shell: bash
         run: |
@@ -386,18 +470,18 @@ jobs:
           root = Path("apps/html5-offline-launcher/app")
           fixture = root.joinpath("src/androidTest/assets/openpgp-recovery-smoke.js").read_bytes()
           message = root.joinpath("src/androidTest/assets/openpgp-message-smoke.json").read_bytes()
-          for profile in ("public", "network", "private"):
+          for profile in ("public", "volume2", "network", "private"):
               path = root / f"build/outputs/apk/{profile}/debug/app-{profile}-debug.apk"
               with zipfile.ZipFile(path) as apk:
                   if any(name.rsplit("/", 1)[-1] in {"openpgp-recovery-smoke.js", "openpgp-message-smoke.json"} for name in apk.namelist()):
                       raise SystemExit("Synthetic recovery fixture leaked into a production APK")
-                  if profile != "private":
+                  if profile != "private" and profile != "volume2":
                       for app in ("openpgp-workbench", "torrent-atlas", "armstrong-madison", "network-topology", "netscope", "cybervault", "haiku-workbench"):
                           source_root = Path("public/apps") / app
                           for source in source_root.rglob("*"):
                               if source.is_file() and apk.read(f"assets/apps/{app}/"+source.relative_to(source_root).as_posix()) != source.read_bytes():
                                   raise SystemExit(f"Stale/missing {app} runtime asset in {profile} APK: {source.name}")
-          for profile in ("public", "network"):
+          for profile in ("public", "network", "volume2"):
               path = root / f"build/outputs/apk/androidTest/{profile}/debug/app-{profile}-debug-androidTest.apk"
               with zipfile.ZipFile(path) as apk:
                   if apk.read("assets/openpgp-recovery-smoke.js") != fixture:
@@ -407,9 +491,25 @@ jobs:
           print("Fresh synthetic recovery source is in test APKs only; no generated private fixture is packaged.")
           PY
 
+      # This project budget is independent of GitHub/cloud upload limits.
+      # Preflight ALL profiles before ANY APK encryption/export, including a
+      # recipient dispatch. Never split bytes and call the parts installable APKs.
+      - name: Generate all four APK checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          for profile in public volume2 network private; do
+            apk="apps/html5-offline-launcher/app/build/outputs/apk/${profile}/debug/app-${profile}-debug.apk"
+            test -s "$apk"
+            sha256sum "$apk" > "${apk}.sha256"
+          done
+
+      - name: Verify all four APK size and SHA-256 gates
+        run: node scripts/verify-html5-apk-backup.mjs
+
       # Export verified builds before device tests. An emulator timeout must
       # not discard successful build/encryption work or expose a private APK.
-      - name: Encrypt all three APK profiles for supplied OpenPGP recipient
+      - name: Encrypt all four APK profiles for supplied OpenPGP recipient
         if: ${{ inputs.recipient_public_key != '' }}
         shell: bash
         env:
@@ -422,7 +522,7 @@ jobs:
           recipient="$RUNNER_TEMP/apk-recipient-public.asc"
           trap 'rm -f "$recipient"' EXIT
           printf '%s\n' "$RECIPIENT_PUBLIC_KEY" > "$recipient"
-          for profile in public network private; do
+          for profile in public volume2 network private; do
             apk="apps/html5-offline-launcher/app/build/outputs/apk/$profile/debug/app-$profile-debug.apk"
             test -s "$apk"
             node scripts/encrypt-openpgp-backup.mjs \
@@ -435,7 +535,7 @@ jobs:
           done
           node --input-type=module <<'JS'
           import { readFileSync } from "node:fs";
-          for (const profile of ["public", "network", "private"]) {
+          for (const profile of ["public", "volume2", "network", "private"]) {
             const receipt = JSON.parse(readFileSync(`${process.env.RUNNER_TEMP}/encrypted-apks/app-${profile}-debug.apk.gpg.json`, "utf8"));
             const safe = JSON.stringify({ profile, receipt }).replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
             console.log(`::notice title=Encrypted-APK-receipt::${safe}`);
@@ -469,20 +569,6 @@ jobs:
           ls -lh "$apk"
           sha256sum "$apk"
 
-      - name: Generate public and network APK checksums
-        shell: bash
-        run: |
-          set -euo pipefail
-          for profile in public network; do
-            apk="apps/html5-offline-launcher/app/build/outputs/apk/${profile}/debug/app-${profile}-debug.apk"
-            test -s "$apk"
-            sha256sum "$apk" > "${apk}.sha256"
-          done
-
-      - name: Verify public and network APK backup files (non-recipient builds only)
-        if: ${{ inputs.recipient_public_key == '' }}
-        run: node scripts/verify-html5-apk-backup.mjs
-
       - name: Upload public APK for backup (non-recipient builds only)
         if: ${{ inputs.recipient_public_key == '' }}
         uses: actions/upload-artifact@v4
@@ -491,6 +577,17 @@ jobs:
           path: |
             apps/html5-offline-launcher/app/build/outputs/apk/public/debug/app-public-debug.apk
             apps/html5-offline-launcher/app/build/outputs/apk/public/debug/app-public-debug.apk.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Volume 2 APK for backup (non-recipient builds only)
+        if: ${{ inputs.recipient_public_key == '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: html5-offline-launcher-volume2-debug-apk
+          path: |
+            apps/html5-offline-launcher/app/build/outputs/apk/volume2/debug/app-volume2-debug.apk
+            apps/html5-offline-launcher/app/build/outputs/apk/volume2/debug/app-volume2-debug.apk.sha256
           if-no-files-found: error
           retention-days: 30
 
@@ -543,7 +640,7 @@ jobs:
           # This action runs each nonempty script line in a separate shell; keep these scripts on one line.
           pre-emulator-launch-script: >-
             { set -e; sed -i '/^hw[.]lcd[.]density=/d' "$ANDROID_AVD_HOME/test.avd/config.ini"; printf '\nhw.lcd.density=280\n' >> "$ANDROID_AVD_HOME/test.avd/config.ini"; mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"; pulseaudio -n --daemonize=yes --exit-idle-time=-1 --log-target="file:$RUNNER_TEMP/pulseaudio.log" --load="module-native-protocol-unix socket=${PULSE_SERVER#unix:} auth-anonymous=1" --load="module-null-sink sink_name=ci_mic_bus"; pactl set-default-source ci_mic_bus.monitor; echo "PWD=$PWD"; echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"; ls -l /dev/kvm || true; grep -E '^(hw[.]audioInput|hw[.]audioOutput)=' "$ANDROID_AVD_HOME/test.avd/config.ini" || true; pactl info; pactl list short sources; "$ANDROID_HOME/emulator/emulator" -version || true; } > app/build/emulator-prelaunch.log 2>&1
-          script: bash ../../scripts/test-html5-android-webview.sh
+          script: bash ../../scripts/test-html5-network-icons.sh && bash ../../scripts/test-html5-volume-coinstall.sh && bash ../../scripts/test-html5-android-webview.sh
 
       - name: Surface per-phase Android WebView results
         if: ${{ always() && steps.android-smoke-tests.outcome != 'skipped' }}

@@ -16,7 +16,15 @@
     ],
     "privateAllowlistChanged": false,
     "microphoneAllowlistChanged": false,
-    "compatibilityAliasDirectories": 3
+    "compatibilityAliasDirectories": 3,
+    "offlineVolumes": {
+      "volume1": 38,
+      "volume2": 68,
+      "exactUnion": 106,
+      "independentInstalls": true,
+      "automaticMigration": false,
+      "compiledAcceptance": "pending"
+    }
   },
   "deliveredApps": [
     {
@@ -619,7 +627,7 @@
       "report": "docs/document-workshop-research.md",
       "selectedWikiDraft": "docs/github-wiki/Document-Workshop.md",
       "copilotReminder": ".github/copilot-instructions.md",
-      "ebookStatus": "Bounded lossy local conversion in existing reader, actual standalone/XDC/JAR readback; not all-type universal conversion/DRM removal.",
+      "ebookStatus": "Canonical reader/Cybervault add bundled PDF.js, text-only office, bounded MOBI6/PalmDOC and HTMLZ/TXTZ. 15 Node/5 Chromium controls pass locally; current extracted wiki XDC and actual focused JAR also pass PDF conversion/readback. Historical SITE-K receipt remains scoped to its older payload. Not a universal Calibre/Ghostscript/DRM port.",
       "printingStatus": "Four original calibration sets remain blank. Bounded POSIX CLI imposes supplied static PDF content into A4/Letter 8/16-page signatures with left/default or right binding; eight independent digital render cases/56 faces/104 placements pass locally. Slot ordering only, no bidi/reflow, physical proof or in-browser imposition.",
       "ramrodStatus": "Supplied cdfwps.rar hash-verified privately. New all-files default preserves all 34 files/four directories, full paths and bytes; old 23-file selection requires explicit dos-only. Existing Headline Harry runtime assets are byte-identical; original DOS chain/initial graphics/reset observed. Windows/installer/config/source/log/PCX retained as inert data. No full-level/edition/device/host/security or target Ghidra/decryption acceptance. READ.ME forbids redistribution; no game bytes in Git/CI; CASEFILES bounds unchanged.",
       "geeStatus": "CentOS Dockerfile unbuilt; no installed encrypted bootable QCOW2; retained USGS source bytes 2,809,013, actual Fusion import zero, built database unknown.",
@@ -631,5 +639,39 @@
         "Remote GitHub Wiki initialization/publication"
       ]
     }
+  },
+  "workingTreeUpdates": {
+    "natal": {
+      "scope": "Responsive square canvas; real PNG/JSON downloads; explicit session inbox to validated Files import under /vault/natal",
+      "unitCases": 3,
+      "chromiumCases": 2,
+      "widths": [
+        1280,
+        390,
+        320
+      ],
+      "actualAstrologicalEphemeris": false,
+      "nativeAcceptance": "not-run"
+    },
+    "monkey": {
+      "scope": "Reuses account derivation; ports pinned Go default-seed trait selection; bounded integrated miner plus existing independent SVG",
+      "independentPythonVectors": 130,
+      "nodeCases": 4,
+      "vitestCases": 18,
+      "chromiumIntegratedCase": "passed within 11-case suite, including mined winner -> independent encrypted-file decoding -> authenticated re-import",
+      "officialArtworkBundled": false,
+      "liveServiceParity": "not-verified",
+      "privateStorage": "memory-only; existing explicit encrypted export reused",
+      "offlineArtwork": "Original vectors; all 13 misc items now font-independent, including visibly rendered flame. Not restricted official artwork."
+    },
+    "ebooks": {
+      "scope": "Local PDF.js + body-text DOCX/ODT/RTF + bounded MOBI6/PalmDOC + one-document HTMLZ/TXTZ in canonical reader and Cybervault companion",
+      "nodeCases": 15,
+      "chromiumCases": 5,
+      "legacyWikiJarRepackage": "current extracted wiki XDC and actual focused JAR from empty directory pass, each with local PDF -> DjVu -> independent graphics readback",
+      "universalCalibreGhostscriptPort": false,
+      "encryptedBootableQcow2": "not-built"
+    },
+    "release": "Scoped local validation only; NOT exact-head remote CI/native completion. Inspect PR263 and all four actual APK size/install gates before merge."
   }
 }

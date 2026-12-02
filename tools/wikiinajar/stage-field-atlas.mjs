@@ -4,10 +4,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { buildDalton } from '../../scripts/build-dalton-canyon.mjs';
+import { prepareEbookBrowserDependencies } from '../../scripts/lib/ebook-browser-dependencies.mjs';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
 export const ATLAS_NAME='san-gabriel-valley-field-atlas.djvu';
 export const WIKI_FIELD_APPS=Object.freeze({ 'field-atlas':'sgv-screensaver','djvu-reader':'djvu-reader','azusa-canyon':'azusa-canyon' });
 export function stageWikiFieldAtlas(destination){
+  // Only regenerates ignored, exact-lock runtime data; never rewrites tracked source.
+  prepareEbookBrowserDependencies();
   buildDalton({check:true}); // Do not silently bundle stale source heights, VRML or citations.
   const manifest=JSON.parse(readFileSync(path.join(ROOT,'assets/sgv/atlas-manifest.json'),'utf8'));
   const bytes=readFileSync(path.join(ROOT,'assets/sgv',ATLAS_NAME));

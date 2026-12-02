@@ -95,6 +95,8 @@ const POST_MERGE_OPS = [
   // Round 80: bounded, passive SnapSafe SECV v1 structural inspector.
   "snapSafeSecv",
   "fheMaskLab",
+  // Document workshop: passive, bounded DOS MZ executable-header inspector.
+  "dosExecutableHeader",
 ];
 
 test("merged CyberChef keeps both repositories' recipe sets", () => {

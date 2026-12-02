@@ -61,7 +61,7 @@ test('actual classic wiki XDC renders all eight atlas pages and ships the refine
     await page.goto(origin + '/djvu-reader/index.html', { waitUntil: 'load' });
     await page.click('#atlasButton');
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Page 1 of 8 rendered locally.');
-    await assertEmbeddedEbook(page);
+    await assertEmbeddedEbook(page,{pdf:true});
     await page.goto(origin + '/azusa-canyon/index.html', { waitUntil: 'load' });
     await page.waitForFunction(() => document.getElementById('status')?.textContent.startsWith('Local concept loaded'));
     await page.goto(origin+'/field-atlas/dalton/index.html',{waitUntil:'load'});

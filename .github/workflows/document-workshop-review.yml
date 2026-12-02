@@ -9,6 +9,9 @@ on:
       - 'public/apps/djvu-reader/**'
       - 'public/apps/cyberchef/**'
       - 'scripts/build-ebook-converter.mjs'
+      - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'package.json'
+      - 'package-lock.json'
       - 'scripts/build-postcard-forge.mjs'
       - 'scripts/build-book-templates.mjs'
       - 'tests/ebook-converter*'
@@ -64,7 +67,9 @@ jobs:
         run: |
           node scripts/build-book-templates.mjs --check
           node scripts/build-postcard-forge.mjs --check
+          node scripts/build-ebook-converter.mjs --prepare-dependencies
           node scripts/build-ebook-converter.mjs --check
+          node scripts/build-backlog-apps.mjs --prepare-companions
           node scripts/build-backlog-apps.mjs --check
           python -m unittest discover -s tests -p test_document_workshop.py -v
           bash -n tools/document-workshop/run-ghidra.sh

@@ -83,7 +83,11 @@ class Controls(unittest.TestCase):
                 receipt = {"sourceRevision": REVISION, "recipientFingerprint": FINGERPRINT, "file": path.name, "ciphertext": upload.digests(path)}
                 Path(f"{path}.json").write_text(json.dumps(receipt))
                 sessions["profiles"][profile] = {"fileName": f"html5-{profile}-debug.apk.gpg", "sessionUri": f"https://www.googleapis.com/upload/drive/v3/files?upload_id=synthetic_{profile}"}
-            self.assertEqual(len(upload.prepare(json.dumps(sessions), root, REVISION, FINGERPRINT)), 3)
+            self.assertEqual(len(upload.prepare(json.dumps(sessions), root, REVISION, FINGERPRINT)), 4)
+            obsolete = json.loads(json.dumps(sessions))
+            del obsolete["profiles"]["volume2"]
+            with self.assertRaisesRegex(ValueError, "all four"):
+                upload.prepare(json.dumps(obsolete), root, REVISION, FINGERPRINT)
             for uri in ["http://www.googleapis.com/upload/drive/v3/files?upload_id=x", "https://evil.invalid/upload/drive/v3/files?upload_id=x", "https://www.googleapis.com/unscoped", "https://user:secret@www.googleapis.com/upload/drive/v3/files?upload_id=x"]:
                 changed = json.loads(json.dumps(sessions))
                 changed["profiles"]["private"]["sessionUri"] = uri
@@ -107,7 +111,7 @@ class Controls(unittest.TestCase):
                 receipt = {"sourceRevision": REVISION, "recipientFingerprint": fingerprint, "file": path.name, "ciphertext": upload.digests(path)}
                 Path(f"{path}.json").write_text(json.dumps(receipt))
                 sessions["profiles"][profile] = {"fileName": f"html5-{profile}-debug.apk.gpg", "sessionUri": f"https://www.googleapis.com/upload/drive/v3/files?upload_id=synthetic_{profile}"}
-            self.assertEqual(len(upload.prepare(json.dumps(sessions), root, REVISION, fingerprint)), 3)
+            self.assertEqual(len(upload.prepare(json.dumps(sessions), root, REVISION, fingerprint)), 4)
             for invalid in ["B" * 16, "B" * 63, "B" * 65, "G" * 64, "b" * 64]:
                 with self.assertRaises(ValueError):
                     upload.prepare(json.dumps(sessions), root, REVISION, invalid)

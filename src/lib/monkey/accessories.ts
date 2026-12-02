@@ -1,3 +1,5 @@
+import { itemProbability } from "./protocol.ts";
+
 // Catalog of MonKey accessories with rarity data
 // Source: https://github.com/appditto/MonKey weights and
 // https://gist.github.com/Vyryn/0e1f7003773faf015308f9b4aeb7d11d
@@ -8,7 +10,8 @@
 // `weight` is the per-category sampling weight from the appditto repo.
 // `categoryOdds` is the chance that the category itself is present on a monkey.
 // `categoryTotal` is the sum of weights across all items in that category.
-// True overall probability = (weight / categoryTotal) * categoryOdds
+// Exact discrete probability comes from the pinned Go byte thresholds and
+// 12-bit weighted intervals, including the index-0 fallback at 0xfff.
 
 export type Category =
   | "glasses"
@@ -49,7 +52,7 @@ export const CATEGORY_TOTAL: Record<Category, number> = {
 };
 
 export function probability(a: AccessoryDef): number {
-  return (a.weight / CATEGORY_TOTAL[a.category]) * CATEGORY_ODDS[a.category];
+  return itemProbability(a.category, a.match);
 }
 
 export function oneInN(a: AccessoryDef): number {

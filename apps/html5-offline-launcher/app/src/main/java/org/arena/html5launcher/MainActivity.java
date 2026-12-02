@@ -78,9 +78,7 @@ public final class MainActivity extends Activity {
         toolbar.addView(titleColumn, titleColumnParams);
 
         pageTitle = new TextView(this);
-        pageTitle.setText(BuildConfig.NETWORK_ENABLED
-                ? "HTML5 Network Library"
-                : "HTML5 Offline Library");
+        pageTitle.setText(getApplicationInfo().loadLabel(getPackageManager()));
         pageTitle.setTextColor(Color.WHITE);
         pageTitle.setTextSize(15);
         pageTitle.setSingleLine(true);

@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "scope": "Independent Python translation of pinned Go selection, not a live API oracle",
+  "vectors": [
+    {
+      "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "files": [
+        "eye-patch-[w-0.5].svg",
+        "bandana-[w-1].svg",
+        "banana-hands-[above-hands][removes-hands][w-1].svg",
+        "overalls-blue[w-1].svg",
+        "sneakers-blue-[removes-feet][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "files": [
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "247763b95aeb8a3ef97c9b231485e289c71bd3e9e4a743627153a68b0fa79998",
+      "files": [
+        "beanie-[w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "3b5ef2f0a777e1dce21abc1559879b326d947161f0ca4fa5640e745ab480692a",
+      "files": [
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6ff12aa11697e5f7c4a653483625bf9991af8428beebfce22fd5c26dd1877fe8",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "2649dc56b42ea63c9664dd4a31780339b96b00b0861e717e7246d8064f57c615",
+      "files": [
+        "beanie-long-[colorable-random][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "f80c5f4fa5d500971dc7682430ea6b5f02ca875645e9c5f31a575b559a3b76eb",
+      "files": [
+        "glasses-nerd-green-[w-1].svg",
+        "microphone-[above-hands][removes-hand-right][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "ec0253b2bf8bbaf88abe5dc894da60c6a013a118097d637e13fa48f2f07cd010",
+      "files": [
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "3f0f00e78cfc3342f1b8889a0fccef2a0545886420197861af7f2aaeec47aa71",
+      "files": [
+        "eye-patch-[w-0.5].svg",
+        "fedora-[w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8f135775d542bee3c10d30fb3d0e328be1a3403986b6918452db8d5d536b6bbd",
+      "files": [
+        "overalls-red[w-1].svg",
+        "socks-v-stripe-[colorable-random][removes-feet][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "e73ef422af8e593875b126b1069e2ce7289f524ee7f59e5c9c646d97a78661ee",
+      "files": [
+        "bandana-[w-1].svg",
+        "socks-v-stripe-[colorable-random][removes-feet][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6423b3bbc3c241444d5be04fcf2534cb1d81b6c1ddb8e4693ee0d78b36609986",
+      "files": [
+        "fedora-[w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "90d3603338377b48e4a7dff3e815950b2adcb8e7138e30fa4d7ab78883d694bb",
+      "files": [
+        "hat-cowboy-[w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "ccada1b7aa5bcd008a28fb6bac2ef35fd7b68c1891c8e10eb8bc4875df98c432",
+      "files": [
+        "cap-smug-[w-0.8].svg",
+        "tshirt-short-white[w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "70a3885acc8918ff43c527f354866473448c679d21ee49f76de7d9fe2bb8ca6d",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "club-[above-hands][removes-hands][w-1].svg",
+        "sneakers-red-[removes-feet][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "e82e89bcff31e805d4fd7b5a6904d22ca61de0689f16773d2de447216b79b1c9",
+      "files": [
+        "cap-bebe-[w-0.8].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "1aadb735ace64594180ccb353334a3df27b4208da9eaa6c43b20b26ca0db9543",
+      "files": [
+        "bowtie-[above-hands][w-1].svg",
+        "overalls-red[w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8dcf24c9b0f4be50c6aeb87c1bfe3e33793d050dcc85daafe87de8be20bbacf1",
+      "files": [
+        "beanie-banano-[w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "3dd2cfd2b196a08fdd1882966b74c730c890ff9c86b675ed664e42fc4c739d5f",
+      "files": [
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "7698f6335d1c44cba1a76b9d15a0651fdc144eb85e90b620b2e68801c87dad99",
+      "files": [
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "42bd50e40eee00a6e7fc92fcddf773a37bde9264de4152d327e890c5872b369c",
+      "files": [
+        "sunglasses-aviator-yellow-[removes-eyes][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "589ca8eb3338a773c7f829bed88925b0dbe406f802433c97b6e5d31d529513a0",
+      "files": [
+        "socks-v-stripe-[colorable-random][removes-feet][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "c17d74920deb536a34f9445db7ad2969b7340954bf2eb56eb5c8087bf8b9c68d",
+      "files": [
+        "necklace-boss-[above-shirts-pants][w-0.75].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6ecf29ba57707676a804de11b279dd0a06bfdd1929de9b11a5730f3c6ef98997",
+      "files": [
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "b3d1dcdb25a0ed507b78c40f1c9960c6fa02c9ca71a61b859cf9b82c60d54d39",
+      "files": [
+        "beanie-banano-[w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "f2c53c00632caa2e49c9ab5a4736c9c2cc9a1859cb70ea70769d351babfeddb0",
+      "files": [
+        "cap-[w-0.8].svg",
+        "club-[above-hands][removes-hands][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "973bb23fc7a7b688a8ea2876c2a8123b54aa99aa2fb74ff123f5c5df4e68672b",
+      "files": [
+        "socks-h-stripe-[removes-feet][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "9add320caee1dc1f5a8b92fae4100f5deaa27a39a5917bbbf4e9380e70820871",
+      "files": [
+        "hat-cowboy-[w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "850332053c207eeb6ba98474866dcc956a0876505fab3013a3b74a340373ccfe",
+      "files": [
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "9ed7b352e8e16a996e5fb2c1dff5308253ed5defb2272bd0573d851941972731",
+      "files": [
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "fc4ffdc06796afdf8184e7ad872f02b70cb0b45548147bf604b77031cd2e7900",
+      "files": [
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "e6cd6dba7bb6012827c21ccdb962ea875c5ce0e5f4108111e967be85d62a4af2",
+      "files": [
+        "sunglasses-aviator-green-[removes-eyes][w-1].svg",
+        "beanie-long-[colorable-random][w-1].svg",
+        "tie-pink-[above-shirts-pants][w-1].svg",
+        "sneakers-red-[removes-feet][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "f0a68f3f002b8fb09b156a78bea932d2cdf581ab6f33e9fb8ef7a1c030e38ddd",
+      "files": [
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "0ca506d58dea21384c50880698cede22cfbae3d6a704109ab7bf021cb1a6ebf3",
+      "files": [
+        "sunglasses-aviator-cyan-[removes-eyes][w-1].svg",
+        "hat-cowboy-[w-1].svg",
+        "banana-right-hand-[above-hands][removes-hand-right][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "a968abf51b0650504c41a7c85ba4ed585688ea63d832ce608fd2640426cec4fd",
+      "files": [
+        "cap-banano-[w-0.8].svg",
+        "camera-[above-shirts-pants][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "c42b6594e17362668674a8822579bcac4ef41dc48fdeac90ecb9c3c23d6eb72c",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "bb6980843cb60103e79b54b011d2b266c18fdf8bb13e91044295c55eaf7ebb93",
+      "files": [
+        "glasses-nerd-cyan-[w-1].svg",
+        "beanie-long-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6f3fde3108de8d924a15ca4fe280c3fbb3317ff2c3fd535ae2be9fea320efbda",
+      "files": [
+        "tie-pink-[above-shirts-pants][w-1].svg",
+        "overalls-blue[w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "bff9822c8b112c99223d3a74158faf53a296bce6a5f3816d0e1357e30dd82690",
+      "files": [
+        "glasses-nerd-cyan-[w-1].svg",
+        "whisky-right-[above-hands][removes-hand-right][w-0.5].svg",
+        "overalls-red[w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "9d3970bbc776b1986fe205086d69d5daffb8fe7188bbd3f1f6bc0b1b03345d51",
+      "files": [
+        "sneakers-red-[removes-feet][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "80ecc3e7eb9ca142c72b89ca34b972d568aba93f4482e1a0af806c6b4b04e0a5",
+      "files": [
+        "beanie-long-[colorable-random][w-1].svg",
+        "pants-flower-[removes-legs][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "bce02e85484748a99d6db1da2499ca380c0634a3a76fd30b32ac2183207fb727",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "82ca788e8a7b3dbfef31dded4e25d1a0a03221d45b85aca24a064d3b7470baed",
+      "files": [
+        "glasses-nerd-green-[w-1].svg",
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6940f64fca1127889f1793b787a6d31e77417086b7919b7a602fc3befcfecaca",
+      "files": [
+        "sunglasses-aviator-cyan-[removes-eyes][w-1].svg",
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "12bc44b1d9251ebd20b5ce74d986a3d2281d7bf7295cc3f68b19a656fe29e6f1",
+      "files": [
+        "sunglasses-aviator-yellow-[removes-eyes][w-1].svg",
+        "club-[above-hands][removes-hands][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "1d9685cf8573d4621c3a84c52c3f578a2d28b54376788e49980573c6df20ad5b",
+      "files": [
+        "banana-right-hand-[above-hands][removes-hand-right][w-1].svg",
+        "tshirt-short-white[w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "6efd99946994c63e03d015dea5b8e02a6930874cbbb3abd527e6b96b379b45b0",
+      "files": [
+        "cap-rick-[w-0.8].svg",
+        "guitar-[above-hands][removes-left-hand][w-1].svg",
+        "sneakers-blue-[removes-feet][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8cf4de93e42d5159abeb8f8a1f27ab1dde1a476e1e5328d98af9419d4d029dd8",
+      "files": [
+        "beanie-banano-[w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "30075c3a1304df62aaf47fa4a594a4f662a2b4c4a4b73a453fb23d503454401f",
+      "files": [
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "95b390a8eb7e3eed7216d018ad17adf8a30edb58803186b09a7d16f3a172d47f",
+      "files": [
+        "sunglasses-aviator-green-[removes-eyes][w-1].svg",
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "22059e06dd62869361e07b28f0cb960a9b960641755c0e519957e710112e2f58",
+      "files": [
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "eaaa298457de3e3a8814fcc803e0069b130c0f1fad5d209c500920626ecc888b",
+      "files": [
+        "eye-patch-[w-0.5].svg",
+        "bandana-[w-1].svg",
+        "pants-flower-[removes-legs][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "bf2799db8bc3e48f442bde8240b56b6b86f84c95f48950d79238058b7df30cd6",
+      "files": [
+        "bowtie-[above-hands][w-1].svg",
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "84a076de55a2ad178696acb65a181df0133fcdce4ceb35f3c255f63e086af50c",
+      "files": [
+        "cap-backwards-[w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "c952ea751dad1d026a8ec9fce12a84f7edce950bb75549e71af1b68bd867c50e",
+      "files": [
+        "sunglasses-thug-[removes-eyes][w-1].svg",
+        "cap-smug-[w-0.8].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "bc28ee13df018063ca981f9fe1bfc067969f1ee460f2aa52032eaf871fd743f1",
+      "files": [
+        "socks-v-stripe-[colorable-random][removes-feet][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "a81f0617bb8cdb0b33751d3166abaf7f8f2b9122fa6d30d11891cd4cd45a08cb",
+      "files": [
+        "cap-bebe-[w-0.8].svg",
+        "necklace-boss-[above-shirts-pants][w-0.75].svg",
+        "sneakers-red-[removes-feet][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "05d9a5e37f75cd1129c338fa4553b09aab5eae75fe8cde9cfe4462ca684aaf5a",
+      "files": [
+        "cap-[w-0.8].svg",
+        "bowtie-[above-hands][w-1].svg",
+        "sneakers-swagger-[removes-feet][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "d0c6b779b899361eeb20700d71ed05e74fab474ff699589df83079f90c5f1283",
+      "files": [
+        "monocle-[w-0.5].svg",
+        "fedora-[w-1].svg",
+        "tshirt-short-white[w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "2e5526800c151871535b62e50c7ca2928187a2692f908fc7e25ad22c8ffb98c2",
+      "files": [
+        "eye-patch-[w-0.5].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "cd3e9456342a7f2a73a720b7e0ce8e65fb305d5be655536abe0cc49a3f59b9a1",
+      "files": [
+        "fedora-long-[w-1].svg",
+        "socks-v-stripe-[colorable-random][removes-feet][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "149aa516ecd725c7ba9846bd3caeccb5a4351fa4f628d0cdb4706989aeeeb906",
+      "files": [
+        "glasses-nerd-green-[w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "884b7d638a3897f9cc7b225fa0e4d506bfe6fb3659381fa2fd1df6c7d7ed53d7",
+      "files": [
+        "sneakers-swagger-[removes-feet][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "5ce16e21d98609d86c47e0d7619b88e25bb1e051d42fd082512a90ad88d43243",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "81b7b73b2f7b14dc2ec4dc61345262959dd652217ba42f8668e6abf4523dfeba",
+      "files": [
+        "glasses-nerd-green-[w-1].svg",
+        "banana-right-hand-[above-hands][removes-hand-right][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "83edca7f9a31989ce7d1d3a61e7b7cab4fc7c0051be0ba2b4467ff36999aa593",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "1bb17f2cfe348e11f1e8c39016e7c6ee14284fd67f7e7f8c2147238d36383da1",
+      "files": [
+        "beanie-[w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "de5854d3a1b90220e8fc3a046df59d96260505e84ce43d930512850209ef0aad",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "cap-backwards-[w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "5a2462c955510251e92c8249ac984010adf36a2d468ea4d9338fa355cd837062",
+      "files": [
+        "sunglasses-aviator-green-[removes-eyes][w-1].svg",
+        "cap-hng-[w-0.8].svg",
+        "overalls-blue[w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "2e65b869ea8c1c835aaa3ec1e91b6daf0c957314b97a63fda763d426eb861591",
+      "files": [
+        "sunglasses-thug-[removes-eyes][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8fca61056f27970ee3111afd402ad4cbad117d3e28c7016fff1d14787d8c77e0",
+      "files": [
+        "beanie-long-banano-[colorable-random][w-1].svg",
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "socks-h-stripe-[removes-feet][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "72e6d70474dda989689d074f2d7124bb6aef56e1fae35849beb3696b44f47342",
+      "files": [
+        "sneakers-green-[removes-feet][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "14fda648ebf4edcff85ddd473d8193e4fd4674cfb127bb8e1e2f138ad612a1c4",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "a97411ab380ad0e884e1b1ec218c2942886f50a6fe93ed4fd03b2f4cf53ac781",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "099d125c3eead9ca7305b9f491e77d5240826981fa1fff7d64217f037ac3e2ae",
+      "files": [
+        "pants-flower-[removes-legs][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "c352430b0470b06f7794822635809138ad858021fc2d4977561bb0c9ffe15df3",
+      "files": [
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "c4cc9807553432d668b5d83af9f72b2fc7d3c4f58d71e37e32f38b4d2535a112",
+      "files": [
+        "sunglasses-thug-[removes-eyes][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "1c23c4468cf0632de9c6923f6836d900030d255be481dd66e0f0228d2ca7c613",
+      "files": [
+        "cap-bebe-[w-0.8].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "100448e1e5b94651c40550dad11b331d1999aa9b8e3f7d4265e5b261ee42e067",
+      "files": [
+        "fedora-[w-1].svg",
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "bbd1a56473485ac343cae830ee340e05155e7ceadfdb32fc0b066769a693f3f4",
+      "files": [
+        "tie-pink-[above-shirts-pants][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "9067c836837ef6d5e7501012346146cff9a109faa25a6352f9afdbda24de6e6d",
+      "files": [
+        "sneakers-green-[removes-feet][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "55542a309895226518868995dd2225a6fcbad1c6d212a3d2ce6c7f6ccbe635a8",
+      "files": [
+        "sunglasses-aviator-yellow-[removes-eyes][w-1].svg",
+        "banana-right-hand-[above-hands][removes-hand-right][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "bfe784e13562414dd40d68d7f465546cde251c4dd2130036282659d838445cfa",
+      "files": [
+        "helmet-viking-[w-1].svg",
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "93ca39efd2e4353296eea6c1ef8e82269f04e9a631027cbd02c1e13e2d10cec0",
+      "files": [
+        "sunglasses-thug-[removes-eyes][w-1].svg",
+        "hat-cowboy-[w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6f2bc238ceda0378939f0c7f6519a6a0240f3e8e0ae956553f2bd05df92cc03b",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "sneakers-swagger-[removes-feet][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "e293707bd7d9a2f44fa6eadbcb445907b758844a625c6b6022c69a34142d8a8c",
+      "files": [
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "ea02715e65e22e3324721077a5650b8ad17fef0388e1548dbfb1bc06d47ba2fd",
+      "files": [
+        "sunglasses-aviator-green-[removes-eyes][w-1].svg",
+        "cap-backwards-[w-1].svg",
+        "guitar-[above-hands][removes-left-hand][w-1].svg",
+        "sneakers-blue-[removes-feet][w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "d1426cc22d0ddffe1162e8b34012013be685e3b7a047d65cb49b86babcb60fd5",
+      "files": [
+        "bowtie-[above-hands][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "22ee0f2a21f3dcc1680fa80f4726e98ce8a5d3140b10c0fed3546df5b4dd06d1",
+      "files": [
+        "overalls-red[w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "5706efe74727230feb18fd3cb32e90131d9360b8bd3385db618b31e1049007f7",
+      "files": [
+        "sunglasses-aviator-green-[removes-eyes][w-1].svg",
+        "hat-cowboy-[w-1].svg",
+        "overalls-blue[w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "b221765fa4598e4a1566b0d5c31b1d78c82c24a5a69c6c66c79e88d7c477747e",
+      "files": [
+        "cap-thonk-[w-0.8].svg",
+        "microphone-[above-hands][removes-hand-right][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "e79f6f6617db7a5644df6e22f19b2310d0548131345b9f0baae84aa24dbb6d8c",
+      "files": [
+        "hat-jester-[unique][w-0.125].svg",
+        "microphone-[above-hands][removes-hand-right][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "9b07a9e7aff2137efd70af56df36215e154e8ff3e919d7dc000625b708898d1d",
+      "files": [
+        "sunglasses-aviator-yellow-[removes-eyes][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "0392e9386adb6ba5c09605bbbcbf1352c82c30ea3b94b3fbebd3b4026e99557c",
+      "files": [
+        "socks-h-stripe-[removes-feet][w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "103789b8c13ef0835e0a74b3e8646e124aa218aba03bf6f4a9d5850d55ba0e0e",
+      "files": [
+        "tshirt-short-white[w-1].svg",
+        "joint-[unique][w-0.06].svg"
+      ]
+    },
+    {
+      "hash": "3ec69b5ee830b6025a54de57bba7961c5c6b49186e4866416474fe827f48d71e",
+      "files": [
+        "cap-thonk-[w-0.8].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "9f7f226b7db1a7b9844061e55911ef9b5603a62bbe033d79461cb306f1bae749",
+      "files": [
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "d94c641bf2d4afddf832d32dba25b89b2a739c458659e61ccfa9abde5eb48f32",
+      "files": [
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "907b271f56ba4c47bd74bf751a4b25601597ca901938f2125c5a6c220269dd63",
+      "files": [
+        "beanie-[w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "cb9a98b3fe79aa18e947f28491da7d13cf662bcafd85c910f968fa1883107b27",
+      "files": [
+        "cap-pepe-[w-0.8].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "db39f14a8e5788e02150496624a855d09ec27146ac1908b3f6073399559f6826",
+      "files": [
+        "banana-right-hand-[above-hands][removes-hand-right][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "7aa6ddab1a6d586ebf5ff6c128d5104762029a4c7184c146248a22a79b586dbe",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6287712793e815fd08001ebc43e56b2eaa4b2d1697ba5d0911ae33fd4e39f5eb",
+      "files": [
+        "glasses-nerd-green-[w-1].svg",
+        "camera-[above-shirts-pants][w-1].svg",
+        "overalls-red[w-1].svg",
+        "sneakers-swagger-[removes-feet][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "ce20f42aed1969b46d6e0a0ebefd609274fab058a58009bf1752c4c1ec2d69ce",
+      "files": [
+        "socks-h-stripe-[removes-feet][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "c778996be5af9d54b050270ed4dde7c9547591f8005e6f5b9b397c63ef400eb8",
+      "files": [
+        "fedora-[w-1].svg",
+        "socks-v-stripe-[colorable-random][removes-feet][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "18356eda7a0d05c4315ef7511f250f3905e954f65603b540b25a47ee3da45874",
+      "files": [
+        "glasses-nerd-cyan-[w-1].svg",
+        "camera-[above-shirts-pants][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "74ed1206af25ba8d69e39f3626122d330710ab53b19dde48cfd6e225b5f2984c",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "ee65fd274e8037295d575c8069813f0baaa6910f84f9c762c4b8138670dcb298",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "beanie-[w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "8de767039597a5bff723e9c9d09ee8dff370f33a898432b6b66fd40dcff97d29",
+      "files": [
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "eb4c36106d8e629c7d66f42193c7f9f1e5e22cf2a50b3f9b3ec41c53005d8337",
+      "files": [
+        "tail-sock-[colorable-random][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "a1fc7a2b3775f63d0cb2dcbe68b1767cc0529074a651dfc17061728d3a7151f1",
+      "files": [
+        "cap-bebe-[w-0.8].svg",
+        "banana-right-hand-[above-hands][removes-hand-right][w-1].svg",
+        "pipe-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "e49f0b706a3d92fe46e6ed80bb666b031301d8d4d3793119afc25aa9a1e91fe0",
+      "files": [
+        "necklace-boss-[above-shirts-pants][w-0.75].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6d21a35b41080029ff3e844162fbaada707a84b8e8416ae09e32c8ab264e4f7a",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "cap-smug-green-[w-0.8].svg",
+        "tshirt-short-white[w-1].svg",
+        "cigar-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "0170d6032311cb99f6bac1342650754945b8009ab0bd44b9d1f9b4f7d9875698",
+      "files": [
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "3459658898873a34c7dba6a0476e46fb037cad7fd0d44976c8cd8d6d7c0656da",
+      "files": [
+        "glasses-nerd-green-[w-1].svg",
+        "hat-cowboy-[w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "42d4877dd0eaae5be854e01b95597d49dff77c2697ee7090fd78fe16ce2a4672",
+      "files": [
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "c0a3a1d61c691e9ffcbabc28aee5ff3420b6bb60ae5504bf5955606b0bafe6cc",
+      "files": [
+        "sunglasses-aviator-green-[removes-eyes][w-1].svg",
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "e931a2a22b0ba781c113925687152d7a2e0a83c4eaa3d6819f5f851a9ef43d5e",
+      "files": [
+        "pants-flower-[removes-legs][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "944a4045585a66bebfce779073b89011008aa73aa9faf185c54c14717aba82b4",
+      "files": [
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "6d63e20f233678dfabfb81e1f3f0ce0615b98c8b8937d110f0e3d150a18c8e6d",
+      "files": [
+        "smile-tongue-[w-0.5].svg"
+      ]
+    },
+    {
+      "hash": "916fd91661675bbeee913d162e82d7b3dd85b04788e2678b8c1765284133fced",
+      "files": [
+        "tail-sock-[colorable-random][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "81227f7bb37bcbbf336fca77557681434d487b8ded3b92b8cdd1dea75c1c6e8d",
+      "files": [
+        "camera-[above-shirts-pants][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8fc58424efe429319ef2c3de8f6246b568f15f02852b681740054c16788fe7af",
+      "files": [
+        "sunglasses-aviator-cyan-[removes-eyes][w-1].svg",
+        "beanie-banano-[w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8b519c9ea93a7de04cc196d199434ba8361a04852019eb1c036481f6c4bdfcd4",
+      "files": [
+        "guitar-[above-hands][removes-left-hand][w-1].svg",
+        "confused-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "633160040bd949b09b6960f15071d8f4ef308ed4fe6f51d416c725e9663080a7",
+      "files": [
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "8624df1c6d89475be52b03f0656a58a3bc34d7c0f03f954e9bd22577509eca8c",
+      "files": [
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "sneakers-swagger-[removes-feet][w-1].svg",
+        "smile-big-teeth-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "ac61301abec2d46e151b6fe8003585c3a42a322f69bfb2c497eba377ae957370",
+      "files": [
+        "banana-hands-[above-hands][removes-hands][w-1].svg",
+        "pants-business-blue-[removes-legs][w-1].svg",
+        "smile-normal-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "16b79bf4fa52f337a13254a305fb6b8c1f804dcfa31998783361731f6314a545",
+      "files": [
+        "bandana-[w-1].svg",
+        "tshirt-long-stripes-[colorable-random][w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "afaf7600d1cd206053c0de985d96aa7c12339e3db149cb0576226f91e873df74",
+      "files": [
+        "glasses-nerd-pink-[w-1].svg",
+        "meh-[w-1].svg"
+      ]
+    },
+    {
+      "hash": "9825241bb4148bc97aca3fa19e2eb8a2c544de9980e924b4ea28716fb026c702",
+      "files": [
+        "smile-big-teeth-[w-1].svg"
+      ]
+    }
+  ]
+}

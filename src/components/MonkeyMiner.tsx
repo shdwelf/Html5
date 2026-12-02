@@ -9,6 +9,7 @@ import {
   type Category,
 } from "../lib/monkey/accessories";
 import { accessoriesFor } from "../lib/monkey/generate";
+import { filterProbability } from "../lib/monkey/protocol";
 import MonkeyAvatar, { type ArtMode } from "./MonkeyAvatar";
 import { PipeOutButton } from "../pipe/PipeButtons";
 import Collapsible from "../shell/Collapsible";
@@ -76,9 +77,7 @@ export default function MonkeyMiner() {
   // Combined chance that one random address satisfies the current filter.
   const hitChance = useMemo(() => {
     const chosen = ACCESSORIES.filter((a) => targets.has(a.id));
-    if (chosen.length === 0) return 0;
-    if (mode === "all") return chosen.reduce((p, a) => p * probability(a), 1);
-    return 1 - chosen.reduce((p, a) => p * (1 - probability(a)), 1);
+    return filterProbability(chosen, mode);
   }, [targets, mode]);
 
   const toggle = (id: string) =>
@@ -90,7 +89,7 @@ export default function MonkeyMiner() {
 
   const mine = useCallback(() => {
     // One synchronous slice per animation frame keeps the UI responsive.
-    const SLICE = 400;
+    const SLICE = 4;
     let localChecked = 0;
     const hits: Found[] = [];
 
@@ -141,7 +140,7 @@ export default function MonkeyMiner() {
   }, [running, mine]);
 
   const start = () => {
-    if (targets.size === 0) return;
+    if (targets.size === 0 || hitChance === 0) return;
     startRef.current = Date.now() - elapsed;
     setRunning(true);
   };
@@ -164,14 +163,14 @@ export default function MonkeyMiner() {
             <h2 className="text-sm font-semibold text-zinc-100">🐒 {TOOL_NAME}</h2>
             <p className="text-[11px] text-zinc-500">
               Generates real Banano wallets and keeps the ones whose monKey wears
-              the accessories you want. Runs fully offline.
+              the accessories you want under the pinned source-default service seed. Runs fully offline; live-service parity is not verified.
             </p>
           </div>
           <div className="flex gap-2">
             {!running ? (
               <button
                 onClick={start}
-                disabled={targets.size === 0}
+                disabled={targets.size === 0 || hitChance === 0}
                 className="rounded-lg bg-amber-500 px-4 py-2 text-sm font-bold text-zinc-950 transition hover:bg-amber-400 disabled:opacity-40"
               >
                 ▶ Start mining
@@ -320,8 +319,10 @@ export default function MonkeyMiner() {
       )}
 
       <p className="text-[11px] text-zinc-600">
-        Accessory odds use the real appditto weights and category chances, so
-        rarity matches the live service exactly. <strong>Offline art</strong> is
+        Trait selection ports the pinned Go algorithm, including its discrete odds,
+        using the public source-default service seed (1234567890). The live service
+        can use a different seed or special vanity artwork; exact live parity has
+        NOT been verified. <strong>Offline art</strong> is
         drawn locally and is not the official MonKey art — those assets are
         proprietary and cannot be bundled. <strong>Official art</strong> fetches
         from monkey.banano.cc and needs a network connection. Keys are generated

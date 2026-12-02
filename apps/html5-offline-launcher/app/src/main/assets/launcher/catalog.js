@@ -107,6 +107,17 @@
         modeDescription.textContent = "This flavor can contact external HTTPS services after hostname validation. OPML/RSS feed hosts are dynamic and not fixed; RSS/CDN and provider availability is not guaranteed; RadarScope proxy fallbacks are third-party services.";
         footerMode.textContent = "HTTPS ENABLED · HOSTS VALIDATED";
       }
+      if (typeof catalog.title === "string") {
+        document.title = catalog.title;
+        document.getElementById("library-title").textContent = catalog.title;
+      }
+      if (catalog.volume && [1, 2].includes(catalog.volume.number) && catalog.volume.total === 2) {
+        const volume = catalog.volume;
+        document.getElementById("library-intro").textContent = volume.summary;
+        const note = document.getElementById("volume-note");
+        note.textContent = `Volume ${volume.number} of 2 · ${apps.length} apps. The other volume installs separately. Saved data is not automatically shared or migrated between apps; export important data before updating an older full-library install.`;
+        note.hidden = false;
+      }
       count.textContent = String(apps.length);
       render();
     })

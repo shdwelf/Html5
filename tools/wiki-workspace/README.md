@@ -85,7 +85,7 @@ node tools/wiki-workspace/build.mjs --no-java
 JARs under `dist/wiki-field-atlas/` from a fixed, public field-art source list.
 It cannot be combined with `--repo` or `--fixture`. This smaller edition is
 **not** a full repository backup. The required main deliverable is retained at
-`artifacts/sgv/wiki.in.a.jar`; all other generated editions remain in `dist/`.
+`artifacts/sgv/wiki.in.a.jar` (ignored generated binary); the successful SGV review workflow retains this actual JAR plus its checksum/release receipt for download. All other generated editions remain in `dist/`. Run the build after a fresh checkout; an older committed binary is not a substitute for current sources.
 The classic wiki includes the eight-page illustrated DjVu (five studies, two
 schematic maps, bibliography), animated screensaver, worker-based local-file
 reader and conceptual Azusa Canyon / VRML97 preview. All runtime dependencies

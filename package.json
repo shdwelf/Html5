@@ -4,8 +4,8 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node scripts/build-backlog-apps.mjs --check && node scripts/build-astronomy-offline-viewers.mjs && node scripts/build-7z-wasm-assets.mjs && vite",
-    "build": "node scripts/build-backlog-apps.mjs --check && node scripts/build-astronomy-offline-viewers.mjs && node scripts/build-7z-wasm-assets.mjs && vite build && node scripts/build-xdc.mjs",
+    "dev": "node scripts/build-backlog-apps.mjs --prepare-companions && node scripts/build-backlog-apps.mjs --check && node scripts/build-astronomy-offline-viewers.mjs && node scripts/build-7z-wasm-assets.mjs && vite",
+    "build": "node scripts/build-backlog-apps.mjs --prepare-companions && node scripts/build-backlog-apps.mjs --check && node scripts/build-astronomy-offline-viewers.mjs && node scripts/build-7z-wasm-assets.mjs && vite build && node scripts/build-xdc.mjs",
     "build:sneakers-press-kit": "node scripts/build-sneakers-press-kit-xdc.mjs",
     "build:sneakers-press-kit-exact": "node scripts/build-sneakers-press-kit-exact-xdc.mjs",
     "build:bluetops": "node scripts/build-bluetops-xdc.mjs",
@@ -43,7 +43,7 @@
     "check:socal-subsurface-inlined": "node scripts/build-socal-subsurface-inlined.mjs --check",
     "build:ingress-intel": "node scripts/build-ingress-intel-xdc.mjs",
     "build:4dwm": "npm run build:casefiles && node scripts/build-bluetops-xdc.mjs && node scripts/build-cheyenne-xdc.mjs && node scripts/build-dalton-race-4dwm-xdc.mjs && node scripts/build-esgvrop-4dwm-xdc.mjs && node scripts/build-four-corners-xdc.mjs && node scripts/build-glendora-high-4dwm-xdc.mjs && node scripts/build-greeran-family-4dwm-xdc.mjs && node scripts/build-greeran-subsurface-xdc.mjs && node scripts/build-sanborn-restaurant-xdc.mjs && npm run build:planet && npm run build:planet-offline && npm run build:socal-subsurface-inlined && node scripts/build-ingress-intel-xdc.mjs && node scripts/build-vincennes-xdc.mjs && npm run build:city-subsurface",
-    "build:web": "node scripts/build-backlog-apps.mjs --check && node scripts/build-astronomy-offline-viewers.mjs && node scripts/build-7z-wasm-assets.mjs && vite build",
+    "build:web": "node scripts/build-backlog-apps.mjs --prepare-companions && node scripts/build-backlog-apps.mjs --check && node scripts/build-astronomy-offline-viewers.mjs && node scripts/build-7z-wasm-assets.mjs && vite build",
     "preview": "vite preview",
     "serve:catalog": "node tools/z3950-server.mjs",
     "check:casefiles": "node tools/build_casefiles.mjs --check && node scripts/build-casefiles-xdc.mjs --check",
@@ -87,8 +87,8 @@
     "audit:app-sources": "node scripts/audit-app-source-inventory.mjs",
     "build:app-catalog": "node scripts/build-html5-browser-catalog.mjs",
     "build:backlog-apps": "node scripts/build-backlog-apps.mjs && node scripts/build-html5-browser-catalog.mjs",
-    "check:backlog-apps": "node scripts/build-backlog-apps.mjs --check && node scripts/build-html5-browser-catalog.mjs --check",
-    "test:backlog-apps": "node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs && node tests/backlog-apps-browser.mjs && node tests/haiku-workbench-browser.mjs",
+    "check:backlog-apps": "node scripts/build-backlog-apps.mjs --prepare-companions && node scripts/build-backlog-apps.mjs --check && node scripts/build-html5-browser-catalog.mjs --check",
+    "test:backlog-apps": "node --test tests/backlog-apps.test.mjs tests/haiku-workbench.test.mjs tests/cybervault-natal.test.mjs tests/monkey-protocol.test.mjs && node tests/backlog-apps-browser.mjs && node tests/haiku-workbench-browser.mjs && node tests/cybervault-natal-browser.mjs",
     "serve:apps": "node tools/serve-reviewed-apps.mjs",
     "check:app-catalog": "node scripts/build-html5-browser-catalog.mjs --check",
     "build:torrent-atlas": "node scripts/build-torrent-atlas.mjs",
@@ -113,7 +113,13 @@
     "serve:godseye": "node scripts/build-godseye-network.mjs && node tools/serve-godseye.mjs",
     "check:godseye-network": "node scripts/build-godseye-network.mjs --xdc --check",
     "test:godseye": "node --test tests/godseye-*.test.mjs && node --test --test-name-pattern='GodEye' tests/sgv-atlas-browser.mjs",
-    "test:haiku-workbench": "node --test tests/haiku-workbench.test.mjs && node tests/haiku-workbench-browser.mjs"
+    "test:haiku-workbench": "node --test tests/haiku-workbench.test.mjs && node tests/haiku-workbench-browser.mjs",
+    "prepare:cybervault": "node scripts/build-backlog-apps.mjs --prepare-companions",
+    "pretest": "npm run prepare:cybervault",
+    "pretest:browser": "npm run prepare:cybervault",
+    "pretest:backlog-apps": "npm run prepare:cybervault",
+    "pretest:haiku-workbench": "npm run prepare:cybervault",
+    "pretest:document-workshop": "node scripts/build-ebook-converter.mjs --prepare-dependencies"
   },
   "dependencies": {
     "@noble/ciphers": "^2.4.0",
@@ -126,10 +132,11 @@
     "clsx": "2.1.1",
     "crypto-js": "^4.2.0",
     "openpgp": "6.3.3",
+    "pdfjs-dist": "5.4.624",
     "react": "19.2.6",
     "react-dom": "19.2.6",
     "tailwind-merge": "3.4.0",
-    "ws": "8.21.0"
+    "ws": "8.23.1"
   },
   "devDependencies": {
     "@noble/curves": "^2.4.0",

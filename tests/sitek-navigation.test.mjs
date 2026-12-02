@@ -125,7 +125,8 @@ test("all standalone app modes share one shell visibility rule", () => {
   assert.match(wmCss, /body\[data-shell-view="frame"\] \.wm-desk/);
   assert.match(app, /syncSitekDockLink\(a, mode\)/);
   assert.match(worker, /"\.\/wasm\/ghidra\/ghidra_decompiler\.wasm"/);
-  assert.match(worker, /CACHE_PREFIX\}v49/, "survey graph additions invalidate older SITE-K app caches");
+  const cacheVersion = Number(worker.match(/CACHE_PREFIX\}v(\d+)/)?.[1]);
+  assert.ok(cacheVersion >= 49, "survey graph additions invalidate pre-v49 SITE-K app caches; later cache bumps remain valid");
   assert.match(worker, /req\.cache === "no-store"/, "read-only balance/metadata responses must bypass the SW cache");
   assert.match(worker, /"\.\/vendor\/fflate\/browser\.mjs"/, "offline ZIP exports precache their browser codec");
 });

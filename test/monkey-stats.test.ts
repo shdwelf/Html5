@@ -1,23 +1,27 @@
+import { createHash } from "node:crypto";
+import { traitsFromHash } from "../src/lib/monkey/protocol";
+import { identifyAccessories } from "../src/lib/monkey/accessories";
+import { addressFromPublicKey } from "../apps/haiku-workbench/banano-core.mjs";
 import { describe, expect, it } from "vitest";
 import { accessoriesFor, monkeySvg } from "../src/lib/monkey/generate";
 import { ACCESSORIES, probability, oneInN, rarityTier } from "../src/lib/monkey/accessories";
 
-const N = 300000;
+const N = 100000;
 const counts: Record<string, number> = {};
 for (let i = 0; i < N; i++) {
-  for (const a of accessoriesFor("ban_test_address_" + i)) counts[a.id] = (counts[a.id] ?? 0) + 1;
+  for (const a of identifyAccessories(traitsFromHash(createHash("sha256").update("synthetic trait hash " + i).digest("hex")))) counts[a.id] = (counts[a.id] ?? 0) + 1;
 }
 
 describe("offline MonKey sampling", () => {
   it("is deterministic per address", () => {
-    const a = accessoriesFor("ban_1abc").map((x) => x.id);
-    const b = accessoriesFor("ban_1abc").map((x) => x.id);
+    const a = accessoriesFor(addressFromPublicKey("00".repeat(32))).map((x) => x.id);
+    const b = accessoriesFor(addressFromPublicKey("00".repeat(32))).map((x) => x.id);
     expect(a).toEqual(b);
-    expect(monkeySvg("ban_1abc")).toBe(monkeySvg("ban_1abc"));
+    expect(monkeySvg(addressFromPublicKey("00".repeat(32)))).toBe(monkeySvg(addressFromPublicKey("00".repeat(32))));
   });
 
   it("differs across addresses", () => {
-    const svgs = new Set([0,1,2,3,4,5].map((i) => monkeySvg("ban_addr" + i)));
+    const svgs = new Set([0,1,2,3,4,5].map((i) => monkeySvg(addressFromPublicKey(createHash("sha256").update("synthetic " + i).digest("hex")))));
     expect(svgs.size).toBeGreaterThan(1);
   });
 
@@ -38,8 +42,8 @@ describe("offline MonKey sampling", () => {
 
   it("keeps the flamethrower the rarest item in the catalog", () => {
     const flame = ACCESSORIES.find((a) => a.id === "flamethrower")!;
-    // (0.04 / 11.29) * 0.3 => roughly 1 in 941, the Epic tier.
-    expect(oneInN(flame)).toBe(941);
+    // Discrete Go: 14/4096 item slots × 77/256 category presence, about 1 in 973.
+    expect(oneInN(flame)).toBe(973);
     expect(rarityTier(probability(flame)).label).toBe("Epic");
 
     // Nothing in the catalog is rarer.

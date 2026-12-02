@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /** Reviewed local apps and ONE original tabbed suite. Legacy wallet brands are aliases, not unique restorations. */
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, unlinkSync, writeFileSync } from 'node:fs';
+import { CYBERVAULT_COMPANIONS, createCybervaultCompanionFiles, companionReceipt, isGeneratedCybervaultOutput } from './lib/cybervault-companions.mjs';
+import { prepareEbookBrowserDependencies } from './lib/ebook-browser-dependencies.mjs';
+import { repairNatalComponent, NATAL_HELPERS, NATAL_STYLES } from './lib/cybervault-natal.mjs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { createWorkbenchFiles, repairSymbol, WORKBENCH_SOURCE, WORKBENCH_SHA256 } from './lib/haiku-workbench.mjs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,27 +37,27 @@ function walk(node, visit) {
   }
 }
 const DESKTOP_GATES = Object.freeze({
-  vpe: { title: 'CyberChef', slug: 'cyberchef', message: 'Use the maintained bundled kitchen rather than the simplified imported widget.' },
-  Mpe: { title: 'Wiki in a Jar', slug: 'wikiinajar', message: 'Open the maintained public offline manual. No private workspace or research is bundled here.' },
   Tpe: { title: 'Genealogy is not bundled', message: 'Private family/DNA data is not published by restoring this desktop. Use your separately reviewed private workflow.' },
-  Epe: { title: 'YubNub', slug: 'yubnub', message: 'Open the maintained local command workbench. Outbound searches are explicit user actions.' },
   Ype: { title: 'Waves is not connected', message: 'No node has been contacted and no balance is known. Random numbers are not account balances. No signing or transaction capability is enabled.' },
   Wpe: { title: 'No live crypto market connection', message: 'Prices and portfolio values are not queried. The imported random-price display is disabled; nothing here is financial evidence.' },
   oye: { title: 'No live stock market connection', message: 'No market provider or trading account is configured. The imported fabricated-price display is disabled.' },
-  Jpe: { title: 'Network Topology', slug: 'network-topology', message: 'Browsers cannot run raw-socket traceroute. Inspect authorized imported observations and exact subnet math instead; no fictional hops are generated.' },
   eye: { title: 'No AI provider connected', message: 'This offline desktop does not call an AI service. The imported canned answer generator is not represented as an assistant connection.' },
   Upe: { title: 'Gopher requires a reviewed backend', message: 'No TCP bridge is configured. This browser cannot contact a gopher server directly; no fake directory is presented as a fetched result.' },
   Ape: { title: 'News is not connected', message: 'Use the separately consented network library edition for live feeds. Restoring this desktop does not authorize provider calls or proxy relays.' },
   aye: { title: 'Z39.50 is not connected', message: 'No Z39.50 backend or catalog account is configured. The imported simulated records are not presented as real search results.' },
 });
+const LOCAL_COMPONENTS = Object.freeze({ vpe: 'cyberchef', Mpe: 'wikiinajar', Epe: 'yubnub', Jpe: 'network-topology' });
+const COMPANION_ROUTES = Object.fromEntries(CYBERVAULT_COMPANIONS.map(app => [app.id, app.slug]));
+function companionFrame(slug) {
+  return `()=>n.jsx("iframe",{"data-local-companion":${JSON.stringify(slug)},title:${JSON.stringify(CYBERVAULT_COMPANIONS.find(app => app.slug === slug).name)},src:"./companions/${slug}/index.html",className:"h-full w-full border-0 flex-1",style:{minHeight:0},referrerPolicy:"no-referrer"})`;
+}
 const SUITE_ROUTES = Object.freeze({ haikuWorkbench: 'workbench', ensoGenerator: 'enso', cryptoMonopoly: 'monopoly', haikuMiner: 'research', ianColeman: 'workbench', bananoMiner: 'banano' });
 const SUITE_COMPONENTS = Object.freeze({ Dpe: 'enso', Ppe: 'monopoly', Vpe: 'research', Bpe: 'workbench', Fpe: 'banano' });
 function suiteFrame(route) {
   return `()=>n.jsx("iframe",{title:"Original tabbed Haiku Workbench",src:"./workbench/index.html#tool=${route}",className:"h-full w-full border-0 flex-1",style:{minHeight:"480px"},referrerPolicy:"no-referrer"})`;
 }
-function gateComponent({ title, message, slug }) {
-  const link = slug ? `,globalThis.webxdc?n.jsx("p",{className:"text-sm text-slate-400 mt-5",children:"This companion requires the full app library; it is not bundled inside this standalone archive."}):n.jsx("a",{href:location.hostname.endsWith(".invalid")?"https://app-${slug}.invalid/index.html":"../${slug}/index.html",className:"underline text-lime-300 mt-5 block",children:"Open maintained local tool →"})` : '';
-  return `()=>n.jsxs("section",{"data-restoration-gate":${JSON.stringify(title)},className:"p-6 text-slate-200 font-sans overflow-auto",children:[n.jsx("p",{className:"text-xs text-lime-300 mb-3",children:"LOCAL DESKTOP / HONEST CAPABILITY GATE"}),n.jsx("h2",{className:"text-xl mb-4",children:${JSON.stringify(title)}}),n.jsx("p",{className:"text-sm text-slate-400",children:${JSON.stringify(message)}})${link}]})`;
+function gateComponent({ title, message }) {
+  return `()=>n.jsxs("section",{"data-restoration-gate":${JSON.stringify(title)},className:"p-6 text-slate-200 font-sans overflow-auto",children:[n.jsx("p",{className:"text-xs text-lime-300 mb-3",children:"LOCAL DESKTOP / HONEST CAPABILITY GATE"}),n.jsx("h2",{className:"text-xl mb-4",children:${JSON.stringify(title)}}),n.jsx("p",{className:"text-sm text-slate-400",children:${JSON.stringify(message)}})]})`;
 }
 export function restoreCybervault(source) {
   const module = source.match(/<script type="module"[^>]*>([\s\S]*?)<\/script>/u);
@@ -65,12 +68,21 @@ export function restoreCybervault(source) {
       const name = node.id.name; if (found.has(name)) throw new Error('Ambiguous Cybervault component ' + name); found.add(name);
       edits.push({ start: node.init.start, end: node.init.end, value: gateComponent(DESKTOP_GATES[name]) });
     }
+    if (node.type === 'VariableDeclarator' && LOCAL_COMPONENTS[node.id?.name]) {
+      const name = node.id.name; if (found.has(name)) throw new Error('Ambiguous local companion ' + name); found.add(name);
+      edits.push({ start: node.init.start, end: node.init.end, value: companionFrame(LOCAL_COMPONENTS[name]) });
+    }
     if (node.type === 'VariableDeclarator' && SUITE_COMPONENTS[node.id?.name]) {
       const name = node.id.name; if (found.has(name)) throw new Error('Ambiguous suite route component ' + name); found.add(name);
       edits.push({ start: node.init.start, end: node.init.end, value: suiteFrame(SUITE_COMPONENTS[name]) });
     }
     if (node.type === 'VariableDeclarator' && node.id?.name === 'Vl') {
       const rows = node.init.elements.map((entry) => Object.fromEntries(entry.properties.map((part) => [part.key.name, part.value.value])));
+      for (const app of CYBERVAULT_COMPANIONS) {
+        const row = rows.find(row => row.id === app.id);
+        if (row) row.name = app.name;
+        else rows.push({ id: app.id, name: app.name, icon: app.icon, category: app.category });
+      }
       rows.unshift({ id: 'haikuWorkbench', name: 'Haiku Workbench', icon: 'CircleDot', category: 'Art' });
       for (const row of rows) if (row.id === 'bananoMiner') row.name = 'Banano Lab';
       edits.push({ start: node.init.start, end: node.init.end, value: JSON.stringify(rows) });
@@ -83,10 +95,15 @@ export function restoreCybervault(source) {
       const local = new Set(['ensoGenerator', 'cryptoMonopoly', 'dictionary', 'pimTerminal', 'notepad', 'spreadsheet', 'crossword', 'biorhythm', 'natalChart']);
       const shelf = node.init.elements.map((entry) => {
         const row = Object.fromEntries(entry.properties.filter((part) => part.value?.type === 'Literal').map((part) => [part.key.name, part.value.value]));
-        if (!gates[row.id] && !local.has(row.id)) throw new Error('Unreviewed desktop shelf entry.');
+        if (!gates[row.id] && !local.has(row.id) && !COMPANION_ROUTES[row.id]) throw new Error('Unreviewed desktop shelf entry.');
         const gate = DESKTOP_GATES[gates[row.id]], route = SUITE_ROUTES[row.id];
         return { id: row.id, name: row.id === 'bananoMiner' ? 'Banano Lab' : gate?.title ?? row.name, icon: row.icon, category: row.category, subtitle: route ? 'Tab in the original integrated Haiku Workbench' : gate ? 'Unavailable service / reviewed companion' : 'Local desktop tool', description: route ? 'Opens the existing tab in the single bundled suite. Real local rendering, file exports and imports; no sibling app or remote service is needed. Not for funds.' : gate?.message ?? 'Local desktop tool. Notes are session-only; explicit note exports are plaintext. Games/health/astro are illustrative, not financial or medical measurements.', githubRepo: '', version: 'local', author: 'See provenance.json', isInstalled: true };
       });
+      for (const app of CYBERVAULT_COMPANIONS) {
+        const entry = { id: app.id, name: app.name, icon: app.icon, category: app.category, subtitle: 'Bundled offline · opens inside this desktop', description: app.description, githubRepo: '', version: 'reviewed local copy', author: 'See companions and provenance.json', isInstalled: true };
+        const index = shelf.findIndex(row => row.id === app.id);
+        if (index >= 0) shelf[index] = entry; else shelf.push(entry);
+      }
       shelf.unshift({ id: 'haikuWorkbench', name: 'Haiku Workbench — Original Tabbed Suite', icon: 'CircleDot', category: 'Entertainment', subtitle: 'One app · original Art / Cards / Magnets / Files tabs', description: 'Original Gen2 suite: Art Studio, fantasy cards, Ensō, Cryptomonopoly, Fridge Magnets and Files. Integrated bounded research and real offline Banano generation. This complete copy is bundled in the archive.', githubRepo: '', version: 'Gen2 + reviewed repairs', author: 'See provenance.json', isInstalled: true });
       edits.push({ start: node.init.start, end: node.init.end, value: JSON.stringify(shelf) });
     }
@@ -95,7 +112,7 @@ export function restoreCybervault(source) {
     });
     if (node.type === 'Property' && ['ping', 'tracert'].includes(node.key?.name ?? node.key?.value)) edits.push({ start: node.value.start, end: node.value.end, value: '()=>["Not executed: this local browser desktop cannot run ICMP ping or raw-socket traceroute.","Use Network Topology to inspect imported observations; no synthetic result is shown as real."]' });
   });
-  if (found.size !== Object.keys(DESKTOP_GATES).length + Object.keys(SUITE_COMPONENTS).length + 1) throw new Error('Cybervault capability/working-suite component drift.');
+  if (found.size !== Object.keys(DESKTOP_GATES).length + Object.keys(SUITE_COMPONENTS).length + Object.keys(LOCAL_COMPONENTS).length + 1) throw new Error('Cybervault capability/working-suite component drift.');
   for (const edit of edits.sort((a, b) => b.start - a.start)) code = code.slice(0, edit.start) + edit.value + code.slice(edit.end);
   code = repairSymbol(code, '_ye', (body) => replaceOnce(replaceOnce(body, '[r,k]=x.useState(!1)', '[r,k]=x.useState(!0)'), 'enabled:!0,timeoutMinutes:2', 'enabled:!1,timeoutMinutes:2'));
   code = repairSymbol(code, 'gye', (body) => {
@@ -105,6 +122,9 @@ export function restoreCybervault(source) {
     body = replaceOnce(body, 'm=x.useCallback((b,S)=>{const D=h.find', `m=x.useCallback((b,S)=>{const route=${JSON.stringify(SUITE_ROUTES)}[b];if(route){b="haikuWorkbench";S=route}const D=h.find`);
     body = replaceOnce(body, 'if(D){v(D.id);return}const Z=`win_${b}_${Date.now()}`', 'if(D){if(route)y(rows=>rows.map(row=>row.id===D.id?{...row,customAppUrl:route}:row));v(D.id);return}const Z=`win_${b}_${Date.now()}`');
     body = replaceOnce(body, 'case"appStore":return n.jsx(ype,{onLaunchApp:m});', 'case"haikuWorkbench":return n.jsx("iframe",{id:"cybervault-workbench",title:"Original tabbed Haiku Workbench",src:"./workbench/index.html#tool="+encodeURIComponent(b.customAppUrl||"workbench"),className:"w-full h-full flex-1 border-0",style:{minHeight:0},referrerPolicy:"no-referrer"});case"appStore":return n.jsx(ype,{onLaunchApp:m});');
+    const cases = CYBERVAULT_COMPANIONS.map(app => `case${JSON.stringify(app.id)}:return (${companionFrame(app.slug)})();`).join('');
+    // Intercept every maintained companion before the imported switch cases.
+    body = replaceOnce(body, 'switch(b.appName){', 'switch(b.appName){' + cases);
     return body;
   });
   code = replaceOnce(code, '[y,I]=x.useState("bbs")', '[y,I]=x.useState("gui")');
@@ -117,9 +137,10 @@ export function restoreCybervault(source) {
     .replaceAll('"Export HTML5"', '"About app backups"').replaceAll('"Install"', '"Offline package info"').replaceAll('"Ready"', '"Local entry"');
   code = code.replaceAll('Your physical private keys, genealogy data, news globe subscriptions, and cryptographic passbooks are completely locked in your zero-knowledge active vault.', 'This is a screen animation, not encryption, authentication or a security lock. No financial account, private genealogy data or secret passbook is protected by it.')
     .replaceAll('Secure Vault Lock Status', 'Desktop Status Animation').replaceAll('Cold Status Status', 'Illustrative animation only')
-    .replaceAll('Secure Vault App Store', 'Local Desktop App Shelf').replaceAll('Verified standalone GitHub source projects converted into authentic HTML5 web applications', 'Historical imported app shelf; capability gates and maintained local-tool links are authoritative.')
+    .replaceAll('Secure Vault App Store', 'Local Desktop App Shelf').replaceAll('Verified standalone GitHub source projects converted into authentic HTML5 web applications', 'Reviewed local apps open inside this desktop. Only unavailable remote/private services have capability notes.')
     .replaceAll('"Lock Vault"', '"Exit demo"').replaceAll('"CPU: "', '"DEMO LOAD: "').replaceAll('"Members Only • "', '"Local demo • "').replaceAll('Instantly Lock Vault & Deauthorize Portal', 'Exit local demo (not an OS security lock)');
-  code = 'const __restoredSession=new Map();const __restoredStorage={getItem:k=>__restoredSession.get(k)??null,setItem:(k,v)=>__restoredSession.set(k,String(v))};\n' + code;
+  code = repairSymbol(code, 'xye', body => repairNatalComponent(body, replaceOnce));
+  code = NATAL_HELPERS + '\nconst __restoredSession=new Map();const __restoredStorage={getItem:k=>__restoredSession.get(k)??null,setItem:(k,v)=>__restoredSession.set(k,String(v))};\n' + code;
   parse(code, { ecmaVersion: 'latest', sourceType: 'module' });
   // Do not run HTML regexes over the compiled JS: it contains HTML template
   // literals of its own. Restore the reviewed module only after shell edits.
@@ -128,24 +149,31 @@ export function restoreCybervault(source) {
     .replace(/<link\b[^>]*href=["']https:\/\/fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*/giu, '')
     .replace(/<script\b[^>]*src=["']https:\/\/static\.cloudflareinsights\.com\/[^>]*>\s*<\/script>\s*/giu, '')
     .replace(/<link\b[^>]*rel=["']manifest["'][^>]*>\s*/giu, '');
-  html = html.replace(/<body\b[^>]*>[\s\S]*?<\/body>/iu, '<body><aside id="desktop-safety" style="position:fixed;bottom:0;left:0;right:0;z-index:2147483647;height:44px;overflow:auto;background:#192d24;color:#d5f5d2;padding:8px 12px;font:11px/1.5 system-ui">LOCAL DESKTOP · No real authentication or account security. Original tabbed suite bundled. Notes: session-only; Files: local plaintext. No financial/network/AI connection. <a href="./README.md" style="color:#b7f49a">Limits &amp; backups</a></aside><div id="root"></div></body>');
+  html = html.replace(/<body\b[^>]*>[\s\S]*?<\/body>/iu, '<body><aside id="desktop-safety" style="position:fixed;bottom:0;left:0;right:0;z-index:2147483647;height:44px;overflow:auto;background:#192d24;color:#d5f5d2;padding:8px 12px;font:11px/1.5 system-ui">LOCAL DESKTOP · No real authentication or account security. Original suite + seven local apps bundled. Notes: session-only; Files: local plaintext. No financial/network/AI connection. <a href="./README.md" style="color:#b7f49a">Limits &amp; backups</a></aside><div id="root"></div></body>');
   html = html.replace(/<title>[\s\S]*?<\/title>/u, '<title>Cybervault — Local Desktop</title>');
   const policy = "default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data: blob:; media-src 'self' data: blob:; worker-src 'none'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'";
   html = replaceOnce(html, '<head>', `<head>\n<meta http-equiv="Content-Security-Policy" content="${policy}">`);
-  html = replaceOnce(html, '</head>', '<style>#root>.h-screen,#root>main{height:calc(100dvh - 44px)!important;min-height:0!important}</style></head>');
+  html = replaceOnce(html, '</head>', '<style>#root>.h-screen,#root>main{height:calc(100dvh - 44px)!important;min-height:0!important}' + NATAL_STYLES + '</style></head>');
   if (/fonts\.googleapis\.com|cloudflareinsights\.com/u.test(html)) throw new Error('Remote Cybervault resource survived.');
   return replaceOnce(html, moduleSlot, `<script type="module">${code}</script>`).replace(/[\t ]+$/gmu, '');
 }
 const desktopReadme = `# Cybervault — working local desktop + original tabbed suite
 
-Cybervault now boots directly into a live, maximized **Haiku Workbench** window, not a text-only entry page or an app shelf full of capability notes. The complete original Gen2 suite is bundled under workbench/ in this archive. Its Art Studio, fantasy card mint, Ensō Forge, Cryptomonopoly, Fridge Magnets, Files and Poetry remain tabs in ONE app. The sidebar's related shortcuts focus that same window/tab rather than opening renamed standalone clones. Banano Lab derives real legacy seed/index accounts; it does not simulate mining, balances or official MonKey rarity.
+Cybervault now boots directly into a live, maximized **Haiku Workbench** window, not a text-only entry page or an app shelf full of capability notes. The complete original Gen2 suite is bundled under workbench/ in this archive. Its Art Studio, fantasy card mint, Ensō Forge, Cryptomonopoly, Fridge Magnets, Files and Poetry remain tabs in ONE app. The sidebar's related shortcuts focus that same window/tab rather than opening renamed standalone clones. Banano Lab reuses its existing legacy seed/index derivation for bounded rare-attribute search and encrypted files. Offline art is independently drawn; the pinned source-default trait model is not proof of live-service parity or official artwork.
 
 - Open Art Studio → Arcane Seed Cards to forge/download SVG/PNG/metadata/ZIP and save a card to Files. Files supports bounded import, upload/download, small-text edits, rename/delete and plaintext image/ZIP backups. See workbench/README.md for exact limits and original-source provenance.
 - Haiku Research is the single consolidated bounded mnemonic experiment and authenticated encrypted-file workflow. Zen Wallet/BIP-39 Haiku/Haikuie are compatibility aliases, not three independently restored apps. Not for funds.
 - Notes and spreadsheet are local interactive windows. Notes use a session-only Map, not browser persistence. Leaving/reloading loses them. Explicit note-file exports are UNENCRYPTED plaintext. Files is separate, ordinary plaintext IndexedDB storage; the research tools do not automatically write secrets there.
+- **Natal Chart:** the original date-seeded illustrative chart now has a responsive square canvas, PNG/JSON downloads and an explicit session-only Files inbox. Send → Haiku Workbench → Files → Import writes unique PNG/JSON files under /vault/natal. Importing birth data is plaintext local persistence, not chat sharing or encryption. The imported planet positions/houses are pseudorandom entertainment, not a computed ephemeris; no birth time/coordinates are calculated.
 - There is no fake PIN, biometric or YubiKey authentication. Exit demo and screensavers are not security locks. Automatic inactivity screensaving is disabled so typing inside the embedded suite cannot unexpectedly destroy a session.
-- Fabricated Waves/market prices/balances, fake traceroute/ICMP results, canned AI answers, simulated library/Gopher results and automatic news calls remain disabled. Unavailable services have honest gates; they have not been relabeled as working connections. Reviewed CyberChef, Wiki, YubNub and topology companions are linked where available, not falsely described as bundled here.
-- No family/DNA data is bundled. Arbitrary remote-app URL imports remain disabled. Runtime HTML export remains disabled because mounted notes are not a safe backup. Use the distributed XDC for application code and the tools' explicit export flows for your work.
+- Fabricated Waves/market prices/balances, fake traceroute/ICMP results, canned AI answers, simulated library/Gopher results and automatic news calls remain disabled. Unavailable services have honest gates; they have not been relabeled as working connections. Reviewed CyberChef, Wiki, YubNub and topology companions are bundled in full as real in-desktop frames (including DjVu Reader/Converter, Postcard Forge and NetScope). No sibling install or internet connection is needed for their local features.
+- No private family/DNA imports are bundled; the original historical-person demonstration selector remains. Arbitrary remote-app URL imports remain disabled. Runtime HTML export remains disabled because mounted notes are not a safe backup. Use the distributed XDC for application code and the tools' explicit export flows for your work.
+
+## Bundled companion builds
+
+The seven reviewed companions under **companions/** are full local copies, including runtime dependencies, public manual assets, licenses and the DjVu GPL corresponding source. Selecting their sidebar or App Shelf entries opens the real app inside a desktop window, not a “try externally” notice. There is no private genealogy corpus or live service added.
+
+These regenerable duplicate files and the expanded **cybervault.xdc** are intentionally not stored in Git. After installing locked dependencies, run **node scripts/build-backlog-apps.mjs --prepare-companions** to prepare them without rewriting tracked desktop outputs, then **node scripts/build-backlog-apps.mjs --check** to verify every source byte. A normal **node scripts/build-backlog-apps.mjs** also rebuilds the desktop. CI prepares/checks the archive and retains it as an artifact. The public/browser inventory stays 106; companions are subtools, not new catalog identities. Standalone app data is not automatically migrated into the desktop’s separate storage context.
 
 External fonts/analytics and stale prerendered DOM are removed. The desktop denies background connections; only the reviewed same-origin suite may be framed. Browser previews do not fabricate Webxdc capabilities. Actual host sharing needs separate explicit consent in the suite and sends to that conversation's participants. Nothing here is a custody wallet, verified financial/medical service or CMVP-validated deployment.
 
@@ -156,6 +184,9 @@ function filesFor(app) {
   if (app.family === 'desktop') {
     files.set('index.html', restoreCybervault(read(app.source))); files.set('README.md', desktopReadme);
     for (const [name, content] of createWorkbenchFiles()) files.set('workbench/' + name, content);
+    const companions = createCybervaultCompanionFiles();
+    for (const [name, content] of companions) files.set(name, content);
+    files.set('companions.json', JSON.stringify({ schema: 1, offline: true, apps: companionReceipt(companions) }, null, 2) + '\n');
   } else {
     for (const name of ['index.html', 'app.mjs', 'core.mjs', 'source-desk.mjs', 'news-evidence.mjs', 'styles.css', 'README.md']) files.set(name, read(`apps/network-topology/${name}`));
     if (app.slug === 'netscope') files.set('index.html', files.get('index.html').replace('data-default-panel="topology"', 'data-default-panel="subnet"').replace('<title>Network Topology — Local Evidence Workbench</title>', '<title>NetScope — IPv4/IPv6 Subnet Detective</title>'));
@@ -193,9 +224,23 @@ export function createBacklogBuild() {
   }
   return outputs;
 }
-export function buildBacklogApps({ check = false } = {}) {
+export function buildBacklogApps({ check = false, prepareCompanions = false } = {}) {
+  prepareEbookBrowserDependencies({ check });
+  // The tracked wiki projection also references its own ignored PDF.js tree.
+  // Prepare only these locked assets, not tracked wiki HTML/docs, on fresh CI.
+  prepareEbookBrowserDependencies({ check, outDirectory: join(ROOT, 'public/apps/wikiinajar/djvu-reader/ebook') });
   const outputs = createBacklogBuild();
+  const generatedRoot = join(ROOT, 'public/apps/cybervault/companions');
+  if (!check) rmSync(generatedRoot, { recursive: true, force: true });
+  else {
+    const expected = [...outputs.keys()].filter(path => path.startsWith('public/apps/cybervault/companions/')).sort();
+    const actual = [];
+    const walk = (dir, prefix) => { for (const entry of readdirSync(dir, { withFileTypes: true })) { const path = prefix + entry.name; if (entry.isDirectory()) walk(join(dir, entry.name), path + '/'); else actual.push(path); } };
+    walk(generatedRoot, 'public/apps/cybervault/companions/');
+    if (JSON.stringify(actual.sort()) !== JSON.stringify(expected)) throw new Error('Cybervault companion file set is incomplete/stale; prepare the reviewed copies.');
+  }
   for (const [relative, content] of outputs) {
+    if (prepareCompanions && !isGeneratedCybervaultOutput(relative)) continue;
     const path = join(ROOT, relative);
     if (check) { if (!readFileSync(path).equals(content)) throw new Error('Backlog app output stale: ' + relative); }
     else { mkdirSync(dirname(path), { recursive: true }); writeFileSync(path, content); }
@@ -206,4 +251,4 @@ export function buildBacklogApps({ check = false } = {}) {
   }
   return { apps: RESTORED_APPS.length, legacyAliases: LEGACY_WALLET_ALIASES.length, files: outputs.size, bytes: [...outputs.values()].reduce((sum, value) => sum + value.length, 0) };
 }
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log('Reviewed backlog apps: ' + JSON.stringify(buildBacklogApps({ check: process.argv.includes('--check') })));
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) console.log('Reviewed backlog apps: ' + JSON.stringify(buildBacklogApps({ check: process.argv.includes('--check'), prepareCompanions: process.argv.includes('--prepare-companions') })));

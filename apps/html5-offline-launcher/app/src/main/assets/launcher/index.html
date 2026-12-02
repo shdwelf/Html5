@@ -14,8 +14,8 @@
       <div class="eyebrow"><span class="pulse" aria-hidden="true"></span> LOCAL LIBRARY <span class="divider">/</span> AIRPLANE-READY</div>
       <div class="hero-row">
         <div>
-          <h1>HTML5 <span>Library</span></h1>
-          <p class="intro">A pocket shelf for the web apps already on this device.</p>
+          <h1 id="library-title">HTML5 <span>Library</span></h1>
+          <p id="library-intro" class="intro">A pocket shelf for the web apps already on this device.</p>
         </div>
         <div class="count-card" aria-label="App count">
           <span id="app-count">—</span>
@@ -27,6 +27,8 @@
         <p><strong id="mode-heading">Offline by design.</strong> <span id="mode-description">Pages and files are bundled on-device. External links and network requests are blocked; an app that references a remote service may have reduced features.</span></p>
       </div>
     </header>
+
+    <p id="volume-note" class="results-label" role="note" hidden></p>
 
     <section class="shelf" aria-labelledby="shelf-title">
       <div class="shelf-heading">
