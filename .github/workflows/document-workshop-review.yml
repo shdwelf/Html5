@@ -39,6 +39,10 @@ on:
       - 'tools/pack_xdc.sh'
   workflow_dispatch:
     inputs:
+      sdr_workbench_lab:
+        description: 'Run receive-only SDR browser/relay checks and official HackRF static Ghidra analysis (no VM/RF execution)'
+        type: boolean
+        default: false
       opengee_install_lab:
         description: 'Explicitly build/test/install Open GEE Fusion and Server in an isolated disposable lab (no persistent VM)'
         type: boolean
@@ -61,7 +65,7 @@ permissions:
 
 jobs:
   offline-review:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.opengee_install_lab && inputs.opengee_previous_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -94,7 +98,7 @@ jobs:
           # ORIGINAL synthetic COM only; never acquire or upload the private game.
           node tests/ramrod-player-browser.mjs
   booklet-imposition:
-    if: github.event_name != 'workflow_dispatch' || (!inputs.opengee_install_lab && inputs.opengee_previous_run == '')
+    if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.
     runs-on: ubuntu-latest
     timeout-minutes: 6
@@ -307,3 +311,14 @@ jobs:
             --name "opengee-disposable-install-evidence-$PREVIOUS_RUN_ID" \
             --dir .cache/earthenterprise/prior-evidence
           python3 tools/earthenterprise/emit-lab-diagnostics.py .cache/earthenterprise/prior-evidence
+
+  # Reuse branch-local reviewed workflows through this already-registered
+  # dispatch entrypoint. New workflow files cannot be dispatched by name until
+  # present on the default branch; no premature merge is needed to run them.
+  sdr-app-review:
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    uses: ./.github/workflows/sdr-workbench-review.yml
+
+  sdr-firmware-analysis:
+    if: github.event_name == 'workflow_dispatch' && inputs.sdr_workbench_lab && !inputs.opengee_install_lab && inputs.opengee_previous_run == '' && github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    uses: ./.github/workflows/hackrf-static-analysis.yml

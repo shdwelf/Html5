@@ -60,6 +60,8 @@ This feature encrypts **captures**, not firmware, over-the-air protocols or a Gh
 4. Downloads and checksum-gates official Ghidra 12.1.4, then performs real static raw import as `ARM:LE:32:Cortex`, base **0**, Thumb vector seeding, disassembly and bounded decompilation. The source's ROM-to-RAM linker and `CREG_M4MEMMAP` remap justify the shadow VMA; physical SRAM/SPI addresses are not guessed import bases.
 5. Independently rechecks the original archive, selected binary, source inputs, architecture, version, reset-vector target, ≥100 instructions and successful reset-handler decompilation before writing `hackrf-static-analysis/1`. Report creation alone or headless exit zero is not sufficient.
 
+Until these workflow files reach the default branch, invoke them through the already-registered carrier: `gh workflow run document-workshop-review.yml --ref arena/74f27a74-html5 -f sdr_workbench_lab=true`. This explicitly runs both branch-local reusable SDR workflows; it is not a GEE installation retry.
+
 Reports and logs are CI artifacts for seven days, not committed SDKs/firmware or public RF captures. The local environment lacks Java/Ghidra/QEMU and cannot retrieve GitHub's redirected release-asset host, so a staged workflow or local Python controls must **not** be described as completed Ghidra analysis. Check the actual workflow outcome/receipt; pending or failed runs are not acceptance.
 
 The raw flat M4 view intentionally does not reconstruct every RAM section, embedded M0 image, CPLD data region or dynamic memory alias. Crypto string/constant/entropy indicators are leads, not proof of encryption, algorithm use/absence or recoverable keys. No firmware is executed. See `docs/sdr-workbench-source-review.md` for conclusions and unfinished backlog.
