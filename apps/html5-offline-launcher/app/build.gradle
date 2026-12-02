@@ -88,6 +88,7 @@ def registerHtmlAppsAssetsTask = { profile ->
         inputs.file(new File(repoRoot, 'config/public-app-inventory.json'))
         inputs.file(new File(repoRoot, 'config/html5-offline-volumes.json'))
         inputs.file(new File(repoRoot, 'scripts/lib/html5-offline-volumes.mjs'))
+        inputs.file(new File(repoRoot, 'scripts/lib/html5-network-icons.mjs'))
         inputs.file(new File(repoRoot, 'scripts/build-4dwm-window-assets.mjs'))
         inputs.file(new File(repoRoot, 'apps/ads-b-radar-scope'))
         inputs.file(new File(repoRoot, 'apps/news-globe.html'))

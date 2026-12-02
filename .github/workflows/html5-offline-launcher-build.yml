@@ -37,6 +37,11 @@ on:
       - 'config/public-app-inventory.json'
       - 'config/html5-offline-volumes.json'
       - 'scripts/lib/html5-offline-volumes.mjs'
+      - 'scripts/lib/html5-network-icons.mjs'
+      - 'scripts/verify-html5-network-icons.py'
+      - 'scripts/test-html5-network-icons.sh'
+      - 'tests/html5-network-icons*'
+      - 'tests/fixtures/PackagedIconAliasesTest.java'
       - 'scripts/verify-html5-volume-apks.py'
       - 'scripts/test-html5-volume-coinstall.sh'
       - 'tests/html5-offline-volumes*'
@@ -113,6 +118,11 @@ on:
       - 'config/public-app-inventory.json'
       - 'config/html5-offline-volumes.json'
       - 'scripts/lib/html5-offline-volumes.mjs'
+      - 'scripts/lib/html5-network-icons.mjs'
+      - 'scripts/verify-html5-network-icons.py'
+      - 'scripts/test-html5-network-icons.sh'
+      - 'tests/html5-network-icons*'
+      - 'tests/fixtures/PackagedIconAliasesTest.java'
       - 'scripts/verify-html5-volume-apks.py'
       - 'scripts/test-html5-volume-coinstall.sh'
       - 'tests/html5-offline-volumes*'
@@ -219,7 +229,7 @@ jobs:
         run: node scripts/build-backlog-apps.mjs --prepare-companions
 
       - name: Test launcher inventory and offline policy
-        run: node --test tests/html5-offline-launcher.test.mjs tests/html5-apk-backup.test.mjs tests/html5-offline-volumes.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
+        run: node --test tests/html5-network-icons.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-apk-backup.test.mjs tests/html5-offline-volumes.test.mjs tests/html5-android-runner.test.mjs tests/html5-android-recovery.test.mjs tests/html5-recipient-inputs.test.mjs tests/drive-backup-upload.test.mjs tests/openpgp-v6.test.mjs
 
       - name: Test independent compiled-volume content verifier
         run: python3 tests/html5-volume-apks.py
@@ -447,6 +457,9 @@ jobs:
           print(f"Network APK matches all {len(expected)} reviewed apps, current coin/OpenPGP assets and INTERNET.")
           PY
 
+      - name: Independently verify every direct and aliased network icon against canonical bytes
+        run: python3 scripts/verify-html5-network-icons.py --apk apps/html5-offline-launcher/app/build/outputs/apk/network/debug/app-network-debug.apk
+
       - name: Verify synthetic recovery harness is confined to test APKs
         shell: bash
         run: |
@@ -627,7 +640,7 @@ jobs:
           # This action runs each nonempty script line in a separate shell; keep these scripts on one line.
           pre-emulator-launch-script: >-
             { set -e; sed -i '/^hw[.]lcd[.]density=/d' "$ANDROID_AVD_HOME/test.avd/config.ini"; printf '\nhw.lcd.density=280\n' >> "$ANDROID_AVD_HOME/test.avd/config.ini"; mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"; pulseaudio -n --daemonize=yes --exit-idle-time=-1 --log-target="file:$RUNNER_TEMP/pulseaudio.log" --load="module-native-protocol-unix socket=${PULSE_SERVER#unix:} auth-anonymous=1" --load="module-null-sink sink_name=ci_mic_bus"; pactl set-default-source ci_mic_bus.monitor; echo "PWD=$PWD"; echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"; ls -l /dev/kvm || true; grep -E '^(hw[.]audioInput|hw[.]audioOutput)=' "$ANDROID_AVD_HOME/test.avd/config.ini" || true; pactl info; pactl list short sources; "$ANDROID_HOME/emulator/emulator" -version || true; } > app/build/emulator-prelaunch.log 2>&1
-          script: bash ../../scripts/test-html5-volume-coinstall.sh && bash ../../scripts/test-html5-android-webview.sh
+          script: bash ../../scripts/test-html5-network-icons.sh && bash ../../scripts/test-html5-volume-coinstall.sh && bash ../../scripts/test-html5-android-webview.sh
 
       - name: Surface per-phase Android WebView results
         if: ${{ always() && steps.android-smoke-tests.outcome != 'skipped' }}

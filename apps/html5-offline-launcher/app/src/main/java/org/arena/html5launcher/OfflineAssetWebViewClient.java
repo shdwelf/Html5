@@ -35,6 +35,7 @@ final class OfflineAssetWebViewClient extends WebViewClient {
     private final AssetManager assets;
     private final boolean networkEnabled;
     private final Map<String, String> rootsByHost = new HashMap<>();
+    private final PackagedIconAliases iconAliases;
     interface PageLifecycle { void started(); void finished(String url); }
     private PageLifecycle lifecycle;
 
@@ -61,6 +62,27 @@ final class OfflineAssetWebViewClient extends WebViewClient {
         this.networkEnabled = networkEnabled;
         rootsByHost.put(CATALOG_HOST, "launcher");
         loadAppHosts();
+        iconAliases = new PackagedIconAliases(networkEnabled ? loadIconAliases() :
+                java.util.Collections.emptyMap(), new HashSet<>(rootsByHost.values()));
+    }
+
+    private Map<String, String> loadIconAliases() {
+        // Required in network builds. A missing/malformed table must not silently
+        // fall through to the external network or serve a different app's files.
+        try (InputStream input = assets.open("launcher/icon-aliases.json")) {
+            JSONObject manifest = new JSONObject(readUtf8(input));
+            if (manifest.getInt("schema") != 1) throw new IOException("Unknown icon alias schema");
+            JSONObject entries = manifest.getJSONObject("aliases");
+            Map<String, String> result = new HashMap<>();
+            java.util.Iterator<String> names = entries.keys();
+            while (names.hasNext()) {
+                String name = names.next();
+                result.put(name, entries.getString(name));
+            }
+            return result;
+        } catch (Exception error) {
+            throw new IllegalStateException("Invalid packaged network icon table", error);
+        }
     }
 
     private void loadAppHosts() {
@@ -122,7 +144,7 @@ final class OfflineAssetWebViewClient extends WebViewClient {
         }
 
         try {
-            InputStream stream = assets.open(assetPath, AssetManager.ACCESS_STREAMING);
+            InputStream stream = assets.open(iconAliases.resolve(assetPath), AssetManager.ACCESS_STREAMING);
             String mimeType = mimeTypeFor(assetPath);
             String encoding = isTextMime(mimeType) ? "UTF-8" : null;
             return new WebResourceResponse(mimeType, encoding, stream);

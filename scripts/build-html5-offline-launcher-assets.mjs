@@ -26,6 +26,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { validateOfflineVolumes } from "./lib/html5-offline-volumes.mjs";
 import { sync4dwmWindowAssets } from "./build-4dwm-window-assets.mjs";
+import { deduplicateNetworkIcons } from "./lib/html5-network-icons.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const PUBLIC_APPS = join(ROOT, "public", "apps");
@@ -376,9 +377,13 @@ function writeStagedAssets(outDir, profile = "public") {
     return total + walk(join(output, "apps", app.slug));
   }, 0);
   console.log(
-    `Staged ${profile} profile: ${catalog.length} apps / ${fileCount.toLocaleString("en-US")} files ` +
+    `Staged ${profile} profile: ${catalog.length} apps / ${fileCount.toLocaleString("en-US")} logical files ` +
       `(${rawBytes.toLocaleString("en-US")} bytes uncompressed) at ${output}`,
   );
+  if (profile === "network") {
+    const icons = deduplicateNetworkIcons(output);
+    console.log(`Stored ${icons.aliases} identical network icons as internal byte-preserving aliases; saved ${icons.savedBytes} raw bytes. App URLs and origins are unchanged.`);
+  }
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
