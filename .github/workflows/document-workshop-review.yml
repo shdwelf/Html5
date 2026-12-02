@@ -104,12 +104,41 @@ jobs:
           node --test tests/casefiles-recovery.test.mjs tests/casefiles-local-input.test.mjs tests/casefiles-4dwm.test.mjs tests/ramrod-local.test.mjs
       - name: Check local document conversion and postcard exports
         run: |
-          node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
-          node tests/ebook-converter-browser.mjs
-          node tests/postcard-forge-browser.mjs
-          node tests/casefiles-recovery-browser.mjs
-          # ORIGINAL synthetic COM only; never acquire or upload the private game.
-          node tests/ramrod-player-browser.mjs
+          set -euo pipefail
+          mkdir -p .cache/document-workshop-review
+          {
+            node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
+            node tests/ebook-converter-browser.mjs
+            node tests/postcard-forge-browser.mjs
+            node tests/casefiles-recovery-browser.mjs
+            # ORIGINAL synthetic COM only; never acquire or upload the private game.
+            node tests/ramrod-player-browser.mjs
+          } 2>&1 | tee .cache/document-workshop-review/conversion-controls.log
+      - name: Report bounded original-synthetic conversion outcome, including failures
+        if: always()
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          path = Path('.cache/document-workshop-review/conversion-controls.log')
+          if not path.is_file() or path.is_symlink():
+              print('::notice title=Document conversion outcome::No current test log; no acceptance inferred.')
+          else:
+              with path.open('rb') as stream:
+                  stream.seek(max(0, path.stat().st_size - 9000))
+                  data = stream.read(9000)
+              chunks = [data[i:i+2400].decode('utf-8', errors='replace') for i in range(0, len(data), 2400)] or ['Empty test log; no acceptance inferred.']
+              for index, chunk in enumerate(chunks, 1):
+                  escaped = chunk.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+                  print(f'::notice title=Document conversion outcome {index}/{len(chunks)}::{escaped}')
+          PY
+      - name: Retain the original-synthetic conversion test log, including failures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: document-conversion-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: .cache/document-workshop-review/conversion-controls.log
+          if-no-files-found: ignore
+          retention-days: 14
   booklet-imposition:
     if: github.event_name != 'workflow_dispatch' || (!inputs.sdr_workbench_lab && inputs.sdr_previous_run == '' && !inputs.opengee_runtime_probe && !inputs.opengee_install_lab && inputs.opengee_previous_run == '')
     # Local ORIGINAL synthetic PDF content only; no Archive/driver/game fetch.

@@ -125,6 +125,29 @@ The **final full repository rerun completed successfully**, at that same
 exit of **0**. The prior failed run remains failed; the final pass follows the
 exact-path policy fix and does not imply those 24 skipped cases executed.
 
+### PR integration: exercise the actual catalog client too
+
+PR #264's atlas review exposed another integration boundary: the network JSON
+correctly contained 110 entries, but the shipped `catalog-browser.js` still
+allowed only the three earlier network-only routes. It rejected the SDR entry
+and therefore refused to render the network catalog. The atlas browser test
+also retained the old 109-app expectation. The fix adds **only
+`sdr-workbench`** to the client route allowlist, retains the **106 public / 110
+network** assertions, and verifies actual SDR visibility and destination in
+Chromium. Three new shipped-client regressions first reproduced the real
+refusal, then passed for both complete catalogs and ten malformed, duplicate
+or cross-profile payloads; they run in the scoped SDR workflow as well.
+
+The document workflow separately failed its conversion step in its first PR
+run. Its original signed log host could not be read here; **31 initial Node
+controls passed in both the prepared checkout and a clean tracked-file
+archive**, so that is not a recovered original assertion. The workflow now
+retains the exact test log and emits a bounded, escaped tail without an
+environment dump. A synthetic exit-7 control verifies `tee` cannot mask a test
+failure. The full-suite result above is specifically at `637ef890`, before
+this additional one-route client fix; the PR's final current-head checks are
+a separate acceptance gate, not inferred from that earlier pass.
+
 ## Archive.org and SearXNG: discovery was filtered, not counted as payload proof
 
 - [Archive title query](https://archive.org/advancedsearch.php?q=%28title%3A%22HackRF%22+OR+title%3A%22KiwiSDR%22%29&fl%5B%5D=identifier&fl%5B%5D=title&rows=12&page=1&output=json): 95 matching item records at query time; **not 95 usable SDR endpoints or verified IQ captures**. Only the first page was initially inspected.

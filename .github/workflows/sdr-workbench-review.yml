@@ -15,6 +15,8 @@ on:
       - 'tests/backlog-apps.test.mjs'
       - 'tests/sgv-atlas.test.mjs'
       - 'tests/wikiinajar.test.mjs'
+      - 'tests/browser-catalog-client.test.mjs'
+      - 'public/apps/catalog-browser.js'
       - 'tools/wikiinajar/public-corpus-policy.mjs'
       - 'docs/java-dependency-source-review.md'
       - 'docs/sdr-workbench-source-review.md'
@@ -34,6 +36,8 @@ on:
       - 'tests/backlog-apps.test.mjs'
       - 'tests/sgv-atlas.test.mjs'
       - 'tests/wikiinajar.test.mjs'
+      - 'tests/browser-catalog-client.test.mjs'
+      - 'public/apps/catalog-browser.js'
       - 'tools/wikiinajar/public-corpus-policy.mjs'
       - 'docs/java-dependency-source-review.md'
       - 'docs/sdr-workbench-source-review.md'
@@ -74,7 +78,7 @@ jobs:
             node scripts/build-backlog-apps.mjs --prepare-companions
             node --test tests/sdr-workbench.test.mjs tests/sdr-relay.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-offline-volumes.test.mjs
             node --test tests/armstrong-madison.test.mjs tests/backlog-apps.test.mjs tests/sgv-atlas.test.mjs
-            node --test tests/wikiinajar.test.mjs
+            node --test tests/wikiinajar.test.mjs tests/browser-catalog-client.test.mjs
             python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
           } 2>&1 | tee .cache/sdr-workbench/browser/controls.log
       - name: Actual Chromium DSP, offline import, capture downloads and synthetic Kiwi protocol roundtrip
