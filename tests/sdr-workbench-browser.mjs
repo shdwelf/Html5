@@ -162,10 +162,29 @@ try {
           for (let i = 0; i < 7; i++) await p.click('#capture');
           assert.equal(await p.$eval('#capture-tab-count', n => n.textContent), '6'); assert.match(await p.$eval('#status', n => n.textContent), /Six memory/);
           const file = join(output, 'not-iq.cs8'); await writeFile(file, new Uint8Array([1, 2, 3]));
+          const sourceBefore = await p.$eval('#plot-source', n => n.textContent);
+          // The capacity error already set .error. Hold this synthetic File read
+          // until that stale state is observed, then await the *new* parse outcome.
+          // No production hook, arbitrary sleep or relaxed import assertion.
+          await p.evaluate(() => {
+            const read = File.prototype.arrayBuffer;
+            File.prototype.arrayBuffer = function () {
+              if (this.name !== 'not-iq.cs8') return read.call(this);
+              File.prototype.arrayBuffer = read;
+              return new Promise((resolve, reject) => {
+                window.__signalLabReleaseBadRead = () => read.call(this).then(resolve, reject);
+              });
+            };
+          });
           await p.click('[data-input="file"]'); await (await p.$('#iq-file')).uploadFile(file);
-          await p.waitForFunction(() => document.getElementById('status').classList.contains('error'));
+          await p.waitForFunction(() => typeof window.__signalLabReleaseBadRead === 'function');
+          assert.match(await p.$eval('#status', n => n.textContent), /Six memory/);
+          await p.evaluate(() => { window.__signalLabReleaseBadRead(); delete window.__signalLabReleaseBadRead; });
+          await p.waitForFunction(() => document.getElementById('status').classList.contains('error') && document.getElementById('status').textContent.includes('incomplete') && document.getElementById('iq-file').value === '');
           assert.match(await p.$eval('#status', n => n.textContent), /incomplete/);
           assert.equal(await p.$eval('#session-label', n => n.textContent), 'SYNTHETIC DEMO');
+          assert.equal(await p.$eval('#plot-source', n => n.textContent), sourceBefore);
+          assert.equal(await p.$eval('#capture-tab-count', n => n.textContent), '6');
         } finally { await r.close(); }
       });
       await scenario(t, 'explicitly permitted Kiwi fixture negotiates real binary IQ through same-origin relay and releases the slot', async () => {
