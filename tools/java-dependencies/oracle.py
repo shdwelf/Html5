@@ -109,16 +109,19 @@ def stage(home, evidence):
     with tempfile.TemporaryDirectory(prefix='oracle-openjdk-stage-', dir=home.parent) as folder:
         work = Path(folder); archive = work/'jdk.tar.gz'
         fetch_archive(archive, expected)
-        # A modern fixed SHA-256 authenticates the exact release-channel bytes.
+        # Match fixed release-channel bytes; this is not an independent signature.
         # The archive's actual measured length is recorded, not invented from "195M".
-        jdk.archive_layout(archive, expected['archiveRoot'])
+        # Oracle's tar may omit a separate directory entry for the root; every
+        # member must still have the exact root, and all other bounds are unchanged.
+        layout = jdk.archive_layout(archive, expected['archiveRoot'], allow_implicit_root=True)
+        print('Verified Oracle archive layout: '+json.dumps(layout), flush=True)
         extracted = work/'extracted'; extracted.mkdir()
         subprocess.run(['tar', '--extract', '--gzip', '--file', str(archive), '--directory', str(extracted),
                         '--no-same-owner', '--no-same-permissions', '--keep-old-files'], check=True, timeout=120)
         source = extracted/expected['archiveRoot']
         value = {'schema': 'oracle-openjdk-staging/1', 'archiveURL': expected['archiveURL'],
                  'archiveSHA256': digest(archive), 'archiveBytes': archive.stat().st_size,
-                 'toolSHA256': tool_hashes(source), 'javaExecutedDuringStaging': False}
+                 'toolSHA256': tool_hashes(source), 'javaExecutedDuringStaging': False, 'archiveLayout': layout}
         validate_stage(value, expected)
         shutil.move(str(source), str(home))
     write_new(evidence, value)
@@ -187,7 +190,7 @@ def isolation(inspect, exit_code, sources):
             'addedCapabilities': [], 'droppedCapabilities': ['ALL'], 'privileged': False,
             'hostPIDNamespace': False, 'publishedPorts': False,
             'readOnlyInputMounts': 4, 'writableReportMounts': 1,
-            'containerImageID': row['Image']}
+            'containerImageID': row['Image'], 'bindSources': sources}
 
 
 def verify(reports, stage_file, inspect_file, head, run_id, exit_code):
@@ -200,7 +203,22 @@ def verify(reports, stage_file, inspect_file, head, run_id, exit_code):
     expected = pin(); staged = read_json(stage_file); observed = read_json(reports/'jdk-dependency.json')
     validate_jdk(observed, staged, expected)
     native = read_json(reports/'ghidra/control.exe.ghidra.json', 1000000)
-    completed = [f for f in native.get('decompilations', []) if f.get('completed') is True and len(f.get('code', '')) > 30]
+    # GenericProgramReport has metadata in JSON, with the actual C in a separate
+    # file. Do not reuse the HackRF script's embedded-`code` JSON contract.
+    c_file = reports/'ghidra/control.exe.c'
+    if not c_file.is_file() or c_file.is_symlink() or not 0 < c_file.stat().st_size <= 1000000:
+        raise ValueError('Missing/unsafe/bounded decompiler C evidence')
+    decompiled = c_file.read_text()
+    completed = []
+    for row in native.get('decompilations', []):
+        marker = f"/* {row.get('name')} @ {row.get('address')} completed=true */"
+        if row.get('completed') is True and marker in decompiled:
+            body = decompiled.split(marker, 1)[1].split('\n/* ', 1)[0].strip()
+            if len(body) > 30 and '{' in body and '}' in body:
+                completed.append(row)
+    if (f'/* Ghidra 12.1.4' not in decompiled or CONTROL_SHA256 not in decompiled
+            or len(native.get('decompilations', [])) > 48):
+        raise ValueError('Native C output identity/limit rejected')
     if (native.get('schemaVersion') != 1 or native.get('ghidraVersion') != '12.1.4' or native.get('sha256', '').lower() != CONTROL_SHA256
             or native.get('program') != 'control.exe' or not native.get('language', '').startswith('x86:LE:16:')
             or 'MZ' not in native.get('executableFormat', '').upper()
@@ -219,6 +237,9 @@ def verify(reports, stage_file, inspect_file, head, run_id, exit_code):
                          'instructions': native['instructions'], 'functions': native['functions'],
                          'completedDecompilations': len(completed), 'input': 'original CC0 synthetic MZ only'},
               'isolation': isolated, 'license': expected['license'], 'securityStatus': expected['securityStatus'],
+              'evidenceSHA256': {'stage': digest(stage_file), 'jdk': digest(reports/'jdk-dependency.json'),
+                                 'native': digest(reports/'ghidra/control.exe.ghidra.json'),
+                                 'decompiledC': digest(c_file), 'containerInspect': digest(inspect_file)},
               'defaultTemurinReplaced': False, 'productionRecommended': False,
               'firmwareExecuted': False, 'newFusionInstallation': False, 'vmBootTested': False,
               'scope': 'Actual isolated Oracle OpenJDK compiler/JAR/runtime plus Ghidra compatibility only. No unrelated OpenSDK, current security baseline or persistent deployment.'}

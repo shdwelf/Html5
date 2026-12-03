@@ -9,6 +9,8 @@ on:
       - 'tools/vm-backlog/**'
       - 'tests/test_oracle_java_lab.py'
       - 'tests/test_dsl_vm_backlog.py'
+      - 'tools/sdr/jdk.py'
+      - 'tests/test_sdr_jdk.py'
   pull_request:
     paths:
       - '.github/workflows/oracle-java-vm-backlog.yml'
@@ -16,6 +18,8 @@ on:
       - 'tools/vm-backlog/**'
       - 'tests/test_oracle_java_lab.py'
       - 'tests/test_dsl_vm_backlog.py'
+      - 'tools/sdr/jdk.py'
+      - 'tests/test_sdr_jdk.py'
       - 'docs/java-dependency-source-review.md'
       - 'docs/virtualization-backlog-source-review.md'
   workflow_dispatch:

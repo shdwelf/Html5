@@ -57,8 +57,9 @@ class OracleLabControls(unittest.TestCase):
         native = {'schemaVersion': 1, 'ghidraVersion': '12.1.4', 'sha256': oracle.CONTROL_SHA256,
                   'program': 'control.exe', 'language': 'x86:LE:16:Real Mode', 'executableFormat': 'DOS MZ',
                   'instructions': 9, 'functions': 2,
-                  'decompilations': [{'completed': True, 'code': 'original synthetic decompiler control only; not native evidence'}]}
+                  'decompilations': [{'name': 'synthetic_control', 'address': '1000:0000', 'completed': True, 'message': ''}]}
         oracle.write_new(self.root/'reports/ghidra/control.exe.ghidra.json', native)
+        (self.root/'reports/ghidra/control.exe.c').write_text('/* Ghidra 12.1.4\n * SHA-256: '+oracle.CONTROL_SHA256+'\n */\n/* synthetic_control @ 1000:0000 completed=true */\nvoid synthetic_control(void) { /* Original inert fixture, not native evidence. */ return; }\n')
         inspect = self.root/'inspect.json'; oracle.write_new(inspect, self.inspect())
         return stage, inspect, native
 
@@ -168,6 +169,21 @@ class OracleLabControls(unittest.TestCase):
             success = self.root/'reports/oracle-compatibility.json'; success.write_text('{"stale":true}')
             with self.subTest(key=key), self.assertRaises(ValueError): oracle.verify(self.root/'reports', stage, inspect, 'a'*40, '12345678901', 0)
             self.assertFalse(success.exists())
+
+    def test_actual_generic_report_c_contract_not_embedded_hackrf_code_is_required(self):
+        stage, inspect, native = self.fixture()
+        path = self.root/'reports/ghidra/control.exe.c'
+        good = path.read_text()
+        for value in [good.replace(oracle.CONTROL_SHA256, '0'*64), good.replace('Ghidra 12.1.4', 'Ghidra 12.0'),
+                      good.replace('completed=true', 'completed=false'), good.split('void synthetic_control')[0]]:
+            path.write_text(value)
+            with self.subTest(value=value[-50:]), self.assertRaises(ValueError):
+                oracle.verify(self.root/'reports', stage, inspect, 'a'*40, '12345678901', 0)
+            self.assertFalse((self.root/'reports/oracle-compatibility.json').exists())
+        path.unlink()
+        native['decompilations'][0]['code'] = 'An embedded code field belongs to another script, not evidence.'
+        (self.root/'reports/ghidra/control.exe.ghidra.json').write_text(json.dumps(native))
+        with self.assertRaises(ValueError): oracle.verify(self.root/'reports', stage, inspect, 'a'*40, '12345678901', 0)
 
     def test_missing_symlink_oversize_and_existing_evidence_refused(self):
         target = self.root/'target.json'; target.write_text('{}')

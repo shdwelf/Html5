@@ -44,12 +44,21 @@ docker create --name "$container" --network none --cap-drop ALL \
   --env JAVA_HOME=/opt/oracle-jdk --env GHIDRA_HOME=/opt/ghidra \
   oracle-openjdk-compatibility-harness bash -euo pipefail -c '
     python3 tools/java-dependencies/oracle.py probe --home /opt/oracle-jdk --stage /input/oracle-stage.json --receipt /reports/jdk-dependency.json
+    export HOME=/tmp/oracle-sdk-home
+    mkdir -p "$HOME"
+    export JAVA_TOOL_OPTIONS="-Duser.home=$HOME"
     bash tools/document-workshop/run-ghidra.sh --authorized-local-file /input/control.exe 35ff0d98f100f951e95b5a4961426f1d7bec7e97504efa28198d6bbd74ae4fcb /reports/ghidra
   '
 docker start "$container" >/dev/null
 status="$(docker wait "$container")"
 docker logs "$container" > "$lab/reports/container-console.log" 2>&1
 docker inspect "$container" > "$lab/container-inspect.json"
+# Preserve original raw verifier inputs after the container exits, not by the
+# archived JDK process. No environment secrets or binary archives are included.
+mkdir "$lab/reports/verification-inputs"
+cp -- "$lab/inputs/oracle-stage.json" "$lab/reports/verification-inputs/oracle-stage.json"
+cp -- "$lab/container-inspect.json" "$lab/reports/verification-inputs/container-inspect.json"
+printf '%s\n' "$status" > "$lab/reports/verification-inputs/container-exit.txt"
 # The host verifier checks the original exit, complete evidence and isolation;
 # a Java/Ghidra log, staging success or Docker exit alone cannot issue a receipt.
 python3 "$root/tools/java-dependencies/oracle.py" verify --reports "$lab/reports" \
