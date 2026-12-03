@@ -1,0 +1,15 @@
+{
+  "schema": "dsl-static-acquisition-pin/1",
+  "reviewCutoff": "2026-11-17",
+  "filename": "dsl-2024.rc7.lz4.iso",
+  "url": "https://www.damnsmalllinux.org/download/dsl-2024.rc7.lz4.iso",
+  "publisherPage": "https://www.damnsmalllinux.org/2024-download.html",
+  "publisherMD5URL": "https://www.damnsmalllinux.org/download/dsl-2024.rc7.lz4.iso.md5.txt",
+  "archiveMetadataURL": "https://archive.org/metadata/dsl-2024",
+  "bytes": 1223892992,
+  "md5": "d6babbc62c47952d838bf140c488720f",
+  "archiveSHA1": "06acf3d2b27372ad3933ab2efe61cf578c025870",
+  "publisherSignatureVerified": false,
+  "expectedSquashFSCompression": 5,
+  "scope": "VM-oriented RC7 LZ4 ISO, acquired only from its fixed publisher URL. MD5/SHA-1 identify the reviewed payload, not modern publisher authentication. Compute a new local SHA-256 before static inspection. No VM/disk/installer execution."
+}
