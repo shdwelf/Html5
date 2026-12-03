@@ -1,0 +1,118 @@
+name: Oracle OpenJDK then DSL backlog · isolated evidence
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - '.github/workflows/oracle-java-vm-backlog.yml'
+      - 'tools/java-dependencies/**'
+      - 'tools/vm-backlog/**'
+      - 'tests/test_oracle_java_lab.py'
+      - 'tests/test_dsl_vm_backlog.py'
+      - 'tools/sdr/jdk.py'
+      - 'tests/test_sdr_jdk.py'
+  pull_request:
+    paths:
+      - '.github/workflows/oracle-java-vm-backlog.yml'
+      - 'tools/java-dependencies/**'
+      - 'tools/vm-backlog/**'
+      - 'tests/test_oracle_java_lab.py'
+      - 'tests/test_dsl_vm_backlog.py'
+      - 'tools/sdr/jdk.py'
+      - 'tests/test_sdr_jdk.py'
+      - 'docs/java-dependency-source-review.md'
+      - 'docs/virtualization-backlog-source-review.md'
+  workflow_dispatch:
+    inputs:
+      run_actual_labs:
+        description: 'Explicitly test archived Oracle OpenJDK in an isolated container, then acquire/inspect DSL ISO without booting it'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oracle-dsl-backlog-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  adversarial-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install the exact hash-pinned static ISO reader
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r tools/vm-backlog/inspect-requirements.txt
+      - name: Require adversarial controls without calling them native/guest acceptance
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests -p test_oracle_java_lab.py -v
+          python3 -m unittest discover -s tests -p test_dsl_vm_backlog.py -v
+          python3 -m unittest discover -s tests -p 'test_sdr_*.py' -v
+          python3 -m unittest discover -s tests -p test_earthenterprise_lab.py -v
+          bash -n tools/java-dependencies/run-lab.sh
+
+  oracle-compatibility:
+    needs: adversarial-controls
+    if: github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.run_actual_labs))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Stage fixed release archives, then test Oracle SDK and real Ghidra with network none
+        run: |
+          set -euo pipefail
+          bash tools/java-dependencies/run-lab.sh "$RUNNER_TEMP/oracle-sdk-lab" 2>&1 | tee "$RUNNER_TEMP/oracle-sdk-host.log"
+      - name: Expose bounded original Oracle result, including failure diagnostics
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/oracle-sdk-lab/reports"
+          if [ -f "$RUNNER_TEMP/oracle-sdk-host.log" ]; then cp "$RUNNER_TEMP/oracle-sdk-host.log" "$RUNNER_TEMP/oracle-sdk-lab/reports/host-driver.log"; fi
+          python3 tools/java-dependencies/emit-evidence.py oracle "$RUNNER_TEMP/oracle-sdk-lab/reports"
+      - name: Preserve reports only, never JDK/Ghidra binaries or native project databases
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: oracle-openjdk-compatibility-${{ github.run_id }}
+          path: ${{ runner.temp }}/oracle-sdk-lab/reports/
+          retention-days: 14
+          if-no-files-found: warn
+
+  dsl-static-backlog:
+    # Enforce the user's order: no ISO acquisition if Oracle verification failed.
+    needs: oracle-compatibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Install the exact hash-pinned static ISO reader
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r tools/vm-backlog/inspect-requirements.txt
+      - name: Acquire exact publisher DSL LZ4 ISO, hash and inspect only bounded live-media structures
+        run: |
+          set -euo pipefail
+          ulimit -v 4194304
+          timeout --kill-after=10s 20m python3 tools/vm-backlog/inspect-dsl.py \
+            --reports "$RUNNER_TEMP/dsl-static-reports" --head "$GITHUB_SHA" --run "$GITHUB_RUN_ID" 2>&1 | tee "$RUNNER_TEMP/dsl-static-driver.log"
+      - name: Expose bounded original static result, not a boot/install assertion
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/dsl-static-reports"
+          if [ -f "$RUNNER_TEMP/dsl-static-driver.log" ]; then cp "$RUNNER_TEMP/dsl-static-driver.log" "$RUNNER_TEMP/dsl-static-reports/host-driver.log"; fi
+          python3 tools/java-dependencies/emit-evidence.py dsl "$RUNNER_TEMP/dsl-static-reports"
+      - name: Preserve static metadata only, not ISO/guest/disk bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dsl-rc7-static-metadata-${{ github.run_id }}
+          path: ${{ runner.temp }}/dsl-static-reports/
+          retention-days: 14
+          if-no-files-found: warn

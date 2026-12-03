@@ -1,0 +1,21 @@
+{
+  "schema": "oracle-openjdk-compatibility-pin/1",
+  "reviewCutoff": "2026-11-17",
+  "distribution": "oracle-openjdk",
+  "package": "jdk",
+  "version": "21.0.2+13",
+  "javaVersion": "21.0.2",
+  "platform": "linux-x64",
+  "vendor": "Oracle Corporation",
+  "archiveRoot": "jdk-21.0.2",
+  "archiveURL": "https://download.java.net/java/GA/jdk21.0.2/f2283984656d49d69e91c558476027ac/13/GPL/openjdk-21.0.2_linux-x64_bin.tar.gz",
+  "sha256": "a2def047a73941e01a73739f92755f86b895811afb1f91243db214cff5bdac3f",
+  "maximumArchiveBytes": 241172480,
+  "sourceRepository": "openjdk/jdk21u",
+  "sourceTag": "jdk-21.0.2-ga",
+  "sourceCommit": "375769c6986866210a0f36aad580e3ac8e9eb068",
+  "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+  "securityStatus": "archived-unmaintained-compatibility-only",
+  "defaultTemurinReplaced": false,
+  "purpose": "Explicit isolated compatibility test of Oracle's OpenJDK Java SDK. Not a separate OpenSDK project, current security baseline or production recommendation."
+}

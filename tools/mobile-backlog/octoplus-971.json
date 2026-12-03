@@ -1,0 +1,134 @@
+{
+  "schema": "octoplus-a03s-source-audit/1",
+  "reviewCutoff": "2026-11-17",
+  "requestedModel": "SM-A037U1",
+  "linkedAnnouncement": {
+    "url": "https://octopusbox.com/eng/news/details/971",
+    "version": "4.0.8",
+    "publishedAtAsDisplayed": "2022-10-20 18:52:39",
+    "operation": "carrier-network-direct-unlock",
+    "carrierScope": "Sprint",
+    "explicitModels": [
+      "SM-A037U",
+      "SM-A125U",
+      "SM-A215U",
+      "SM-A326U"
+    ],
+    "withoutRootClaim": true,
+    "creditsRequired": true,
+    "bootloaderUnlockClaimForRequestedModel": false,
+    "currentFirmwareCompatibilityVerified": false,
+    "evidenceClass": "Official historical vendor announcement, not independent on-device test or an installer integrity pin."
+  },
+  "separateHistoricalU1Announcement": {
+    "url": "https://octoplusbox.com/en/news/octoplus-samsung-tool-software-v-4-0-6-is-out/",
+    "version": "4.0.6",
+    "publishedDateAsDisplayed": "2022-08-11",
+    "explicitModel": "SM-A037U1",
+    "operation": "carrier-network-direct-unlock",
+    "claimedPermanentCarrierCodes": [
+      "CCT",
+      "ATT",
+      "CHA",
+      "BAA"
+    ],
+    "claimedPerBootCodeCarrierCodes": [
+      "TMB",
+      "TMK",
+      "APP",
+      "VZW",
+      "DSH",
+      "AIO",
+      "BST"
+    ],
+    "meaning": "Different historical carrier-dependent method, not universal U1 support, current service availability, a price quote or permission to boot unsigned images."
+  },
+  "separateFRPAnnouncement": {
+    "url": "https://octoplusbox.com/en/news/octoplus-samsung-tool-software-v-4-2-7-is-out/",
+    "version": "4.2.7",
+    "publishedDateAsDisplayed": "2023-12-14",
+    "explicitModel": "SM-A037U1",
+    "operation": "reset-frp-via-download-mode",
+    "bootloaderUnlockEquivalent": false,
+    "scope": "Different operation; not required for an owner who can already use the phone. No account, FRP or Knox Guard operation was attempted.",
+    "releaseWidePatchCaveat": "Release note says most devices can be serviced till 2023-05-31 security level. This is not a per-A037U1/current-firmware guarantee or a boundary for the different network-unlock method."
+  },
+  "licensing": {
+    "creditsSource": "https://octoplusbox.com/en/products/credits/",
+    "creditsAreStandaloneSolution": false,
+    "digitalLicenseSource": "https://octoplusbox.com/en/products/samsung-1-year-digital-license/",
+    "digitalLicensePCBound": true,
+    "digitalLicenseInternetRequired": true,
+    "renewalSource": "https://octopusbox.com/eng/news/details/1059",
+    "renewalVersion": "5.0.0",
+    "renewalPublishedDate": "2025-08-06",
+    "renewalConflict": "Product FAQ's older unlimited-box wording must be read with the later v5.0 annual-renewal notice. No activation, purchase, account, current price guarantee or license acceptance performed."
+  },
+  "githubAudit": {
+    "repositoryQuery": "octoplus samsung",
+    "repositorySearchObservedCount": 0,
+    "codeQuery": "\"SM-A037U1\" \"seccfg\"",
+    "codeSearchObservedCount": 0,
+    "searchScope": "Authenticated GitHub API index observations only; not proof that no source exists.",
+    "accessibleIndexedCandidate": {
+      "repository": "Octoplus-Samsung-Tool-A/.github",
+      "commit": "f84e40007013127bc301781cb3c3aea23b9b5735",
+      "committedAt": "2025-07-12T07:58:07Z",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 9,
+          "sha256": "305768a33f04b1dce98f939794f0c2007cdb9e2b9c9a8b0d81e2c0d641b26b87"
+        },
+        {
+          "path": "profile/README.md",
+          "bytes": 479,
+          "sha256": "481e3102b7837739fe8ad6da4148c7bcc22add744daedad21f9501937bd78d4f"
+        }
+      ],
+      "advertisingOnly": true,
+      "implementationSourcePresent": false,
+      "publisherRelationshipVerified": false,
+      "downloadLinksFollowed": false,
+      "finding": "Two README files, no implementation/build files/license file, with links to a third-party download host. This does not establish publisher ownership, an open-source license, installer safety or exact-device compatibility. Not classified as proven malware."
+    },
+    "unavailableIndexedCandidates": [
+      {
+        "repository": "Octoplus-App/.github",
+        "githubAPIStatus": 404
+      },
+      {
+        "repository": "Octoplus-Box-App/.github",
+        "githubAPIStatus": 404
+      }
+    ],
+    "unavailableScope": "API 404 and failed page retrieval cannot authenticate search snippets, establish source contents or prove deletion/malware.",
+    "relatedOpenSourceProject": {
+      "repository": "bkerler/mtkclient",
+      "commit": "5c0cc4cadcd434043216ca2a4531b49126249fca",
+      "meaning": "Independent MediaTek utility, not Octoplus implementation source. MT6765 chip support does not establish a guaranteed A037U1 bootloader unlock on an unknown firmware. Source read only."
+    },
+    "officialOctoplusImplementationSourceVerified": false,
+    "broaderRepositorySearch": {
+      "query": "octoplus",
+      "totalIndexedCountObserved": 55,
+      "metadataResultsInspected": 30,
+      "implementationSourceAuditedFromThisQuery": false,
+      "scope": "Bounded first-page name/description/language metadata only; includes unrelated projects and download advertisements. Not an exhaustive file audit or proof of absence."
+    },
+    "relatedModelIssueSearch": {
+      "query": "repo:bkerler/mtkclient \"A037U1\"",
+      "status": "API lookup failed",
+      "meaning": "No issue bodies or device logs collected and no compatibility inference."
+    }
+  },
+  "deviceModified": false,
+  "octoplusInstalledOrExecuted": false,
+  "installerSignatureVerified": false,
+  "phoneIdentifiersSent": false,
+  "networkUnlockVerified": false,
+  "bootloaderUnlockVerified": false,
+  "customRomCompatibilityVerified": false,
+  "carrierVoLTEVerified": false,
+  "decision": "Research-only lead for possible carrier servicing. Keep separate from ROM/bootloader work; obtain exact model, firmware/binary, CSC/carrier and current operation-specific support through official channels before considering any paid service. Keep the daily driver intact."
+}

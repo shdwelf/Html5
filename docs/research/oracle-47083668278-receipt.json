@@ -1,0 +1,66 @@
+{
+  "schema": "oracle-openjdk-compatibility/1",
+  "repository": "shdwelf/Html5",
+  "repositoryCommit": "061c086828681c81deb048200bd3de28dedf9db1",
+  "workflowRunId": "47083668278",
+  "jdk": {
+    "distribution": "oracle-openjdk",
+    "version": "21.0.2+13",
+    "archiveSHA256": "a2def047a73941e01a73739f92755f86b895811afb1f91243db214cff5bdac3f",
+    "archiveBytes": 203616881,
+    "compilerJarRuntimeRoundtrip": true,
+    "runtime": {
+      "java.version": "21.0.2",
+      "java.runtime.version": "21.0.2+13-58",
+      "java.vendor": "Oracle Corporation",
+      "os.arch": "amd64",
+      "sun.arch.data.model": "64",
+      "AES-GCM": "available"
+    }
+  },
+  "ghidra": {
+    "version": "12.1.4",
+    "inputSHA256": "35ff0d98f100f951e95b5a4961426f1d7bec7e97504efa28198d6bbd74ae4fcb",
+    "instructions": 8,
+    "functions": 2,
+    "completedDecompilations": 1,
+    "input": "original CC0 synthetic MZ only"
+  },
+  "isolation": {
+    "networkMode": "none",
+    "nonRootUser": "1001:1001",
+    "readOnlyRoot": true,
+    "addedCapabilities": [],
+    "droppedCapabilities": [
+      "ALL"
+    ],
+    "privileged": false,
+    "hostPIDNamespace": false,
+    "publishedPorts": false,
+    "readOnlyInputMounts": 4,
+    "writableReportMounts": 1,
+    "containerImageID": "sha256:19d944da5f0844f0862c1b1b95499afe75313752402e355c5643af071d188130",
+    "bindSources": {
+      "/src": "/home/runner/work/Html5/Html5",
+      "/opt/oracle-jdk": "/home/runner/work/_temp/oracle-sdk-lab/oracle-jdk",
+      "/opt/ghidra": "/home/runner/work/_temp/oracle-sdk-lab/ghidra_12.1.4_PUBLIC",
+      "/input": "/home/runner/work/_temp/oracle-sdk-lab/inputs",
+      "/reports": "/home/runner/work/_temp/oracle-sdk-lab/reports"
+    }
+  },
+  "license": "GPL-2.0-only WITH Classpath-exception-2.0",
+  "securityStatus": "archived-unmaintained-compatibility-only",
+  "evidenceSHA256": {
+    "stage": "d6c542ef343f392eef080524b6826cf28afb4d0b511a6c7fc967ec0d927e1e86",
+    "jdk": "16945c8b0bc665e7576e3e486ad9e0693709afd21c9ff2bcfab48fba12b8cab6",
+    "native": "0ca9ce9e098349995f6bfe12814e63b08195f8fa538d36b77626ffe0df775c55",
+    "decompiledC": "41dc959d38e215e22ec22b71e7da11fa3cd62c580afbfbb30bcc2f5feabe863b",
+    "containerInspect": "5be4c9d9cf94c50ec12bcd93970cea09d5b42ce7a702e5df5bcf9ff71bc96aec"
+  },
+  "defaultTemurinReplaced": false,
+  "productionRecommended": false,
+  "firmwareExecuted": false,
+  "newFusionInstallation": false,
+  "vmBootTested": false,
+  "scope": "Actual isolated Oracle OpenJDK compiler/JAR/runtime plus Ghidra compatibility only. No unrelated OpenSDK, current security baseline or persistent deployment."
+}

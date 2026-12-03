@@ -38,8 +38,8 @@ def verify_archive(path, pin):
         raise ValueError('JDK archive SHA-256 mismatch')
 
 
-def archive_layout(path, root):
-    """Bound paths, expanded bytes, types and links before invoking system tar."""
+def archive_layout(path, root, *, allow_implicit_root=False):
+    """Bound layout; Temurin still requires an explicit root by default."""
     names, links = set(), set()
     total = 0
     with tarfile.open(path, 'r:gz') as archive:
@@ -64,10 +64,13 @@ def archive_layout(path, root):
                 links.add(canonical)
             elif not member.isfile() and not member.isdir():
                 raise ValueError('Special JDK archive member refused')
-    if root not in names or not all(root+'/bin/'+tool in names for tool in ('java', 'javac', 'jar', 'jlink')):
-        raise ValueError('Archive is not the expected full JDK')
+    tools = {tool: root+'/bin/'+tool in names for tool in ('java', 'javac', 'jar', 'jlink')}
+    if (root not in names and not allow_implicit_root) or not all(tools.values()):
+        raise ValueError('Archive is not the expected full JDK: '+json.dumps({'explicitRootPresent': root in names, 'toolsPresent': tools}))
     if any(str(parent) in links for name in names for parent in PurePosixPath(name).parents):
         raise ValueError('JDK archive writes through a link')
+    return {'expectedRoot': root, 'explicitRootPresent': root in names, 'members': len(names),
+            'expandedBytes': total, 'toolsPresent': tools}
 
 
 def fetch(path, pin):

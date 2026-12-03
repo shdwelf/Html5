@@ -123,6 +123,16 @@ observations retain their original screenshot-only limits; an executed CI
 analysis does not retroactively turn a Settings screenshot into device-side
 root evidence.
 
+## Carrier-unlock / ROM follow-up
+
+The later [Octoplus 971 source audit](octoplus-a03s-source-review.md) keeps this
+existing visual build/patch evidence rather than asking for the same screenshots
+again. It distinguishes the 2022 **Sprint network-unlock** announcement for
+SM-A037U from a different carrier-dependent U1 announcement and from FRP or
+bootloader operations. No physical root/unlock/flash or daily-driver ROM support
+is established. The optional ROM/resource preflight is a separate research
+assessment, not a replacement for the fixed read-only root-state collector below.
+
 ## Next non-destructive evidence
 
 Please provide only:

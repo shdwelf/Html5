@@ -1,0 +1,55 @@
+{
+  "schema": "a03s-source-review/1",
+  "reviewCutoff": "2026-11-17",
+  "requestedModel": "SM-A037U1",
+  "candidateCodename": "a03su",
+  "codenameConfirmedOnUserDevice": false,
+  "deviceIdentifiersStored": false,
+  "modelMap": {
+    "repository": "KHwang9883/MobileModels",
+    "commit": "ab0ecfe0c3bbb07193b34332982113c26d042191",
+    "path": "brands/samsung_global_en.md",
+    "sha256": "899a6d41ddcc1d71752c2b9b0f0428e0f74237464591f6b44b8c2b66fd1b8b73",
+    "scope": "Community mapping: U/U1/W/S134DL use a03su; F/G/M use a03s. Not on-device identification or proof of interchangeable firmware."
+  },
+  "rejectedBuilder": {
+    "requestedRepository": "antyrix/Custom-Rom-Builder-For-Samsung-Galaxy-A03",
+    "canonicalRepository": "gxrxv1/Custom-Rom-Builder-For-Samsung-Galaxy-A03",
+    "commit": "92a19e5dbd580de3daaeb6dc903fbec1b9bde0d5",
+    "readmeSHA256": "a592be180e7b9d591e9f53a84f98b0dc03fcf9ff23070844dace96a3070e75e7",
+    "workflowPath": ".github/workflows/builder.yml",
+    "workflowSHA256": "637e66d0946e8b5903fd50a3934f89292b22f12a485b0dd7e2defcdea20583bd",
+    "reason": "Repackages a prebuilt GSI and A035F-specific vendor/product/system_ext images into super.tar. Not an A037U1 source build, device tree or compatibility test. Not executed."
+  },
+  "mtkclient": {
+    "repository": "bkerler/mtkclient",
+    "commit": "5c0cc4cadcd434043216ca2a4531b49126249fca",
+    "usageSHA256": "f575e2106446916c171b59d4ec7dcb625f332295938ca9cb84908249599ceb65",
+    "chipConfigSHA256": "a8d94deac4fb3d485e7ed9fcc17aa9fca14f19307c1dea5daf429cf7a1e1de63",
+    "exactVariantUnlockVerified": false,
+    "scope": "Source-only audit. MT6765 chip configuration is not a per-build Samsung unlock guarantee. No USB/BROM/DA/flash/erase/unlock commands run."
+  },
+  "lineageWiki": {
+    "repository": "LineageOS/lineage_wiki",
+    "commit": "97c0feef8838934f170c2d5b22d1d939a47192db",
+    "deviceMetadataFiles": 776,
+    "a03OrA037NamedMetadataFiles": 0,
+    "exactVariantOfficialSupportVerified": false
+  },
+  "officialSamsungXAAUpdatePage": "https://doc.samsungmobile.com/SM-A037U1/XAA/doc.html",
+  "observedStockReference": {
+    "build": "A037U1UESBDYI1",
+    "androidVersion": "13",
+    "securityPatch": "2025-07-01",
+    "meaning": "Top entry on fetched official XAA model page, consistent with the earlier sanitized screenshot review in this repository. Neither is a current connected-device probe, an OTA guarantee or a firmware download pin."
+  },
+  "aospResourceBaseline": {
+    "source": "https://source.android.com/docs/setup/start/requirements",
+    "minimumFreeDiskBytes": 400000000000,
+    "minimumMemoryBytes": 64000000000,
+    "meaning": "Published full-AOSP workstation guidance, not a measured LineageOS 22 build or an exact resource guarantee for a future variant-specific recipe."
+  },
+  "decision": "Keep the daily driver on its matching stock software for now; independently check remaining security support. Do not unlock/flash or launch a full ROM sync without exact variant sources, recovery and carrier acceptance evidence.",
+  "priorVisualEvidence": "docs/android-a037u1-rooting-review.md",
+  "commercialToolAudit": "tools/mobile-backlog/octoplus-971.json"
+}

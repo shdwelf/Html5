@@ -34,6 +34,8 @@ sim/transcript.*.txt
 sim/transcript.diff
 
 __pycache__/
+# Optional actual-device preflight reports stay private; use $HOME or .cache/.
+a03s-preflight-private*.json
 data/
 
 # Reviewed, public-safe Forge source projections are required package inputs,

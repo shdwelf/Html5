@@ -15,11 +15,12 @@ jdk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(jdk)
 
 
-def make_archive(path, additions=(), omit=()):
+def make_archive(path, additions=(), omit=(), implicit_root=False):
     with tarfile.open(path, 'w:gz') as archive:
         root = tarfile.TarInfo('synthetic-jdk')
         root.type = tarfile.DIRTYPE
-        archive.addfile(root)
+        if not implicit_root:
+            archive.addfile(root)
         for tool in ('java', 'javac', 'jar', 'jlink'):
             if tool in omit:
                 continue
@@ -66,6 +67,23 @@ class JdkControls(unittest.TestCase):
         link.type = tarfile.SYMTYPE; link.linkname = '../bin/java'
         make_archive(path, [link])
         jdk.archive_layout(path, 'synthetic-jdk')
+
+    def test_only_explicit_oracle_opt_in_accepts_an_implicit_root_without_relaxing_bounds(self):
+        path = self.root/'implicit.tar.gz'; make_archive(path, implicit_root=True)
+        with self.assertRaises(ValueError): jdk.archive_layout(path, 'synthetic-jdk')
+        observed = jdk.archive_layout(path, 'synthetic-jdk', allow_implicit_root=True)
+        self.assertIs(observed['explicitRootPresent'], False)
+        self.assertEqual(observed['members'], 4); self.assertEqual(observed['expandedBytes'], 12)
+        self.assertTrue(all(observed['toolsPresent'].values()))
+        for name in ['../outside', 'other/file', 'synthetic-jdk/../outside']:
+            item = tarfile.TarInfo(name); item.size = 1
+            make_archive(path, [item], implicit_root=True)
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                jdk.archive_layout(path, 'synthetic-jdk', allow_implicit_root=True)
+        make_archive(path, omit=('javac',), implicit_root=True)
+        with self.assertRaises(ValueError): jdk.archive_layout(path, 'synthetic-jdk', allow_implicit_root=True)
+        make_archive(path, implicit_root=True)
+        with self.assertRaises(ValueError): jdk.archive_layout(path, 'wrong-root', allow_implicit_root=True)
 
     def test_traversal_absolute_paths_duplicate_devices_and_escaping_links_refused(self):
         bad = []

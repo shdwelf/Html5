@@ -1,0 +1,66 @@
+{
+  "schema": "ordered-oracle-dsl-evidence-index/1",
+  "repository": "shdwelf/Html5",
+  "repositoryCommit": "061c086828681c81deb048200bd3de28dedf9db1",
+  "workflowRunId": 47083668278,
+  "runURL": "https://github.com/shdwelf/Html5/actions/runs/47083668278",
+  "event": "push",
+  "conclusion": "success",
+  "originalJobs": [
+    {
+      "id": 144173903174,
+      "name": "adversarial-controls",
+      "conclusion": "success",
+      "sourceCommit": "061c086828681c81deb048200bd3de28dedf9db1"
+    },
+    {
+      "id": 144174147368,
+      "name": "oracle-compatibility",
+      "conclusion": "success",
+      "sourceCommit": "061c086828681c81deb048200bd3de28dedf9db1"
+    },
+    {
+      "id": 144174699568,
+      "name": "dsl-static-backlog",
+      "conclusion": "success",
+      "sourceCommit": "061c086828681c81deb048200bd3de28dedf9db1"
+    }
+  ],
+  "jobOrderChecked": true,
+  "metadataClockScope": "Returned CI job timestamps were compared for relative ordering only. They are later than the 2026-11-17 source-review cutoff and are not adopted as the user local date. No calendar/acquisition-date attestation is made.",
+  "receipts": [
+    {
+      "kind": "oracle",
+      "receiptFile": "docs/research/oracle-47083668278-receipt.json",
+      "receiptBytes": 2608,
+      "receiptSHA256": "24eeac118f295e1653ff5ed88ec1daae65849fc4c11f2a34b5e9e73f8754e5d7",
+      "annotationChunksReassembled": 2,
+      "annotationJSONEqualsRetainedReceipt": true,
+      "artifact": {
+        "id": 15706354014,
+        "name": "oracle-openjdk-compatibility-47083668278",
+        "size_in_bytes": 17429,
+        "digest": "sha256:86b9e78f19899029fc654eabc5c0849cd2f7e92a18e4f8c86c49604d9eb5b575"
+      },
+      "artifactZIPDownloadedLocally": false,
+      "artifactZIPDigestRehashedLocally": false
+    },
+    {
+      "kind": "dsl",
+      "receiptFile": "docs/research/dsl-47083668278-receipt.json",
+      "receiptBytes": 3237,
+      "receiptSHA256": "216dd60f428a4eef007e70d67f6ca74d97248aad535d7d0bd69d4dbb97edcb13",
+      "annotationChunksReassembled": 2,
+      "annotationJSONEqualsRetainedReceipt": true,
+      "artifact": {
+        "id": 15707167882,
+        "name": "dsl-rc7-static-metadata-47083668278",
+        "size_in_bytes": 2812,
+        "digest": "sha256:16852de94db6a22258fb9fe141874e5ca4cec0429160749d5509f8a271425a8e"
+      },
+      "artifactZIPDownloadedLocally": false,
+      "artifactZIPDigestRehashedLocally": false
+    }
+  ],
+  "verificationScope": "Original GitHub run/job/artifact metadata plus complete numbered Checks annotations independently read. Retained compact receipts were JSON-compared to every annotation chunk; this is not independent artifact-ZIP byte verification, native reproduction on this sandbox, guest installation or device compatibility."
+}
