@@ -170,6 +170,7 @@ public final class RecoveryWebViewSmokeTest {
         assertEquals("function", evaluate(web, "typeof Worker"));
         tap(web, "clear-all");
         tap(web, "recovery-tab");
+        awaitTrue(web, "!document.getElementById('recovery-panel').hidden && document.getElementById('recovery-tab').getAttribute('aria-selected') === 'true'");
         try (InputStream input = instrumentation.getContext().getAssets().open("openpgp-recovery-smoke.js")) {
             ByteArrayOutputStream output = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096]; int count;
@@ -199,7 +200,17 @@ public final class RecoveryWebViewSmokeTest {
         tap(web, "recovery-owner-ack");
         tap(web, "recovery-start");
     }
-    private void tap(WebView web, String id) throws Exception { WebViewTestInput.tapElement(instrumentation, web, id); }
+    private void tap(WebView web, String id) throws Exception {
+        String count = "window.__androidRecoverySmoke?.activationCount(" + JSONObject.quote(id) + ")";
+        int before = Integer.parseInt(evaluate(web, "String(" + count + " ?? -1)"));
+        WebViewTestInput.tapElement(instrumentation, web, id);
+        if (before >= 0) {
+            // Native injection returning is not a DOM click acknowledgement.
+            // Require exactly one trusted activation after its handlers ran;
+            // never retry a click, invoke JS click(), or load over a late Clear.
+            awaitTrue(web, count + " === " + (before + 1), 5000);
+        }
+    }
     private JSONObject snapshot(WebView web) throws Exception { return new JSONObject(evaluate(web, "JSON.stringify(__androidRecoverySmoke.snapshot())")); }
     private void assertNoPersistence(JSONObject result) throws Exception {
         assertTrue("no private/candidate/session persistence", result.getBoolean("noPersistence"));
@@ -225,12 +236,16 @@ public final class RecoveryWebViewSmokeTest {
         awaitTrue(web, "document.getElementById('recovery-status').textContent.includes(" + JSONObject.quote(text) + ")");
     }
     private void awaitTrue(WebView web, String expression) throws Exception {
-        long deadline = SystemClock.uptimeMillis() + 30000;
+        awaitTrue(web, expression, 30000);
+    }
+    private void awaitTrue(WebView web, String expression, long timeoutMs) throws Exception {
+        long deadline = SystemClock.uptimeMillis() + timeoutMs;
         while (SystemClock.uptimeMillis() < deadline) {
             if ("true".equals(evaluate(web, "String(Boolean(" + expression + "))"))) return;
             SystemClock.sleep(100);
         }
-        fail("Synthetic recovery condition did not settle (no page values or secret diagnostics emitted)");
+        String state = evaluate(web, "JSON.stringify(window.__androidRecoverySmoke?.diagnostics() || {fixture:false})");
+        fail("Synthetic recovery condition did not settle; fixed flags/counters only=" + state + "; last native gesture=" + WebViewTestInput.lastGesture);
     }
     private String evaluate(WebView web, String expression) throws Exception {
         CountDownLatch complete = new CountDownLatch(1);

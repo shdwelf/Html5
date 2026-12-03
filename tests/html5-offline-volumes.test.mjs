@@ -49,7 +49,10 @@ test('Gradle source profiles, IDs, labels, permissions and all-four export paths
   for (const permission of ['INTERNET', 'RECORD_AUDIO', 'MODIFY_AUDIO_SETTINGS']) assert.match(native, new RegExp('android.permission.' + permission + '" tools:node="remove"'));
   assert.match(native, /Volume 2/u);
   const workflow = read('.github/workflows/html5-offline-launcher-build.yml');
-  for (const marker of [':app:assembleVolume2Debug', ':app:assembleVolume2DebugAndroidTest', 'verify-html5-volume-apks.py', 'test-html5-volume-coinstall.sh && bash ../../scripts/test-html5-android-webview.sh', 'html5-offline-launcher-volume2-debug-apk', 'public volume2 network private', 'tests/html5-volume-apks.py']) assert.ok(workflow.includes(marker), marker);
+  for (const marker of [':app:assembleVolume2Debug', ':app:assembleVolume2DebugAndroidTest', 'verify-html5-volume-apks.py', 'script: bash ../../scripts/test-html5-android-smoke.sh', 'html5-offline-launcher-volume2-debug-apk', 'public volume2 network private', 'tests/html5-volume-apks.py']) assert.ok(workflow.includes(marker), marker);
+  const smoke = read('scripts/test-html5-android-smoke.sh');
+  assert.match(smoke, /run_gate volume-coinstall test-html5-volume-coinstall.sh/u);
+  assert.match(smoke, /run_gate webview test-html5-android-webview.sh/u);
   assert.match(read('scripts/test-html5-android-webview.sh'), /run_tests public-local-files 3m/u, 'existing deadline is retained');
   assert.match(workflow, /report-html5-android-runner.py --require-complete/u, 'all 21 existing native cases remain required');
   const coinstall = read('scripts/test-html5-volume-coinstall.sh');

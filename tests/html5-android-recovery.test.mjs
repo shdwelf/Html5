@@ -120,3 +120,22 @@ test("Android recovery operational evidence stays excluded from public offline m
   assert.match(report, /No owner key\/passphrase was requested/);
   assert.match(report, /not compilation/);
 });
+
+test("recovery never loads over an unacknowledged Clear and observes only real trusted control activations", () => {
+  assert.match(fixture, /if \(!event\.isTrusted \|\| !activationIds\.has\(control\?\.id\)\) return/);
+  assert.match(fixture, /window\.addEventListener\("click", observeActivation\)/);
+  assert.match(fixture, /const timer = setTimeout\(/);
+  assert.match(fixture, /activations\.set\(id, \(activations\.get\(id\) \|\| 0\) \+ 1\)/);
+  assert.match(fixture, /window\.removeEventListener\("click", observeActivation\)/);
+  assert.match(fixture, /for \(const timer of activationTimers\) clearTimeout\(timer\)/);
+  assert.match(instrumentation, /__androidRecoverySmoke\?\.activationCount/);
+  assert.match(instrumentation, /WebViewTestInput\.tapElement\(instrumentation, web, id\);[\s\S]*before \+ 1\), 5000\)/);
+  assert.match(instrumentation, /fixed flags\/counters only=/);
+  assert.match(instrumentation, /awaitTrue\(web, expression, 30000\)/);
+  assert.match(browser, /a JS-generated click cannot acknowledge a native\/trusted gesture/);
+  assert.match(browser, /the real Clear handler must complete before loading the next fixture/);
+  assert.match(browser, /Object\.keys\(diagnostics\)/);
+  assert.match(workflow, /script: bash \.\.\/\.\.\/scripts\/test-html5-android-smoke\.sh/);
+  assert.match(workflow, /report-html5-android-runner\.py --require-gates/);
+  assert.equal(workflow.split("- 'scripts/test-html5-android-smoke.sh'").length - 1, 2);
+});

@@ -44,7 +44,10 @@ try {
         await page.waitForFunction((wanted) => document.getElementById("recovery-status").textContent.includes(wanted), { timeout: 30000 }, expected);
       }
       async function load(name, mode = "exact") {
+        const before = await page.evaluate(() => __androidRecoverySmoke.activationCount("recovery-clear"));
         await page.click("#recovery-clear");
+        await page.waitForFunction((count) => __androidRecoverySmoke.activationCount("recovery-clear") === count + 1, { timeout: 5000 }, before);
+        assert.equal((await snapshot()).inputsCleared, true, "the real Clear handler must complete before loading the next fixture");
         await page.evaluate((profile, kind) => __androidRecoverySmoke.load(profile, kind), name, mode);
       }
       async function start() {
@@ -81,6 +84,13 @@ try {
     await test("the exact Android fixture runs real v4/v6 inspect/recovery workers, fingerprint refusal and explicit reveal without persistence", async () => {
       const context = await setup("fast"), { page, snapshot, preview, text, load, checkWorkers, checkBoundaries } = context;
       try {
+        const initialCount = await page.evaluate(() => __androidRecoverySmoke.activationCount("recovery-clear"));
+        const untrustedCount = await page.evaluate(async () => {
+          document.getElementById("recovery-clear").click();
+          await new Promise((resolve) => setTimeout(resolve, 0));
+          return __androidRecoverySmoke.activationCount("recovery-clear");
+        });
+        assert.equal(untrustedCount, initialCount, "a JS-generated click cannot acknowledge a native/trusted gesture");
         for (const profile of ["v4", "v6"]) {
           await load(profile); const before = (await snapshot()).records.length;
           assert.equal((await snapshot()).startDisabled, true);
@@ -100,6 +110,10 @@ try {
           await page.click("#recovery-reveal-match"); assert.equal(await page.evaluate(() => __androidRecoverySmoke.revealedMatchIsExact()), true);
           await page.click("#recovery-reveal-match"); assert.equal((await snapshot()).matchEmpty, true);
           await checkWorkers(); await checkBoundaries();
+          const diagnostics = await page.evaluate(() => __androidRecoverySmoke.diagnostics());
+          assert.deepEqual(Object.keys(diagnostics).sort(), ["ready", "failed", "activations", "workerCount", "live", "previewDisabled", "startDisabled", "privateInputEmpty", "wordlistEmpty", "statusKind"].sort());
+          assert.ok(Object.values(diagnostics.activations).every((value) => Number.isSafeInteger(value) && value > 0));
+          assert.doesNotMatch(JSON.stringify(diagnostics), /-----BEGIN|Synthetic Android Caf|fingerprint|armoredKey|wordlist\":/);
         }
       } finally { await page.close(); }
     });
