@@ -9,10 +9,10 @@ import { zipSync } from '../vendor/fflate/index.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const GODSEYE_OUTPUT = path.join(ROOT, 'public/network-apps/godseye');
 export const GODSEYE_SOURCES = Object.freeze([
-  'webxdc.js', 'GODSEYE.md', 'GODSEYE-SOURCE-REVIEW.md', 'GODSEYE-LICENSE.txt',
-  'docs/research/godseye/source-review.json', 'docs/research/godseye/runtime-checks.json',
+  'webxdc.js', 'GODSEYE.md', 'GODSEYE-SOURCE-REVIEW.md', 'GODSEYE-NEWS-SOURCE-REVIEW.md', 'GODSEYE-LICENSE.txt', 'NEWS-GLOBE.md',
+  'docs/research/godseye/source-review.json', 'docs/research/godseye/runtime-checks.json', 'docs/research/godseye/link-review.json',
   'css/godseye.css', 'css/godseye-network.css',
-  'js/godseye.js', 'js/godseye-entry.js', 'js/godseye-network.js', 'js/godseye-feeds.js',
+  'js/godseye.js', 'js/godseye-earth.js', 'js/godseye-entry.js', 'js/godseye-network.js', 'js/godseye-feeds.js',
   'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/THREE_LICENSE',
   'vendor/satellite-v6', 'vendor/world/countries.geo.json', 'vendor/world/UNLICENSE',
   'img/godseye-icon.png',

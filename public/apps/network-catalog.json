@@ -418,8 +418,8 @@
     },
     {
       "slug": "news-globe",
-      "name": "News Globe — Live RSS",
-      "description": "Opt-in OPML/RSS news globe; feed hosts vary by the selected OPML sources.",
+      "name": "News Globe · GodEye Earth",
+      "description": "Shared local GodEye Earth with opt-in RSS snapshots via rss2json (Free: six-hour cache, 20 feeds). Approximate text-inferred locations, not sensor observations.",
       "href": "../network-apps/news-globe/index.html"
     },
     {

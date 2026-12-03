@@ -1,0 +1,3 @@
+name = "News Globe · GodEye Earth"
+description = "Local shared GodEye Earth with explicitly connected RSS snapshots. rss2json Free has a six-hour source cache and 20-feed selection cap. Approximate local text-geocoding, not sensor observations. No automatic remote imagery or geocoding."
+source_code_url = "https://github.com/shdwelf/Html5"

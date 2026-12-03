@@ -27,6 +27,10 @@ const SOURCE_CHECKS = [
   'docs/los-alamos-domain-deep-dive-2026-09-30.md',
 ];
 const EXPECTED_UNIQUE_LITERAL_URLS = 118;
+const SUPPLEMENTS = [
+  { source: 'GODSEYE-NEWS-SOURCE-REVIEW.md', expectedUrls: 19 },
+  { source: 'docs/metasearch-archive-readiness-review.md', expectedUrls: 49 },
+];
 
 // A Markdown destination can legitimately contain balanced parentheses (for
 // example, Wikipedia's `Black_Hat_(conference)`), while the closing parenthesis
@@ -80,8 +84,16 @@ if (missing.length) {
   fail(`missing ${missing.length} literal source URL(s):\n${missing.map((url) => `  - ${url}`).join('\n')}`);
 }
 
+for (const { source, expectedUrls } of SUPPLEMENTS) {
+  if (!existsSync(resolve(ROOT, source))) { fail(`declared supplement missing: ${source}`); continue; }
+  if (!bibliography.includes(source)) fail(`scope does not name supplement ${source}`);
+  const urls = urlsIn(readFileSync(resolve(ROOT, source), 'utf8'));
+  if (urls.size !== expectedUrls) fail(`${source} has ${urls.size} unique literal URL(s); expected ${expectedUrls}. Update supplement and count lock together.`);
+  for (const url of urls) if (!bibliographyUrls.has(url)) fail(`supplement ${source} missing literal URL: ${url}`);
+}
+
 if (!process.exitCode) {
   console.log(
-    `source-check bibliography: ${SOURCE_CHECKS.length} notes, ${sourceUrls.size} unique literal URL(s), all indexed.`,
+    `source-check bibliography: ${SOURCE_CHECKS.length} notes, ${sourceUrls.size} unique literal URL(s), plus ${SUPPLEMENTS.length} separately counted supplement(s), all indexed.`,
   );
 }

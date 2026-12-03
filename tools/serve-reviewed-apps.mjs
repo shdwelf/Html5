@@ -6,7 +6,8 @@ import { resolve, join, extname, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const ROOT = resolve(fileURLToPath(new URL('../public/', import.meta.url)));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.wasm': 'application/wasm', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.wrl': 'model/vrml', '.md': 'text/plain; charset=utf-8', '.toml': 'text/plain; charset=utf-8', '.xdc': 'application/zip' };
-export function createAppLibraryServer(root = ROOT) {
+export function createAppLibraryServer(root = ROOT, { home = '/apps/index.html' } = {}) {
+  if (!/^\/(?!\/)[A-Za-z0-9/_.-]+$/.test(home)) throw new Error('Invalid local home path.');
   const base = resolve(root);
   return createServer(async (req, res) => {
     res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer'); res.setHeader('Cache-Control', 'no-store');
@@ -14,7 +15,7 @@ export function createAppLibraryServer(root = ROOT) {
     try {
       const path = decodeURIComponent(new URL(req.url, 'http://preview.invalid').pathname);
       if (path.includes('\0') || path.includes('\\') || path.split('/').some((part) => part.startsWith('.'))) throw new Error('Private path');
-      if (path === '/') { res.writeHead(302, { Location: '/apps/index.html' }).end(); return; }
+      if (path === '/') { res.writeHead(302, { Location: home }).end(); return; }
       let target = resolve(base, '.' + path); if (!target.startsWith(base + sep)) throw new Error('Outside public root');
       if ((await stat(target)).isDirectory()) target = join(target, 'index.html');
       target = await realpath(target); if (!target.startsWith(base + sep)) throw new Error('Symlink escape');

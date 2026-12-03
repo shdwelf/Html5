@@ -1,0 +1,616 @@
+{
+  "schema": "metasearch-archive-readiness-review/1",
+  "referenceDate": "2026-11-17",
+  "scope": "Discovery retrieval, selected immutable source identities and archive metadata; not live-provider, device or VM execution",
+  "dateCaveat": "Dynamic documents, archive response clocks and reported remote main timestamp may be later than referenceDate. No historical-as-of availability claim.",
+  "searxng": {
+    "repository": "searxng/searxng",
+    "defaultBranch": "master",
+    "commit": "b99cf7496eeb837e4c60a17eacaa60fe946fc4e4",
+    "commitReportedDate": "2026-11-17T12:53:00Z",
+    "scope": "search API and administrator format/limiter configuration docs only, not the running public instance source/config or full code/security audit",
+    "files": [
+      {
+        "path": "docs/dev/search_api.rst",
+        "bytes": 2687,
+        "sha256": "cf7cd0cf55cb06e2e2d4f33e022884c6046abb9c6de247ff02d204c1a5d034c9",
+        "url": "https://github.com/searxng/searxng/blob/b99cf7496eeb837e4c60a17eacaa60fe946fc4e4/docs/dev/search_api.rst",
+        "readingScope": "complete returned documentation text"
+      },
+      {
+        "path": "docs/admin/settings/settings_search.rst",
+        "bytes": 2895,
+        "sha256": "f846392bc66ef29069297e3c23ac925a31ded79635f89097641486c95013906c",
+        "url": "https://github.com/searxng/searxng/blob/b99cf7496eeb837e4c60a17eacaa60fe946fc4e4/docs/admin/settings/settings_search.rst",
+        "readingScope": "complete returned documentation text"
+      },
+      {
+        "path": "docs/admin/searx.limiter.rst",
+        "bytes": 170,
+        "sha256": "d08ef1c11a23bcd73f576c05aacd6343e7ba62a8b0a9265b54305c6c5738ed2b",
+        "url": "https://github.com/searxng/searxng/blob/b99cf7496eeb837e4c60a17eacaa60fe946fc4e4/docs/admin/searx.limiter.rst",
+        "readingScope": "complete returned documentation text"
+      }
+    ]
+  },
+  "repository": {
+    "repository": "shdwelf/Html5",
+    "defaultBranch": "main",
+    "observedMain": "be3bb8b62cfa83687e6e5d797be85ef5de32d11d",
+    "mainCommitReportedDate": "2026-12-03T10:59:34Z",
+    "localAuditCommit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+    "scope": "Repository and remote main commit metadata; 11 selected local-HEAD blob identities are separate. Uncommitted edits and entire remote main not represented as an immutable/full audit.",
+    "reviewedBaselineBlobs": [
+      {
+        "path": "GODSEYE.md",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 12799,
+        "sha256": "841e8cae33eaa7ddc84ff0bff4d5b8631b9d26c69570b11925b1141dcf572051",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/GODSEYE.md",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "GODSEYE-SOURCE-REVIEW.md",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 15107,
+        "sha256": "b6e6820afbe56fdd99d503047b8e3a499ccba10a57a3ee9bca2be0b2b6bad208",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/GODSEYE-SOURCE-REVIEW.md",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "js/godseye-feeds.js",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 18577,
+        "sha256": "6b261f5dd29e050800f46cbf41db3733c87b9f5fef065db85a57f92f2419ca74",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/js/godseye-feeds.js",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "apps/news-globe.html",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 134634,
+        "sha256": "5d6c86073e31f3ae34cd277bbfb4d28716f57dbdc28af555084b1d542a635671",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/apps/news-globe.html",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "scripts/build-html5-offline-launcher-assets.mjs",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 18049,
+        "sha256": "4a3952317ce802951a99a1f7153da28fc9ee9a40a4f8a2921f2b0a2ceb4cbe63",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/scripts/build-html5-offline-launcher-assets.mjs",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "tools/mobile-backlog/a03s-sources.json",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 3182,
+        "sha256": "6367ca3231dc580540ff073630affa85607145497381aee7ad8486c37230f161",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/mobile-backlog/a03s-sources.json",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "tools/mobile-backlog/octoplus-971.json",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 6061,
+        "sha256": "03a9080b2d473e00d0cc0ec003ddb127f0a189aa19d4bcd165d94c9df4051dba",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/mobile-backlog/octoplus-971.json",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "tools/mobile-backlog/preflight.py",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 11017,
+        "sha256": "f0415a11f865f06f2c33547ee54438aca2475e054e789b34d038fdb72e052ac4",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/mobile-backlog/preflight.py",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "tools/vm-backlog/dsl-rc7.json",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 871,
+        "sha256": "d3ec569677af454778e045b866dc6d214f73a4319f3843c1e48a202283c5a1e5",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/vm-backlog/dsl-rc7.json",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "docs/source-check-bibliography.md",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 40166,
+        "sha256": "e97e16dc9b44032e08104e43140d98b0a006b5c04a5a124949aeb63b8527f487",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/docs/source-check-bibliography.md",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      },
+      {
+        "path": "tools/check-source-check-bibliography.mjs",
+        "commit": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+        "bytes": 3336,
+        "sha256": "921dd5b31ba3133f9ee67cf91f9dc135eddaea382f80f9ddb230b36fc9e88018",
+        "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/check-source-check-bibliography.mjs",
+        "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit"
+      }
+    ]
+  },
+  "phoneSourceLeadReceipt": "tools/mobile-backlog/readiness-sources.json",
+  "archiveCrossChecks": {
+    "firmware": {
+      "inventoryScope": "complete returned metadata; five outer files and reported six ZIP members only",
+      "payloadDownloaded": false,
+      "publisherAuthenticated": false
+    },
+    "dsl": {
+      "identifier": "dsl-2024",
+      "readingScope": "both returned metadata chunks",
+      "outerFileCount": 39,
+      "file": "dsl-2024.rc7.lz4.iso",
+      "archiveReportedBytes": 1223892992,
+      "archiveReportedMD5": "d6babbc62c47952d838bf140c488720f",
+      "archiveReportedSHA1": "06acf3d2b27372ad3933ab2efe61cf578c025870",
+      "matchesExistingAcquisitionPin": true,
+      "newPayloadDownloaded": false,
+      "guestInstalled": false,
+      "independentDiskBoot": false,
+      "persistenceVerified": false
+    },
+    "vmTitleQuery": {
+      "numFound": 3,
+      "relevantVerifiedImages": 0,
+      "scope": "title edgeLinux/antsle/Buscador and mediatype software; not exhaustive"
+    },
+    "buscadorOsintQuery": {
+      "numFound": 7,
+      "projectedResponseFullyRead": true,
+      "resultKinds": {
+        "githubMirrorsOrLists": 5,
+        "videos": 2
+      },
+      "authenticatedVmIdentified": false
+    }
+  },
+  "retrievalOutcomes": [
+    {
+      "id": "MR-01",
+      "url": "https://www.dogpile.com/search?q=Galaxy%20A03s%20SM-A037U1%20kernel%20source",
+      "scope": "Discovery attempt; returned \u201cSearch results are temporarily unavailable.\u201d No source result or compatibility finding."
+    },
+    {
+      "id": "MR-02",
+      "url": "https://searx.space/",
+      "scope": "Only chunk 0 of 19 read; returned listing reported 77 online instances. Directory measurements are not a privacy, availability or relevance guarantee."
+    },
+    {
+      "id": "MR-03",
+      "url": "https://baresearch.org/search?q=A037U1",
+      "scope": "Complete returned no-results page. Earlier exact-model bootloader query was also empty; not evidence that support cannot exist."
+    },
+    {
+      "id": "MR-04",
+      "url": "https://libresearch.space/search?q=%22SM-A037U1%22+bootloader",
+      "scope": "Chunk 0 of 5 only; snippets contained opaque malformed go/v1 outbound wrappers and mixed dates. Wrappers not followed, snippets not accepted as source verification."
+    },
+    {
+      "id": "MR-05",
+      "url": "https://libresearch.space/search?q=%22Buscador%22+OSINT",
+      "scope": "Complete returned no-results page; not a negative finding about VM availability."
+    },
+    {
+      "id": "MR-06",
+      "url": "https://utilibre.org/SearXNG/",
+      "scope": "Retrieval failed; retained as requested locator, not silently declared permanently dead."
+    },
+    {
+      "id": "MR-07",
+      "url": "https://utilibre.org/en/",
+      "scope": "Root redirected here; chunk 0 of 2 read. Tools catalog, not itself the search endpoint."
+    },
+    {
+      "id": "MR-08",
+      "url": "https://search.utilibre.org/search?q=A037U1",
+      "scope": "Complete returned page contained unrelated Microsoft Teams results. Exact-device relevance was not established; earlier quoted-model query was also off-topic."
+    },
+    {
+      "id": "MR-09",
+      "url": "https://docs.searxng.org/dev/search_api.html",
+      "scope": "Complete returned document; title displayed a later 2026.12.1 build. Pinned GitHub documentation below supplies reproducible text instead of adopting that date as the session calendar."
+    },
+    {
+      "id": "MR-10",
+      "url": "https://opensource.samsung.com/uploadSearch?searchValue=SM-A037U1",
+      "scope": "Complete returned two-row model/version/description table. Lists an Android 13 source archive with A037U1UESBDYI1 explicitly in its filename; archive bytes, licenses and instructions not acquired."
+    },
+    {
+      "id": "MR-11",
+      "url": "https://doc.samsungmobile.com/SM-A037U1/XAA/doc.html",
+      "scope": "Current retrieval chunk 0 of 5 only. Top entry A037U1UESBDYI1, release 2025-10-06, patch 2025-07-01; not a current device probe, OTA guarantee or stock image pin."
+    },
+    {
+      "id": "MR-12",
+      "url": "https://archive.org/advancedsearch.php?q=%22SM-A037U1%22&output=json&rows=10&page=1",
+      "scope": "Complete returned search metadata; numFound 1. Discovery of a contributed stock-firmware item, not authentication of its bytes."
+    },
+    {
+      "id": "MR-13",
+      "url": "https://archive.org/metadata/fwatlas-samsung-sm-a037u1-a037u1uesbdyi1",
+      "scope": "Complete returned JSON. ZIP listed as 4,337,675,874 bytes, six internal files reported, MD5/SHA-1 supplied. No firmware downloaded, ZIP inventory independently read, Samsung signature or restoration verified."
+    },
+    {
+      "id": "MR-14",
+      "url": "https://archive.org/advancedsearch.php?q=%28title%3A%28edgeLinux%29+OR+title%3A%28antsle%29+OR+title%3A%28Buscador%29%29+AND+mediatype%3Asoftware&output=json&rows=20&page=1",
+      "scope": "Complete response: three unrelated titles (one old file-search utility and two C64 items), not suitable VM/ISO candidates. Scoped query only, not proof of archive-wide absence."
+    },
+    {
+      "id": "MR-15",
+      "url": "https://archive.org/advancedsearch.php?q=%22Buscador%22+AND+%22OSINT%22&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=mediatype&fl%5B%5D=date&output=json&rows=10&page=1",
+      "scope": "Complete projected response: seven results, five GitHub mirrors/lists and two videos. None identifies an authenticated Buscador VM. The initial unprojected response was only chunk 0 of 30; it was not represented as fully read."
+    },
+    {
+      "id": "MR-16",
+      "url": "https://archive.org/metadata/dsl-2024",
+      "scope": "Both returned chunks read; 39 outer files. RC7 LZ4 size/MD5/SHA-1 agree with the existing publisher-acquired pin. Metadata refresh only, no new ISO acquisition, VM install or disk boot."
+    },
+    {
+      "id": "MR-17",
+      "url": "https://github.com/shdwelf/Html5",
+      "scope": "GitHub repository API confirms public/default main. Selected local-HEAD blobs and current remote main metadata are separately identified below; not an entire repository security audit."
+    },
+    {
+      "id": "MR-18",
+      "url": "https://github.com/shdwelf/Html5/commit/be3bb8b62cfa83687e6e5d797be85ef5de32d11d",
+      "scope": "Commit metadata only. GitHub reports 2026-12-03T10:59:34Z, later than the 17 November session reference date; this is recorded as returned, not a historical-as-of claim or a new merge."
+    }
+  ],
+  "bibliographicReferences": [
+    {
+      "id": "MR-01",
+      "author": "Dogpile",
+      "title": "Galaxy A03s SM-A037U1 kernel-source search",
+      "url": "https://www.dogpile.com/search?q=Galaxy%20A03s%20SM-A037U1%20kernel%20source",
+      "scope": "Discovery attempt; returned \u201cSearch results are temporarily unavailable.\u201d No source result or compatibility finding."
+    },
+    {
+      "id": "MR-02",
+      "author": "searx.space contributors",
+      "title": "SearXNG public-instance directory",
+      "url": "https://searx.space/",
+      "scope": "Only chunk 0 of 19 read; returned listing reported 77 online instances. Directory measurements are not a privacy, availability or relevance guarantee."
+    },
+    {
+      "id": "MR-03",
+      "author": "BareSearch",
+      "title": "A037U1 search",
+      "url": "https://baresearch.org/search?q=A037U1",
+      "scope": "Complete returned no-results page. Earlier exact-model bootloader query was also empty; not evidence that support cannot exist."
+    },
+    {
+      "id": "MR-04",
+      "author": "LibreSearch",
+      "title": "SM-A037U1 bootloader search",
+      "url": "https://libresearch.space/search?q=%22SM-A037U1%22+bootloader",
+      "scope": "Chunk 0 of 5 only; snippets contained opaque malformed go/v1 outbound wrappers and mixed dates. Wrappers not followed, snippets not accepted as source verification."
+    },
+    {
+      "id": "MR-05",
+      "author": "LibreSearch",
+      "title": "Buscador OSINT search",
+      "url": "https://libresearch.space/search?q=%22Buscador%22+OSINT",
+      "scope": "Complete returned no-results page; not a negative finding about VM availability."
+    },
+    {
+      "id": "MR-06",
+      "author": "Utilibre",
+      "title": "Requested SearXNG information path",
+      "url": "https://utilibre.org/SearXNG/",
+      "scope": "Retrieval failed; retained as requested locator, not silently declared permanently dead."
+    },
+    {
+      "id": "MR-07",
+      "author": "Utilibre",
+      "title": "English tools catalog",
+      "url": "https://utilibre.org/en/",
+      "scope": "Root redirected here; chunk 0 of 2 read. Tools catalog, not itself the search endpoint."
+    },
+    {
+      "id": "MR-08",
+      "author": "Utilibre SearXNG instance",
+      "title": "A037U1 search",
+      "url": "https://search.utilibre.org/search?q=A037U1",
+      "scope": "Complete returned page contained unrelated Microsoft Teams results. Exact-device relevance was not established; earlier quoted-model query was also off-topic."
+    },
+    {
+      "id": "MR-09",
+      "author": "SearXNG contributors",
+      "title": "Search API (rendered documentation)",
+      "url": "https://docs.searxng.org/dev/search_api.html",
+      "scope": "Complete returned document; title displayed a later 2026.12.1 build. Pinned GitHub documentation below supplies reproducible text instead of adopting that date as the session calendar."
+    },
+    {
+      "id": "MR-10",
+      "author": "Samsung Electronics",
+      "title": "Open Source Release Center: SM-A037U1 search",
+      "url": "https://opensource.samsung.com/uploadSearch?searchValue=SM-A037U1",
+      "scope": "Complete returned two-row model/version/description table. Lists an Android 13 source archive with A037U1UESBDYI1 explicitly in its filename; archive bytes, licenses and instructions not acquired."
+    },
+    {
+      "id": "MR-11",
+      "author": "Samsung Electronics",
+      "title": "Galaxy A03s SM-A037U1 XAA update history",
+      "url": "https://doc.samsungmobile.com/SM-A037U1/XAA/doc.html",
+      "scope": "Current retrieval chunk 0 of 5 only. Top entry A037U1UESBDYI1, release 2025-10-06, patch 2025-07-01; not a current device probe, OTA guarantee or stock image pin."
+    },
+    {
+      "id": "MR-12",
+      "author": "Internet Archive",
+      "title": "Exact SM-A037U1 advanced search",
+      "url": "https://archive.org/advancedsearch.php?q=%22SM-A037U1%22&output=json&rows=10&page=1",
+      "scope": "Complete returned search metadata; numFound 1. Discovery of a contributed stock-firmware item, not authentication of its bytes."
+    },
+    {
+      "id": "MR-13",
+      "author": "fwatlas.com (contributor); Internet Archive (host)",
+      "title": "Samsung SM-A037U1 firmware A037U1UESBDYI1: item metadata",
+      "url": "https://archive.org/metadata/fwatlas-samsung-sm-a037u1-a037u1uesbdyi1",
+      "scope": "Complete returned JSON. ZIP listed as 4,337,675,874 bytes, six internal files reported, MD5/SHA-1 supplied. No firmware downloaded, ZIP inventory independently read, Samsung signature or restoration verified."
+    },
+    {
+      "id": "MR-14",
+      "author": "Internet Archive",
+      "title": "Title search for edgeLinux, antsle or Buscador software",
+      "url": "https://archive.org/advancedsearch.php?q=%28title%3A%28edgeLinux%29+OR+title%3A%28antsle%29+OR+title%3A%28Buscador%29%29+AND+mediatype%3Asoftware&output=json&rows=20&page=1",
+      "scope": "Complete response: three unrelated titles (one old file-search utility and two C64 items), not suitable VM/ISO candidates. Scoped query only, not proof of archive-wide absence."
+    },
+    {
+      "id": "MR-15",
+      "author": "Internet Archive",
+      "title": "Buscador AND OSINT search: projected metadata",
+      "url": "https://archive.org/advancedsearch.php?q=%22Buscador%22+AND+%22OSINT%22&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=mediatype&fl%5B%5D=date&output=json&rows=10&page=1",
+      "scope": "Complete projected response: seven results, five GitHub mirrors/lists and two videos. None identifies an authenticated Buscador VM. The initial unprojected response was only chunk 0 of 30; it was not represented as fully read."
+    },
+    {
+      "id": "MR-16",
+      "author": "Internet Archive community contributor",
+      "title": "Damn Small Linux 2024: item metadata",
+      "url": "https://archive.org/metadata/dsl-2024",
+      "scope": "Both returned chunks read; 39 outer files. RC7 LZ4 size/MD5/SHA-1 agree with the existing publisher-acquired pin. Metadata refresh only, no new ISO acquisition, VM install or disk boot."
+    },
+    {
+      "id": "MR-17",
+      "author": "shdwelf",
+      "title": "Html5 repository",
+      "url": "https://github.com/shdwelf/Html5",
+      "scope": "GitHub repository API confirms public/default main. Selected local-HEAD blobs and current remote main metadata are separately identified below; not an entire repository security audit."
+    },
+    {
+      "id": "MR-18",
+      "author": "shdwelf/Html5 contributors",
+      "title": "Observed remote main commit",
+      "url": "https://github.com/shdwelf/Html5/commit/be3bb8b62cfa83687e6e5d797be85ef5de32d11d",
+      "scope": "Commit metadata only. GitHub reports 2026-12-03T10:59:34Z, later than the 17 November session reference date; this is recorded as returned, not a historical-as-of claim or a new merge."
+    },
+    {
+      "id": "MR-19",
+      "author": "SearXNG contributors",
+      "title": "docs/dev/search_api.rst at b99cf7496eeb837e4c60a17eacaa60fe946fc4e4",
+      "url": "https://github.com/searxng/searxng/blob/b99cf7496eeb837e4c60a17eacaa60fe946fc4e4/docs/dev/search_api.rst",
+      "scope": "complete returned documentation text; 2,687 bytes; SHA-256 cf7cd0cf55cb06e2e2d4f33e022884c6046abb9c6de247ff02d204c1a5d034c9. The limiter .rst is an automodule stub, not the limiter implementation."
+    },
+    {
+      "id": "MR-20",
+      "author": "SearXNG contributors",
+      "title": "docs/admin/settings/settings_search.rst at b99cf7496eeb837e4c60a17eacaa60fe946fc4e4",
+      "url": "https://github.com/searxng/searxng/blob/b99cf7496eeb837e4c60a17eacaa60fe946fc4e4/docs/admin/settings/settings_search.rst",
+      "scope": "complete returned documentation text; 2,895 bytes; SHA-256 f846392bc66ef29069297e3c23ac925a31ded79635f89097641486c95013906c. The limiter .rst is an automodule stub, not the limiter implementation."
+    },
+    {
+      "id": "MR-21",
+      "author": "SearXNG contributors",
+      "title": "docs/admin/searx.limiter.rst at b99cf7496eeb837e4c60a17eacaa60fe946fc4e4",
+      "url": "https://github.com/searxng/searxng/blob/b99cf7496eeb837e4c60a17eacaa60fe946fc4e4/docs/admin/searx.limiter.rst",
+      "scope": "complete returned documentation text; 170 bytes; SHA-256 d08ef1c11a23bcd73f576c05aacd6343e7ba62a8b0a9265b54305c6c5738ed2b. The limiter .rst is an automodule stub, not the limiter implementation."
+    },
+    {
+      "id": "MR-22",
+      "author": "shdwelf/Html5 contributors",
+      "title": "GODSEYE.md at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/GODSEYE.md",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 12,799 bytes; SHA-256 841e8cae33eaa7ddc84ff0bff4d5b8631b9d26c69570b11925b1141dcf572051. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-23",
+      "author": "shdwelf/Html5 contributors",
+      "title": "GODSEYE-SOURCE-REVIEW.md at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/GODSEYE-SOURCE-REVIEW.md",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 15,107 bytes; SHA-256 b6e6820afbe56fdd99d503047b8e3a499ccba10a57a3ee9bca2be0b2b6bad208. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-24",
+      "author": "shdwelf/Html5 contributors",
+      "title": "js/godseye-feeds.js at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/js/godseye-feeds.js",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 18,577 bytes; SHA-256 6b261f5dd29e050800f46cbf41db3733c87b9f5fef065db85a57f92f2419ca74. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-25",
+      "author": "shdwelf/Html5 contributors",
+      "title": "apps/news-globe.html at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/apps/news-globe.html",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 134,634 bytes; SHA-256 5d6c86073e31f3ae34cd277bbfb4d28716f57dbdc28af555084b1d542a635671. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-26",
+      "author": "shdwelf/Html5 contributors",
+      "title": "scripts/build-html5-offline-launcher-assets.mjs at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/scripts/build-html5-offline-launcher-assets.mjs",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 18,049 bytes; SHA-256 4a3952317ce802951a99a1f7153da28fc9ee9a40a4f8a2921f2b0a2ceb4cbe63. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-27",
+      "author": "shdwelf/Html5 contributors",
+      "title": "tools/mobile-backlog/a03s-sources.json at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/mobile-backlog/a03s-sources.json",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 3,182 bytes; SHA-256 6367ca3231dc580540ff073630affa85607145497381aee7ad8486c37230f161. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-28",
+      "author": "shdwelf/Html5 contributors",
+      "title": "tools/mobile-backlog/octoplus-971.json at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/mobile-backlog/octoplus-971.json",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 6,061 bytes; SHA-256 03a9080b2d473e00d0cc0ec003ddb127f0a189aa19d4bcd165d94c9df4051dba. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-29",
+      "author": "shdwelf/Html5 contributors",
+      "title": "tools/mobile-backlog/preflight.py at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/mobile-backlog/preflight.py",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 11,017 bytes; SHA-256 f0415a11f865f06f2c33547ee54438aca2475e054e789b34d038fdb72e052ac4. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-30",
+      "author": "shdwelf/Html5 contributors",
+      "title": "tools/vm-backlog/dsl-rc7.json at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/vm-backlog/dsl-rc7.json",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 871 bytes; SHA-256 d3ec569677af454778e045b866dc6d214f73a4319f3843c1e48a202283c5a1e5. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-31",
+      "author": "shdwelf/Html5 contributors",
+      "title": "docs/source-check-bibliography.md at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/docs/source-check-bibliography.md",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 40,166 bytes; SHA-256 e97e16dc9b44032e08104e43140d98b0a006b5c04a5a124949aeb63b8527f487. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-32",
+      "author": "shdwelf/Html5 contributors",
+      "title": "tools/check-source-check-bibliography.mjs at 4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "url": "https://github.com/shdwelf/Html5/blob/4bf2c44736924535f5f8e71ef0ab452990ca41cb/tools/check-source-check-bibliography.mjs",
+      "scope": "local immutable Git blob identity and relevant implementation/source-boundary sections; not full file audit; 3,336 bytes; SHA-256 921dd5b31ba3133f9ee67cf91f9dc135eddaea382f80f9ddb230b36fc9e88018. Identity belongs to the committed baseline, not the current uncommitted edits."
+    },
+    {
+      "id": "MR-33",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "AndroidProducts.mk at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/AndroidProducts.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 145 bytes; SHA-256 20fca05f2cb53886a181dfe27c33556c8c4ed1fa3642f553bb58878ed8742f85. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-34",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "BoardConfig.mk at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/BoardConfig.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 6,178 bytes; SHA-256 fd381e43473f42a05dd93e24fcd553ba4a45a852d6f6c0bc1a0a3589ac47160b. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-35",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "README.md at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/README.md",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 1,602 bytes; SHA-256 b0364b1f1bd0ec882692babc80a94b8da6ddfac42a43e3168ec804e39b58cb37. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-36",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "aosp.dependencies at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/aosp.dependencies",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 2 bytes; SHA-256 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-37",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "aosp_a03s.mk at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/aosp_a03s.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 1,422 bytes; SHA-256 51f2716bd56110efd7383b8496d3d12d6f87b7c4b43a57f52e3681dce8c8270e. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-38",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "configs/vintf/manifest.xml at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/configs/vintf/manifest.xml",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 3,078 bytes; SHA-256 a53f76bd117656eccaa033a0ebca80b0020945b48b3eb1d162e0548c894dd1f9. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-39",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "device.mk at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/device.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 3,257 bytes; SHA-256 f641f5098cbec0bcd9dae404d255595459c365be2df80ea33b517c38fb36d13c. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-40",
+      "author": "sounddrill31/android_device_samsung_a03s",
+      "title": "lineage.dependencies at 319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/lineage.dependencies",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 2 bytes; SHA-256 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-41",
+      "author": "twrpdtgen/android_device_samsung_a03s",
+      "title": "AndroidProducts.mk at 3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70",
+      "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/AndroidProducts.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 304 bytes; SHA-256 6179848daa0cd7fa278aa0bf464cc727d5468568f828b4d211ef74d4a61d2ce9. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-42",
+      "author": "twrpdtgen/android_device_samsung_a03s",
+      "title": "BoardConfig.mk at 3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70",
+      "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/BoardConfig.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 3,367 bytes; SHA-256 5fb000a0110dcdbdb5b5093078ef2cd688cc86a824d3b34456869afc079ed129. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-43",
+      "author": "twrpdtgen/android_device_samsung_a03s",
+      "title": "README.md at 3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70",
+      "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/README.md",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 217 bytes; SHA-256 94d818a448b1003dc3b734c4a03f4f378af252efa1e1f629d7dff31fcc022d5c. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-44",
+      "author": "twrpdtgen/android_device_samsung_a03s",
+      "title": "device.mk at 3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70",
+      "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/device.mk",
+      "scope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections; 193 bytes; SHA-256 70df38582b6badb2635778d2f109597d4aaad26e732072b6302a26773db1cf47. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-45",
+      "author": "Arlilliana/first-try-at-custom-android-os",
+      "title": "Repository metadata / empty commit lookup",
+      "url": "https://github.com/Arlilliana/first-try-at-custom-android-os",
+      "scope": "GitHub API size 0; commit lookup returned HTTP 409 \u201cGit Repository is empty.\u201d Model words in a description are not implementation source."
+    },
+    {
+      "id": "MR-46",
+      "author": "DevZillion/android_kernel_samsung_a03s",
+      "title": "README at 145549bdb7e16932d832663cb84c58faa29a4e74",
+      "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/README",
+      "scope": "entire README/build script when small; Makefile version identity/excerpts only; 800 bytes; SHA-256 ba2a21a59904f26e4c36190bbe49f2492c8cd5023748173a677f8a468836d3fc. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-47",
+      "author": "DevZillion/android_kernel_samsung_a03s",
+      "title": "Makefile at 145549bdb7e16932d832663cb84c58faa29a4e74",
+      "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/Makefile",
+      "scope": "entire README/build script when small; Makefile version identity/excerpts only; 64,254 bytes; SHA-256 d8744a3158e6023305bd3a80432dcd3bcd6f6d70aa862fb802577e04f426eb3d. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-48",
+      "author": "DevZillion/android_kernel_samsung_a03s",
+      "title": "build_kernel.sh at 145549bdb7e16932d832663cb84c58faa29a4e74",
+      "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/build_kernel.sh",
+      "scope": "entire README/build script when small; Makefile version identity/excerpts only; 563 bytes; SHA-256 076acf9c1ffceae52b5e5039ffc26991bba5e10363170540e07fe4a2f770a3ca. Not executed or accepted for SM-A037U1."
+    },
+    {
+      "id": "MR-49",
+      "author": "DevZillion/android_kernel_samsung_a03s",
+      "title": "arch/arm64/configs/a03s_cis_open_defconfig at 145549bdb7e16932d832663cb84c58faa29a4e74",
+      "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/arch/arm64/configs/a03s_cis_open_defconfig",
+      "scope": "variant/board/project definitions only; not full config or driver audit; 151,801 bytes; SHA-256 321edc5faa38e41bb939e623cef59c2b713c7fb5ba14dfba04884a8a5e56477a. Not executed or accepted for SM-A037U1."
+    }
+  ],
+  "notEstablished": [
+    "complete A037U1 manifest/device/vendor/kernel chain",
+    "supported bootloader unlock",
+    "matching signed rollback-safe recovery",
+    "carrier IMS/VoLTE/calls/SMS/cameras",
+    "genuine GodEye or News provider runtime success",
+    "usable installed DSL QCOW2",
+    "new persistent GEE or encrypted restore/readback"
+  ]
+}

@@ -72,9 +72,9 @@ export const NETWORK_APP_SOURCES = Object.freeze([
   },
   {
     slug: "news-globe",
-    sourcePath: join(ROOT, "apps", "news-globe.html"),
-    name: "News Globe — Live RSS",
-    description: "Opt-in OPML/RSS news globe; feed hosts vary by the selected OPML sources.",
+    sourcePath: join(ROOT, "public/network-apps/news-globe"),
+    name: "News Globe · GodEye Earth",
+    description: "Shared local GodEye Earth with opt-in RSS snapshots via rss2json (Free: six-hour cache, 20 feeds). Approximate text-inferred locations, not sensor observations.",
   },
   {
     slug: "godseye",

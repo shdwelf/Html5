@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>News Globe — Live RSS on an Earth</title>
+<title>News Globe — GodEye Earth &amp; RSS</title>
 <style>
   :root {
     --bg: #04070d;
@@ -145,7 +145,7 @@
   .card-meta { font-size:10px; color:var(--muted); margin-top:6px; }
 
   /* Empty state hint inside articles */
-  #articles:empty::before { content: "Waiting for first geocoded article…"; display:block; color:var(--muted); font-size:12px; padding:20px; text-align:center; }
+  #articles:empty::before { content: "Connect news to request articles. Locations are approximate."; display:block; color:var(--muted); font-size:12px; padding:20px; text-align:center; }
 
   /* SVG event styles */
   .event .ring { pointer-events:none; }
@@ -342,9 +342,21 @@
   }
   #detail .actions a:hover { filter:brightness(1.1); }
 
+  .news-consent { padding:10px 14px; font-size:11px; line-height:1.5; border-bottom:1px solid var(--panel-edge); }
+  .news-consent a { color:var(--accent); }
+  header { height:auto; min-height:56px; flex-wrap:wrap; gap:8px; padding:8px 14px; }
+  body { grid-template-rows:auto minmax(0,1fr); }
+  header .controls { display:flex; flex-wrap:wrap; gap:5px; }
+  header .controls button { margin:0; }
+  #btn-network { border-color:var(--accent); }
   @media (max-width: 1100px) {
-    body { grid-template-columns: 1fr; grid-template-rows: 56px 50vh 1fr; grid-template-areas: "head" "stage" "right"; }
-    aside.left { display:none; }
+    html, body { height:auto; min-height:100%; overflow:auto; }
+    body { grid-template-columns: minmax(0,1fr); grid-template-rows:auto auto 55vh minmax(260px,1fr); grid-template-areas:"head" "left" "stage" "right"; }
+    header .logo { font-size:14px; } header .logo span[style],header .stats { display:none; }
+    aside.left { display:block; } aside.left .panel-title,#filter-panel,#log,#stat-polling { display:none; }
+    .news-consent { font-size:11px; } .news-consent p { margin:4px 0; }
+    aside.right { max-height:65vh; } .stage-watermark { font-size:9px; max-width:65%; }
+    .hint { display:none; }
     .popup { width: 180px; }
   }
 </style>
@@ -353,12 +365,12 @@
   <!-- Update banner (shown when a newer version is detected) -->
   <div id="upd-banner">
     <span class="msg">⬆️ <span id="upd-banner-msg">A new version is available</span></span>
-    <button class="apply" onclick="SelfUpdate.applyPending()">Reload now</button>
+    <button class="apply" onclick="SelfUpdate.applyPending()">Download for review</button>
     <button class="dismiss" onclick="SelfUpdate.dismiss()">Later</button>
   </div>
 
   <header>
-    <div class="logo">🌐 News<span class="dot">·</span>Globe <span style="font-weight:400;color:var(--muted);font-size:12px;margin-left:8px;">live OPML → RSS → geocode → globe</span></div>
+    <div class="logo">🌐 News<span class="dot">·</span>Globe <span style="font-weight:400;color:var(--muted);font-size:12px;margin-left:8px;">RSS → local place inference → GodEye Earth</span></div>
     <div class="stats">
       <span>feeds: <b id="stat-feeds">0</b></span>
       <span>articles seen: <b id="stat-articles">0</b></span>
@@ -368,18 +380,19 @@
       <div class="upd-pill" id="upd-status" onclick="SelfUpdate.openSettings()" title="Click for update settings">
         <span class="dot"></span><span id="upd-status-text">init…</span>
       </div>
-      <button id="btn-shadows" title="Show real-time day/night terminator + sun and moon positions">☀️🌙 Shadows: ON</button>
+      <button id="btn-network" aria-pressed="false">Connect news</button>
+      <button id="btn-shadows" title="Approximate clock-based day/night model, not sensor imagery">☀ Day/night: ON</button>
       <button id="btn-rotate">🌐 Auto-rotate: ON</button>
       <button id="btn-pause">⏸ Pause</button>
       <button id="btn-clear">🧹 Clear</button>
     </div>
   </header>
 
-  <!-- Self-update settings modal -->
+  <!-- Update checks &amp; local cache modal -->
   <div id="upd-settings-bd" onclick="if(event.target===this)SelfUpdate.closeSettings()">
     <div id="upd-settings">
       <span class="close" onclick="SelfUpdate.closeSettings()">×</span>
-      <h2>🔄 Self-update settings</h2>
+      <h2>🔄 Update checks &amp; local cache</h2>
       <div class="info-grid">
         <div><span class="k">Current version</span><span class="v" id="upd-info-version">—</span></div>
         <div><span class="k">Built</span><span class="v" id="upd-info-built">—</span></div>
@@ -393,7 +406,7 @@
       <label>Check every (minutes)</label>
       <input type="text" id="upd-set-interval" placeholder="60"/>
       <label style="text-transform:none; letter-spacing:0; color:var(--text); font-size:12px;">
-        <input type="checkbox" id="upd-set-auto"/> Auto-apply updates without prompting
+        <input type="checkbox" id="upd-set-auto" disabled/> Remote HTML is never auto-executed; update the complete app bundle
       </label>
       <div class="actions">
         <button class="btn" onclick="SelfUpdate.saveSettings()">Save</button>
@@ -404,6 +417,11 @@
   </div>
 
   <aside class="left">
+    <section class="news-consent">
+      <p id="news-network-status" role="status">Disconnected. GodEye Earth loads locally. Connect news to request the pinned OPML directory and up to 20 RSS feeds through rss2json (Free cache updates about every six hours). No device location is used.</p>
+      <p>Feed hosts vary. GitHub and rss2json see your IP; rss2json also receives the feed URL. Article links open only when chosen. No public CORS proxy or automatic remote geocoding.</p>
+      <a href="./NEWS-GLOBE.md">Setup &amp; source bibliography</a>
+    </section>
     <div class="panel-title">Feed Sources</div>
     <div id="filter-panel"></div>
     <div class="panel-title" style="border-top:1px solid var(--panel-edge);">Activity Log</div>
@@ -418,11 +436,11 @@
     <div id="pick-list"></div>
     <div class="hint">Drag to rotate · Scroll to zoom · Hover ticker to pause · Click any article for details</div>
     <div class="stage-watermark">
-      OPML: <a href="https://github.com/plenaryapp/awesome-rss-feeds" target="_blank">plenaryapp/awesome-rss-feeds</a><br/>
-      Topology: world-atlas · Geocoding: gazetteer + OSM Nominatim
+      <a href="./NEWS-GLOBE.md">Sources &amp; network notes</a><br/>
+      GodEye local vector Earth · Natural Earth<br/>Approximate article locations, not observations
     </div>
     <div id="ticker-bar">
-      <div class="ticker-label">● Live</div>
+      <div class="ticker-label" id="news-ticker-status">OFFLINE</div>
       <div id="ticker"><div id="ticker-track"></div></div>
     </div>
   </main>
@@ -450,30 +468,34 @@
 
   <aside class="right">
     <div class="panel-title">
-      <span>Live Articles</span>
-      <span style="color:var(--accent); font-size:10px;">● live</span>
+      <span>News articles</span>
+      <span id="news-article-status" style="color:var(--accent); font-size:10px;">disconnected</span>
     </div>
     <div id="articles"></div>
   </aside>
 
-  <!-- External libs from CDN (inlining them would bloat the file to ~600 KB) -->
-  <script src="https://unpkg.com/d3@7"></script>
-  <script src="https://unpkg.com/topojson-client@3"></script>
-  <script>
-    // Fail gracefully if CDNs are blocked (e.g. inside a sandboxed iframe).
-    window.addEventListener('load', () => {
-      if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
-        const stage = document.getElementById('globe-stage');
-        if (stage) stage.innerHTML =
-          '<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#8aa0bd;font-size:13px;line-height:1.6;">' +
-          '⚠️ Could not load d3 / topojson from unpkg.com.<br/>' +
-          'This usually means you opened the file in a sandboxed preview without network access.<br/>' +
-          'Open <code style="color:#ffd166">news-globe.html</code> directly in a browser tab to see the live globe.' +
-          '</div>';
-      }
-    });
-  </script>
-  <script>
+  <script type="module">
+import { PublicFeedGate } from './js/godseye-network.js';
+import { createNewsGlobeEarth } from './js/news-globe-earth.js';
+import { NEWS_FEED_LIMIT, NEWS_POLL_INTERVAL, reviewedFeedUrl, publicationTime, articleLocationFresh, displayPublication as displayTime, restorePollingPolicy } from './js/news-globe-policy.js';
+const newsGate = new PublicFeedGate({ maxBytes: 2 * 1024 * 1024 });
+  function validateFeedUrl(raw) {
+    try {
+      const parsed = new URL(String(raw || '').trim());
+      const host = parsed.hostname.toLowerCase();
+      if (parsed.protocol !== 'https:' || parsed.username || parsed.password ||
+          (parsed.port && parsed.port !== '443') || !host || host.includes(':') ||
+          host.endsWith('.') || host.length > 253 || !host.includes('.') ||
+          /^[0-9.]+$/.test(host) || /^(?:0x[0-9a-f]+\.?)+$/i.test(host) ||
+          /\.(?:invalid|localhost|local|internal|home\.arpa|test)$/.test(host)) return null;
+      const labels = host.split('.');
+      if (labels.some((label) => !label || label.length > 63 ||
+          !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(label))) return null;
+      return parsed.href;
+    } catch (_) {
+      return null;
+    }
+  }
 /* ============ Inlined gazetteer.js ============ */
 // Gazetteer: a curated list of countries + major world cities with [lon, lat].
 // Used for fast in-browser geocoding of news headlines.
@@ -1042,13 +1064,13 @@ window.EXTRA_FEEDS = [
 /* ============================================================================
    SelfUpdate — offline-first self-update machinery
    ============================================================================
-   On boot, periodically fetches a configurable URL and replaces this file
-   when a newer version is found. Caches OPML + topology + last-seen articles
+   After explicit connection, checks a configurable HTTPS URL. Candidate HTML
+   can be downloaded for review but is never executed as an update. Caches OPML + topology + last-seen articles
    in localStorage so the app remains usable offline. Configurable via the
    ⚙ status pill in the header.
    ============================================================================ */
-const NG_BUILD_VERSION = '2.0.0';
-const NG_BUILD_DATE = '2026-06-15';
+const NG_BUILD_VERSION = '2.1.0';
+const NG_BUILD_DATE = '2026-11-17';
 const NG_STORAGE_KEY = 'news-globe';
 const NG_DEFAULT_UPDATE_URL = '';   // user-set in settings
 const NG_DEFAULT_CHECK_MIN = 60;
@@ -1069,7 +1091,7 @@ const SelfUpdate = (() => {
     return {
       updateUrl: s.updateUrl ?? NG_DEFAULT_UPDATE_URL,
       checkIntervalMin: s.checkIntervalMin ?? NG_DEFAULT_CHECK_MIN,
-      autoApply: !!s.autoApply,
+      autoApply: false, // Modular bundles cannot safely self-replace as blob HTML.
     };
   }
 
@@ -1097,7 +1119,7 @@ const SelfUpdate = (() => {
 
   function showBanner(ver) {
     document.getElementById('upd-banner-msg').textContent =
-      `Version ${ver} is available (you have ${NG_BUILD_VERSION})`;
+      `Unverified candidate ${ver} differs from this deployment (${NG_BUILD_VERSION})`;
     document.getElementById('upd-banner').classList.add('visible');
   }
   function dismiss() {
@@ -1107,18 +1129,20 @@ const SelfUpdate = (() => {
 
   async function checkForUpdate() {
     const { updateUrl } = getSettings();
+    if (!newsGate.allowed) { log('Connect news before making an update request.', 'warn'); return null; }
     if (!updateUrl) {
       log('No update URL configured.', 'warn');
       setStatus('online', '⚙ set URL');
       return null;
     }
     setStatus(null, '⌛ checking…');
-    log('Checking ' + updateUrl);
+    log('Checking the configured HTTPS update URL (candidate only).');
     try {
-      const bust = updateUrl + (updateUrl.includes('?') ? '&' : '?') + '_t=' + Date.now();
-      const res = await fetch(bust);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const remoteHtml = await res.text();
+      const safe = validateFeedUrl(updateUrl);
+      if (!safe) throw new Error('Update URL must be credential-free public HTTPS');
+      const epoch = newsGate.epoch;
+      const remoteHtml = await newsGate.load(safe, 'text');
+      if (!newsGate.active(epoch)) return null;
       patch({ lastCheckedAt: Date.now() });
 
       if (!/<html/i.test(remoteHtml)) throw new Error('not HTML');
@@ -1133,7 +1157,7 @@ const SelfUpdate = (() => {
 
       const verMatch = remoteHtml.match(/NG_BUILD_VERSION\s*=\s*['"]([^'"]+)['"]/);
       const remoteVer = verMatch ? verMatch[1] : '(unknown)';
-      log(`⬆ Update available: v${remoteVer} (${(remoteHtml.length/1024).toFixed(1)} KB)`, 'ok');
+      log(`Unverified candidate: v${remoteVer} (${(remoteHtml.length/1024).toFixed(1)} KB)`, 'ok');
 
       patch({
         pendingHtml: remoteHtml,
@@ -1141,17 +1165,9 @@ const SelfUpdate = (() => {
         pendingFoundAt: Date.now(),
       });
 
-      if (getSettings().autoApply) {
-        log('Auto-applying update…', 'ok');
-        applyPending();
-      } else {
-        const s = store();
-        // Don't re-show banner if user already dismissed THIS version
-        if (s.bannerDismissedFor !== remoteVer) {
-          showBanner(remoteVer);
-        }
-        setStatus('update', `⬆ v${remoteVer}`);
-      }
+      const current = store();
+      if (current.bannerDismissedFor !== remoteVer) showBanner(remoteVer);
+      setStatus('update', `candidate v${remoteVer}`);
       return { remoteVer };
     } catch (e) {
       log('Update check failed: ' + e.message, 'err');
@@ -1168,13 +1184,16 @@ const SelfUpdate = (() => {
       const blob = new Blob([s.pendingHtml], { type: 'text/html' });
       const blobUrl = URL.createObjectURL(blob);
       patch({
-        lastAppliedVersion: s.pendingVersion,
-        lastAppliedAt: Date.now(),
+        lastDownloadedVersion: s.pendingVersion,
+        lastDownloadedAt: Date.now(),
         pendingHtml: null,
         pendingVersion: null,
         bannerDismissedFor: null,
       });
-      window.location.replace(blobUrl);
+      const link = document.createElement('a');
+      link.href = blobUrl; link.download = 'news-globe-unverified-candidate.html'; link.click();
+      setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      log('Candidate downloaded, not executed. Review it and deploy the complete matching asset bundle; this HTML is not a standalone update.', 'warn');
     } catch (e) { log('Apply failed: ' + e.message, 'err'); }
   }
 
@@ -1192,15 +1211,17 @@ const SelfUpdate = (() => {
   function saveSettings() {
     const url = document.getElementById('upd-set-url').value.trim();
     const interval = parseInt(document.getElementById('upd-set-interval').value, 10) || NG_DEFAULT_CHECK_MIN;
-    const auto = document.getElementById('upd-set-auto').checked;
+    const auto = false;
     patch({ updateUrl: url, checkIntervalMin: interval, autoApply: auto });
     log(`Settings saved: URL=${url || '(none)'}, every ${interval}min, auto=${auto}`, 'ok');
     closeSettings();
     schedule();
   }
   function clearCache() {
-    if (!confirm('Clear all cached data, settings, pending updates, and offline state?')) return;
+    if (!confirm('Clear cached articles, settings and candidate updates? Provider cooldowns/cadence are retained.')) return;
+    const pollingPolicy = store().pollingPolicy;
     localStorage.removeItem(NG_STORAGE_KEY);
+    patch({ pollingPolicy }); // Cache clearing never resets provider cooldowns/cadence.
     log('All cache cleared.', 'ok');
     refreshInfo();
   }
@@ -1224,11 +1245,14 @@ const SelfUpdate = (() => {
   let timer = null;
   function schedule() {
     if (timer) clearTimeout(timer);
+    if (!newsGate.allowed || !getSettings().updateUrl) return;
     const ms = Math.max(1, getSettings().checkIntervalMin) * 60_000;
     timer = setTimeout(() => checkForUpdate().finally(schedule), ms);
   }
 
+  let onlineBound = false;
   function bindOnlineEvents() {
+    if (onlineBound) return; onlineBound = true;
     window.addEventListener('online', () => {
       log('Network back online.', 'ok');
       setStatus('online', `v${NG_BUILD_VERSION}`);
@@ -1248,7 +1272,7 @@ const SelfUpdate = (() => {
   function cacheArticles(arts)     {
     // Trim to lightweight summary (no big thumbnails) for storage
     const lite = arts.slice(0, 100).map((a) => ({
-      id: a.id, title: a.title, description: (a.description || '').slice(0, 300),
+      id: a.id, title: a.title, publishedRaw: a.publishedRaw, receivedAt: a.receivedAt, description: (a.description || '').slice(0, 300),
       link: a.link, source: a.source, ts: a.ts, lat: a.lat, lon: a.lon,
       place: a.place, source_geo: a.source_geo, thumbnail: a.thumbnail,
     }));
@@ -1263,9 +1287,6 @@ const SelfUpdate = (() => {
     bindOnlineEvents();
     await refreshInfo();
     const s = store();
-    if (s.lastAppliedAt && Date.now() - s.lastAppliedAt < 30000) {
-      log(`✓ Update v${s.lastAppliedVersion} applied successfully.`, 'ok');
-    }
     if (navigator.onLine) setStatus('online', `v${NG_BUILD_VERSION}`);
     else setStatus('offline', '⚡ offline');
     if (s.pendingHtml && s.pendingVersion && s.bannerDismissedFor !== s.pendingVersion) {
@@ -1281,9 +1302,11 @@ const SelfUpdate = (() => {
   }
 
   return {
-    boot, checkNow: () => checkForUpdate().finally(schedule),
+    boot, stop: () => { if (timer) clearTimeout(timer); timer = null; }, checkNow: () => checkForUpdate().finally(schedule),
     applyPending, dismiss, openSettings, closeSettings, saveSettings, clearCache,
     // Offline-cache API used by the app:
+    getPollingPolicy: () => store().pollingPolicy,
+    savePollingPolicy: pollingPolicy => patch({ pollingPolicy }),
     cacheOpml, getCachedOpml,
     cacheTopology, getCachedTopology,
     cacheArticles, getCachedArticles,
@@ -1292,70 +1315,51 @@ const SelfUpdate = (() => {
 window.SelfUpdate = SelfUpdate;
 
 /* ============ Inlined app.js ============ */
-/* News Globe — live OPML → RSS → geocode → orthographic D3 globe */
+/* News Globe — opt-in RSS → local place inference → shared GodEye Earth */
 (() => {
   'use strict';
 
   // ====== CONFIG ======
+  // Directory identity is pinned; its publisher feed entries are not endorsements
+  // or assertions of availability. It is fetched only after per-session consent.
   const OPML_URL =
-    'https://raw.githubusercontent.com/plenaryapp/awesome-rss-feeds/master/recommended/with_category/News.opml';
+    'https://raw.githubusercontent.com/plenaryapp/awesome-rss-feeds/9ab2482cae9031a5a39635c887fcfc8ece7e130a/recommended/with_category/News.opml';
+  const FALLBACK_FEEDS = [
+    { title: 'BBC World', url: 'https://feeds.bbci.co.uk/news/world/rss.xml' },
+    { title: 'Guardian World', url: 'https://www.theguardian.com/world/rss' },
+    { title: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
+  ];
 
   // Dynamic OPML feeds are accepted only when their source URL is HTTPS and
   // has a syntactically valid DNS hostname. This does not verify publisher
   // identity or resolve the host to prove its IP is public.
-  function validateFeedUrl(raw) {
-    try {
-      const parsed = new URL(String(raw || '').trim());
-      const host = parsed.hostname.toLowerCase();
-      if (parsed.protocol !== 'https:' || parsed.username || parsed.password ||
-          (parsed.port && parsed.port !== '443') || !host || host.includes(':') ||
-          host.endsWith('.') || host.length > 253 || !host.includes('.') ||
-          /^[0-9.]+$/.test(host) || /^(?:0x[0-9a-f]+\.?)+$/i.test(host) ||
-          /\.(?:invalid|localhost|local|internal|home\.arpa|test)$/.test(host)) return null;
-      const labels = host.split('.');
-      if (labels.some((label) => !label || label.length > 63 ||
-          !/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/.test(label))) return null;
-      return parsed.href;
-    } catch (_) {
-      return null;
-    }
-  }
 
-  // Live OPML and geocoding requests go directly to their configured HTTPS
-  // services; no public CORS-proxy fallback is used. RSS conversion is handled
+
+  // OPML requests go directly to the pinned HTTPS directory; no public CORS-proxy fallback is used. RSS conversion is handled
   // by the separately configured rss2json service below.
   async function fetchValidated(url, { asJson = false, asText = false } = {}) {
     const target = validateFeedUrl(url);
     if (!target) throw new Error('Rejected non-HTTPS or invalid feed URL');
-    const res = await fetch(target);
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    if (asJson) return await res.json();
-    if (asText) return await res.text();
-    return res;
+    return newsGate.load(target, asText ? 'text' : 'json');
   }
 
   const RSS2JSON = (u) =>
     'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u);
-  const NOMINATIM = (q) =>
-    'https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' +
-    encodeURIComponent(q);
 
-  const POLL_INTERVAL_MS = 90_000; // refresh each feed every 90s
-  const FEEDS_PARALLEL = 4;        // concurrent feed fetches
-  const NOMINATIM_GAP_MS = 1100;   // be polite (1 req/sec)
-  const MAX_EVENT_AGE_MS = 1000 * 60 * 60 * 6; // 6h trail
+  const POLL_INTERVAL_MS = NEWS_POLL_INTERVAL; // Six-hour Free source cache, not live news
+  const FEEDS_PARALLEL = 2;        // concurrent feed fetches
+  const MAX_EVENT_AGE_MS = 1000 * 60 * 60 * 24; // at most a day of article locations
   const MAX_FEED_PARSE_PER_TICK = 6;
 
   // ====== STATE ======
   const state = {
     feeds: [],            // {title, url}
     seenIds: new Set(),   // de-dup article guids
-    events: [],           // {lat, lon, title, link, source, ts, place}
+    events: [],           // plotted approximate locations only
+    articles: [],         // readable located AND unlocated snapshots
     feedCursor: 0,
-    nominatimQueue: [],
-    nominatimBusy: false,
     rotation: [0, -15],   // [lambda, phi]
-    autoRotate: true,
+    autoRotate: !matchMedia('(prefers-reduced-motion: reduce)').matches,
     paused: false,
     shadows: true,
   };
@@ -1383,23 +1387,25 @@ window.SelfUpdate = SelfUpdate;
       log('Fetching OPML from GitHub (direct, no proxy)…');
       const txt = await fetchValidated(OPML_URL, { asText: true });
       const doc = new DOMParser().parseFromString(txt, 'text/xml');
+      if (doc.querySelector('parsererror') || !doc.querySelector('opml')) throw new Error('Invalid OPML document');
       const nodes = doc.querySelectorAll('outline[xmlUrl]');
       const feeds = [];
       let rejected = 0;
       nodes.forEach((n) => {
         const rawUrl = n.getAttribute('xmlUrl');
-        const url = validateFeedUrl(rawUrl);
+        const url = validateFeedUrl(reviewedFeedUrl(rawUrl));
         const title = n.getAttribute('title') || n.getAttribute('text') || rawUrl;
         if (url) feeds.push({ title, url });
         else if (rawUrl) rejected++;
       });
       log(`Loaded ${feeds.length} HTTPS feeds from OPML; rejected ${rejected} invalid or non-HTTPS URLs`, rejected ? 'warn' : 'ok');
+      if (!feeds.length) throw new Error('No valid HTTPS entries in OPML');
       // Cache for offline use
       try { SelfUpdate.cacheOpml(feeds); } catch (e) {}
       return feeds;
     } catch (err) {
       const cached = SelfUpdate.getCachedOpml();
-      if (cached && cached.feeds) {
+      if (Array.isArray(cached?.feeds)) {
         const ageMin = Math.round((Date.now() - cached.ts) / 60000);
         log(`OPML fetch failed; using cached copy (${cached.feeds.length} feeds, ${ageMin} min old)`, 'warn');
         return cached.feeds;
@@ -1410,32 +1416,55 @@ window.SelfUpdate = SelfUpdate;
 
   // ====== RSS POLLING ======
   state.feedStats = { ok: 0, fail: 0, articles: 0 };
+  const savedPolling = restorePollingPolicy(SelfUpdate.getPollingPolicy(), validateFeedUrl);
+  const nextFeed = savedPolling.next;
+  let serviceHoldUntil = savedPolling.holdUntil, pollingEpoch = null;
+  function savePolling() {
+    SelfUpdate.savePollingPolicy({ version: 1, next: [...nextFeed].slice(-128), holdUntil: serviceHoldUntil });
+  }
   async function fetchFeed(feed) {
+    const epoch = newsGate.epoch;
+    let safeFeedUrl;
     try {
-      const safeFeedUrl = validateFeedUrl(feed && feed.url);
+      safeFeedUrl = validateFeedUrl(feed && feed.url);
       if (!safeFeedUrl) throw new Error('Rejected invalid or non-HTTPS feed host');
-      const res = await fetch(RSS2JSON(safeFeedUrl));
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const data = await res.json();
-      if (data.status !== 'ok' || !data.items) {
+      if (!newsGate.active(epoch) || Date.now() < serviceHoldUntil || Date.now() < (nextFeed.get(safeFeedUrl) || 0)) return [];
+      nextFeed.set(safeFeedUrl, Date.now() + POLL_INTERVAL_MS); savePolling();
+      const data = await newsGate.load(RSS2JSON(safeFeedUrl), 'json');
+      if (!newsGate.active(epoch)) return [];
+      if (data?.status !== 'ok' || !Array.isArray(data.items)) {
         // rss2json reports its own error in data.message
-        const msg = (data && data.message) ? data.message.slice(0, 80) : 'no items';
+        const msg = typeof data?.message === 'string' ? data.message.slice(0, 80) : 'invalid response or no items';
+        nextFeed.set(safeFeedUrl, Date.now() + 5 * 60_000);
         log(`⚠ ${feed.title}: ${msg}`, 'warn');
+        savePolling(); setNewsStatus('RSS source unavailable or rejected by rss2json; check the activity log. No sample data substituted.', 'unavailable');
         state.feedStats.fail++;
         return [];
       }
       state.feedStats.ok++;
+      setNewsStatus(`Received RSS snapshot from ${feed.title}. Publication times below are the publisher's, not the fetch time.`, 'snapshot');
       state.feedStats.articles += data.items.length;
-      return data.items.map((it) => ({
-        id: it.guid || it.link,
-        title: it.title || '',
-        description: stripHtml(it.description || ''),
-        link: it.link,
+      return data.items.filter(it => it && typeof it === 'object').slice(0, 100).map((it) => ({
+        id: String(it.guid || it.link || '').slice(0, 1000),
+        title: String(it.title || '').slice(0, 1000),
+        description: stripHtml(String(it.description || '').slice(0, 20000)),
+        link: validateFeedUrl(it.link),
         source: feed.title,
-        ts: Date.parse(it.pubDate) || Date.now(),
-        thumbnail: pickThumb(it),
+        ts: publicationTime(it.pubDate),
+        receivedAt: Date.now(),
+        publishedRaw: String(it.pubDate || '').slice(0, 100),
+        thumbnail: null, // No third-party image requests or tracking pixels.
       }));
     } catch (e) {
+      if (!newsGate.active(epoch)) return [];
+      if (safeFeedUrl) nextFeed.set(safeFeedUrl, Date.now() + 5 * 60_000);
+      if (e.status === 429 || e.status === 503) {
+        const seconds = Number(e.retryAfter);
+        const retry = Number.isFinite(seconds) && seconds >= 0 ? seconds * 1000 : Math.max(0, Date.parse(e.retryAfter) - Date.now()) || 0;
+        serviceHoldUntil = Math.max(serviceHoldUntil, Date.now() + Math.max(5 * 60_000, retry));
+      }
+      savePolling();
+      setNewsStatus('RSS unavailable or limited. Check Activity Log / source notes; no sample articles substituted.', 'unavailable');
       log(`✗ ${feed.title}: ${String(e.message || e).slice(0, 80)}`, 'err');
       state.feedStats.fail++;
       return [];
@@ -1443,50 +1472,31 @@ window.SelfUpdate = SelfUpdate;
   }
 
   function stripHtml(s) {
-    const d = document.createElement('div');
-    d.innerHTML = s;
-    return (d.textContent || '').replace(/\s+/g, ' ').trim();
-  }
-
-  // Extract a thumbnail URL from various RSS shapes (rss2json normalizes some of these)
-  function pickThumb(it) {
-    if (it.thumbnail && /^https?:/.test(it.thumbnail)) return it.thumbnail;
-    if (it.enclosure && it.enclosure.link && /\.(jpe?g|png|webp|gif)/i.test(it.enclosure.link)) {
-      return it.enclosure.link;
-    }
-    // Try the description HTML
-    if (it.description) {
-      const m = String(it.description).match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (m) return m[1];
-    }
-    if (it.content) {
-      const m = String(it.content).match(/<img[^>]+src=["']([^"']+)["']/i);
-      if (m) return m[1];
-    }
-    return null;
+    const doc = new DOMParser().parseFromString(s, 'text/html');
+    return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
   }
 
   async function pollTick() {
-    if (state.paused) return;
-    const batch = [];
-    for (let i = 0; i < MAX_FEED_PARSE_PER_TICK; i++) {
-      if (!state.feeds.length) break;
-      const f = state.feeds[state.feedCursor % state.feeds.length];
-      state.feedCursor++;
-      batch.push(f);
-    }
-    setStat('stat-polling', batch.map((b) => b.title).join(' · ').slice(0, 80) + '…');
-
-    // run in small parallel groups
-    for (let i = 0; i < batch.length; i += FEEDS_PARALLEL) {
-      const slice = batch.slice(i, i + FEEDS_PARALLEL);
-      const results = await Promise.all(slice.map(fetchFeed));
-      results.flat().forEach(processArticle);
-    }
+    const epoch = newsGate.epoch;
+    if (!newsGate.allowed || state.paused || pollingEpoch === epoch || Date.now() < serviceHoldUntil) return;
+    pollingEpoch = epoch;
+    try {
+      const batch = [];
+      for (let i = 0; i < Math.min(MAX_FEED_PARSE_PER_TICK, state.feeds.length); i++) {
+        const feed = state.feeds[state.feedCursor++ % state.feeds.length];
+        batch.push(feed);
+      }
+      setStat('stat-polling', batch.map(feed => feed.title).join(' · ').slice(0, 80));
+      for (let i = 0; i < batch.length && newsGate.active(epoch); i += FEEDS_PARALLEL) {
+        const results = await Promise.all(batch.slice(i, i + FEEDS_PARALLEL).map(fetchFeed));
+        if (newsGate.active(epoch)) results.flat().forEach(processArticle);
+      }
+    } finally { if (pollingEpoch === epoch) pollingEpoch = null; }
   }
 
   function processArticle(item) {
     if (!item || !item.id) return;
+    if (Number.isFinite(item.ts) && Date.now() - item.ts > MAX_EVENT_AGE_MS) return;
     if (state.seenIds.has(item.id)) return;
     state.seenIds.add(item.id);
     if (state.seenIds.size > 5000) {
@@ -1501,8 +1511,7 @@ window.SelfUpdate = SelfUpdate;
     if (hit) {
       addEvent({ ...item, lat: hit.lat, lon: hit.lon, place: hit.name, source_geo: 'gazetteer' });
     } else {
-      // queue Nominatim fallback on title only
-      enqueueNominatim(item);
+      addArticleCard({ ...item, place: 'Location not inferred', source_geo: 'unlocated' });
     }
   }
 
@@ -1522,61 +1531,8 @@ window.SelfUpdate = SelfUpdate;
     return null;
   }
 
-  function enqueueNominatim(item) {
-    // pick capitalized phrases as candidate place names
-    const cand = extractCandidates(item.title);
-    if (!cand.length) return;
-    state.nominatimQueue.push({ item, candidates: cand });
-    if (state.nominatimQueue.length > 60) state.nominatimQueue.shift();
-    processNominatim();
-  }
-
-  function extractCandidates(s) {
-    if (!s) return [];
-    // Find sequences of Capitalized Words (length 1-3)
-    const re = /\b([A-Z][a-zA-Z\u00C0-\u017F]{2,}(?:\s+[A-Z][a-zA-Z\u00C0-\u017F]{2,}){0,2})\b/g;
-    const out = [];
-    let m;
-    const stop = new Set([
-      'The','New','Breaking','News','Live','Update','Report','Reuters','AP','BBC','CNN','Guardian',
-      'World','International','Today','Yesterday','President','Minister','Prime','First','Last',
-    ]);
-    while ((m = re.exec(s)) && out.length < 3) {
-      const v = m[1].trim();
-      const first = v.split(' ')[0];
-      if (stop.has(first)) continue;
-      out.push(v);
-    }
-    return out;
-  }
-
-  async function processNominatim() {
-    if (state.nominatimBusy) return;
-    if (!state.nominatimQueue.length) return;
-    state.nominatimBusy = true;
-    while (state.nominatimQueue.length) {
-      const job = state.nominatimQueue.shift();
-      let found = null;
-      for (const c of job.candidates) {
-        try {
-          // Nominatim has Access-Control-Allow-Origin: * — fetch directly.
-          const j = await fetchValidated(NOMINATIM(c), { asJson: true });
-          if (j && j.length) {
-            found = { lat: parseFloat(j[0].lat), lon: parseFloat(j[0].lon), name: j[0].display_name };
-            break;
-          }
-        } catch (e) { /* ignore — many candidates won't match */ }
-        await sleep(NOMINATIM_GAP_MS);
-      }
-      if (found) {
-        addEvent({ ...job.item, lat: found.lat, lon: found.lon, place: found.name.split(',')[0], source_geo: 'nominatim' });
-      }
-      await sleep(NOMINATIM_GAP_MS);
-    }
-    state.nominatimBusy = false;
-  }
-
-  function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+  // Deliberately no automatic remote geocoder: unmatched articles remain in
+  // the list instead of disclosing headlines or inventing sensor coordinates.
 
   // ====== EVENTS ======
   // Active on-globe popups: each is { ev, el, leader, expires }
@@ -1585,6 +1541,9 @@ window.SelfUpdate = SelfUpdate;
   const POPUP_LIFE_MS = 14000;
 
   function addEvent(ev) {
+    if (![ev.lat, ev.lon].every(Number.isFinite) || Math.abs(ev.lat) > 90 || Math.abs(ev.lon) > 180) return;
+    if (!articleLocationFresh(ev)) { addArticleCard(ev); return; }
+    ev.link = validateFeedUrl(ev.link); ev.thumbnail = null;
     ev.added = performance.now();
     state.events.unshift(ev);
     if (state.events.length > 400) state.events.length = 400;
@@ -1603,11 +1562,14 @@ window.SelfUpdate = SelfUpdate;
     if (_cacheTimer) return;
     _cacheTimer = setTimeout(() => {
       _cacheTimer = null;
-      try { SelfUpdate.cacheArticles(state.events); } catch (e) {}
+      try { SelfUpdate.cacheArticles(state.articles); } catch (e) {}
     }, 10_000);
   }
 
   function addArticleCard(ev) {
+    ev.link = validateFeedUrl(ev.link); ev.thumbnail = null;
+    state.articles.unshift(ev); if (state.articles.length > 100) state.articles.length = 100;
+    scheduleArticleCache();
     const feed = $('#articles');
     const card = document.createElement('article');
     card.className = 'card';
@@ -1615,10 +1577,10 @@ window.SelfUpdate = SelfUpdate;
     card.dataset.lon = ev.lon;
     card.innerHTML = `
       <div class="card-place">📍 ${escapeHtml(ev.place)} <span class="card-src">${escapeHtml(ev.source)}</span></div>
-      <a class="card-title" href="${ev.link}" target="_blank" rel="noopener" onclick="event.preventDefault(); event.stopPropagation();">${escapeHtml(ev.title)}</a>
-      <div class="card-meta">${new Date(ev.ts).toLocaleString()} · ${ev.source_geo}</div>
+      <a class="card-title" href="${escapeHtml(ev.link || '#')}" target="_blank" rel="noopener">${escapeHtml(ev.title)}</a>
+      <div class="card-meta">${escapeHtml(displayTime(ev.ts, ev.publishedRaw))} · ${escapeHtml(ev.source_geo)}</div>
     `;
-    card.addEventListener('click', () => openDetail(ev));
+    card.addEventListener('click', event => { event.preventDefault(); openDetail(ev); });
     feed.prepend(card);
     while (feed.children.length > 80) feed.removeChild(feed.lastChild);
   }
@@ -1757,6 +1719,7 @@ window.SelfUpdate = SelfUpdate;
   }
 
   function timeAgo(ts) {
+    if (!Number.isFinite(ts) || ts <= 0) return 'publication time unknown';
     const s = Math.max(1, Math.round((Date.now() - ts) / 1000));
     if (s < 60) return s + 's ago';
     if (s < 3600) return Math.round(s / 60) + 'm ago';
@@ -1785,11 +1748,15 @@ window.SelfUpdate = SelfUpdate;
       : '(No description provided by feed. Click "Read full article" to view the original.)';
     document.getElementById('detail-desc').textContent = desc;
     document.getElementById('detail-meta').innerHTML = `
-      <span>🕒 ${new Date(ev.ts).toLocaleString()}</span>
-      <span>🛰️ geo: ${ev.source_geo}</span>
-      <span>🌐 ${ev.lat.toFixed(2)}°, ${ev.lon.toFixed(2)}°</span>
+      <span>🕒 ${escapeHtml(displayTime(ev.ts, ev.publishedRaw))}</span>
+      <span>🛰️ geo: ${escapeHtml(ev.source_geo)}</span>
+      <span>🌐 ${Number.isFinite(ev.lat) && Number.isFinite(ev.lon) ? `${ev.lat.toFixed(2)}°, ${ev.lon.toFixed(2)}° (approximate)` : 'No inferred location'}</span>
+      <span>Received: ${escapeHtml(displayTime(ev.receivedAt))}</span>
     `;
-    document.getElementById('detail-link').href = ev.link || '#';
+    const articleLink = document.getElementById('detail-link'), safeLink = validateFeedUrl(ev.link);
+    if (safeLink) { articleLink.href = safeLink; articleLink.removeAttribute('aria-disabled'); }
+    else { articleLink.removeAttribute('href'); articleLink.setAttribute('aria-disabled', 'true'); }
+    document.querySelector('#detail .secondary').disabled = ![ev.lat, ev.lon].every(Number.isFinite);
     bd.classList.add('open');
   }
   window.closeDetail = function() {
@@ -1797,7 +1764,7 @@ window.SelfUpdate = SelfUpdate;
     currentDetail = null;
   };
   window.flyToDetail = function() {
-    if (currentDetail) {
+    if (currentDetail && [currentDetail.lon, currentDetail.lat].every(Number.isFinite)) {
       state.autoRotate = false;
       flyTo(currentDetail.lon, currentDetail.lat, false);
     }
@@ -1834,22 +1801,10 @@ window.SelfUpdate = SelfUpdate;
 
   function setSelected(id) {
     selectedId = id;
-    document.querySelectorAll('.event').forEach((g) => g.classList.remove('selected'));
-    if (!id) return;
-    // d3-data id is stored implicitly — find by matching position in state.events
-    svg.selectAll('g.event').each(function(d) {
-      if (d && d.id === id) d3.select(this).classed('selected', true);
-    });
+    newsEarth?.setSelected(id);
   }
 
-  function setHovered(ids) {
-    document.querySelectorAll('.event').forEach((g) => g.classList.remove('hover'));
-    if (!ids || !ids.length) return;
-    const set = new Set(ids);
-    svg.selectAll('g.event').each(function(d) {
-      if (d && set.has(d.id)) d3.select(this).classed('hover', true);
-    });
-  }
+  function setHovered(ids) { newsEarth?.setHovered(ids); }
 
   function showPickList(x, y, hits) {
     const el = document.getElementById('pick-list');
@@ -1949,391 +1904,29 @@ window.SelfUpdate = SelfUpdate;
   }
 
   function escapeHtml(s) {
-    return (s || '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    return String(s ?? '').replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   }
 
-  // ====== D3 GLOBE ======
-  let svg, projection, path, width, height;
-  let landFeatures, countryFeatures;
-
+  // ====== SHARED GODEYE EARTH ======
+  let newsEarth = null, projection = null;
   async function initGlobe() {
-    const stage = $('#globe-stage');
-    width = stage.clientWidth;
-    height = stage.clientHeight;
-    svg = d3.select(stage).append('svg').attr('width', width).attr('height', height);
-
-    // gradient background sphere
-    const defs = svg.append('defs');
-    const grad = defs.append('radialGradient').attr('id', 'oceanGrad').attr('cx', '50%').attr('cy', '40%').attr('r', '70%');
-    grad.append('stop').attr('offset', '0%').attr('stop-color', '#1b3a6b');
-    grad.append('stop').attr('offset', '100%').attr('stop-color', '#04101f');
-
-    const glow = defs.append('radialGradient').attr('id', 'glow').attr('cx', '50%').attr('cy', '50%').attr('r', '55%');
-    glow.append('stop').attr('offset', '85%').attr('stop-color', 'rgba(80,160,255,0)');
-    glow.append('stop').attr('offset', '100%').attr('stop-color', 'rgba(80,160,255,0.35)');
-
-    projection = d3.geoOrthographic()
-      .scale(Math.min(width, height) / 2.2)
-      .translate([width / 2, height / 2])
-      .clipAngle(90)
-      .rotate(state.rotation);
-    path = d3.geoPath(projection);
-
-    // outer glow
-    svg.append('circle').attr('cx', width/2).attr('cy', height/2)
-      .attr('r', projection.scale() + 18).attr('fill', 'url(#glow)');
-
-    // ocean
-    svg.append('path').datum({ type: 'Sphere' })
-      .attr('class', 'sphere').attr('d', path).attr('fill', 'url(#oceanGrad)');
-
-    // graticule
-    const graticule = d3.geoGraticule().step([20, 20]);
-    svg.append('path').datum(graticule).attr('class', 'graticule').attr('d', path)
-      .attr('fill', 'none').attr('stroke', 'rgba(120,180,255,0.12)').attr('stroke-width', 0.6);
-
-    // landmass placeholder layer (drawn after data loads)
-    svg.append('g').attr('class', 'land-layer');
-    svg.append('g').attr('class', 'country-layer');
-    // Day/night shadow layers (above land, below events)
-    svg.append('g').attr('class', 'shadow-layer');
-    svg.append('g').attr('class', 'event-layer');
-
-    // Gradients for the night shadow and moonlight
-    const nightGrad = defs.append('radialGradient').attr('id', 'nightGrad')
-      .attr('cx', '50%').attr('cy', '50%').attr('r', '50%');
-    nightGrad.append('stop').attr('offset', '0%').attr('stop-color', 'rgba(0,0,15,0.78)');
-    nightGrad.append('stop').attr('offset', '70%').attr('stop-color', 'rgba(0,0,15,0.78)');
-    nightGrad.append('stop').attr('offset', '100%').attr('stop-color', 'rgba(80,60,40,0.0)');
-    // Twilight band (terminator glow)
-    const twilightGrad = defs.append('radialGradient').attr('id', 'twilightGrad')
-      .attr('cx', '50%').attr('cy', '50%').attr('r', '50%');
-    twilightGrad.append('stop').attr('offset', '90%').attr('stop-color', 'rgba(255,140,60,0)');
-    twilightGrad.append('stop').attr('offset', '98%').attr('stop-color', 'rgba(255,170,90,0.35)');
-    twilightGrad.append('stop').attr('offset', '100%').attr('stop-color', 'rgba(255,210,140,0)');
-    // Sun glow (bright spot at sub-solar point)
-    const sunGrad = defs.append('radialGradient').attr('id', 'sunGlow')
-      .attr('cx', '50%').attr('cy', '50%').attr('r', '50%');
-    sunGrad.append('stop').attr('offset', '0%').attr('stop-color', 'rgba(255,230,170,0.55)');
-    sunGrad.append('stop').attr('offset', '100%').attr('stop-color', 'rgba(255,230,170,0)');
-    // Moon glow (soft silver patch on night side)
-    const moonGrad = defs.append('radialGradient').attr('id', 'moonGlow')
-      .attr('cx', '50%').attr('cy', '50%').attr('r', '50%');
-    moonGrad.append('stop').attr('offset', '0%').attr('stop-color', 'rgba(200,220,255,0.32)');
-    moonGrad.append('stop').attr('offset', '100%').attr('stop-color', 'rgba(200,220,255,0)');
-
-    // load world topojson (Natural Earth via unpkg) — cache it for offline use
-    let world = null;
-    try {
-      world = await fetch('https://unpkg.com/world-atlas@2/countries-110m.json').then((r) => r.json());
-      try { SelfUpdate.cacheTopology(world); } catch (e) {}
-      log('Globe topology loaded (live)', 'ok');
-    } catch (e) {
-      const cached = SelfUpdate.getCachedTopology();
-      if (cached && cached.topo) {
-        world = cached.topo;
-        const ageH = Math.round((Date.now() - cached.ts) / 3600000);
-        log(`Topology fetch failed; using cached copy (${ageH}h old)`, 'warn');
-      } else {
-        log('Could not load world topology (offline, no cache)', 'err');
-      }
-    }
-    if (world) {
-      try {
-        landFeatures = topojson.feature(world, world.objects.land);
-        countryFeatures = topojson.feature(world, world.objects.countries);
-        drawWorld();
-      } catch (e) { log('Topology parse error: ' + e.message, 'err'); }
-    }
-
-    enableDrag();
-    window.addEventListener('resize', onResize);
-    d3.timer(tick);
-  }
-
-  function drawWorld() {
-    if (!landFeatures) return;
-    svg.select('.land-layer').selectAll('path').remove();
-    svg.select('.land-layer').append('path').datum(landFeatures)
-      .attr('class', 'land').attr('d', path)
-      .attr('fill', '#1f4a2a').attr('stroke', '#2c6b3d').attr('stroke-width', 0.4);
-    svg.select('.country-layer').selectAll('path').remove();
-    svg.select('.country-layer').selectAll('path').data(countryFeatures.features).enter()
-      .append('path').attr('class', 'country').attr('d', path)
-      .attr('fill', 'none').attr('stroke', 'rgba(255,255,255,0.08)').attr('stroke-width', 0.4);
-  }
-
-  function onResize() {
-    const stage = $('#globe-stage');
-    width = stage.clientWidth; height = stage.clientHeight;
-    svg.attr('width', width).attr('height', height);
-    projection.scale(Math.min(width, height) / 2.2).translate([width/2, height/2]);
-    svg.selectAll('circle.glow').attr('cx', width/2).attr('cy', height/2);
-    redrawStatic();
-  }
-
-  function redrawStatic() {
-    svg.select('.sphere').attr('d', path);
-    svg.select('.graticule').attr('d', path);
-    svg.selectAll('.land').attr('d', path);
-    svg.selectAll('.country').attr('d', path);
-  }
-
-  function enableDrag() {
-    // Clean trackball drag. For an orthographic projection rotated on
-    // [lambda, phi], the simplest accurate model is:
-    //   each screen-pixel of horizontal motion → degrees of longitude
-    //   each screen-pixel of vertical motion   → degrees of latitude
-    // scaled by 90° / scale (so the conversion is exact at the center of
-    // the globe and feels right near the limb).
-    const svgEl = svg.node();
-    let dragging = false;
-    let startXY = null;
-    let startRot = null;
-
-    function getXY(event) {
-      const rect = svgEl.getBoundingClientRect();
-      return [event.clientX - rect.left, event.clientY - rect.top];
-    }
-
-    svgEl.addEventListener('pointerdown', (event) => {
-      if (event.button !== 0 && event.button !== undefined && event.pointerType !== 'touch') return;
-      // Let dot clicks pass through to the dot handler
-      if (event.target && event.target.classList && event.target.classList.contains('dot')) return;
-      dragging = true;
-      state.autoRotate = false;
-      startXY = getXY(event);
-      startRot = projection.rotate();
-      svgEl.setPointerCapture(event.pointerId);
-      svgEl.style.cursor = 'grabbing';
+    newsEarth = await createNewsGlobeEarth($('#globe-stage'), {
+      loadJson: url => newsGate.load(url, 'json'),
+      onDrag: () => { state.autoRotate = false; $('#btn-rotate').textContent = '🌐 Auto-rotate: OFF'; },
     });
-
-    svgEl.addEventListener('pointermove', (event) => {
-      if (!dragging) return;
-      const cur = getXY(event);
-      const dx = cur[0] - startXY[0];
-      const dy = cur[1] - startXY[1];
-      const k = 90 / projection.scale();   // deg per pixel
-      const newLambda = startRot[0] + dx * k;
-      // clamp phi to keep the camera from flipping upside-down
-      const newPhi    = Math.max(-89, Math.min(89, startRot[1] - dy * k));
-      projection.rotate([newLambda, newPhi, 0]);
-      state.rotation = projection.rotate();
-    });
-
-    function endDrag(event) {
-      if (!dragging) return;
-      dragging = false;
-      svgEl.style.cursor = 'grab';
-      try { svgEl.releasePointerCapture(event.pointerId); } catch (e) {}
-    }
-    svgEl.addEventListener('pointerup', endDrag);
-    svgEl.addEventListener('pointercancel', endDrag);
-
-    // Wheel zoom around the cursor
-    svgEl.addEventListener('wheel', (event) => {
-      event.preventDefault();
-      const s = projection.scale();
-      const factor = event.deltaY < 0 ? 1.1 : 0.9;
-      const ns = Math.max(150, Math.min(s * factor, 1800));
-      projection.scale(ns);
-      // keep the outer glow ring matched (it's the first <circle> in svg)
-      svg.select('circle').attr('r', ns + 18);
-    }, { passive: false });
+    projection = coords => { const point = newsEarth?.project(coords[0], coords[1]); return point ? [point.x, point.y] : null; };
+    log(newsEarth ? 'Shared GodEye Earth ready · local Natural Earth geometry · no CDN required.' : 'WebGL unavailable; news list remains usable.', newsEarth ? 'ok' : 'warn');
+    requestAnimationFrame(tick);
   }
-
-  // ====== SUN & MOON POSITION (astronomy) ======
-  // Returns [lon, lat] (degrees) of the sub-solar point at a given Date.
-  // Accuracy ≈ ±1° — fine for visualization.
-  function subSolarPoint(date) {
-    const jd = date.getTime() / 86400000 + 2440587.5;       // Julian Day
-    const n = jd - 2451545.0;                               // days since J2000.0
-    const L = (280.460 + 0.9856474 * n) % 360;              // mean longitude of Sun
-    const g = ((357.528 + 0.9856003 * n) % 360) * Math.PI / 180; // mean anomaly
-    const lambda = (L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g)) * Math.PI / 180; // ecliptic lon
-    const epsilon = (23.439 - 0.0000004 * n) * Math.PI / 180;  // obliquity
-    const dec = Math.asin(Math.sin(epsilon) * Math.sin(lambda)) * 180 / Math.PI;
-    // Equation of time (in minutes)
-    const y = Math.tan(epsilon / 2) ** 2;
-    const Lrad = L * Math.PI / 180;
-    const eot = 4 * (180 / Math.PI) * (
-      y * Math.sin(2 * Lrad) - 2 * 0.0167 * Math.sin(g) +
-      4 * 0.0167 * y * Math.sin(g) * Math.cos(2 * Lrad) -
-      0.5 * y * y * Math.sin(4 * Lrad) - 1.25 * 0.0167 * 0.0167 * Math.sin(2 * g)
-    );
-    const utHours = (date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600);
-    const lon = -((utHours - 12) * 15 + eot / 4);
-    // normalize lon to [-180, 180]
-    let nlon = ((lon + 180) % 360 + 360) % 360 - 180;
-    return [nlon, dec];
-  }
-
-  // Sub-lunar point — much rougher approximation but enough to show a soft
-  // moonlight patch. Uses the Moon's mean longitude/latitude and current GMST
-  // to convert to (sub-lunar lon, lat).
-  function subLunarPoint(date) {
-    const jd = date.getTime() / 86400000 + 2440587.5;
-    const T = (jd - 2451545.0) / 36525;
-    // Mean ecliptic longitude of Moon (degrees)
-    const Lp = (218.316 + 481267.881 * T) % 360;
-    // Mean anomaly of Moon
-    const M = ((134.963 + 477198.867 * T) % 360) * Math.PI / 180;
-    // Approx ecliptic longitude/latitude
-    const lambda = (Lp + 6.289 * Math.sin(M)) * Math.PI / 180;
-    const beta   = (5.128 * Math.sin(((93.272 + 483202.018 * T) % 360) * Math.PI / 180)) * Math.PI / 180;
-    const eps    = 23.439 * Math.PI / 180;
-    // Equatorial coords
-    const ra = Math.atan2(Math.sin(lambda) * Math.cos(eps) - Math.tan(beta) * Math.sin(eps), Math.cos(lambda));
-    const dec = Math.asin(Math.sin(beta) * Math.cos(eps) + Math.cos(beta) * Math.sin(eps) * Math.sin(lambda)) * 180 / Math.PI;
-    // GMST in hours
-    const utHours = (date.getUTCHours() + date.getUTCMinutes() / 60 + date.getUTCSeconds() / 3600);
-    const gmst = (6.697375 + 0.0657098242 * (jd - 2451545.0) + utHours) % 24;
-    const subLunarLon = (((ra * 180 / Math.PI) - gmst * 15 + 540) % 360) - 180;
-    return [subLunarLon, dec];
-  }
-
-  function drawShadows(now) {
-    const layer = svg.select('.shadow-layer');
-    if (layer.empty()) return;
-    layer.selectAll('*').remove();
-    if (!state.shadows) return;
-
-    const date = new Date();
-    const [sunLon, sunLat] = subSolarPoint(date);
-    const [moonLon, moonLat] = subLunarPoint(date);
-
-    // Night = antipode of sub-solar point, projected as a 90° great-circle cap
-    const nightCenterLon = sunLon + 180;
-    const nightCircle = d3.geoCircle().center([nightCenterLon, -sunLat]).radius(90)();
-    layer.append('path').datum(nightCircle).attr('d', path)
-      .attr('fill', 'rgba(0,4,18,0.55)')
-      .attr('pointer-events', 'none');
-
-    // Slightly larger soft-edged twilight cap for a glow on the terminator
-    const twilightCircle = d3.geoCircle().center([nightCenterLon, -sunLat]).radius(92)();
-    layer.append('path').datum(twilightCircle).attr('d', path)
-      .attr('fill', 'rgba(0,4,18,0.18)')
-      .attr('pointer-events', 'none');
-
-    // Sun glow disk (only when sub-solar point is on the visible hemisphere)
-    if (isVisible(sunLon, sunLat)) {
-      const c = projection([sunLon, sunLat]);
-      if (c) {
-        const r = projection.scale() * 0.45;
-        layer.append('circle')
-          .attr('cx', c[0]).attr('cy', c[1]).attr('r', r)
-          .attr('fill', 'url(#sunGlow)')
-          .attr('pointer-events', 'none');
-        // Tiny "sun pin" — a bright dot showing the sub-solar point
-        layer.append('circle')
-          .attr('cx', c[0]).attr('cy', c[1]).attr('r', 3)
-          .attr('fill', '#ffe89a')
-          .attr('stroke', '#fff9da').attr('stroke-width', 0.8)
-          .attr('opacity', 0.85)
-          .attr('pointer-events', 'none');
-      }
-    }
-
-    // Moon glow — only render if moon is on the visible hemisphere
-    if (isVisible(moonLon, moonLat)) {
-      const c = projection([moonLon, moonLat]);
-      if (c) {
-        const r = projection.scale() * 0.30;
-        layer.append('circle')
-          .attr('cx', c[0]).attr('cy', c[1]).attr('r', r)
-          .attr('fill', 'url(#moonGlow)')
-          .attr('pointer-events', 'none');
-        layer.append('circle')
-          .attr('cx', c[0]).attr('cy', c[1]).attr('r', 2.5)
-          .attr('fill', '#e6ecff')
-          .attr('stroke', '#fff').attr('stroke-width', 0.6)
-          .attr('opacity', 0.8)
-          .attr('pointer-events', 'none');
-      }
-    }
-  }
-
-  // ====== ANIMATION ======
-  let lastT = performance.now();
-  let flyTarget = null;
-  function flyTo(lon, lat, instant=false) {
-    flyTarget = { lon, lat, started: performance.now(), duration: instant ? 0 : 1200, from: projection.rotate().slice() };
-  }
-
-  function tick(elapsed) {
-    const now = performance.now();
-    const dt = (now - lastT) / 1000;
-    lastT = now;
-
-    if (flyTarget) {
-      const t = flyTarget.duration === 0 ? 1 : Math.min(1, (now - flyTarget.started) / flyTarget.duration);
-      const e = easeInOut(t);
-      const from = flyTarget.from;
-      const targetLambda = -flyTarget.lon;
-      const targetPhi = -flyTarget.lat;
-      const lam = from[0] + shortestArc(from[0], targetLambda) * e;
-      const phi = from[1] + (targetPhi - from[1]) * e;
-      projection.rotate([lam, phi, 0]);
-      state.rotation = projection.rotate();
-      if (t >= 1) flyTarget = null;
-    } else if (state.autoRotate) {
-      const r = projection.rotate();
-      projection.rotate([r[0] + dt * 6, r[1], r[2]]);
-      state.rotation = projection.rotate();
-    }
-    redrawStatic();
-    drawShadows(now);
-    drawEvents(now);
+  function flyTo(lon, lat, instant = false) { newsEarth?.flyTo(lon, lat, instant); }
+  function isVisible(lon, lat) { return !!newsEarth?.project(lon, lat)?.visible; }
+  function tick(now) {
+    state.events = state.events.filter(event => articleLocationFresh(event));
+    setStat('stat-events', state.events.length);
+    newsEarth?.setEvents(state.events);
+    newsEarth?.frame(now, state);
     updateAllPopups();
-  }
-
-  function easeInOut(t) { return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2, 2)/2; }
-  function shortestArc(a, b) {
-    let d = ((b - a) % 360 + 540) % 360 - 180;
-    return d;
-  }
-
-  function drawEvents(now) {
-    const layer = svg.select('.event-layer');
-    // prune
-    state.events = state.events.filter((e) => (now - e.added) < MAX_EVENT_AGE_MS);
-    const data = state.events;
-    const sel = layer.selectAll('g.event').data(data, (d) => d.id);
-    const enter = sel.enter().append('g').attr('class', 'event');
-    enter.append('circle').attr('class', 'halo').attr('r', 10);
-    enter.append('circle').attr('class', 'ring').attr('r', 0).attr('fill', 'none').attr('stroke', '#ff5e7a').attr('stroke-width', 1.5);
-    enter.append('circle').attr('class', 'dot').attr('r', 4).attr('fill', '#ffd166').attr('stroke', '#fff').attr('stroke-width', 0.8);
-    sel.exit().remove();
-
-    layer.selectAll('g.event').each(function(d) {
-      const g = d3.select(this);
-      // visibility: only show if on visible hemisphere
-      const c = projection([d.lon, d.lat]);
-      const visible = isVisible(d.lon, d.lat);
-      if (!c || !visible) { g.style('display', 'none'); return; }
-      g.style('display', null).attr('transform', `translate(${c[0]},${c[1]})`);
-      const age = (now - d.added) / 1000; // seconds
-      // pulsing ring (resets every 3s)
-      const phase = (age % 3) / 3;
-      const r = 4 + phase * 22;
-      const opacity = 1 - phase;
-      g.select('.ring').attr('r', r).attr('stroke-opacity', opacity * 0.9);
-      // fade dot as it ages over hours
-      const ageHours = age / 3600;
-      g.select('.dot').attr('fill-opacity', Math.max(0.3, 1 - ageHours / 6));
-    });
-  }
-
-  function isVisible(lon, lat) {
-    const r = projection.rotate();
-    const lambda = -r[0] * Math.PI / 180;
-    const phi = -r[1] * Math.PI / 180;
-    const cx = Math.cos(phi) * Math.cos(lambda);
-    const cy = Math.cos(phi) * Math.sin(lambda);
-    const cz = Math.sin(phi);
-    const a = lon * Math.PI / 180, b = lat * Math.PI / 180;
-    const x = Math.cos(b) * Math.cos(a), y = Math.cos(b) * Math.sin(a), z = Math.sin(b);
-    return (x*cx + y*cy + z*cz) > 0.05;
+    requestAnimationFrame(tick);
   }
 
   // ====== EXTRA FEEDS FROM FeedsDB.java ======
@@ -2345,7 +1938,7 @@ window.SelfUpdate = SelfUpdate;
   // Restore saved filter or default to English News+Politics+Tech
   function defaultFilter() {
     return {
-      enabled: true,
+      enabled: false, // Historical catalog; opt in after inspecting source URLs.
       cats: { n: true, p: true, b: false, s: false, t: true },
       langs: { en: true, de: false, fr: false, es: false, it: false, pt: false, ru: false },
     };
@@ -2378,10 +1971,11 @@ window.SelfUpdate = SelfUpdate;
         extras.push({ title: ef.t, url: ef.u, cat: ef.c, lang: ef.l });
       }
     }
-    state.feeds = state.opmlFeeds.concat(extras);
+    state.feeds = state.opmlFeeds.concat(extras).map(feed => ({ ...feed, url: validateFeedUrl(reviewedFeedUrl(feed.url)) })).filter(feed => feed.url);
+    state.feeds = [...new Map(state.feeds.map(feed => [feed.url, feed])).values()].slice(0, NEWS_FEED_LIMIT);
     state.feedCursor = 0;
     setStat('stat-feeds', state.feeds.length);
-    log(`Active feeds: ${state.opmlFeeds.length} from OPML + ${extras.length} from FeedsDB = ${state.feeds.length} total`, 'ok');
+    log(`Active feeds: ${state.opmlFeeds.length} from OPML + ${extras.length} from FeedsDB → ${state.feeds.length} selected (20-feed Free cap)`, 'ok');
     renderFilterUI();
   }
 
@@ -2430,93 +2024,74 @@ window.SelfUpdate = SelfUpdate;
     });
   }
 
-  // ====== BOOT ======
+  // ====== CONNECTION / BOOT ======
+  let pollTimer = null;
+  function setNewsStatus(message, stateName) {
+    $('#news-network-status').textContent = message;
+    $('#news-network-status').dataset.state = stateName;
+    $('#news-article-status').textContent = stateName;
+    $('#news-ticker-status').textContent = stateName === 'snapshot' ? 'RSS' : stateName.toUpperCase();
+  }
+  async function connectNews() {
+    if (newsGate.allowed) return;
+    const epoch = newsGate.enable();
+    $('#btn-network').textContent = 'Disconnect news'; $('#btn-network').setAttribute('aria-pressed', 'true');
+    setNewsStatus('Requesting the pinned OPML directory and selected RSS sources via rss2json. Locations are approximate text matches, not observations.', 'requesting');
+    try { state.feeds = await loadOPML(); }
+    catch (error) {
+      if (!newsGate.active(epoch)) return;
+      log('OPML unavailable; trying the documented HTTPS fallback source list: ' + error.message, 'warn');
+      state.feeds = FALLBACK_FEEDS;
+    }
+    if (!newsGate.active(epoch)) return;
+    state.opmlFeeds = null; applyFeedFilter();
+    await pollTick();
+    if (!newsGate.active(epoch)) return;
+    if ($('#news-network-status').dataset.state === 'requesting') setNewsStatus('No new RSS request due yet (six-hour service cadence or Retry-After hold). Retained articles are cached snapshots, not a fresh connection.', 'cached');
+    pollTimer = setInterval(() => { void pollTick(); }, 15_000);
+    void SelfUpdate.boot().catch(error => log('Update/cache status unavailable: ' + error.message, 'warn'));
+  }
+  function disconnectNews() {
+    newsGate.disable();
+    clearInterval(pollTimer); pollTimer = null; SelfUpdate.stop();
+    setNewsStatus('Disconnected. Requests aborted. Retained articles are cached/offline snapshots with their original publication times, not live data.', 'disconnected');
+    $('#btn-network').textContent = 'Connect news'; $('#btn-network').setAttribute('aria-pressed', 'false');
+    setStat('stat-polling', '—');
+  }
   async function boot() {
-    log(`Booting News Globe v${NG_BUILD_VERSION} (${navigator.onLine ? 'online' : 'OFFLINE'})…`);
-    await initGlobe();
-    bindStageHitTesting();
-
-    // Restore cached articles immediately so the globe isn't empty while we
-    // wait for the first poll (or if we're entirely offline).
+    log(`News Globe v${NG_BUILD_VERSION} · disconnected by default · no device location.`);
+    await initGlobe(); bindStageHitTesting();
+    $('#upd-status-text').textContent = `v${NG_BUILD_VERSION} · local`;
     try {
       const cached = SelfUpdate.getCachedArticles();
-      if (cached && cached.items && cached.items.length) {
-        const ageMin = cached.at ? Math.round((Date.now() - cached.at) / 60000) : '?';
-        log(`Restoring ${cached.items.length} cached articles (${ageMin} min old)…`, 'ok');
-        cached.items.forEach((c) => {
-          // Re-seed seenIds so duplicates from the next poll don't double up
-          if (c.id) state.seenIds.add(c.id);
-          addEvent({ ...c, added: 0 });
+      if (Array.isArray(cached?.items)) {
+        log(`Restoring offline cache from ${cached.at ? new Date(cached.at).toLocaleString() : 'unknown fetch time'}; not live.`, 'warn');
+        cached.items.slice(0, 100).forEach(item => {
+          if (!item || typeof item.id !== 'string' || typeof item.title !== 'string') return;
+          state.seenIds.add(item.id);
+          const located = [item.lat, item.lon].every(Number.isFinite);
+          const restored = { ...item, link: validateFeedUrl(item.link), thumbnail: null, source_geo: located ? 'cached / approximate text match' : 'cached / unlocated' };
+          if (located) addEvent(restored);
+          else addArticleCard({ ...restored, place: 'Location not inferred' });
         });
-        setStat('stat-articles', state.seenIds.size);
       }
-    } catch (e) { log('Could not restore cached articles: ' + e.message, 'warn'); }
-
-    try {
-      state.feeds = await loadOPML();
-      setStat('stat-feeds', state.feeds.length);
-    } catch (e) {
-      log('OPML fetch failed and no cached copy: ' + e.message, 'err');
-      // tiny fallback
-      state.feeds = [
-        { title: 'BBC World', url: 'http://feeds.bbci.co.uk/news/world/rss.xml' },
-        { title: 'Reuters World', url: 'https://feeds.reuters.com/Reuters/worldNews' },
-        { title: 'Al Jazeera', url: 'https://www.aljazeera.com/xml/rss/all.xml' },
-        { title: 'Guardian World', url: 'https://www.theguardian.com/world/rss' },
-      ];
-      setStat('stat-feeds', state.feeds.length);
-    }
-    // Merge in extra feeds extracted from javalc6/rssreader (filterable by user)
-    applyFeedFilter();
-
-    // Wire UI
-    $('#btn-pause').addEventListener('click', () => {
-      state.paused = !state.paused;
-      $('#btn-pause').textContent = state.paused ? '▶ Resume' : '⏸ Pause';
-    });
-    $('#btn-rotate').addEventListener('click', () => {
-      state.autoRotate = !state.autoRotate;
-      $('#btn-rotate').textContent = state.autoRotate ? '🌐 Auto-rotate: ON' : '🌐 Auto-rotate: OFF';
-    });
+    } catch (error) { log('Cache restore failed: ' + error.message, 'warn'); }
+    state.feeds = []; applyFeedFilter();
+    $('#btn-network').addEventListener('click', () => { if (newsGate.allowed) disconnectNews(); else void connectNews().catch(error => { log('News connection failed: ' + error.message, 'err'); disconnectNews(); }); });
+    $('#btn-pause').addEventListener('click', () => { state.paused = !state.paused; $('#btn-pause').textContent = state.paused ? '▶ Resume' : '⏸ Pause'; });
+    $('#btn-rotate').textContent = state.autoRotate ? '🌐 Auto-rotate: ON' : '🌐 Auto-rotate: OFF';
+    $('#btn-rotate').addEventListener('click', () => { state.autoRotate = !state.autoRotate; $('#btn-rotate').textContent = state.autoRotate ? '🌐 Auto-rotate: ON' : '🌐 Auto-rotate: OFF'; });
     $('#btn-clear').addEventListener('click', () => {
-      state.events = []; $('#articles').innerHTML = '';
-      setStat('stat-events', 0);
+      state.events = []; state.articles = []; state.seenIds.clear(); $('#articles').replaceChildren(); $('#ticker-track').replaceChildren();
+      for (const popup of state.activePopups) removePopup(popup); state.activePopups = [];
+      SelfUpdate.cacheArticles([]); setStat('stat-events', 0); setStat('stat-articles', 0); hidePickList();
     });
-    $('#btn-shadows').addEventListener('click', () => {
-      state.shadows = !state.shadows;
-      $('#btn-shadows').textContent = state.shadows ? '☀️🌙 Shadows: ON' : '☀️🌙 Shadows: OFF';
-    });
-
-    // Pipeline self-test (online only)
-    if (navigator.onLine) {
-      log('Running pipeline self-test…');
-      const testFeed = { title: 'BBC World (self-test)', url: 'http://feeds.bbci.co.uk/news/world/rss.xml' };
-      const testItems = await fetchFeed(testFeed);
-      if (testItems.length === 0) {
-        log('⚠ Self-test got 0 articles. The free RSS-to-JSON service may be rate-limiting you. Articles will still appear if other feeds succeed.', 'warn');
-      } else {
-        log(`✓ Self-test OK — fetched ${testItems.length} live BBC articles. Pipeline is healthy.`, 'ok');
-        testItems.forEach(processArticle);
-      }
-    } else {
-      log('⚡ Offline — skipping live self-test. Showing cached articles only.', 'warn');
-    }
-
-    // Start polling (only useful online, but harmless to schedule offline)
-    pollTick();
-    setInterval(() => {
-      pollTick();
-      if ((state.feedStats.ok + state.feedStats.fail) > 0 && (state.feedStats.ok + state.feedStats.fail) % 12 === 0) {
-        log(`Feed health: ${state.feedStats.ok} OK / ${state.feedStats.fail} failed · ${state.feedStats.articles} articles seen`, 'info');
-      }
-    }, 15_000);
-
-    // Kick off the self-update machinery
-    try { SelfUpdate.boot(); }
-    catch (e) { log('SelfUpdate boot error: ' + e.message, 'err'); }
+    $('#btn-shadows').addEventListener('click', () => { state.shadows = !state.shadows; $('#btn-shadows').textContent = state.shadows ? '☀ Day/night: ON' : '☀ Day/night: OFF'; });
+    setNewsStatus('Disconnected. GodEye Earth is local. Connect news to request OPML and selected feeds through rss2json; no automatic geocoding or image downloads.', 'disconnected');
+    window.addEventListener('pagehide', disconnectNews, { once: true });
   }
+  void boot().catch(error => { log('News startup failed: ' + error.message, 'err'); setNewsStatus('Startup unavailable. Check that the complete local asset bundle was deployed.', 'unavailable'); });
 
-  boot();
 })();
 
   </script>

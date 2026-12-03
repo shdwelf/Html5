@@ -63,6 +63,7 @@ on:
       - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
       - 'tests/backlog-apps*.mjs'
       - 'scripts/test-html5-android-webview.sh'
+      - 'scripts/test-html5-android-smoke.sh'
       - 'scripts/report-html5-android-runner.py'
       - 'scripts/run-html5-android-ci.sh'
       - 'tests/html5-android-runner.test.mjs'
@@ -144,6 +145,7 @@ on:
       - 'bip39-haiku-workbench-gen2-2026-08-23T11-46-10-756Z*.html'
       - 'tests/backlog-apps*.mjs'
       - 'scripts/test-html5-android-webview.sh'
+      - 'scripts/test-html5-android-smoke.sh'
       - 'scripts/report-html5-android-runner.py'
       - 'scripts/run-html5-android-ci.sh'
       - 'tests/html5-android-runner.test.mjs'
@@ -640,7 +642,7 @@ jobs:
           # This action runs each nonempty script line in a separate shell; keep these scripts on one line.
           pre-emulator-launch-script: >-
             { set -e; sed -i '/^hw[.]lcd[.]density=/d' "$ANDROID_AVD_HOME/test.avd/config.ini"; printf '\nhw.lcd.density=280\n' >> "$ANDROID_AVD_HOME/test.avd/config.ini"; mkdir -p "$XDG_RUNTIME_DIR"; chmod 700 "$XDG_RUNTIME_DIR"; pulseaudio -n --daemonize=yes --exit-idle-time=-1 --log-target="file:$RUNNER_TEMP/pulseaudio.log" --load="module-native-protocol-unix socket=${PULSE_SERVER#unix:} auth-anonymous=1" --load="module-null-sink sink_name=ci_mic_bus"; pactl set-default-source ci_mic_bus.monitor; echo "PWD=$PWD"; echo "ANDROID_AVD_HOME=$ANDROID_AVD_HOME"; ls -l /dev/kvm || true; grep -E '^(hw[.]audioInput|hw[.]audioOutput)=' "$ANDROID_AVD_HOME/test.avd/config.ini" || true; pactl info; pactl list short sources; "$ANDROID_HOME/emulator/emulator" -version || true; } > app/build/emulator-prelaunch.log 2>&1
-          script: bash ../../scripts/test-html5-network-icons.sh && bash ../../scripts/test-html5-volume-coinstall.sh && bash ../../scripts/test-html5-android-webview.sh
+          script: bash ../../scripts/test-html5-android-smoke.sh
 
       - name: Surface per-phase Android WebView results
         if: ${{ always() && steps.android-smoke-tests.outcome != 'skipped' }}
@@ -677,6 +679,7 @@ jobs:
           summary = json.dumps(result, separators=(",", ":")).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
           print("::notice title=Android-WebView-results::" + summary)
           PY
+          python3 scripts/report-html5-android-runner.py --require-gates apps/html5-offline-launcher/app/build/android-webview-orchestration.log
           python3 scripts/report-html5-android-runner.py --require-complete apps/html5-offline-launcher/app/build/android-webview-summary.json
 
       - name: Surface Android instrumentation failure details

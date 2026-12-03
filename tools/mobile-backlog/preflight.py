@@ -4,7 +4,8 @@
 No USB access by default. --read-only-adb opts into fixed getprop queries on an
 already booted, authorized Android device; no device listing, identifiers, root,
 reboot, BROM, DA, partition access, logcat or complete property dump is requested.
-The report cannot approve a source build, unlock or flash.
+User-requested approval labels are reported separately; they do not approve
+technical readiness or execute a source build, unlock or flash.
 """
 import argparse
 from datetime import date
@@ -18,6 +19,7 @@ import subprocess
 import sys
 
 PINS = Path(__file__).with_name('a03s-sources.json')
+APPROVALS = Path(__file__).with_name('user-approvals.json')
 PATTERNS = {
     'ro.product.model': r'SM-[A-Z0-9]{5,10}(?:/DS)?',
     'ro.product.device': r'[a-z][a-z0-9_-]{1,47}',
@@ -56,6 +58,18 @@ def no_duplicates(pairs):
         if key in output: raise ValueError('Duplicate input keys are not accepted')
         output[key] = value
     return output
+
+
+def recorded_user_approvals(model):
+    record = json.loads(APPROVALS.read_text(), object_pairs_hook=no_duplicates)
+    values = record.get('approvals') if isinstance(record, dict) else None
+    if (not isinstance(record, dict) or record.get('schema') != 'a03s-user-approvals/1'
+            or record.get('requestedModel') != model or record.get('scope') != 'approval-status-only'
+            or record.get('executionRequested') is not False
+            or not isinstance(values, dict) or set(values) != {'build', 'unlock', 'flash'}
+            or any(type(value) is not bool for value in values.values())):
+        raise ValueError('Invalid user-approval status record; no technical approval inferred')
+    return values.copy()
 
 
 def read_facts(path):
@@ -107,6 +121,11 @@ def assess(properties, resources=None, origin='not-collected'):
     audit = json.loads(PINS.with_name('octoplus-971.json').read_text())
     if audit['schema'] != 'octoplus-a03s-source-audit/1' or audit['requestedModel'] != pin['requestedModel']:
         raise ValueError('Unsupported reviewed commercial-tool evidence')
+    readiness = json.loads(PINS.with_name('readiness-sources.json').read_text(), object_pairs_hook=no_duplicates)
+    if (not isinstance(readiness, dict) or readiness.get('schema') != 'a03s-readiness-source-leads/1'
+            or readiness.get('requestedModel') != pin['requestedModel']):
+        raise ValueError('Unsupported supplemental source-selection review')
+    approvals = recorded_user_approvals(pin['requestedModel'])
     baseline = pin['aospResourceBaseline']; model = props.get('ro.product.model'); codename = props.get('ro.product.device')
     blockers = []
     if model is None: blockers.append('Exact on-device model not collected')
@@ -134,6 +153,9 @@ def assess(properties, resources=None, origin='not-collected'):
                      'Backup restore, matching stock recovery and rollback constraints not verified'])
     return {'schema': 'a03s-research-preflight/1', 'status': 'blocked-research-only', 'factsOrigin': origin,
             'requestedModel': pin['requestedModel'], 'candidateCodename': pin['candidateCodename'],
+            'userApprovals': approvals, 'userApprovalScope': 'approval-status-only',
+            'executionRequested': False,
+            'technicalApprovalMeaning': 'sourceBuildApproved, unlockApproved and flashApproved are technical gates, not user consent; user approvals do not satisfy them.',
             'candidateCodenameMeaning': 'Community source lead only; not a compatible image selector.',
             'observedSelectedProperties': props, 'exactModelMatches': model == pin['requestedModel'],
             'commercialToolSourceAudit': {'url': audit['linkedAnnouncement']['url'],
@@ -141,12 +163,21 @@ def assess(properties, resources=None, origin='not-collected'):
                                          'separateHistoricalU1NetworkClaim': audit['separateHistoricalU1Announcement']['explicitModel'] == pin['requestedModel'],
                                          'bootloaderUnlockVerified': audit['bootloaderUnlockVerified'],
                                          'officialImplementationSourceVerified': audit['githubAudit']['officialOctoplusImplementationSourceVerified']},
+            'sourceReadiness': {
+                'officialKernelListingFound': readiness['officialKernelSource']['listingObserved'] is True,
+                'officialKernelListingMeaning': 'First-party listing only; archive bytes, license/build instructions and the complete variant chain are not verified.',
+                'referenceBuild': readiness['officialKernelSource']['matchingReferenceBuild'],
+                'kernelArchiveVerified': False, 'completeVariantSourceChainVerified': False,
+                'stockFirmwareArchiveMetadataFound': readiness['stockFirmwareArchiveLead']['metadataOnly'] is True,
+                'stockFirmwareMeaning': 'Contributed archive metadata only; not a downloaded/signed/inspected or tested restore package.',
+                'stockRestorationVerified': False,
+            },
             'resourceBudget': budget, 'blockers': blockers, 'sourceBuildApproved': False,
             'unlockApproved': False, 'flashApproved': False, 'deviceModified': False, 'romBuilt': False,
             'carrierVoLTEVerified': False, 'dailyDriverAcceptanceVerified': False,
             'stockSecuritySupportAssumed': False, 'deviceIdentifiersRequested': False,
             'recommendation': pin['decision'],
-            'scope': 'Selected read-only facts and host resources only. Passing CI means the preflight controls ran, not a ROM build, unlock, recovered phone or daily-driver approval.'}
+            'scope': 'User approval labels, selected read-only facts and host resources only. Passing CI means the preflight controls ran, not technical build/unlock/flash approval, a ROM build, recovered phone or daily-driver acceptance.'}
 
 
 def write_report(path, result):

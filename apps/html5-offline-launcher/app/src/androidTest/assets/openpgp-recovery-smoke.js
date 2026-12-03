@@ -5,7 +5,24 @@
   const records = [], observations = new WeakMap(), live = new Set();
   const fixtures = new Map();
   const secret = "Synthetic Android Café Unlock!";
-  let selected, ready = false, failed = false;
+  let selected, ready = false, failed = false, disposed = false;
+  const activationIds = new Set(["clear-all", "recovery-tab", "recovery-clear", "recovery-preview",
+    "recovery-owner-ack", "recovery-start", "recovery-stop", "recovery-reveal-match"]);
+  const activations = new Map(), activationTimers = new Set();
+  function observeActivation(event) {
+    const control = event.target instanceof Element ? event.target.closest("button,input") : null;
+    if (!event.isTrusted || !activationIds.has(control?.id)) return;
+    const id = control.id;
+    // sendPointerSync only acknowledges Android's input dispatch. Wait until
+    // the REAL click's handlers/default action have run before Java loads the
+    // next synthetic input; otherwise a late Clear can erase that fresh input.
+    const timer = setTimeout(() => {
+      activationTimers.delete(timer);
+      if (!disposed) activations.set(id, (activations.get(id) || 0) + 1);
+    }, 0);
+    activationTimers.add(timer);
+  }
+  window.addEventListener("click", observeActivation);
   const node = (id) => document.getElementById(id);
   const field = (id, value) => {
     node(id).value = value;
@@ -69,6 +86,17 @@
 
   window.__androidRecoverySmoke = Object.freeze({
     create,
+    activationCount(id) { return activations.get(id) || 0; },
+    diagnostics() {
+      // Fixed names, counters, flags and a status enum only. Never include
+      // armor, candidates, fingerprints, page text, worker errors or results.
+      return { ready, failed, activations: Object.fromEntries(activations), workerCount: records.length,
+        live: live.size, previewDisabled: node("recovery-preview").disabled,
+        startDisabled: node("recovery-start").disabled,
+        privateInputEmpty: node("recovery-private-key").value === "",
+        wordlistEmpty: node("recovery-wordlist").value === "",
+        statusKind: ["info", "error", "success"].includes(node("recovery-status").dataset.kind) ? node("recovery-status").dataset.kind : "unset" };
+    },
     load(name, mode = "exact") {
       selected = fixtures.get(name);
       if (!selected) throw new Error("Synthetic fixture unavailable");
@@ -104,6 +132,10 @@
       };
     },
     dispose() {
+      disposed = true;
+      window.removeEventListener("click", observeActivation);
+      for (const timer of activationTimers) clearTimeout(timer);
+      activationTimers.clear(); activations.clear();
       for (const worker of [...live]) worker.terminate();
       fixtures.clear(); selected = null;
       window.Worker = NativeWorker;

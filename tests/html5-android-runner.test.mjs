@@ -285,3 +285,98 @@ test("Android completion gate refuses malformed, missing, duplicate or unknown p
     assert.doesNotMatch(result.stdout, /::notice/);
   }
 });
+
+test("smoke orchestration runs every independent gate exactly once, preserves failures and never substitutes missing native acceptance", () => {
+  for (const codes of [[0, 0, 0], [23, 0, 0], [0, 124, 0], [0, 0, 19], [17, 9, 1]]) {
+    const dir = mkdtempSync(join(tmpdir(), "synthetic-android-gates-"));
+    const cwd = join(dir, "apps/html5-offline-launcher");
+    const executable = (path, text) => { mkdirSync(join(path, ".."), { recursive: true }); writeFileSync(path, text); chmodSync(path, 0o755); };
+    try {
+      mkdirSync(cwd, { recursive: true });
+      executable(join(dir, "bin/adb"), "#!/usr/bin/env bash\nexit 0\n");
+      for (const [index, label, script] of [[0, "network-icons", "test-html5-network-icons.sh"], [1, "volume-coinstall", "test-html5-volume-coinstall.sh"], [2, "webview", "test-html5-android-webview.sh"]]) {
+        executable(join(dir, "scripts", script), `#!/usr/bin/env bash\nset -eu\ntest -f app/build/android-webview-setup-logcat.log\nprintf '${label}\\n' >> app/build/synthetic-invocations\nexit ${codes[index]}\n`);
+      }
+      const result = spawnSync("bash", [new URL("../scripts/test-html5-android-smoke.sh", import.meta.url).pathname], { cwd, env: { ...process.env, PATH: join(dir, "bin") + ":" + process.env.PATH }, encoding: "utf8", timeout: 10000 });
+      assert.equal(result.status, codes.some(Boolean) ? 1 : 0, result.stderr);
+      assert.equal(readFileSync(join(cwd, "app/build/synthetic-invocations"), "utf8"), "network-icons\nvolume-coinstall\nwebview\n");
+      const log = readFileSync(join(cwd, "app/build/android-webview-orchestration.log"), "utf8");
+      for (const [index, label] of ["network-icons", "volume-coinstall", "webview"].entries()) assert.ok(log.includes(`=== smoke ${label} exit=${codes[index]} ===`));
+      const gate = spawnSync("python3", [reporter.pathname, "--require-gates", join(cwd, "app/build/android-webview-orchestration.log")], { encoding: "utf8", timeout: 10000 });
+      assert.equal(gate.status, codes.some(Boolean) ? 1 : 0, gate.stderr);
+      if (codes.some(Boolean)) assert.doesNotMatch(gate.stdout, /Android-smoke-gates/);
+      else {
+        const receipt = JSON.parse(gate.stdout.split("::notice title=Android-smoke-gates::")[1]);
+        assert.deepEqual(receipt, { schema: 1, gates: ["network-icons", "volume-coinstall", "webview"].map(name => ({ gate: name, exit: 0 })) });
+      }
+      assert.equal(validate(undefined).status, 1, "even three zero shell exits cannot replace the separate 21-result native completion gate");
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+});
+
+test("strict smoke gate validation refuses partial, duplicate, unknown, reordered, malformed, symlinked and oversized receipts", () => {
+  const valid = ["network-icons", "volume-coinstall", "webview"].map((label) => `=== smoke ${label} exit=0 ===`).join("\n") + "\n";
+  const dir = mkdtempSync(join(tmpdir(), "synthetic-android-gate-negative-"));
+  const path = join(dir, "orchestration.log");
+  const check = () => spawnSync("python3", [reporter.pathname, "--require-gates", path], { encoding: "utf8", timeout: 10000 });
+  try {
+    assert.equal(check().status, 1);
+    for (const text of ["", valid.replace("=== smoke network-icons exit=0 ===\n", ""),
+      valid + "=== smoke webview exit=0 ===\n", valid.replace("volume-coinstall", "network-icons"),
+      valid.replace("volume-coinstall", "unknown"), valid.split("\n").reverse().join("\n"),
+      valid.replace("exit=0", "exit=124"), valid.replace("exit=0", "exit=-1"), valid.replace("exit=0", "exit=00"),
+      valid.replace("exit=0", "exit=untrusted\n::notice title=fake::no"), "x".repeat(65537) + valid]) {
+      writeFileSync(path, text); const result = check();
+      assert.equal(result.status, 1, text.slice(0, 120)); assert.match(result.stdout, /Android-smoke-incomplete/); assert.doesNotMatch(result.stdout, /::notice/);
+    }
+    writeFileSync(path, valid); assert.equal(check().status, 0);
+    const source = join(dir, "source.log"); writeFileSync(source, valid); rmSync(path); symlinkSync(source, path); assert.equal(check().status, 1);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("early co-install evidence stays visible even when all later WebView gates execute successfully", () => {
+  const output = report({
+    "android-webview-orchestration.log": "=== smoke network-icons exit=0 ===\n=== smoke volume-coinstall exit=17 ===\n=== smoke webview exit=0 ===\n",
+    "android-webview-volume-coinstall.log": "Co-install: installing public APK on the CI emulator\nadb: failed to install synthetic APK: INSTALL_FAILED_SYNTHETIC\n" + "at synthetic.Gradle.task()\n".repeat(1000),
+    "android-webview-setup-logcat.log": "Test run failed: synthetic early device failure\n",
+    "android-webview-logcat.log": "Html5GestureSmoke: later passing game phase\n".repeat(3000),
+  });
+  assert.match(output.split("\n")[0], /Android-runner-gate.*volume-coinstall: smoke gate exit=17/);
+  assert.match(output, /INSTALL_FAILED_SYNTHETIC/); assert.match(output, /Android-runner-setup/);
+  assert.match(output, /not native test acceptance/);
+  assert.ok(output.length < 10000);
+});
+
+function additionalGate(kind, { code = 0, xml, installCode = 0 } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), "synthetic-additional-android-gate-"));
+  const cwd = join(dir, "apps/html5-offline-launcher");
+  const flavor = kind === "network-icons" ? "network" : "volume2";
+  const receipt = kind === "network-icons" ? "network-icons" : "volume2-catalog";
+  const executable = (path, text) => { mkdirSync(join(path, ".."), { recursive: true }); writeFileSync(path, text); chmodSync(path, 0o755); };
+  try {
+    mkdirSync(join(cwd, "app/build/instrumentation-reports", receipt), { recursive: true });
+    writeFileSync(join(cwd, "app/build/instrumentation-reports", receipt, "stale.xml"), "<testsuite/>");
+    for (const profile of ["public", "volume2"]) {
+      const path = join(cwd, `app/build/outputs/apk/${profile}/debug/app-${profile}-debug.apk`);
+      mkdirSync(join(path, ".."), { recursive: true }); writeFileSync(path, "synthetic non-APK placeholder; never installed");
+    }
+    executable(join(dir, "bin/adb"), `#!/usr/bin/env bash\nif [[ "$1" == install ]]; then exit ${installCode}; fi\nprintf 'package:/synthetic/base.apk\\n'\n`);
+    executable(join(cwd, "gradlew"), `#!/usr/bin/env bash\nset -eu\noutput=app/build/outputs/androidTest-results/connected/debug/flavors/${flavor}\nmkdir -p "$output"\nprintf '%s' "$SYNTHETIC_XML" > "$output/result.xml"\nprintf 'Synthetic Gradle exit=${code}\\n'\nexit ${code}\n`);
+    const script = new URL(`../scripts/test-html5-${kind === "network-icons" ? "network-icons" : "volume-coinstall"}.sh`, import.meta.url);
+    const result = spawnSync("bash", [script.pathname], { cwd, env: { ...process.env, PATH: join(dir, "bin") + ":" + process.env.PATH, SYNTHETIC_XML: xml || "<testsuite/>" }, encoding: "utf8", timeout: 10000 });
+    return { ...result, stale: existsSync(join(cwd, "app/build/instrumentation-reports", receipt, "stale.xml")), copied: existsSync(join(cwd, "app/build/instrumentation-reports", receipt, "result.xml")) };
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+const iconCase = '<testcase classname="org.arena.html5launcher.NetworkIconSmokeTest" name="everyAliasedIconServesOriginalPngAtItsOriginalAppOrigin"/>';
+const volumeCases = ['independentPackageContainsOnlyOfflineVolumeTwo', 'volumeCatalogSearchAndPackagedMapEntrypointOpen'].map(name => `<testcase classname="org.arena.html5launcher.VolumeCatalogSmokeTest" name="${name}"/>`);
+
+test("additional Android gate scripts retain failing XML and original exits instead of accepting passing-looking mock reports", () => {
+  for (const [kind, cases] of [["network-icons", [iconCase]], ["volume-coinstall", volumeCases]]) {
+    const xml = `<testsuite>${cases.join("")}</testsuite>`;
+    const good = additionalGate(kind, { xml }); assert.equal(good.status, 0, good.stderr); assert.equal(good.stale, false); assert.equal(good.copied, true);
+    const bad = additionalGate(kind, { xml, code: 23 }); assert.equal(bad.status, 23); assert.equal(bad.stale, false); assert.equal(bad.copied, true);
+    for (const invalid of ["<testsuite/>", `<testsuite>${cases.join("")}${cases[0]}</testsuite>`, xml.replace("/>", "><skipped/></testcase>"), xml.replace("/>", "><failure/></testcase>")]) assert.notEqual(additionalGate(kind, { xml: invalid }).status, 0);
+  }
+  const installFailed = additionalGate("volume-coinstall", { installCode: 17 });
+  assert.equal(installFailed.status, 17); assert.equal(installFailed.stale, false); assert.equal(installFailed.copied, false);
+});

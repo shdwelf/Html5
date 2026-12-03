@@ -25,6 +25,10 @@ CRITICAL = re.compile(
     r"runner finished with|test instrumentation process crashed)"
 )
 STAGES = re.compile(r"Html5GestureSmoke|Html5LocalFileSmoke|Html5RecoverySmoke|Html5CiPhase|TestRunner.*(?:started:|failed:|finished:)")
+GATES = ("network-icons", "volume-coinstall", "webview")
+GATE_EXIT = re.compile(r"^=== smoke ([a-z-]+) exit=([0-9]+) ===$", re.MULTILINE)
+SETUP_FAILURE = re.compile(r"(?i)(FAILURE:|what went wrong:|execution failed|caused by:|"
+                           r"INSTALL_FAILED|failed to install|adb:|timed out|error:|exception)")
 
 
 def tail(path):
@@ -90,8 +94,48 @@ def failed_phase_evidence(base):
     return evidence
 
 
+def gate_evidence(base):
+    """Early icon/install failures must not disappear behind absent core logs."""
+    orchestration = tail(base / "android-webview-orchestration.log")
+    if not orchestration:
+        return []
+    exits = dict(GATE_EXIT.findall(orchestration))
+    evidence = []
+    for label in GATES:
+        code = exits.get(label)
+        if code == "0":
+            continue
+        text = f"{label}: smoke gate exit={code or 'not recorded'}. Diagnostic evidence only, not native test acceptance."
+        if label != "webview":
+            source = tail(base / f"android-webview-{label}.log")
+            lines = source.splitlines()
+            hits = [i for i, line in enumerate(lines) if SETUP_FAILURE.search(line) or CRITICAL.search(line)]
+            indices = sorted({j for i in hits[:2] for j in range(max(0, i - 1), min(len(lines), i + 4))})
+            selected = "\n".join(lines[i] for i in indices)[:1400]
+            if selected:
+                text += "\n[early failure context]\n" + selected
+            text += "\n[gate tail]\n" + source[-800:]
+        evidence.append(("Android-runner-gate", text))
+    # Capture from BEFORE the early gates, not only after core WebView starts.
+    if any(exits.get(label) != "0" for label in GATES[:2]):
+        messages = [line for line in tail(base / "android-webview-setup-logcat.log").splitlines() if CRITICAL.search(line)]
+        if messages:
+            evidence.append(("Android-runner-setup", "\n".join(messages[:2] + messages[-3:])[:CHUNK - 100]))
+    return evidence
+
+
+def incomplete_gates(log):
+    exits = GATE_EXIT.findall(log)
+    if len(exits) != len(GATES) or {name for name, _ in exits} != set(GATES):
+        return ["Exactly one completed result for each icon, co-install and WebView gate is required."]
+    if [name for name, _ in exits] != list(GATES):
+        return ["Android smoke gate order or identity is invalid."]
+    return [name + ": smoke gate must exit zero." for name, code in exits if code != "0"]
+
+
 def collect(base):
     base = Path(base).resolve()
+    gates = gate_evidence(base)
     phase_evidence = failed_phase_evidence(base)
     evidence = []
     for path in sorted((base / "instrumentation-reports").glob("**/*.xml"))[:MAX_REPORTS]:
@@ -151,7 +195,7 @@ def collect(base):
     if len(host) > 2600:
         host = host[:1200] + "\n[bounded middle omitted]\n" + host[-1200:]
     hosts = [("Android-runner-host", host)] if host else []
-    return (phase_evidence + cases[:4] + xml[:2] + hosts + stages + processes + xml[2:])[:MAX_ANNOTATIONS]
+    return (gates + phase_evidence + cases[:4] + xml[:2] + hosts + stages + processes + xml[2:])[:MAX_ANNOTATIONS]
 
 
 EXPECTED = {"public-local-files": 8, "network-local-files": 8,
@@ -193,6 +237,21 @@ def main():
             return 1
         print("Captured bounded synthetic phase logs; this does not confirm a test result.")
         return 0
+    if len(sys.argv) == 3 and sys.argv[1] == "--require-gates":
+        try:
+            path = Path(sys.argv[2])
+            if path.is_symlink() or path.stat().st_size > 65536:
+                raise ValueError("unsupported gate log")
+            errors = incomplete_gates(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            errors = ["Android smoke gate log missing, oversized or malformed; no gate acceptance confirmed."]
+        for error in errors:
+            print(annotation("Android-smoke-incomplete", error))
+        if not errors:
+            print("All three independent Android smoke gates completed, all exits zero; native result checks remain required.")
+            result = {"schema": 1, "gates": [{"gate": name, "exit": 0} for name in GATES]}
+            print("::notice title=Android-smoke-gates::" + json.dumps(result, separators=(",", ":")))
+        return 1 if errors else 0
     if len(sys.argv) == 3 and sys.argv[1] == "--require-complete":
         try:
             path = Path(sys.argv[2])
@@ -207,7 +266,7 @@ def main():
             print("All five Android WebView phases: 21 passed, zero failed/skipped, all exits zero.")
         return 1 if errors else 0
     if len(sys.argv) != 2:
-        raise SystemExit("usage: report-html5-android-runner.py <synthetic app/build directory> | --require-complete <summary.json> | --capture-phase <build directory> <phase> <Gradle byte offset> <logcat byte offset>")
+        raise SystemExit("usage: report-html5-android-runner.py <synthetic app/build directory> | --require-complete <summary.json> | --require-gates <orchestration.log> | --capture-phase <build directory> <phase> <Gradle byte offset> <logcat byte offset>")
     evidence = collect(sys.argv[1])
     for title, text in evidence:
         print(annotation(title, text))

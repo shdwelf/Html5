@@ -50,6 +50,9 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // These are bounded research evidence, not public application manuals.
   "docs/research/keybase-review/source-register.json",
   "docs/research/sasixp/source-register.json",
+  // Scoped metasearch/archive/readiness receipts are operational research.
+  "docs/research/metasearch-readiness/review.json",
+  "docs/research/metasearch-readiness/validation.json",
   // Operational app-restoration validation/backlog, not offline manual data.
   "docs/app-restoration-backlog.json",
 ]);
@@ -132,6 +135,7 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/sdr-workbench-source-review.md",
   "docs/virtualization-backlog-source-review.md",
   "docs/octoplus-a03s-source-review.md",
+  "docs/metasearch-archive-readiness-review.md",
   "docs/android-sdk-toolchain-followup.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",

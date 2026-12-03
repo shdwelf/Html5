@@ -1,16 +1,24 @@
 #!/usr/bin/env bash
 # Additional network icon gate; does not alter any original native phase/deadline.
 set -euo pipefail
+mkdir -p app/build
+exec > >(tee app/build/android-webview-network-icons.log) 2>&1
 output=app/build/outputs/androidTest-results/connected/debug/flavors/network
 receipt=app/build/instrumentation-reports/network-icons
 rm -rf "$output" "$receipt"
+code=0
 timeout --kill-after=10s 90s ./gradlew --no-daemon --max-workers=1 \
   '-Dorg.gradle.jvmargs=-Xmx1024m -Dfile.encoding=UTF-8' --stacktrace \
   :app:connectedNetworkDebugAndroidTest \
   -Pandroid.testInstrumentationRunnerArguments.class=org.arena.html5launcher.NetworkIconSmokeTest \
-  -Pandroid.testInstrumentationRunnerArguments.timeout_msec=45000
-mkdir -p "$receipt"
-cp -R "$output/." "$receipt/"
+  -Pandroid.testInstrumentationRunnerArguments.timeout_msec=45000 || code=$?
+# Keep actual failing XML too; copying a report cannot turn a nonzero run green.
+if [[ -d "$output" ]]; then
+  mkdir -p "$receipt"
+  cp -R "$output/." "$receipt/"
+fi
+printf 'Network icon Gradle exit=%s\n' "$code"
+if [[ "$code" != 0 ]]; then exit "$code"; fi
 python3 - <<'PY'
 from pathlib import Path
 import xml.etree.ElementTree as ET

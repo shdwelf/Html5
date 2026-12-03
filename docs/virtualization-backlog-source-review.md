@@ -234,3 +234,19 @@ Its successful tests/CI cannot approve a ROM build, unlock, flash or daily-drive
 use. Existing sanitized screenshot evidence is retained, not reclassified as
 an attached-device probe. Phone identifiers were not researched or committed.
 No phone operation, paid license, firmware download or full ROM sync was run.
+
+
+## 7. Bounded Archive.org refresh, separate from guest acceptance
+
+The [metasearch / Archive.org follow-up](metasearch-archive-readiness-review.md)
+read both returned DSL item-metadata chunks. RC7 LZ4 size/MD5/SHA-1 still match
+the existing acquisition pin; no new ISO or VM image was downloaded. Narrow
+edgeLinux/antsle/Buscador title results were unrelated; broader Buscador/OSINT
+results were GitHub lists/mirrors and videos, not an authenticated VM. These
+scoped searches are not evidence that no source can exist.
+
+Actual DSL installation, detached-ISO independent disk boot and persistence
+remain unperformed. The existing Oracle/DSL static controls and genuine
+acquisition hashes are not promoted to usable-QCOW2 evidence by a metadata
+refresh. Antsle/antMan, Buscador alternatives and persistent/encrypted GEE retain
+their separate acceptance gates above.

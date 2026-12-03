@@ -1,0 +1,257 @@
+{
+  "schema": "a03s-readiness-source-leads/1",
+  "referenceDate": "2026-11-17",
+  "requestedModel": "SM-A037U1",
+  "scope": "Public source-selection and metadata evidence only; no connected device or payload execution",
+  "officialKernelSource": {
+    "publisher": "Samsung Open Source Release Center",
+    "url": "https://opensource.samsung.com/uploadSearch?searchValue=SM-A037U1",
+    "listingObserved": true,
+    "matchingReferenceBuild": "A037U1UESBDYI1",
+    "listedArchive": "SM-A037U_13_Opensource_A037USQSBDYI1_A037U1UESBDYI1_S134DLUDSEDYI1_S135DLUDS8AYI1.zip",
+    "listingReadingScope": "complete returned two-row model/version/description table",
+    "archiveDownloaded": false,
+    "archiveSHA256Verified": false,
+    "licenseAndBuildInstructionsInspected": false,
+    "completeVariantDeviceVendorKernelChainVerified": false,
+    "meaning": "First-party source listing includes this exact reference build. Filename/listing is not inspected source bytes, a complete ROM manifest, bootloader approval, or measured compatibility."
+  },
+  "stockFirmwareArchiveLead": {
+    "metadataUrl": "https://archive.org/metadata/fwatlas-samsung-sm-a037u1-a037u1uesbdyi1",
+    "identifier": "fwatlas-samsung-sm-a037u1-a037u1uesbdyi1",
+    "reportedCreator": "fwatlas.com",
+    "file": "SM-A037U1_A037U1UESBDYI1_A037U1OYMBDYI1.zip",
+    "archiveReportedBytes": 4337675874,
+    "archiveReportedMD5": "91a3aa9ee5eff7461fd4b8dc02c8848b",
+    "archiveReportedSHA1": "f28abcbdc107476ee6818435fa97ab7262026826",
+    "archiveReportedFileCount": 6,
+    "metadataOnly": true,
+    "payloadDownloaded": false,
+    "localPayloadSHA256Computed": false,
+    "samsungSignatureVerified": false,
+    "zipContentsInspected": false,
+    "carrierCscMatchVerified": false,
+    "rollbackCompatibilityVerified": false,
+    "restorationTested": false,
+    "meaning": "Contributed archive metadata, not Samsung authentication. open_source_software collection and malware-check curation are not a source license, signer verification, or restore result."
+  },
+  "githubSearches": [
+    {
+      "query": "SM-A037U1 in:name,description,readme",
+      "totalCount": 0,
+      "incompleteResults": false
+    },
+    {
+      "query": "android_device_samsung_a03su in:name",
+      "totalCount": 0,
+      "incompleteResults": false
+    },
+    {
+      "query": "a03su in:name,description,readme",
+      "totalCount": 2,
+      "incompleteResults": false,
+      "finding": "Metadata hits only; no exact-variant source chain established"
+    },
+    {
+      "query": "android_device_samsung_a03s in:name",
+      "totalCount": 7,
+      "incompleteResults": false
+    },
+    {
+      "query": "android_kernel_samsung_a03s in:name",
+      "totalCount": 4,
+      "incompleteResults": false
+    },
+    {
+      "query": "SM-A037U in:name,description,readme",
+      "totalCount": 7,
+      "incompleteResults": false
+    }
+  ],
+  "reviewedCandidates": [
+    {
+      "repository": "sounddrill31/android_device_samsung_a03s",
+      "commit": "319e7d02e509fbb3e23c4d97838420367c1c6a0e",
+      "commitReportedDate": "2024-01-06T06:00:49Z",
+      "treeEntries": 130,
+      "treeTruncated": false,
+      "files": [
+        {
+          "path": "AndroidProducts.mk",
+          "bytes": 145,
+          "sha256": "20fca05f2cb53886a181dfe27c33556c8c4ed1fa3642f553bb58878ed8742f85",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/AndroidProducts.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "BoardConfig.mk",
+          "bytes": 6178,
+          "sha256": "fd381e43473f42a05dd93e24fcd553ba4a45a852d6f6c0bc1a0a3589ac47160b",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/BoardConfig.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "README.md",
+          "bytes": 1602,
+          "sha256": "b0364b1f1bd0ec882692babc80a94b8da6ddfac42a43e3168ec804e39b58cb37",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/README.md",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "aosp.dependencies",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/aosp.dependencies",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "aosp_a03s.mk",
+          "bytes": 1422,
+          "sha256": "51f2716bd56110efd7383b8496d3d12d6f87b7c4b43a57f52e3681dce8c8270e",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/aosp_a03s.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "configs/vintf/manifest.xml",
+          "bytes": 3078,
+          "sha256": "a53f76bd117656eccaa033a0ebca80b0020945b48b3eb1d162e0548c894dd1f9",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/configs/vintf/manifest.xml",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "device.mk",
+          "bytes": 3257,
+          "sha256": "f641f5098cbec0bcd9dae404d255595459c365be2df80ea33b517c38fb36d13c",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/device.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "lineage.dependencies",
+          "bytes": 2,
+          "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "url": "https://github.com/sounddrill31/android_device_samsung_a03s/blob/319e7d02e509fbb3e23c4d97838420367c1c6a0e/lineage.dependencies",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        }
+      ]
+    },
+    {
+      "repository": "twrpdtgen/android_device_samsung_a03s",
+      "commit": "3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70",
+      "commitReportedDate": "2024-09-11T11:36:22Z",
+      "treeEntries": 19,
+      "treeTruncated": false,
+      "files": [
+        {
+          "path": "AndroidProducts.mk",
+          "bytes": 304,
+          "sha256": "6179848daa0cd7fa278aa0bf464cc727d5468568f828b4d211ef74d4a61d2ce9",
+          "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/AndroidProducts.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "BoardConfig.mk",
+          "bytes": 3367,
+          "sha256": "5fb000a0110dcdbdb5b5093078ef2cd688cc86a824d3b34456869afc079ed129",
+          "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/BoardConfig.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "README.md",
+          "bytes": 217,
+          "sha256": "94d818a448b1003dc3b734c4a03f4f378af252efa1e1f629d7dff31fcc022d5c",
+          "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/README.md",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        },
+        {
+          "path": "device.mk",
+          "bytes": 193,
+          "sha256": "70df38582b6badb2635778d2f109597d4aaad26e732072b6302a26773db1cf47",
+          "url": "https://github.com/twrpdtgen/android_device_samsung_a03s/blob/3aab5c9bb54e74fb70d3a7a49ac77c606b6ccd70/device.mk",
+          "readingScope": "complete small text file; BoardConfig identity and complete relevant kernel/vendor/variant sections"
+        }
+      ]
+    },
+    {
+      "repository": "Arlilliana/first-try-at-custom-android-os",
+      "state": "commit lookup returned HTTP 409 Git Repository is empty",
+      "metadataSize": 0,
+      "implementationVerified": false,
+      "url": "https://github.com/Arlilliana/first-try-at-custom-android-os"
+    },
+    {
+      "repository": "DevZillion/android_kernel_samsung_a03s",
+      "commit": "145549bdb7e16932d832663cb84c58faa29a4e74",
+      "commitReportedDate": "2022-10-18T16:31:48Z",
+      "treeScope": "root only; not full kernel tree",
+      "files": [
+        {
+          "path": "README",
+          "bytes": 800,
+          "sha256": "ba2a21a59904f26e4c36190bbe49f2492c8cd5023748173a677f8a468836d3fc",
+          "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/README",
+          "readingScope": "entire README/build script when small; Makefile version identity/excerpts only"
+        },
+        {
+          "path": "Makefile",
+          "bytes": 64254,
+          "sha256": "d8744a3158e6023305bd3a80432dcd3bcd6f6d70aa862fb802577e04f426eb3d",
+          "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/Makefile",
+          "readingScope": "entire README/build script when small; Makefile version identity/excerpts only"
+        },
+        {
+          "path": "build_kernel.sh",
+          "bytes": 563,
+          "sha256": "076acf9c1ffceae52b5e5039ffc26991bba5e10363170540e07fe4a2f770a3ca",
+          "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/build_kernel.sh",
+          "readingScope": "entire README/build script when small; Makefile version identity/excerpts only"
+        },
+        {
+          "path": "arch/arm64/configs/a03s_cis_open_defconfig",
+          "bytes": 151801,
+          "sha256": "321edc5faa38e41bb939e623cef59c2b713c7fb5ba14dfba04884a8a5e56477a",
+          "url": "https://github.com/DevZillion/android_kernel_samsung_a03s/blob/145549bdb7e16932d832663cb84c58faa29a4e74/arch/arm64/configs/a03s_cis_open_defconfig",
+          "readingScope": "variant/board/project definitions only; not full config or driver audit"
+        }
+      ],
+      "configDirectoryEntriesReturned": 23,
+      "a03NamedConfigs": [
+        "a03s_00_defconfig",
+        "a03s_cis_open_defconfig"
+      ]
+    }
+  ],
+  "candidateDecisions": [
+    {
+      "repository": "sounddrill31/android_device_samsung_a03s",
+      "declaredProductModel": "SM-A037F",
+      "requestedVariantApproved": false,
+      "finding": "aosp_a03s.mk explicitly targets F; dependencies empty; BoardConfig permits prebuilt kernel and building without missing vendor tree. Metadata calls it a blind build. No U1 acceptance."
+    },
+    {
+      "repository": "twrpdtgen/android_device_samsung_a03s",
+      "declaredProductModel": "SM-A037F",
+      "requestedVariantApproved": false,
+      "finding": "Generated F recovery tree; prebuilt kernel, missing dependencies allowed, test AVB key/flags, future-dated patch constants and TODO partition geometry do not establish unlock or rollback compatibility."
+    },
+    {
+      "repository": "Arlilliana/first-try-at-custom-android-os",
+      "requestedVariantApproved": false,
+      "finding": "Metadata mentions SM-A037U; API commit lookup HTTP 409 empty repository, size 0. No implementation to review."
+    },
+    {
+      "repository": "DevZillion/android_kernel_samsung_a03s",
+      "requestedVariantApproved": false,
+      "finding": "Kernel 4.19.188; build script selects a03s_cis_open_defconfig, which identifies MT6765/hs03s. Root/config inspection only; no U1/current-build manifest, complete driver/vendor audit or execution."
+    }
+  ],
+  "technicalResult": {
+    "sourceBuildApproved": false,
+    "unlockApproved": false,
+    "flashApproved": false,
+    "deviceModified": false,
+    "romBuilt": false,
+    "stockRecoveryVerified": false,
+    "carrierAcceptanceVerified": false
+  },
+  "dateCaveat": "Search registries/docs/runtime clocks can show later dates than referenceDate; no historical-as-of claim for dynamic contents or counts."
+}

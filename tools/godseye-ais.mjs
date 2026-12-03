@@ -1,6 +1,7 @@
 // Optional, server-only AISStream transport. Never import this module in a browser.
 import WebSocket from 'ws';
 
+export const AISSTREAM_RETIREMENT_AT = Date.parse('2026-12-31T00:00:00Z');
 const LEASE_MS = 65_000;
 const MAX_VESSELS = 1500;
 const POSITION_TYPES = new Set(['PositionReport', 'StandardClassBPositionReport', 'ExtendedClassBPositionReport']);
@@ -54,6 +55,7 @@ export class AisRelay {
   validSession(session) { return typeof session === 'string' && sessionPattern.test(session); }
   prune() {
     const now = this.clock();
+    if (now >= AISSTREAM_RETIREMENT_AT) { this.close(); return; }
     for (const [id, until] of this.leases) if (until <= now) this.leases.delete(id);
     for (const [id, row] of this.vessels) if (row.ts < now - 120_000) this.vessels.delete(id);
     if (!this.leases.size) this.stop();
@@ -75,7 +77,8 @@ export class AisRelay {
   }
   close() { this.leases.clear(); this.stop(); }
   snapshot(session) {
-    if (!this.apiKey) throw failure(503, 'Live AIS unavailable: AISSTREAM_API_KEY is not configured on the server.', 300);
+    if (this.clock() >= AISSTREAM_RETIREMENT_AT) { this.close(); throw failure(410, 'Live AIS unavailable: AISStream announced shutdown on 2026-12-31 UTC. No replacement provider configured.', 86400); }
+    if (!this.apiKey) throw failure(503, 'Live AIS unavailable: AISSTREAM_API_KEY is not configured on the server. AISStream has disabled new keys and announced shutdown on 2026-12-31 UTC.', 300);
     if (!this.validSession(session)) throw failure(400, 'Live AIS requires a transient viewer session, not an API key in the browser.');
     this.prune();
     if (!this.leases.has(session) && this.leases.size >= 64) throw failure(503, 'AIS viewer lease limit reached.');
@@ -89,6 +92,7 @@ export class AisRelay {
     };
   }
   open() {
+    if (this.clock() >= AISSTREAM_RETIREMENT_AT) { this.close(); return; }
     // The constructor and the HTTP server never call this until a consented vessel GET.
     const socket = new this.WebSocketImpl('wss://stream.aisstream.io/v0/stream', {
       handshakeTimeout: 12_000, maxPayload: 1024 * 1024, perMessageDeflate: true,
@@ -96,6 +100,7 @@ export class AisRelay {
     this.socket = socket;
     const current = () => this.socket === socket;
     socket.on('open', () => {
+      if (this.clock() >= AISSTREAM_RETIREMENT_AT) { this.close(); return; }
       if (!current() || !this.leases.size) return;
       this.connected = true;
       this.lastError = '';
@@ -103,6 +108,7 @@ export class AisRelay {
       socket.send(JSON.stringify({ APIKey: this.apiKey, BoundingBoxes: [this.box], FilterMessageTypes: [...POSITION_TYPES] }));
     });
     socket.on('message', bytes => {
+      if (this.clock() >= AISSTREAM_RETIREMENT_AT) { this.close(); return; }
       if (!current() || bytes.length > 64 * 1024) return;
       let envelope;
       try { envelope = JSON.parse(bytes.toString()); } catch { return; }

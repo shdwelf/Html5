@@ -68,13 +68,22 @@ export class PublicFeedGate {
           try { const body = JSON.parse(new TextDecoder().decode(output)); detail = typeof body.error === 'string' ? ': ' + body.error.slice(0, 200) : ''; }
           catch { /* An HTML 404/error page is not trusted provider diagnostics. */ }
         }
-        const error = new Error(`HTTP ${response.status}${detail}`);
-        error.status = response.status;
+        const missingRelay = local && target.pathname.startsWith('/api/godseye/') && !release && [404, 405].includes(response.status) && !detail;
+        const error = new Error(missingRelay
+          ? `GodEye relay unavailable (HTTP ${response.status}). Start the GodEye backend or mount /api/godseye/ on this origin; a static page/APK cannot supply live feed routes.`
+          : `HTTP ${response.status}${detail}`);
+        // A missing local deployment is not an upstream CelesTrak 404 and must
+        // not create a false provider-review latch. Existing latches are kept.
+        error.status = missingRelay ? 503 : response.status;
+        if (missingRelay) error.code = 'GODSEYE_RELAY_UNAVAILABLE';
         error.retryAfter = response.headers.get('retry-after');
         throw error;
       }
       if (kind === 'blob') return new Blob([output], { type: response.headers.get('content-type') || 'application/octet-stream' });
       const text = new TextDecoder().decode(output);
+      if (local && target.pathname.startsWith('/api/godseye/') && !release && /^\s*</.test(text)) {
+        throw Object.assign(new Error('GodEye relay unavailable: this origin returned HTML, not feed JSON. Start the GodEye backend or mount /api/godseye/ on this origin; a static page/APK cannot supply the relay.'), { status: 503, code: 'GODSEYE_RELAY_UNAVAILABLE' });
+      }
       return kind === 'text' ? text : JSON.parse(text);
     } finally {
       clearTimeout(timer);

@@ -8,12 +8,16 @@ on:
       - 'tools/mobile-backlog/**'
       - 'tests/test_mobile_a03s_preflight.py'
       - 'docs/octoplus-a03s-source-review.md'
+      - 'docs/metasearch-archive-readiness-review.md'
+      - 'docs/research/metasearch-readiness/**'
   pull_request:
     paths:
       - '.github/workflows/mobile-rom-preflight.yml'
       - 'tools/mobile-backlog/**'
       - 'tests/test_mobile_a03s_preflight.py'
       - 'docs/octoplus-a03s-source-review.md'
+      - 'docs/metasearch-archive-readiness-review.md'
+      - 'docs/research/metasearch-readiness/**'
       - 'docs/virtualization-backlog-source-review.md'
   workflow_dispatch:
 
@@ -39,8 +43,14 @@ jobs:
           value=json.load(open(sys.argv[1]))
           assert value['status']=='blocked-research-only'
           assert value['factsOrigin']=='not-collected' and value['observedSelectedProperties']=={}
+          assert value['userApprovalScope']=='approval-status-only' and value['executionRequested'] is False
+          assert set(value['userApprovals'])=={'build','unlock','flash'}
+          assert all(type(v) is bool for v in value['userApprovals'].values())
+          assert value['sourceReadiness']['kernelArchiveVerified'] is False
+          assert value['sourceReadiness']['completeVariantSourceChainVerified'] is False
+          assert value['sourceReadiness']['stockRestorationVerified'] is False
           assert all(value[k] is False for k in ('sourceBuildApproved','unlockApproved','flashApproved','deviceModified','romBuilt','carrierVoLTEVerified','dailyDriverAcceptanceVerified'))
-          print('Preflight controls completed. No phone was identified/modified and no ROM was built or approved.')
+          print('Preflight controls completed. User approval labels remain separate. No phone was identified/modified and no ROM was built or technically approved.')
           PY
       - name: Preserve non-device CI resource/preflight report, not phone logs or firmware
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
