@@ -131,6 +131,7 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/java-dependency-source-review.md",
   "docs/sdr-workbench-source-review.md",
   "docs/virtualization-backlog-source-review.md",
+  "docs/octoplus-a03s-source-review.md",
   "docs/android-sdk-toolchain-followup.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",

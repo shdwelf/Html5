@@ -152,8 +152,13 @@ def inspect_iso(path):
                                      'referencesInitrd': 'initrd' in text.lower()})
         if not controls or not any(c['referencesKernel'] for c in controls):
             raise ValueError('No static boot configuration references the live kernel')
-        initrds = [p for p in entries if re.match(r'initrd(?:[.\w-]*)?(?:;[0-9]+)?$', PurePosixPath(p).name, re.I)]
+        initrds = [p for p in entries if re.fullmatch(r'initrd(?:\.img)?(?:\.(?:gz|xz|lz4))?(?:;[0-9]+)?', PurePosixPath(p).name, re.I)]
         if not initrds: raise ValueError('No live initrd inventory member')
+        with path.open('rb') as stream:
+            for item in initrds:
+                # A directory, symlink or checksum sidecar is not a live member.
+                # Only check a bounded regular extent, not decompression/boot.
+                extent_prefix(stream, iso.get_record(**{scheme: item}), 1, size)
         return {'pathNamespace': scheme, 'inventoryEntries': len(entries), 'paths': sorted(entries),
                 'kernel': {'path': kernel_path, 'isoMemberBytes': kernel.data_length, **boot},
                 'liveFilesystem': {'path': live_path, 'isoMemberBytes': live.data_length, **root},

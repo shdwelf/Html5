@@ -30,13 +30,15 @@ def kernel():
     return bytes(value)
 
 
-def make_iso(path, *, compression=5, extra_kernel=False, omit_initrd=False, boot=True):
+def make_iso(path, *, compression=5, extra_kernel=False, omit_initrd=False, initrd_directory=False, boot=True):
     iso = pycdlib.PyCdlib(); iso.new(interchange_level=3, rock_ridge='1.09', vol_ident='ORIGINAL_TEST_ONLY')
     streams = []
     try:
         iso.add_directory('/ANTIX', rr_name='antiX')
-        files = [('LINUXFS.;1', 'linuxfs', squashfs(compression)), ('VMLINUX.;1', 'vmlinuz', kernel())]
-        if not omit_initrd: files.append(('INITRD.;1', 'initrd.gz', b'original inert synthetic initrd bytes'))
+        files = [('LINUXFS.;1', 'linuxfs', squashfs(compression)), ('VMLINUX.;1', 'vmlinuz', kernel()),
+                 ('INITMD5.;1', 'initrd.gz.md5', b'original inert synthetic checksum-sidecar bytes')]
+        if initrd_directory: iso.add_directory('/ANTIX/INITRD', rr_name='initrd.gz')
+        elif not omit_initrd: files.append(('INITRD.;1', 'initrd.gz', b'original inert synthetic initrd bytes'))
         if boot: files.append(('MENU.CFG;1', 'menu.cfg', b'kernel /antiX/vmlinuz\nappend initrd=/antiX/initrd.gz\n'))
         if extra_kernel: files.append(('OTHER.;1', 'vmlinuz-copy', b'not a kernel'))
         for primary, rr, value in files:
@@ -113,6 +115,11 @@ class DslBacklogControls(unittest.TestCase):
     def test_wrong_live_compression_missing_initrd_or_no_boot_references_fail(self):
         for kwargs in [{'compression': 4}, {'omit_initrd': True}, {'boot': False}]:
             path = self.root/'negative.iso'; make_iso(path, **kwargs)
+            with self.subTest(kwargs=kwargs), self.assertRaises(ValueError): dsl.inspect_iso(path)
+
+    def test_checksum_sidecar_or_directory_cannot_substitute_for_regular_initrd(self):
+        for kwargs in [{'omit_initrd': True}, {'initrd_directory': True}]:
+            path = self.root/'not-an-initrd.iso'; make_iso(path, **kwargs)
             with self.subTest(kwargs=kwargs), self.assertRaises(ValueError): dsl.inspect_iso(path)
 
     def test_squashfs_bounds_and_x86_boot_markers_not_just_filenames(self):

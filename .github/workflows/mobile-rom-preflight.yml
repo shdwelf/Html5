@@ -1,0 +1,51 @@
+name: Galaxy A03s research preflight · no ROM build or flash
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - '.github/workflows/mobile-rom-preflight.yml'
+      - 'tools/mobile-backlog/**'
+      - 'tests/test_mobile_a03s_preflight.py'
+      - 'docs/octoplus-a03s-source-review.md'
+  pull_request:
+    paths:
+      - '.github/workflows/mobile-rom-preflight.yml'
+      - 'tools/mobile-backlog/**'
+      - 'tests/test_mobile_a03s_preflight.py'
+      - 'docs/octoplus-a03s-source-review.md'
+      - 'docs/virtualization-backlog-source-review.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  research-preflight-controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Run original adversarial preflight/privacy controls (no phone attached)
+        run: python3 -m unittest discover -s tests -p test_mobile_a03s_preflight.py -v
+      - name: Measure this CI host only and report the still-blocked research state
+        run: |
+          set -euo pipefail
+          python3 tools/mobile-backlog/preflight.py --measure-host "$RUNNER_TEMP" --report "$RUNNER_TEMP/a03s-preflight.json"
+          python3 - "$RUNNER_TEMP/a03s-preflight.json" <<'PY'
+          import json,sys
+          value=json.load(open(sys.argv[1]))
+          assert value['status']=='blocked-research-only'
+          assert value['factsOrigin']=='not-collected' and value['observedSelectedProperties']=={}
+          assert all(value[k] is False for k in ('sourceBuildApproved','unlockApproved','flashApproved','deviceModified','romBuilt','carrierVoLTEVerified','dailyDriverAcceptanceVerified'))
+          print('Preflight controls completed. No phone was identified/modified and no ROM was built or approved.')
+          PY
+      - name: Preserve non-device CI resource/preflight report, not phone logs or firmware
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: a03s-research-preflight-${{ github.run_id }}
+          path: ${{ runner.temp }}/a03s-preflight.json
+          if-no-files-found: error
+          retention-days: 7

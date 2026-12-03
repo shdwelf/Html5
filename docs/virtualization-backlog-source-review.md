@@ -1,9 +1,10 @@
 # VM backlog continuation: source selection is not an installed guest
 
-Review cutoff: **2026-11-17**. No DSL ISO, Buscador OVA, Trace Labs appliance or
-Antsle installer was downloaded, executed, mounted, converted or boot-tested
-by this review. These sources are leads for a later isolated acquisition and
-acceptance run, not delivered QCOW2 files. Keep multi-GB images out of Git.
+Source-review cutoff: **2026-11-17**. A follow-up disposable CI run has now
+actually acquired and statically inspected the exact DSL RC7 LZ4 ISO, **without
+mounting, extracting its root filesystem or executing guest bytes**. No DSL
+hard-disk installation, independently bootable QCOW2, Buscador/Trace Labs image
+or Antsle installation is delivered. Keep multi-GB images out of Git.
 
 The actual Open GEE/Fusion disposable installation is tracked separately in
 [`tools/earthenterprise/README.md`](../tools/earthenterprise/README.md). The
@@ -12,7 +13,8 @@ A successful SDR/Ghidra job, read-only diagnostic or VM-source search does not
 satisfy that installation gate. Fresh actual
 [46960779603](https://github.com/shdwelf/Html5/actions/runs/46960779603) has now
 passed the full disposable Fusion/Server installation and restart receipt;
-that does **not** change any of the unacquired/unbooted VM boundaries below.
+that does **not** turn static acquisition evidence into any of the unbooted
+VM acceptance gates below.
 
 ## 1. Antsle / edgeLinux / antMan: distinguish generations
 
@@ -61,11 +63,11 @@ publisher's filename and MD5 references:
 | `dsl-2024.rc7.lz4.iso` | 1,223,892,992 | `d6babbc62c47952d838bf140c488720f` |
 
 The [publisher LZ4 sidecar](https://www.damnsmalllinux.org/download/dsl-2024.rc7.lz4.iso.md5.txt)
-was fetched and matched that metadata. **No ISO bytes were acquired or
-hashed.** MD5 and archive SHA-1 fields are identification/integrity aids, not
-collision-resistant independent publisher authentication. A locally generated
-SHA-256 would help later chain of custody but would not retroactively provide
-a vendor signature.
+was fetched and matched that metadata. The initial source review did not
+acquire the ISO; the **actual follow-up below now does**. MD5 and archive SHA-1
+are identification/integrity aids, not collision-resistant independent
+publisher authentication. The newly measured SHA-256 establishes a local chain
+of custody, not a retroactive vendor signature.
 
 [DistroWatch's DSL profile](https://distrowatch.com/table.php?distribution=damnsmall)
 was checked through its facts/summary section: it distinguishes the revived
@@ -73,10 +75,58 @@ Debian/antiX-based distribution from the historical 50 MB Knoppix lineage.
 Its historical screenshots/architecture labels and directory listing do not
 verify the exact payload or its bootability.
 
-**Next gate:** acquire the selected image through an allowed publisher channel,
-record provenance and modern local hashes, inspect the boot/installer layout
-in an isolated lab, then actually install a bootloader/root filesystem into a
-fresh virtual disk. Shut down, **detach the ISO**, boot that disk independently,
+### Actual acquisition/static gate completed, installation not completed
+
+[Run **47083668278**](https://github.com/shdwelf/Html5/actions/runs/47083668278),
+head **`061c086828681c81deb048200bd3de28dedf9db1`**, acquired the fixed
+[publisher LZ4 ISO](https://www.damnsmalllinux.org/download/dsl-2024.rc7.lz4.iso)
+only **after** the original Oracle compatibility job succeeded. DSL job
+**144174699568** succeeded; its complete `dsl-rc7-static-acquisition/1` receipt
+was recovered from numbered original-job Checks annotations and bound to the
+same head/run, including original job-order timestamps. Small retained
+[DSL receipt](research/dsl-47083668278-receipt.json) and
+[provenance index](research/oracle-dsl-47083668278-evidence.json) are versioned;
+private download diagnostics and large binary artifacts are not. The returned
+CI timestamps establish relative order only, not the local calendar date.
+
+- Measured **1,223,892,992 bytes**, reviewed MD5 and Archive.org SHA-1 matched.
+- Newly measured SHA-256:
+  **`8fe990d9d530c503dea38005c51e5cc8e233e35c0bd85ab721ee203c28126669`**.
+- **37** bounded Rock Ridge inventory entries. `/antiX/vmlinuz` is
+  **5,859,488 bytes**, with an x86 Linux boot header, protocol `0x20f`,
+  `xloadFlags: 4` and no 64-bit-kernel declaration. This is **static header
+  evidence**, not a running guest's architecture/version measurement.
+- `/antiX/linuxfs`: **1,206,448,128-byte** ISO member; SquashFS **4.0**, LZ4
+  compressor **5**, 131,072-byte blocks and **1,206,444,706** used filesystem
+  bytes. Root filesystem contents were **not expanded or inspected**.
+- `/boot/isolinux/isolinux.cfg`: **1,917 bytes**, SHA-256
+  `3e7ea94b42ed49836b22fa0a4488897ce04416503aa1a113aff3b0a12022084d`,
+  with static kernel/initrd references. References are not executed commands.
+- The downloaded ISO was deleted before report delivery. All mount,
+  guest-execution, installation, disk-without-ISO boot and QCOW2-delivery flags
+  are **false**. `publisherSignatureVerified` remains **false**.
+
+Original metadata-only artifact **15707167882**, 2,812 compressed bytes,
+GitHub-reported digest
+`sha256:16852de94db6a22258fb9fe141874e5ca4cec0429160749d5509f8a271425a8e`.
+The outer artifact ZIP was not downloaded/rehashed in this sandbox; no ISO was
+retained or committed. A synthetic local ISO test is not counted as that actual
+publisher acquisition.
+
+Source pin: [`dsl-rc7.json`](../tools/vm-backlog/dsl-rc7.json). Reader:
+[`inspect-dsl.py`](../tools/vm-backlog/inspect-dsl.py), using a hash-pinned
+`pycdlib` wheel, bounded paths/depth/member count and direct extent prefixes,
+without mount/chroot/QEMU or filesystem decompression. The historical receipt's
+`initrdPaths` includes **both** `initrd.gz` and its
+`.md5` sidecar. A follow-up reader hardening excludes sidecars and requires a
+nonempty regular ISO extent (not a directory/symlink). That code change is not
+retroactively attributed to the original run. Regression tests use original
+synthetic media; compressed initrd contents are still **not** decompressed or
+boot-tested.
+
+**Next gate:** inspect the installer/root-filesystem dependencies in an isolated
+lab, then actually install a bootloader/root filesystem into a fresh virtual
+disk. Shut down, **detach the ISO**, boot that disk independently,
 verify guest architecture/version/root filesystem and persist/reboot a small
 original test file. Record logical/allocated disk bytes and evidence. Merely
 running `qemu-img convert` on the ISO would wrap live-media sectors; it would
@@ -168,3 +218,19 @@ reconstruction of Buscador 2.0.
 | antMan 4.2 | Ubuntu Server 24.04 x64 + virtualization + disposable storage | DSL 32-bit, 2018 Gentoo source or an unreviewed root bootstrap |
 | DSL RC7 | Publisher's 32-bit-compatible live/installer media | An x64 GEE/antMan host or ISO-to-QCOW2 sector wrapping |
 | HackRF firmware | LPC4320 M4/M0, remap/USB/SGPIO/CPLD/RF board semantics | Any x86 Linux disk, unrelated Cortex-M board or QEMU machine inventory |
+
+
+## 6. Galaxy A03s daily-driver backlog and Octoplus source audit
+
+The [dedicated Octoplus / A03s source audit](octoplus-a03s-source-review.md)
+now separates the supplied 2022 Sprint **network**-unlock item from a different
+historical U1 method, FRP support and actual bootloader/ROM acceptance. The
+A035-specific GSI repacker is not an A037U1 source-build solution; a
+README-only GitHub advertisement is not audited Octoplus implementation source.
+
+The explicit read-only/offline phone and builder-resource preflight is
+[`tools/mobile-backlog/preflight.py`](../tools/mobile-backlog/preflight.py).
+Its successful tests/CI cannot approve a ROM build, unlock, flash or daily-driver
+use. Existing sanitized screenshot evidence is retained, not reclassified as
+an attached-device probe. Phone identifiers were not researched or committed.
+No phone operation, paid license, firmware download or full ROM sync was run.

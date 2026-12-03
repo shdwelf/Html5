@@ -1,0 +1,101 @@
+{
+  "schema": "dsl-rc7-static-acquisition/1",
+  "repository": "shdwelf/Html5",
+  "repositoryCommit": "061c086828681c81deb048200bd3de28dedf9db1",
+  "workflowRunId": "47083668278",
+  "sourceURL": "https://www.damnsmalllinux.org/download/dsl-2024.rc7.lz4.iso",
+  "filename": "dsl-2024.rc7.lz4.iso",
+  "measured": {
+    "bytes": 1223892992,
+    "md5": "d6babbc62c47952d838bf140c488720f",
+    "sha1": "06acf3d2b27372ad3933ab2efe61cf578c025870",
+    "sha256": "8fe990d9d530c503dea38005c51e5cc8e233e35c0bd85ab721ee203c28126669"
+  },
+  "reviewedMD5AndArchiveSHA1Matched": true,
+  "publisherSignatureVerified": false,
+  "sha256Meaning": "New local chain-of-custody measurement, not independent publisher authentication.",
+  "layout": {
+    "pathNamespace": "rr_path",
+    "inventoryEntries": 37,
+    "paths": [
+      "/.disk",
+      "/.disk/info",
+      "/antiX",
+      "/antiX/.keep",
+      "/antiX/initrd.gz",
+      "/antiX/initrd.gz.md5",
+      "/antiX/linuxfs",
+      "/antiX/linuxfs.info",
+      "/antiX/linuxfs.md5",
+      "/antiX/random-seed",
+      "/antiX/vmlinuz",
+      "/antiX/vmlinuz.md5",
+      "/antiX/vmlinuz1.md5",
+      "/boot",
+      "/boot/isolinux",
+      "/boot/isolinux/README",
+      "/boot/isolinux/boot.cat",
+      "/boot/isolinux/chain.c32",
+      "/boot/isolinux/console.def.gfx",
+      "/boot/isolinux/console.def.orig",
+      "/boot/isolinux/console.men.orig",
+      "/boot/isolinux/gfx-cpio",
+      "/boot/isolinux/gfxboot.c32",
+      "/boot/isolinux/gfxsave.cfg",
+      "/boot/isolinux/isolinux.bin",
+      "/boot/isolinux/isolinux.cat",
+      "/boot/isolinux/isolinux.cfg",
+      "/boot/isolinux/ldlinux.c32",
+      "/boot/isolinux/libcom32.c32",
+      "/boot/isolinux/libmenu.c32",
+      "/boot/isolinux/libutil.c32",
+      "/boot/isolinux/menu.c32",
+      "/boot/isolinux/readme.msg",
+      "/boot/isolinux/version",
+      "/boot/memtest",
+      "/cdrom.ico",
+      "/version"
+    ],
+    "kernel": {
+      "path": "/antiX/vmlinuz",
+      "isoMemberBytes": 5859488,
+      "format": "Linux x86 bzImage",
+      "bootProtocol": "0x20f",
+      "xloadFlags": 4,
+      "declares64BitKernel": false,
+      "architectureEvidence": "Static boot header only, not a running guest uname."
+    },
+    "liveFilesystem": {
+      "path": "/antiX/linuxfs",
+      "isoMemberBytes": 1206448128,
+      "format": "SquashFS",
+      "major": 4,
+      "minor": 0,
+      "compressionID": 5,
+      "compression": "lz4",
+      "blockBytes": 131072,
+      "filesystemBytesUsed": 1206444706,
+      "expandedRootFilesystemInspected": false
+    },
+    "initrdPaths": [
+      "/antiX/initrd.gz",
+      "/antiX/initrd.gz.md5"
+    ],
+    "bootConfigs": [
+      {
+        "path": "/boot/isolinux/isolinux.cfg",
+        "bytes": 1917,
+        "sha256": "3e7ea94b42ed49836b22fa0a4488897ce04416503aa1a113aff3b0a12022084d",
+        "referencesKernel": true,
+        "referencesInitrd": true
+      }
+    ]
+  },
+  "rawISORetained": false,
+  "mounted": false,
+  "guestBytesExecuted": false,
+  "installedToDisk": false,
+  "diskBootedWithoutISO": false,
+  "qcow2Delivered": false,
+  "scope": "Actual publisher ISO acquisition/hash and static live-media layout only. No guest/installer execution, disk conversion or independently bootable VM acceptance."
+}
