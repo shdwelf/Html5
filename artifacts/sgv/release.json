@@ -2,9 +2,9 @@
   "edition": "San Gabriel Valley field atlas / new 2026 ACME-TJWS JAR",
   "date": "2026-11-17",
   "file": "wiki.in.a.jar",
-  "bytes": 22228452,
-  "sha256": "f5c0b2100c70c91c20d419cfc1d31c4f93772b2022eb93c18f99f91b7c953fdd",
-  "sourceSnapshot": "1282d61fef4d37f129186985b8da95c3009d378ee8896f30391cd7a2bfce52fb",
+  "bytes": 22229142,
+  "sha256": "4e0ceeb94725dc0154fd7bb054622f9c12d3f589f8c98545c715b73311a3799a",
+  "sourceSnapshot": "a40390b022eea6fd8d209f05294b49b7370b51274af842b79b51ba87ce22f9fa",
   "sourcePages": 318,
   "scope": "Focused public San Gabriel Valley field atlas; fixed source list, not a full repository snapshot.",
   "atlas": {

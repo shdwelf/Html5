@@ -32,6 +32,7 @@ try {
     ["tests/wax-wallet-book-browser.mjs"],
     ["tests/dalton-terrain-browser.mjs"],
     ["tests/sgv-atlas-browser.mjs"],
+    ["tests/news-globe-browser.mjs"],
     ["tests/sgv-wiki-xdc-browser.mjs"],
     ["--test", "tests/radar-scope-browser.mjs"],
     ["--test", "tests/vpn-analysis-tools-browser.mjs"],

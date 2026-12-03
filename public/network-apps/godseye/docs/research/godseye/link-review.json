@@ -1,0 +1,125 @@
+{
+  "schema": "godseye-news-link-review/1",
+  "referenceDate": "2026-11-17",
+  "scope": "Source/document and app-local dependency review, not genuine app-provider success",
+  "actualLiveAppSuccessEstablished": false,
+  "providerRuntimeProbeRepeated": false,
+  "networkLimit": "Sandbox outbound egress restricted; previous genuine failures retained, no proxy or policy-state reset",
+  "reviewedBlobs": [
+    {
+      "role": "news-source-directory",
+      "repository": "plenaryapp/awesome-rss-feeds",
+      "commit": "9ab2482cae9031a5a39635c887fcfc8ece7e130a",
+      "commitReportedDate": "2026-10-05T18:10:28Z",
+      "path": "recommended/with_category/News.opml",
+      "bytes": 3171,
+      "sha256": "0ba596c7c664c151235e8b2a1446d905b95419d504489fbde9338ed93b20c63d",
+      "readingScope": "entire XML blob",
+      "retrieval": "GitHub git-blob API, not app transport"
+    },
+    {
+      "role": "optional-imagery",
+      "repository": "vasturiano/three-globe",
+      "commit": "a85ad71600c701bd70843a2272621626a6bec31f",
+      "commitReportedDate": "2026-10-18T07:33:12Z",
+      "path": "example/img/earth-blue-marble.jpg",
+      "bytes": 1461877,
+      "sha256": "228deba2e4b600146bdcb6cfa359b8ead6aacc2b1c13550a29cd82824cfa1c01",
+      "readingScope": "complete JPEG identity, not source-rights audit",
+      "retrieval": "GitHub git-blob API, not browser/CORS test"
+    }
+  ],
+  "providerLifecycle": {
+    "AISStream": {
+      "notice": "Shutdown announced on 2026-12-31 UTC; new key creation disabled",
+      "conservativeLocalStopAtUtc": "2026-12-31T00:00:00Z",
+      "noticeSource": "https://aisstream.io/documentation",
+      "liveAuthenticatedSessionVerified": false
+    }
+  },
+  "bibliographicReferences": [
+    {
+      "id": "GN-01",
+      "url": "https://celestrak.org/usage-policy.php"
+    },
+    {
+      "id": "GN-02",
+      "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php"
+    },
+    {
+      "id": "GN-03",
+      "url": "https://celestrak.org/NORAD/elements/gp.php?GROUP=stations&FORMAT=CSV"
+    },
+    {
+      "id": "GN-04",
+      "url": "https://api.adsb.lol/docs"
+    },
+    {
+      "id": "GN-05",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php"
+    },
+    {
+      "id": "GN-06",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson"
+    },
+    {
+      "id": "GN-07",
+      "url": "https://aisstream.io/documentation"
+    },
+    {
+      "id": "GN-08",
+      "url": "https://github.com/plenaryapp/awesome-rss-feeds"
+    },
+    {
+      "id": "GN-09",
+      "url": "https://github.com/plenaryapp/awesome-rss-feeds/blob/9ab2482cae9031a5a39635c887fcfc8ece7e130a/recommended/with_category/News.opml"
+    },
+    {
+      "id": "GN-10",
+      "url": "https://raw.githubusercontent.com/plenaryapp/awesome-rss-feeds/9ab2482cae9031a5a39635c887fcfc8ece7e130a/recommended/with_category/News.opml"
+    },
+    {
+      "id": "GN-11",
+      "url": "https://rss2json.com/docs"
+    },
+    {
+      "id": "GN-12",
+      "url": "https://rss2json.com/plans"
+    },
+    {
+      "id": "GN-13",
+      "url": "https://api.rss2json.com/v1/api.json"
+    },
+    {
+      "id": "GN-14",
+      "url": "https://operations.osmfoundation.org/policies/nominatim/"
+    },
+    {
+      "id": "GN-15",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "id": "GN-16",
+      "url": "https://www.theguardian.com/world/rss"
+    },
+    {
+      "id": "GN-17",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "id": "GN-18",
+      "url": "https://github.com/vasturiano/three-globe/blob/a85ad71600c701bd70843a2272621626a6bec31f/example/img/earth-blue-marble.jpg"
+    },
+    {
+      "id": "GN-19",
+      "url": "https://raw.githubusercontent.com/vasturiano/three-globe/a85ad71600c701bd70843a2272621626a6bec31f/example/img/earth-blue-marble.jpg"
+    }
+  ],
+  "notEstablished": [
+    "all historical optional publisher URLs alive",
+    "actual app CORS/feed success",
+    "live AIS coverage",
+    "Android APK/device run",
+    "whole-upstream security review"
+  ]
+}

@@ -33,6 +33,86 @@ class MobilePreflightControls(unittest.TestCase):
         for key in ['modelMap', 'rejectedBuilder', 'mtkclient', 'lineageWiki']:
             self.assertRegex(source[key]['commit'], '^[a-f0-9]{40}$')
 
+    def test_first_party_listing_and_contributed_archive_are_leads_not_approved_bytes(self):
+        record = json.loads(phone.PINS.with_name('readiness-sources.json').read_text())
+        kernel = record['officialKernelSource']; stock = record['stockFirmwareArchiveLead']
+        self.assertIn('A037U1UESBDYI1', kernel['listedArchive'])
+        self.assertTrue(kernel['listingObserved']); self.assertFalse(kernel['archiveDownloaded'])
+        self.assertFalse(kernel['completeVariantDeviceVendorKernelChainVerified'])
+        self.assertEqual(stock['archiveReportedBytes'], 4337675874)
+        self.assertTrue(stock['metadataOnly']); self.assertFalse(stock['payloadDownloaded'])
+        self.assertFalse(stock['samsungSignatureVerified']); self.assertFalse(stock['restorationTested'])
+        self.assertTrue(all(value is False for value in record['technicalResult'].values()))
+        by_repo = {row['repository']: row for row in record['candidateDecisions']}
+        for name in ['sounddrill31/android_device_samsung_a03s', 'twrpdtgen/android_device_samsung_a03s']:
+            self.assertEqual(by_repo[name]['declaredProductModel'], 'SM-A037F')
+            self.assertFalse(by_repo[name]['requestedVariantApproved'])
+        for candidate in record['reviewedCandidates']:
+            if 'commit' not in candidate: continue
+            self.assertRegex(candidate['commit'], '^[a-f0-9]{40}$')
+            for file in candidate['files']:
+                self.assertRegex(file['sha256'], '^[a-f0-9]{64}$')
+                self.assertIn(candidate['commit'], file['url'])
+                self.assertTrue(file['readingScope'])
+
+    def test_discovery_metadata_and_even_claimed_source_flags_cannot_promote_readiness(self):
+        pins = self.root/'a03s-sources.json'
+        for name in ['a03s-sources.json', 'octoplus-971.json', 'readiness-sources.json']:
+            (self.root/name).write_text(phone.PINS.with_name(name).read_text())
+        path = self.root/'readiness-sources.json'; record = json.loads(path.read_text())
+        record['officialKernelSource']['archiveSHA256Verified'] = True
+        record['stockFirmwareArchiveLead']['samsungSignatureVerified'] = True
+        record['stockFirmwareArchiveLead']['restorationTested'] = True
+        record['technicalResult'] = {key: True for key in record['technicalResult']}
+        path.write_text(json.dumps(record))
+        with patch.object(phone, 'PINS', pins): result = phone.assess({})
+        sources = result['sourceReadiness']
+        self.assertTrue(sources['officialKernelListingFound'])
+        self.assertTrue(sources['stockFirmwareArchiveMetadataFound'])
+        for key in ['kernelArchiveVerified', 'completeVariantSourceChainVerified', 'stockRestorationVerified']:
+            self.assertIs(sources[key], False)
+        self.assertEqual(result['status'], 'blocked-research-only')
+        for key in ['sourceBuildApproved', 'unlockApproved', 'flashApproved', 'deviceModified', 'romBuilt']:
+            self.assertIs(result[key], False)
+        for value in [[], {**record, 'schema': 'unknown'}, {**record, 'requestedModel': 'SM-A037F'}]:
+            path.write_text(json.dumps(value))
+            with patch.object(phone, 'PINS', pins), self.assertRaises(ValueError): phone.assess({})
+
+    def test_requested_user_approvals_are_true_without_claiming_technical_readiness(self):
+        result = phone.assess({})
+        self.assertEqual(result['userApprovals'], {'build': True, 'unlock': True, 'flash': True})
+        self.assertEqual(result['userApprovalScope'], 'approval-status-only')
+        self.assertFalse(result['executionRequested'])
+        self.assertEqual(result['status'], 'blocked-research-only')
+        self.assertEqual(result['observedSelectedProperties'], {})
+        for key in ['sourceBuildApproved', 'unlockApproved', 'flashApproved', 'deviceModified', 'romBuilt']:
+            self.assertIs(result[key], False)
+
+    def test_revoking_a_user_approval_is_preserved_not_coerced_to_true(self):
+        record = json.loads(phone.APPROVALS.read_text()); record['approvals']['flash'] = False
+        path = self.root/'approvals.json'; path.write_text(json.dumps(record))
+        with patch.object(phone, 'APPROVALS', path):
+            result = phone.assess({})
+        self.assertFalse(result['userApprovals']['flash'])
+        self.assertTrue(result['userApprovals']['build'])
+        self.assertFalse(result['flashApproved']); self.assertFalse(result['executionRequested'])
+
+    def test_approval_labels_cannot_claim_execution_readiness_or_another_model(self):
+        record = json.loads(phone.APPROVALS.read_text()); path = self.root/'approvals.json'
+        variants = [
+            {**record, 'requestedModel': 'SM-A037F'},
+            {**record, 'scope': 'verified-safe'},
+            {**record, 'executionRequested': True},
+            {**record, 'approvals': {'build': 'true', 'unlock': True, 'flash': True}},
+            {**record, 'approvals': {'build': 1, 'unlock': True, 'flash': True}},
+            {**record, 'approvals': {'build': True, 'unlock': True}},
+            {**record, 'approvals': {**record['approvals'], 'deviceCompatible': True}},
+        ]
+        for value in variants:
+            path.write_text(json.dumps(value))
+            with self.subTest(value=value), patch.object(phone, 'APPROVALS', path), self.assertRaises(ValueError):
+                phone.assess({})
+
     def test_user_sized_resources_are_blocked_not_claimed_fine(self):
         for disk_gib in [10, 19, 100]:
             resources = {**self.resources, 'freeDiskBytes': disk_gib*1024**3}

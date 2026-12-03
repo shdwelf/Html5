@@ -1,0 +1,513 @@
+{
+  "schema": "metasearch-readiness-validation/1",
+  "referenceDate": "2026-11-17",
+  "scope": "Executed local working-tree checks and measured generated identities. Not a committed/published release, current phone probe, remote CI, genuine provider session, VM install or security/compatibility certification.",
+  "dateNote": "Session reference date is not an independent acquisition timestamp. Source/runner clocks may report later dates and prior historical receipts are not re-dated.",
+  "branch": "arena/74f27a74-html5",
+  "baseHead": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+  "workingTreeOnly": true,
+  "newCommitCreated": false,
+  "pushed": false,
+  "newPullRequestCreated": false,
+  "newPullRequestMerged": false,
+  "remoteCiExecuted": false,
+  "checks": [
+    {
+      "command": "python3 -m unittest discover -s tests -p 'test_mobile_a03s_preflight.py' -v",
+      "status": "passed",
+      "tests": 23,
+      "scope": "Synthetic/no USB. Includes user-label versus technical gates, source-listing/metadata and privacy controls.",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/mobile-final.log",
+        "bytes": 4647,
+        "sha256": "19edbc3fb2406e4cfce12cf621a163479d5cc64ecce35a2f74ecc22c99677efc"
+      }
+    },
+    {
+      "command": "node --test tests/backlog-apps.test.mjs tests/cybervault-natal.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/wikiinajar-djvu.test.mjs tests/news-globe.test.mjs tests/source-readiness.test.mjs tests/godseye-*.test.mjs tests/html5-offline-launcher.test.mjs",
+      "status": "passed",
+      "tests": 122,
+      "pass": 122,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "scope": "Focused policy/packaging/source-accounting/Wiki integration; no real feeds",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/final-integration.log",
+        "bytes": 30530,
+        "sha256": "711443b839d21c5628e58bd7ca394c4528bb7ac5d8292f973bccd8316ca1cc4a"
+      }
+    },
+    {
+      "command": "node tests/news-globe-browser.mjs",
+      "status": "passed",
+      "tests": 5,
+      "pass": 5,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "scope": "Actual Chromium/SwiftShader; synthetic RSS only, external requests otherwise denied. Desktop, mobile, WebGL fallback, consent, stale-cache age, cancellation and quota policy.",
+      "localLog": {
+        "path": ".cache/godseye-news-review/news-browser-final.log",
+        "bytes": 1413,
+        "sha256": "07f9108d7d2ce239c87b8544276dfd3b2a2f2401a2ffdf0b042115c4c2689c32"
+      }
+    },
+    {
+      "command": "node tests/sgv-atlas-browser.mjs",
+      "status": "passed",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "scope": "Full actual Chromium atlas suite; includes GodEye and network/public catalogs. GodEye uses synthetic relay/direct replies, not real providers.",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/sgv-browser-final.log",
+        "bytes": 2221,
+        "sha256": "3f617efb0ed08dd6ce1f5d52913adfa41ef18260a82dcc6f54c65607116c0f3a"
+      }
+    },
+    {
+      "command": "node tests/sgv-wiki-xdc-browser.mjs",
+      "status": "passed",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "scope": "Separately extracted actual Wiki XDC in Chromium; not a messenger host or device test.",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/wiki-xdc-browser-final.log",
+        "bytes": 410,
+        "sha256": "e6f4b92fbbc4433a20d9224fa8a67624fd8c8af41a333e8b731bbaf5ae3f7402"
+      }
+    },
+    {
+      "command": "JAVA_HOME=/path/to/existing/jdk SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs",
+      "status": "passed",
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "scope": "Actual rebuilt executable JAR from an empty directory plus Chromium and independent embedded ebook readback; no external requests, VM or GEE service.",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/jar-integration.log",
+        "bytes": 392,
+        "sha256": "aa0c7efd5871b4c2822d50d930be6d7bb2e51404ebfcd5e1558346e635feb73b"
+      }
+    },
+    {
+      "command": "vitest run (npm test frontend phase)",
+      "status": "passed",
+      "tests": 339,
+      "testFiles": 38,
+      "scope": "Completed frontend phase of the initial npm test invocation: 339 passed. No frontend source edits afterward. The initial Node phase failed stale companion hashes; the regenerated broad Node rerun is recorded separately.",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/npm-test.log",
+        "bytes": 254753,
+        "sha256": "ff147b4873db61329c7b313950816eb227a4bab45f96b0c43fb1c208a0523070"
+      }
+    },
+    {
+      "command": "npx --no-install tsc --noEmit --pretty false",
+      "status": "passed",
+      "scope": "TypeScript integration only",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/typescript-final.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": "node scripts/build-godseye-network.mjs --xdc --check",
+      "status": "passed",
+      "assetFiles": 28,
+      "xdc": true,
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/godseye-bundle-final.log",
+        "bytes": 103,
+        "sha256": "45dd937cdb859e334c526c252421882de3a229a801243f838b91cc5b1c5242e4"
+      }
+    },
+    {
+      "command": "node scripts/build-news-globe-network.mjs --check",
+      "status": "passed",
+      "assetFiles": 19,
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/news-bundle-final.log",
+        "bytes": 69,
+        "sha256": "cb206df979663d0a0ab300e4fcc1910868846537f05fc622e338af76435f7b7b"
+      }
+    },
+    {
+      "command": "node scripts/build-html5-browser-catalog.mjs --check",
+      "status": "passed",
+      "publicApps": 106,
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/catalog-final.log",
+        "bytes": 62,
+        "sha256": "30f9b6a2ef325362130de83746f406af84c8a3e4c4eae6c90affeca09e53dac9"
+      }
+    },
+    {
+      "command": "node scripts/build-html5-offline-launcher-assets.mjs --profile network --check",
+      "status": "passed",
+      "networkApps": 110,
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/network-profile-final.log",
+        "bytes": 103,
+        "sha256": "873b1f1d54601b6725cf5c68b1b7119fbc6aaec0b0bca9896035f525d96e51ef"
+      }
+    },
+    {
+      "command": "node scripts/build-backlog-apps.mjs --check",
+      "status": "passed",
+      "scope": "After Wiki/companion regeneration; current generated manifest/provenance, not just copied runtime assets",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/companion-check.log",
+        "bytes": 81,
+        "sha256": "979d64b7598994b01430b62a74e5dddfbd23bdb03c5c1c342781dda1b30f0b93"
+      }
+    },
+    {
+      "command": "node tools/check-source-check-bibliography.mjs",
+      "status": "passed",
+      "originalCorpus": {
+        "notes": 14,
+        "uniqueLiteralUrls": 118
+      },
+      "separateSupplements": [
+        {
+          "source": "GODSEYE-NEWS-SOURCE-REVIEW.md",
+          "urls": 19
+        },
+        {
+          "source": "docs/metasearch-archive-readiness-review.md",
+          "urls": 49
+        }
+      ],
+      "scope": "Literal URL accounting, not Internet reachability/authenticity",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/bibliography-final.log",
+        "bytes": 118,
+        "sha256": "39e84aba2648dd6b89ff1553128de003085d44a7f3e696cb720e7c21ab371ae4"
+      }
+    },
+    {
+      "command": "PyYAML 6.0.3 safe_load of two changed workflow files",
+      "status": "passed",
+      "scope": "YAML parsing only, not a GitHub workflow run/actionlint/platform-schema acceptance",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/yaml-final.log",
+        "bytes": 138,
+        "sha256": "8b291f0ea2283cdfc7bece90ed55dbaf46821c7833ad6deee2511846db80c3b5"
+      }
+    },
+    {
+      "command": "JAVA_HOME=/path/to/existing/jdk node --test tests/*.test.mjs",
+      "status": "passed",
+      "tests": 1892,
+      "pass": 1872,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 20,
+      "todo": 0,
+      "scope": "Broad Node suite, separate from the focused subtotal and Vitest; do not add overlapping tests twice",
+      "localLog": {
+        "path": ".cache/metasearch-readiness-review/node-test-final.log",
+        "bytes": 422056,
+        "sha256": "3fef7e8eb56d0e2f7b11fac0084b62f49e03892986b446c5e6ec7ef45c86d9b8"
+      },
+      "exitCodeConfirmed": 0
+    }
+  ],
+  "localLinkAudit": {
+    "type": "offline-local-link-audit",
+    "externalRequests": 0,
+    "providerHealthEstablished": false,
+    "bundles": [
+      {
+        "name": "GodEye",
+        "localTargetsChecked": 35,
+        "fileCount": 28
+      },
+      {
+        "name": "News Globe",
+        "localTargetsChecked": 24,
+        "fileCount": 19
+      }
+    ]
+  },
+  "artifacts": {
+    "godseyeXdc": {
+      "path": "godseye.xdc",
+      "bytes": 519784,
+      "sha256": "a201cfdf0b9ccadd7cf3ebff1bb08bb9668ff43a449efa9a1a2ed8c1a0fab525"
+    },
+    "wikiXdc": {
+      "path": "wikiinajar.xdc",
+      "bytes": 10866292,
+      "sha256": "3d541100ea46ab7148da8dde9d873c132655622d21e528de990951ff5d1ca2cd"
+    },
+    "publicWikiDocs": {
+      "path": "public/apps/wikiinajar/docs.json",
+      "bytes": 3546750,
+      "sha256": "bcddad7911c4c2870f8efc9090a23d5fa69364d7c39c8abfdbf614fc319a57b4",
+      "pages": 355
+    },
+    "actualFocusedJar": {
+      "path": "artifacts/sgv/wiki.in.a.jar",
+      "bytes": 22229142,
+      "sha256": "4e0ceeb94725dc0154fd7bb054622f9c12d3f589f8c98545c715b73311a3799a",
+      "sourceSnapshot": "a40390b022eea6fd8d209f05294b49b7370b51274af842b79b51ba87ce22f9fa",
+      "sourcePages": 318,
+      "scope": "Focused public San Gabriel Valley field atlas; fixed source list, not a full repository snapshot.",
+      "binaryIgnoredByExistingRepositoryConvention": true
+    }
+  },
+  "workingTreeIdentities": [
+    {
+      "path": ".github/workflows/mobile-rom-preflight.yml",
+      "bytes": 3004,
+      "sha256": "d32ea637dbf4decb78e2adf00b19f6ad51ae52afadda03af5fbf1aa14368866e"
+    },
+    {
+      "path": ".github/workflows/sgv-godseye-review.yml",
+      "bytes": 10125,
+      "sha256": "6af2d0632d104682ecc72238f4770ed9e1dc7f556b963c1f7d6927d43d97f70d"
+    },
+    {
+      "path": "apps/news-globe.html",
+      "bytes": 122611,
+      "sha256": "ad4c2912bc48cab5ac2b0cf3b6b9724a2eed9fa9edc617e3634b7bbd7ef55408"
+    },
+    {
+      "path": "godseye.html",
+      "bytes": 5233,
+      "sha256": "c6b1e38eee7e251cdc2e2b6781c6bcb409f454704ef651cc7ebd0b9cffb0aac1"
+    },
+    {
+      "path": "js/godseye-earth.js",
+      "bytes": 7414,
+      "sha256": "ca5d07848f6dd2761823103cd97177d494062fea851845d8a799ae72e6457cce"
+    },
+    {
+      "path": "js/godseye.js",
+      "bytes": 52254,
+      "sha256": "0f24b43903c5c95e4a9217113fdd02a9dc0c273d7a370c3696bf6ff290feb0e5"
+    },
+    {
+      "path": "js/godseye-network.js",
+      "bytes": 5099,
+      "sha256": "efd062f265229c9d5a743f1fa6332e9e26d84bb00c748a37a2e605153c13210f"
+    },
+    {
+      "path": "js/news-globe-earth.js",
+      "bytes": 7178,
+      "sha256": "0709337854320728fe7aa5562001064c0b76b3bcf720e14f9afbdbcd97ebb0fe"
+    },
+    {
+      "path": "js/news-globe-policy.js",
+      "bytes": 2295,
+      "sha256": "3d7ea604c7accc10cc1c2756af3820917322bfc96511e4b6bf28814a008bfeb9"
+    },
+    {
+      "path": "tools/godseye-ais.mjs",
+      "bytes": 7593,
+      "sha256": "1ca1551078d1e8baa4748b053f2e3f84964e05bc403c9c9e08102de743c7e589"
+    },
+    {
+      "path": "tools/mobile-backlog/preflight.py",
+      "bytes": 13490,
+      "sha256": "f8cf4aa632cad05b114be216acc5c134654fa7463892dad1d7d4f7afeabfccda"
+    },
+    {
+      "path": "tools/mobile-backlog/user-approvals.json",
+      "bytes": 497,
+      "sha256": "f34eb9e5b505702a43f98b3269c7b0d2ac3a3b6f9868ab8d78ee198c2daec4df"
+    },
+    {
+      "path": "tools/mobile-backlog/a03s-sources.json",
+      "bytes": 3259,
+      "sha256": "0dc36e159a084b5be8ae59ca281d6994bfa764a94ac3eadca40159677ba89834"
+    },
+    {
+      "path": "tools/mobile-backlog/readiness-sources.json",
+      "bytes": 12838,
+      "sha256": "9d5646e92036c664adf9bbadb6224337426f0efe3ee31ccbda61643bbd6f53a9"
+    },
+    {
+      "path": "scripts/build-godseye-network.mjs",
+      "bytes": 4490,
+      "sha256": "94d490ef69f6d1e9aeda42baf3dd79da0c135d89947a6dec5b45d6242b1af251"
+    },
+    {
+      "path": "scripts/build-news-globe-network.mjs",
+      "bytes": 3610,
+      "sha256": "e52af55606ac5d037e7600d736e1478c724c9e7b0a8b010c8825e17a788dfd96"
+    },
+    {
+      "path": "scripts/build-html5-offline-launcher-assets.mjs",
+      "bytes": 18146,
+      "sha256": "e310ddd60f8073f26680840fa5dfe1e8809980a13b8f59291bad8e2fa404020a"
+    },
+    {
+      "path": "scripts/build-html5-browser-catalog.mjs",
+      "bytes": 2539,
+      "sha256": "ac233ef19bb123b1d4878c785dd095bd7a4a73919736bf8b4272d9b9ff2b6c88"
+    },
+    {
+      "path": "tools/check-source-check-bibliography.mjs",
+      "bytes": 4161,
+      "sha256": "ae9711ed2c5ed42f705d5c8c6ac2d31223432f1d8b9359181152206f73e121f4"
+    },
+    {
+      "path": "tools/check-godseye-news-links.mjs",
+      "bytes": 3130,
+      "sha256": "5623f02eea29948aed727e65d53ce232c561b02b7a702babba98fe8699e288c7"
+    },
+    {
+      "path": "tools/run-browser-tests.mjs",
+      "bytes": 2536,
+      "sha256": "2c78b8522fd421abb1ecc8454e3b0a4b9ca4036f338704046a67e27869b88aa8"
+    },
+    {
+      "path": "tools/serve-news-globe.mjs",
+      "bytes": 863,
+      "sha256": "eec03d9f90cc7457e10862c83b5c88f8f1970839b7292aa090603ab205f7d9d8"
+    },
+    {
+      "path": "tools/serve-reviewed-apps.mjs",
+      "bytes": 2801,
+      "sha256": "3e9b5c6c36febf1428c342f61dc1b1b8942fe4acb196089073bebe6bc5f1c5f9"
+    },
+    {
+      "path": "tools/wikiinajar/public-corpus-policy.mjs",
+      "bytes": 9220,
+      "sha256": "91af5fa5bae20687ca28502b6a602b119f1b9bbcdbdca81bad7f2b8a90c349f1"
+    },
+    {
+      "path": "tests/news-globe.test.mjs",
+      "bytes": 9348,
+      "sha256": "c8c0867bb1433382e6daf8eb2290417faa6d5ddb03a8b4edc0aa05462a092cfe"
+    },
+    {
+      "path": "tests/news-globe-browser.mjs",
+      "bytes": 13053,
+      "sha256": "20f179b24ad47c9c627a551073b0536ee5b3bdaa4e2b149c889085c895a2b32e"
+    },
+    {
+      "path": "tests/source-readiness.test.mjs",
+      "bytes": 4788,
+      "sha256": "2ef61a1ccc5ca2b07f79668cf602b0e5cd42f58d993c0f5fd0aff9c148be7d86"
+    },
+    {
+      "path": "tests/test_mobile_a03s_preflight.py",
+      "bytes": 17312,
+      "sha256": "bb06f006e9cd1ac444bf37aefb54bc8556530dbeb441025bc1ac7cfe24da15cd"
+    },
+    {
+      "path": "GODSEYE.md",
+      "bytes": 13911,
+      "sha256": "652ee36adc826863ab930224ac6153bd4e3026d14381f5451fccac53406b41cf"
+    },
+    {
+      "path": "GODSEYE-NEWS-SOURCE-REVIEW.md",
+      "bytes": 10576,
+      "sha256": "c3757a05bdcbd0917c20c4a191fe6bedae0d4146d146fda86276d8f66e83fdd1"
+    },
+    {
+      "path": "NEWS-GLOBE.md",
+      "bytes": 5456,
+      "sha256": "f2ffd42baefe5962198a1fd22a9e3be4967478bf030bde5d2ea510f0809fc72f"
+    },
+    {
+      "path": "docs/metasearch-archive-readiness-review.md",
+      "bytes": 35875,
+      "sha256": "028736bea41b45ffde86c8881018e16bb5a624dce23afd64c775da1d4a20c757"
+    },
+    {
+      "path": "docs/source-check-bibliography.md",
+      "bytes": 67676,
+      "sha256": "21c265ffe00d8e4b921d9b1b3141722b32c6de0f458503607a202d89c4fcc292"
+    },
+    {
+      "path": "docs/research/metasearch-readiness/review.json",
+      "bytes": 38677,
+      "sha256": "ee352be49f6c9340f8825132745792b50222b16534e938a6387a2e467721aaf4"
+    },
+    {
+      "path": "public/apps/cybervault/companions.json",
+      "bytes": 1943,
+      "sha256": "3b5d4868726e1841738fbba36b01e89d73372af3a7d5cb919867ad31b4b7cf57"
+    },
+    {
+      "path": "public/apps/cybervault/provenance.json",
+      "bytes": 118881,
+      "sha256": "cd64621dcb64fcf60481af300a1ce08dd7e556145d27ae90890c6ac44a0192f7"
+    },
+    {
+      "path": "artifacts/sgv/README.md",
+      "bytes": 5003,
+      "sha256": "3071e53e8ec92fad647f0435b19aafafb6edb5df9a12badab02cceaf0c10d1fd"
+    },
+    {
+      "path": "artifacts/sgv/release.json",
+      "bytes": 1287,
+      "sha256": "47d9080c193fa04a6de3cc5b2952b5a8ca574350633236d4034098d9d6767265"
+    }
+  ],
+  "resolvedEarlierFailures": [
+    {
+      "case": "GodEye Chromium awaited retired unpkg imagery path",
+      "resolution": "Fixture now asserts the actual commit-pinned GitHub asset and independent cancellation; final full atlas browser suite passed",
+      "historicalLog": ".cache/godseye-news-review/godseye-browser.log"
+    },
+    {
+      "case": "Initial broad npm Node phase after Wiki regeneration",
+      "reportedFailuresBeforeStop": [
+        "not ok 72 - four unique restorations have immutable original receipts and deterministic complete archives",
+        "not ok 74 - archives and output receipts do not depend on the builder timezone"
+      ],
+      "stoppedBeforeCompletion": true,
+      "resolution": "Rebuilt dependent companion manifests/provenance and archives with the normal builder. Companion --check and 122-test focused integration passed; final broad Node rerun passed 1872 tests, skipped 20, failed/cancelled 0, process exit 0."
+    }
+  ],
+  "historyPreserved": [
+    "docs/research/godseye/runtime-checks.json",
+    "GODSEYE-SOURCE-REVIEW.md",
+    "artifacts/sgv/verification.json",
+    "original Oracle/DSL/GEE/acquisition receipts"
+  ],
+  "phone": {
+    "factsOrigin": "not-collected",
+    "technicalStatus": "blocked-research-only",
+    "userApprovals": {
+      "build": true,
+      "unlock": true,
+      "flash": true
+    },
+    "sourceBuildApproved": false,
+    "unlockApproved": false,
+    "flashApproved": false,
+    "deviceModified": false,
+    "romBuilt": false,
+    "stockRestorationVerified": false,
+    "currentPhoneIdentifiersCollected": false
+  },
+  "actualLiveAppProviderSuccessEstablished": false,
+  "genuineProviderProbeRepeated": false,
+  "aisAuthenticatedSessionVerified": false,
+  "dslGuestInstalled": false,
+  "dslIndependentDiskBoot": false,
+  "dslPersistenceVerified": false,
+  "fullRegressionProcessExitCodeConfirmed": true,
+  "fullRegressionProcessExitCode": 0
+}

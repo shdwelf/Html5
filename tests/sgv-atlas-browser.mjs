@@ -137,7 +137,7 @@ try{await withBrowser(deps,async instance=>{browser=instance;
 
   await test('GodEye: real browser/synthetic relay and direct schemas, consent, independent imagery revoke, expiry and honest failure',async()=>{
     let releaseImage;const imageHeld=new Promise(resolve=>{releaseImage=resolve;});let images=0;
-    const urls=[],hosts=new Set(['celestrak.org','api.adsb.lol','earthquake.usgs.gov','unpkg.com','raw.githubusercontent.com']);
+    const urls=[],hosts=new Set(['celestrak.org','api.adsb.lol','earthquake.usgs.gov','raw.githubusercontent.com']);
     const gp=group=>{const id={stations:'25544','gps-ops':'100057',weather:'100058'}[group];assert.ok(id,'only three fixed GP groups');return 'OBJECT_NAME,NORAD_CAT_ID,EPOCH,MEAN_MOTION,ECCENTRICITY,INCLINATION,RA_OF_ASC_NODE,ARG_OF_PERICENTER,MEAN_ANOMALY,BSTAR,MEAN_MOTION_DOT,MEAN_MOTION_DDOT\r\n'+`SYNTHETIC TEST ONLY,${id},${new Date(Date.now()-3600000).toISOString()},15.49,.0007,51.6,209.2,72.8,287.3,.00009,.00004,0\r\n`;};
     const mock=async request=>{
       const url=new URL(request.url());urls.push(url.href);
@@ -145,7 +145,7 @@ try{await withBrowser(deps,async instance=>{browser=instance;
       assert.equal(request.headers()['x-api-key'],undefined);assert.equal(request.headers().authorization,undefined);
       const relay=url.origin===origin;
       if(url.pathname==='/api/godseye/vessels/release')return request.respond({status:200,contentType:'application/json',body:'{"released":true}'});
-      if(url.hostname==='unpkg.com'||url.hostname==='raw.githubusercontent.com'){images++;await imageHeld;try{return await request.respond({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:readFileSync(path.join(ROOT,'icon.png'))});}catch{return;}}
+      if(url.hostname==='raw.githubusercontent.com'){assert.equal(url.pathname,'/vasturiano/three-globe/a85ad71600c701bd70843a2272621626a6bec31f/example/img/earth-blue-marble.jpg');images++;await imageHeld;try{return await request.respond({status:200,contentType:'image/png',headers:{'access-control-allow-origin':'*'},body:readFileSync(path.join(ROOT,'icon.png'))});}catch{return;}}
       const kind=relay?url.pathname.split('/').at(-1):url.hostname==='celestrak.org'?'satellites':url.hostname==='api.adsb.lol'?(url.pathname.endsWith('/mil')?'military':'aircraft'):'quakes';
       if(kind==='vessels')return request.respond({status:503,contentType:'application/json',body:'{"error":"Live AIS unavailable: AISSTREAM_API_KEY is not configured on the server."}'});
       const now=Date.now(),group=url.searchParams.get(relay?'group':'GROUP');
@@ -162,8 +162,8 @@ try{await withBrowser(deps,async instance=>{browser=instance;
       await p.waitForFunction(()=>document.getElementById('cnt-sats').textContent==='· 3'&&document.getElementById('cnt-flights').textContent==='· 1');
       assert.equal(r.external.length,0,'recommended transport uses same-origin only');assert.equal(urls.filter(url=>url.includes('/satellites?')).length,3);assert.match(await text(p,'#detail-flights'),/250 nm/);assert.match(await text(p,'#detail-sats'),/predicted, not measured/);
       await p.click('[data-layer="ships"]');await p.waitForFunction(()=>document.getElementById('st-ships').textContent==='UNAVAILABLE');assert.match(await text(p,'#detail-ships'),/AISSTREAM_API_KEY/);assert.equal(await text(p,'#cnt-ships'),'');
-      await p.click('#optImagery');await p.waitForFunction(()=>window.__fetchEvents.some(item=>item.url.includes('unpkg.com')));
-      await p.click('#optImagery');await p.waitForFunction(()=>window.__fetchEvents.some(item=>item.url.includes('unpkg.com')&&item.aborted));releaseImage();await delay(100);
+      await p.click('#optImagery');await p.waitForFunction(()=>window.__fetchEvents.some(item=>item.url.includes('/a85ad71600c701bd70843a2272621626a6bec31f/example/img/earth-blue-marble.jpg')));
+      await p.click('#optImagery');await p.waitForFunction(()=>window.__fetchEvents.some(item=>item.url.includes('/a85ad71600c701bd70843a2272621626a6bec31f/example/img/earth-blue-marble.jpg')&&item.aborted));releaseImage();await delay(100);
       assert.equal(images,1,'revoked imagery does not attempt the fallback host');assert.equal(await text(p,'#srcChip'),'VECTOR EARTH');assert.equal(await p.$eval('#btnNetwork',n=>n.getAttribute('aria-pressed')),'true','data permission is independent');
       await p.evaluate(()=>{const now=Date.now();Date.now=()=>now+15*86400000;});
       await p.waitForFunction(()=>document.getElementById('st-sats').textContent==='EXPIRED'&&document.getElementById('st-quakes').textContent==='EXPIRED'&&!document.getElementById('cnt-sats').textContent&&!document.getElementById('cnt-quakes').textContent);

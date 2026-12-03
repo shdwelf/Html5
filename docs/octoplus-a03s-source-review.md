@@ -199,6 +199,20 @@ an approval to build/unlock/flash. Its CI workflow has no device, paid service,
 ROM download, firmware writes, dummy device trees or source sync; a passing
 job establishes **preflight-control success only**.
 
+### Recorded user approvals versus technical readiness
+
+The user's follow-up request sets **build, unlock and flash approval labels to
+`true`** in [`user-approvals.json`](../tools/mobile-backlog/user-approvals.json).
+The preflight exposes these as `userApprovals`, with
+`userApprovalScope: approval-status-only` and `executionRequested: false`.
+
+These are the user's approvals, **not new device evidence**. The existing
+`sourceBuildApproved`, `unlockApproved` and `flashApproved` fields remain
+technical gates and stay false; `status` remains `blocked-research-only`.
+No compatibility/recovery finding, historical receipt or execution result has
+been changed, and no build, unlock, wipe or flash is requested or run by this
+status edit.
+
 The local **10–19 GB free** report is insufficient for a full ROM source build;
 the exact available value still needs measuring. [AOSP's published workstation
 guidance](https://source.android.com/docs/setup/start/requirements) is **400 GB
@@ -238,3 +252,19 @@ host, **not** the user's Debian machine.
 The separate [Oracle Java compatibility](java-dependency-source-review.md)
 and [DSL/VM backlog](virtualization-backlog-source-review.md) retain their own
 actual-run evidence and limitations; neither establishes phone support.
+
+
+## 7. Additional source-listing and Archive.org follow-up
+
+The [metasearch / Archive.org readiness review](metasearch-archive-readiness-review.md)
+records a stronger **first-party Samsung source-listing lead** whose filename
+explicitly includes **A037U1UESBDYI1**, plus a contributed matching-build stock
+ZIP metadata record. Neither archive has been downloaded, license/content or
+Samsung signatures inspected, rollback compatibility established or recovery
+performed. The inspected family-name device/recovery candidates explicitly
+target **SM-A037F**; they do not establish U1 support.
+
+The preflight exposes these as `sourceReadiness` **listing/metadata-only** facts;
+all technical approval, complete-source-chain and restoration gates remain
+false. User approval labels remain a separate record. No current phone facts,
+ROM build, unlock, flash or daily-driver acceptance was produced by these searches.

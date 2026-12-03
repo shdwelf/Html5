@@ -8,7 +8,7 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync, symlinkSync, rmSyn
 import path from 'node:path';
 import { createGodseyeRelay } from '../tools/godseye-relay.mjs';
 import { createGodseyeServer } from '../tools/serve-godseye.mjs';
-import { AisRelay, aisPosition, aisBox } from '../tools/godseye-ais.mjs';
+import { AisRelay, aisPosition, aisBox, AISSTREAM_RETIREMENT_AT } from '../tools/godseye-ais.mjs';
 import { ADSB_DAILY_BUDGET } from '../js/godseye-feeds.js';
 const NOW = Date.parse('2026-11-17T12:00:00Z');
 const SESSION_A = '00000000-0000-4000-8000-000000000001', SESSION_B = '00000000-0000-4000-8000-000000000002';
@@ -233,4 +233,24 @@ test('new HTTP 200 data with an expired source time is unavailable rather than r
   assert.equal(result.response.status, 502); assert.match(result.data.error, /timestamp.*too old/); assert.equal(result.data.data, undefined);
   const invalid = aisEnvelope(NOW); invalid.Message.PositionReport.Valid = false;
   assert.equal(aisPosition(invalid, NOW), null);
+});
+
+
+test('AISStream retirement day closes existing leases/sockets and never opens a replacement even with an existing key', () => {
+  let now = AISSTREAM_RETIREMENT_AT - 1000;
+  FakeSocket.created = [];
+  const relay = new AisRelay({ apiKey: 'SYNTHETIC-KEY-NOT-REAL', WebSocketImpl: FakeSocket, clock: () => now });
+  try {
+    relay.snapshot(SESSION_A);
+    const socket = FakeSocket.created[0]; socket.emit('open');
+    assert.equal(relay.connected, true);
+    now = AISSTREAM_RETIREMENT_AT;
+    relay.prune();
+    assert.equal(relay.connected, false); assert.equal(relay.leases.size, 0); assert.equal(relay.vessels.size, 0); assert.equal(socket.terminated, 1);
+    assert.throws(() => relay.snapshot(SESSION_B), error => error.status === 410 && /2026-12-31/.test(error.message) && !error.message.includes('SYNTHETIC-KEY'));
+    assert.equal(FakeSocket.created.length, 1, 'no retired-service retries or automatic alternate provider');
+  } finally { relay.close(); }
+  const restarted = new AisRelay({ apiKey: 'SYNTHETIC-KEY-NOT-REAL', WebSocketImpl: FakeSocket, clock: () => now + 86400000 });
+  try { assert.throws(() => restarted.snapshot(SESSION_A), error => error.status === 410); assert.equal(FakeSocket.created.length, 1); }
+  finally { restarted.close(); }
 });

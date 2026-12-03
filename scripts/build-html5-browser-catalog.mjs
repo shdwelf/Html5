@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildCatalog, NETWORK_APP_SOURCES } from "./build-html5-offline-launcher-assets.mjs";
+import { buildNewsGlobe } from "./build-news-globe-network.mjs";
 import { buildSdrWorkbench } from "./build-sdr-workbench.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export function browserCatalog(profile = "public") {
@@ -12,6 +13,7 @@ export function browserCatalog(profile = "public") {
 }
 export function buildBrowserCatalog({ check = false } = {}) {
   buildSdrWorkbench({ check });
+  buildNewsGlobe({ check });
   let publicCount = 0;
   for (const profile of ["public", "network"]) {
     const catalog = browserCatalog(profile), content = JSON.stringify(catalog, null, 2) + "\n";
@@ -22,7 +24,7 @@ export function buildBrowserCatalog({ check = false } = {}) {
     if (profile === "public") publicCount = catalog.apps.length;
   }
   // File-only live imports also get actual HTML entrypoints for browser use.
-  // GodEye already has its complete dependency tree, prepared by its builder.
+  // GodEye and News Globe already have complete app-local dependency trees.
   for (const source of NETWORK_APP_SOURCES.filter(app => !app.sourcePath.includes("public/network-apps/"))) {
     const output = join(ROOT, "public/network-apps", source.slug, "index.html");
     if (check) {

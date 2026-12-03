@@ -5,6 +5,19 @@ on:
     paths:
       - '.github/workflows/sgv-godseye-review.yml'
       - 'GODSEYE*'
+      - 'NEWS-GLOBE.md'
+      - 'docs/source-check-bibliography.md'
+      - 'docs/metasearch-archive-readiness-review.md'
+      - 'docs/research/metasearch-readiness/**'
+      - 'tests/source-readiness.test.mjs'
+      - 'tools/check-source-check-bibliography.mjs'
+      - 'apps/news-globe.html'
+      - 'js/news-globe*'
+      - 'scripts/build-news-globe-network.mjs'
+      - 'tools/serve-news-globe.mjs'
+      - 'tools/check-godseye-news-links.mjs'
+      - 'tests/news-globe*'
+      - 'tools/run-browser-tests.mjs'
       - 'godseye.*'
       - 'artifacts/sgv/**'
       - 'assets/sgv/**'
@@ -173,21 +186,26 @@ jobs:
           node scripts/build-sgv-delivery.mjs
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=moderate
-      - name: Check generated GodEye assets and network catalog
+      - name: Check complete GodEye and News bundles, links and network catalog
         run: |
           node scripts/build-godseye-network.mjs --xdc --check
+          node scripts/build-news-globe-network.mjs --check
+          node tools/check-godseye-news-links.mjs
+          node tools/check-source-check-bibliography.mjs
           node scripts/build-html5-browser-catalog.mjs --check
           node scripts/build-html5-offline-launcher-assets.mjs --profile network --check
       - name: Check TypeScript integration
         run: npx --no-install tsc --noEmit --pretty false
       - name: Run scoped offline regressions
-        run: node --test tests/godseye-*.test.mjs tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
+        run: node --test tests/godseye-*.test.mjs tests/news-globe.test.mjs tests/source-readiness.test.mjs tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/html5-offline-launcher.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/armstrong-madison.test.mjs
       - name: Check the existing catalog consumer in Chromium
         run: node tests/armstrong-madison-browser.mjs
       - name: Check actual local USGS terrain in Chromium (all external requests denied)
         run: node tests/dalton-terrain-browser.mjs
       - name: Check real Chromium with synthetic providers only
         run: node tests/sgv-atlas-browser.mjs
+      - name: Check News shared Earth, consent and polling in Chromium (synthetic responses only)
+        run: node tests/news-globe-browser.mjs
       - name: Check the extracted classic XDC in Chromium
         run: node tests/sgv-wiki-xdc-browser.mjs
       - name: Check the actual executable JAR from an empty directory

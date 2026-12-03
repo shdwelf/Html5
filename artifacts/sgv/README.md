@@ -60,10 +60,12 @@ Full text and sources: [field-atlas notes](../../docs/san-gabriel-valley-field-a
 and [Dalton terrain/evidence report](../../docs/dalton-canyon-terrain.md).
 `release.json` records measured JAR/DjVu sizes, digests and source-snapshot scope.
 Verify the JAR locally with `sha256sum -c SHA256SUMS`.
-[verification.json](./verification.json) separately records the fresh scoped
-regressions, eight-group Chromium suite, actual-JAR integration and extracted
-classic-XDC browser check. A test of one edition is not proof of another; no
-Android APK/device, live-provider or messenger-host success is inferred.
+[verification.json](./verification.json) preserves the earlier scoped review
+with its own historical artifact identities and test counts; it is not silently
+re-dated to match a later rebuild. The [current follow-up validation receipt](../../docs/research/metasearch-readiness/validation.json)
+separately identifies the later rebuilt JAR/XDC and actually executed checks.
+A test of one edition is not proof of another; no Android APK/device,
+live-provider or messenger-host success is inferred.
 
 ## Rebuild / verify
 

@@ -40,3 +40,21 @@ test('HTTP failures, malformed JSON, unsupported formats and timeouts fail close
   gate.fetcher=async(_,options)=>new Promise((_,reject)=>options.signal.addEventListener('abort',()=>reject(new Error('synthetic abort')),{once:true}));
   await assert.rejects(gate.load('https://feed.example.test/data','text',{timeout:10}),/synthetic abort/);assert.equal(gate.pending.size,0);gate.disable();
 });
+
+test('a static-host HTML fallback or missing relay route has actionable deployment diagnostics, not a false provider 404 latch', async () => {
+  for (const status of [200, 404, 405]) {
+    const gate = new PublicFeedGate({ base, fetcher: async () => new Response('<!doctype html><title>static fallback</title>', { status, headers: { 'content-type': 'text/html' } }) });
+    gate.enable();
+    await assert.rejects(gate.load('/api/godseye/satellites?group=stations'), error => {
+      assert.equal(error.status, 503); assert.equal(error.code, 'GODSEYE_RELAY_UNAVAILABLE');
+      assert.match(error.message, /backend|mount/); assert.match(error.message, /static/); return true;
+    });
+    assert.equal(gate.pending.size, 0);
+  }
+});
+
+test('a real relay JSON provider error retains its status/Retry-After and is not relabeled as missing deployment', async () => {
+  const gate = new PublicFeedGate({ base, fetcher: async () => new Response('{"error":"CelesTrak upstream HTTP 404. Operator review required."}', { status: 404, headers: { 'content-type': 'application/json', 'retry-after': '86400' } }) });
+  gate.enable();
+  await assert.rejects(gate.load('/api/godseye/satellites?group=stations'), error => error.status === 404 && error.retryAfter === '86400' && !error.code && /Operator review/.test(error.message));
+});

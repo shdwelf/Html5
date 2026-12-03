@@ -5,7 +5,12 @@ HTML5 network library and webxdc from
 [Bilawal Sidhu’s God’s Eye View](https://github.com/bilawalsidhu/gods-eye-view).
 This is a focused Three.js conversion, **not the upstream Cesium application**.
 The [source review](./GODSEYE-SOURCE-REVIEW.md) explains the differences, provider
-policies and the limits of the verification.
+policies and the limits of the verification. The [follow-up source/link review](./GODSEYE-NEWS-SOURCE-REVIEW.md)
+records the later deployment repairs and AIS lifecycle notice.
+
+The same local `js/godseye-earth.js` renderer now powers
+[News Globe](./NEWS-GLOBE.md). News locations are inferred article places, not
+GodEye observations or a live sensor overlay.
 
 **No simulated satellites, aircraft, earthquakes or vessels are substituted.**
 A moving globe, an enabled connection button or a passed fixture test is not
@@ -41,6 +46,7 @@ The public/offline and private library inventories do not include GodEye.
 3. Imagery has its own **unchecked** permission. It is a remote NASA basemap
    hosted by third parties, not live satellite imagery. Unchecking it aborts its
    pending downloads and restores vector Earth without disconnecting data feeds.
+   One commit-pinned GitHub JPEG is used; no moving-CDN fallback is attempted.
 4. **DISCONNECT PUBLIC FEEDS** revokes pending data/imagery work, clears rendered
    contacts and tracking, and asks the relay to release this viewer’s AIS lease.
    Another consenting viewer’s shared request/subscription is not revoked.
@@ -130,12 +136,21 @@ per client, and not a coordinated cross-tab/IP quota controller.
 
 ## Optional live AIS (server configuration only)
 
-Without configuration, LIVE AIS honestly reports that the server-side
-`AISSTREAM_API_KEY` is absent. No key is needed for the other providers. Supply a
-key through the server deployment’s secret/environment mechanism — **never in
+**Lifecycle warning:** AISStream's retrieved documentation announces shutdown on
+**31 December 2026 UTC** and says **new API-key creation is disabled**. Do not
+plan a new deployment around obtaining a key. The local conservative cutoff is
+**2026-12-31T00:00:00Z**: close the socket, clear positions/leases and return
+HTTP **410 Gone**. This is a scheduled cutoff, not a claim that the service is
+already shut down on the session's 17 November reference date. No replacement
+provider or working authenticated session has been verified.
+
+Before that cutoff, without configuration LIVE AIS honestly reports that the
+server-side `AISSTREAM_API_KEY` is absent. No key is needed for the other
+providers. **Only an existing, legitimately issued key** may be configured
+through the server deployment's secret/environment mechanism — **never in
 HTML, JavaScript, URLs, chat, a screenshot or a committed `.env` file**.
 
-- `AISSTREAM_API_KEY`: server-only AISStream account key.
+- `AISSTREAM_API_KEY`: existing server-only AISStream account key; no new-key availability implied.
 - `GODSEYE_AIS_BBOX`: optional JSON `[[south,west],[north,east]]`; default
   `[[32,-121],[35,-116]]`. Boxes must be ordered, within world bounds and at most
   100 square degrees; this implementation does not support antimeridian boxes.
@@ -145,7 +160,8 @@ HTML, JavaScript, URLs, chat, a screenshot or a committed `.env` file**.
 - Viewer leases expire after 65 seconds; revoking the last one closes the
   upstream socket and clears positions. Socket failures use progressively
   longer holds; rejected credentials hold off for an hour. Only a later
-  consented snapshot can initiate a retry. Events are not durably replayed.
+  consented snapshot can initiate a retry before the retirement cutoff. Events
+  are not durably replayed; cached reports cannot outlive the cutoff.
 
 **No live AIS session has been verified here.** A synthetic WebSocket test is
 not proof of provider authentication, available coverage or account permission.

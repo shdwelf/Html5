@@ -51,5 +51,6 @@
   },
   "decision": "Keep the daily driver on its matching stock software for now; independently check remaining security support. Do not unlock/flash or launch a full ROM sync without exact variant sources, recovery and carrier acceptance evidence.",
   "priorVisualEvidence": "docs/android-a037u1-rooting-review.md",
-  "commercialToolAudit": "tools/mobile-backlog/octoplus-971.json"
+  "commercialToolAudit": "tools/mobile-backlog/octoplus-971.json",
+  "additionalReadinessAudit": "tools/mobile-backlog/readiness-sources.json"
 }

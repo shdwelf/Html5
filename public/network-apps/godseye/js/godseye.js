@@ -13,8 +13,7 @@
  *  Basemap: Natural Earth vector landmass drawn to a canvas texture,
  *  with an optional remote NASA Blue Marble imagery upgrade.
  */
-import * as THREE from "../vendor/three.module.min.js";
-import { OrbitControls } from "../vendor/OrbitControls.js";
+import { THREE, createGodseyeEarth, latLngToVector3, vector3ToLatLng } from "./godseye-earth.js";
 import * as sat from "../vendor/satellite-v6/satellite.es.js";
 import { PublicFeedGate } from "./godseye-network.js";
 import { FEED_POLICY, LiveFeedClient, parseGpCsv, normalizeAircraft, normalizeQuakes, normalizeVessels, feedFreshness, orbitalEpochUsable } from "./godseye-feeds.js";
@@ -53,26 +52,6 @@ const deg = (r) => (r * 180) / Math.PI;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const utc = (d = new Date()) =>
   d.toISOString().slice(11, 19) + "Z";
-
-function latLngToVector3(lat, lon, r, out = new THREE.Vector3()) {
-  const phi = rad(90 - lat);
-  const theta = rad(lon + 180);
-  out.set(
-    -r * Math.sin(phi) * Math.cos(theta),
-    r * Math.cos(phi),
-    r * Math.sin(phi) * Math.sin(theta)
-  );
-  return out;
-}
-
-function vector3ToLatLng(v) {
-  const r = v.length();
-  const lat = 90 - deg(Math.acos(clamp(v.y / r, -1, 1)));
-  let lon = deg(Math.atan2(v.z, -v.x)) - 180;
-  if (lon < -180) lon += 360;
-  if (lon > 180) lon -= 360;
-  return { lat, lon, r };
-}
 
 async function fetchJson(url, options) { return feedGate.load(url, "json", options); }
 
@@ -157,135 +136,14 @@ function boot(msg) {
 /* ------------------------------------------------------------------ */
 /* scene                                                               */
 /* ------------------------------------------------------------------ */
-const renderer = new THREE.WebGLRenderer({ canvas: $("stage"), antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x010403);
-
-const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.05, 14000);
-camera.position.copy(latLngToVector3(HOME.lat, HOME.lon, R * 3.1));
-
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.enableDamping = true;
-controls.dampingFactor = 0.08;
-controls.rotateSpeed = 0.55;
-controls.enablePan = false;
-controls.minDistance = R * 1.004;
-controls.maxDistance = R * 9;
-
-/* stars */
-{
-  const n = 2600;
-  const pos = new Float32Array(n * 3);
-  for (let i = 0; i < n; i++) {
-    const v = new THREE.Vector3().randomDirection().multiplyScalar(2400 + Math.random() * 900);
-    pos.set([v.x, v.y, v.z], i * 3);
-  }
-  const g = new THREE.BufferGeometry();
-  g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({
-    color: 0x9fd8c0, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.75, depthWrite: false,
-  })));
-}
-
-/* atmosphere glow */
-{
-  const glow = new THREE.Mesh(
-    new THREE.SphereGeometry(R * 1.16, 48, 48),
-    new THREE.ShaderMaterial({
-      uniforms: { c: { value: 0.42 }, p: { value: 4.2 }, glowColor: { value: new THREE.Color(0x2f8f6a) } },
-      vertexShader: `
-        varying float intensity;
-        uniform float c; uniform float p;
-        void main() {
-          vec3 vNormal = normalize(normalMatrix * normal);
-          intensity = pow(c - dot(vNormal, vec3(0.0, 0.0, 1.0)), p);
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }`,
-      fragmentShader: `
-        uniform vec3 glowColor; varying float intensity;
-        void main() { gl_FragColor = vec4(glowColor * intensity, intensity); }`,
-      side: THREE.BackSide,
-      blending: THREE.AdditiveBlending,
-      transparent: true,
-      depthWrite: false,
-    })
-  );
-  scene.add(glow);
-}
-
-/* globe */
-const globeCanvas = document.createElement("canvas");
-globeCanvas.width = 2048;
-globeCanvas.height = 1024;
-const globeTexture = new THREE.CanvasTexture(globeCanvas);
-globeTexture.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
-globeTexture.colorSpace = THREE.SRGBColorSpace;
-const globe = new THREE.Mesh(
-  new THREE.SphereGeometry(R, 96, 96),
-  new THREE.MeshBasicMaterial({ map: globeTexture })
-);
-scene.add(globe);
-
-/* ------------------------------------------------------------------ */
-/* vector basemap (Natural Earth → canvas)                             */
-/* ------------------------------------------------------------------ */
-function drawBaseTexture() {
-  const ctx = globeCanvas.getContext("2d");
-  const w = globeCanvas.width, h = globeCanvas.height;
-  const grad = ctx.createLinearGradient(0, 0, 0, h);
-  grad.addColorStop(0, "#041018");
-  grad.addColorStop(0.5, "#03141d");
-  grad.addColorStop(1, "#041018");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, w, h);
-
-  const px = (lon) => ((lon + 180) / 360) * w;
-  const py = (lat) => ((90 - lat) / 180) * h;
-
-  if (window.__gevCountries) {
-    ctx.fillStyle = "#0a1c12";
-    ctx.strokeStyle = "rgba(88, 200, 140, 0.42)";
-    ctx.lineWidth = 1;
-    const drawRing = (ring) => {
-      ctx.beginPath();
-      ring.forEach(([lon, lat], i) => {
-        const x = px(lon), y = py(lat);
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      });
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    };
-    for (const f of window.__gevCountries.features) {
-      const g = f.geometry;
-      if (!g) continue;
-      if (g.type === "Polygon") g.coordinates.forEach(drawRing);
-      else if (g.type === "MultiPolygon") g.coordinates.forEach((poly) => poly.forEach(drawRing));
-    }
-  }
-
-  /* graticule */
-  ctx.strokeStyle = "rgba(92, 214, 255, 0.07)";
-  ctx.lineWidth = 1;
-  for (let lon = -180; lon <= 180; lon += 15) {
-    ctx.beginPath(); ctx.moveTo(px(lon), 0); ctx.lineTo(px(lon), h); ctx.stroke();
-  }
-  for (let lat = -75; lat <= 75; lat += 15) {
-    ctx.beginPath(); ctx.moveTo(0, py(lat)); ctx.lineTo(w, py(lat)); ctx.stroke();
-  }
-  ctx.strokeStyle = "rgba(92, 214, 255, 0.16)";
-  ctx.beginPath(); ctx.moveTo(0, py(0)); ctx.lineTo(w, py(0)); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(px(0), 0); ctx.lineTo(px(0), h); ctx.stroke();
-  globeTexture.needsUpdate = true;
-}
+const earth = createGodseyeEarth({canvas:$("stage"),width:window.innerWidth,height:window.innerHeight,home:HOME,radius:R});
+const {renderer,scene,camera,controls,globe,globeCanvas,globeTexture,drawBaseTexture} = earth;
 
 async function loadCountries() {
   try {
     const gj = await fetchJson("./vendor/world/countries.geo.json", { timeout: 12000 });
     window.__gevCountries = gj;
+    earth.setCountries(gj);
     boot(`basemap: ${gj.features.length} landmass polygons`);
   } catch (err) {
     log(`basemap: vector land unavailable (${err.message || err})`, "warn");
@@ -298,8 +156,7 @@ async function upgradeImagery() {
   const active = () => feedGate.allowed && imageryGate.active(epoch) && $("optImagery").checked;
   if (!active()) return;
   const urls = [
-    "https://unpkg.com/three-globe/example/img/earth-blue-marble.jpg",
-    "https://raw.githubusercontent.com/turban/webgl-earth/master/images/2_no_clouds_4096.jpg",
+    "https://raw.githubusercontent.com/vasturiano/three-globe/a85ad71600c701bd70843a2272621626a6bec31f/example/img/earth-blue-marble.jpg",
   ];
   for (const url of urls) {
     if (!active()) return;

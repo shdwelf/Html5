@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "referenceDate": "2026-11-17",
+  "scope": "Focused provider-path review, not an exhaustive security audit, upstream runtime test or endorsement.",
+  "upstream": {
+    "repository": "https://github.com/bilawalsidhu/gods-eye-view",
+    "commit": "d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05",
+    "reportedCommitUtc": "2026-11-17T23:59:17Z",
+    "archive": "https://codeload.github.com/bilawalsidhu/gods-eye-view/tar.gz/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05",
+    "archiveSha256": "00ce493c2eafe79a4f65676733307ddb00b54d88955fa55f002fbc8664d1d8ad"
+  },
+  "reviewedFiles": [
+    {
+      "path": "LICENSE",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/LICENSE",
+      "bytes": 3236,
+      "sha256": "65bfc694b67094c80855179812bcac989da6e55840add547fd2e428b3e4175c3",
+      "readingScope": "complete",
+      "note": "Code-only MIT grant and exceptions for third-party data/assets."
+    },
+    {
+      "path": "DATA_SOURCES.md",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/DATA_SOURCES.md",
+      "bytes": 234744,
+      "sha256": "a725b2aa5befa567a6b04cf2ee16bf03a1f2b7c6c7c1bd6260521f30ecd62b45",
+      "readingScope": "provider sections",
+      "note": "Source inventory and provider licensing claims; checked against provider documentation, not accepted as terms on its own."
+    },
+    {
+      "path": "server/providers/space/celestrak.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/server/providers/space/celestrak.js",
+      "bytes": 9377,
+      "sha256": "c40e5ec8aba51027a5a6958f2f7fb8dea269b67632e5fb66f967142841547c1a",
+      "readingScope": "provider path",
+      "note": "Fixed groups, TLE/SATCAT URLs, six-hour GP disk cache, non-200 handling and stale response behavior."
+    },
+    {
+      "path": "src/data/spaceProviderRequests.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/src/data/spaceProviderRequests.js",
+      "bytes": 1140,
+      "sha256": "0ec9ec9233a2cff13f70dbf5d3dcb17862767fd72195c2dc8760f203fd74edc9",
+      "readingScope": "complete",
+      "note": "Actual upstream GP URL builder requests FORMAT=tle; local conversion deliberately requests CSV."
+    },
+    {
+      "path": "src/layers/satellites/source.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/src/layers/satellites/source.js",
+      "bytes": 2571,
+      "sha256": "19129fcc6bcabc99c893bbc70f42382abfb9f723c3f844d6a37ab161b01ca759",
+      "readingScope": "complete",
+      "note": "Same-origin satellite/SATCAT transport and stale header contract."
+    },
+    {
+      "path": "server/providers/aircraft/adsb-lol.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/server/providers/aircraft/adsb-lol.js",
+      "bytes": 7398,
+      "sha256": "3810973f747bfd35be17cebaaa0a7497a8bd16370b7afdec229e70a9e189599b",
+      "readingScope": "military proxy path",
+      "note": "Twelve-second cache, bounded fetch, coalescing, Retry-After behavior and stale response headers."
+    },
+    {
+      "path": "server/providers/aircraft/opensky.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/server/providers/aircraft/opensky.js",
+      "bytes": 31959,
+      "sha256": "1875fc8dc488fe4b496420caa37587deb7b8dfb68f1d2521e6c95960df2594cd",
+      "readingScope": "authentication/quotas/cache excerpts",
+      "note": "OAuth2 credentials, adaptive credit governor, source-age checks and cache fallback; not transplanted."
+    },
+    {
+      "path": "server/providers/vessels/ais-live.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/server/providers/vessels/ais-live.js",
+      "bytes": 14380,
+      "sha256": "66d6a32633a7f320627298ae9b8c377993fccc7578bb4d1b9b5194cec98c253d",
+      "readingScope": "subscription and route excerpts",
+      "note": "Backend-only key/socket, shared vessel snapshots, watchdog/backoff and missing-key behavior."
+    },
+    {
+      "path": "server/providers/vessels/ais-store.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/server/providers/vessels/ais-store.js",
+      "bytes": 15221,
+      "sha256": "e9f09651d80ce24178e5f0d1dde96034291609874c006fde386cbdc45f1a3a14",
+      "readingScope": "ingest/position/track excerpts",
+      "note": "Position vs static-data handling, timestamps and in-memory recent-path semantics."
+    },
+    {
+      "path": "src/layers/earthquakes/source.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/src/layers/earthquakes/source.js",
+      "bytes": 803,
+      "sha256": "fd04c42b6d7386bc262054b78611b87bf7c3a3e3c7a7fe815a22e4642080f2d3",
+      "readingScope": "complete",
+      "note": "Actual USGS all-day feed URL and schema boundary."
+    },
+    {
+      "path": "src/layers/earthquakes/records.js",
+      "url": "https://github.com/bilawalsidhu/gods-eye-view/blob/d146c4bb5a76bd45ca1f33b29e1d8b5c42c9de05/src/layers/earthquakes/records.js",
+      "bytes": 1635,
+      "sha256": "a35859b1cef9b6a5353aad1a62335444781ae7cb7191a1c975a05490e338aa56",
+      "readingScope": "complete",
+      "note": "Magnitude/coordinate validation and treatment of missing magnitudes."
+    }
+  ],
+  "providerDocuments": [
+    {
+      "id": "C1",
+      "url": "https://celestrak.org/usage-policy.php",
+      "read": "chunks 0 and 1",
+      "finding": "Compressed CSV, two-hour GP interval, stop all requests on non-200; 500/503 stop at least 15 minutes; investigate redirects/4xx."
+    },
+    {
+      "id": "C2",
+      "url": "https://celestrak.org/NORAD/documentation/gp-data-formats.php",
+      "read": "format/query/background portion",
+      "finding": "OMM field names in CSV/JSON; UTC/TEME/SGP4 defaults; TLE cannot represent catalog IDs above 99999. Provider banner/index clocks are not session-date evidence."
+    },
+    {
+      "id": "A1",
+      "url": "https://www.adsb.lol/docs/open-data/api/",
+      "read": "complete returned document",
+      "finding": "500 unkeyed requests/day/IP, 429 Retry-After, ODbL; this page says midnight UTC."
+    },
+    {
+      "id": "A2",
+      "url": "https://api.adsb.lol/docs",
+      "read": "complete returned document",
+      "finding": "500 unkeyed requests/day/IP; /v2/ is metered; regional maximum 250nm; this API document says fixed 24-hour bucket NOT midnight UTC. Conversion uses rolling 24h to avoid assuming alignment."
+    },
+    {
+      "id": "U1",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php",
+      "read": "complete returned document",
+      "finding": "GeoJSON generation time vs event time, coordinates lon/lat/depth; all-day feed updated every minute."
+    },
+    {
+      "id": "U2",
+      "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+      "read": "complete returned document",
+      "finding": "USGS-authored data U.S. public domain, credit requested; third-party works/logos have separate restrictions."
+    },
+    {
+      "id": "S1",
+      "url": "https://aisstream.io/documentation",
+      "read": "chunks 0 and 1",
+      "finding": "Server-side key, no direct browser connections, bounded subscriptions, permessage-deflate, three-second initial subscribe, 3 account/IP connections, no SLA or replay guarantee."
+    },
+    {
+      "id": "S2",
+      "url": "https://aisstream.io/terms-of-service",
+      "read": "fetch failed",
+      "finding": "Full terms were not retrieved; documentation is not blanket redistribution/commercial permission."
+    }
+  ],
+  "notEstablished": [
+    "Actual live-provider success in the app/relay",
+    "AIS authentication or live vessel coverage",
+    "All-repository security review",
+    "Commercial redistribution clearance for every data source",
+    "Android APK/device or webxdc messenger runtime support"
+  ],
+  "supplementalCacheNote": "A later upstream-head cache/compare was inherited; it is not the reference-date source pin, proof of a full current-HEAD audit, or historical runtime evidence."
+}

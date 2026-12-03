@@ -1,0 +1,13 @@
+{
+  "schema": "a03s-user-approvals/1",
+  "requestedModel": "SM-A037U1",
+  "scope": "approval-status-only",
+  "approvals": {
+    "build": true,
+    "unlock": true,
+    "flash": true
+  },
+  "basis": "Explicit user request to mark all build/unlock/flash approvals true.",
+  "executionRequested": false,
+  "meaning": "Records the user's approval labels only. Does not establish technical readiness, compatibility, working recovery or data preservation, and does not request that any operation run."
+}
