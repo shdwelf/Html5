@@ -1,5 +1,28 @@
 # App restoration backlog — original tabbed suite, not branded clones
 
+## Active continuation — code work and owner gates remain separate
+
+See [the active queue and Copilot handoff](backlog/README.md),
+[`queue.json`](backlog/queue.json) and
+[the runnable task prompt](../.github/prompts/complete-backlog.prompt.md).
+The normalized original register is **31 terminal tasks: 30 done, T9.3 declined**;
+its historical stream labels must not be reopened/re-closed as new work.
+The current aggregate source audit is **196 artifacts / 177 pending reviews**,
+not unique missing apps. Catalogs remain **106 public / 110 network / 2 private**.
+
+The actual **439-record CTF payload/runtime is now repaired locally**, with
+inert source extraction/rendering, useful offline operations and real saved
+JSON/HTML reboots. Public source-rights/provenance, packaging and native-release
+acceptance remain open; no public app is added. See
+[`tools/ctf-database/README.md`](../tools/ctf-database/README.md).
+
+PR263/264/265/266 are merged; [the baseline receipt](backlog/baseline.json)
+retains the successful disposable GEE installation and bf49's actual **21/21**
+native result. These old receipts do not certify new edits. Subsequent sections
+retain earlier scoped evidence, not a claim that old 109-app/local-only stages
+or earlier PR-open statuses describe the present. The linked private Copilot
+chat requires sign-in here: **no message was sent or Autopilot mode changed**.
+
 ## Correction to the earlier “six restored apps” claim
 
 The three previous **Zen Wallet / BIP-39 Haiku / Haikuie** replacements were the same interface. They are **not three faithful independent restorations**. The catalog now lists **four unique additions/restorations**: Network Topology, NetScope, Cybervault and the original **Haiku Workbench Gen2**. Three old URLs remain explicitly labeled compatibility redirects to the **one integrated Haiku Research tab**. Their historical XDC filenames contain the same **complete portable suite**, not offline-breaking redirects.
@@ -115,13 +138,13 @@ identity and the remembered installation's geometry remain open.
 
 ## Complete source accounting, not silent publication
 
-The earlier audit's **189 original imported artifacts** plus two maintained templates produced a **191-artifact apps-only slice**. The auditor now explicitly includes the **two root Gen2 uploads**, producing **193 source artifacts**. The second is marked **preserved-identical-duplicate**; the three old brand originals are **preserved-legacy-alias**, not extra completions. Source counts are **not unique-app counts**. No blanket scan/publication of all root HTML or personal datasets was authorized.
+The earlier audit's **189 original imported artifacts** plus two maintained templates produced a **191-artifact apps-only slice**, then **193** with the two explicit root Gen2 uploads. The fresh aggregate audit now covers **196 source artifacts**. These are versioned source artifacts, **not unique-app counts**. The second root copy remains **preserved-identical-duplicate** and the three old brand originals remain **preserved-legacy-alias**, not extra completions. No blanket scan/publication of all root HTML or personal datasets was authorized.
 
-The **173** pending source artifacts are unchanged:
+The current **177** pending source artifacts are **54+45+27+22+29** (the earlier snapshot was 173, with 50 general-review artifacts). The local-only CTF repair does not approve publication or remove its original from this pending triage:
 
 | Disposition | Count | Gate |
 | --- | ---: | --- |
-| General review required | 50 | Completeness, provenance, privacy and useful runtime validation |
+| General review required | 54 | Completeness, provenance, privacy and useful runtime validation |
 | Remote dependency review | 45 | Pin/localize dependencies, remove telemetry and prove offline behavior |
 | Wallet/security review | 27 | Canonical primitives/vectors, bounded state/errors, authenticated imports and explicit secret policy |
 | Personal/private review | 22 | Preserve privately; no automatic publication/backup; exact verified recipient |
@@ -177,11 +200,11 @@ No extra public restoration is counted: catalogs stay **106/109/2**, and public 
 
 - **CMVP installation sections are now read, not executed or deployment-verified.** Direct NIST certificates establish Virtru 4440 is Historical, OpenSSL 4985 covers Provider **3.1.2** on specified desktop OEs, and BoringCrypto 5244 covers **20240805 / bcm.o** on specified Android 15 Pixel/Linux OEs. Full 89-/38-page policies were obtained through a pinned, hash-recorded GitHub archive to overcome direct extraction's page-30 limit. The report explicitly distinguishes those copies from live NIST status and does **not** assert fresh full-binary equality. §11 review records per-machine `fipsinstall -pedantic`/configuration restrictions, exact BoringCrypto source digest/tool versions/identity checks, key-separation duties, and a visible missing CMake-generation step in the BoringCrypto recipe. Primary-artifact comparison, vendor resolution of recipe gaps, an exact build/OE, service indicators, entropy/IV/zeroization and installation tests remain prerequisites—not implied by this research.
 - The separate typed **Recovery suite** still uses discontinued CryptoJS/default-key/cookie persistence and the old Banano SDK/unbounded MonKey path. Installing noble/scure or implementing the new integrated tab does **not** migrate those callsites. Their authenticated/legacy-migration and UI work remains open, explicitly enumerated in the research document.
-- GCWizard, the latest complete cipher-suite edition, CTF payload repair and other dependency-bound utilities remain secondary backlog. No additional shell is counted as a restored app.
+- GCWizard, the latest complete cipher-suite edition and other dependency-bound utilities remain executable backlog. The actual 439-record CTF runtime is repaired and tested locally; rights/provenance, public packaging and applicable native-release acceptance remain open. No local-only runtime or additional shell is counted as a public restored app.
 
 ## Broader backlog preserved
 
-Keep the user-prioritized **SoCal Subsurface** survey layer and native datum/authority/recovery/cutoff distinctions; all **500** Keyspace asset states; actual sound/export tests; private-recipient, reduced permissions and private-upload gates. Continue WAX/book/school/Keybase/SASIxp work without publishing private notes or re-asking already confirmed Sellers/settlement facts. Keybase **does have full Android application source/build scripts using Go gomobile/AAR**; a standalone CLI APK and full-app build are separate work. No authenticated secret-key export or security reset is implied. Complete Wiki/JAR/privacy review and the original normalized 31-task register remain open as scoped.
+Keep the user-prioritized **SoCal Subsurface** survey layer and native datum/authority/recovery/cutoff distinctions; all **500** Keyspace asset states; actual sound/export tests; private-recipient, reduced permissions and private-upload gates. Continue WAX/book/school/Keybase/SASIxp work without publishing private notes or re-asking already confirmed Sellers/settlement facts. Keybase **does have full Android application source/build scripts using Go gomobile/AAR**; a standalone CLI APK and full-app build are separate work. No authenticated secret-key export or security reset is implied. Further Wiki/JAR/privacy follow-ups remain open as scoped. The original normalized 31-task register is already terminal: **30 done + T9.3 declined**; do not reopen/re-close it.
 
 
 ## Current working-tree continuation (not a new release receipt)
@@ -192,4 +215,4 @@ Keep the user-prioritized **SoCal Subsurface** survey layer and native datum/aut
 - **Volumes:** approved 38/68 independent installs preserve exact 106 and existing stable origins, without automatic migration. The four-profile native build/size/privacy/co-install work remains gated; source and synthetic-ZIP tests are not compiled-APK results. No 100,000,000-byte cap increase, app omission or chunk substitution is authorized.
 - **VM:** no QCOW2 guest installed, encrypted or boot-tested. The Open GEE runbook is not a completed guest; actual Fusion/MrSID import/build/publish remains open.
 
-These scoped local results do not supersede the older receipts or establish exact-head CI, native devices, messenger hosts, printing or independent legal/security review. **PR263 remains open; no merge is justified by the local browser results alone.**
+These scoped local results do not supersede the older receipts or establish exact-head CI, native devices, messenger hosts, printing or independent legal/security review. **PR263 and subsequent PR264/265/266 are now merged; see the separate historical baseline receipt. New code still needs its own applicable checks, and local browser results alone never justify merge.**

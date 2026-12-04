@@ -1,0 +1,217 @@
+{
+  "schema": "html5-active-backlog/1",
+  "scope": "Executable continuation plus explicit owner/environment gates; not a replacement for the terminal original task register or a public mixed/private source inventory.",
+  "branch": "arena/74f27a74-html5",
+  "originalRegister": {
+    "file": "docs/agent-backlog-2026-10-21.json",
+    "sha256": "c0e8d40044150f42e428ad4bdee75e8f645366bbb3bac6cb2a08acb4a97bb5e2",
+    "tasks": 31,
+    "done": 30,
+    "declined": [
+      "T9.3"
+    ],
+    "reopenHistoricalStreams": false
+  },
+  "sourceAccounting": {
+    "auditHead": "bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8",
+    "sources": 196,
+    "pendingSourceArtifacts": 177,
+    "countsAreUniqueApps": false,
+    "fullMixedPrivateInventoryPublished": false,
+    "pending": {
+      "review-required": 54,
+      "dependency-review-required": 45,
+      "security-review-required": 27,
+      "private-review-required": 22,
+      "unbuilt-placeholder": 29
+    },
+    "publicApps": 106,
+    "networkApps": 110,
+    "privateAndroidApps": 2,
+    "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
+    "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
+    "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition."
+  },
+  "nextExecutableTask": "gcwizard",
+  "tasks": [
+    {
+      "id": "gcwizard",
+      "state": "ready-for-code-review",
+      "sources": [
+        "apps/GCWizard-Offline-Standalone.html",
+        "apps/GCWizard-offline.html"
+      ],
+      "work": "Compare complete utility payloads, preserve variants, strip tracking/fonts, localize licensed dependencies and repair real operations before a catalog entry.",
+      "acceptance": [
+        "Pinned original hashes and a reviewed provenance/license decision",
+        "Independent representative cipher/coordinate/utility vectors and safe error states",
+        "Mandatory actual offline Chromium operations, downloads/re-imports, no startup network, 320px layout",
+        "Only after approval: deterministic packaging, exact catalog/volume identities, applicable exact-head native CI"
+      ]
+    },
+    {
+      "id": "cipher-suite",
+      "state": "ready-for-code-review",
+      "sources": [
+        "apps/Cipher-Machines-and-Cryptology-Suite-2026-08-02 (1).html"
+      ],
+      "work": "Confirm the latest complete supplied edition against preserved variants, repair/localize it rather than substitute a smaller disconnected shell.",
+      "acceptance": [
+        "Per-operation known-answer/round-trip vectors, empty/invalid/bounds cases",
+        "Inert rendering, no telemetry or network, licensed local dependencies",
+        "Actual Chromium flows, real exports/imports and deterministic portable package",
+        "Review source rights and exact public/Android allowlists before release"
+      ]
+    },
+    {
+      "id": "ctf-database",
+      "state": "implemented-locally-release-blocked",
+      "sources": [
+        "apps/CTF_Problem_Database_Offline.html",
+        "tools/ctf-database/README.md"
+      ],
+      "implementation": "Pinned data-only AST extraction and guarded structural repairs preserve all 439 actual supplied records; standalone local search/filter/sort/details and JSON/HTML downloads. Challenge snippets are inert, with no imported runtime or telemetry.",
+      "localEvidence": {
+        "unitCommand": "node --test tests/ctf-database.test.mjs",
+        "browserCommand": "node tests/ctf-database-browser.mjs",
+        "freshnessCommands": [
+          "node tools/ctf-database/build-local.mjs",
+          "node tools/ctf-database/build-local.mjs --check"
+        ],
+        "unitLog": ".cache/copilot-backlog/final-focused-node.tap",
+        "browserLog": ".cache/copilot-backlog/ctf-browser.tap",
+        "nativeAcceptance": false,
+        "publicCatalogAdded": false,
+        "unitTestCases": 7,
+        "additionalHandoffCasesInUnitLog": 5,
+        "browserTestCases": 4,
+        "failed": 0,
+        "skipped": 0,
+        "scope": "Final local test runs only; no remote CI, Android, public release, rights or security-audit acceptance is implied."
+      },
+      "remainingGates": [
+        "Owner/source-rights and provenance decision before public dataset redistribution",
+        "If approved, reviewed catalog/XDC/Android packaging and applicable exact-head CI",
+        "Imported event/flag/solution accuracy is not independently verified"
+      ]
+    },
+    {
+      "id": "legacy-recovery-migration",
+      "state": "ready-for-code-review",
+      "sources": [
+        "src/lib/wallet.ts",
+        "src/lib/vaultfile.ts",
+        "src/components/HaikuWallet.tsx",
+        "docs/research/creative-suite/crypto-module-review.md"
+      ],
+      "work": "Migrate every live typed Recovery CryptoJS/default-key/cookie callsite with explicit legacy-file migration and memory-only secret state; the integrated suite did not migrate this lineage.",
+      "acceptance": [
+        "Authenticated encryption with required nondefault password and fresh salt/IV; independent format/vector tests",
+        "Wrong-password/tampered/oversized/authenticated-invalid input preserves the current session",
+        "Clear/unmount/input races cannot repopulate cleared state or export stale secrets",
+        "No cookie/localStorage secret writes, transparent compatibility warnings and no destructive legacy backup deletion",
+        "Vitest/TypeScript plus actual browser encrypted export/re-import; no custody/CMVP/security-audit claim"
+      ]
+    },
+    {
+      "id": "dependency-bound-utilities-portals",
+      "state": "ready-for-bounded-triage",
+      "sources": [
+        "scripts/audit-app-source-inventory.mjs",
+        "docs/app-restoration-backlog.json"
+      ],
+      "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
+      "acceptance": [
+        "No blanket public allowlist or root-HTML/private archive publication",
+        "Pinned legitimate dependencies, licenses, privacy review and useful real runtime flows",
+        "No fabricated live services; record precise source/owner blockers and move to the next unblocked utility"
+      ]
+    },
+    {
+      "id": "other-wallet-ens-banano-variants",
+      "state": "security-review-required",
+      "sources": [
+        "docs/research/creative-suite/crypto-module-review.md",
+        "docs/app-restoration-backlog.json"
+      ],
+      "work": "After the typed Recovery migration, review actual variant semantics, canonical derivations, memory/storage/import policies and bounded MonKey behavior; compatibility aliases are not unique restorations.",
+      "acceptance": [
+        "Independent canonical vectors and error/cancel/race controls",
+        "No default-key persistence, fabricated balances, signing/custody claims or restricted artwork redistribution",
+        "Independent security review remains explicitly separate from implementation tests"
+      ]
+    }
+  ],
+  "blockedGates": [
+    {
+      "id": "phone-daily-driver",
+      "requires": "Actual owner SM-A037U1/DS build/CSC/boot state, verified supported unlock/source/restore chain, actual builder storage and physical acceptance. Approvals remain true but technical readiness is not inferred.",
+      "acceptance": "Calls/SMS/camera/IMS/VoLTE plus rollback and daily-driver evidence; resolve conflicting 10/19 GB free reports.",
+      "reference": "docs/octoplus-a03s-source-review.md"
+    },
+    {
+      "id": "vm-installations",
+      "requires": "An adequately provisioned authorized guest environment and authenticated installation media/rights for the scoped DSL/Antsle/Buscador alternatives.",
+      "acceptance": "Fresh-disk install, clean shutdown, detached ISO, independent QCOW2 boot and persisted-change/reboot evidence; not sector conversion.",
+      "reference": "docs/virtualization-backlog-source-review.md"
+    },
+    {
+      "id": "persistent-gee",
+      "requires": "Owner-approved persistent storage/encryption-key handling and a suitable VM/GUI environment. Disposable Fusion/Server installation already succeeded; do not repeat it as new progress.",
+      "acceptance": "Installed encrypted bootable QCOW2, GUI, actual USGS import, globe build, publish/readback and separately measured source/import/database/disk sizes.",
+      "reference": "tools/earthenterprise/README.md"
+    },
+    {
+      "id": "sdr-hardware-clarification",
+      "requires": "Clarification of unspecified hacked/decryption goals and authorized device/provider configuration if requested.",
+      "acceptance": "Keep real I/Q replay/FFT/authorized Kiwi input separate from WebSDR audio, USB/libhackrf emulation, static Ghidra analysis and unimplemented QEMU hardware.",
+      "reference": "docs/sdr-workbench-source-review.md"
+    },
+    {
+      "id": "provider-publication-private-account-rights",
+      "requires": "Exact public-safe scope/rights and owner-only credentials/configuration where actually necessary. Enabled connectors are not blanket account access or publication permission.",
+      "acceptance": "Real consented live-provider and original-time evidence, selected-only GitHub Wiki publication, exact-recipient ciphertext-only private delivery and independent security/rights decisions. Preserve scoped WAX/book/school/Keybase/SASIxp research without publishing personal records.",
+      "reference": "docs/app-restoration-backlog.md"
+    },
+    {
+      "id": "physical-host-printing-acceptance",
+      "requires": "Owner hardware, actual messenger/Webxdc hosts and a physical printer/binding proof.",
+      "acceptance": "Measured real-host/device and duplex/binding results, not CI, calibration PDFs, synthetic native save doubles or local browser results.",
+      "reference": "docs/document-workshop-research.md"
+    }
+  ],
+  "releaseGate": {
+    "historicalReceipt": "docs/backlog/baseline.json",
+    "acceptOldCiForNewHead": false,
+    "sourceApkByteLimit": 100000000,
+    "nativeCases": [
+      8,
+      8,
+      3,
+      1,
+      1
+    ],
+    "requiredNativeFailures": 0,
+    "requiredNativeSkips": 0,
+    "requiredPhaseExits": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "independentSmokeGates": [
+      "network-icons",
+      "volume-coinstall",
+      "webview"
+    ],
+    "wholeBacklogComplete": false
+  },
+  "copilotHandoff": {
+    "prompt": ".github/prompts/complete-backlog.prompt.md",
+    "messageSentToLinkedChat": false,
+    "autopilotMode": "not-observed-not-changed",
+    "repositoryTaskCreated": false,
+    "reason": "The supplied private conversation redirects to GitHub sign-in in this environment. No authenticated browser/session-control tool is available. Saving a prompt or querying the repository task list does not dispatch it."
+  }
+}
