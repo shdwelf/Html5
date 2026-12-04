@@ -247,3 +247,17 @@ leaves consent untouched until an actual touch. This is **not** Java compilation
 or native acceptance. All five native phases and all three smoke gates still
 must rerun on the new exact code head before merging; the failed run remains
 part of the evidence.
+
+The follow-up head `5f524873f8836edaf7423034d53fb9869b98d1fc` then hit a
+**pre-compilation source-contract failure**, not a native result: the local
+export guard still expected the root DOM hit-test text inside Java after it
+moved into the shared renderer probe. The failure was reproduced locally
+(**8 / 1 / 0**). Its assertions now follow the real delegation and additionally
+require the probe's hit test, visual-viewport offsets, associated-label binding,
+three enabled/hit-testable frames and absence of DOM consent/click mutation;
+all framed-ancestor, foreground, picker, native-input and callback-budget guards
+remain. The exact affected CI commands then pass locally: sound/export
+**13 / 0 / 0** and complete app/backlog controls **115 / 0 / 0** (overlapping),
+plus the **10 / 0 / 0** Recovery contracts. A fresh exact-head native run is
+still required; no failed native phase was converted to success by this
+source-contract adjustment.
