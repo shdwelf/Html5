@@ -1,0 +1,65 @@
+name: Typed Recovery migration review
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/typed-recovery-review.yml'
+      - 'src/**'
+      - 'test/**'
+      - 'tests/recovery-*.mjs'
+      - 'tests/lib-recovery-reference.mjs'
+      - 'tests/lib-browser.mjs'
+      - 'tests/fixtures/recovery-legacy.json'
+      - 'tools/recovery-review/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - 'vitest.config.ts'
+      - 'tsconfig.json'
+      - 'bip39-haiku-workbench.html'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: typed-recovery-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  typed-recovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the existing exact graph without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Typecheck and require the full Vitest suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/recovery-review/logs
+          npx tsc --noEmit 2>&1 | tee .cache/recovery-review/logs/typecheck.log
+          npx vitest run --maxWorkers=2 2>&1 | tee .cache/recovery-review/logs/vitest.log
+          node --test tests/recovery-migration-contract.test.mjs 2>&1 | tee .cache/recovery-review/logs/contracts.tap
+      - name: Build the canonical typed entry and require actual Chromium/download/file-runtime tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tests/recovery-wallet-browser.mjs 2>&1 | tee .cache/recovery-review/logs/browser.tap
+          node tools/recovery-review/build-local.mjs --check
+          TZ=Pacific/Honolulu node tools/recovery-review/build-local.mjs --check
+          TZ=Europe/Berlin node tools/recovery-review/build-local.mjs --check
+      - name: Retain text diagnostics only, never vault/download/session files or the complete local app
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: typed-recovery-public-fixture-diagnostics
+          path: .cache/recovery-review/logs/*
+          if-no-files-found: warn
+          retention-days: 7
+      # No recipient, private inventory, owner mnemonic, saved vault, HTML bundle,
+      # catalog/Android regeneration or claimed device/security acceptance here.

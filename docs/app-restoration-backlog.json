@@ -119,8 +119,8 @@
     },
     {
       "id": "legacy-recovery-migration",
-      "status": "review-pending",
-      "scope": "Migrate every live typed Recovery CryptoJS/default-key/cookie callsite with explicit legacy-file migration and memory-only secret state; the integrated suite did not migrate this lineage."
+      "status": "implemented-locally-release-blocked",
+      "scope": "Migrated live typed Recovery vault/CryptoJS/default-key/cookie callsites and automatic secret pipe/queue storage to explicit bounded AES-GCM files and memory-only state. Preserved v1/v2 layouts/wiki interoperability/local LZMA2; independent passwords/confirmation, strict whole-collection BIP39/address validation, atomic merges, cross-source generation/mounted guards, fail-closed CSPRNG, selected-only consented read-only CBC/MD5 legacy import and native-WebCrypto hash-CSP standalone v1 reader. Originals and old backups are untouched. Separate MonKey/SDK/ENS variants remain gated. Evidence/limits: tools/recovery-review/README.md and docs/backlog/queue.json."
     },
     {
       "id": "dependency-bound-utilities-portals",
@@ -599,7 +599,33 @@
       "remoteCi": "Inspect the new follow-up PR exact-head jobs; previous PR261 success is historical, not these edits.",
       "catalogsUnchanged": "106 public / 109 network / 2 private; no public/private allowlist change"
     },
-    "activeContinuationEvidence": "Local CTF/unit/browser commands and historical native baseline are separated in docs/backlog/queue.json and baseline.json; older nested validation results below remain scoped to their original heads."
+    "activeContinuationEvidence": "Local CTF/unit/browser commands and historical native baseline are separated in docs/backlog/queue.json and baseline.json; older nested validation results below remain scoped to their original heads.",
+    "typedRecoveryLocalEvidence": {
+      "report": "tools/recovery-review/README.md",
+      "typecheck": "passed",
+      "fullVitest": {
+        "passed": 383,
+        "failed": 0,
+        "skipped": 0,
+        "files": 40,
+        "focusedSubsetIncluded": 116,
+        "newCasesIncluded": 43
+      },
+      "nodeContracts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "actualChromium": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "publicCatalogAdded": false,
+      "nativeAcceptance": false,
+      "independentSecurityAudit": false,
+      "scope": "Canonical typed route only; no blanket migration of original archived codebases or the separate old Banano SDK. Use exact-head checks for remote CI; local results are not native/rights/release acceptance."
+    }
   },
   "standingGates": [
     "Preserve original sources and provenance; deterministic archives are not device acceptance.",
@@ -635,7 +661,7 @@
   "research": {
     "maintainedPrimitivesAndCmvp": "docs/research/creative-suite/crypto-module-review.md",
     "fullPolicyInstallationReview": "Read complete OpenSSL/BoringCrypto sections 10/11 through pinned hash-recorded GitHub PDF copies; live NIST status and directly readable portions cross-checked. Full live-NIST PDF binary equality, vendor recipe-gap resolution, prescribed source-archive/build verification and installation remain unperformed.",
-    "legacyRecoveryCryptoJsSdkMigration": "not-completed; callsites explicitly listed in research document",
+    "legacyRecoveryCryptoJsSdkMigration": "Typed vault/CryptoJS/default-key/cookie and automatic secret pipe persistence migrated and tested locally; independent explicit GCM files plus consented read-only CBC legacy import. Direct CryptoJS removed; old Banano SDK/transitive CryptoJS/MonKey/ENS security migration remains separate and incomplete. See tools/recovery-review/README.md.",
     "noAppCmvpClaim": true,
     "documentWorkshop": {
       "report": "docs/document-workshop-research.md",
@@ -693,6 +719,7 @@
     "handoff": "docs/backlog/README.md",
     "prompt": ".github/prompts/complete-backlog.prompt.md",
     "wholeBacklogComplete": false,
-    "originalRegister": "31 terminal tasks: 30 done and T9.3 declined; do not reopen/re-close historical stream labels."
+    "originalRegister": "31 terminal tasks: 30 done and T9.3 declined; do not reopen/re-close historical stream labels.",
+    "nextExecutableTask": "dependency-bound-utilities-portals"
   }
 }

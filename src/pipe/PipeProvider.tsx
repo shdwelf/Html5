@@ -10,53 +10,14 @@ import {
 } from "react";
 import { MAX_PIPES, type Delivery, type Pipe, type PipeDraft } from "./types";
 
-// ---------------------------------------------------------------------------
-// Storage
-// ---------------------------------------------------------------------------
-// Pipes are intentionally persisted: the inbox is a parking area, and losing it
-// on refresh (the old behaviour) made "pipe to app" useless across reloads.
-// Deliveries are persisted too so a payload sent at a tool that has not been
-// opened yet still arrives after a reload.
-
-const PIPES_KEY = "bhw.pipes.v1";
-const QUEUE_KEY = "bhw.pipeQueue.v1";
-
-function readJSON<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as T) : fallback;
-  } catch {
-    // Corrupt or unavailable storage must never take the app down.
-    return fallback;
-  }
-}
-
-function writeJSON(key: string, value: unknown) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-  } catch {
-    // Quota exceeded / private mode: degrade to in-memory only.
-  }
-}
-
-/**
- * Collision-resistant id.
- *
- * The previous implementation used `Math.random().toString(36).substring(2,10)`
- * which collides often enough to matter once the inbox holds a handful of rows
- * keyed by id (React key warnings, and removePipe deleting the wrong entry).
- */
+// Payloads may contain mnemonics/private data. Inbox AND pending deliveries are
+// session-memory only. Never restore, overwrite or delete historical browser
+// backups (bhw.pipes.v1 / bhw.pipeQueue.v1). Reload/provider unmount discards
+// this session; explicit Clear discards both the inbox and pending deliveries.
+// IDs are non-secret, monotonic within this runtime, with no random fallback.
+let sequence = 0;
 function newId(): string {
-  try {
-    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
-      return crypto.randomUUID();
-    }
-  } catch {
-    /* fall through */
-  }
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+  return `pipe-${++sequence}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -65,7 +26,7 @@ function newId(): string {
 
 interface PipeContextValue {
   pipes: Pipe[];
-  /** Park data in the inbox. Returns the stored pipe. */
+  /** Park data in the session-only inbox. Returns the in-memory pipe. */
   pushPipe: (draft: PipeDraft) => Pipe;
   /** Read a pipe's content without removing it. `null` only when absent. */
   peekPipe: (id: string) => string | null;
@@ -92,14 +53,9 @@ export function PipeProvider({
   children: ReactNode;
   initialTab: string;
 }) {
-  const [pipes, setPipes] = useState<Pipe[]>(() => readJSON<Pipe[]>(PIPES_KEY, []));
-  const [queue, setQueue] = useState<Delivery[]>(() =>
-    readJSON<Delivery[]>(QUEUE_KEY, [])
-  );
+  const [pipes, setPipes] = useState<Pipe[]>([]);
+  const [queue, setQueue] = useState<Delivery[]>([]);
   const [activeTab, setActiveTab] = useState(initialTab);
-
-  useEffect(() => writeJSON(PIPES_KEY, pipes), [pipes]);
-  useEffect(() => writeJSON(QUEUE_KEY, queue), [queue]);
 
   const pushPipe = useCallback((draft: PipeDraft): Pipe => {
     const pipe: Pipe = { ...draft, id: newId(), createdAt: Date.now() };
@@ -114,14 +70,17 @@ export function PipeProvider({
       // `??` not `||`: an empty string is legitimate content, not a miss.
       return hit?.content ?? null;
     },
-    [pipes]
+    [pipes],
   );
 
   const removePipe = useCallback((id: string) => {
     setPipes((prev) => prev.filter((p) => p.id !== id));
   }, []);
 
-  const clearPipes = useCallback(() => setPipes([]), []);
+  const clearPipes = useCallback(() => {
+    setPipes([]);
+    setQueue([]);
+  }, []);
 
   const sendToTool = useCallback(
     (toolId: string, draft: PipeDraft) => {
@@ -136,11 +95,11 @@ export function PipeProvider({
       // Queue, never overwrite: two sends in a row must both arrive.
       setQueue((prev) => [...prev, delivery]);
       // Keep a copy in the inbox so the payload is recoverable if the user
-      // navigates away before the target tool picks it up.
+      // navigates away before the target tool picks it up, within this mounted session only.
       pushPipe(draft);
       setActiveTab(toolId);
     },
-    [pushPipe]
+    [pushPipe],
   );
 
   const ackDelivery = useCallback((id: string) => {
@@ -170,7 +129,7 @@ export function PipeProvider({
       queue,
       ackDelivery,
       activeTab,
-    ]
+    ],
   );
 
   return <PipeContext.Provider value={value}>{children}</PipeContext.Provider>;
@@ -192,7 +151,7 @@ export function usePipe(): PipeContextValue {
  */
 export function usePipeReceiver(
   toolId: string,
-  onReceive: (delivery: Delivery) => void
+  onReceive: (delivery: Delivery) => void,
 ) {
   const { queue, ackDelivery } = usePipe();
   const handler = useRef(onReceive);

@@ -1,15 +1,14 @@
-// Cryptographic random bytes with a graceful fallback for non-secure
-// contexts (file:// pages in some engines). Used for vault salts and IVs.
+/** Cryptographic randomness is mandatory for vault salts/IVs and record IDs. */
 export function randomBytes(n: number): Uint8Array {
-  const out = new Uint8Array(n);
-  const g = globalThis.crypto;
-  if (g?.getRandomValues) {
-    g.getRandomValues(out);
-  } else {
-    // Decoding escape hatch: Math.random is not cryptographic, but this path
-    // only triggers where WebCrypto is entirely unavailable, and a vault salt
-    // generated there is still better than refusing to export.
-    for (let i = 0; i < n; i++) out[i] = Math.floor(Math.random() * 256);
+  if (!Number.isSafeInteger(n) || n < 1 || n > 65536) {
+    throw new RangeError(
+      "Random byte count must be an integer from 1 through 65536.",
+    );
   }
-  return out;
+  if (!globalThis.crypto?.getRandomValues) {
+    throw new Error(
+      "Secure randomness is unavailable; encryption/generation is refused.",
+    );
+  }
+  return globalThis.crypto.getRandomValues(new Uint8Array(n));
 }

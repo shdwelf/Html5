@@ -32,7 +32,7 @@
     "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
     "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition."
   },
-  "nextExecutableTask": "legacy-recovery-migration",
+  "nextExecutableTask": "dependency-bound-utilities-portals",
   "tasks": [
     {
       "id": "gcwizard",
@@ -143,11 +143,16 @@
     },
     {
       "id": "legacy-recovery-migration",
-      "state": "ready-for-code-review",
+      "state": "implemented-locally-release-blocked",
       "sources": [
         "src/lib/wallet.ts",
         "src/lib/vaultfile.ts",
+        "src/lib/recoveryVault.ts",
+        "src/lib/legacyVault.ts",
+        "src/lib/vaultDecryptor.ts",
         "src/components/HaikuWallet.tsx",
+        "src/pipe/PipeProvider.tsx",
+        "tools/recovery-review/README.md",
         "docs/research/creative-suite/crypto-module-review.md"
       ],
       "work": "Migrate every live typed Recovery CryptoJS/default-key/cookie callsite with explicit legacy-file migration and memory-only secret state; the integrated suite did not migrate this lineage.",
@@ -157,6 +162,42 @@
         "Clear/unmount/input races cannot repopulate cleared state or export stale secrets",
         "No cookie/localStorage secret writes, transparent compatibility warnings and no destructive legacy backup deletion",
         "Vitest/TypeScript plus actual browser encrypted export/re-import; no custody/CMVP/security-audit claim"
+      ],
+      "implementation": "Migrated live typed Recovery vault/CryptoJS/default-key/cookie callsites and automatic secret pipe/queue storage to explicit bounded AES-GCM files and memory-only state. Preserved v1/v2 layouts/wiki interoperability/local LZMA2; independent passwords/confirmation, strict whole-collection BIP39/address validation, atomic merges, cross-source generation/mounted guards, fail-closed CSPRNG, selected-only consented read-only CBC/MD5 legacy import and native-WebCrypto hash-CSP standalone v1 reader. Originals and old backups are untouched. Separate MonKey/SDK/ENS variants remain gated.",
+      "localEvidence": {
+        "unitCommand": "npx vitest run --maxWorkers=2",
+        "unitCases": 383,
+        "unitFiles": 40,
+        "focusedCasesIncludedInFullRun": 116,
+        "newMigrationAndUiCasesIncludedInFullRun": 43,
+        "contractCommand": "node --test tests/recovery-migration-contract.test.mjs",
+        "contractCases": 4,
+        "browserCommand": "node tests/recovery-wallet-browser.mjs",
+        "browserCases": 12,
+        "typecheckCommand": "npx tsc --noEmit",
+        "freshnessCommands": [
+          "node tools/recovery-review/build-local.mjs --check",
+          "TZ=Pacific/Honolulu node tools/recovery-review/build-local.mjs --check",
+          "TZ=Europe/Berlin node tools/recovery-review/build-local.mjs --check"
+        ],
+        "failed": 0,
+        "skipped": 0,
+        "source": "tools/recovery-review/README.md",
+        "logs": [
+          ".cache/ordered-utilities/recovery-all-vitest.log",
+          ".cache/ordered-utilities/recovery-focused-vitest.log",
+          ".cache/ordered-utilities/recovery-contracts.tap",
+          ".cache/ordered-utilities/recovery-browser.tap"
+        ],
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false,
+        "independentControls": "Four unmodified CryptoJS 4.2.0 CBC fixtures independently reproduced with Node/OpenSSL; independent Node AES-GCM and BIP39/BIP32/secp256k1/P2PKH controls, existing fixed v2 vector/wiki interoperability/LZMA2 tests, real Chromium files and saved standalone native-WebCrypto execution. All public synthetic data; no funded/owner secrets.",
+        "scope": "Local canonical TypeScript tests only. The 116-case focused subset and 43 new cases are included in 383, not extra. No whole-repository Node-runner, independent security audit, Android, rights or release acceptance is inferred."
+      },
+      "remainingGates": [
+        "Independent security/privacy and source/provenance/rights review before any new public packaging; no custody/CMVP/FIPS or CBC-authenticity claim",
+        "Applicable exact-head catalog/XDC/Android packaging tests and physical device/actual messenger-host acceptance; no new Recovery package or catalog identity in this local tranche",
+        "The separate old Banano SDK/transitive CryptoJS 3.1.9-1 and MonKey/ENS/wallet-variant work remains under other-wallet-ens-banano-variants; original archived applications are not retroactively migrated"
       ]
     },
     {

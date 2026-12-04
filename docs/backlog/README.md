@@ -33,7 +33,8 @@ inflate progress. `queue.json` is the executable continuation, not a list of
 ## Ordered utility implementation (local review only)
 
 The confirmed order is **GCWizard → complete cipher suite → typed Recovery**.
-The first two now retain and repair the complete supplied payloads; no new
+The first two retain and repair the complete supplied payloads; the third now
+migrates the live typed vault and secret-pipe state. No new
 catalog identities, public release, recipient exports or Android assets:
 
 | Exact local command | Passed | Failed | Skipped |
@@ -50,9 +51,40 @@ real download/re-import/offline reboot and stale-read/audio cancellation are in
 [`tools/utility-restoration/README.md`](../../tools/utility-restoration/README.md).
 The 38-item cipher index is reference-only; historical/synthetic machine limits
 are visible. Original source files, catalog counts and release gates are
-unchanged. Scoped CI now includes these commands, but no remote run of these
-new edits has been claimed. **Next: every live typed Recovery CryptoJS/default-
-key/cookie callsite**, with explicit legacy migration and memory-only secrets.
+unchanged. Scoped CI includes these commands; local results are not an
+exact-head remote run.
+
+### Typed Recovery migration (third in the confirmed order)
+
+The actual `/bip39-haiku-workbench.html#codebase=suite` vault UI now uses explicit
+independent passwords and authenticated TXT/v1/v2 files. CryptoJS/default-key/
+cookie vault writers/loaders and automatic plaintext pipe/queue persistence
+are removed. Legacy CBC files or one selected old browser backup need separate
+consent/key-mode selection and complete validation; originals are never
+silently read, overwritten or deleted. Cross-source generation/mounted guards,
+strict BIP-39/address validation, mandatory CSPRNG and a blank hash-CSP v1-only
+native-WebCrypto decryptor are exercised in the real production bundle.
+
+| Exact local command | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| `npx vitest run --maxWorkers=2` (40 files) | 383 | 0 | 0 |
+| `node --test tests/recovery-migration-contract.test.mjs` | 4 | 0 | 0 |
+| `node tests/recovery-wallet-browser.mjs` (actual Chromium) | 12 | 0 | 0 |
+
+TypeScript and default/Honolulu/Berlin build freshness checks pass. The 116-case
+focused subset and 43 new migration/UI cases are **included** in 383, not added
+again. See [full commands, independent fixtures, implementation, failed initial
+probes and limits](../../tools/recovery-review/README.md). The v1 typed entry and
+saved decryptor work from `file://`; v2 needs its separate local codec on a
+same-origin HTTP(S) host, never a CDN fallback. The inbox toggle is no longer
+covered by the codebase switcher.
+
+This remains **implemented-locally-release-blocked**. No new catalog/XDC/APK,
+physical Android/host acceptance, custody or independent security/rights claim.
+The separate old Banano SDK still brings transitive CryptoJS 3.1.9-1; MonKey,
+ENS and other-wallet reviews remain open. Existing user backups may remain
+sensitive and are not destructively cleaned up. **Next: bounded dependency
+utilities**, then wallet variants, under their existing gates.
 
 ## Activate in your own Copilot session
 
@@ -77,8 +109,9 @@ In your signed-in Copilot UI:
 
    > Execute `.github/prompts/complete-backlog.prompt.md` for shdwelf/Html5 on
    > existing branch arena/74f27a74-html5. Read docs/backlog/queue.json. Implement
-   > and test every unblocked remaining task, starting with GCWizard and the
-   > complete cipher suite; do not stop at a plan or reopen terminal tasks.
+   > and test the next unblocked task in docs/backlog/queue.json. Verify the
+   > delivered GCWizard, complete cipher suite and typed Recovery tranche;
+   > do not stop at a plan or reopen terminal tasks.
    > Preserve source/privacy/rights/native gates and explicitly report owner
    > blockers. If this environment cannot keep the existing branch in place,
    > report that limitation instead of creating another branch.
@@ -135,7 +168,7 @@ snippets, filtering/sorting, real saved JSON/HTML, standalone file reboot and
 security audit. New operational queue/evidence files are explicitly excluded
 from public Wiki/SITE-K corpora; no unrelated large delivery is regenerated.
 
-**Next executable task: legacy typed Recovery migration.** Remaining queue items must produce concrete
+**Next executable task: bounded dependency utilities.** Remaining queue items must produce concrete
 implementations and evidence, not another status-only backlog round. The
 original 31-task register, restricted/private sources and historical timestamps
 remain unchanged. GitHub-reported clocks in `baseline.json` are literal remote

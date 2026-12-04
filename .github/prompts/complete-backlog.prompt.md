@@ -54,9 +54,14 @@ At the end, summarize:
   unique-app counts. Keep the full mixed/private inventory ignored/local.
 - The confirmed order is **GCWizard → complete cipher-suite → legacy typed
   Recovery CryptoJS/default-key/cookie migration**, then dependency-bound
-  utilities and wallet variants. The first two now have full local-only
-  implementations/tests; read the queue for the next executable task and keep
-  their public/rights/native gates open.
+  utilities and wallet variants. All three now have local-only implementations
+  and tests; verify them, then take the queue's next bounded utility task. The
+  typed vault migration includes explicit independent passwords, memory-only
+  pipes/queue, strict whole-collection validation, selected-only consented CBC
+  legacy import and saved offline v1 decryptor execution. It does not migrate
+  the separate old Banano SDK/transitive CryptoJS/MonKey path or archived apps.
+  Keep all public/rights/native/independent-security gates open; local tests are
+  not exact-head CI or device acceptance.
   Preserve original payloads; use actual operations and independent vectors,
   real downloads/re-imports, negative controls and 320px Chromium flows.
 - The actual **439**-record CTF local runtime is implemented in

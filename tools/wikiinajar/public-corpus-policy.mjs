@@ -132,6 +132,9 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/app-restoration-backlog.md",
   "docs/backlog/README.md",
   "docs/document-workshop-research.md",
+  // Live typed-vault/legacy-crypto migration evidence is operational, not a
+  // new public manual or wallet/security approval.
+  "docs/research/creative-suite/crypto-module-review.md",
   // Dependency/provenance reviews and disposable-lab/VM backlog evidence are
   // repository research, not approved additions to the public offline manuals.
   "docs/java-dependency-source-review.md",

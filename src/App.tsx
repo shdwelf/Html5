@@ -58,7 +58,7 @@ function Workbench() {
       inbox={<PipeInboxPanel />}
       footer={
         <>
-          Vault key (Ensō ID):{" "}
+          Public art ID (not a vault password):{" "}
           <span className="font-mono text-cyan-500">{ensoId}</span>
           {"  ·  "}
           For entertainment/education. Do not store real funds in

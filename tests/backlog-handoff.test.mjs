@@ -39,7 +39,7 @@ test('task instructions include actual implementations/tests and explicit owner 
   assert.equal(queue.branch, 'arena/74f27a74-html5');
   const order=['gcwizard','cipher-suite','legacy-recovery-migration','dependency-bound-utilities-portals'];
   assert.equal(queue.nextExecutableTask,order.find(id=>queue.tasks.find(t=>t.id===id)?.state!=='implemented-locally-release-blocked'));
-  for(const id of ['gcwizard','cipher-suite']){const t=queue.tasks.find(t=>t.id===id);assert.equal(t.state,'implemented-locally-release-blocked');assert.equal(t.localEvidence.failed,0);assert.equal(t.localEvidence.skipped,0);assert.equal(t.localEvidence.publicCatalogAdded,false);assert.equal(t.localEvidence.nativeAcceptance,false);assert.ok(t.remainingGates.some(g=>/rights/u.test(g)));}
+  for(const id of ['gcwizard','cipher-suite','legacy-recovery-migration']){const t=queue.tasks.find(t=>t.id===id);assert.equal(t.state,'implemented-locally-release-blocked');assert.equal(t.localEvidence.failed,0);assert.equal(t.localEvidence.skipped,0);assert.equal(t.localEvidence.publicCatalogAdded,false);assert.equal(t.localEvidence.nativeAcceptance,false);assert.ok(t.remainingGates.some(g=>/rights/u.test(g)));}
   assert.equal(new Set(queue.tasks.map(task => task.id)).size, queue.tasks.length);
   for (const task of queue.tasks) {
     assert.ok(task.id && task.state && (task.work || task.implementation));
@@ -84,9 +84,13 @@ test('historical actual native/GEE/merge evidence never pretends to be current-h
 });
 test('new operational handoff/evidence files are explicitly denied from public corpora and enforced by scoped CI', () => {
   assert.ok(PUBLIC_CORPUS_EXCLUDED_SOURCES.includes('docs/backlog/README.md'));
+  assert.ok(PUBLIC_CORPUS_EXCLUDED_SOURCES.includes('docs/research/creative-suite/crypto-module-review.md'));
   for (const file of ['docs/backlog/queue.json', 'docs/backlog/baseline.json']) assert.ok(PUBLIC_CORPUS_EXCLUDED_ASSETS.includes(file), file);
   const workflow = read('.github/workflows/backlog-app-restoration-review.yml');
   for (const marker of ['docs/backlog/**', 'tools/ctf-database/**', 'tests/ctf-database*.mjs', 'tests/backlog-handoff.test.mjs', 'node tools/ctf-database/build-local.mjs --check', 'node tests/ctf-database-browser.mjs']) assert.ok(workflow.includes(marker), marker);
+  const recoveryWorkflow = read('.github/workflows/typed-recovery-review.yml');
+  for (const marker of ['src/**', 'tools/recovery-review/**', 'npx tsc --noEmit', 'npx vitest run --maxWorkers=2', 'node --test tests/recovery-migration-contract.test.mjs', 'node tests/recovery-wallet-browser.mjs', 'TZ=Pacific/Honolulu', 'TZ=Europe/Berlin', 'path: .cache/recovery-review/logs/*']) assert.ok(recoveryWorkflow.includes(marker), marker);
+  assert.doesNotMatch(recoveryWorkflow, /path:.*(?:browser|downloads|app)\//u, 'only bounded text diagnostics may be uploaded');
   const native = read('scripts/test-html5-android-smoke.sh');
   for (const gate of ['network-icons', 'volume-coinstall', 'webview']) assert.ok(native.includes(gate), gate);
   assert.deepEqual(queue.releaseGate.nativeCases, [8, 8, 3, 1, 1]);

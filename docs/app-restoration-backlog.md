@@ -24,8 +24,22 @@ and all five cipher variants remain hash-pinned and unchanged. Local evidence:
 See [`tools/utility-restoration/README.md`](../tools/utility-restoration/README.md)
 for exact commands, fixes, bounded plaintext exchange, independent controls and
 honest machine-model limitations. No public catalog/volume/native claim or
-source-rights/security acceptance follows. The next ordered task is the
-**legacy typed Recovery migration**, not another standalone wallet alias.
+source-rights/security acceptance follows.
+
+The third ordered tranche, **legacy typed Recovery vault migration**, is now
+also implemented/tested locally at the actual
+`/bip39-haiku-workbench.html#codebase=suite` route: independent explicit
+passwords/confirmation, bounded authenticated v1/v2/TXT files, memory-only
+records and pipe queue, strict complete BIP-39/address validation, guarded
+async work, read-only separately consented old CBC/browser migration and a
+blank hash-CSP native-WebCrypto v1-only offline decryptor. Old backups and
+original archives are untouched. Full Vitest **383/0/0 (40 files)** includes
+all **116 focused / 43 new** cases; **4 Node contracts** and **12 actual
+Chromium workflows** additionally pass, with TypeScript/build freshness.
+[Exact commands, independent fixtures and limits](../tools/recovery-review/README.md).
+These are not a new catalog app, APK, security audit or funded-wallet approval.
+The next ordered implementation is **bounded dependency utilities**, then the
+separately gated wallet/ENS/Banano variants.
 
 PR263/264/265/266 are merged; [the baseline receipt](backlog/baseline.json)
 retains the successful disposable GEE installation and bf49's actual **21/21**
@@ -210,8 +224,8 @@ No extra public restoration is counted: catalogs stay **106/109/2**, and public 
 ## Remaining work deliberately not hidden
 
 - **CMVP installation sections are now read, not executed or deployment-verified.** Direct NIST certificates establish Virtru 4440 is Historical, OpenSSL 4985 covers Provider **3.1.2** on specified desktop OEs, and BoringCrypto 5244 covers **20240805 / bcm.o** on specified Android 15 Pixel/Linux OEs. Full 89-/38-page policies were obtained through a pinned, hash-recorded GitHub archive to overcome direct extraction's page-30 limit. The report explicitly distinguishes those copies from live NIST status and does **not** assert fresh full-binary equality. §11 review records per-machine `fipsinstall -pedantic`/configuration restrictions, exact BoringCrypto source digest/tool versions/identity checks, key-separation duties, and a visible missing CMake-generation step in the BoringCrypto recipe. Primary-artifact comparison, vendor resolution of recipe gaps, an exact build/OE, service indicators, entropy/IV/zeroization and installation tests remain prerequisites—not implied by this research.
-- The separate typed **Recovery suite** still uses discontinued CryptoJS/default-key/cookie persistence and the old Banano SDK/unbounded MonKey path. Installing noble/scure or implementing the new integrated tab does **not** migrate those callsites. Their authenticated/legacy-migration and UI work remains open, explicitly enumerated in the research document.
-- GCWizard, the latest complete cipher-suite edition and other dependency-bound utilities remain executable backlog. The actual 439-record CTF runtime is repaired and tested locally; rights/provenance, public packaging and applicable native-release acceptance remain open. No local-only runtime or additional shell is counted as a public restored app.
+- The separate typed **Recovery vault** has now migrated its live CryptoJS/default-key/cookie callsites and automatic secret pipe persistence, with actual bounded authenticated-file/consented read-only legacy/runtime tests. This is concrete source migration, not an inference from installed noble/scure or the new Gen2 tab. **The old Banano SDK, its transitive CryptoJS 3.1.9-1 and MonKey/ENS/other-wallet work remain independently gated**; archived originals and old user backups are not retroactively converted or deleted. No custody/security/CMVP/native acceptance is implied.
+- GCWizard, the latest complete supplied cipher suite, typed Recovery vault and the actual 439-record CTF runtime are implemented/tested for local review. Rights/provenance, public packaging and applicable native-release acceptance remain open. Bounded dependency utilities are next; no local-only runtime or additional shell is counted as a public restored app.
 
 ## Broader backlog preserved
 

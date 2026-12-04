@@ -1,5 +1,5 @@
 import { StrictMode, useState } from "react";
-import { describe, expect, it, beforeEach } from "vitest";
+import { describe, expect, it, beforeEach, afterEach, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { PipeProvider, usePipe, usePipeReceiver } from "./PipeProvider";
 import { MAX_PIPES, type PipeDraft } from "./types";
@@ -29,7 +29,12 @@ function harness(children?: React.ReactNode, strict = false) {
     </PipeProvider>
   );
   const utils = render(strict ? <StrictMode>{tree}</StrictMode> : tree);
-  return { ...utils, get api() { return api!; } };
+  return {
+    ...utils,
+    get api() {
+      return api!;
+    },
+  };
 }
 
 /** A tool that records every delivery it receives. */
@@ -43,6 +48,7 @@ function Receiver({ toolId, log }: { toolId: string; log: string[] }) {
 }
 
 beforeEach(() => localStorage.clear());
+afterEach(() => vi.restoreAllMocks());
 
 describe("pipe inbox", () => {
   it("stores a pushed pipe and returns it with a stable id", () => {
@@ -116,7 +122,7 @@ describe("pipe inbox", () => {
       <>
         <Receiver toolId="inspector" log={inspector} />
         <Receiver toolId="wallet" log={wallet} />
-      </>
+      </>,
     );
     act(() => h.api.sendToTool("wallet", draft("only for wallet")));
     expect(wallet).toEqual(["only for wallet"]);
@@ -167,22 +173,48 @@ describe("pipe inbox", () => {
     expect(h.api.pipes.map((p) => p.content)).toContain("recoverable");
   });
 
-  it("restores the inbox from storage on remount", () => {
+  it("forgets inbox AND pending deliveries on remount without touching old backups", () => {
+    const oldPipes = JSON.stringify([
+      { id: "old", content: "synthetic old mnemonic" },
+    ]);
+    const oldQueue = JSON.stringify([
+      { id: "old-queued", toolId: "wallet", content: "synthetic old mnemonic" },
+    ]);
+    localStorage.setItem("bhw.pipes.v1", oldPipes);
+    localStorage.setItem("bhw.pipeQueue.v1", oldQueue);
+    const read = vi.spyOn(Storage.prototype, "getItem");
+    const write = vi.spyOn(Storage.prototype, "setItem");
+    const remove = vi.spyOn(Storage.prototype, "removeItem");
+    const clear = vi.spyOn(Storage.prototype, "clear");
     const first = harness();
-    act(() => {
-      first.api.pushPipe(draft("survives reload"));
-    });
+    expect(first.api.pipes).toEqual([]);
+    expect(first.api.queue).toEqual([]);
+    act(() =>
+      first.api.sendToTool("not-mounted", draft("synthetic new phrase")),
+    );
+    expect(first.api.pipes).toHaveLength(1);
+    expect(first.api.queue).toHaveLength(1);
     first.unmount();
-
-    // Regression: pipes lived only in memory and vanished on refresh.
     const second = harness();
-    expect(second.api.pipes.map((p) => p.content)).toEqual(["survives reload"]);
+    expect(second.api.pipes).toEqual([]);
+    expect(second.api.queue).toEqual([]);
+    expect(read).not.toHaveBeenCalled();
+    expect(write).not.toHaveBeenCalled();
+    expect(remove).not.toHaveBeenCalled();
+    expect(clear).not.toHaveBeenCalled();
+    read.mockRestore();
+    expect(localStorage.getItem("bhw.pipes.v1")).toBe(oldPipes);
+    expect(localStorage.getItem("bhw.pipeQueue.v1")).toBe(oldQueue);
   });
 
-  it("survives corrupt storage instead of throwing", () => {
-    localStorage.setItem("bhw.pipes.v1", "{not json");
+  it("does not even read corrupt/unavailable storage", () => {
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new Error("synthetic storage denial");
+    });
     const h = harness();
     expect(h.api.pipes).toEqual([]);
+    act(() => h.api.sendToTool("later", draft("in memory")));
+    expect(h.api.queue[0].content).toBe("in memory");
   });
 
   it("clearPipes empties the inbox", () => {
@@ -191,7 +223,9 @@ describe("pipe inbox", () => {
       h.api.pushPipe(draft("a"));
       h.api.pushPipe(draft("b"));
     });
+    act(() => h.api.sendToTool("not-mounted", draft("queued secret")));
     act(() => h.api.clearPipes());
     expect(h.api.pipes).toEqual([]);
+    expect(h.api.queue).toEqual([]);
   });
 });
