@@ -185,8 +185,28 @@ inventories or credentials. Local logs are ignored at
 `.cache/recovery-review/browser/run-*/`. A workflow definition/local result is
 not a remote run; verify the exact code head/run before merge acceptance.
 
-Independent security/rights decisions, any new public/native packaging and
-physical Android/messenger-host acceptance remain open. No new Recovery APK or
+### Delivered-corpus regression and bounded fix
+
+The existing PuTTY review workflow additionally executes the complete public
+XDC privacy contracts. On the first published migration head it failed:
+SITE-K's already-delivered archive still contained the now-denied operational
+`docs/research/creative-suite/crypto-module-review.md`. The same command locally
+reproduced **46 passed / 1 failed / 0 skipped**. This was a real package-policy
+failure, not ignored or relabelled as unrelated success. The file was removed
+from `sitek.xdc` with `zip -d`; **all 1,377 other member names and uncompressed
+bytes were compared exactly and preserved**. No app/runtime/source tree was
+regenerated or substituted. ADL already contained no denied members. Future
+canonical builds use the same exclusion policy.
+
+`node --test tests/putty-android.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs`
+then passed **47 / 0 / 0**. This is additional overlapping package/contract
+evidence, not a new Recovery/public/security/native release. The separate local
+Java-core attempt could not start because `javac` is absent (exit 127), so no
+local Java/Android-core pass is claimed; the unchanged real Java/APK/signature
+requirements stay in the exact-head remote workflow.
+
+Independent security/rights decisions, any new public/native runtime packaging
+and physical Android/messenger-host acceptance remain open. No new Recovery APK or
 public catalog identity is shipped. The existing **21 actual native cases,
 zero failures/skips, five zero exits and three independent smoke gates** remain
 unchanged requirements, not historical receipts to reuse for new code. The
