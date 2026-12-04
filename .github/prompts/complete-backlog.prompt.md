@@ -52,9 +52,11 @@ At the end, summarize:
   normalized register is **30 done + T9.3 declined**; do not reopen/re-close it.
   Re-audit the baseline **196 artifacts / 177 pending reviews**; these are not
   unique-app counts. Keep the full mixed/private inventory ignored/local.
-- The next executable tranche is **GCWizard**, then the complete **cipher-suite**
-  edition, the **legacy typed Recovery CryptoJS/default-key/cookie migration**,
-  and other dependency-bound utilities/wallet variants as the queue permits.
+- The confirmed order is **GCWizard → complete cipher-suite → legacy typed
+  Recovery CryptoJS/default-key/cookie migration**, then dependency-bound
+  utilities and wallet variants. The first two now have full local-only
+  implementations/tests; read the queue for the next executable task and keep
+  their public/rights/native gates open.
   Preserve original payloads; use actual operations and independent vectors,
   real downloads/re-imports, negative controls and 320px Chromium flows.
 - The actual **439**-record CTF local runtime is implemented in

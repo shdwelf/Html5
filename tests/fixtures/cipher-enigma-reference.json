@@ -1,0 +1,324 @@
+{
+  "generator": "py-enigma 1.0.2, installed in ignored development cache; not a runtime dependency",
+  "convention": "py-enigma ring settings are zero-based; fixture ringSettings are one-based as in the full supplied UI",
+  "rows": [
+    {
+      "name": "M3-basic",
+      "model": "M3",
+      "rotors": [
+        "I",
+        "II",
+        "III"
+      ],
+      "reflector": "UKW-B",
+      "ringSettings": [
+        1,
+        1,
+        1
+      ],
+      "rotorPositions": [
+        "A",
+        "A",
+        "A"
+      ],
+      "plugboard": [],
+      "plain": "AAAAAHELLOWORLD",
+      "cipher": "BDZGOJKGASCHIYP",
+      "states": [
+        "AAB",
+        "AAC",
+        "AAD",
+        "AAE",
+        "AAF",
+        "AAG",
+        "AAH",
+        "AAI",
+        "AAJ",
+        "AAK",
+        "AAL",
+        "AAM",
+        "AAN",
+        "AAO",
+        "AAP"
+      ]
+    },
+    {
+      "name": "M3-double-step",
+      "model": "M3",
+      "rotors": [
+        "I",
+        "II",
+        "III"
+      ],
+      "reflector": "UKW-B",
+      "ringSettings": [
+        1,
+        1,
+        1
+      ],
+      "rotorPositions": [
+        "A",
+        "D",
+        "U"
+      ],
+      "plugboard": [],
+      "plain": "AAAAA",
+      "cipher": "EQIBM",
+      "states": [
+        "ADV",
+        "AEW",
+        "BFX",
+        "BFY",
+        "BFZ"
+      ]
+    },
+    {
+      "name": "M3-six",
+      "model": "M3",
+      "rotors": [
+        "VI",
+        "VII",
+        "VIII"
+      ],
+      "reflector": "UKW-C",
+      "ringSettings": [
+        6,
+        12,
+        21
+      ],
+      "rotorPositions": [
+        "M",
+        "Z",
+        "N"
+      ],
+      "plugboard": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C",
+          "D"
+        ],
+        [
+          "E",
+          "F"
+        ],
+        [
+          "G",
+          "H"
+        ],
+        [
+          "I",
+          "J"
+        ],
+        [
+          "K",
+          "L"
+        ]
+      ],
+      "plain": "ENIGMATESTMESSAGE",
+      "cipher": "MGULBHPLZKVRUCDHJ",
+      "states": [
+        "NAO",
+        "NAP",
+        "NAQ",
+        "NAR",
+        "NAS",
+        "NAT",
+        "NAU",
+        "NAV",
+        "NAW",
+        "NAX",
+        "NAY",
+        "NAZ",
+        "NBA",
+        "NBB",
+        "NBC",
+        "NBD",
+        "NBE"
+      ]
+    },
+    {
+      "name": "M4-beta",
+      "model": "M4",
+      "rotors": [
+        "Beta",
+        "II",
+        "IV",
+        "I"
+      ],
+      "reflector": "UKW-B Thin",
+      "ringSettings": [
+        1,
+        1,
+        1,
+        22
+      ],
+      "rotorPositions": [
+        "V",
+        "J",
+        "N",
+        "A"
+      ],
+      "plugboard": [
+        [
+          "A",
+          "T"
+        ],
+        [
+          "B",
+          "L"
+        ],
+        [
+          "D",
+          "F"
+        ],
+        [
+          "G",
+          "J"
+        ],
+        [
+          "H",
+          "M"
+        ],
+        [
+          "N",
+          "W"
+        ],
+        [
+          "O",
+          "P"
+        ],
+        [
+          "Q",
+          "Y"
+        ],
+        [
+          "R",
+          "Z"
+        ],
+        [
+          "V",
+          "X"
+        ]
+      ],
+      "plain": "ENIGMATEST",
+      "cipher": "FMJNFRYSHK",
+      "states": [
+        "VJNB",
+        "VJNC",
+        "VJND",
+        "VJNE",
+        "VJNF",
+        "VJNG",
+        "VJNH",
+        "VJNI",
+        "VJNJ",
+        "VJNK"
+      ]
+    },
+    {
+      "name": "M4-gamma",
+      "model": "M4",
+      "rotors": [
+        "Gamma",
+        "V",
+        "II",
+        "IV"
+      ],
+      "reflector": "UKW-C Thin",
+      "ringSettings": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "rotorPositions": [
+        "Q",
+        "W",
+        "E",
+        "R"
+      ],
+      "plugboard": [
+        [
+          "A",
+          "V"
+        ],
+        [
+          "B",
+          "S"
+        ],
+        [
+          "C",
+          "G"
+        ],
+        [
+          "D",
+          "L"
+        ],
+        [
+          "F",
+          "U"
+        ],
+        [
+          "H",
+          "Z"
+        ],
+        [
+          "I",
+          "N"
+        ],
+        [
+          "K",
+          "M"
+        ],
+        [
+          "O",
+          "W"
+        ],
+        [
+          "R",
+          "X"
+        ]
+      ],
+      "plain": "SECRETMESSAGE",
+      "cipher": "GAMVBAVNZNNCF",
+      "states": [
+        "QXFS",
+        "QXFT",
+        "QXFU",
+        "QXFV",
+        "QXFW",
+        "QXFX",
+        "QXFY",
+        "QXFZ",
+        "QXFA",
+        "QXFB",
+        "QXFC",
+        "QXFD",
+        "QXFE"
+      ]
+    }
+  ],
+  "wiringReference": {
+    "rotors": {
+      "I": "EKMFLGDQVZNTOWYHXUSPAIBRCJ",
+      "II": "AJDKSIRUXBLHWTMCQGZNPYFVOE",
+      "III": "BDFHJLCPRTXVZNYEIWGAKMUSQO",
+      "IV": "ESOVPZJAYQUIRHXLNFTGKDCMWB",
+      "V": "VZBRGITYUPSDNHLXAWMJQOFECK",
+      "VI": "JPGVOUMFYQBENHZRDKASXLICTW",
+      "VII": "NZJHGRCXMYSWBOUFAIVLPEKQDT",
+      "VIII": "FKQHTLXOCBJSPDZRAMEWNIUYGV",
+      "Beta": "LEYJVCNIXWPBQMDRTAKZGFUHOS",
+      "Gamma": "FSOKANUERHMBTIYCWLQPZXVGJD"
+    },
+    "reflectors": {
+      "B": "YRUHQSLDPXNGOKMIEBFZCWVJAT",
+      "C": "FVPJIAOYEDRZXWGCTKUQSBNMHL",
+      "B-Thin": "ENKQAUYWJICOPBLMDXZVFTHRGS",
+      "C-Thin": "RDOBJNTKVEHMLFCWZAXGYIPSUQ"
+    }
+  }
+}

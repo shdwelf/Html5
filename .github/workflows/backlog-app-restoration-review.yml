@@ -7,6 +7,14 @@ on:
       - '.github/copilot-instructions.md'
       - '.github/prompts/complete-backlog.prompt.md'
       - 'docs/backlog/**'
+      - 'tools/utility-restoration/**'
+      - 'tests/gcw-restoration*.mjs'
+      - 'tests/cipher-restoration*.mjs'
+      - 'tests/lib-cipher-bindings.mjs'
+      - 'tests/fixtures/gcw-utm-proj.json'
+      - 'tests/fixtures/cipher-enigma-reference.json'
+      - 'apps/GCWizard-*.html'
+      - 'apps/Cipher-Machines-and-Cryptology-Suite-*.html'
       - 'tools/ctf-database/**'
       - 'tests/ctf-database*.mjs'
       - 'tests/backlog-handoff.test.mjs'
@@ -84,6 +92,19 @@ jobs:
           node-version: '22'
       - name: Install locked tools and real Chromium
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify complete local-only supplied utilities (no source artifact upload)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p .cache/app-backlog
+          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
+          for utility in gcwizard cipher-suite; do
+            node tools/utility-restoration/build-local.mjs "$utility"
+            TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs "$utility" --check
+            TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs "$utility" --check
+          done
+          node tests/gcw-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/gcw-browser.log
+          node tests/cipher-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/cipher-browser.log
       - name: Check immutable sources, deterministic packages and exact public inventory
         run: |
           node scripts/build-backlog-apps.mjs --prepare-companions
@@ -123,6 +144,9 @@ jobs:
           name: restored-apps-public-fixture-diagnostics
           path: |
             .cache/app-backlog/browser/screenshots/*.png
+            .cache/app-backlog/utilities-node.log
+            .cache/app-backlog/gcw-browser.log
+            .cache/app-backlog/cipher-browser.log
             .cache/app-backlog/node-validation.log
             .cache/app-backlog/browser-validation.log
             .cache/app-backlog/haiku-browser-validation.log

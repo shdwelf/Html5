@@ -30,6 +30,30 @@ inflate progress. `queue.json` is the executable continuation, not a list of
   It contains the owner-provided task and tells Copilot to implement/test ready items rather than stop after planning,
   while keeping rights, accounts, devices, printing and persistent VMs gated.
 
+## Ordered utility implementation (local review only)
+
+The confirmed order is **GCWizard → complete cipher suite → typed Recovery**.
+The first two now retain and repair the complete supplied payloads; no new
+catalog identities, public release, recipient exports or Android assets:
+
+| Exact local command | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| `node --test tests/gcw-restoration.test.mjs` | 14 | 0 | 0 |
+| `node --test tests/cipher-restoration.test.mjs` | 64 | 0 | 0 |
+| `node tests/gcw-restoration-browser.mjs` (actual Chromium) | 9 | 0 | 0 |
+| `node tests/cipher-restoration-browser.mjs` (actual Chromium) | 10 | 0 | 0 |
+
+That is **78 distinct Node cases and 19 Chromium workflows**, separate from
+historical CTF/integrated/native receipts below. Complete selection/provenance,
+32-operation controls, independent Enigma/PROJ fixtures, clipboard/error tests,
+real download/re-import/offline reboot and stale-read/audio cancellation are in
+[`tools/utility-restoration/README.md`](../../tools/utility-restoration/README.md).
+The 38-item cipher index is reference-only; historical/synthetic machine limits
+are visible. Original source files, catalog counts and release gates are
+unchanged. Scoped CI now includes these commands, but no remote run of these
+new edits has been claimed. **Next: every live typed Recovery CryptoJS/default-
+key/cookie callsite**, with explicit legacy migration and memory-only secrets.
+
 ## Activate in your own Copilot session
 
 The supplied Copilot conversation redirects to **Sign in to GitHub** from this
@@ -111,7 +135,7 @@ snippets, filtering/sorting, real saved JSON/HTML, standalone file reboot and
 security audit. New operational queue/evidence files are explicitly excluded
 from public Wiki/SITE-K corpora; no unrelated large delivery is regenerated.
 
-**Next executable task: GCWizard.** Remaining queue items must produce concrete
+**Next executable task: legacy typed Recovery migration.** Remaining queue items must produce concrete
 implementations and evidence, not another status-only backlog round. The
 original 31-task register, restricted/private sources and historical timestamps
 remain unchanged. GitHub-reported clocks in `baseline.json` are literal remote

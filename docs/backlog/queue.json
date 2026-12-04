@@ -32,11 +32,11 @@
     "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
     "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition."
   },
-  "nextExecutableTask": "gcwizard",
+  "nextExecutableTask": "legacy-recovery-migration",
   "tasks": [
     {
       "id": "gcwizard",
-      "state": "ready-for-code-review",
+      "state": "implemented-locally-release-blocked",
       "sources": [
         "apps/GCWizard-Offline-Standalone.html",
         "apps/GCWizard-offline.html"
@@ -47,12 +47,36 @@
         "Independent representative cipher/coordinate/utility vectors and safe error states",
         "Mandatory actual offline Chromium operations, downloads/re-imports, no startup network, 320px layout",
         "Only after approval: deterministic packaging, exact catalog/volume identities, applicable exact-head native CI"
+      ],
+      "implementation": "Full 26-tool supplied payload restored for local review; safe arithmetic, corrected cipher/coordinate/radix/prime/Roman behavior, session-only notes with validated explicit JSON import/export, bounded epoch-checked mining, real SHA-256/UTF-8 MD5 and sanitized offline self-export. Symbol controls/reference charts, four Pigpen X wedges and actual bounded Morse audio/flash route cleanup are covered by regressions.",
+      "localEvidence": {
+        "unitCommand": "node --test tests/gcw-restoration.test.mjs",
+        "unitCases": 14,
+        "browserCommand": "node tests/gcw-restoration-browser.mjs",
+        "browserCases": 9,
+        "failed": 0,
+        "skipped": 0,
+        "source": "tools/utility-restoration/gcw.mjs",
+        "logs": [
+          ".cache/ordered-utilities/gcw-unit.tap",
+          ".cache/ordered-utilities/gcw-browser.tap"
+        ],
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false
+      },
+      "remainingGates": [
+        "Source/provenance/redistribution-rights review before public packaging",
+        "Applicable catalog/volume/native CI and independent security/device review"
       ]
     },
     {
       "id": "cipher-suite",
-      "state": "ready-for-code-review",
+      "state": "implemented-locally-release-blocked",
       "sources": [
+        "apps/Cipher-Machines-and-Cryptology-Suite-2026-07-27.html",
+        "apps/Cipher-Machines-and-Cryptology-Suite-2026-07-29 (2).html",
+        "apps/Cipher-Machines-and-Cryptology-Suite-2026-07-30 (1).html",
+        "apps/Cipher-Machines-and-Cryptology-Suite-2026-07-31.html",
         "apps/Cipher-Machines-and-Cryptology-Suite-2026-08-02 (1).html"
       ],
       "work": "Confirm the latest complete supplied edition against preserved variants, repair/localize it rather than substitute a smaller disconnected shell.",
@@ -61,6 +85,28 @@
         "Inert rendering, no telemetry or network, licensed local dependencies",
         "Actual Chromium flows, real exports/imports and deterministic portable package",
         "Review source rights and exact public/Android allowlists before release"
+      ],
+      "implementation": "Retains latest complete supplied 29-tab React/UI/style/data payload after comparing all five pinned variants (16/23/27/27/29 tabs), all 32 Kitchen operations, 14 executable demonstrations and 38 reference-only index entries. Repairs byte codecs/checksums/RC4/RLE, manual direction, OTP, rotor/reflector wirings, SECOM-model partial rows, model controls, validated plaintext recipes/session races and offline self export; explicit synthetic/historical-model limits remain visible.",
+      "localEvidence": {
+        "unitCommand": "node --test tests/cipher-restoration.test.mjs",
+        "unitCases": 64,
+        "browserCommand": "node tests/cipher-restoration-browser.mjs",
+        "browserCases": 10,
+        "failed": 0,
+        "skipped": 0,
+        "source": "tools/utility-restoration/cipher.mjs",
+        "logs": [
+          ".cache/ordered-utilities/cipher-unit.tap",
+          ".cache/ordered-utilities/cipher-browser.tap"
+        ],
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false,
+        "independentControls": "Five py-enigma 1.0.2 vectors with all letter-step traces, full reference wirings, standard Chaocipher control, node:crypto hashes and per-operation fixed byte/checksum controls. Round trips for labelled synthetic models are not authenticity evidence."
+      },
+      "remainingGates": [
+        "Source/provenance/redistribution rights before public packaging",
+        "Independent security and historical algorithm/model review beyond documented controls",
+        "Applicable catalog/volume/native CI and physical device/host/printing acceptance"
       ]
     },
     {

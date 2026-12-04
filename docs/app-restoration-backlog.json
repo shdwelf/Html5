@@ -104,18 +104,23 @@
   "nextTranche": [
     {
       "id": "gcwizard",
-      "status": "review-pending",
-      "scope": "Review/localize the complete utility payload before adding an entry."
+      "status": "implemented-locally-release-blocked",
+      "scope": "Full 26-tool supplied payload restored for local review; safe arithmetic, corrected cipher/coordinate/radix/prime/Roman behavior, session-only notes with validated explicit JSON import/export, bounded epoch-checked mining, real SHA-256/UTF-8 MD5 and sanitized offline self-export. Symbol controls/reference charts, four Pigpen X wedges and actual bounded Morse audio/flash route cleanup are covered by regressions. Local-only evidence and remaining gates: tools/utility-restoration/README.md and docs/backlog/queue.json."
     },
     {
       "id": "cipher-suite",
-      "status": "review-pending",
-      "scope": "Choose the latest complete supplied edition, preserve variants, validate operations and safe rendering."
+      "status": "implemented-locally-release-blocked",
+      "scope": "Retains latest complete supplied 29-tab React/UI/style/data payload after comparing all five pinned variants (16/23/27/27/29 tabs), all 32 Kitchen operations, 14 executable demonstrations and 38 reference-only index entries. Repairs byte codecs/checksums/RC4/RLE, manual direction, OTP, rotor/reflector wirings, SECOM-model partial rows, model controls, validated plaintext recipes/session races and offline self export; explicit synthetic/historical-model limits remain visible. Local-only evidence and remaining gates: tools/utility-restoration/README.md and docs/backlog/queue.json."
     },
     {
       "id": "ctf-database",
       "status": "implemented-locally-release-blocked",
       "scope": "Actual 439-record payload safely extracted and repaired; local offline search/filter/sort/details, inert solution text and real JSON/HTML downloads. Source-rights/provenance and public/catalog/native packaging gates remain. See tools/ctf-database/README.md and docs/backlog/queue.json."
+    },
+    {
+      "id": "legacy-recovery-migration",
+      "status": "review-pending",
+      "scope": "Migrate every live typed Recovery CryptoJS/default-key/cookie callsite with explicit legacy-file migration and memory-only secret state; the integrated suite did not migrate this lineage."
     },
     {
       "id": "dependency-bound-utilities-portals",

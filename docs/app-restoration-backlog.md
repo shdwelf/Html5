@@ -16,6 +16,17 @@ JSON/HTML reboots. Public source-rights/provenance, packaging and native-release
 acceptance remain open; no public app is added. See
 [`tools/ctf-database/README.md`](../tools/ctf-database/README.md).
 
+The full supplied **GCWizard (26 tools)** and latest complete supplied **cipher
+suite (29 tabs / 32 Kitchen operations / 14 demonstrations / 38 reference-only
+index entries)** are also implemented for **local review only**. Both GCWizard
+and all five cipher variants remain hash-pinned and unchanged. Local evidence:
+**14 + 64 Node cases, 9 + 10 actual Chromium workflows, zero failures/skips**.
+See [`tools/utility-restoration/README.md`](../tools/utility-restoration/README.md)
+for exact commands, fixes, bounded plaintext exchange, independent controls and
+honest machine-model limitations. No public catalog/volume/native claim or
+source-rights/security acceptance follows. The next ordered task is the
+**legacy typed Recovery migration**, not another standalone wallet alias.
+
 PR263/264/265/266 are merged; [the baseline receipt](backlog/baseline.json)
 retains the successful disposable GEE installation and bf49's actual **21/21**
 native result. These old receipts do not certify new edits. Subsequent sections

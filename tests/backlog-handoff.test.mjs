@@ -37,7 +37,9 @@ test('aggregate-only current source accounting agrees with the real auditor, not
 });
 test('task instructions include actual implementations/tests and explicit owner gates, not disconnected completions', () => {
   assert.equal(queue.branch, 'arena/74f27a74-html5');
-  assert.equal(queue.nextExecutableTask, 'gcwizard');
+  const order=['gcwizard','cipher-suite','legacy-recovery-migration','dependency-bound-utilities-portals'];
+  assert.equal(queue.nextExecutableTask,order.find(id=>queue.tasks.find(t=>t.id===id)?.state!=='implemented-locally-release-blocked'));
+  for(const id of ['gcwizard','cipher-suite']){const t=queue.tasks.find(t=>t.id===id);assert.equal(t.state,'implemented-locally-release-blocked');assert.equal(t.localEvidence.failed,0);assert.equal(t.localEvidence.skipped,0);assert.equal(t.localEvidence.publicCatalogAdded,false);assert.equal(t.localEvidence.nativeAcceptance,false);assert.ok(t.remainingGates.some(g=>/rights/u.test(g)));}
   assert.equal(new Set(queue.tasks.map(task => task.id)).size, queue.tasks.length);
   for (const task of queue.tasks) {
     assert.ok(task.id && task.state && (task.work || task.implementation));

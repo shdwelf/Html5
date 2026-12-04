@@ -1,0 +1,60 @@
+{
+  "source": "pyproj 3.7.2 / PROJ reference, always_xy=True; WGS84 EPSG:4326 to stated EPSG. Development-only ignored installation, no runtime dependency.",
+  "toleranceMeters": 0.1,
+  "rows": [
+    {
+      "lat": 0,
+      "lon": 0,
+      "zone": 31,
+      "hemisphere": "N",
+      "easting": 166021.44308054057,
+      "northing": 0.0,
+      "epsg": 32631
+    },
+    {
+      "lat": 52.51627,
+      "lon": 13.37772,
+      "zone": 33,
+      "hemisphere": "N",
+      "easting": 389919.11466759036,
+      "northing": 5819698.551934051,
+      "epsg": 32633
+    },
+    {
+      "lat": -33.8568,
+      "lon": 151.2153,
+      "zone": 56,
+      "hemisphere": "S",
+      "easting": 334900.56965226424,
+      "northing": 6252288.752888294,
+      "epsg": 32756
+    },
+    {
+      "lat": 60,
+      "lon": 6,
+      "zone": 32,
+      "hemisphere": "N",
+      "easting": 332705.1788755489,
+      "northing": 6655205.483634564,
+      "epsg": 32632
+    },
+    {
+      "lat": 78,
+      "lon": 20,
+      "zone": 33,
+      "hemisphere": "N",
+      "easting": 615914.5248767398,
+      "northing": 8663320.20140382,
+      "epsg": 32633
+    },
+    {
+      "lat": 0,
+      "lon": 180,
+      "zone": 60,
+      "hemisphere": "N",
+      "easting": 833978.5569194623,
+      "northing": 0.0,
+      "epsg": 32660
+    }
+  ]
+}
