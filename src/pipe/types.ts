@@ -1,6 +1,6 @@
 // ---- Piped inbox: shared data model ----------------------------------------
 // A "pipe" is a piece of data one tool parks in the inbox so another tool can
-// pick it up later. A "delivery" is a pipe actively pushed at a specific tool.
+// pick it up later in the same mounted session. Nothing is persisted. A "delivery" is a pipe actively pushed at a specific tool.
 
 export type PipeContentType =
   | "mnemonic"
@@ -55,5 +55,5 @@ export const CONTENT_TYPE_META: Record<
   text: { icon: "¶", tint: "text-zinc-300", name: "Text" },
 };
 
-/** Hard cap on stored pipes. Oldest entries are evicted first. */
+/** Hard cap on in-memory pipes. Oldest entries are evicted first. */
 export const MAX_PIPES = 20;

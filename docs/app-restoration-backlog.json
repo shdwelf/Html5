@@ -6,13 +6,14 @@
   "scope": "Four unique reviewed restorations, including ONE original Gen2 tabbed suite; three old wallet brands are compatibility aliases, not independently restored apps. Original imports remain immutable. Broader mixed/private archives remain separately triaged.",
   "catalogs": {
     "public": 106,
-    "network": 109,
+    "network": 110,
     "privateAndroid": 2,
     "exactPublicAllowlist": "config/public-app-inventory.json",
     "networkOnlyAdditions": [
       "ads-b-radar-scope",
       "news-globe",
-      "godseye"
+      "godseye",
+      "sdr-workbench"
     ],
     "privateAllowlistChanged": false,
     "microphoneAllowlistChanged": false,
@@ -23,7 +24,7 @@
       "exactUnion": 106,
       "independentInstalls": true,
       "automaticMigration": false,
-      "compiledAcceptance": "pending"
+      "compiledAcceptance": "Historical exact-head success at bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8; see docs/backlog/baseline.json. New code still needs its own applicable CI."
     }
   },
   "deliveredApps": [
@@ -55,14 +56,14 @@
   "sourceAccounting": {
     "originalTrackedArtifactSlice": 189,
     "newMaintainedSourceTemplates": 2,
-    "pendingSourceArtifacts": 173,
+    "pendingSourceArtifacts": 177,
     "countsAreUniqueApps": false,
     "fullMixedPrivateInventoryPublished": false,
     "fullInventoryCommand": "npm run audit:app-sources -- --out .cache/app-backlog/source-inventory-current.json",
     "remainingTriage": [
       {
         "disposition": "review-required",
-        "count": 50,
+        "count": 54,
         "gate": "Privacy, completeness, provenance and useful runtime validation."
       },
       {
@@ -88,26 +89,38 @@
     ],
     "previousCombinedAppsOnlyArtifacts": 191,
     "explicitRootGen2Artifacts": 2,
-    "combinedVersionedArtifacts": 193,
+    "combinedVersionedArtifacts": 196,
     "reviewedOriginalReplacements": 4,
     "preservedLegacyBrandAliases": 3,
-    "preservedIdenticalRootDuplicate": 1
+    "preservedIdenticalRootDuplicate": 1,
+    "previousPendingSourceArtifacts": 173,
+    "previousCombinedVersionedArtifacts": 193,
+    "currentAudit": {
+      "head": "bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8",
+      "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
+      "scope": "Current aggregate counts; original tracked/template/root accounting fields and nested old validation snapshots remain historical. Local-only CTF repair does not approve public packaging."
+    }
   },
   "nextTranche": [
     {
       "id": "gcwizard",
-      "status": "review-pending",
-      "scope": "Review/localize the complete utility payload before adding an entry."
+      "status": "implemented-locally-release-blocked",
+      "scope": "Full 26-tool supplied payload restored for local review; safe arithmetic, corrected cipher/coordinate/radix/prime/Roman behavior, session-only notes with validated explicit JSON import/export, bounded epoch-checked mining, real SHA-256/UTF-8 MD5 and sanitized offline self-export. Symbol controls/reference charts, four Pigpen X wedges and actual bounded Morse audio/flash route cleanup are covered by regressions. Local-only evidence and remaining gates: tools/utility-restoration/README.md and docs/backlog/queue.json."
     },
     {
       "id": "cipher-suite",
-      "status": "review-pending",
-      "scope": "Choose the latest complete supplied edition, preserve variants, validate operations and safe rendering."
+      "status": "implemented-locally-release-blocked",
+      "scope": "Retains latest complete supplied 29-tab React/UI/style/data payload after comparing all five pinned variants (16/23/27/27/29 tabs), all 32 Kitchen operations, 14 executable demonstrations and 38 reference-only index entries. Repairs byte codecs/checksums/RC4/RLE, manual direction, OTP, rotor/reflector wirings, SECOM-model partial rows, model controls, validated plaintext recipes/session races and offline self export; explicit synthetic/historical-model limits remain visible. Local-only evidence and remaining gates: tools/utility-restoration/README.md and docs/backlog/queue.json."
     },
     {
       "id": "ctf-database",
-      "status": "review-pending",
-      "scope": "Repair and exercise the actual local dataset/runtime, not a disconnected shell."
+      "status": "implemented-locally-release-blocked",
+      "scope": "Actual 439-record payload safely extracted and repaired; local offline search/filter/sort/details, inert solution text and real JSON/HTML downloads. Source-rights/provenance and public/catalog/native packaging gates remain. See tools/ctf-database/README.md and docs/backlog/queue.json."
+    },
+    {
+      "id": "legacy-recovery-migration",
+      "status": "implemented-locally-release-blocked",
+      "scope": "Migrated live typed Recovery vault/CryptoJS/default-key/cookie callsites and automatic secret pipe/queue storage to explicit bounded AES-GCM files and memory-only state. Preserved v1/v2 layouts/wiki interoperability/local LZMA2; independent passwords/confirmation, strict whole-collection BIP39/address validation, atomic merges, cross-source generation/mounted guards, fail-closed CSPRNG, selected-only consented read-only CBC/MD5 legacy import and native-WebCrypto hash-CSP standalone v1 reader. Originals and old backups are untouched. Separate MonKey/SDK/ENS variants remain gated. Evidence/limits: tools/recovery-review/README.md and docs/backlog/queue.json."
     },
     {
       "id": "dependency-bound-utilities-portals",
@@ -585,6 +598,33 @@
       "publicPackageRebuilt": false,
       "remoteCi": "Inspect the new follow-up PR exact-head jobs; previous PR261 success is historical, not these edits.",
       "catalogsUnchanged": "106 public / 109 network / 2 private; no public/private allowlist change"
+    },
+    "activeContinuationEvidence": "Local CTF/unit/browser commands and historical native baseline are separated in docs/backlog/queue.json and baseline.json; older nested validation results below remain scoped to their original heads.",
+    "typedRecoveryLocalEvidence": {
+      "report": "tools/recovery-review/README.md",
+      "typecheck": "passed",
+      "fullVitest": {
+        "passed": 383,
+        "failed": 0,
+        "skipped": 0,
+        "files": 40,
+        "focusedSubsetIncluded": 116,
+        "newCasesIncluded": 43
+      },
+      "nodeContracts": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      },
+      "actualChromium": {
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0
+      },
+      "publicCatalogAdded": false,
+      "nativeAcceptance": false,
+      "independentSecurityAudit": false,
+      "scope": "Canonical typed route only; no blanket migration of original archived codebases or the separate old Banano SDK. Use exact-head checks for remote CI; local results are not native/rights/release acceptance."
     }
   },
   "standingGates": [
@@ -621,7 +661,7 @@
   "research": {
     "maintainedPrimitivesAndCmvp": "docs/research/creative-suite/crypto-module-review.md",
     "fullPolicyInstallationReview": "Read complete OpenSSL/BoringCrypto sections 10/11 through pinned hash-recorded GitHub PDF copies; live NIST status and directly readable portions cross-checked. Full live-NIST PDF binary equality, vendor recipe-gap resolution, prescribed source-archive/build verification and installation remain unperformed.",
-    "legacyRecoveryCryptoJsSdkMigration": "not-completed; callsites explicitly listed in research document",
+    "legacyRecoveryCryptoJsSdkMigration": "Typed vault/CryptoJS/default-key/cookie and automatic secret pipe persistence migrated and tested locally; independent explicit GCM files plus consented read-only CBC legacy import. Direct CryptoJS removed; old Banano SDK/transitive CryptoJS/MonKey/ENS security migration remains separate and incomplete. See tools/recovery-review/README.md.",
     "noAppCmvpClaim": true,
     "documentWorkshop": {
       "report": "docs/document-workshop-research.md",
@@ -630,7 +670,7 @@
       "ebookStatus": "Canonical reader/Cybervault add bundled PDF.js, text-only office, bounded MOBI6/PalmDOC and HTMLZ/TXTZ. 15 Node/5 Chromium controls pass locally; current extracted wiki XDC and actual focused JAR also pass PDF conversion/readback. Historical SITE-K receipt remains scoped to its older payload. Not a universal Calibre/Ghostscript/DRM port.",
       "printingStatus": "Four original calibration sets remain blank. Bounded POSIX CLI imposes supplied static PDF content into A4/Letter 8/16-page signatures with left/default or right binding; eight independent digital render cases/56 faces/104 placements pass locally. Slot ordering only, no bidi/reflow, physical proof or in-browser imposition.",
       "ramrodStatus": "Supplied cdfwps.rar hash-verified privately. New all-files default preserves all 34 files/four directories, full paths and bytes; old 23-file selection requires explicit dos-only. Existing Headline Harry runtime assets are byte-identical; original DOS chain/initial graphics/reset observed. Windows/installer/config/source/log/PCX retained as inert data. No full-level/edition/device/host/security or target Ghidra/decryption acceptance. READ.ME forbids redistribution; no game bytes in Git/CI; CASEFILES bounds unchanged.",
-      "geeStatus": "CentOS Dockerfile unbuilt; no installed encrypted bootable QCOW2; retained USGS source bytes 2,809,013, actual Fusion import zero, built database unknown.",
+      "geeStatus": "Disposable Fusion/Server installation succeeded in run46960779603; historical receipt in docs/backlog/baseline.json. CentOS Dockerfile and persistent encrypted QCOW2/GUI/actual USGS import/globe build/publish/readback remain separate unperformed gates. Historical retained USGS source bytes 2,809,013; that local dataset Fusion import zero and built database unknown.",
       "stillOpen": [
         "Massey district-office/GHS-lab identification",
         "Original LWA V-mail PDF recovery/rights",
@@ -672,6 +712,14 @@
       "universalCalibreGhostscriptPort": false,
       "encryptedBootableQcow2": "not-built"
     },
-    "release": "Scoped local validation only; NOT exact-head remote CI/native completion. Inspect PR263 and all four actual APK size/install gates before merge."
+    "release": "PR263/264/265/266 are merged; historical bf49 exact-head 21-case native receipt is in docs/backlog/baseline.json. This continuation is local-only until its own applicable checks; old receipts never certify new code."
+  },
+  "activeContinuation": {
+    "queue": "docs/backlog/queue.json",
+    "handoff": "docs/backlog/README.md",
+    "prompt": ".github/prompts/complete-backlog.prompt.md",
+    "wholeBacklogComplete": false,
+    "originalRegister": "31 terminal tasks: 30 done and T9.3 declined; do not reopen/re-close historical stream labels.",
+    "nextExecutableTask": "dependency-bound-utilities-portals"
   }
 }

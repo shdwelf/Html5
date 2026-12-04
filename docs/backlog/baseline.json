@@ -1,0 +1,159 @@
+{
+  "schema": "html5-backlog-baseline/1",
+  "scope": "Historical completed work only. Not runtime acceptance for subsequent backlog implementation.",
+  "editorialReferenceDate": "2026-11-17",
+  "clockNote": "GitHub-reported merge timestamps are retained literally; the editorial reference date is not their acquisition or runtime clock.",
+  "pullRequests": [
+    {
+      "headRefOid": "5521e37bc0864c690e05e59b4fa29b70ffe52344",
+      "mergeCommit": {
+        "oid": "4b4e2c6822d99c6962e12b4ffd1f6426e74937a5"
+      },
+      "mergedAt": "2026-12-02T14:06:09Z",
+      "number": 263,
+      "state": "MERGED",
+      "url": "https://github.com/shdwelf/Html5/pull/263"
+    },
+    {
+      "headRefOid": "b1887e22d1c63650c15b9a12a417959c40306566",
+      "mergeCommit": {
+        "oid": "055c2495d0a12ef46d06531f042c461d0b7dceab"
+      },
+      "mergedAt": "2026-12-02T21:38:59Z",
+      "number": 264,
+      "state": "MERGED",
+      "url": "https://github.com/shdwelf/Html5/pull/264"
+    },
+    {
+      "headRefOid": "4bf2c44736924535f5f8e71ef0ab452990ca41cb",
+      "mergeCommit": {
+        "oid": "be3bb8b62cfa83687e6e5d797be85ef5de32d11d"
+      },
+      "mergedAt": "2026-12-03T10:59:35Z",
+      "number": 265,
+      "state": "MERGED",
+      "url": "https://github.com/shdwelf/Html5/pull/265"
+    },
+    {
+      "headRefOid": "bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8",
+      "mergeCommit": {
+        "oid": "ccf8d610b587852d97b6e11eda382dfde4d4e3d3"
+      },
+      "mergedAt": "2026-12-03T19:36:00Z",
+      "number": 266,
+      "state": "MERGED",
+      "url": "https://github.com/shdwelf/Html5/pull/266"
+    }
+  ],
+  "disposableGee": {
+    "conclusion": "success",
+    "head_sha": "dfa4bf07eeb3199321c31191df0d06def0973394",
+    "html_url": "https://github.com/shdwelf/Html5/actions/runs/46960779603",
+    "id": 46960779603,
+    "status": "completed"
+  },
+  "android": {
+    "conclusion": "success",
+    "head_sha": "bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8",
+    "html_url": "https://github.com/shdwelf/Html5/actions/runs/47183233376/job/144527964227",
+    "id": 144527964227,
+    "run_id": 47183233376,
+    "status": "completed",
+    "Android-smoke-gates": {
+      "schema": 1,
+      "gates": [
+        {
+          "gate": "network-icons",
+          "exit": 0
+        },
+        {
+          "gate": "volume-coinstall",
+          "exit": 0
+        },
+        {
+          "gate": "webview",
+          "exit": 0
+        }
+      ]
+    },
+    "Android-WebView-results": {
+      "schema": 1,
+      "phases": [
+        {
+          "phase": "public-local-files",
+          "exit": 0,
+          "tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "firstFailure": null
+        },
+        {
+          "phase": "network-local-files",
+          "exit": 0,
+          "tests": 8,
+          "passed": 8,
+          "failed": 0,
+          "skipped": 0,
+          "firstFailure": null
+        },
+        {
+          "phase": "public-openpgp-recovery",
+          "exit": 0,
+          "tests": 3,
+          "passed": 3,
+          "failed": 0,
+          "skipped": 0,
+          "firstFailure": null
+        },
+        {
+          "phase": "public-audio-policy",
+          "exit": 0,
+          "tests": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "firstFailure": null
+        },
+        {
+          "phase": "public-headline-harry",
+          "exit": 0,
+          "tests": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "firstFailure": null
+        }
+      ]
+    }
+  },
+  "currentSourceAudit": {
+    "sources": 196,
+    "counts": {
+      "unbuilt-placeholder": 29,
+      "private-review-required": 22,
+      "dependency-review-required": 45,
+      "review-required": 54,
+      "network-only": 1,
+      "bundled-reviewed-snapshot": 5,
+      "security-review-required": 27,
+      "bundled-reviewed-replacement": 4,
+      "preserved-legacy-alias": 3,
+      "bundled-maintained-app": 5,
+      "preserved-identical-duplicate": 1
+    },
+    "publicApps": 106,
+    "networkApps": 110,
+    "privateAndroidApps": 2,
+    "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682"
+  },
+  "sourceAuditHead": "bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8",
+  "privateInventoryPublished": false,
+  "copilotDispatch": {
+    "started": false,
+    "messageSentToLinkedChat": false,
+    "autopilotMode": "not-observed-not-changed",
+    "repositoryTaskCreated": false,
+    "reason": "The supplied private conversation redirects to GitHub sign-in. No authenticated browser/session-control tool is available. A read-only repository task list was empty; that does not establish access to or control of the private chat. Saving task instructions is not dispatch."
+  }
+}

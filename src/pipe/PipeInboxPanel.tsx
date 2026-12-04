@@ -8,14 +8,26 @@ function relTime(ts: number) {
   return `${Math.floor(s / 3600)}h ago`;
 }
 
-const TOOL_TARGETS: { id: string; label: string; accepts: PipeContentType[] }[] = [
-  { id: "wallet", label: "Haiku Wallet", accepts: ["mnemonic", "haiku", "text"] },
+const TOOL_TARGETS: {
+  id: string;
+  label: string;
+  accepts: PipeContentType[];
+}[] = [
+  {
+    id: "wallet",
+    label: "Haiku Wallet",
+    accepts: ["mnemonic", "haiku", "text"],
+  },
   {
     id: "inspector",
     label: "Inspector",
     accepts: ["mnemonic", "haiku", "address", "xpub", "json", "text"],
   },
-  { id: "renga", label: "Renga Camouflage", accepts: ["mnemonic", "haiku", "text"] },
+  {
+    id: "renga",
+    label: "Renga Camouflage",
+    accepts: ["mnemonic", "haiku", "text"],
+  },
   { id: "solver", label: "Solver", accepts: ["mnemonic", "haiku", "text"] },
 ];
 
@@ -28,17 +40,22 @@ export default function PipeInboxPanel() {
 
   return (
     <div className="p-3">
+      <p className="mb-3 text-[10px] text-amber-300">
+        Memory only: pipe contents and queued deliveries disappear on reload.
+        Clear empties both. Old browser backups are not read, changed or
+        deleted; they may still contain sensitive data.
+      </p>
       <div className="mb-2 flex items-center justify-between gap-2">
         <p className="font-mono text-[10px] text-violet-300">
-          {pipes.length} stored {pipes.length === 1 ? "pipe" : "pipes"}
+          {pipes.length} in-memory {pipes.length === 1 ? "pipe" : "pipes"}
           {queue.length > 0 && ` · ${queue.length} in flight`}
         </p>
-        {pipes.length > 0 && (
+        {(pipes.length > 0 || queue.length > 0) && (
           <button
             onClick={clearPipes}
             className="rounded border border-rose-500/40 px-2 py-0.5 text-[10px] text-rose-300 transition hover:bg-rose-500/15"
           >
-            Clear
+            Clear inbox & queue
           </button>
         )}
       </div>
@@ -48,8 +65,8 @@ export default function PipeInboxPanel() {
           <p className="mb-2 text-3xl opacity-30">📥</p>
           <p className="mb-1 text-sm font-bold">Inbox is empty</p>
           <p className="text-xs leading-relaxed">
-            Use a <span className="text-violet-300">Pipe</span> button in any tool
-            to park data here, then send it into another tool.
+            Use a <span className="text-violet-300">Pipe</span> button in any
+            tool to park data here, then send it into another tool.
           </p>
         </div>
       ) : (
@@ -57,7 +74,7 @@ export default function PipeInboxPanel() {
           {pipes.map((p) => {
             const meta = CONTENT_TYPE_META[p.contentType];
             const targets = TOOL_TARGETS.filter((t) =>
-              t.accepts.includes(p.contentType)
+              t.accepts.includes(p.contentType),
             );
             return (
               <li

@@ -138,6 +138,7 @@ test("v6 Android save fixtures stay explicitly allowlisted and real gestures req
   const base = new URL("../apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/", import.meta.url);
   const provider = readFileSync(new URL("SyntheticDocumentProvider.java", base), "utf8");
   const gestures = readFileSync(new URL("WebViewTestInput.java", base), "utf8");
+  const probe = readFileSync(new URL("../apps/html5-offline-launcher/app/src/androidTest/assets/webview-gesture-probe.js", import.meta.url), "utf8");
   const smoke = readFileSync(new URL("LocalFileExportSmokeTest.java", base), "utf8");
   for (const name of ["v6-full.asc", "v6-reduced.asc"]) assert.ok(provider.includes(`!"${name}".equals(name)`));
   assert.match(gestures, /web\.isShown\(\) && web\.hasWindowFocus\(\)/);
@@ -157,7 +158,17 @@ test("v6 Android save fixtures stay explicitly allowlisted and real gestures req
   assert.match(gestures, /x-v\.offsetLeft,y-v\.offsetTop,v\.width/);
   assert.match(gestures, /postVisualStateCallback/);
   assert.match(gestures, /web\.postOnAnimation\(\(\) -> web\.postOnAnimation\(drawn::countDown\)\)/);
-  assert.match(gestures, /document\.elementFromPoint\(x,y\)/);
+  // Root geometry is now the exact shared renderer probe, while the framed
+  // branch retains the Java-authored ancestor walk below. Require both, not a
+  // stale copy of the old root expression inside Java or a removed hit test.
+  assert.ok(gestures.includes('getAssets().open("webview-gesture-probe.js")'));
+  assert.match(gestures, /awaitRendererPoint\(instrumentation, web, id\)/);
+  assert.match(probe, /document\.elementFromPoint\(x, y\)/);
+  assert.match(probe, /window\.visualViewport/);
+  assert.match(probe, /round\(x - v\.offsetLeft\), round\(y - v\.offsetTop\), round\(v\.width\)/);
+  assert.match(probe, /node\.control === control/);
+  assert.match(probe, /stable >= 3 && point\[5\] && point\[6\]/);
+  assert.doesNotMatch(probe, /\.checked\s*=|\.click\s*\(|dispatchEvent\(/);
   assert.match(gestures, /e\.scrollIntoView\(\{behavior:'instant',block:'center',inline:'center'\}\)/);
   assert.doesNotMatch(gestures, /frame\.scrollIntoView\(/, 'do not undo target scrolling by re-centering a taller ancestor iframe');
   assert.match(gestures, /hit=frame\.ownerDocument\.elementFromPoint\(x,y\);valid=valid&&hit===frame/);

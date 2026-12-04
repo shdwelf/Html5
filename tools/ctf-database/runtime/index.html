@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CTF database — local review</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<header><h1>CTF database <small>Local review</small></h1>
+<p>The supplied challenge records, not a live service. Descriptions, flags and solutions are imported, unverified assertions. Code is displayed as text only; nothing here runs exploits or contacts challenge servers.</p></header>
+<main>
+<section class="controls" aria-label="Filter challenges">
+<label>Search all fields<input id="searchBox" type="search" placeholder="Challenge, event, technique or solution" maxlength="512"></label>
+<label>Category<select id="catFilter"><option value="">All categories</option></select></label>
+<label>Difficulty<select id="diffFilter"><option value="">All difficulties</option></select></label>
+<label>Year<select id="yearFilter"><option value="">All years</option></select></label>
+<button id="resetFilters" type="button">Reset filters</button>
+</section>
+<p id="statsBar" role="status" aria-live="polite">Loading local records…</p>
+<div class="actions"><button id="exportJson" type="button">Export filtered JSON</button><button id="downloadSelf" type="button">Download offline HTML</button></div>
+<p id="downloadStatus" role="status"></p>
+<div class="table-wrap" role="region" aria-label="Challenge table" tabindex="0">
+<table><caption>Click a challenge to read its supplied solution. Column buttons sort the filtered records.</caption>
+<thead><tr>
+<th scope="col" data-sort="name"><button type="button">Challenge</button></th>
+<th scope="col" data-sort="cat"><button type="button">Category</button></th>
+<th scope="col" data-sort="ctf"><button type="button">CTF event</button></th>
+<th scope="col" data-sort="year"><button type="button">Year</button></th>
+<th scope="col" data-sort="diff"><button type="button">Difficulty</button></th>
+<th scope="col" data-sort="tech"><button type="button">Technique</button></th>
+</tr></thead><tbody id="tableBody"></tbody></table></div>
+<p id="noResults" hidden>No challenges match these filters.</p>
+<details class="provenance"><summary>Source and limits</summary><p id="sourceReceipt"></p><p>All supplied records are preserved, including repeated names. Two absent solution fields are empty, not invented. The local builder repairs a missing separator and a misplaced existing solution tail without executing imported JavaScript. This is not independent source verification, Android acceptance or permission to publish the dataset.</p></details>
+</main>
+<dialog id="detailModal" aria-labelledby="detailTitle"><button id="closeDetail" type="button" autofocus>Close</button><h2 id="detailTitle"></h2><dl id="detailFields"></dl><h3>Supplied solution — inert text</h3><pre id="solution"></pre></dialog>
+<footer>Local-only review. No telemetry, stored secrets, accounts or network capability.</footer>
+<script id="ctf-data" type="application/json">{{DATA}}</script>
+<script>{{JS}}</script>
+</body>
+</html>

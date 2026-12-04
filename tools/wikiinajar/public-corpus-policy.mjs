@@ -55,6 +55,8 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   "docs/research/metasearch-readiness/validation.json",
   // Operational app-restoration validation/backlog, not offline manual data.
   "docs/app-restoration-backlog.json",
+  "docs/backlog/baseline.json",
+  "docs/backlog/queue.json",
 ]);
 
 // Reserved local research paths may be absent in a public checkout. Keep them
@@ -128,7 +130,11 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/keybase-web-secret-key-and-android-review.md",
   "docs/sasixp-legacy-student-system-review.md",
   "docs/app-restoration-backlog.md",
+  "docs/backlog/README.md",
   "docs/document-workshop-research.md",
+  // Live typed-vault/legacy-crypto migration evidence is operational, not a
+  // new public manual or wallet/security approval.
+  "docs/research/creative-suite/crypto-module-review.md",
   // Dependency/provenance reviews and disposable-lab/VM backlog evidence are
   // repository research, not approved additions to the public offline manuals.
   "docs/java-dependency-source-review.md",

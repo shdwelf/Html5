@@ -147,7 +147,9 @@ export function CodebaseSwitcher({
   const active = WORKSPACES.find((workspace) => workspace.id === activeId) ?? WORKSPACES[0];
 
   return (
-    <div className="fixed right-3 top-3 z-[2147483647] font-sans text-zinc-100">
+    // The typed suite's old position intercepted real Pipe Inbox pointer clicks.
+    // Keep archival canvases unchanged and leave the typed header reachable.
+    <div className={`fixed right-3 ${activeId === "suite" ? "bottom-3" : "top-3"} z-[2147483647] font-sans text-zinc-100`}>
       {open && (
         <section
           aria-label="Combined codebases"

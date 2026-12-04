@@ -3,7 +3,7 @@ import { wordlist } from "@scure/bip39/wordlists/english.js";
 import { HDKey } from "@scure/bip32";
 import { sha256 } from "@noble/hashes/sha2.js";
 import { ripemd160 } from "@noble/hashes/legacy.js";
-import CryptoJS from "crypto-js";
+import { randomBytes } from "./rngBytes";
 import { countSyllables, greedy575 } from "./syllables";
 
 export const WORDLIST = wordlist; // permanent local record of the 2048 BIP-39 words
@@ -218,7 +218,7 @@ export function mineOne(opts: MineOptions): HaikuWalletItem | null {
     if (opts.requireGrammar && gs < opts.grammarThreshold) continue;
     const addr = deriveAddresses(mnemonic);
     return {
-      id: "HK" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      id: "HK" + Array.from(randomBytes(8), byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase(),
       mnemonic,
       lines: part.lines,
       counts: part.counts,
@@ -261,7 +261,7 @@ export function itemFromMnemonic(
   // word onto a single line.
   const greedy = greedy575(words);
   return {
-    id: "HK" + Math.random().toString(36).slice(2, 8).toUpperCase(),
+    id: "HK" + Array.from(randomBytes(8), byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase(),
     mnemonic: phrase,
     lines: part ? part.lines : greedy.lines.map((l) => l.join(" ")),
     counts: part ? part.counts : greedy.counts,
@@ -273,79 +273,7 @@ export function itemFromMnemonic(
   };
 }
 
-// ---- Encryption (AES-256) ---------------------------------------------------
-export function encrypt(plain: string, password: string): string {
-  return CryptoJS.AES.encrypt(plain, password).toString();
-}
-export function decrypt(cipher: string, password: string): string {
-  const bytes = CryptoJS.AES.decrypt(cipher, password);
-  return bytes.toString(CryptoJS.enc.Utf8);
-}
-
-// ---- Persistence: encrypted cookie + localStorage mirror --------------------
-const STORE_KEY = "haiku_vault_v1";
-
-export function setCookie(name: string, value: string, days = 365) {
-  const exp = new Date(Date.now() + days * 864e5).toUTCString();
-  // cookies cap ~4KB; we still write what fits, localStorage is the source of truth
-  const v = encodeURIComponent(value).slice(0, 3800);
-  document.cookie = `${name}=${v}; expires=${exp}; path=/; SameSite=Lax`;
-}
-export function getCookie(name: string): string | null {
-  const m = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
-  return m ? decodeURIComponent(m[1]) : null;
-}
-
-export function saveVault(items: HaikuWalletItem[], password: string) {
-  const cipher = encrypt(JSON.stringify(items), password || "default-vault-key");
-  try {
-    localStorage.setItem(STORE_KEY, cipher);
-  } catch {}
-  setCookie(STORE_KEY, cipher);
-}
-
-export function loadVault(password: string): HaikuWalletItem[] {
-  let cipher = "";
-  try {
-    cipher = localStorage.getItem(STORE_KEY) || "";
-  } catch {}
-  if (!cipher) cipher = getCookie(STORE_KEY) || "";
-  if (!cipher) return [];
-  try {
-    const json = decrypt(cipher, password || "default-vault-key");
-    return JSON.parse(json) as HaikuWalletItem[];
-  } catch {
-    return [];
-  }
-}
-
-// Export the vault as an AES-256 encrypted .txt download
-export function exportEncryptedTxt(items: HaikuWalletItem[], password: string) {
-  const header = "# Haiku Wallet vault — AES-256 encrypted. Decrypt with your Ensō ID / password.\n";
-  const cipher = encrypt(JSON.stringify(items, null, 2), password);
-  download(header + cipher, "haiku-vault.txt", "text/plain");
-}
-
-export function exportPlainTxt(items: HaikuWalletItem[]) {
-  const text = items
-    .map(
-      (w, i) =>
-        `#${i + 1}  id:${w.id}  ensō:${w.ensoId}\n` +
-        w.lines.join("\n") +
-        `\n[${w.counts.join("-")}]\n` +
-        `mnemonic: ${w.mnemonic}\n` +
-        `address (${w.path}): ${w.address}\n`
-    )
-    .join("\n----------------------------------------\n");
-  download(text, "haiku-wallets.txt", "text/plain");
-}
-
-export function download(content: string, filename: string, type: string) {
-  const blob = new Blob([content], { type });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  a.click();
-  URL.revokeObjectURL(url);
-}
+// Secret persistence and CryptoJS encryption were intentionally removed.
+// Recovery exchange lives in recoveryVault.ts / vaultfile.ts. The read-only,
+// explicitly consented legacy importer lives in legacyVault.ts. No auto-load,
+// cookie, localStorage, implicit key or secret-bearing HTML export remains here.

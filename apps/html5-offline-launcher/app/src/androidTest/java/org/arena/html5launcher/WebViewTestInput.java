@@ -17,6 +17,9 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.json.JSONTokener;
 
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
@@ -128,18 +131,11 @@ final class WebViewTestInput {
         boolean[] viewFocused = new boolean[1];
         instrumentation.runOnMainSync(() -> { web.requestFocus(); viewFocused[0] = web.hasFocus(); });
         assertTrue("the actual target WebView must own view focus before a touch", viewFocused[0]);
-        evaluate(web, "document.getElementById(" + JSONObject.quote(id) + ").scrollIntoView({behavior:'instant',block:'center',inline:'center'}); 'scrolled'");
-        // A completed evaluateJavascript callback acknowledges DOM layout, not
-        // the frame currently receiving Android touches. Wait for compositor
-        // readiness and actual animation frames before measuring/injecting.
-        awaitVisualState(instrumentation, web);
-        JSONArray point = new JSONArray(evaluate(web,
-                "JSON.stringify((() => { const e=document.getElementById(" + JSONObject.quote(id) + "), r=e.getBoundingClientRect();" +
-                "const x=r.left + Math.min(r.width / 2, 24), y=r.top + r.height / 2, hit=document.elementFromPoint(x,y);" +
-                "const v=window.visualViewport || {width:innerWidth,offsetLeft:0,offsetTop:0};" +
-                // Native pixels cover the VISUAL viewport, not a wider layout
-                // viewport or its pan/zoom offset after native focus changes.
-                "return [x-v.offsetLeft,y-v.offsetTop,v.width,r.width,r.height,!!hit && (hit===e || e.contains(hit)),!e.disabled]; })())"));
+        // Android postOnAnimation is not a Blink animation-frame acknowledgement.
+        // Require the exact renderer probe to observe three stable frames, then
+        // synchronize the native compositor and reject any intervening movement.
+        // Only geometry is retried before injection; an actual touch is never retried.
+        JSONArray point = awaitRendererPoint(instrumentation, web, id);
         assertTrue("gesture target must be visible and nonempty", point.getDouble(3) > 0 && point.getDouble(4) > 0);
         assertTrue("gesture must hit the enabled HTML control, not padding/another element", point.getBoolean(5) && point.getBoolean(6));
         int[] location = new int[2], width = new int[1];
@@ -168,6 +164,32 @@ final class WebViewTestInput {
             instrumentation.sendPointerSync(up);
             Log.i("Html5GestureSmoke", id + ": touchscreen injection returned");
         } finally { down.recycle(); if (up != null) up.recycle(); }
+    }
+
+    private static JSONArray awaitRendererPoint(Instrumentation instrumentation, WebView web, String id) throws Exception {
+        try (InputStream input = instrumentation.getContext().getAssets().open("webview-gesture-probe.js")) {
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096]; int count;
+            while ((count = input.read(buffer)) != -1) output.write(buffer, 0, count);
+            evaluate(web, output.toString(StandardCharsets.UTF_8.name()) + "; 'installed'");
+        }
+        evaluate(web, "__html5GestureProbe.prepare(" + JSONObject.quote(id) + "); 'preparing'");
+        long deadline = SystemClock.uptimeMillis() + 3000;
+        JSONObject state = null;
+        do {
+            state = new JSONObject(evaluate(web, "JSON.stringify(__html5GestureProbe.snapshot())"));
+            assertTrue("renderer geometry probe must not fail; fixed geometry only=" + state, !state.getBoolean("failed"));
+            if (state.getBoolean("ready")) {
+                awaitVisualState(instrumentation, web);
+                JSONArray point = new JSONArray(evaluate(web, "JSON.stringify(__html5GestureProbe.measure(" + JSONObject.quote(id) + "))"));
+                assertTrue("renderer target moved after compositor acknowledgement; no touch injected",
+                        state.getJSONArray("point").toString().equals(point.toString()));
+                Log.i("Html5GestureSmoke", id + ": renderer geometry stable for three frames; sampled frames=" + state.getInt("frames"));
+                return point;
+            }
+            SystemClock.sleep(20);
+        } while (SystemClock.uptimeMillis() < deadline);
+        throw new AssertionError("renderer geometry did not settle; fixed geometry only=" + state);
     }
 
     static void awaitVisualState(Instrumentation instrumentation, WebView web) throws Exception {
