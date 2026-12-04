@@ -139,3 +139,31 @@ test("recovery never loads over an unacknowledged Clear and observes only real t
   assert.match(workflow, /report-html5-android-runner\.py --require-gates/);
   assert.equal(workflow.split("- 'scripts/test-html5-android-smoke.sh'").length - 1, 2);
 });
+
+
+test("native geometry waits for actual stable renderer frames and associated-label taps, without DOM consent or gesture retries", () => {
+  const probe = read("apps/html5-offline-launcher/app/src/androidTest/assets/webview-gesture-probe.js");
+  const gestures = read("apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/WebViewTestInput.java");
+  assert.doesNotThrow(() => new Script(probe));
+  for (const literal of ["requestAnimationFrame(sample)", "stable >= 3", "frames >= 120", "node.control === control", "document.elementFromPoint(x, y)", "!control.disabled"]) assert.ok(probe.includes(literal), literal);
+  assert.doesNotMatch(probe, /\.checked\s*=|\.click\s*\(|dispatchEvent\(|requestSubmit\(|fetch\(|localStorage|sessionStorage/);
+  assert.ok(gestures.includes('getAssets().open("webview-gesture-probe.js")'));
+  assert.match(gestures, /state\.getJSONArray\("point"\)\.toString\(\)\.equals\(point\.toString\(\)\)/);
+  assert.match(gestures, /renderer target moved after compositor acknowledgement; no touch injected/);
+  assert.match(instrumentation, /activationCount\(" \+ JSONObject\.quote\(action\)/);
+  assert.match(browser, /the exact native renderer probe settles geometry/);
+  assert.match(browser, /moving geometry must not authorize injection/);
+  assert.match(browser, /disabled targets must fail closed/);
+  assert.match(workflow, /Renderer gesture probe missing or stale in test APK/);
+  assert.ok(workflow.includes('"openpgp-message-smoke.json", "webview-gesture-probe.js"'));
+});
+
+test("native touch diagnostics retain only six trusted enum/coordinate observations and no input/label text", () => {
+  const begin = fixture.indexOf("  function observeTouch(event) {"), end = fixture.indexOf("  const touchEvents =", begin);
+  assert.ok(begin >= 0 && end > begin);
+  const trace = fixture.slice(begin, end);
+  for (const literal of ["if (!event.isTrusted) return", 'activationIds.has(id) ? id : "other"', "if (touches.length > 6) touches.shift()", "Math.round(event.clientX)", "Math.round(event.clientY)"]) assert.ok(trace.includes(literal), literal);
+  assert.doesNotMatch(trace, /textContent|innerHTML|\.value|fingerprint|armor|passphrase/);
+  assert.match(fixture, /window\.removeEventListener\(type, observeTouch, true\)/);
+  assert.match(browser, /diagnostics\.touches/);
+});

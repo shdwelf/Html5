@@ -140,7 +140,11 @@ public final class RecoveryWebViewSmokeTest {
                 // A real expensive S2K is executing off-thread; the page must
                 // still evaluate JS and accept an actual foreground touch.
                 assertEquals("42", evaluate(web, "String(6 * 7)"));
+                int activations = Integer.parseInt(evaluate(web, "String(__androidRecoverySmoke.activationCount(" + JSONObject.quote(action) + "))"));
                 WebViewTestInput.tapBusyElement(instrumentation, web, action);
+                // The busy path must acknowledge exactly one trusted DOM click
+                // too; pointer dispatch alone is not successful cancellation.
+                awaitTrue(web, "__androidRecoverySmoke.activationCount(" + JSONObject.quote(action) + ") === " + (activations + 1), 5000);
                 awaitText(web, "recovery-stop".equals(action) ? "not a completed/exhausted search" : "cleared; any worker terminated");
                 JSONObject stopped = snapshot(web);
                 Log.i("Html5RecoverySmoke", "cancellation settled; checking counters and hidden result");

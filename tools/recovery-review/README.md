@@ -212,3 +212,38 @@ zero failures/skips, five zero exits and three independent smoke gates** remain
 unchanged requirements, not historical receipts to reuse for new code. The
 next executable queue item is bounded dependency utilities, then separately
 reviewed wallet/ENS/Banano variants.
+
+## Current-head Android input-delivery follow-up
+
+The first exact-head launcher run, **47343131445** at
+`7d15727e5adad62156b75fd5c7e7f12bbdf72213`, failed **19 passed / 2 failed /
+0 skipped**: public/network local-file cases were 8/8 each; native OpenPGP
+Recovery was 1/3; microphone and DOS were 1/1 each. Four phase exits were zero;
+Recovery and the independent WebView smoke gate failed. This is not the typed
+Recovery browser code, but is still a real required current-head failure, not
+replaced by the older 21-case receipt. Native injection returned after a
+hit-tested point, yet the owner checkbox and a busy Clear had no observed
+trusted DOM-click activation. Those facts do not establish an OS/renderer
+root cause or justify rerunning until green.
+
+The test-only follow-up requires **three stable Blink animation frames** of
+actual target/visual-viewport geometry before the existing Android compositor
+acknowledgement, then refuses a changed point before injecting a single real
+native tap. Checkbox targets use their explicitly associated HTML label; the
+browser must perform its real consent default action. Busy Stop/Clear now also
+requires exactly one trusted activation. No JS click, checked-state assignment,
+input retry, global-idle wait, origin/picker/foreground/focus bypass, timeout
+extension, fake worker, skipped case or production app change is introduced.
+Only six allowlisted trusted pointer target/coordinate observations are added
+to bounded diagnostics, never input/text/key/candidate values. Both the
+recovery fixture and geometry probe must be exact test-APK-only assets.
+
+Local acceptance: **55 / 0 / 0** focused Node contracts (including the
+**10-case** Android Recovery subset), **4 / 0 / 0** actual Chromium fixture
+flows, and the existing workflow's **36** shell blocks parsed. The fourth
+Chromium flow executes the exact shared renderer probe at mobile dimensions,
+requires real trusted label activation, refuses moving/disabled targets and
+leaves consent untouched until an actual touch. This is **not** Java compilation
+or native acceptance. All five native phases and all three smoke gates still
+must rerun on the new exact code head before merging; the failed run remains
+part of the evidence.

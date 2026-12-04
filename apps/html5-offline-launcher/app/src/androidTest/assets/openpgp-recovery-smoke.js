@@ -9,6 +9,18 @@
   const activationIds = new Set(["clear-all", "recovery-tab", "recovery-clear", "recovery-preview",
     "recovery-owner-ack", "recovery-start", "recovery-stop", "recovery-reveal-match"]);
   const activations = new Map(), activationTimers = new Set();
+  const touches = [];
+  function observeTouch(event) {
+    if (!event.isTrusted) return;
+    const element = event.target instanceof Element ? event.target.closest("button,input,label") : null;
+    const id = element instanceof HTMLLabelElement ? element.control?.id : element?.id;
+    touches.push({ type: event.type, target: activationIds.has(id) ? id : "other",
+      x: Math.round(event.clientX), y: Math.round(event.clientY) });
+    if (touches.length > 6) touches.shift();
+  }
+  const touchEvents = ["pointerdown", "pointerup", "pointercancel"];
+  for (const type of touchEvents) window.addEventListener(type, observeTouch, true);
+
   function observeActivation(event) {
     const control = event.target instanceof Element ? event.target.closest("button,input") : null;
     if (!event.isTrusted || !activationIds.has(control?.id)) return;
@@ -90,7 +102,7 @@
     diagnostics() {
       // Fixed names, counters, flags and a status enum only. Never include
       // armor, candidates, fingerprints, page text, worker errors or results.
-      return { ready, failed, activations: Object.fromEntries(activations), workerCount: records.length,
+      return { ready, failed, activations: Object.fromEntries(activations), touches: touches.map((row) => ({ ...row })), workerCount: records.length,
         live: live.size, previewDisabled: node("recovery-preview").disabled,
         startDisabled: node("recovery-start").disabled,
         privateInputEmpty: node("recovery-private-key").value === "",
@@ -134,6 +146,8 @@
     dispose() {
       disposed = true;
       window.removeEventListener("click", observeActivation);
+      for (const type of touchEvents) window.removeEventListener(type, observeTouch, true);
+      touches.length = 0;
       for (const timer of activationTimers) clearTimeout(timer);
       activationTimers.clear(); activations.clear();
       for (const worker of [...live]) worker.terminate();

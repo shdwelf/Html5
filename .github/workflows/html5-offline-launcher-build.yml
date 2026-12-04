@@ -472,10 +472,11 @@ jobs:
           root = Path("apps/html5-offline-launcher/app")
           fixture = root.joinpath("src/androidTest/assets/openpgp-recovery-smoke.js").read_bytes()
           message = root.joinpath("src/androidTest/assets/openpgp-message-smoke.json").read_bytes()
+          gesture = root.joinpath("src/androidTest/assets/webview-gesture-probe.js").read_bytes()
           for profile in ("public", "volume2", "network", "private"):
               path = root / f"build/outputs/apk/{profile}/debug/app-{profile}-debug.apk"
               with zipfile.ZipFile(path) as apk:
-                  if any(name.rsplit("/", 1)[-1] in {"openpgp-recovery-smoke.js", "openpgp-message-smoke.json"} for name in apk.namelist()):
+                  if any(name.rsplit("/", 1)[-1] in {"openpgp-recovery-smoke.js", "openpgp-message-smoke.json", "webview-gesture-probe.js"} for name in apk.namelist()):
                       raise SystemExit("Synthetic recovery fixture leaked into a production APK")
                   if profile != "private" and profile != "volume2":
                       for app in ("openpgp-workbench", "torrent-atlas", "armstrong-madison", "network-topology", "netscope", "cybervault", "haiku-workbench"):
@@ -490,6 +491,8 @@ jobs:
                       raise SystemExit("Synthetic recovery fixture missing or stale in test APK")
                   if apk.read("assets/openpgp-message-smoke.json") != message:
                       raise SystemExit("Synthetic encrypted-message fixture missing or stale in test APK")
+                  if apk.read("assets/webview-gesture-probe.js") != gesture:
+                      raise SystemExit("Renderer gesture probe missing or stale in test APK")
           print("Fresh synthetic recovery source is in test APKs only; no generated private fixture is packaged.")
           PY
 

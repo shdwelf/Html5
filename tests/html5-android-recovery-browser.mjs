@@ -10,11 +10,13 @@ const deps = await browserDeps();
 if (!deps && process.env.REQUIRE_OPENPGP_BROWSER === "1") throw new Error("Required recovery-fixture Chromium unavailable; refusing a silent skip.");
 if (!deps) { console.log("Android recovery fixture Chromium: SKIPPED (optional local browser unavailable)"); process.exit(0); }
 const fixture = await readFile(join(ROOT, "apps/html5-offline-launcher/app/src/androidTest/assets/openpgp-recovery-smoke.js"), "utf8");
+const gestureProbe = await readFile(join(ROOT, "apps/html5-offline-launcher/app/src/androidTest/assets/webview-gesture-probe.js"), "utf8");
 const { server, port } = await serve(join(ROOT, "public")), base = `http://127.0.0.1:${port}`;
 try {
   await withBrowser(deps, async (browser) => {
-    async function setup(mode) {
+    async function setup(mode, viewport = null) {
       const page = await browser.newPage(), errors = [], external = [], workers = [], destroyed = new Set(), downloads = [];
+      if (viewport) await page.setViewport(viewport);
       page.on("pageerror", (error) => errors.push(error.name));
       page.on("workercreated", (worker) => workers.push(worker));
       page.on("workerdestroyed", (worker) => destroyed.add(worker));
@@ -111,10 +113,53 @@ try {
           await page.click("#recovery-reveal-match"); assert.equal((await snapshot()).matchEmpty, true);
           await checkWorkers(); await checkBoundaries();
           const diagnostics = await page.evaluate(() => __androidRecoverySmoke.diagnostics());
-          assert.deepEqual(Object.keys(diagnostics).sort(), ["ready", "failed", "activations", "workerCount", "live", "previewDisabled", "startDisabled", "privateInputEmpty", "wordlistEmpty", "statusKind"].sort());
+          assert.deepEqual(Object.keys(diagnostics).sort(), ["ready", "failed", "activations", "touches", "workerCount", "live", "previewDisabled", "startDisabled", "privateInputEmpty", "wordlistEmpty", "statusKind"].sort());
           assert.ok(Object.values(diagnostics.activations).every((value) => Number.isSafeInteger(value) && value > 0));
           assert.doesNotMatch(JSON.stringify(diagnostics), /-----BEGIN|Synthetic Android Caf|fingerprint|armoredKey|wordlist\":/);
         }
+      } finally { await page.close(); }
+    });
+    await test("the exact native renderer probe settles geometry and trusted mobile touches activate associated consent labels once", async () => {
+      const context = await setup("fast", { width: 412, height: 630, deviceScaleFactor: 1.75, isMobile: true, hasTouch: true });
+      const { page, snapshot, preview, load, checkWorkers, checkBoundaries } = context;
+      try {
+        await load("v4"); await preview();
+        await page.evaluate(gestureProbe);
+        const before = await page.evaluate(() => __androidRecoverySmoke.activationCount("recovery-owner-ack"));
+        await page.evaluate(() => __androidRecoverySmoke.confirmFingerprint());
+        await page.evaluate(() => __html5GestureProbe.prepare("recovery-owner-ack"));
+        await page.waitForFunction(() => __html5GestureProbe.snapshot().ready || __html5GestureProbe.snapshot().failed, { timeout: 3000 });
+        const point = await page.evaluate(() => __html5GestureProbe.snapshot());
+        assert.equal(point.failed, false); assert.ok(point.frames >= 3);
+        assert.ok(point.point[3] > 18, "the explicitly associated consent label is the real, larger touch target");
+        assert.equal((await snapshot()).startDisabled, true, "geometry observation must never set consent");
+        assert.equal(await page.$eval("#recovery-owner-ack", (node) => node.checked), false);
+        await page.touchscreen.tap(point.point[0], point.point[1]);
+        await page.waitForFunction((count) => __androidRecoverySmoke.activationCount("recovery-owner-ack") === count + 1, { timeout: 5000 }, before);
+        assert.equal(await page.$eval("#recovery-owner-ack", (node) => node.checked), true);
+        assert.equal((await snapshot()).startDisabled, false);
+        const diagnostics = await page.evaluate(() => __androidRecoverySmoke.diagnostics());
+        assert.deepEqual(diagnostics.touches.slice(-2).map((row) => [row.type, row.target]), [["pointerdown", "recovery-owner-ack"], ["pointerup", "recovery-owner-ack"]]);
+        assert.ok(diagnostics.touches.every((row) => Object.keys(row).sort().join(",") === "target,type,x,y"));
+        await page.evaluate(() => {
+          const button = document.createElement("button"); button.id = "moving-test-target";
+          button.textContent = "Synthetic geometry control";
+          button.style.cssText = "position:fixed;top:10px;left:10px;width:180px;height:50px;z-index:99999";
+          document.body.append(button);
+          button.animate([{ transform: "translateX(0px)" }, { transform: "translateX(70px)" }], { duration: 700, fill: "forwards", easing: "linear" });
+          __html5GestureProbe.prepare(button.id);
+        });
+        await delay(180);
+        assert.equal(await page.evaluate(() => __html5GestureProbe.snapshot().ready), false, "moving geometry must not authorize injection");
+        await page.waitForFunction(() => __html5GestureProbe.snapshot().ready, { timeout: 3000 });
+        await page.evaluate(() => {
+          const button = document.getElementById("moving-test-target"); button.disabled = true;
+          __html5GestureProbe.prepare(button.id);
+        });
+        await page.waitForFunction(() => __html5GestureProbe.snapshot().failed, { timeout: 3000 });
+        assert.equal(await page.evaluate(() => __html5GestureProbe.snapshot().ready), false, "disabled targets must fail closed, never be enabled by the probe");
+        await page.evaluate(() => document.getElementById("moving-test-target").remove());
+        await checkWorkers(); await checkBoundaries();
       } finally { await page.close(); }
     });
     await test("the same fixture refuses public/unprotected/Argon2 inputs and never labels bounded case-mismatched exhaustion a success", async () => {
