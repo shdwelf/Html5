@@ -81,4 +81,46 @@ These failures do not justify installing an abandoned plugin, using an unknown m
 
 `tests/fixtures/pdf-scan/` contains original, hash-receipted odd-width JPX and JBIG2/MMR data with colored corners and a real one-bit soft-mask hole. `tests/ebook-converter-pdf-browser.mjs` exercises the actual PDF.js worker, GPL encoder download, independent MIT djvu-rs reopen and actual PNG export. It also checks rotation/mobile panning, unavailable native large-mask WASM, corrupt/over-bound inputs, refusal after an already-encoded first page, and cancellation during held codec loading followed by successful recovery.
 
-The local worker policy is Apache-2.0, exact-upstream-source-hash locked and prominently noticed; the separate GPL encoder's exact corresponding-source ZIP/notices are unchanged. Full fidelity, hostile-document security, OCR, native encoder acceptance and PDF.js/GPL integration distribution-law clearance remain independent. Current Android acceptance still requires the existing **21 actual cases (8+8+3+1+1), zero failures/skips, five zero phase exits and all three independent smoke gates** for the exact current head. Old receipts, desktop browser success and a package build do not certify a new head, a physical device, a messenger host or printing.
+The local PDF worker policy is Apache-2.0, exact-upstream-source-hash locked and prominently noticed. The separate GPL encoder now also has an explicitly noticed, exact-source-hash-locked build transformation; its corresponding-source ZIP includes the transformation and notice (see §5). Full fidelity, hostile-document security, OCR, native encoder acceptance and PDF.js/GPL integration distribution-law clearance remain independent. Current Android acceptance still requires the existing **21 actual cases (8+8+3+1+1), zero failures/skips, five zero phase exits and all three independent smoke gates** for the exact current head. Old receipts, desktop browser success and a package build do not certify a new head, a physical device, a messenger host or printing.
+
+## 5. A real encoder carry failure, not a PDF-rendering or CSS failure
+
+The matching-source trial initially failed **before saving** with “Exception is
+not defined”. Changing slice counts or CSS could not repair that failure.
+Inspection traced it to `ZPEncoder.zemit()` in the pinned GPL library:
+
+- The pending buffer is intended to be an unsigned integer, as in
+  [DjVuLibre's pinned C++ reference](https://github.com/DjVuLibre/DjVuLibre/tree/3341545edba359b292a8ef6db1b7d342caf3dcf1/libdjvu).
+  Its transient `-1` becomes a high carry byte of `0xff` in unsigned arithmetic.
+- Upstream JavaScript used `>> 24`, producing signed `-1` instead of `0xff`.
+  That misses the valid lower-renormalization switch arm and reaches an
+  undefined `Exception` constructor. Defining `Exception` alone would only
+  rename the error, not fix the encoder.
+- The build-time `local-zp-fix.mjs` uses `>>> 24` and a standard `Error` for
+  genuinely invalid states. It rejects any source hash other than the exact
+  imported file. `src/` and `source-lock.json` retain the original upstream
+  bytes. The transformation, notice and recipe travel in the GPL source ZIP
+  and Forge package; the distributed runtime is explicitly locally modified.
+- A **600-bit original synthetic adaptive stream** now reproduces the old
+  error naturally at zero-based bit 492, without injecting encoder state or
+  including a user's document. The fixed encoder emits 25 deterministic bytes
+  and round-trips every bit. A second test checks the unsigned carry branch
+  and ensures invalid states still throw, rather than being silently ignored.
+
+After the correction, the bounded private four-page PDF trial saved a real
+DjVu download and independently reopened all four saved pages with MIT djvu-rs.
+Three additional experimental unframed raster profiles (100/0, 103/10, 110/10)
+were separately saved/reopened at common reference geometry. These are **whole-
+page IW44** experiments, not a reconstruction of segmented JB2 foreground plus
+subsampled background or preserved OCR. Higher slices gave only a modest pixel-
+error reduction in this small trial at a substantial size cost. This is not a
+universal fidelity score or reason to change the production 100/0 setting.
+The full source exceeds the unchanged browser input/page limits; it was not
+converted as a full book. Private sources, images, output hashes and detailed
+per-page metrics remain ignored local evidence, never public fixtures.
+
+The ordering matters: **PDF.js raster → encoder → saved bytes → independent
+decoder → CSS display**. A new encoder fix or package rebuild still needs fresh
+exact-head native acceptance; the successful older-head run is historical once
+these source changes are committed. No native pdf2djvu/didjvu/Calibre backend,
+physical device, messenger-host or printing acceptance is implied.

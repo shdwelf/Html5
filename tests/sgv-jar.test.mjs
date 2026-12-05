@@ -36,7 +36,7 @@ test('actual focused JAR runs from an empty directory and renders the embedded a
   }
   const atlasResponse=await get('/wiki/media/san-gabriel-valley-field-atlas.djvu');assert.equal(atlasResponse.status,200);assert.equal(atlasResponse.headers.get('content-type'),'image/vnd.djvu');assert.equal(hash(new Uint8Array(await atlasResponse.arrayBuffer())),release.atlas.sha256);
   for(const [file,mime]of [['/wiki/media/valley-map.svg','image/svg+xml'],['/wiki/azusa-canyon/azusa-canyon-gateway-morris.wrl','model/vrml'],['/wiki/djvu-reader/vendor/djvu-rs/scalar/djvu_rs_bg.wasm','application/wasm']]){const response=await get(file);assert.equal(response.status,200,file);assert.equal(response.headers.get('content-type'),mime,file);}
-  for(const name of ['ebook/pdf.js','ebook/pdf-image-policy.js','ebook/pdfjs/pdf.worker.min.mjs','ebook/pdfjs/LOCAL_CHANGES.md']) {
+  for(const name of ['ebook/pdf.js','ebook/pdf-image-policy.js','ebook/pdfjs/pdf.worker.min.mjs','ebook/pdfjs/LOCAL_CHANGES.md','ebook/djvu.js','ebook/djvu-corresponding-source.zip','ebook/library-receipt.json']) {
     const response=await get('/wiki/djvu-reader/'+name);assert.equal(response.status,200,'JAR PDF policy '+name);
     assert.equal(hash(new Uint8Array(await response.arrayBuffer())),hash(readFileSync(path.join(ROOT,'public/apps/djvu-reader',name))),'exact JAR PDF policy '+name);
   }

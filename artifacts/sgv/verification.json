@@ -1,22 +1,22 @@
 {
-  "version": 4,
+  "version": 5,
   "referenceDate": "2026-11-17",
-  "scope": "Current local working-tree bounded PDF scan correction, regenerated canonical/companion assets, extracted XDC and separately rebuilt executable JAR. No supplied document or private output is in this receipt. Not a published release, exact-head remote CI, physical-device, messenger-host or printing certification.",
+  "scope": "Current local unsigned ZP encoder carry correction, exact corresponding-source transformation/notices, regenerated canonical/companion assets, extracted XDC and separately rebuilt executable JAR. Includes public-safe Pi catalogue and final documentation restaging. No supplied document, private output or extracted image is published. Not an exact-head remote-CI, physical-device, messenger-host or printing certification.",
   "dateNote": "Editorial reference date is not execution/acquisition time. Original runner/server and GitHub timestamps remain immutable in their evidence chains; no as-of-17-November claim is made.",
   "editions": {
     "actualJar": {
       "file": "artifacts/sgv/wiki.in.a.jar",
-      "bytes": 22318997,
-      "sha256": "3ef14a725369bfba9763e1ad2e2ab9eadffd6c0e6c7bd900987890b0f0b42d19",
-      "sourceSnapshot": "cef18f16f14235a03339be2b85fe51efda8fb0359fe815ea88b1e0525de6e8fc",
-      "kind": "New executable ACME/TJWS JAR tested from an empty directory; eight atlas pages, local companions, original vector PDF and real two-page JPX/JBIG2 soft-mask conversion with independently decoded rotated corner pixels. Exact current PDF worker/policy/notice bytes verified over the JAR server."
+      "bytes": 22332699,
+      "sha256": "802e11b15d42aff3e8c9b4f1345f051beaa05ab39ac8a1e6fa04b8ef4e17d48e",
+      "sourceSnapshot": "52b4360559d4061c9a45474e8fc6ba8b69a6019d9041ba599397a1cb9270571b",
+      "kind": "Executable ACME/TJWS JAR tested from an empty directory: eight atlas pages, local companions, original vector PDF and two-page JPX/JBIG2 conversion with independently decoded rotated corners/mask. Exact current PDF policy, encoder, source ZIP and library-receipt bytes verified over its server."
     },
     "classicXdc": {
       "file": "wikiinajar.xdc",
-      "bytes": 10881117,
-      "sha256": "d2806a442573e4e8583fff365690a9f3fdd8685d1e25ef2ee06bb376ebb7f9ba",
+      "bytes": 10896820,
+      "sha256": "255340a28cc0bd17baa6cbc2aa8ed4858141810ae7da6e8f61641369d06f357e",
       "kind": "classic browser wiki/Webxdc client, separately extracted and browser-tested; not an actual chat-host acceptance test",
-      "verified": "Separately extracted into an empty directory: eight atlas pages, shared media, Dalton hashes/3D, original vector PDF plus real two-page JPX/JBIG2 conversion with independent rotated corner/transparency readback; exact PDF policy/worker/notice bytes."
+      "verified": "Final documentation/canonical XDC separately extracted into an empty directory: eight atlas pages, shared media, Dalton hashes/3D, original vector PDF plus real two-page JPX/JBIG2 conversion with independent rotated corner/transparency readback; exact PDF policy, fixed encoder, source ZIP and library-receipt bytes."
     },
     "djvu": {
       "file": "assets/sgv/san-gabriel-valley-field-atlas.djvu",
@@ -55,11 +55,11 @@
     {
       "id": "scoped-node",
       "command": "node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-apk-backup.test.mjs tests/html5-android-runner.test.mjs",
-      "passed": 135,
+      "passed": 138,
       "failed": 0,
       "skipped": 0,
-      "localLog": ".cache/djvu-render-review/scoped-node.tap",
-      "logSha256": "56ffd588162b80796c8a9485389cd79a95c7ee33f09c8af7c117d82cf4d9c200"
+      "localLog": ".cache/djvu-render-review/scoped-node-zp.tap",
+      "logSha256": "9068f3206605492bc82d517da4ba11dfa1089d8221f824cf91314b977dfad1b2"
     },
     {
       "id": "ebook-formats-chromium",
@@ -67,8 +67,8 @@
       "passed": 5,
       "failed": 0,
       "skipped": 0,
-      "localLog": ".cache/djvu-render-review/ebook-formats-chromium.tap",
-      "logSha256": "8711d376b4a1d895e1175ce1b49d408158d77e325a3b4752030e104920f668d8"
+      "localLog": ".cache/djvu-render-review/ebook-formats-chromium-zp.tap",
+      "logSha256": "27521879d0983a4086af0daa0b9038b369faf91b20eb9d8963f82ca52db71f4f"
     },
     {
       "id": "ebook-scans-chromium",
@@ -76,8 +76,8 @@
       "passed": 4,
       "failed": 0,
       "skipped": 0,
-      "localLog": ".cache/djvu-render-review/ebook-scans-chromium.tap",
-      "logSha256": "595b74419b7ad2535e2410cf8f9403ee46fcf89dadf0b40ad88f72653c75d0ed"
+      "localLog": ".cache/djvu-render-review/ebook-scans-chromium-zp.tap",
+      "logSha256": "a56171c7b88f9fcfc7aa30ceb71889acdb2452e9fd288e458135699c3e6b5c75"
     },
     {
       "id": "postcard-exports-chromium",
@@ -85,8 +85,8 @@
       "passed": 6,
       "failed": 0,
       "skipped": 0,
-      "localLog": ".cache/djvu-render-review/postcard-exports-chromium.tap",
-      "logSha256": "7af19c0c576ecda1f17dea686e74c7626f95c1116d24448c5170e06e3ac16e47"
+      "localLog": ".cache/djvu-render-review/postcard-exports-chromium-zp.tap",
+      "logSha256": "a4ffd28e76ab0b84b2595004b81ba320ed1a370a96ab707945781f62ba37744b"
     },
     {
       "id": "extracted-xdc",
@@ -94,8 +94,8 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "localLog": ".cache/djvu-render-review/extracted-xdc.tap",
-      "logSha256": "dccb75eb22dd41d051ece9f440418745cf365b77ee045e5508582f5d796dcfa2"
+      "localLog": ".cache/djvu-render-review/extracted-xdc-zp.tap",
+      "logSha256": "dce9efc39005e3b64c159b9e75089e551605501451265b5754c106d065dc5e70"
     },
     {
       "id": "executable-jar",
@@ -103,11 +103,11 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0,
-      "localLog": ".cache/djvu-render-review/executable-jar.tap",
-      "logSha256": "ceb493dff735558b325b4c76ff94d0613d403d3ab453f2641f91c5bd37627181"
+      "localLog": ".cache/djvu-render-review/executable-jar-zp.tap",
+      "logSha256": "043514fc0013eca62ab3d93a17f997e60c34c459dd18a55768bccbd4d0c91f04"
     }
   ],
-  "countNote": "Current run: 135 targeted Node tests and 17 Chromium/delivery groups (5, 4, 6, 1, 1). Zero failures/skips/cancellations. Do not add prior/historical counts. These are not the full repository suite, native encoder or exact-head Android acceptance.",
+  "countNote": "Current encoder run: 138 targeted Node tests and 17 Chromium/delivery groups (5, 4, 6, 1, 1), zero failures/skips/cancellations. Three original carry regressions included. Final catalogue-only documentation restaging separately reran corpus tests and the extracted-XDC saved/reopened scan control; those repeated groups are not added to 138+17. Not the full repository suite or native acceptance.",
   "geometryLimit": "Azusa terrain remains authored arbitrary-unit geometry. Dalton uses the exact decimated USGS grid, but export/display spacing is not native resolution or survey accuracy. Five source-qualified points are not building footprints; 20 unresolved stories have no invented facility geometry. Historical Tanbark map reproduction remains ungeoreferenced.",
   "accessLimit": "SDEF closure, flood-control and operator restrictions are not superseded by the virtual viewer. No public canyon-to-Baldy route or tunnel entrance is drawn.",
   "liveFeedLimit": "GodEye existing browser tests use synthetic provider replies. They do not establish genuine live provider access or AIS coverage; no live-feed success is inferred from this terrain work.",
@@ -230,5 +230,80 @@
     ],
     "countNote": "232 targeted Node tests (205 scoped plus 27 distinct CASEFILES/package tests), 39 Chromium/delivery test groups (including one actual executable JAR and one extracted wiki XDC), and 17 Python tests. Counts are not the full repository suite. No Node subtotal is added twice."
   },
-  "nativeGate": "Exact current committed-head CI must still independently show 21 actual Android tests (8+8+3+1+1), zero failures/skips, five zero phase exits and all network-icons/volume-coinstall/webview exits zero. No prior PR/native receipt certifies these changes."
+  "nativeGate": "The new committed head still requires fresh actual CI: 21 Android cases (8+8+3+1+1), zero failures/skips, five zero phase exits, all three independent smoke gates zero, saved/reopened scan step success, four APK budgets. Successful previous-head CI is historical and is not acceptance for this encoder change.",
+  "priorLocalChecks": {
+    "scope": "Version-4 local PDF scan checks are historical after the encoder carry correction. Earlier version-3 history remains in historicalChecks.",
+    "checks": [
+      {
+        "id": "scoped-node",
+        "command": "node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs tests/wikiinajar-djvu.test.mjs tests/wikiinajar.test.mjs tests/wikiinajar-docs-sync.test.mjs tests/sgv-atlas.test.mjs tests/html5-offline-launcher.test.mjs tests/html5-apk-backup.test.mjs tests/html5-android-runner.test.mjs",
+        "passed": 135,
+        "failed": 0,
+        "skipped": 0,
+        "localLog": ".cache/djvu-render-review/scoped-node.tap",
+        "logSha256": "56ffd588162b80796c8a9485389cd79a95c7ee33f09c8af7c117d82cf4d9c200"
+      },
+      {
+        "id": "ebook-formats-chromium",
+        "command": "node tests/ebook-converter-browser.mjs",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0,
+        "localLog": ".cache/djvu-render-review/ebook-formats-chromium.tap",
+        "logSha256": "8711d376b4a1d895e1175ce1b49d408158d77e325a3b4752030e104920f668d8"
+      },
+      {
+        "id": "ebook-scans-chromium",
+        "command": "node tests/ebook-converter-pdf-browser.mjs",
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "localLog": ".cache/djvu-render-review/ebook-scans-chromium.tap",
+        "logSha256": "595b74419b7ad2535e2410cf8f9403ee46fcf89dadf0b40ad88f72653c75d0ed"
+      },
+      {
+        "id": "postcard-exports-chromium",
+        "command": "node tests/postcard-forge-browser.mjs",
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "localLog": ".cache/djvu-render-review/postcard-exports-chromium.tap",
+        "logSha256": "7af19c0c576ecda1f17dea686e74c7626f95c1116d24448c5170e06e3ac16e47"
+      },
+      {
+        "id": "extracted-xdc",
+        "command": "node tests/sgv-wiki-xdc-browser.mjs",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "localLog": ".cache/djvu-render-review/extracted-xdc.tap",
+        "logSha256": "dccb75eb22dd41d051ece9f440418745cf365b77ee045e5508582f5d796dcfa2"
+      },
+      {
+        "id": "executable-jar",
+        "command": "JAVA_HOME=/path/to/jdk SGV_JAR_INTEGRATION=1 node --test tests/sgv-jar.test.mjs",
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0,
+        "localLog": ".cache/djvu-render-review/executable-jar.tap",
+        "logSha256": "ceb493dff735558b325b4c76ff94d0613d403d3ab453f2641f91c5bd37627181"
+      }
+    ],
+    "countNote": "Current run: 135 targeted Node tests and 17 Chromium/delivery groups (5, 4, 6, 1, 1). Zero failures/skips/cancellations. Do not add prior/historical counts. These are not the full repository suite, native encoder or exact-head Android acceptance."
+  },
+  "finalDocumentationRestaging": {
+    "scope": "Pi catalogue source-name reconciliation after the encoder full review; no further encoder/PDF setting change.",
+    "passed": true,
+    "localLog": ".cache/djvu-render-review/pi-final-delivery.log",
+    "logSha256": "e34e086467e2dffa985cccd27265d37b296054defff21f1b6f663e507d5d3295"
+  },
+  "encoderCarryCorrection": {
+    "revision": 1,
+    "transform": "apps/postcard-forge/vendor/djvujs/local-zp-fix.mjs",
+    "upstreamSourceUnchanged": true,
+    "syntheticNaturalReproducerBits": 600,
+    "oldFailureAtZeroBasedBit": 492,
+    "fixedEncodedBytes": 25,
+    "savedIndependentReopen": "Original synthetic PDF/JBIG2/JPX browser, extracted-XDC and executable-JAR controls; private supplied documents are not public fixtures."
+  }
 }

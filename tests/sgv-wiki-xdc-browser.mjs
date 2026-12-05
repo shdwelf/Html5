@@ -22,7 +22,7 @@ test('actual classic wiki XDC renders all eight atlas pages and ships the refine
     const file = path.join(directory, name);
     mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, bytes);
   }
-  for (const name of ['ebook/pdf.js','ebook/pdf-image-policy.js','ebook/pdfjs/pdf.worker.min.mjs','ebook/pdfjs/LOCAL_CHANGES.md']) {
+  for (const name of ['ebook/pdf.js','ebook/pdf-image-policy.js','ebook/pdfjs/pdf.worker.min.mjs','ebook/pdfjs/LOCAL_CHANGES.md','ebook/djvu.js','ebook/djvu-corresponding-source.zip','ebook/library-receipt.json']) {
     assert.ok(archive['djvu-reader/'+name], 'packaged PDF policy asset '+name);
     assert.equal(hash(archive['djvu-reader/'+name]),hash(readFileSync(path.join(ROOT,'public/apps/djvu-reader',name))),'current packaged PDF policy '+name);
   }

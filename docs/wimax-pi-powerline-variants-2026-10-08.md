@@ -3,6 +3,11 @@
 **Date:** 2026-10-08 · **Branch:** `arena/1ffc7117-html5` · **Companion to:**
 `docs/lantronix-uclinux-deep-dive-2026-10-08.md`
 
+For the broader Raspberry/Banana/Orange/Nano/ROCK/Pico/Blackberry naming survey,
+see the [Pi / *pi hardware catalogue](pi-computers-catalogue.md). That name-level
+register does **not** certify any other board as an electrical or mechanical
+replacement for the carrier designs below.
+
 The first Lantronix deep dive ended with one generated, rule-checked EAGLE design:
 a mains-powered wallplug carrying an xPort Pro (RS-232 ↔ RJ45). This round turns
 that single design into a **family** and adds the four things that were asked for:

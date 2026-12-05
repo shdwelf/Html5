@@ -10,15 +10,22 @@
   },
   "djvu": "djvujs-dist@0.5.4",
   "sourceLock": "e30e6d5dec3c50b817713a69cd98a70d3c80ee3722b8d4b431a392a8fd737431",
+  "djvuEncoderPolicy": {
+    "revision": 1,
+    "upstreamSourceSha256": "d86e9a6109ec505ed9ba30d79c4c53e268a8228704081a9ff5783ee4477ae342",
+    "transform": "local-zp-fix.mjs (inside djvu-corresponding-source.zip)",
+    "notice": "LOCAL_CHANGES.md (inside djvu-corresponding-source.zip)",
+    "changes": "Unsigned ZP encoder carry byte; standard Error for invalid encoder state. Upstream src/ unchanged."
+  },
   "license": "DjVu encoder GPL-2.0-only; fflate MIT; separately distributed PDF.js Apache-2.0; fonts/codec notices in pdfjs/standard_fonts and pdfjs/wasm. No dependency is relicensed.",
   "files": {
     "djvu.js": {
-      "bytes": 248652,
-      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+      "bytes": 248693,
+      "sha256": "4c343e8904cfd0004d811e5466ced80ea7eecd6c2d94a5bd862e0d8fcc2b309a"
     },
     "djvu-corresponding-source.zip": {
-      "bytes": 221706,
-      "sha256": "70ab8c0858d73ec4cab9a5239fe8dc6818f5d78b9ee585c757c94c5ebcd05762"
+      "bytes": 223746,
+      "sha256": "b665c793610af38d114f2328ca4e1ebda65d5160996f470f7ceca7432a7206fb"
     },
     "GPL-2.0.txt": {
       "bytes": 18092,

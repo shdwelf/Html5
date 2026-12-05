@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import vm from 'node:vm';
+import { build } from 'esbuild';
+import { patchZpEncoder, ZP_SOURCE_SHA256 } from '../apps/postcard-forge/vendor/djvujs/local-zp-fix.mjs';
 import { createHash } from 'node:crypto';
 import { PDF_IMAGE_LIMITS, PDF_IMAGE_ERROR_CHANNEL, planPdfImage, reducePdfBiLevel, pdfImageFailure } from '../public/apps/djvu-reader/ebook/pdf-image-policy.js';
 import { patchedPdfWorker, PDFJS_WORKER_SOURCE_SHA256 } from '../scripts/lib/pdfjs-image-policy.mjs';
@@ -115,4 +118,36 @@ test('real scan regression and its source transform are mandatory in the runners
   assert.ok(workflow.includes('node '+suite),name+' executes actual scan conversion');
   for(const path of ['scripts/lib/pdfjs-image-policy.mjs','tests/fixtures-pdf-scan.mjs','tests/fixtures/pdf-scan/**']) assert.ok(workflow.includes(path),name+' tracks '+path);
  }
+});
+
+async function zpModule(fixed) {
+ const result=await build({stdin:{contents:"export { ZPEncoder, ZPDecoder } from './src/ZPCodec.js'; export { default as ByteStream } from './src/ByteStream.js';",resolveDir:new URL('../apps/postcard-forge/vendor/djvujs/',import.meta.url).pathname},bundle:true,write:false,format:'cjs',platform:'node',plugins:fixed?[{name:'exact-zp-carry-fix',setup(b){b.onLoad({filter:/[/\\]src[/\\]ZPCodec\.js$/},args=>({contents:patchZpEncoder(readFileSync(args.path)),loader:'js'}));}}]:[]});
+ const context={module:{exports:{}},self:{TextDecoder},WebAssembly};vm.runInNewContext(result.outputFiles[0].text,context);return context.module.exports;
+}
+test('ZP unsigned carry patch refuses changed upstream bytes and is shipped with corresponding-source notice',()=>{
+ const upstream=readFileSync(new URL('../apps/postcard-forge/vendor/djvujs/src/ZPCodec.js',import.meta.url));
+ assert.equal(createHash('sha256').update(upstream).digest('hex'),ZP_SOURCE_SHA256);
+ assert.match(patchZpEncoder(upstream),/this\.buffer >>> 24/u);
+ assert.throws(()=>patchZpEncoder(Buffer.concat([upstream,Buffer.from('\n')])),/exact locked upstream/u);
+ const files=unzipSync(readFileSync(new URL('../public/apps/djvu-reader/ebook/djvu-corresponding-source.zip',import.meta.url)));
+ for(const name of ['local-zp-fix.mjs','LOCAL_CHANGES.md','src/ZPCodec.js'])assert.ok(files[name],name);
+ assert.deepEqual(Buffer.from(files['src/ZPCodec.js']),upstream,'original GPL source remains intact');
+ assert.equal(Buffer.from(files['local-zp-fix.mjs']).toString(),readFileSync(new URL('../apps/postcard-forge/vendor/djvujs/local-zp-fix.mjs',import.meta.url),'utf8'));
+ const receipt=JSON.parse(readFileSync(new URL('../public/apps/djvu-reader/ebook/library-receipt.json',import.meta.url)));
+ assert.equal(receipt.djvuEncoderPolicy.revision,1);assert.equal(receipt.djvuEncoderPolicy.upstreamSourceSha256,ZP_SOURCE_SHA256);
+});
+test('ZP lower renormalization emits the unsigned 0xff carry and retains real errors for invalid states',async()=>{
+ const {ZPEncoder}=await zpModule(true),z=new ZPEncoder();z.buffer=0;z.delay=0;z.nrun=3;z.zemit(-1);
+ assert.equal(z.buffer,0xffffff);assert.equal(z.byte,7);assert.equal(z.scount,4);assert.equal(z.nrun,0);
+ z.buffer=0x1000000;assert.throws(()=>z.zemit(0),/ZPEncoder::zemit\(\) error!/u,'invalid arithmetic state is not silently accepted');
+});
+test('an original 600-bit adaptive stream naturally reproduces the old carry failure and the fixed 25-byte stream round-trips every bit',async()=>{
+ // Synthetic LCG bits only: no PDF, image extraction or arbitrary encoder-state injection.
+ let seed=475404273;const bits=Array.from({length:600},()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return Number(seed>=0xf0000000);});
+ const old=await zpModule(false),broken=new old.ZPEncoder(),oldContext=new Uint8Array(1);let at=0;
+ assert.throws(()=>{for(;at<bits.length;at++)broken.encode(bits[at],oldContext,0);},/Exception is not defined/u);assert.equal(at,492);
+ const {ZPEncoder,ZPDecoder,ByteStream}=await zpModule(true),encoder=new ZPEncoder(),encodeContext=new Uint8Array(1);
+ for(const bit of bits)encoder.encode(bit,encodeContext,0);encoder.eflush();const buffer=encoder.bsw.getBuffer();
+ assert.equal(buffer.byteLength,25);assert.equal(createHash('sha256').update(new Uint8Array(buffer)).digest('hex'),'281c6d4e90da5f027304a23e51f6ad3657290ad8b37bed5835d177df511a71ea');
+ const decoder=new ZPDecoder(new ByteStream(buffer)),decodeContext=new Uint8Array(1);assert.deepEqual(bits.map(()=>decoder.decode(decodeContext,0)),bits);
 });
