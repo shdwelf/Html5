@@ -26,6 +26,7 @@ on:
       - 'scripts/lib/haiku-workbench.mjs'
       - 'scripts/lib/cybervault-natal.mjs'
       - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'scripts/lib/pdfjs-image-policy.mjs'
       - 'src/lib/monkey/**'
       - 'src/components/Monkey*.tsx'
       - 'tests/cybervault-natal*.mjs'

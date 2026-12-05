@@ -30,8 +30,16 @@ test('actual focused JAR runs from an empty directory and renders the embedded a
   assert.equal((await get('/')).headers.get('location'),'/wiki/index.html');
   const caps=await(await get('/api/capabilities')).json();assert.equal(caps.server,'ACME/TJWS');assert.equal(caps.writable,false);assert.match(caps.edition,/San Gabriel Valley/);
   const catalog=await(await get('/repository.json')).json();assert.equal(catalog.snapshot,release.sourceSnapshot);assert.match(catalog.scope,/Focused public/);assert.equal(catalog.sourceDate,'2026-11-17T00:00:00.000Z');assert.ok(!catalog.pages.some(p=>/gusd|greeran|\.cache|google_drive/i.test(p.path)));
+  for(const source of ['scripts/lib/pdfjs-image-policy.mjs','docs/djvu-encoding-research.md','public/apps/djvu-reader/ebook/pdf-image-policy.js']) {
+    const entry=catalog.pages.find(p=>p.path===source);assert.ok(entry,'JAR preferred-source/provenance entry '+source);
+    assert.equal(entry.sha256,hash(readFileSync(path.join(ROOT,source))),'exact JAR source entry '+source);
+  }
   const atlasResponse=await get('/wiki/media/san-gabriel-valley-field-atlas.djvu');assert.equal(atlasResponse.status,200);assert.equal(atlasResponse.headers.get('content-type'),'image/vnd.djvu');assert.equal(hash(new Uint8Array(await atlasResponse.arrayBuffer())),release.atlas.sha256);
   for(const [file,mime]of [['/wiki/media/valley-map.svg','image/svg+xml'],['/wiki/azusa-canyon/azusa-canyon-gateway-morris.wrl','model/vrml'],['/wiki/djvu-reader/vendor/djvu-rs/scalar/djvu_rs_bg.wasm','application/wasm']]){const response=await get(file);assert.equal(response.status,200,file);assert.equal(response.headers.get('content-type'),mime,file);}
+  for(const name of ['ebook/pdf.js','ebook/pdf-image-policy.js','ebook/pdfjs/pdf.worker.min.mjs','ebook/pdfjs/LOCAL_CHANGES.md','ebook/djvu.js','ebook/djvu-corresponding-source.zip','ebook/library-receipt.json']) {
+    const response=await get('/wiki/djvu-reader/'+name);assert.equal(response.status,200,'JAR PDF policy '+name);
+    assert.equal(hash(new Uint8Array(await response.arrayBuffer())),hash(readFileSync(path.join(ROOT,'public/apps/djvu-reader',name))),'exact JAR PDF policy '+name);
+  }
   const dalton=JSON.parse(readFileSync(path.join(ROOT,'public/apps/sgv-screensaver/dalton/manifest.json')));
   for(const file of ['dem-grid.f32','dalton-baldy.wrl','usgs-3dep.tif','tanbark-facilities.jpg']){
     const response=await get('/wiki/field-atlas/dalton/'+file);assert.equal(response.status,200,file);
@@ -55,7 +63,7 @@ test('actual focused JAR runs from an empty directory and renders the embedded a
       await page.screenshot({path:path.join(ROOT,'.cache/sgv-jar-wiki.png')});
       for(const [app,ready]of [['field-atlas',()=>document.querySelectorAll('[data-scene]').length===5],['djvu-reader',()=>document.getElementById('atlasButton')!==null],['azusa-canyon',()=>document.getElementById('status')?.textContent.startsWith('Local concept loaded')]]){
         await page.goto(origin+'/wiki/'+app+'/index.html',{waitUntil:'load'});await page.waitForFunction(ready);
-        if(app==='djvu-reader'){await page.click('#atlasButton');await page.waitForFunction(()=>document.getElementById('status').textContent==='Page 1 of 8 rendered locally.');await assertEmbeddedEbook(page,{pdf:true});}
+        if(app==='djvu-reader'){await page.click('#atlasButton');await page.waitForFunction(()=>document.getElementById('status').textContent==='Page 1 of 8 rendered locally.');await assertEmbeddedEbook(page,{pdf:true,scan:true});}
       }
       await page.goto(origin+'/wiki/field-atlas/dalton/index.html',{waitUntil:'load'});
       await page.waitForFunction(()=>document.body.dataset.ready==='true'&&Number(document.body.dataset.frames)>2);

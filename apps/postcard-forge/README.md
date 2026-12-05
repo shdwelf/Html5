@@ -37,7 +37,7 @@ node tests/postcard-forge-browser.mjs
 node tools/serve-postcard-forge.mjs
 ```
 
-The builder validates the unmodified source lock, includes corresponding source and notices, and emits a deterministic root `postcard-forge.xdc`. For just the vendored library, in `vendor/djvujs/` install the pinned `esbuild@0.28.2` dev dependency with `npm install --ignore-scripts`, then `npm run build` (or `node build.mjs --check`). The pngjs 5.0.0 browser file, preferred `lib/` sources and MIT license are included. The root builder uses that same recipe. No upstream npm install scripts were executed to acquire DjVu.
+The builder validates the unmodified upstream source lock, applies the exact-hash-locked unsigned ZP encoder carry correction documented in `vendor/djvujs/LOCAL_CHANGES.md`, includes that transformation with corresponding source/notices, and emits a deterministic root `postcard-forge.xdc`. For just the vendored library, in `vendor/djvujs/` install the pinned `esbuild@0.28.2` dev dependency with `npm install --ignore-scripts`, then `npm run build` (or `node build.mjs --check`). The pngjs 5.0.0 browser file, preferred `lib/` sources and MIT license are included. The root builder uses that same recipe. No upstream npm install scripts were executed to acquire DjVu.
 
 **Licensing:** the Forge application and DjVu.js library are GPL-2.0-only; full license and source accompany the bundle. The upstream viewer's Unlicense does not remove GPL obligations for the embedded library. pngjs is MIT, with its notice retained. External LWA, map and imported artwork retain their own rights.
 

@@ -21,6 +21,7 @@ try {
     ["tests/sanborn-restaurant-browser.mjs"],
     ["tests/casefiles-recovery-browser.mjs"],
     ["tests/ebook-converter-browser.mjs"],
+    ["tests/ebook-converter-pdf-browser.mjs"],
     ["tests/postcard-forge-browser.mjs"],
     ["tests/07-browser.mjs", `http://127.0.0.1:${port}/keyspace.html`],
     ["tests/10-lens3d-wasm.mjs"],

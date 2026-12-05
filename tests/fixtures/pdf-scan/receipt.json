@@ -1,0 +1,17 @@
+{
+  "scope": "Original synthetic border/corners and central transparent mask, not an acquired document",
+  "width": 3073,
+  "height": 2305,
+  "pillow": "11.3.0",
+  "openjpeg": "2.5.3",
+  "files": {
+    "corners.jp2": {
+      "bytes": 61694,
+      "sha256": "ee96d3f19593f6058090a911fd50b13bcc8d040af3a8ba7127d71452770e5fd9"
+    },
+    "window-mask.jb2": {
+      "bytes": 494,
+      "sha256": "92cfbf2a6577bdfc9127a0bce2091653727734ea234b4989ba71da58ad2349d3"
+    }
+  }
+}

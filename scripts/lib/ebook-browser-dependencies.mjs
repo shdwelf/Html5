@@ -2,13 +2,16 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { patchedPdfWorker, PDFJS_IMAGE_POLICY_NOTICE } from './pdfjs-image-policy.mjs';
 const ROOT = fileURLToPath(new URL('../../', import.meta.url));
 export const PDFJS_VERSION = '5.4.624';
 export function ebookBrowserDependencies() {
   const root = join(ROOT, 'node_modules/pdfjs-dist');
   if (JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).version !== PDFJS_VERSION) throw new Error('Review the pinned PDF.js version before rebuilding.');
   const files = new Map();
-  for (const [source, dest] of [['legacy/build/pdf.min.mjs', 'pdf.min.mjs'], ['legacy/build/pdf.worker.min.mjs', 'pdf.worker.min.mjs'], ['LICENSE', 'LICENSE']]) files.set('pdfjs/' + dest, readFileSync(join(root, source)));
+  for (const [source, dest] of [['legacy/build/pdf.min.mjs', 'pdf.min.mjs'], ['LICENSE', 'LICENSE']]) files.set('pdfjs/' + dest, readFileSync(join(root, source)));
+  files.set('pdfjs/pdf.worker.min.mjs', patchedPdfWorker(readFileSync(join(root, 'legacy/build/pdf.worker.mjs'))));
+  files.set('pdfjs/LOCAL_CHANGES.md', Buffer.from(PDFJS_IMAGE_POLICY_NOTICE));
   for (const dir of ['cmaps', 'standard_fonts', 'wasm']) for (const file of readdirSync(join(root, dir)).sort()) {
     // These directories in the locked package contain only flat runtime data + licenses.
     if (!/^[a-zA-Z0-9_.-]+$/u.test(file)) throw new Error('Unreviewed PDF.js data filename.');

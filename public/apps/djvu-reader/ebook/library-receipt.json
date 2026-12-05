@@ -2,17 +2,30 @@
   "schema": "ebook-converter-libraries/2",
   "pdfjs": "5.4.624",
   "pdfjsSource": "https://github.com/mozilla/pdf.js/tree/v5.4.624",
+  "pdfjsWorkerPolicy": {
+    "revision": 1,
+    "upstreamSourceSha256": "913e24da1c2a5cc0c3fd595c83eaee15694438001b68ba8cadd4f583af53a15e",
+    "transform": "scripts/lib/pdfjs-image-policy.mjs",
+    "policy": "pdf-image-policy.js"
+  },
   "djvu": "djvujs-dist@0.5.4",
   "sourceLock": "e30e6d5dec3c50b817713a69cd98a70d3c80ee3722b8d4b431a392a8fd737431",
+  "djvuEncoderPolicy": {
+    "revision": 1,
+    "upstreamSourceSha256": "d86e9a6109ec505ed9ba30d79c4c53e268a8228704081a9ff5783ee4477ae342",
+    "transform": "local-zp-fix.mjs (inside djvu-corresponding-source.zip)",
+    "notice": "LOCAL_CHANGES.md (inside djvu-corresponding-source.zip)",
+    "changes": "Unsigned ZP encoder carry byte; standard Error for invalid encoder state. Upstream src/ unchanged."
+  },
   "license": "DjVu encoder GPL-2.0-only; fflate MIT; separately distributed PDF.js Apache-2.0; fonts/codec notices in pdfjs/standard_fonts and pdfjs/wasm. No dependency is relicensed.",
   "files": {
     "djvu.js": {
-      "bytes": 248652,
-      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+      "bytes": 248693,
+      "sha256": "4c343e8904cfd0004d811e5466ced80ea7eecd6c2d94a5bd862e0d8fcc2b309a"
     },
     "djvu-corresponding-source.zip": {
-      "bytes": 221706,
-      "sha256": "70ab8c0858d73ec4cab9a5239fe8dc6818f5d78b9ee585c757c94c5ebcd05762"
+      "bytes": 223746,
+      "sha256": "b665c793610af38d114f2328ca4e1ebda65d5160996f470f7ceca7432a7206fb"
     },
     "GPL-2.0.txt": {
       "bytes": 18092,
@@ -34,13 +47,17 @@
       "bytes": 481423,
       "sha256": "246b088f414359637e6403753a1e815caa4bd20e9c645be4b5ef4c89f405aafa"
     },
-    "pdfjs/pdf.worker.min.mjs": {
-      "bytes": 1128591,
-      "sha256": "88b29a656ecf0b104c2ef1b620be099c523be2a57f27fbb8a42bdac6b8c9a4c0"
-    },
     "pdfjs/LICENSE": {
       "bytes": 10174,
       "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "pdfjs/pdf.worker.min.mjs": {
+      "bytes": 1082472,
+      "sha256": "b02b58cea097fc81a06100c4477f2267324392f7d9a3b0f9f5996a361b72d7d7"
+    },
+    "pdfjs/LOCAL_CHANGES.md": {
+      "bytes": 1177,
+      "sha256": "747f5c37da96344cd91d5771b12befd98e51da766da4b19270b47ea66e9ebdfa"
     },
     "pdfjs/cmaps/78-EUC-H.bcmap": {
       "bytes": 2404,

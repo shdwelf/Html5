@@ -22,6 +22,10 @@ test('actual classic wiki XDC renders all eight atlas pages and ships the refine
     const file = path.join(directory, name);
     mkdirSync(path.dirname(file), { recursive: true }); writeFileSync(file, bytes);
   }
+  for (const name of ['ebook/pdf.js','ebook/pdf-image-policy.js','ebook/pdfjs/pdf.worker.min.mjs','ebook/pdfjs/LOCAL_CHANGES.md','ebook/djvu.js','ebook/djvu-corresponding-source.zip','ebook/library-receipt.json']) {
+    assert.ok(archive['djvu-reader/'+name], 'packaged PDF policy asset '+name);
+    assert.equal(hash(archive['djvu-reader/'+name]),hash(readFileSync(path.join(ROOT,'public/apps/djvu-reader',name))),'current packaged PDF policy '+name);
+  }
   const atlas = JSON.parse(readFileSync(path.join(ROOT, 'assets/sgv/atlas-manifest.json')));
   assert.equal(hash(archive['media/san-gabriel-valley-field-atlas.djvu']), atlas.sha256);
   for (const name of ['scene.json', 'azusa-canyon-gateway-morris.wrl', 'canyon.js']) {
@@ -61,7 +65,7 @@ test('actual classic wiki XDC renders all eight atlas pages and ships the refine
     await page.goto(origin + '/djvu-reader/index.html', { waitUntil: 'load' });
     await page.click('#atlasButton');
     await page.waitForFunction(() => document.getElementById('status').textContent === 'Page 1 of 8 rendered locally.');
-    await assertEmbeddedEbook(page,{pdf:true});
+    await assertEmbeddedEbook(page,{pdf:true,scan:true});
     await page.goto(origin + '/azusa-canyon/index.html', { waitUntil: 'load' });
     await page.waitForFunction(() => document.getElementById('status')?.textContent.startsWith('Local concept loaded'));
     await page.goto(origin+'/field-atlas/dalton/index.html',{waitUntil:'load'});

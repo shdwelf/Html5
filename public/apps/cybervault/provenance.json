@@ -114,12 +114,12 @@
       "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
     },
     "companions/wikiinajar/djvu-reader/ebook/README.md": {
-      "bytes": 8292,
-      "sha256": "07b680082dd3132d8c6ecdc9416c84ceec611c780e2fba4c9918bbcc0fb02e49"
+      "bytes": 10195,
+      "sha256": "f7071e8f6f0fe5313ef3392c72c0c0b242b4980d479796c83f795331eb067627"
     },
     "companions/wikiinajar/djvu-reader/ebook/convert.js": {
-      "bytes": 4396,
-      "sha256": "f671c04db49df4f6037ba3668a744f3ec728add95213cc87d06db969d97403b8"
+      "bytes": 4421,
+      "sha256": "b23b26eca4365e8046b7162408b7b17a411fef28cf343651c77da18f05802b08"
     },
     "companions/wikiinajar/djvu-reader/ebook/core.js": {
       "bytes": 13896,
@@ -130,12 +130,12 @@
       "sha256": "878307bf4346c58194137ab9cd5103f5ab3fe8cb845f2e66edd48b38170e195e"
     },
     "companions/wikiinajar/djvu-reader/ebook/djvu-corresponding-source.zip": {
-      "bytes": 221706,
-      "sha256": "70ab8c0858d73ec4cab9a5239fe8dc6818f5d78b9ee585c757c94c5ebcd05762"
+      "bytes": 223746,
+      "sha256": "b665c793610af38d114f2328ca4e1ebda65d5160996f470f7ceca7432a7206fb"
     },
     "companions/wikiinajar/djvu-reader/ebook/djvu.js": {
-      "bytes": 248652,
-      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+      "bytes": 248693,
+      "sha256": "4c343e8904cfd0004d811e5466ced80ea7eecd6c2d94a5bd862e0d8fcc2b309a"
     },
     "companions/wikiinajar/djvu-reader/ebook/fflate-LICENSE": {
       "bytes": 1069,
@@ -146,20 +146,28 @@
       "sha256": "16ff1edaf44b58a383cf98b7c06f475d0b69ce2dd9abba5776986faafb6cc9c8"
     },
     "companions/wikiinajar/djvu-reader/ebook/library-receipt.json": {
-      "bytes": 31024,
-      "sha256": "2b70727ad4a81d10a937778212a86e3ec18bbaec998da02adee234c976655f18"
+      "bytes": 31813,
+      "sha256": "9ac77710ed839847b97c369803dbfc7e96e35421909cee2ae475cfd26a792040"
     },
     "companions/wikiinajar/djvu-reader/ebook/local-formats.js": {
       "bytes": 11599,
       "sha256": "fc368cfa18d2a821d9958fa89a0547fb5adbdfae89dab9760f267d59869ba902"
     },
+    "companions/wikiinajar/djvu-reader/ebook/pdf-image-policy.js": {
+      "bytes": 3482,
+      "sha256": "9c2d97b22a7d0c70b84f3084b0dee19a6b9f928156c6f9d29cc2832ed8c8ab2f"
+    },
     "companions/wikiinajar/djvu-reader/ebook/pdf.js": {
-      "bytes": 4037,
-      "sha256": "613fff0b287e6cd380de5dfd1776b26fbe81d77edf30aa0ca72a55164e7db78e"
+      "bytes": 6479,
+      "sha256": "6b805438057521459ae4cbbc078aae7d6d48716c75dcbfd0c60c0e08aacd5990"
     },
     "companions/wikiinajar/djvu-reader/ebook/pdfjs/LICENSE": {
       "bytes": 10174,
       "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "companions/wikiinajar/djvu-reader/ebook/pdfjs/LOCAL_CHANGES.md": {
+      "bytes": 1177,
+      "sha256": "747f5c37da96344cd91d5771b12befd98e51da766da4b19270b47ea66e9ebdfa"
     },
     "companions/wikiinajar/djvu-reader/ebook/pdfjs/cmaps/78-EUC-H.bcmap": {
       "bytes": 2404,
@@ -842,8 +850,8 @@
       "sha256": "246b088f414359637e6403753a1e815caa4bd20e9c645be4b5ef4c89f405aafa"
     },
     "companions/wikiinajar/djvu-reader/ebook/pdfjs/pdf.worker.min.mjs": {
-      "bytes": 1128591,
-      "sha256": "88b29a656ecf0b104c2ef1b620be099c523be2a57f27fbb8a42bdac6b8c9a4c0"
+      "bytes": 1082472,
+      "sha256": "b02b58cea097fc81a06100c4477f2267324392f7d9a3b0f9f5996a361b72d7d7"
     },
     "companions/wikiinajar/djvu-reader/ebook/pdfjs/standard_fonts/FoxitDingbats.pfb": {
       "bytes": 29513,
@@ -1026,8 +1034,8 @@
       "sha256": "4e860106f3733b11f5b2bd5d0ec66f600967c3d9db2d3e438bf9e44b71915e02"
     },
     "companions/wikiinajar/docs.json": {
-      "bytes": 3546750,
-      "sha256": "bcddad7911c4c2870f8efc9090a23d5fa69364d7c39c8abfdbf614fc319a57b4"
+      "bytes": 3604820,
+      "sha256": "c67544f6990decc1c2541dc31c0f2b71872eed19074784145abe27c1957a26e9"
     },
     "companions/wikiinajar/field-atlas/README.md": {
       "bytes": 1687,
@@ -1286,12 +1294,12 @@
       "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
     },
     "companions/djvu-reader/ebook/README.md": {
-      "bytes": 8292,
-      "sha256": "07b680082dd3132d8c6ecdc9416c84ceec611c780e2fba4c9918bbcc0fb02e49"
+      "bytes": 10195,
+      "sha256": "f7071e8f6f0fe5313ef3392c72c0c0b242b4980d479796c83f795331eb067627"
     },
     "companions/djvu-reader/ebook/convert.js": {
-      "bytes": 4396,
-      "sha256": "f671c04db49df4f6037ba3668a744f3ec728add95213cc87d06db969d97403b8"
+      "bytes": 4421,
+      "sha256": "b23b26eca4365e8046b7162408b7b17a411fef28cf343651c77da18f05802b08"
     },
     "companions/djvu-reader/ebook/core.js": {
       "bytes": 13896,
@@ -1302,12 +1310,12 @@
       "sha256": "878307bf4346c58194137ab9cd5103f5ab3fe8cb845f2e66edd48b38170e195e"
     },
     "companions/djvu-reader/ebook/djvu-corresponding-source.zip": {
-      "bytes": 221706,
-      "sha256": "70ab8c0858d73ec4cab9a5239fe8dc6818f5d78b9ee585c757c94c5ebcd05762"
+      "bytes": 223746,
+      "sha256": "b665c793610af38d114f2328ca4e1ebda65d5160996f470f7ceca7432a7206fb"
     },
     "companions/djvu-reader/ebook/djvu.js": {
-      "bytes": 248652,
-      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+      "bytes": 248693,
+      "sha256": "4c343e8904cfd0004d811e5466ced80ea7eecd6c2d94a5bd862e0d8fcc2b309a"
     },
     "companions/djvu-reader/ebook/fflate-LICENSE": {
       "bytes": 1069,
@@ -1318,20 +1326,28 @@
       "sha256": "16ff1edaf44b58a383cf98b7c06f475d0b69ce2dd9abba5776986faafb6cc9c8"
     },
     "companions/djvu-reader/ebook/library-receipt.json": {
-      "bytes": 31024,
-      "sha256": "2b70727ad4a81d10a937778212a86e3ec18bbaec998da02adee234c976655f18"
+      "bytes": 31813,
+      "sha256": "9ac77710ed839847b97c369803dbfc7e96e35421909cee2ae475cfd26a792040"
     },
     "companions/djvu-reader/ebook/local-formats.js": {
       "bytes": 11599,
       "sha256": "fc368cfa18d2a821d9958fa89a0547fb5adbdfae89dab9760f267d59869ba902"
     },
+    "companions/djvu-reader/ebook/pdf-image-policy.js": {
+      "bytes": 3482,
+      "sha256": "9c2d97b22a7d0c70b84f3084b0dee19a6b9f928156c6f9d29cc2832ed8c8ab2f"
+    },
     "companions/djvu-reader/ebook/pdf.js": {
-      "bytes": 4037,
-      "sha256": "613fff0b287e6cd380de5dfd1776b26fbe81d77edf30aa0ca72a55164e7db78e"
+      "bytes": 6479,
+      "sha256": "6b805438057521459ae4cbbc078aae7d6d48716c75dcbfd0c60c0e08aacd5990"
     },
     "companions/djvu-reader/ebook/pdfjs/LICENSE": {
       "bytes": 10174,
       "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+    },
+    "companions/djvu-reader/ebook/pdfjs/LOCAL_CHANGES.md": {
+      "bytes": 1177,
+      "sha256": "747f5c37da96344cd91d5771b12befd98e51da766da4b19270b47ea66e9ebdfa"
     },
     "companions/djvu-reader/ebook/pdfjs/cmaps/78-EUC-H.bcmap": {
       "bytes": 2404,
@@ -2014,8 +2030,8 @@
       "sha256": "246b088f414359637e6403753a1e815caa4bd20e9c645be4b5ef4c89f405aafa"
     },
     "companions/djvu-reader/ebook/pdfjs/pdf.worker.min.mjs": {
-      "bytes": 1128591,
-      "sha256": "88b29a656ecf0b104c2ef1b620be099c523be2a57f27fbb8a42bdac6b8c9a4c0"
+      "bytes": 1082472,
+      "sha256": "b02b58cea097fc81a06100c4477f2267324392f7d9a3b0f9f5996a361b72d7d7"
     },
     "companions/djvu-reader/ebook/pdfjs/standard_fonts/FoxitDingbats.pfb": {
       "bytes": 29513,
@@ -2182,8 +2198,8 @@
       "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
     },
     "companions/postcard-forge/README.md": {
-      "bytes": 6281,
-      "sha256": "b154b8f3acf466899a077602e3d71eaa8ec5bf895d3dcd0354d217016b249daf"
+      "bytes": 6426,
+      "sha256": "97e45efa6eed3a7cc20740ac7bdb9487283f2deaef8ed83c770cfead5e8b57d6"
     },
     "companions/postcard-forge/book-printing/a4-16-page-sheet-1-back.svg": {
       "bytes": 1034,
@@ -2342,8 +2358,8 @@
       "sha256": "588d615a527c3c297aab4d5b079e99932f89fe10a2f54ec1a3d671c92b1b32bc"
     },
     "companions/postcard-forge/package-receipt.json": {
-      "bytes": 17367,
-      "sha256": "c1ac1e4bd7acedb589839f791c64c2be5fbc945e07308687cc9ca461a24a091d"
+      "bytes": 17669,
+      "sha256": "661914d4c6d2799ee862b7b9b9434df03a8da95801a01fd3f01a59f2210d87e4"
     },
     "companions/postcard-forge/stationery.js": {
       "bytes": 6594,
@@ -2361,17 +2377,25 @@
       "bytes": 18092,
       "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
     },
+    "companions/postcard-forge/vendor/djvujs/LOCAL_CHANGES.md": {
+      "bytes": 1896,
+      "sha256": "02f3be19570c24acd588ec20fb7a4f465938c140198ff7b7b6dcd069e5b5d0f7"
+    },
     "companions/postcard-forge/vendor/djvujs/README.md": {
       "bytes": 6423,
       "sha256": "ea802a268d79b1efa426400d7ad32776b19deb529b60dcacc49325e34824c6b3"
     },
     "companions/postcard-forge/vendor/djvujs/build.mjs": {
-      "bytes": 1456,
-      "sha256": "b6de64e9c8d10c689c6d5bcb74dcca0aa63ad7d411e5605213df20004c91e4af"
+      "bytes": 1684,
+      "sha256": "b18525d310fc227587940f83cb1d37db6d6bd0d822f7ac7f28dbd02f6fb8a272"
     },
     "companions/postcard-forge/vendor/djvujs/djvu.js": {
-      "bytes": 248652,
-      "sha256": "32479466698c576f45ad7db9d11951055c766cef52d61c68cc80084d6199c922"
+      "bytes": 248693,
+      "sha256": "4c343e8904cfd0004d811e5466ced80ea7eecd6c2d94a5bd862e0d8fcc2b309a"
+    },
+    "companions/postcard-forge/vendor/djvujs/local-zp-fix.mjs": {
+      "bytes": 1003,
+      "sha256": "4972c572d88ad76804c3519d3c79ca123a29650ce5d1f3c2ea49e79f1220a016"
     },
     "companions/postcard-forge/vendor/djvujs/package.json": {
       "bytes": 235,
@@ -2631,7 +2655,7 @@
     },
     "companions.json": {
       "bytes": 1943,
-      "sha256": "3b5d4868726e1841738fbba36b01e89d73372af3a7d5cb919867ad31b4b7cf57"
+      "sha256": "afef6922c297868dc4ffa86702b50b90497489463892bacd815d6d88689e3a30"
     },
     "manifest.toml": {
       "bytes": 345,

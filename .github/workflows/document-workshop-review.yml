@@ -10,6 +10,7 @@ on:
       - 'public/apps/cyberchef/**'
       - 'scripts/build-ebook-converter.mjs'
       - 'scripts/lib/ebook-browser-dependencies.mjs'
+      - 'scripts/lib/pdfjs-image-policy.mjs'
       - 'package.json'
       - 'package-lock.json'
       - 'scripts/build-postcard-forge.mjs'
@@ -18,8 +19,12 @@ on:
       - 'tests/book-printing.test.mjs'
       - 'tests/cyberchef-document-workshop.test.mjs'
       - 'tests/fixtures-ebook.mjs'
+      - 'tests/fixtures-pdf-scan.mjs'
+      - 'tests/fixtures/pdf-scan/**'
       - 'tests/lib-ebook-ui.mjs'
       - 'tests/postcard-forge*'
+      - 'docs/djvu-source-review.md'
+      - 'docs/djvu-encoding-research.md'
       - 'tests/test_document_workshop.py'
       - 'tests/test_booklet_imposition.py'
       - 'tests/booklet-imposition-render.py'
@@ -109,6 +114,7 @@ jobs:
           {
             node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs
             node tests/ebook-converter-browser.mjs
+            node tests/ebook-converter-pdf-browser.mjs
             node tests/postcard-forge-browser.mjs
             node tests/casefiles-recovery-browser.mjs
             # ORIGINAL synthetic COM only; never acquire or upload the private game.
