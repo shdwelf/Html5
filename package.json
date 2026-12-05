@@ -112,7 +112,7 @@
     "build:book-templates": "node scripts/build-book-templates.mjs",
     "build:postcard-forge": "node scripts/build-book-templates.mjs && node scripts/build-postcard-forge.mjs",
     "build:ebook-converter": "node scripts/build-ebook-converter.mjs",
-    "test:document-workshop": "node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs && node tests/ebook-converter-browser.mjs && node tests/postcard-forge-browser.mjs",
+    "test:document-workshop": "node --test tests/ebook-converter.test.mjs tests/postcard-forge.test.mjs tests/book-printing.test.mjs tests/cyberchef-document-workshop.test.mjs && node tests/ebook-converter-browser.mjs && node tests/ebook-converter-pdf-browser.mjs && node tests/postcard-forge-browser.mjs",
     "test:sgv": "node --test tests/sgv-atlas.test.mjs tests/dalton-terrain.test.mjs tests/godseye-*.test.mjs && node tests/dalton-terrain-browser.mjs && node tests/sgv-atlas-browser.mjs && node tests/sgv-wiki-xdc-browser.mjs",
     "serve:godseye": "node scripts/build-godseye-network.mjs && node tools/serve-godseye.mjs",
     "check:godseye-network": "node scripts/build-godseye-network.mjs --xdc --check",

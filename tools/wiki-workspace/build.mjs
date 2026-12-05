@@ -29,8 +29,8 @@ if(fieldAtlas&&(fixture||repos.length!==1))throw new Error('--field-atlas uses a
 prepareEbookBrowserDependencies();
 if(fieldAtlas)repos[0].files=[
   'docs/san-gabriel-valley-field-atlas.md','docs/dalton-canyon-terrain.md','docs/github-wiki/Document-Workshop.md','wikiinajar.html','webxdc.js',
-  'scripts/build-ebook-converter.mjs','scripts/lib/ebook-browser-dependencies.mjs','scripts/build-book-templates.mjs',
-  'package.json','package-lock.json','docs/djvu-source-review.md',
+  'scripts/build-ebook-converter.mjs','scripts/lib/ebook-browser-dependencies.mjs','scripts/lib/pdfjs-image-policy.mjs','scripts/build-book-templates.mjs',
+  'package.json','package-lock.json','docs/djvu-source-review.md','docs/djvu-encoding-research.md',
   'js/sgv-collection.js','js/sgv-illustrations.js',
   'scripts/build-sgv-atlas.mjs','scripts/build-azusa-canyon.mjs',
   'scripts/build-dalton-canyon.mjs','scripts/lib/dalton-terrain.mjs',

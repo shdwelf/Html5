@@ -23,7 +23,7 @@ export async function convertBook(book,{signal,onProgress=()=>{}}={}){
  const worker=new DjVu.Worker(new URL('./djvu.js',import.meta.url).href);
  return new Promise((resolve,reject)=>{
   let settled=false;const timer=setTimeout(()=>finish(new Error('Conversion stopped after 180 seconds. Split the book into smaller parts.')),180000);
-  function finish(error,bytes){if(settled)return;settled=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);worker.terminate();error?reject(error):resolve(bytes);}
+  function finish(error,bytes){if(settled)return;settled=true;clearTimeout(timer);signal?.removeEventListener('abort',abort);if(error)book.cancel?.();worker.terminate();error?reject(error):resolve(bytes);}
   const abort=()=>finish(new DOMException('Conversion cancelled. No output committed.','AbortError'));signal?.addEventListener('abort',abort,{once:true});if(signal?.aborted){abort();return;}
   worker.worker.addEventListener('error',()=>finish(new Error('Local encoder worker failed.')),{once:true});
   (async()=>{try{await worker.startMultiPageDocument(100,0,false);for(let i=0;i<pages.length;i++){cancelled(signal);const c=await drawPage(book,pages[i],i,pages.length,signal);cancelled(signal);await worker.addPageToDocument(c.getContext('2d',{willReadFrequently:true}).getImageData(0,0,c.width,c.height));c.width=c.height=1;onProgress(i+1,pages.length);}cancelled(signal);const bytes=bookDpi(await worker.endMultiPageDocument());finish(null,{bytes,pages:pages.length,width:900,height:1350,dpi:150});}catch(e){finish(e instanceof Error?e:new Error(String(e?.message||'DjVu conversion failed.')));}})();

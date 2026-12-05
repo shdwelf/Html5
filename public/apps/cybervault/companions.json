@@ -16,9 +16,9 @@
       "slug": "wikiinajar",
       "name": "Wiki in a Jar",
       "source": "public/apps/wikiinajar",
-      "files": 281,
-      "bytes": 21845053,
-      "treeSha256": "ed91e9f036680372ad82b487b5f8d109c787e0ba3bb13e54d26d211903f14196"
+      "files": 283,
+      "bytes": 21823897,
+      "treeSha256": "10d2c0c4e3d27f18236f6aab66df795bc330e8dd5f56715f2f488b2765477d91"
     },
     {
       "id": "yubNub",
@@ -52,9 +52,9 @@
       "slug": "djvu-reader",
       "name": "DjVu Reader & Ebook Converter",
       "source": "public/apps/djvu-reader",
-      "files": 227,
-      "bytes": 8440099,
-      "treeSha256": "25f41edb23f1464f9ad74a59c4d4236adbdbdc443e4ed721811dcc05ce7f5fdf"
+      "files": 229,
+      "bytes": 8403071,
+      "treeSha256": "7ee5ce97f198642d59d40a50f8d401b6f7ab100562ca984910c72d2b1fd368df"
     },
     {
       "id": "postcardForge",
