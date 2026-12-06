@@ -183,6 +183,13 @@ module regions and eight inspector cases in `tests/acme-review.test.mjs`. Read
 dependency/security review or an implemented/executed ACME runtime. Its claimed
 SecurePage embeds Base64 plaintext/password, HTTP ping invents success metrics,
 date_parse derives results from input length and HTML/SVG sinks are unsafe.
+The next authored dependency-free `acme-core.mjs` / `acme-worker*.mjs` /
+`acme-jobs.mjs` tranche now provides real exact/bounded math/date/calendar/text/
+byte operations (22 Node / five original actual Chromium computational fixtures),
+including safe saved HTML/readback, cancellation and an actual fixed 4-second
+worker deadline. Reuse those adapters; the core fixture is NOT the complete
+suite UI. Read `acme-core.md` and resolve the legitimate UI dependency/notices
+plan plus retained shell/all-route review before suite UI execution.
 Read/verify the complete immutable module and every operation; adopt legitimate
 exact dependencies/full notices, remove original **Cloudflare** beacon/fonts/
 preconnect/modulepreload and implicit storage/self-download problems, and

@@ -19,6 +19,7 @@ on:
       - 'tests/utility-downloads.test.mjs'
       - 'tests/utility-i18n.test.mjs'
       - 'tests/acme-review.test.mjs'
+      - 'tests/acme-core*.mjs'
       - 'tests/lib-cipher-bindings.mjs'
       - 'tests/fixtures/gcw-utm-proj.json'
       - 'tests/fixtures/cipher-enigma-reference.json'
@@ -114,7 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .cache/app-backlog
-          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/quine-restoration.test.mjs tests/utility-downloads.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
+          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/quine-restoration.test.mjs tests/utility-downloads.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
           for utility in gcwizard cipher-suite dice-ball quine-viewer; do
             node tools/utility-restoration/build-local.mjs "$utility"
             TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs "$utility" --check
@@ -124,6 +125,7 @@ jobs:
           node tests/cipher-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/cipher-browser.log
           node tests/dice-ball-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/dice-ball-browser.log
           node tests/quine-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/quine-browser.log
+          node tests/acme-core-browser.mjs 2>&1 | tee .cache/app-backlog/acme-core-browser.log
       - name: Check immutable sources, deterministic packages and exact public inventory
         run: |
           node scripts/build-backlog-apps.mjs --prepare-companions
@@ -168,6 +170,7 @@ jobs:
             .cache/app-backlog/cipher-browser.log
             .cache/app-backlog/dice-ball-browser.log
             .cache/app-backlog/quine-browser.log
+            .cache/app-backlog/acme-core-browser.log
             .cache/app-backlog/node-validation.log
             .cache/app-backlog/browser-validation.log
             .cache/app-backlog/haiku-browser-validation.log

@@ -78,10 +78,17 @@ async function clickVisible(page, selector) {
   await page.waitForFunction(selector => { const n = document.querySelector(selector), r = n.getBoundingClientRect(), hit = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return r.width > 0 && r.height > 0 && (hit === n || n.contains(hit)); }, {}, selector);
   await page.click(selector);
 }
+// A closing mobile sidebar still paints/hit-tests during its CSS transition.
+// Wait for the real pointer target and completed view, not a fixed sleep or a
+// forced DOM click that would skip a user's occlusion/navigation failure.
+async function openCompiler(page) {
+  await clickVisible(page, '#showCompilerBtn');
+  await page.waitForSelector('#optTitle', { visible: true });
+}
 async function upload(page, ...names) { await (await page.$('#fileInput')).uploadFile(...names.map(n => fixturePaths.get(n) || n)); await page.waitForFunction(() => document.body.dataset.quineBusy === 'false'); }
 async function load(page, ...names) { await upload(page, ...names); assert.match(await text(page, '#statusbar'), /^Loaded/u); }
 async function compile(page, { html = true, preview = false } = {}) {
-  await page.click('#showCompilerBtn'); if (html) await page.select('#compilerHtml', 'demo/index.html');
+  await openCompiler(page); if (html) await page.select('#compilerHtml', 'demo/index.html');
   await page.click('#compileConsent'); if (preview) await page.click('#compilePreviewConsent');
   await page.click(preview ? '#compilePreviewBtn' : '#compileBtn');
   await page.waitForFunction(() => !!document.getElementById('previewConsent') || document.getElementById('statusbar').dataset.error === 'true');
@@ -123,7 +130,7 @@ await withBrowser(deps, async instance => {
   await test('actual TSX module graph, aliases/reexports/scopes, JSON/raw/PNG, Lucide and Tailwind work only after separate consent', async () => {
     const r = await boot(), p = r.page;
     try {
-      await load(p, 'react.zip'); await p.click('#showCompilerBtn'); assert.equal(await p.$eval('#compileBtn', n => n.disabled), true);
+      await load(p, 'react.zip'); await openCompiler(p); assert.equal(await p.$eval('#compileBtn', n => n.disabled), true);
       await p.$eval('#compileBtn', n => n.dispatchEvent(new Event('click'))); assert.equal(await p.$('#dlCompiledBtn'), null); assert.match(await text(p, '#statusbar'), /Explicit compile consent/u);
       await compile(p); assert.equal(await p.$('iframe'), null); assert.equal(await p.$eval('#previewCompiledBtn', n => n.disabled), true);
       await p.$eval('#previewCompiledBtn', n => n.dispatchEvent(new Event('click'))); assert.equal(await p.$('iframe'), null);
@@ -182,7 +189,7 @@ await withBrowser(deps, async instance => {
   await test('unsupported actual compiler import is a visible inert error, not partial HTML, network fallback or a lost source session', async () => {
     const r = await boot(), p = r.page;
     try {
-      await load(p, 'unsupported.zip'); await p.click('#showCompilerBtn'); await p.click('#compileConsent'); await p.click('#compileBtn');
+      await load(p, 'unsupported.zip'); await openCompiler(p); await p.click('#compileConsent'); await p.click('#compileBtn');
       await p.waitForFunction(() => document.getElementById('statusbar').dataset.error === 'true'); assert.match(await text(p, '#compileLog'), /Unsupported offline package: @unavailable\/package/u);
       assert.equal(await p.$('iframe,#dlCompiledBtn'), null); assert.equal(await p.$$eval('.file-item', n => n.length), 1); assert.equal(await p.evaluate(() => window.__liveWorkers.size), 0);
     } finally { await r.close(); }
@@ -251,7 +258,7 @@ await withBrowser(deps, async instance => {
   await test('compile-and-preview requires both consents; a real noopener Blob tab is separately gated and runs offline', async () => {
     const r = await boot(), p = r.page; let popup;
     try {
-      await load(p, 'one.zip'); await p.click('#showCompilerBtn'); await p.click('#compileConsent');
+      await load(p, 'one.zip'); await openCompiler(p); await p.click('#compileConsent');
       assert.equal(await p.$eval('#compilePreviewBtn', n => n.disabled), true);
       await p.$eval('#compilePreviewBtn', n => n.dispatchEvent(new Event('click'))); assert.equal(await p.$('iframe,#dlCompiledBtn'), null); assert.match(await text(p, '#statusbar'), /separate preview consent/u);
       await compile(p, { html: false, preview: true }); let frame = await (await p.$('iframe')).contentFrame();
@@ -287,7 +294,8 @@ await withBrowser(deps, async instance => {
     try {
       await p.setViewport({ width: 320, height: 844 }); await load(p, 'react.zip'); await p.click('#menuBtn'); assert.equal(await p.$eval('#menuBtn', n => n.getAttribute('aria-expanded')), 'true'); assert.equal(await p.evaluate(() => document.activeElement.id), 'searchBox');
       await p.type('#searchBox', 'App.tsx'); await p.click('.file-item'); assert.equal(await p.$eval('#menuBtn', n => n.getAttribute('aria-expanded')), 'false'); assert.ok((await text(p, '#viewer')).includes('export default function App'));
-      await p.click('#showCompilerBtn'); await p.$eval('#optTitle', n => { n.value = 'W'.repeat(120); n.dispatchEvent(new Event('input', { bubbles: true })); }); await clickVisible(p, '#compileConsent'); await clickVisible(p, '#compileBtn');
+      await openCompiler(p);
+      await p.$eval('#optTitle', n => { n.value = 'W'.repeat(120); n.dispatchEvent(new Event('input', { bubbles: true })); }); await clickVisible(p, '#compileConsent'); await clickVisible(p, '#compileBtn');
       try { await p.waitForSelector('#previewConsent'); } catch (error) {
         await writeFile(join(work, 'mobile-failure.json'), JSON.stringify(await p.evaluate(() => ({ status: document.querySelector('#statusbar').textContent, busy: document.body.dataset.quineBusy, log: document.querySelector('#compileLog')?.textContent, consent: document.querySelector('#compileConsent')?.checked, disabled: document.querySelector('#compileBtn')?.disabled })), null, 2));
         await p.screenshot({ path: join(work, 'mobile-failure.png'), fullPage: true }); throw error;

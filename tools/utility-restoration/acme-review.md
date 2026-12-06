@@ -1,6 +1,9 @@
 # ACME Labs suite — pinned, inert route review
 
-**Static review only. No ACME runtime has been implemented or executed.**
+**This inspector is static only. No supplied ACME bundle or adapted suite UI has
+been executed.** A separate [authored computational core/worker](acme-core.md)
+now implements tested bounded math/date/text/byte operations; the inspector does
+not execute that code or certify its UI/security/dependency acceptance.
 This is the next source inside `dependency-bound-utilities-portals`, not a new
 restored/public app. Original bytes, catalogs and the terminal task register are
 unchanged. All original-app rights/provenance, dependency, independent security,
@@ -84,10 +87,12 @@ serializing the current DOM is not a session-free or exact-byte quine.
 
 ## Next executable tranche
 
-Resolve the dependency/notices plan and implement the complete suite through
-bounded, reviewable local adapters, retaining the real useful operations rather
-than substituting a launcher shell. Start with independent math/date/text/byte
-controls and explicit refusals for unsupported native/server/security operations.
+The dependency-free authored math/date/text/byte core now has 22 unit and five
+real Chromium worker/export workflows; see `acme-core.md` for exact boundaries.
+This is not the complete suite UI or a full dependency audit. Resolve the UI
+dependency/notices plan and integrate those operations into the retained full
+suite, not a launcher shell, with explicit refusals for unsupported native/server/
+security operations and real files/buffers/notes/lifecycle/self-export controls.
 Keep the six original manual-only rows honest. Do not execute the imported
 runtime or build a misleading “secure” or “live” demo just to create coverage.
 
