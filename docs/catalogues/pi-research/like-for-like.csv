@@ -1,0 +1,5 @@
+﻿comparison_key,condition_group,currency,family,model,offer_id,seller,configuration,item_price,difference_from_lowest_item_price,shipping_00850,shipping_00840,scope
+pi5-1gb-board,new,USD,Raspberry Pi,Pi 5,O0154,PiShop.us,"1GB LPDDR4X, no removable storage; 9021-Pi5-1GB; max 1 unit",45.00,0.00,,,"same reviewed condition/configuration key, merchandise only; PCB subrevision/fulfilment not guaranteed"
+pi5-1gb-board,new,USD,Raspberry Pi,Pi 5,O0166,Adafruit,"Product6447, Pi5/1GB bare board, headers installed; no storage/PSU/case",49.50,4.50,,,"same reviewed condition/configuration key, merchandise only; PCB subrevision/fulfilment not guaranteed"
+pi5-8gb-board,new,USD,Raspberry Pi,Pi 5,O0069,PiShop.us,"SC1112 /8GB-9028,8GB bareboard, no PSU/microSD/case",175.00,0.00,,,"same reviewed condition/configuration key, merchandise only; PCB subrevision/fulfilment not guaranteed"
+pi5-8gb-board,new,USD,Raspberry Pi,Pi 5,O0168,Adafruit,"Product5813, Pi5/8GB bare board; no storage/PSU/case/activecooler/PoEHAT",200.00,25.00,,,"same reviewed condition/configuration key, merchandise only; PCB subrevision/fulfilment not guaranteed"

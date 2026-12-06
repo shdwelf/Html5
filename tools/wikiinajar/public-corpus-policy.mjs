@@ -53,6 +53,44 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // Scoped metasearch/archive/readiness receipts are operational research.
   "docs/research/metasearch-readiness/review.json",
   "docs/research/metasearch-readiness/validation.json",
+  // Price/design research handoff and native-CAD originals are not approved
+  // offline app manuals or app-package assets. Keep exact operational paths out.
+  "docs/catalogues/pi-price-evidence.json",
+  "docs/catalogues/pi-design-evidence.json",
+  "docs/catalogues/pi-eagle-source-lock.json",
+  "docs/catalogues/pi-research/blueberry-audits/2-layer/cad-elements-bom.csv",
+  "docs/catalogues/pi-research/blueberry-audits/2-layer/embedded-library-notices.json",
+  "docs/catalogues/pi-research/blueberry-audits/2-layer/source-audit.json",
+  "docs/catalogues/pi-research/blueberry-audits/2-layer/upstream-bom-transcribed.csv",
+  "docs/catalogues/pi-research/blueberry-audits/4-layer/cad-elements-bom.csv",
+  "docs/catalogues/pi-research/blueberry-audits/4-layer/embedded-library-notices.json",
+  "docs/catalogues/pi-research/blueberry-audits/4-layer/source-audit.json",
+  "docs/catalogues/pi-research/blueberry-audits/4-layer/upstream-bom-transcribed.csv",
+  "docs/catalogues/pi-research/blueberry-cad-elements.csv",
+  "docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip",
+  "docs/catalogues/pi-research/blueberry-static-audits.csv",
+  "docs/catalogues/pi-research/blueberry-upstream-boms.csv",
+  "docs/catalogues/pi-research/component-source-leads.csv",
+  "docs/catalogues/pi-research/design-external-sources.csv",
+  "docs/catalogues/pi-research/design-source-files.csv",
+  "docs/catalogues/pi-research/design-source-matrix.csv",
+  "docs/catalogues/pi-research/destination-condition-coverage.csv",
+  "docs/catalogues/pi-research/evidence-sources.csv",
+  "docs/catalogues/pi-research/like-for-like.csv",
+  "docs/catalogues/pi-research/method-attempts.csv",
+  "docs/catalogues/pi-research/offers.csv",
+  "docs/catalogues/pi-research/partial-allocation-totals.csv",
+  "docs/catalogues/pi-research/partial-allocation.csv",
+  "docs/catalogues/pi-research/pi-hardware-comparison.csv",
+  "docs/catalogues/pi-research/pi-hardware-comparison.xlsx",
+  "docs/catalogues/pi-research/research-backlog.csv",
+  "docs/catalogues/pi-research/research-checks.csv",
+  "docs/catalogues/pi-research/seller-basket-items.csv",
+  "docs/catalogues/pi-research/seller-coverage-baskets.csv",
+  "docs/catalogues/pi-research/seller-policies.csv",
+  "docs/catalogues/pi-research/shipping-indicative.csv",
+  "docs/catalogues/pi-research/validation.json",
+  "docs/catalogues/pi-research/delivery-manifest.json",
   // Operational app-restoration validation/backlog, not offline manual data.
   "docs/app-restoration-backlog.json",
   "docs/backlog/baseline.json",
@@ -135,6 +173,8 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   // Live typed-vault/legacy-crypto migration evidence is operational, not a
   // new public manual or wallet/security approval.
   "docs/research/creative-suite/crypto-module-review.md",
+  // Row-complete but explicitly unfinished hardware procurement/design report.
+  "docs/catalogues/pi-research/pi-hardware-research-report.md",
   // Dependency/provenance reviews and disposable-lab/VM backlog evidence are
   // repository research, not approved additions to the public offline manuals.
   "docs/java-dependency-source-review.md",

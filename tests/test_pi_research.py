@@ -1,0 +1,531 @@
+"""Original synthetic controls + retained PUBLIC-source integration checks.
+
+No network, checkout, EAGLE execution, private source, or imported script runs.
+The expected reference/quantity/net results below are independent fixed controls,
+not an assertion that zero XML findings means a manufacturable circuit.
+"""
+import copy
+import csv
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import warnings
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools/pi-research"))
+import audit_eagle as eagle
+from core import (BASELINE_SHA256, condition_group, eligibility_reasons,
+                  load_inputs, project, validate, web_url)
+from package_sources import checked_path, package_sources, verify_data
+from build import archive_payloads, check_outputs
+
+OUTPUT = ROOT / "docs/catalogues/pi-research"
+
+
+def fixture_pair(directory):
+    """An authored two-pad buffer with two EXPLICIT nets, not a real board."""
+    library = '''<library name="fixture"><description>Authored synthetic test library</description>
+      <packages><package name="PKG"><smd name="1" x="0" y="0" dx="1" dy="1" layer="1"/>
+      <smd name="2" x="2" y="0" dx="1" dy="1" layer="1"/></package></packages>
+      <symbols><symbol name="BUF"><pin name="IN"/><pin name="OUT"/></symbol></symbols>
+      <devicesets><deviceset name="BUF"><gates><gate name="G$1" symbol="BUF"/></gates>
+      <devices><device name="" package="PKG"><connects><connect gate="G$1" pin="IN" pad="1"/>
+      <connect gate="G$1" pin="OUT" pad="2"/></connects></device></devices></deviceset></devicesets></library>'''
+    sch = f'''<?xml version="1.0" encoding="utf-8"?><!DOCTYPE eagle SYSTEM "eagle.dtd">
+    <eagle version="9.0.0"><drawing><schematic><libraries>{library}</libraries><parts>
+    <part name="U1" library="fixture" deviceset="BUF" device="" value="BUFFER"/></parts><sheets><sheet><nets>
+    <net name="INPUT"><segment><pinref part="U1" gate="G$1" pin="IN"/></segment></net>
+    <net name="OUTPUT"><segment><pinref part="U1" gate="G$1" pin="OUT"/></segment></net>
+    </nets></sheet></sheets></schematic></drawing></eagle>'''
+    brd = f'''<eagle version="9.0.0"><drawing><board><libraries>{library}</libraries><elements>
+    <element name="U1" library="fixture" package="PKG" value="BUFFER"/></elements><signals>
+    <signal name="INPUT"><contactref element="U1" pad="1"/></signal>
+    <signal name="OUTPUT"><contactref element="U1" pad="2"/></signal>
+    </signals></board></drawing></eagle>'''
+    a, b = directory / "fixture.sch", directory / "fixture.brd"
+    a.write_text(sch)
+    b.write_text(brd)
+    return a, b
+
+
+def edit_xml(path, fn):
+    root = ET.fromstring(path.read_bytes())
+    fn(root)
+    path.write_bytes(ET.tostring(root, encoding="utf-8"))
+
+
+def bom_csv(directory, rows):
+    path = directory / "bom.csv"
+    with path.open("w", newline="") as out:
+        writer = csv.writer(out, delimiter=";")
+        writer.writerow(["Qty", "Value", "Parts", "Device", "Package", "MPN"])
+        writer.writerows(rows)
+    return path
+
+
+def tiny_xlsx(path, namespace="http://purl.oclc.org/ooxml/spreadsheetml/main", formula=False, extra_sheet=False):
+    ns = "{" + namespace + "}"
+    root = ET.Element(ns + "worksheet")
+    data = ET.SubElement(root, ns + "sheetData")
+    for i, values in enumerate((["Qty", "Value", "Parts", "Device", "Package", "MPN"], ["1", "BUFFER", "U1", "BUF", "PKG", "ORDER-CODE"]), 1):
+        row = ET.SubElement(data, ns + "row", r=str(i))
+        for col, value in zip("ABCDEF", values):
+            cell = ET.SubElement(row, ns + "c", r=f"{col}{i}", t="inlineStr")
+            inline = ET.SubElement(cell, ns + "is")
+            ET.SubElement(inline, ns + "t").text = value
+            if formula and i == 2 and col == "A":
+                ET.SubElement(cell, ns + "f").text = "1+0"
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("xl/worksheets/sheet1.xml", ET.tostring(root))
+        if extra_sheet:
+            archive.writestr("xl/worksheets/sheet2.xml", ET.tostring(root))
+    return path
+
+
+class EagleSyntheticTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.directory = Path(self.temp.name)
+        self.sch, self.brd = fixture_pair(self.directory)
+
+    def audit(self, bom=None):
+        return eagle.audit_pair(self.sch, self.brd, bom)
+
+    def test_explicit_reference_control_passes_without_signoff(self):
+        summary, cad, _, notices = self.audit()
+        self.assertEqual((summary["schematic_parts"], summary["board_elements"], summary["board_signals"]), (1, 1, 2))
+        self.assertEqual(summary["explicit_contact_count_schematic"], 2)
+        self.assertEqual(eagle.structural_findings(summary), {})
+        self.assertFalse(summary["eagle_application_opened"])
+        self.assertFalse(summary["erc_run"])
+        self.assertFalse(summary["drc_run"])
+        self.assertFalse(summary["manufacturing_ready"])
+        self.assertEqual(cad[0]["procurement_status"], "not-source-verified")
+        self.assertIn("Authored synthetic", notices[0]["original_description"])
+
+    def test_changed_signal_detected(self):
+        edit_xml(self.brd, lambda r: r.find("drawing/board/signals/signal").set("name", "WRONG"))
+        summary = self.audit()[0]
+        self.assertEqual(summary["explicit_contact_net_mismatches"], [{"part": "U1", "pad": "1", "schematic_explicit_nets": ["INPUT"], "board_signal_nets": ["WRONG"]}])
+        self.assertEqual(eagle.structural_findings(summary)["explicit_contact_net_mismatches"], 1)
+
+    def test_unknown_board_pad_detected(self):
+        edit_xml(self.brd, lambda r: r.find("drawing/board/signals/signal/contactref").set("pad", "99"))
+        self.assertTrue(any(e.get("error") == "signal pad absent" for e in self.audit()[0]["reference_errors"]))
+
+    def test_unknown_schematic_pin_detected(self):
+        edit_xml(self.sch, lambda r: r.find("drawing/schematic/sheets/sheet/nets/net/segment/pinref").set("pin", "MISSING"))
+        self.assertTrue(any(e["error"] == "net pinref unresolved" for e in self.audit()[0]["reference_errors"]))
+
+    def test_unknown_device_pad_detected(self):
+        edit_xml(self.sch, lambda r: r.find(".//connect").set("pad", "99"))
+        self.assertTrue(any("unknown package pad" in e["error"] for e in self.audit()[0]["reference_errors"]))
+
+    def test_missing_packaged_element_detected(self):
+        edit_xml(self.brd, lambda r: r.find("drawing/board/elements").clear())
+        self.assertEqual(self.audit()[0]["packaged_schematic_parts_absent_from_board"], ["U1"])
+
+    def test_board_library_identity_mismatch_detected(self):
+        edit_xml(self.brd, lambda r: r.find("drawing/board/elements/element").set("library_urn", "urn:fixture:different"))
+        self.assertEqual(len(self.audit()[0]["pair_identity_mismatches"]), 1)
+
+    def test_same_display_name_different_urns_are_resolved(self):
+        for path, parent in [(self.sch, "drawing/schematic"), (self.brd, "drawing/board")]:
+            def mutate(root):
+                libs = root.find(parent + "/libraries")
+                managed = copy.deepcopy(libs[0])
+                managed.set("urn", "urn:fixture:managed:1")
+                libs.append(managed)
+                if path == self.sch:
+                    root.find(parent + "/parts/part").set("library_urn", "urn:fixture:managed:1")
+                else:
+                    root.find(parent + "/elements/element").set("library_urn", "urn:fixture:managed:1")
+            edit_xml(path, mutate)
+        self.assertEqual(eagle.structural_findings(self.audit()[0]), {})
+
+    def test_duplicate_identical_library_identity_rejected(self):
+        edit_xml(self.sch, lambda r: r.find("drawing/schematic/libraries").append(copy.deepcopy(r.find("drawing/schematic/libraries/library"))))
+        with self.assertRaisesRegex(ValueError, "duplicate library identity"):
+            self.audit()
+
+    def test_duplicate_part_identity_rejected(self):
+        edit_xml(self.sch, lambda r: r.find("drawing/schematic/parts").append(copy.deepcopy(r.find("drawing/schematic/parts/part"))))
+        with self.assertRaisesRegex(ValueError, "duplicate XML identity"):
+            self.audit()
+
+    def test_non_eagle_format_rejected(self):
+        self.sch.write_text("<kicad_sch/>")
+        with self.assertRaisesRegex(ValueError, "not native EAGLE XML"):
+            self.audit()
+
+    def test_entity_and_internal_dtd_rejected(self):
+        with self.assertRaisesRegex(ValueError, "DTD|entity"):
+            eagle.xml_bytes(b'<!DOCTYPE eagle [<!ENTITY test "expanded">]><eagle>&test;</eagle>')
+
+    def test_utf16_cannot_hide_entity_declaration(self):
+        with self.assertRaisesRegex(ValueError, "UTF-8"):
+            eagle.xml_bytes('<!DOCTYPE eagle [<!ENTITY test "expanded">]><eagle/>'.encode("utf-16"))
+
+    def test_bounded_reader_rejects_large_input(self):
+        path = self.directory / "large"
+        path.write_bytes(b"x" * 11)
+        with self.assertRaisesRegex(ValueError, "bound"):
+            eagle.bounded_bytes(path, 10)
+
+    def test_geometry_and_values_are_not_approved(self):
+        def mutate(root):
+            root.find("drawing/board/elements/element").set("value", "A DIFFERENT VALUE")
+            root.find(".//smd").set("x", "999")
+        edit_xml(self.brd, mutate)
+        summary = self.audit()[0]
+        self.assertEqual(eagle.structural_findings(summary), {})
+        self.assertFalse(summary["manufacturing_ready"])
+        self.assertIn("geometry", (ROOT / "tools/pi-research/audit_eagle.py").read_text())
+
+    def test_csv_bom_reference_and_quantity_control(self):
+        p = bom_csv(self.directory, [[1, "BUFFER", "U1", "BUF", "PKG", "ORDER-CODE"]])
+        b = self.audit(p)[0]["bom_reconciliation"]
+        self.assertEqual((b["upstream_lines"], b["upstream_quantity_sum"], b["unique_upstream_references"], b["explicit_mpn_lines"]), (1, 1, 1, 1))
+        self.assertEqual(b["board_elements_missing_from_upstream_bom"], [])
+
+    def test_bom_quantity_and_duplicate_references_detected(self):
+        p = bom_csv(self.directory, [[2, "", "U1", "BUF", "PKG", ""], [1, "", "U1", "BUF", "PKG", ""]])
+        b = self.audit(p)[0]["bom_reconciliation"]
+        self.assertEqual(len(b["quantity_reference_count_disagreements"]), 1)
+        self.assertEqual(b["duplicate_references"], {"U1": [2, 3]})
+        self.assertTrue(eagle.structural_findings(self.audit(p)[0]))
+
+    def test_upstream_unknown_reference_detected(self):
+        p = bom_csv(self.directory, [[1, "", "U9", "BUF", "PKG", ""]])
+        b = self.audit(p)[0]["bom_reconciliation"]
+        self.assertEqual(b["upstream_bom_references_not_on_board"], ["U9"])
+        self.assertEqual(b["board_elements_missing_from_upstream_bom"], ["U1"])
+
+    def test_strict_ooxml_is_read_without_openpyxl(self):
+        p = tiny_xlsx(self.directory / "strict.xlsx")
+        bom = eagle.read_upstream_bom(p)
+        self.assertEqual([(r["Qty"], r["Parts"], r["MPN"]) for r in bom], [("1", "U1", "ORDER-CODE")])
+
+    def test_transitional_ooxml_is_read(self):
+        p = tiny_xlsx(self.directory / "transitional.xlsx", "http://schemas.openxmlformats.org/spreadsheetml/2006/main")
+        self.assertEqual(eagle.read_upstream_bom(p)[0]["Parts"], "U1")
+
+    def test_formula_in_source_bom_is_refused(self):
+        p = tiny_xlsx(self.directory / "formula.xlsx", formula=True)
+        with self.assertRaisesRegex(ValueError, "formula"):
+            eagle.read_upstream_bom(p)
+
+    def test_multiple_worksheets_not_silently_dropped(self):
+        p = tiny_xlsx(self.directory / "multi.xlsx", extra_sheet=True)
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            eagle.read_upstream_bom(p)
+
+    def test_duplicate_zip_members_rejected(self):
+        p = self.directory / "duplicate.xlsx"
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", UserWarning)
+            with zipfile.ZipFile(p, "w") as archive:
+                archive.writestr("xl/worksheets/sheet1.xml", "<worksheet/>")
+                archive.writestr("xl/worksheets/sheet1.xml", "<worksheet/>")
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            eagle.read_upstream_bom(p)
+
+    def test_spreadsheet_trigger_strings_are_escaped(self):
+        triggers = ["=HYPERLINK(x)", "+1+1", "-1+1", "@SUM(A1)", "  =1+1", "\tplain", "\rplain", "\n=1", "\ufeff=1"]
+        for text in triggers:
+            self.assertEqual(eagle.spreadsheet_safe(text), "'" + text)
+        self.assertEqual(eagle.spreadsheet_safe("ordinary text"), "ordinary text")
+        self.assertEqual(eagle.spreadsheet_safe(12), 12)
+
+    def test_cli_fails_on_a_detected_net_mismatch(self):
+        edit_xml(self.brd, lambda r: r.find(".//signal").set("name", "WRONG"))
+        p = subprocess.run([sys.executable, str(ROOT / "tools/pi-research/audit_eagle.py"), str(self.sch), str(self.brd), "--out", str(self.directory / "audit")], capture_output=True, text=True)
+        self.assertEqual(p.returncode, 2, p.stderr)
+        self.assertTrue((self.directory / "audit/source-audit.json").exists())
+
+
+class PriceProjectionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, cls.ledger, cls.design = load_inputs(ROOT)
+        cls.output = project(cls.rows, cls.ledger, cls.design)
+
+    def test_original_catalogue_bytes_and_order_preserved(self):
+        raw = (ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), BASELINE_SHA256)
+        self.assertEqual((len(self.rows), len({r["family"] for r in self.rows})), (356, 29))
+        for table in ("comparison", "designs", "backlog"):
+            self.assertEqual([(r["family"], r["model"]) for r in self.output[table]], [(r["family"], r["model"]) for r in self.rows])
+
+    def test_every_destination_condition_combination_present(self):
+        actual = {(r["row_id"], r["condition_group"], r["city"], r["zip"]) for r in self.output["coverage"]}
+        expected = {(f"PI{i:04d}", c, city, z) for i in range(1, 357) for c in ("new", "used_refurbished")
+                    for city, z in (("Kingshill", "00850"), ("Frederiksted", "00840"))}
+        self.assertEqual(actual, expected)
+        self.assertEqual(len(self.output["coverage"]), 1424)
+
+    def test_all_landed_charges_remain_unknown_not_zero(self):
+        for row in self.output["coverage"]:
+            for field in ("shipping", "tax", "duty", "brokerage", "insurance", "forwarding", "landed_total"):
+                self.assertIsNone(row[field])
+        self.assertEqual(self.output["counts"]["complete_landed_totals"], 0)
+        for row in self.output["offers"]:
+            self.assertEqual(row["review_reference_date"], "2026-11-17")
+            self.assertIsNone(row["independent_retrieval_timestamp"])
+
+    def test_unavailable_and_ambiguous_records_cannot_qualify(self):
+        base = copy.deepcopy(next(o for o in self.ledger["offers"] if o["id"] == "O0154"))
+        self.assertEqual(eligibility_reasons(base, self.ledger), [])
+        cases = [{"stock": "sold"}, {"stock": "out-of-stock-stated"}, {"stock": "lead-time"},
+                 {"price_kind": "from"}, {"currency": "dollar-unspecified"}, {"price": "0"},
+                 {"price": "NaN"}, {"price": "Infinity"}, {"price": "-1"}, {"price_max": "100"},
+                 {"date_conflict": True}, {"configuration_conflict": True}, {"model_match": "unresolved"},
+                 {"product_url": "https://[bad"}, {"product_url_status": "not-extracted"},
+                 {"merchandise_review": {}}, {"superseded_by_source_id": "ADA-SHIP"}]
+        for mutation in cases:
+            offer = dict(base, **mutation)
+            self.assertTrue(eligibility_reasons(offer, self.ledger), mutation)
+
+    def test_invalid_and_credential_urls_not_hyperlinks(self):
+        for value in (None, "=1", "file:///tmp/x", "javascript:alert(1)", "https://[bad", "https://u:p@example.org", "https://example.org\n/x"):
+            self.assertFalse(web_url(value))
+        self.assertTrue(web_url("https://github.com/petit-miner/Blueberry-PI"))
+
+    def test_unknown_currency_and_surplus_stay_separate(self):
+        self.assertEqual(condition_group("new"), "new")
+        self.assertEqual(condition_group("refurbished"), "used_refurbished")
+        self.assertEqual(condition_group("open-box"), "used_refurbished")
+        self.assertEqual(condition_group("unused-surplus-original-packaging"), "other_surplus")
+        for row in self.output["allocation"]:
+            self.assertIn(row["currency"], {"USD", "EUR"})
+            self.assertNotIn("surplus", row["condition"])
+
+    def test_grouped_and_combined_checks_do_not_inflate_independent_coverage(self):
+        c = self.output["counts"]
+        self.assertEqual((c["rows_with_independent_new_query"], c["rows_with_independent_used_refurbished_query"]), (4, 3))
+        self.assertLess(c["rows_with_independent_new_query"], 356)
+        self.assertTrue(any("not-independent" in r["new_research_status"] for r in self.output["comparison"]))
+
+    def test_pi1a_condition_followup_keeps_failed_search_and_retired_boilerplate_out_of_prices(self):
+        expected = {
+            "C0267": ("META-RPI1A-DOGPILE-N", "new", False),
+            "C0268": ("META-RPI1A-BARE-U", "used", True),
+            "C0269": ("META-RPI1A-LIBRE-R", "refurbished", True),
+            "C0270": ("META-RPI1A-UTILIBRE-O", "open-box", True),
+            "C0271": ("RPI1A-NEW-SEARCH", "new", True),
+            "C0272": ("RPI1A-ADA1344-PRIMARY", "new", False),
+            "C0273": ("RPI1A-CORE1344-PRIMARY", "new", False),
+        }
+        checks = {c["id"]: c for c in self.ledger["checks"]}
+        for cid, (sid, condition, independent) in expected.items():
+            c = checks[cid]
+            self.assertEqual((c["family"], c["models"]), ("Raspberry Pi", ["Pi 1 Model A"]))
+            self.assertEqual((c["source_id"], c["conditions"], c["independent_condition_search"]),
+                             (sid, condition, independent))
+            self.assertEqual(self.ledger["sources"][sid]["review_date"], "2026-11-17")
+        self.assertEqual(self.ledger["sources"]["META-RPI1A-DOGPILE-N"]["kind"], "retrieval-failure")
+        self.assertIn("IN STOCK", self.ledger["sources"]["RPI1A-ADA1344-PRIMARY"]["summary"])
+        self.assertIn("No longer stocked", self.ledger["sources"]["RPI1A-ADA1344-PRIMARY"]["summary"])
+        pi1a = self.output["comparison"][0]
+        self.assertEqual(pi1a["row_id"], "PI0001")
+        self.assertEqual((pi1a["new_independent_queries"], pi1a["used_refurbished_independent_queries"],
+                          pi1a["new_primary_product_checks"]), (1, 3, 2))
+        self.assertEqual((pi1a["new_eligible_offer_count"], pi1a["used_refurbished_eligible_offer_count"]), (0, 0))
+        self.assertIsNone(pi1a["new_usd_item_price"])
+        self.assertIsNone(pi1a["landed_total_00850"])
+        self.assertIsNone(pi1a["landed_total_00840"])
+
+    def test_partial_allocation_has_no_duplicate_entry_within_scenario(self):
+        keys = [(a["row_id"], a["condition_group"], a["currency"]) for a in self.output["allocation"]]
+        self.assertEqual(len(keys), len(set(keys)))
+        pi5 = [a for a in self.output["allocation"] if a["family"] == "Raspberry Pi" and a["model"] == "Pi 5"]
+        self.assertEqual([a["offer_id"] for a in pi5], ["O0154"])
+
+    def test_seller_basket_and_allocation_totals_fixed_controls(self):
+        totals = {(a["condition_group"], a["currency"]): (a["rows_covered"], a["merchandise_subtotal"]) for a in self.output["allocation_totals"]}
+        self.assertEqual(totals, {("new", "USD"): (33, "2380.76"), ("new", "EUR"): (1, "35.59"), ("used_refurbished", "USD"): (2, "85.00")})
+        friendly = next(b for b in self.output["seller_baskets"] if b["seller_id"] == "friendlyelec")
+        self.assertEqual((friendly["catalogue_rows_covered"], friendly["merchandise_subtotal"]), (9, "974.99"))
+        self.assertEqual(len(self.output["offers"]), 302)
+
+    def test_duplicate_marketplace_alias_not_a_second_seller(self):
+        sellers = [s for s in self.ledger["sellers"] if "rolorolo" in s.lower()]
+        self.assertEqual(sellers, ["ebay-rolorolo"])
+        self.assertNotEqual(next(o["seller_id"] for o in self.ledger["offers"] if o["id"] == "O0150"), "robotshop")
+
+    def test_validation_rejects_false_independent_search_and_false_landed_quote(self):
+        bad = copy.deepcopy(self.ledger)
+        bad["checks"][0]["independent_condition_search"] = not bad["checks"][0]["independent_condition_search"]
+        with self.assertRaisesRegex(ValueError, "independent condition search"):
+            validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, bad, self.design)
+        bad = copy.deepcopy(self.ledger)
+        bad["shipping_attempts"][0]["rates"][0]["accepted_for_landed_total"] = True
+        with self.assertRaisesRegex(ValueError, "landed quote"):
+            validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, bad, self.design)
+
+    def test_validation_rejects_orphan_model_and_reference_date_drift(self):
+        bad = copy.deepcopy(self.ledger)
+        bad["offers"][0]["model"] = "NOT AN ORIGINAL CATALOGUE ENTRY"
+        with self.assertRaisesRegex(ValueError, "orphan offer"):
+            validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, bad, self.design)
+        bad = copy.deepcopy(self.ledger)
+        bad["review_date"] = "2026-12-05"
+        with self.assertRaisesRegex(ValueError, "reference dates"):
+            validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, bad, self.design)
+
+    def test_local_watcher_writes_honest_coverage_not_an_autonomous_research_claim(self):
+        with tempfile.TemporaryDirectory() as temp:
+            out = Path(temp) / "progress.json"
+            proc = subprocess.run([sys.executable, str(ROOT / "tools/pi-research/watch.py"), "--once", "--out", str(out)],
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            result = json.loads(out.read_text())
+            self.assertEqual(result["counts"]["rows_with_independent_new_query"], 4)
+            self.assertEqual(result["counts"]["rows_with_independent_used_refurbished_query"], 3)
+            self.assertEqual(len(result["row_coverage"]), 356)
+            self.assertEqual(result["watcher_kind"], "local-ledger-projection-only-not-autonomous-web-research")
+
+    def test_pdf_carrier_and_mechanical_sources_are_not_promoted_to_eagle(self):
+        d = self.output["designs"]
+        self.assertEqual(sum(r["eagle_file_delivered"] for r in d), 2)
+        self.assertEqual({r["family"] for r in d if r["eagle_file_delivered"]}, {"Blueberry-PI"})
+        self.assertFalse(any(r["manufacturing_ready"] for r in d))
+        self.assertEqual(sum(r["design_status"] == "source-discovery-pending" for r in d), 317)
+
+
+class OutputFreshnessTests(unittest.TestCase):
+    def make_output(self, root, compression, payload=b"authored synthetic payload"):
+        root.mkdir()
+        with zipfile.ZipFile(root / "sample.zip", "w", compression=compression) as archive:
+            archive.writestr("fixture.txt", payload)
+        raw = (root / "sample.zip").read_bytes()
+        manifest = {"schema": 1, "inputs": [], "scope": "synthetic control only", "files": [
+            {"path": "sample.zip", "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}]}
+        (root / "delivery-manifest.json").write_text(json.dumps(manifest))
+
+    def test_archive_compression_changes_not_content_can_be_portable(self):
+        with tempfile.TemporaryDirectory() as temp:
+            a, b = Path(temp) / "retained", Path(temp) / "rebuilt"
+            self.make_output(a, zipfile.ZIP_STORED)
+            self.make_output(b, zipfile.ZIP_DEFLATED)
+            self.assertNotEqual((a / "sample.zip").read_bytes(), (b / "sample.zip").read_bytes())
+            self.assertEqual(archive_payloads(a / "sample.zip"), archive_payloads(b / "sample.zip"))
+            self.assertEqual(check_outputs(a, b), [])
+
+    def test_tampered_bytes_and_changed_member_content_both_fail(self):
+        with tempfile.TemporaryDirectory() as temp:
+            a, b, c = (Path(temp) / p for p in ("retained", "rebuilt", "changed"))
+            self.make_output(a, zipfile.ZIP_STORED)
+            self.make_output(b, zipfile.ZIP_DEFLATED)
+            self.make_output(c, zipfile.ZIP_DEFLATED, b"changed content with a matching new manifest")
+            self.assertIn("sample.zip:content", check_outputs(a, c))
+            with (a / "sample.zip").open("ab") as out:
+                out.write(b"changed retained bytes")
+            self.assertIn("sample.zip:retained-byte-hash", check_outputs(a, b))
+
+
+class RetainedDeliveryTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lock = json.loads((ROOT / "docs/catalogues/pi-eagle-source-lock.json").read_text())
+        cls.manifest = json.loads((OUTPUT / "delivery-manifest.json").read_text())
+
+    def test_every_output_and_input_hash_matches_retained_bytes(self):
+        self.assertEqual(len(self.manifest["files"]), 33)
+        for f in self.manifest["files"]:
+            data = (OUTPUT / f["path"]).read_bytes()
+            self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (f["bytes"], f["sha256"]))
+        for f in self.manifest["inputs"]:
+            self.assertEqual(hashlib.sha256((ROOT / f["path"]).read_bytes()).hexdigest(), f["sha256"], f["path"])
+
+    def test_native_package_originals_match_both_hash_algorithms(self):
+        with zipfile.ZipFile(OUTPUT / "blueberry-native-eagle-and-boms.zip") as archive:
+            originals = [n for n in archive.namelist() if n.startswith("upstream/")]
+            self.assertEqual(len(originals), 11)
+            self.assertEqual(len(archive.namelist()), len(set(archive.namelist())))
+            for entry in self.lock["files"]:
+                verify_data(entry, archive.read("upstream/" + entry["path"]))
+            self.assertIn(b"BSD", archive.read("README.md"))
+            self.assertIn(b"UNTESTED", archive.read("README.md"))
+            sums = archive.read("SHA256SUMS.txt").decode().splitlines()
+            self.assertEqual(len(sums), len(archive.namelist()) - 1)
+            for row in sums:
+                digest, name = row.split("  ", 1)
+                self.assertEqual(hashlib.sha256(archive.read(name)).hexdigest(), digest)
+
+    def test_original_native_pairs_rerun_against_fixed_integration_counts(self):
+        with tempfile.TemporaryDirectory() as temp, zipfile.ZipFile(OUTPUT / "blueberry-native-eagle-and-boms.zip") as archive:
+            temp = Path(temp)
+            for entry in self.lock["files"]:
+                path = checked_path(temp, entry["path"])
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(archive.read("upstream/" + entry["path"]))
+            for layer, expected in (("2", (356, 173, 4, 137, 61, 168)), ("4", (412, 202, 6, 172, 85, 202))):
+                d = temp / f"Hardware/{layer}-Layer-Version"
+                bom = d / ("BOM.xlsx" if layer == "2" else "Blueberry Pi BOM.csv")
+                a = eagle.audit_pair(d / "Blueberry Pi.sch", d / "Blueberry Pi.brd", bom)[0]
+                self.assertEqual((a["schematic_parts"], a["board_elements"], a["schematic_sheets"], a["board_signals"],
+                                  a["bom_reconciliation"]["upstream_lines"], a["bom_reconciliation"]["upstream_quantity_sum"]), expected)
+                self.assertEqual(eagle.structural_findings(a), {})
+                self.assertEqual(a, json.loads((OUTPUT / f"blueberry-audits/{layer}-layer/source-audit.json").read_text()))
+            regenerated = package_sources(ROOT, temp, temp / "package")
+            self.assertEqual(regenerated["path"].read_bytes(), (OUTPUT / "blueberry-native-eagle-and-boms.zip").read_bytes())
+
+    def test_source_path_traversal_and_tampering_are_refused(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for name in ("../outside", "/absolute", "a\\..\\outside"):
+                with self.assertRaises(ValueError):
+                    checked_path(temp, name)
+        entry = self.lock["files"][0]
+        with self.assertRaises(ValueError):
+            verify_data(entry, b"tampered source")
+
+    def test_xlsx_is_readable_without_formulas_macros_or_external_data(self):
+        # Inspect actual OOXML independently of the workbook generator.
+        with zipfile.ZipFile(OUTPUT / "pi-hardware-comparison.xlsx") as archive:
+            names = archive.namelist()
+            self.assertFalse(any("vbaProject" in n or n.startswith("xl/externalLinks/") or "connections" in n for n in names))
+            book = ET.fromstring(archive.read("xl/workbook.xml"))
+            self.assertEqual(len(book.findall("{*}sheets/{*}sheet")), 22)
+            for name in names:
+                if name.startswith("xl/worksheets/") and name.endswith(".xml"):
+                    sheet = ET.fromstring(archive.read(name))
+                    self.assertEqual(sheet.findall(".//{*}f"), [])
+            sheet = ET.fromstring(archive.read("xl/worksheets/sheet4.xml"))
+            self.assertEqual(len(sheet.findall("{*}sheetData/{*}row")), 1425)
+            text = archive.read("xl/worksheets/sheet4.xml").decode()
+            self.assertIn("00850", text)
+            self.assertIn("00840", text)
+
+    def test_csvs_keep_original_row_count_and_leading_zero_zips(self):
+        with (OUTPUT / "pi-hardware-comparison.csv").open(encoding="utf-8-sig") as source:
+            rows = list(csv.DictReader(source))
+        self.assertEqual(len(rows), 356)
+        self.assertEqual([r["row_id"] for r in rows], [f"PI{i:04d}" for i in range(1, 357)])
+        with (OUTPUT / "destination-condition-coverage.csv").open(encoding="utf-8-sig") as source:
+            coverage = list(csv.DictReader(source))
+        self.assertEqual({r["zip"] for r in coverage}, {"00850", "00840"})
+        self.assertTrue(all(r["landed_total"] == "" and r["shipping"] == "" for r in coverage))
+
+    def test_report_makes_completion_and_engineering_gaps_visible(self):
+        text = (OUTPUT / "pi-hardware-research-report.md").read_text()
+        self.assertIn("incomplete research, complete row accounting", text)
+        self.assertIn("354 not delivered", text)
+        self.assertIn("None obtained", text)
+        self.assertIn("UNTESTED", text)
+        self.assertIn("not 356 finished investigations", text.replace("\n", " "))
+        v = json.loads((OUTPUT / "validation.json").read_text())
+        self.assertFalse(v["complete_price_investigation"])
+        self.assertFalse(v["complete_designs_for_all_entries"])
+        self.assertFalse(v["manufacturing_approved"])
+
+
+if __name__ == "__main__":
+    unittest.main()

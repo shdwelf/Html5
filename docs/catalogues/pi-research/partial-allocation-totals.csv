@@ -1,0 +1,4 @@
+﻿condition_group,currency,rows_covered,rows_missing_of_356,seller_count,merchandise_subtotal,shipping_00850,shipping_00840,landed_total_00850,landed_total_00840
+new,EUR,1,355,1,35.59,,,,
+new,USD,33,323,8,2380.76,,,,
+used_refurbished,USD,2,354,2,85.00,,,,

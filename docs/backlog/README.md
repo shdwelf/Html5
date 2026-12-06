@@ -6,7 +6,46 @@ owner/environment/security gates remain. Do not reopen/re-close old tasks to
 inflate progress. `queue.json` is the executable continuation, not a list of
 177 supposedly unique missing apps.
 
-## What this continuation actually did
+## Current execution contract: finish work, not just the handoff
+
+The ready-to-run prompt is
+[`.github/prompts/complete-backlog.prompt.md`](../../.github/prompts/complete-backlog.prompt.md).
+`queue.json` now names **two separate active workstreams** and a tested
+`executionContract`. Neither replaces or inflates the other:
+
+| Workstream | Next task | Required next result |
+| --- | --- | --- |
+| App restoration | `dependency-bound-utilities-portals` | A complete authorized utility with pinned dependencies, useful real runtime operations and independent/unit/Chromium evidence, or a precise retained blocker followed by the next unblocked source |
+| Hardware research/engineering | `pi-hardware-price-shipping-eagle` | New per-row condition/seller/price/shipping/source/BOM/component evidence and legitimate CAD work where sources/rights/toolchain permit; regenerate the full 356-row handoff without claiming gaps are done |
+
+The settled hardware scope is **356 entries / 29 groups**, one unit per named
+entry, new versus used/refurbished/open-box, actual-seller consolidation and
+BOTH **Kingshill VI 00850 / Frederiksted VI 00840**. Do not re-ask it. Read
+[the scoped Copilot instructions](../../.github/instructions/pi-hardware-research.instructions.md),
+[maintained tool guide](../../tools/pi-research/README.md),
+[partial research report](../catalogues/pi-research/pi-hardware-research-report.md)
+and [live validation](../catalogues/pi-research/validation.json) for current counts. Row coverage, grouped searches,
+ZIP-only displays and limited XML audits are not completed investigations,
+validated landed costs, orderable BOMs or EAGLE ERC/DRC/manufacturing acceptance.
+Missing/proprietary source designs and owner-dependent quotes remain explicit.
+No orders, seller communications, recipient submissions or uploads are authorized.
+
+At startup read the actual branch/HEAD/dirty worktree and preserve concurrent
+edits. Follow the latest owner priority; otherwise start the queue's existing
+`nextExecutableTask`. Implement/test a bounded tranche, record exact new work,
+commands/pass/fail/skip counts and scope, leave precise blockers open and continue
+unblocked tasks. Another status-only round or unchanged workbook is not progress.
+The private inventory stays ignored; the original terminal register, old receipt
+timestamps, app identities and strict release/native gates remain unchanged.
+
+**Dispatch state:** these are local working-tree instructions and a prompt, not
+an acknowledged/running Copilot session. The connector lookup for this handoff
+was unsupported. No message, issue/task, mode change or remote agent was started.
+A remote checkout cannot read uncommitted files: use a local repository-capable
+Agent on this branch or copy the prompt explicitly. Do not manufacture a cloud
+branch/task, publish private data or disable Assisted approvals to simulate access.
+
+## Earlier implementation evidence — recheck before relying on it
 
 - Re-audited the preserved source slice: **196 artifacts, 177 pending reviews**
   (54 general + 45 dependency + 27 security + 22 private + 29 placeholders).
@@ -86,13 +125,185 @@ ENS and other-wallet reviews remain open. Existing user backups may remain
 sensitive and are not destructively cleaned up. **Next: bounded dependency
 utilities**, then wallet variants, under their existing gates.
 
+### First dependency utility delivered locally — Dice/8-Ball
+
+The complete `apps/hacker-dice-mystic-8-ball` source (47,383 bytes, SHA256
+`8fb4346da59402cf73edc89832d5398b2e21141501e16e05b62f3c8a053fcbc7`)
+is now **implemented-locally-release-blocked**. Both it and the separate canvas
+variant stay unchanged. The guarded ignored-output builder preserves all seven
+dice, both rendering paths, 18/9 supplied oracle pools, custom answers, statistics,
+history and real exports. It fixes unsafe answer HTML/CSV, startup order and stale
+completion/reset/clear/mode/background/resource races. The exact MIT Three r128
+npm alias and full notice are local; shared modern Three is unchanged. No claim
+of original CDN byte equality, physics/fairness/prediction or cryptographic use.
+
+**16 Node cases / 11 actual Chromium workflows passed, zero failures/skips**:
+independent face/EV/CSV controls, actual WebGL pixels/context loss and CSS,
+inert hostile strings, synthetic late-callback/lifecycle fixtures, real CSV and
+session-free self HTML downloads/reboot, no startup network/storage and 320px UI.
+[Commands, limits and source/dependency pins](../../tools/utility-restoration/README.md#dice8-ball-first-bounded-dependency-utility).
+These are local working-tree checks, not independent security/rights, public or
+native/device acceptance. The 196/177 source-review accounting is unchanged.
+
+### Second dependency utility delivered locally — Quine Viewer
+
+The pinned `apps/quine_viewer (1).html` (58,077 bytes, SHA256
+`8f28725c34a5aae0caf91f4e6b7d3eab8c0ac17bcbf81f624f93adeb7b804785`)
+is now **implemented-locally-release-blocked**, with every original tool route
+and DOM/CSS retained through bounded authored adapters. The unsafe original
+runtime was read statically, **never executed**. Exact local dependencies/full
+notices, ZIP/CRC/path checks, real reachable-module TSX/React compiler, HTML/CSS/
+asset inlining, separate-consent opaque previews, saved project exports, noopener
+tab and clean compiler self-download are implemented—not a source-listing shell.
+**25 Node / 16 actual Chromium workflows pass** on original synthetic projects,
+including completed exact-byte downloads and offline reopen, 8-second worker
+termination, yielding 15-second preview expiry, stale/cancel/option/lifecycle
+controls and 320px UI. Normal fixtures have no unexpected network/error/CSP/storage
+activity; the deliberate restriction/error controls assert their expected child
+failures. [Full limits, commands and honest security/compiler scope](../../tools/utility-restoration/README.md#quine-viewer-second-bounded-dependency-utility).
+
+The preview is trusted-project-only, **not hostile-code CPU/memory/WebRTC/self-
+navigation/browser-bug containment**. Original source rights, independent
+security/privacy/compiler review, public packaging and native/device/host gates
+stay open. Nothing is added to the public catalog or pending-source accounting.
+
+The **dependency task remains in progress**. Its new pinned `nextCandidate` is
+`apps/acme_suite_quine.html` (498,003 bytes, SHA256
+`ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
+That advertised 23-tool ACME Labs suite is **static-triaged only, unimplemented
+and unexecuted**. Review the complete inline module, real tool/dependency/rights
+scope, original Cloudflare beacon/fonts, storage, input/work/output limits and
+exports before execution. Do not treat advertised launchers/server/network demos
+as tested services, lose hardware research or reopen delivered utilities.
+
+A pasted message about a **read-only Copilot chat** does not describe the tools
+of every agent. This repository-capable Arena session performed the local Dice
+and Quine implementations/tests; no external Copilot session was contacted or
+granted tools.
+Check actual current-session capabilities once, then execute where writes and a
+terminal exist instead of passing the same prompt around again.
+
+## Hardware follow-up — concrete but still incomplete
+
+Catalogue row **PI0001 / Pi 1 Model A** now has seven new source records and
+**C0267–C0273**: scoped separate new/used/refurbished/open-box queries, honest
+unavailable/empty/noisy metasearch outcomes and two exact retired/reference-page
+reviews. Copied “IN STOCK” prose did not override the explicit retired status or
+create a buyable offer. Current source/check coverage is **353 / 273**, up from
+346 / 266; offers/sellers remain 302 / 82. Independent-query row coverage is now
+**4 new / 3 secondary-condition-group rows**, not 356 independent investigations.
+No eligible item offer, validated quote, landed total, native design or BOM was
+added. [Evidence IDs, limits and next rows](../../tools/pi-research/README.md#bounded-pi-1-model-a-follow-up).
+Both USVI gaps, all 356 entries and the 2026-11-17 reference label remain;
+no historical observations were mass-redated or date conflicts globally closed.
+
+## Current post-Quine validation — local working tree
+
+The completed local regressions apply to base HEAD
+`8128bd2b8f5d72a87045b31465434cee894fa21b` **plus the current uncommitted
+implementation**, on existing branch `arena/74f27a74-html5`. They do not certify
+the base commit alone, a remote checkout, every repository test or a native device.
+The dependency task's `currentLocalRegression` in `queue.json` records each exact
+command, suite count, scope and ignored receipt path.
+
+| Completed check | Passed | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Combined selected Node suites (11 files) | 186 | 0 | 0 |
+| Actual Chromium: GCWizard + cipher + Dice + Quine | 46 (9+10+11+16) | 0 | 0 |
+| Python hardware invariants/static CAD/output controls | 49 | 0 | 0 |
+
+The **25 Quine unit cases and 3 shared download-observer cases are included in
+186**, not additional cases. The 16 Quine browser workflows are included in 46.
+The earlier 160/30/48 baseline below is not added to these current totals.
+
+```sh
+node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs
+node tests/gcw-restoration-browser.mjs
+node tests/cipher-restoration-browser.mjs
+node tests/dice-ball-restoration-browser.mjs
+node tests/quine-restoration-browser.mjs
+python3 -W error::ResourceWarning tests/test_pi_research.py -v
+PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control
+```
+
+All **33 hardware output contents**, retained byte hashes and manifest inputs
+match the offline rebuild, including the deliberately absent source-directory
+control. This is data integrity, not new stock, destination quotes, real EAGLE
+opening or ERC/DRC. The seven new hardware source/check outcomes are separately
+identified above; they added no eligible offer or design.
+
+All **four** utility builds and **12** freshness checks (default, Honolulu and
+Berlin for each) exit **0**. Six independent companion/catalog/launcher checks
+also exit **0**, retaining **106 public / 110 network / 2 private** apps. Exact
+commands/results are in
+`.cache/ordered-utilities/quine-viewer/{build-checks-receipt,package-checks-receipt}.json`;
+test logs are in the same review directory. Quine's fresh local `index.html` is
+**5,066,237 bytes**, SHA256
+`1fc150f58d0bba0c10ef4ed1c1538d5827f168a6fff00fb510d61899370ea271`.
+Rebuild rather than relying on an ignored cache in a later checkout.
+
+Static parsing also passes for **two workflows / nine Bash run blocks**, both
+instruction/prompt front-matter records, 23 edited/new JavaScript modules, six
+Python modules and 15 JSON records; six immutable source/register byte identities,
+output/provenance identities and diff hygiene pass. The latest 320px Chromium
+screenshot was visually inspected. These checks add no runtime/device cases.
+The static receipt is `.cache/ordered-utilities/quine-viewer/static-checks-receipt.json`.
+
+The workflow definition now includes Quine unit/browser/build paths and bounded
+public-fixture log upload; **no new workflow was dispatched**. Historical remote
+checks for the committed base do not exercise these dirty changes. No new APK,
+physical-device/actual-host, rights/security approval, public catalog entry,
+recipient upload or external Copilot dispatch is claimed. The dependency task
+and separate hardware task both remain open, with the next tranches pinned above.
+
+## Earlier pre-Quine validation — historical local baseline
+
+On existing branch `arena/74f27a74-html5`, base HEAD
+`8128bd2b8f5d72a87045b31465434cee894fa21b` plus uncommitted changes:
+
+- **160 Node cases, zero failures/skips**, including the **16 Dice cases and 3
+  independent saved-download observer controls** (not extra totals), earlier
+  GCWizard/cipher controls, current handoff/policy/CTF/wiki/XDC and typed Recovery
+  contracts. Exact invocation is `firstCandidate.localEvidence.combinedNodeCommand`
+  in the queue; log `.cache/ordered-utilities/dice-ball/regression-node-final.tap`.
+- **30 actual Chromium workflows: 9 GCWizard + 10 cipher + 11 Dice**, all zero
+  failures/skips, via `node tests/{gcw,cipher,dice-ball}-restoration-browser.mjs`
+  (run each exact filename separately, not a shell expansion passed as one test).
+  Final logs: `.cache/ordered-utilities/dice-ball/{gcw,cipher,dice-ball}-browser-final.tap`.
+- **48 Python hardware integrity cases, zero failures/skips**, via
+  `python3 -W error::ResourceWarning tests/test_pi_research.py -v`. These are
+  unchanged-source regression checks, not fresh stock/shipping/CAD research.
+- All three local utility builders and Honolulu/Berlin freshness checks pass.
+  Backlog companion preparation/check, browser-catalog check and launcher
+  `--check --profile public|network|private` each exit **0**. The explicit
+  six-command receipt is `.cache/ordered-utilities/dice-ball/package-checks-receipt.json`;
+  public/network/private identities remain **106/110/2**. This is not an APK build.
+- Two workflow YAML documents / nine embedded run blocks, prompt/scoped front
+  matter, edited JSON/JS, diff hygiene and immutable source/register hashes pass.
+
+The initial cipher browser regression failed a premature saved-file size read.
+Its completed saved file was later full size; a real CDP completed-event/exact-
+byte observer now replaces filename-only polling in all three suites. Existing
+size/content/reopen assertions and the five-second bound are retained. The failed
+receipt is `.cache/ordered-utilities/dice-ball/cipher-download-race-failed.tap`,
+not accepted as a pass. The initial grouped package-check shell also returned
+nonzero without a failing-command diagnostic; only the explicit per-command
+zero-exit receipt is accepted. No launcher/runtime gate was weakened to obtain it.
+
+No remote CI/Copilot dispatch, native/device/actual messenger-host, independent
+security/rights, new app publication or recipient upload was claimed by that
+pre-Quine baseline. Quine was not implemented then; its later local results are
+separate above. Other dependency utilities, wallets, hardware investigation and
+all release gates remain unfinished. Historical receipts do not certify later code.
+
 ## Activate in your own Copilot session
 
-The supplied Copilot conversation redirects to **Sign in to GitHub** from this
-environment. No authenticated browser/session-control tool is available here.
-No message was sent, no new Copilot task was created, and the private session's
-current mode is unknown. A repository file cannot change its mode or enqueue
-work. Do not commit the private conversation URL or session identifier.
+An earlier private-conversation access probe required **Sign in to GitHub**;
+that historical observation is not a fresh session check. This handoff updates
+repository files only: no message was sent, no Copilot task was created and no
+Autopilot mode was observed or changed. A repository file cannot change its mode
+or enqueue work, and a remote session cannot see uncommitted working-tree edits.
+Do not commit the private conversation URL or session identifier.
 
 In your signed-in Copilot UI:
 
@@ -109,15 +320,18 @@ In your signed-in Copilot UI:
 
    > Execute `.github/prompts/complete-backlog.prompt.md` for shdwelf/Html5 on
    > existing branch arena/74f27a74-html5. Read docs/backlog/queue.json. Implement
-   > and test the next unblocked task in docs/backlog/queue.json. Verify the
-   > delivered GCWizard, complete cipher suite and typed Recovery tranche;
-   > do not stop at a plan or reopen terminal tasks.
-   > Preserve source/privacy/rights/native gates and explicitly report owner
+   > and test the next unblocked task in docs/backlog/queue.json; also retain
+   > its separate pi-hardware-price-shipping-eagle workstream and read the
+   > scoped hardware instructions. Verify relevant existing GCWizard/cipher/
+   > Recovery controls, then implement actual bounded utility and research work;
+   > do not stop at a plan, confuse row accounting with research completion,
+   > or reopen terminal tasks. Preserve source/privacy/rights/native gates and explicitly report owner
    > blockers. If this environment cannot keep the existing branch in place,
    > report that limitation instead of creating another branch.
 
-5. Confirm that Copilot acknowledges the repository, branch and executable
-   task, then inspect its actual session/commit/CI progress. A pasted prompt,
+5. Confirm that Copilot acknowledges the repository, branch, actual HEAD/dirty
+   state, selected task IDs and required tests/open gates, then inspect its actual
+   session/commit/CI progress. A pasted prompt,
    issue assignment or empty task-list response alone is not completion.
 
 Official behavior reference (documentation, not session access):
@@ -128,6 +342,30 @@ the owner's back or outside the fixed-branch contract.
 
 ## Validation and next step
 
+### Earlier instruction-only handoff — historical local checks
+
+At base HEAD `8128bd2b8f5d72a87045b31465434cee894fa21b` plus the uncommitted
+handoff/research changes, these commands passed:
+
+```sh
+node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/ctf-database.test.mjs
+python3 -W error::ResourceWarning tests/test_pi_research.py -v
+PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/copilot-handoff-continue/absent-native-source-control
+```
+
+- **58 Node cases and 48 Python cases**, zero failures/skips. This is not a
+  whole-repository, browser, independent-security or native/device run.
+- The retained-ZIP offline check matched all **33 generated output contents**,
+  retained exact byte hashes and manifest inputs; no web stock/quote was refreshed.
+- Static checks parsed **two workflows / nine run blocks**, both instruction/
+  prompt front matter records and the edited JSON. JavaScript syntax, diff
+  hygiene and immutable catalogue/original-register SHA256 checks passed.
+- Ignored logs: `.cache/copilot-handoff-continue/{node-validation.tap,pi-unit.log,pi-offline-check.log}`.
+  No workflow or Copilot session was dispatched, no new app was implemented,
+  and no new hardware offer/design or publication/recipient approval is implied.
+
+### Earlier app-handoff receipts — historical, not this update
+
 ```sh
 node --test tests/backlog-handoff.test.mjs tests/ctf-database.test.mjs
 node tests/ctf-database-browser.mjs
@@ -136,7 +374,8 @@ node tools/ctf-database/build-local.mjs --check
 node --test tests/wikiinajar.test.mjs
 ```
 
-Final scoped local validation (not the entire repository):
+Historical scoped local validation from the earlier app handoff (not the
+entire repository and not fresh acceptance of later instructions or code):
 
 | Exact command | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
@@ -168,7 +407,7 @@ snippets, filtering/sorting, real saved JSON/HTML, standalone file reboot and
 security audit. New operational queue/evidence files are explicitly excluded
 from public Wiki/SITE-K corpora; no unrelated large delivery is regenerated.
 
-**Next executable task: bounded dependency utilities.** Remaining queue items must produce concrete
+**Next executable task: ACME Labs suite review within bounded dependency utilities.** Remaining queue items must produce concrete
 implementations and evidence, not another status-only backlog round. The
 original 31-task register, restricted/private sources and historical timestamps
 remain unchanged. GitHub-reported clocks in `baseline.json` are literal remote

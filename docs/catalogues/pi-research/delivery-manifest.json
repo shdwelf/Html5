@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "reference_date": "2026-11-17",
+  "scope": "Public hardware research outputs only; hashes are integrity identities, not independent timestamps, sourcing or engineering approval.",
+  "inputs": [
+    {
+      "path": "docs/catalogues/pi-hardware-catalogue.csv",
+      "sha256": "d667347963b3f59ade905d52a69e7f1f7e1d8d31292b7c7974bfa357bd63d6c5"
+    },
+    {
+      "path": "docs/catalogues/pi-price-evidence.json",
+      "sha256": "fc0582f1e62b5406ba907ffbe27050d085ca4df43f1c11d3644d83c791e63715"
+    },
+    {
+      "path": "docs/catalogues/pi-design-evidence.json",
+      "sha256": "148bceb04421602954008e4bd944319e2c22e45f43f4f336ec717771424c364a"
+    },
+    {
+      "path": "docs/catalogues/pi-eagle-source-lock.json",
+      "sha256": "65df2ce1681c1a683232501c34f3f051e8fd13fc62702e50ad94d449e481cd22"
+    },
+    {
+      "path": "tools/pi-research/core.py",
+      "sha256": "ef394198acc54191a4fdf76a2b6cdb0db164840121efa708c914a43597ced2ff"
+    },
+    {
+      "path": "tools/pi-research/build.py",
+      "sha256": "e5f2655f14086059d91c474b2a6e602e056867f88cc046bc9f562f84eda14542"
+    },
+    {
+      "path": "tools/pi-research/audit_eagle.py",
+      "sha256": "87bf328171045760b64dfdca0a788cc4c25e8a898991f707ce3f681c467c38f5"
+    },
+    {
+      "path": "tools/pi-research/package_sources.py",
+      "sha256": "40f822860aa5de9cab3b4c78b2763866d0da86f478d26c4176847a68a1834acc"
+    },
+    {
+      "path": "tools/pi-research/requirements.txt",
+      "sha256": "2c7757c45d6f1b1cbe331dc41923bace231e8bdfb01673f59f42f7d81a36fce4"
+    }
+  ],
+  "files": [
+    {
+      "path": "blueberry-audits/2-layer/cad-elements-bom.csv",
+      "bytes": 17868,
+      "sha256": "bbb2d9e1c65021c345311b3e395fed2eb6a191364f7b33da27792967eae6cb93"
+    },
+    {
+      "path": "blueberry-audits/2-layer/embedded-library-notices.json",
+      "bytes": 53832,
+      "sha256": "0c72dc0483ead7e60d561bbe053faaaf0e0fea02936942d3ba0a4ecbb9fee26f"
+    },
+    {
+      "path": "blueberry-audits/2-layer/source-audit.json",
+      "bytes": 1925,
+      "sha256": "7d42f7f3f0208c56d2e3999f6de2e5ca217eb595a13b4e817255ba5b01543849"
+    },
+    {
+      "path": "blueberry-audits/2-layer/upstream-bom-transcribed.csv",
+      "bytes": 2154,
+      "sha256": "414acf6ad9de065e38a7e021fcc05879254d8e88e3de8374732b56df16858aaf"
+    },
+    {
+      "path": "blueberry-audits/4-layer/cad-elements-bom.csv",
+      "bytes": 20770,
+      "sha256": "a138c5ff23823516bbfa72ea2aa55f7d5b2eae5cdea41c37c05956d5804a304d"
+    },
+    {
+      "path": "blueberry-audits/4-layer/embedded-library-notices.json",
+      "bytes": 52038,
+      "sha256": "08957c90d20cbad821d6b03466515ddde3fc7d57cdd60905555ca77cd7a8a528"
+    },
+    {
+      "path": "blueberry-audits/4-layer/source-audit.json",
+      "bytes": 1858,
+      "sha256": "b6684317c68063413517df7ede35e3b80fcbb38f603135cfbfad6f91188cded0"
+    },
+    {
+      "path": "blueberry-audits/4-layer/upstream-bom-transcribed.csv",
+      "bytes": 6675,
+      "sha256": "7e14d2c55b959da002874778adbe7d26f204eebc2d3b3f9d257d654efe81718a"
+    },
+    {
+      "path": "blueberry-cad-elements.csv",
+      "bytes": 41512,
+      "sha256": "5216c101722dabfe3c76e0f292510a5927c5a9a665b68a797515874f63fa08a1"
+    },
+    {
+      "path": "blueberry-native-eagle-and-boms.zip",
+      "bytes": 573302,
+      "sha256": "a97afef211151f533c5356a01423f1ae8f788fb4b663e389d3de69db6e4125eb"
+    },
+    {
+      "path": "blueberry-static-audits.csv",
+      "bytes": 2843,
+      "sha256": "2137f26e86521a0ef1bb4af1bfba92658832508e2a7f82eb1ddd8e6035ab5aa6"
+    },
+    {
+      "path": "blueberry-upstream-boms.csv",
+      "bytes": 10705,
+      "sha256": "168acf8eb00ff88a6718985320e6a87eeee496c2897ec2b43011f94d9987444c"
+    },
+    {
+      "path": "component-source-leads.csv",
+      "bytes": 2007,
+      "sha256": "d62462fa35017a1b20b630aa9530838ed005917a480346662f98d5ec00f78050"
+    },
+    {
+      "path": "design-external-sources.csv",
+      "bytes": 1748,
+      "sha256": "2c1fba9122bdd239f49cf0277ee9d45d2cfacb053125f0fcfa5bc37b9882b984"
+    },
+    {
+      "path": "design-source-files.csv",
+      "bytes": 29527,
+      "sha256": "aaaa2f6180b2c508a3a81f82865f13354c77736d45d0b2aa99843c4b0b4d7313"
+    },
+    {
+      "path": "design-source-matrix.csv",
+      "bytes": 100765,
+      "sha256": "26964f53dde2182272e6cf704efe97ed4d6b425ca7640e797a457f9c980f66db"
+    },
+    {
+      "path": "destination-condition-coverage.csv",
+      "bytes": 255430,
+      "sha256": "7f22fcbfadc501a390ef96d8733925837cad08e182cac87bc020ee5022d56fa8"
+    },
+    {
+      "path": "evidence-sources.csv",
+      "bytes": 110610,
+      "sha256": "11379ee39745cd87ede9ea7bfea8a48e580772fd041aa274ef9495d1f1e30588"
+    },
+    {
+      "path": "like-for-like.csv",
+      "bytes": 1129,
+      "sha256": "424abbc3e3eaf78a74102c1f761abdee1638fc97847e83e81759d5f06141128f"
+    },
+    {
+      "path": "method-attempts.csv",
+      "bytes": 5753,
+      "sha256": "8c92d2372522bab7c57cb11358d15456e3c73507d94a76f5a63d69a293d4bb85"
+    },
+    {
+      "path": "offers.csv",
+      "bytes": 301867,
+      "sha256": "ed4a2c99223eed9fb5104568674876655346756dc55941e227638ae19edd7852"
+    },
+    {
+      "path": "partial-allocation-totals.csv",
+      "bytes": 257,
+      "sha256": "1e8eaf3c5bc476cdbd8682ee0524a4dc77e7c9ffef44dfef73144938175f11d2"
+    },
+    {
+      "path": "partial-allocation.csv",
+      "bytes": 11846,
+      "sha256": "295d7d757f9a9c7a7d49e7f5e8c12ed48c781b3ab06b960680e2bc897b801d7f"
+    },
+    {
+      "path": "pi-hardware-comparison.csv",
+      "bytes": 185741,
+      "sha256": "f05644835613bde2cb4f2e0418e24f6fbb2fd158e823efd65c3940f44a1fb7ae"
+    },
+    {
+      "path": "pi-hardware-comparison.xlsx",
+      "bytes": 547253,
+      "sha256": "ff0e42900d81998c625e8ba60b319dc87c242268d846bebe664bd1733c353ce8"
+    },
+    {
+      "path": "pi-hardware-research-report.md",
+      "bytes": 20319,
+      "sha256": "00e02c013ac6d42c5402a238209a099e2e360b420918bb8650de37f8d8a54b97"
+    },
+    {
+      "path": "research-backlog.csv",
+      "bytes": 367445,
+      "sha256": "32950c0201ae0bc3c6de9fa8db5e80b9cd616edb8901aec0ac2070104b35ddb5"
+    },
+    {
+      "path": "research-checks.csv",
+      "bytes": 101311,
+      "sha256": "ed88002b8da3b0b12de1a5a4f9e1139003d0a45b3f76258e3562170aae98ddd5"
+    },
+    {
+      "path": "seller-basket-items.csv",
+      "bytes": 40658,
+      "sha256": "f103747e0d89949d32b503721b37ed5de6f69a4c7981b36de02e06913cab063b"
+    },
+    {
+      "path": "seller-coverage-baskets.csv",
+      "bytes": 3820,
+      "sha256": "3d8abd1b6fa58a6e088290485d2e6e9379f1587bc3c75d761138f81589bc67c0"
+    },
+    {
+      "path": "seller-policies.csv",
+      "bytes": 20592,
+      "sha256": "99842dc2d635f122284cc28af749a68073050732462835714b837905fc5a3365"
+    },
+    {
+      "path": "shipping-indicative.csv",
+      "bytes": 4954,
+      "sha256": "e42470e62dc9185d5e90a06347ea2b3ae6b963788377da37398b5f427d79bd00"
+    },
+    {
+      "path": "validation.json",
+      "bytes": 2067,
+      "sha256": "359ac99dc57a2fe564127731a75005a2498fcd24c580b8ac263655ac765e6455"
+    }
+  ]
+}

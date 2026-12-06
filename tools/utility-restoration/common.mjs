@@ -50,7 +50,7 @@ export function standalone({ title, script, css, banner }) {
 }
 /** Only fixed, ignored directories. Never write a catalog, APK, disk or upload. */
 export function writeLocal(slug, files, { check = false } = {}) {
-  if (!['gcwizard', 'cipher-suite'].includes(slug)) throw Error('Unknown reviewed utility');
+  if (!['gcwizard', 'cipher-suite', 'dice-ball', 'quine-viewer'].includes(slug)) throw Error('Unknown reviewed utility');
   let directory = ROOT;
   for (const part of ['.cache', 'utility-restoration', slug]) {
     directory = join(directory, part);

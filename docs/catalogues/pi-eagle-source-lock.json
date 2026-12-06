@@ -1,0 +1,90 @@
+{
+  "repository": "petit-miner/Blueberry-PI",
+  "commit": "8e5f529aa944d0ec7fb9a602106b28ec3f422d60",
+  "commit_date": "2019-11-19T19:07:55Z",
+  "tree_sha": "c579b2eb7e0b0ae51e4dd3e1605b7fd01dabdf36",
+  "tree_truncated": false,
+  "reference_date": "2026-11-17",
+  "license": "Root BSD-3-Clause plus embedded library-specific notices, including CC BY-SA 4.0; preserve each notice. No blanket relicense or manufacturing warranty.",
+  "download_scope": "Unmodified native CAD, BOMs, README and root LICENSE only; no firmware, ULP, external reference designs, or executable binaries",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1515,
+      "git_blob_sha1": "151a55cb99123880894c2de6e0abf0dcc84f22c3",
+      "sha256": "be65a7564431e729b63c57a272e499f30098314478b98baddaa96e2469ace96e",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/LICENSE"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1140,
+      "git_blob_sha1": "1ee0074aabc016052593c53139c4df13def99c33",
+      "sha256": "f35317503d231471d0bcbadde3873fe673c7f0010e1d13a2a4145362c80884d6",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/README.md"
+    },
+    {
+      "path": "Hardware/2-Layer-Version/README.md",
+      "bytes": 749,
+      "git_blob_sha1": "a8f8caadb2915664694c563535928eb8fe9d4086",
+      "sha256": "2c21b34b9b6ac8c268f7ba2f624a391dd2757dd849108d9097a60e38e227bab0",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/2-Layer-Version/README.md"
+    },
+    {
+      "path": "Hardware/4-Layer-Version/README.md",
+      "bytes": 840,
+      "git_blob_sha1": "c0932fb63da5e6d6631872cda29e3bf969f105ae",
+      "sha256": "fd011c505b3440c607e49e58342b868a5d5f948600523f4250578e01414fef61",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/4-Layer-Version/README.md"
+    },
+    {
+      "path": "Hardware/2-Layer-Version/Blueberry Pi.sch",
+      "bytes": 1748908,
+      "git_blob_sha1": "7cfa3234b3a7c2ad79c34f44196d96d6f8169b58",
+      "sha256": "f57415f106d73366c0677d439c222e86ba392b662bcd33c567d02efeaf45d8a3",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/2-Layer-Version/Blueberry%20Pi.sch"
+    },
+    {
+      "path": "Hardware/2-Layer-Version/Blueberry Pi.brd",
+      "bytes": 574775,
+      "git_blob_sha1": "8917c6448abb4495170532a3aff6988019b09d70",
+      "sha256": "0f1d902c077156d57d8dc9528240aafee1ce88322f1a0cd94ac6a25b468ce65b",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/2-Layer-Version/Blueberry%20Pi.brd"
+    },
+    {
+      "path": "Hardware/2-Layer-Version/BOM.xlsx",
+      "bytes": 19936,
+      "git_blob_sha1": "7dab11962ee3f5cd2cf106345f0d978eaa9fe2b5",
+      "sha256": "5af1eda2f2cffb28b551c1bf5c6a66159a97a01db8a6aa55bd562ac9e3f3e67f",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/2-Layer-Version/BOM.xlsx"
+    },
+    {
+      "path": "Hardware/4-Layer-Version/Blueberry Pi.sch",
+      "bytes": 1775729,
+      "git_blob_sha1": "3fa71ef49016d8921da1061b7b346351d3d85412",
+      "sha256": "03d5e3eb21dbc863cbbc30606fd25f1764b4c333d026cb364942133f34e2d0c1",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/4-Layer-Version/Blueberry%20Pi.sch"
+    },
+    {
+      "path": "Hardware/4-Layer-Version/Blueberry Pi.brd",
+      "bytes": 596407,
+      "git_blob_sha1": "e3162bc214378eafe14cfb53fad92377fc74935e",
+      "sha256": "4b35b62a4eedb61520f5cb0cfeeea530944c18a762c4cb54e88cdae1461df8b3",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/4-Layer-Version/Blueberry%20Pi.brd"
+    },
+    {
+      "path": "Hardware/4-Layer-Version/Blueberry Pi BOM.csv",
+      "bytes": 9155,
+      "git_blob_sha1": "fb75cbeb560f22a6c03891052047642b123bd705",
+      "sha256": "b33620dd5e0fb57b9038f7056fe2e82604b783131ff0d25aabbb48dbd70ae2ad",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/4-Layer-Version/Blueberry%20Pi%20BOM.csv"
+    },
+    {
+      "path": "Hardware/4-Layer-Version/Blueberry Pi BOM.xlsx",
+      "bytes": 13458,
+      "git_blob_sha1": "ac4de09560c7c1e53c432d2feba70aafbabdb38e",
+      "sha256": "426596c1490b128312fc53c595ecd97fe3471a93e6615df003d7847d34421797",
+      "url": "https://github.com/petit-miner/Blueberry-PI/blob/8e5f529aa944d0ec7fb9a602106b28ec3f422d60/Hardware/4-Layer-Version/Blueberry%20Pi%20BOM.xlsx"
+    }
+  ],
+  "schema": 1
+}

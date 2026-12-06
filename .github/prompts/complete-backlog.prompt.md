@@ -1,5 +1,5 @@
 ---
-description: Owner-provided task for safe, evidence-backed backlog implementation
+description: Complete authorized app and hardware backlog tranches with real tests and explicit gates
 agent: agent
 ---
 
@@ -10,6 +10,8 @@ Work in shdwelf/Html5. Goal: make the maximum safe, verifiable progress toward c
 Start by reading:
 
 - .github/copilot-instructions.md
+- docs/backlog/README.md and docs/backlog/queue.json, including executionContract and activeWorkstreams
+- .github/instructions/pi-hardware-research.instructions.md for the separate hardware task
 - docs/app-restoration-backlog.md
 - docs/app-restoration-backlog.json
 - docs/document-workshop-research.md
@@ -88,3 +90,159 @@ This prompt does not send itself, activate the linked private conversation or
 prove an agent acknowledged it. Select Autopilot in your signed-in UI, retaining
 **Assisted** tool approvals and the existing-branch working context. Do not
 select Allow all or disable safeguards merely to automate backlog execution.
+
+## Current continuation: execute both workstreams, not another completion claim
+
+This prompt is a repository handoff, **not evidence that Copilot was contacted,
+started, switched into Autopilot or finished anything**. A remote session cannot
+see uncommitted working-tree changes. Use a repository-capable Agent session on
+the existing branch in place, or explicitly report missing files/access. Do not
+create a cloud-agent branch, issue, PR or external message merely to simulate
+handoff. At startup acknowledge the actual repository/branch/HEAD, preserve dirty
+changes, name the selected task IDs and identify the required tests/open gates.
+
+Run a small preflight, then implement rather than spend the whole turn repeating
+old receipts or rewriting backlog prose:
+
+```sh
+git status --short
+git branch --show-current
+git rev-parse HEAD
+node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json
+node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs
+```
+
+Keep the full mixed/private inventory ignored. These are preflight/instruction
+checks, not a completed utility, fresh hardware research or device acceptance.
+
+**Capability check:** inspect the tools available in THIS session. A read-only
+Copilot chat cannot apply patches or execute tests, and a mode label/repository
+attachment does not grant those tools. Report that specific limitation once;
+do not infer it for a different repository-capable local agent, claim tests ran,
+or recursively replace implementation with another handoff. When actual local
+write/terminal tools are available, execute the queue in place.
+
+
+### A. App implementation — nextExecutableTask is still authoritative
+
+Take `dependency-bound-utilities-portals` next unless the latest owner instruction
+explicitly changes priority. Choose one complete authorized source from the
+ignored audit, identify local functions versus real service/dependency gates,
+pin legitimate dependencies/licenses and implement useful runtime behavior.
+Retain source hashes and all real tools; do not replace a complete app with a
+branded shell or fabricate live APIs. Run its actual unit/independent-vector and
+Chromium operation/error/cancellation/mobile checks, with real exports/imports
+for the features it supports. Local-only output
+stays local until rights/privacy/security/public/native gates are met. If one
+source is blocked, record the exact blocker once and take the next unblocked
+source. Keep the wallet/ENS/Banano variants and all owner/environment gates open.
+
+The first bounded utility, `apps/hacker-dice-mystic-8-ball`
+(47,383 bytes; SHA256
+`8fb4346da59402cf73edc89832d5398b2e21141501e16e05b62f3c8a053fcbc7`),
+is now **implemented-locally-release-blocked**. It retains the complete 3D/CSS
+utility and a pinned, separately preserved canvas variant. The compatible
+MIT Three.js r128 package is localized through the exact `three-r128` npm alias;
+the shared modern Three dependency is unchanged. Original CDN byte equality
+is NOT claimed. See `firstCandidate.localEvidence` and
+`tools/utility-restoration/README.md`: **16 Node / 11 actual Chromium cases**
+passed locally, not remotely or on a physical/native host. Re-run its maintained
+build/check/tests if you change it; do not restore it again as unimplemented.
+Do not invent an unsupported import feature, physics/fairness/prediction claim
+or rights/public-release approval. All those gates remain separate.
+
+The second complete utility, `apps/quine_viewer (1).html` (58,077 bytes; SHA256
+`8f28725c34a5aae0caf91f4e6b7d3eab8c0ac17bcbf81f624f93adeb7b804785`),
+is now **implemented-locally-release-blocked**, not static-only. Read
+`secondCandidate` and the Quine section of `tools/utility-restoration/README.md`.
+Original DOM/CSS/all tool routes, real AST module compiler and HTML/CSS/assets,
+separate-consent opaque previews, saved offline project exports and clean compiler
+self-download work with exact pinned dependencies/notices. **25 Node / 16 actual
+Chromium workflows** pass on original synthetic projects. The unsafe original
+runtime and user/private projects were never executed. Preserve archive/CRC/path/
+module/output bounds, hard 8-second worker termination and stale-state/URL cleanup;
+the yielding 15-second preview timer/Stop and CSP are NOT hostile-code CPU/memory,
+WebRTC, self-navigation or browser-bug containment. No full Vite/SSR/Node/plugin
+fallback, independent security, rights/public/native/device approval is implied.
+
+Continue the same dependency task with its separately pinned `nextCandidate`,
+**ACME Labs** `apps/acme_suite_quine.html` (498,003 bytes; SHA256
+`ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
+This advertised 23-tool suite has only inert DOM/Acorn/resource triage and
+has NOT been fully reviewed, implemented or executed. Read its complete inline
+module and every real operation, distinguish local tools from server/network
+simulations or live-service/rights gates, remove original **Cloudflare** beacon/
+font/preconnect/modulepreload connections, review storage/DOM/self-download and
+pin legitimate dependencies/notices before authorized local execution. Do not
+substitute a branded launcher shell or fabricate servers. Add independent real
+algorithm/refusal/error/cancel/export/self-reopen/320px Chromium checks. Keep all
+rights/security/native/public gates open; record precise blockers and continue
+other unblocked sources if necessary. Two delivered utilities do not complete
+all dependency work.
+
+### B. Hardware research/engineering — separate and still unfinished
+
+Execute `pi-hardware-price-shipping-eagle` as a separate workstream. Read its
+scoped instructions and maintained tools README, the price/design/source-lock
+ledgers, `validation.json`, `design-source-matrix.csv` and `research-backlog.csv`.
+Do not replace hardware research with app work, or vice versa.
+
+- **All 356 entries / 29 groups** remain in scope, quantity **one per named entry**;
+  new versus used/refurbished/open-box, actual seller consolidation, BOTH
+  **Kingshill VI 00850** and **Frederiksted VI 00840**. Do not ask this scope again.
+  Historical/DIY/unresolved/module/carrier/kit rows and named identities stay.
+- The existing workbook is complete row accounting, NOT complete investigation.
+  Start from live validation counts: the retained handoff has only 33 new priced
+  entries, one used and one open-box, no accepted landed total and two original
+  Blueberry EAGLE pairs; **354 native designs are not delivered**. Do not relabel
+  integrity tests, grouped OR/mixed-condition queries or filenames as completion.
+- Continue actual per-model condition queries and primary seller/configuration/
+  stock/price/currency/MOQ checks, using the requested Dogpile/SearXNG/BareSearch/
+  LibreSearch/Utilibre methods with honest failure records. `searx.space` is a
+  directory; then investigate **GitHub followed by Archive.org** for source gaps.
+- Keep sold/out, bulk/from/accessory floors, wrong variants, delayed/quote-only
+  offers and unresolved date/currency/configuration conflicts out of eligible
+  item subtotals. Seller-coverage baskets are alternatives, not additive one-of-
+  each allocations; do not double-count included modules or conditions/currencies.
+- **Unknown is not zero.** Published tariffs and ZIP-only indicative displays are
+  not validated shipping quotes. Leave freight/tax/duty/brokerage/insurance/
+  forwarding/landed totals blank where unknown; preserve both destination gaps.
+  No orders/payments/accounts, seller messages, forwarding bookings, full
+  recipient address/contact submissions or connected-app writes/uploads.
+- Establish exact revision, authoritative native schematic/BOM and per-file/
+  embedded-library rights before legitimate CAD conversion/reconstruction.
+  PDFs, Allegro, reduced/carrier references, pinouts, module footprints and
+  mechanical STEP are not full EAGLE designs. Do not invent proprietary circuits.
+  Pin commit/root tree and original file hashes, preserve upstream bytes/notices,
+  and source complete orderable parts with stock/MOQ/packaging evidence.
+- `audit_eagle.py` exit0 is NOT EAGLE opening, ERC/DRC, implicit-supply/value/
+  footprint/function or manufacturing approval. Four-layer Blueberry is
+  **UNTESTED** per its author. Run real CAD/engineering checks only when the
+  sources, permission and toolchain allow; otherwise retain precise blockers and
+  continue other rows, without fake designs or approved substitutes.
+- After new evidence, regenerate CSV/XLSX/report/backlog using the isolated,
+  hash-pinned requirements and maintained `tools/pi-research/build.py` / `--check`;
+  run `python3 -W error::ResourceWarning tests/test_pi_research.py -v` and
+  `node --test tests/pi-research-policy.test.mjs`. Do not replay one-shot cache
+  writers, rewrite historical observation dates or loosen tests to conceal drift.
+
+### Checkpoint and completion rule
+
+At the end of each actual tranche report task IDs, current HEAD plus uncommitted
+changes, canonical sources changed, useful implementation/new evidence IDs,
+exact commands and pass/fail/skip counts with scope, retained outputs, remaining
+blockers and the next executable tranche in EACH workstream. Update the active
+queue/app records or hardware evidence/backlog only where results justify it.
+Keep the terminal original register and historical receipts unchanged.
+
+For long-running local work use reconnectable GNU Screen with actual job/attach/
+detach evidence where applicable. A local ledger watcher is **not autonomous web
+research** and a stopped turn is not a promise that research continues remotely.
+Full supplied-document/OCR, physical phone/messenger/printing, persistent GEE,
+rights/security/recipient and remote-publication acceptance remain explicit gates;
+subset conversions, local tests and old native CI do not close them. No new
+acquisition/publication/private export is authorized merely by saying “complete”.
+
+**Do not declare the whole backlog complete while an active task or required
+acceptance gate remains unresolved. Finish unblocked work; report blocked work
+truthfully instead of silently dropping it or treating blocked as done.**

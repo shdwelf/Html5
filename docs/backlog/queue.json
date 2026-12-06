@@ -30,7 +30,17 @@
     "privateAndroidApps": 2,
     "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
     "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
-    "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition."
+    "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition.",
+    "lastLocalRecheck": {
+      "workingTreeBaseHead": "8128bd2b8f5d72a87045b31465434cee894fa21b",
+      "sources": 196,
+      "pendingSourceArtifacts": 177,
+      "publicApps": 106,
+      "networkApps": 110,
+      "privateAndroidApps": 2,
+      "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
+      "scope": "Fresh unchanged aggregate audit during local Quine tranche, not a new rights/source disposition."
+    }
   },
   "nextExecutableTask": "dependency-bound-utilities-portals",
   "tasks": [
@@ -202,17 +212,371 @@
     },
     {
       "id": "dependency-bound-utilities-portals",
-      "state": "ready-for-bounded-triage",
+      "state": "in-progress-local-utility-delivered",
       "sources": [
         "scripts/audit-app-source-inventory.mjs",
-        "docs/app-restoration-backlog.json"
+        "docs/app-restoration-backlog.json",
+        "apps/hacker-dice-mystic-8-ball",
+        "apps/hacker-dice-mystic-8-ball-1",
+        "tools/utility-restoration/README.md",
+        "tools/utility-restoration/dice-ball.mjs",
+        "tools/utility-restoration/dice-ball-core.mjs",
+        "tools/utility-restoration/dice-ball-runtime.mjs",
+        "tests/dice-ball-restoration.test.mjs",
+        "tests/dice-ball-restoration-browser.mjs",
+        "apps/quine_viewer (1).html",
+        "tools/utility-restoration/quine.mjs",
+        "tools/utility-restoration/quine-core.mjs",
+        "tools/utility-restoration/quine-worker.mjs",
+        "tools/utility-restoration/quine-runtime.mjs",
+        "tools/utility-restoration/quine-preview.mjs",
+        "tools/utility-restoration/quine-react-shim.mjs",
+        "tools/utility-restoration/quine-dependencies.lock.json",
+        "tests/quine-restoration.test.mjs",
+        "tests/quine-restoration-browser.mjs",
+        "tests/lib-quine-fixtures.mjs",
+        "tests/fixtures/quine-independent-zip.json",
+        "apps/acme_suite_quine.html"
       ],
       "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
       "acceptance": [
         "No blanket public allowlist or root-HTML/private archive publication",
         "Pinned legitimate dependencies, licenses, privacy review and useful real runtime flows",
         "No fabricated live services; record precise source/owner blockers and move to the next unblocked utility"
-      ]
+      ],
+      "firstCandidate": {
+        "source": "apps/hacker-dice-mystic-8-ball",
+        "bytes": 47383,
+        "sha256": "8fb4346da59402cf73edc89832d5398b2e21141501e16e05b62f3c8a053fcbc7",
+        "state": "implemented-locally-release-blocked",
+        "staticInspectionOnly": false,
+        "publicReleaseApproved": false,
+        "selectionBasis": "Complete retained dice/odds/oracle/custom-answer/history/export utility with original Three.js geometry/animation and CSS fallback retained. The separate canvas/collapsible variant is hash-pinned and preserved, not another restored/catalog app. Actual local tests are below; initial bounded marker scans were not security/rights approval.",
+        "dependencyLead": {
+          "sourceAttributeUrl": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js",
+          "versionLabel": "r128 as written in the original source",
+          "originalCdnBytesVerified": false
+        },
+        "nextActions": [
+          "Re-run the maintained dice-ball build/check, unit and mandatory Chromium controls if editing this lineage; preserve both source hashes and full Three.js notice.",
+          "Do not invent an unsupported import feature, physical face/physics/fairness claim or public release. Keep remaining rights/security/native gates open and continue the next bounded utility."
+        ],
+        "initialHandoffWasStaticOnly": true,
+        "executedLocallyByRepositoryAgent": true,
+        "alternate": {
+          "source": "apps/hacker-dice-mystic-8-ball-1",
+          "bytes": 26706,
+          "sha256": "eb34fc8636575f906e13ae906c45484711e88bd685b5b04be99b4678045c0658",
+          "implementedSeparately": false
+        },
+        "localizedDependency": {
+          "packageAlias": "three-r128",
+          "name": "three",
+          "version": "0.128.0",
+          "packageJsonSpec": "npm:three@0.128.0",
+          "npmIntegrity": "sha512-i0ap/E+OaSfzw7bD1TtYnPo3VEplkl70WX5fZqZnfZsE3k3aSFudqrrC9ldFZfYFkn1zwDmBcdGfiIm/hnbyZA==",
+          "fileSha256": "9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2",
+          "license": "MIT",
+          "licenseSha256": "7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f",
+          "licenseAndIntegrityVerified": true,
+          "fullNoticeInEveryHtml": true,
+          "sharedModernThreeUnchanged": "0.170.0",
+          "originalCdnByteEqualityClaimed": false
+        },
+        "implementation": "Guarded ignored-output builder preserves complete three-panel UI, all seven dice, 18 standard/9 name answers, original 3D/CSS animation paths, modes/custom answers/history/CSV. Repairs initialization order, inert DOM text, bounded atomic custom input, exact odds/session statistics, token- and timer-bound completion, stop/reset/clear/mode/visibility/unload races, safe CSV quoting/formula prefixes and session-free offline self-download. Hash-only code CSP, no remote startup/storage; explicit toy randomness and decorative D10/D100/CSS proxies, not physics/fairness/prediction/crypto approval.",
+        "localEvidence": {
+          "unitCommand": "node --test tests/dice-ball-restoration.test.mjs",
+          "unitCases": 16,
+          "browserCommand": "node tests/dice-ball-restoration-browser.mjs",
+          "browserCases": 11,
+          "failed": 0,
+          "skipped": 0,
+          "freshnessCommands": [
+            "node tools/utility-restoration/build-local.mjs dice-ball",
+            "node tools/utility-restoration/build-local.mjs dice-ball --check",
+            "TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs dice-ball --check",
+            "TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs dice-ball --check"
+          ],
+          "logs": [
+            ".cache/ordered-utilities/dice-ball/regression-node-final.tap",
+            ".cache/ordered-utilities/dice-ball/dice-ball-browser-final.tap"
+          ],
+          "output": ".cache/utility-restoration/dice-ball/index.html",
+          "provenance": ".cache/utility-restoration/dice-ball/provenance.json",
+          "publicCatalogAdded": false,
+          "nativeAcceptance": false,
+          "independentControls": "All supported faces and EV independently enumerated, endpoint/error RNG controls, independent CSV readers, actual WebGL pixels/context loss and CSS, real files and saved file reboot. Controlled RNG/late-callback and synthetic lifecycle fixtures run in actual Chromium; they do not simulate or certify physical Android hosts.",
+          "sharedDownloadObserver": {
+            "unitCommand": "node --test tests/utility-downloads.test.mjs",
+            "unitCases": 3,
+            "scope": "Shared Chromium completed-event/exact-byte synchronization, also used by GCWizard/cipher browser checks. Synthetic observer controls are separate from the 16 utility cases and 11 Chromium workflows; no size/content/reopen assertion or original deadline is weakened."
+          },
+          "unitCasesIncludedInCombinedRegression": true,
+          "combinedNodeCases": 160,
+          "combinedNodeCommand": "node --test tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs",
+          "combinedRegressionScope": "Historical pre-Quine 160-case baseline at its listed log; the current combined command/count is task.currentLocalRegression, not this old receipt."
+        },
+        "remainingGates": [
+          "Original application provenance/redistribution rights and independent privacy/security review, including this old compatibility dependency, before any public packaging. A verified MIT library does not license the entire app.",
+          "Reviewed catalog/XDC/volume changes and applicable exact-head native/device/actual messenger-host acceptance; no new public identity or APK is approved."
+        ]
+      },
+      "implementation": "Two complete bounded utilities are implemented/tested for ignored local review only: Dice/8-Ball and Quine Viewer. All original source bytes and the distinct Dice canvas variant are preserved. Quine retains all tools with actual module compile, HTML/CSS/asset export and consented opaque execution, not an entry shell. Other dependency utilities/portals and all release/rights/security/native gates remain open; this task is not complete.",
+      "nextActions": [
+        "Preserve and verify both delivered Dice/8-Ball and Quine Viewer implementations; do not reopen them as unimplemented or mark the whole dependency tranche complete.",
+        "Continue nextCandidate (pinned ACME Labs suite) with a complete source/dependency/tool review before authorized local execution. If blocked, retain the exact reason and select another unblocked source from the ignored inventory.",
+        "Do not count local repairs as a public catalogue/source-rights review. The 196/177 artifact-review accounting stays unchanged until separately authorized evidence changes it.",
+        "Wallet/ENS/Banano variants remain separately security-gated after dependency utility work. Keep the independent 356-row hardware workstream active; do not substitute app work for hardware investigation."
+      ],
+      "secondCandidate": {
+        "source": "apps/quine_viewer (1).html",
+        "bytes": 58077,
+        "sha256": "8f28725c34a5aae0caf91f4e6b7d3eab8c0ac17bcbf81f624f93adeb7b804785",
+        "state": "implemented-locally-release-blocked",
+        "staticInspectionOnly": false,
+        "executedLocally": true,
+        "publicReleaseApproved": false,
+        "scope": "Complete original browse/filter, ZIP/loose-file, structure, diagnostics/audit, module compiler, HTML/CSS/asset inliner, offline project exports, separate tab and clean self-download routes retained through authored bounded local adapters and original DOM/CSS. The unsafe original runtime itself was statically reviewed, never executed. This is not a source-listing shell, full Vite/SSR/Node build or hostile-code containment.",
+        "dependencyLeads": [
+          "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4",
+          "https://unpkg.com/@babel/standalone@7/babel.min.js"
+        ],
+        "nextActions": [
+          "Re-run the maintained quine-viewer build/check and all 25 unit/16 mandatory Chromium controls after editing. Preserve original hash, the exact dependency/license lock, bound archive/module/output sizes and sandbox/CSP restrictions.",
+          "Keep project imports inert; execution requires independent trusted-project consent. Preserve no-same-origin, worker hard deadline, stale-state/URL cleanup and all real saved-file/reopen checks; do not execute original or user/private projects to increase coverage.",
+          "Retain unsupported-feature refusals and remaining rights/security/public/native gates, then continue the separately pinned nextCandidate."
+        ],
+        "originalExecuted": false,
+        "onlyOriginalSyntheticProjectsExecuted": true,
+        "initialHandoffWasStaticOnly": true,
+        "localizedDependencies": {
+          "sourceLock": "tools/utility-restoration/quine-dependencies.lock.json",
+          "packages": 15,
+          "hashedFiles": 1652,
+          "completeNoticesReadAndEmbedded": true,
+          "exactNpmIntegrityAndFileHashesVerified": true,
+          "originalCdnByteEqualityClaimed": false,
+          "independentSecurityAudit": false,
+          "pins": {
+            "@babel/standalone": "7.29.17",
+            "@tailwindcss/browser": "4.1.17",
+            "parse5": "8.0.1",
+            "postcss": "8.5.28",
+            "postcss-value-parser": "4.2.0",
+            "lucide-react": "0.468.0",
+            "react": "19.2.6",
+            "react-dom": "19.2.6",
+            "clsx": "2.1.1",
+            "tailwind-merge": "3.4.0",
+            "esbuild": "0.28.2"
+          }
+        },
+        "implementation": "Data-only worker parses native raw DEFLATE/ZIP metadata, CRC and paths atomically; archives remain separate. Reachable JS/JSX/TS/TSX modules use real Babel AST/CommonJS factories with aliases/reexports/cycles/static dynamic imports and JSON/raw/assets/CSS. No project/package/config/plugin executes during compile. Explicit separate consent is required for an opaque allow-scripts preview or standalone export execution. Original tool layout/styles retained; untrusted text stays inert in parent; outputs invalidate on option/input/session/lifecycle changes. Parent owns worker hard termination, guarded best-effort preview timers, all object URLs and pristine session-free self export.",
+        "limits": {
+          "inputMiB": 16,
+          "expandedMiB": 32,
+          "fileMiB": 4,
+          "utf8TextMiB": 1,
+          "reachableScriptInputMiB": 2,
+          "aggregateTransformedModuleMiB": 4,
+          "cssMiB": 2,
+          "payloadMiB": 12,
+          "finalHtmlMiB": 16,
+          "entries": 256,
+          "projects": 8,
+          "reachableModules": 128,
+          "expansionRatio": 200,
+          "workerHardDeadlineMs": 8000,
+          "previewBestEffortWallMs": 15000,
+          "combinedInlinedCssMiB": 2
+        },
+        "localEvidence": {
+          "unitCommand": "node --test tests/quine-restoration.test.mjs",
+          "unitCases": 25,
+          "browserCommand": "node tests/quine-restoration-browser.mjs",
+          "browserCases": 16,
+          "failed": 0,
+          "skipped": 0,
+          "logs": [
+            ".cache/ordered-utilities/quine-viewer/regression-node-records-final.tap",
+            ".cache/ordered-utilities/quine-viewer/quine-browser-final.tap"
+          ],
+          "freshnessCommands": [
+            "node tools/utility-restoration/build-local.mjs quine-viewer",
+            "node tools/utility-restoration/build-local.mjs quine-viewer --check",
+            "TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs quine-viewer --check",
+            "TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs quine-viewer --check"
+          ],
+          "output": ".cache/utility-restoration/quine-viewer/index.html",
+          "provenance": ".cache/utility-restoration/quine-viewer/provenance.json",
+          "publicCatalogAdded": false,
+          "nativeAcceptance": false,
+          "independentControls": "Original native-zlib ZIP writer cross-checked by CPython; retained independent CPython fixed-metadata fixture; independent CRC/bytes/paths/link/bounds/error controls and actual Chromium TSX/React/Tailwind/Lucide/PNG/CSS/HTML behavior. Real completed CDP/exact-byte downloads, saved HTML and clean compiler reboots, noopener Blob tab, real 8-second synthetic infinite-worker termination and yielding 15-second preview expiry. Captured stale worker/timer and synthetic visibility/BFCache/unload fixtures are control tests, not physical-device or hostile-code CPU isolation.",
+          "originalUtilityExecuted": false,
+          "projectScope": "Only original authored public synthetic projects, not immutable original runtime or user/private projects.",
+          "unitCasesIncludedInCombinedRegression": true,
+          "unitLogContainsCombinedCases": 186,
+          "outputIdentity": {
+            "bytes": 5066237,
+            "sha256": "1fc150f58d0bba0c10ef4ed1c1538d5827f168a6fff00fb510d61899370ea271"
+          },
+          "provenanceIdentity": {
+            "bytes": 7652,
+            "sha256": "f374e893ca21b1fb655aa3ba44cfb81a36c9081759fee0653ce95231cd16b385"
+          },
+          "freshnessCommandsVerified": true,
+          "retainedFailedReceipts": [
+            ".cache/ordered-utilities/quine-viewer/browser-initial.tap",
+            ".cache/ordered-utilities/quine-viewer/unit-final-controls.tap"
+          ]
+        },
+        "remainingGates": [
+          "Original application source/provenance/redistribution rights; localized library notices do not license the complete supplied utility. No public catalog/allowlist/package change.",
+          "Independent security/privacy, dependency and compiler-fidelity review. Preview is trusted-project-only: opaque sandbox/CSP/Stop/15-second wall timer are not hostile-code CPU/memory, WebRTC, self-navigation, browser-bug or comprehensive-network containment.",
+          "Applicable exact-head native Android/device/real messenger-host and reviewed public packaging acceptance. No full Vite, SSR, Node, plugin/config execution or arbitrary npm fallback is claimed."
+        ]
+      },
+      "nextCandidate": {
+        "source": "apps/acme_suite_quine.html",
+        "bytes": 498003,
+        "sha256": "ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0",
+        "state": "pinned-candidate-for-local-review-not-implemented",
+        "staticInspectionOnly": true,
+        "executedLocally": false,
+        "publicReleaseApproved": false,
+        "scope": "ACME Labs HTML5 Software Suite, advertised 23-item launcher/Unix-X11/math/text/web/PostScript/fun tool collection. Only inert DOM/Acorn and resource-marker triage occurred; tool completeness, dependencies, algorithms and fidelity are not yet reviewed or implemented.",
+        "initialStaticFindings": {
+          "inlineModuleBytes": 357262,
+          "inlineTopLevelStatements": 107,
+          "advertisedToolCount": 23,
+          "externalFontLinks": true,
+          "cloudflareBeacon": true,
+          "storageAndSelfDownloadRoutesNeedReview": true,
+          "fullSourceReviewed": false
+        },
+        "nextActions": [
+          "Read the complete immutable module and every advertised tool route, compare real local operations versus demos/live network/server/rights gates, and identify actual embedded dependencies/notices. No original app code has run.",
+          "Remove original Cloudflare beacon/font/preconnect and any modulepreload network behavior before authorized local execution. Review all storage, user-derived DOM and self-download paths; establish bounded input/work/output/time/cancel semantics rather than substituting a branded launcher shell.",
+          "Preserve all real supported operations and original bytes; add independent algorithm/refusal controls, actual offline Chromium workflows, real saved outputs/self-reopen and 320px/resource-cleanup checks. Keep rights/security/native/public gates open and record exact blockers rather than fabricate server/network services."
+        ]
+      },
+      "currentLocalRegression": {
+        "state": "passed-local-working-tree-only",
+        "branch": "arena/74f27a74-html5",
+        "baseHead": "8128bd2b8f5d72a87045b31465434cee894fa21b",
+        "scope": "Selected maintained utility/handoff/policy/CTF/wiki/XDC/Recovery-contract and hardware-integrity controls. Not whole-repository tests, immutable-original Quine execution, user/private projects, independent security, rights, remote CI or native/device acceptance.",
+        "node": {
+          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs",
+          "cases": 186,
+          "failed": 0,
+          "skipped": 0,
+          "includesQuineUnitCases": 25,
+          "includesSharedDownloadObserverCases": 3,
+          "log": ".cache/ordered-utilities/quine-viewer/regression-node-records-final.tap"
+        },
+        "chromium": {
+          "totalCases": 46,
+          "failed": 0,
+          "skipped": 0,
+          "suites": [
+            {
+              "utility": "gcw",
+              "command": "node tests/gcw-restoration-browser.mjs",
+              "log": ".cache/ordered-utilities/quine-viewer/gcw-browser-final.tap",
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "cipher",
+              "command": "node tests/cipher-restoration-browser.mjs",
+              "log": ".cache/ordered-utilities/quine-viewer/cipher-browser-final.tap",
+              "tests": 10,
+              "pass": 10,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "dice-ball",
+              "command": "node tests/dice-ball-restoration-browser.mjs",
+              "log": ".cache/ordered-utilities/quine-viewer/dice-ball-browser-final.tap",
+              "tests": 11,
+              "pass": 11,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "quine",
+              "command": "node tests/quine-restoration-browser.mjs",
+              "log": ".cache/ordered-utilities/quine-viewer/quine-browser-final.tap",
+              "tests": 16,
+              "pass": 16,
+              "fail": 0,
+              "skipped": 0
+            }
+          ]
+        },
+        "hardwareIntegrity": {
+          "command": "python3 -W error::ResourceWarning tests/test_pi_research.py -v",
+          "cases": 49,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/ordered-utilities/quine-viewer/pi-regression-final.log",
+          "offlineCheckCommand": "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control",
+          "offlineCheckLog": ".cache/ordered-utilities/quine-viewer/pi-offline-check-final.log",
+          "all33RetainedOutputContentsAndHashesMatch": true
+        },
+        "utilityBuilds": {
+          "builtUtilities": [
+            "gcwizard",
+            "cipher-suite",
+            "dice-ball",
+            "quine-viewer"
+          ],
+          "builds": 4,
+          "freshnessChecks": 12,
+          "allExits": 0,
+          "timezones": [
+            "default",
+            "Pacific/Honolulu",
+            "Europe/Berlin"
+          ],
+          "receipt": ".cache/ordered-utilities/quine-viewer/build-checks-receipt.json"
+        },
+        "packageChecks": {
+          "commands": 6,
+          "allExits": 0,
+          "receipt": ".cache/ordered-utilities/quine-viewer/package-checks-receipt.json",
+          "publicApps": 106,
+          "networkApps": 110,
+          "privateApps": 2,
+          "compiledApk": false
+        },
+        "workflow": ".github/workflows/backlog-app-restoration-review.yml",
+        "remoteWorkflowDispatched": false,
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false,
+        "wholeBacklogComplete": false,
+        "staticChecks": {
+          "workflowDocuments": 2,
+          "bashRunBlocks": 9,
+          "frontMatterRecords": 2,
+          "javascriptFiles": 23,
+          "pythonFiles": 6,
+          "jsonFiles": 15,
+          "immutableSourceOrRegisterFiles": 6,
+          "diffCheckExit": 0,
+          "outputAndProvenanceIdentitiesMatch": true,
+          "scope": "Static syntax/contracts/immutable identities only; not runtime, remote CI, rights or native acceptance",
+          "receipt": ".cache/ordered-utilities/quine-viewer/static-checks-receipt.json"
+        },
+        "visuallyInspectedScreenshot": {
+          "path": ".cache/ordered-utilities/quine-viewer/browser/run-MroVFc/quine-320px.png",
+          "viewportWidth": 320,
+          "scope": "Latest real Chromium mobile-width stopped-preview/export/consent view; not a physical device or exhaustive visual audit."
+        }
+      }
     },
     {
       "id": "other-wallet-ens-banano-variants",
@@ -227,6 +591,156 @@
         "No default-key persistence, fabricated balances, signing/custody claims or restricted artwork redistribution",
         "Independent security review remains explicitly separate from implementation tests"
       ]
+    },
+    {
+      "id": "pi-hardware-price-shipping-eagle",
+      "state": "partially-researched-not-complete",
+      "kind": "hardware-research-and-engineering-not-app-restoration",
+      "sources": [
+        "docs/catalogues/pi-hardware-catalogue.csv",
+        "docs/catalogues/pi-price-evidence.json",
+        "docs/catalogues/pi-design-evidence.json",
+        "docs/catalogues/pi-eagle-source-lock.json",
+        "docs/catalogues/pi-research/validation.json",
+        "docs/catalogues/pi-research/research-backlog.csv",
+        "tools/pi-research/README.md",
+        ".github/instructions/pi-hardware-research.instructions.md"
+      ],
+      "work": "Continue actual all-row price/shipping and authoritative EAGLE/BOM/component-source investigation, not another unchanged workbook or status-only round. Preserve missing/proprietary/unavailable design and quote gaps rather than fabricate completion.",
+      "settledScope": {
+        "catalogueEntries": 356,
+        "families": 29,
+        "catalogueSha256": "d667347963b3f59ade905d52a69e7f1f7e1d8d31292b7c7974bfa357bd63d6c5",
+        "quantityPerEntry": 1,
+        "comparisonGroups": [
+          "new",
+          "used_refurbished"
+        ],
+        "preserveActualOfferConditions": true,
+        "sellerConsolidation": "actual-seller-not-marketplace",
+        "destinations": [
+          {
+            "city": "Kingshill",
+            "state": "VI",
+            "zip": "00850"
+          },
+          {
+            "city": "Frederiksted",
+            "state": "VI",
+            "zip": "00840"
+          }
+        ],
+        "retainHistoricalDiyAliasCarrierModuleKitAndUnresolvedEntries": true,
+        "requestedMethods": [
+          "Dogpile",
+          "searx.space",
+          "baresearch.org",
+          "libresearch.space",
+          "utilibre.org",
+          "SearXNG",
+          "GitHub",
+          "Archive.org"
+        ],
+        "designFallbackOrder": [
+          "GitHub",
+          "Archive.org"
+        ]
+      },
+      "deliveredEvidence": {
+        "validation": "docs/catalogues/pi-research/validation.json",
+        "manifest": "docs/catalogues/pi-research/delivery-manifest.json",
+        "report": "docs/catalogues/pi-research/pi-hardware-research-report.md",
+        "workbook": "docs/catalogues/pi-research/pi-hardware-comparison.xlsx",
+        "designMatrix": "docs/catalogues/pi-research/design-source-matrix.csv",
+        "nativeSourcePackage": "docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip",
+        "readCurrentCountsFromValidation": true,
+        "rowAccountingIsCompleteResearch": false,
+        "localIntegrityTestsAreFreshStockQuotesOrCadApproval": false
+      },
+      "nextActions": [
+        "Reconcile evidence chronology against the trusted session date. Reference labels and publisher/server/commit/dispatch dates are not independent retrieval timestamps. Keep unresolved future/cached metadata conflicts ineligible; do not mass-redate historical observations or replay cache generators.",
+        "Take a bounded unresolved row tranche without dropping any of the 356; run actual separate exact-model condition checks, primary seller/configuration/stock/price/MOQ/currency review and preserve failures as scoped failures.",
+        "Consolidate actual-seller item baskets and track BOTH destination quote gaps. Published tariffs and anonymous ZIP-only displays are not address-validated shipping; unknown charges remain blank, never zero.",
+        "Establish exact PCB revision, authoritative full schematic/native source/BOM, per-file and embedded-library rights; pin commit/tree and file hashes. No PDF/module/footprint/mechanical model substitution or invented EAGLE circuit.",
+        "Resolve complete orderable MPN/package/rating/tolerance/population and distributor stock/MOQ/packaging; perform real CAD opening/ERC/DRC and independent engineering only when authorized sources/toolchain permit, otherwise retain precise blockers.",
+        "Update canonical evidence and CSV/XLSX/report/backlog, run the maintained offline build/check and independent controls, report exact new evidence IDs and actual coverage changes; do not replay one-shot cache writers."
+      ],
+      "acceptance": [
+        "All 356 original catalogue entries / 29 groups retain exact identity/order and transparent new versus used/refurbished/open-box dispositions; grouped or mixed-condition searches never count as independent all-row verification.",
+        "Every accepted merchandise-only candidate identifies exact SKU/configuration, actual seller/condition, ISO currency, quantity-one stock/MOQ, positive fixed item price, primary evidence and truthful date basis; no sold, accessory/from, delayed, bulk-only, conflicting or wrong-model price enters an eligible subtotal.",
+        "Both Kingshill 00850 and Frederiksted 00840 remain explicit. Exact basket freight/tax/duty/brokerage/insurance/forwarding/landed amounts are accepted only with the corresponding evidence; unknown is not zero. Seller alternatives/currencies/conditions/included modules are not double-counted.",
+        "Every entry has a source/revision/license/BOM/component disposition, but only genuine native EAGLE or an authorized fully reviewed conversion counts as a delivered electronic design. Missing/proprietary sources remain gaps. XML explicit-net/BOM checks are NOT EAGLE ERC/DRC or manufacturing approval.",
+        "All raw supplied documents/private inventory remain ignored; only public-safe research and original synthetic fixtures can be retained publicly. Preserve root and embedded upstream licenses and unchanged source bytes.",
+        "Run python3 -W error::ResourceWarning tests/test_pi_research.py -v, isolated-environment python3 tools/pi-research/build.py and --check, and node --test tests/pi-research-policy.test.mjs. Regeneration/test success alone does not complete research or close engineering/quote/rights gates."
+      ],
+      "remainingGates": [
+        "Individual condition research, exact stock/orderability and destination-specific quotes for the outstanding rows; address-dependent quotes need a separately approved route, not unsolicited personal details or account use.",
+        "Native full design/BOM/license availability for uncompleted entries, orderable component sourcing and actual EAGLE/toolchain plus independent engineering/functional/manufacturing approval.",
+        "No orders/payments/accounts, seller messages, forwarding bookings, full recipient address/contact submissions, connected-app writes/uploads or access-restriction bypass are authorized by this handoff."
+      ],
+      "lastBoundedFollowup": {
+        "row": "PI0001",
+        "family": "Raspberry Pi",
+        "model": "Pi 1 Model A",
+        "reviewReferenceDate": "2026-11-17",
+        "independentRetrievalTimestamp": null,
+        "newSourceIds": [
+          "META-RPI1A-DOGPILE-N",
+          "META-RPI1A-BARE-U",
+          "META-RPI1A-LIBRE-R",
+          "META-RPI1A-UTILIBRE-O",
+          "RPI1A-NEW-SEARCH",
+          "RPI1A-ADA1344-PRIMARY",
+          "RPI1A-CORE1344-PRIMARY"
+        ],
+        "newCheckIds": [
+          "C0267",
+          "C0268",
+          "C0269",
+          "C0270",
+          "C0271",
+          "C0272",
+          "C0273"
+        ],
+        "sourceRecordsBeforeAfter": [
+          346,
+          353
+        ],
+        "researchChecksBeforeAfter": [
+          266,
+          273
+        ],
+        "methodAttemptsBeforeAfter": [
+          16,
+          20
+        ],
+        "independentNewRowCoverageBeforeAfter": [
+          3,
+          4
+        ],
+        "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
+          2,
+          3
+        ],
+        "result": "Scoped separate-condition queries, honest service/empty/noisy outcomes and two exact retired/reference primary pages added. Repeated legacy IN STOCK prose did not override No longer stocked/Retired Product status. No exact ready-stock item offer, destination-validated quote, landed total, native design or orderable BOM was added; no market-absence claim.",
+        "eligibleOffersAdded": 0,
+        "validatedQuotesAdded": 0,
+        "nativeDesignsAdded": 0,
+        "dateConflictsGloballyResolved": false,
+        "nextTranche": "Continue exact-model secondary-condition primary-listing verification for Pi 1 Model A, then separate Pi 1 Model B conditions. Retain date-conflicted historical offers as ineligible, and continue authoritative source/revision/BOM gaps independently.",
+        "localValidation": {
+          "pythonCases": 49,
+          "failed": 0,
+          "skipped": 0,
+          "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
+          "buildLog": ".cache/ordered-utilities/quine-viewer/hardware-build.log",
+          "testLog": ".cache/ordered-utilities/quine-viewer/pi-regression-final.log",
+          "checkLog": ".cache/ordered-utilities/quine-viewer/pi-offline-check-final.log",
+          "nativeCadOpened": false,
+          "ercRun": false,
+          "drcRun": false
+        }
+      }
     }
   ],
   "blockedGates": [
@@ -299,6 +813,65 @@
     "messageSentToLinkedChat": false,
     "autopilotMode": "not-observed-not-changed",
     "repositoryTaskCreated": false,
-    "reason": "The supplied private conversation redirects to GitHub sign-in in this environment. No authenticated browser/session-control tool is available. Saving a prompt or querying the repository task list does not dispatch it."
+    "reason": "Repository instructions and a ready-to-run prompt are available locally. No Copilot session acknowledgement, message delivery, task dispatch or mode change was obtained. The Copilot connector lookup was unsupported here; saved files are not a running agent, and remote sessions cannot see uncommitted edits.",
+    "instructionFiles": [
+      ".github/copilot-instructions.md",
+      ".github/instructions/pi-hardware-research.instructions.md"
+    ],
+    "localWorkingTreeHandoffOnly": true,
+    "acknowledgementRequired": [
+      "repository",
+      "current_branch",
+      "current_head",
+      "dirty_worktree_preserved",
+      "selected_task_ids",
+      "test_plan_and_remaining_gates"
+    ]
+  },
+  "activeWorkstreams": [
+    {
+      "id": "app-restoration",
+      "nextExecutableTask": "dependency-bound-utilities-portals",
+      "backlog": "docs/app-restoration-backlog.json",
+      "scope": "Complete one authorized utility at a time; retained local implementations are release-blocked, not new public apps."
+    },
+    {
+      "id": "pi-hardware",
+      "nextExecutableTask": "pi-hardware-price-shipping-eagle",
+      "backlog": "docs/catalogues/pi-research/research-backlog.csv",
+      "scope": "All 356 named hardware entries, both condition scenarios and both USVI ZIPs; pricing/shipping and native design/BOM sourcing remain incomplete. Separate from app counts."
+    }
+  ],
+  "executionContract": {
+    "preserveDirtyWorktree": true,
+    "readFreshBranchHeadAndStatus": true,
+    "createOrSwitchBranch": false,
+    "reopenTerminalOriginalTasks": false,
+    "reaskSettledHardwareScope": false,
+    "statusOnlyRoundCountsAsImplementation": false,
+    "blockedMeansComplete": false,
+    "unattendedExternalTransactionsAuthorized": false,
+    "selectionRule": "Honor the latest explicit owner priority; otherwise execute nextExecutableTask. Track the separate hardware workstream without substituting app work for hardware research or vice versa.",
+    "onBlocker": "Record the exact source/owner/environment/rights/security blocker once, preserve it open, and continue the next authorized unblocked task or row. Never fabricate a service, price, design, approval or test.",
+    "checkpointFields": [
+      "task_id",
+      "current_branch",
+      "current_head",
+      "worktree_changes",
+      "canonical_sources_changed",
+      "implementation_or_new_evidence",
+      "commands",
+      "passed_failed_skipped_and_scope",
+      "remaining_gates",
+      "next_executable_tranche"
+    ],
+    "preflightCommands": [
+      "git status --short",
+      "git branch --show-current",
+      "git rev-parse HEAD",
+      "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
+      "node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs"
+    ],
+    "capabilityRule": "Check actual tools in the current session. A read-only Copilot chat cannot apply patches/run tests; report that session limitation once, without claiming this writable repository is unavailable or pretending a mode switch grants tools. A repository-capable local agent can execute this queue in place. Never recursively substitute another handoff for implementation or claim external Copilot dispatch."
   }
 }

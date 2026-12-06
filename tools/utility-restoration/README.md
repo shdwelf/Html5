@@ -126,3 +126,305 @@ security/algorithm review beyond these controls, reviewed public packaging,
 applicable exact-head Android CI and physical-device/host/printing acceptance.
 No catalog counts, original task-register statuses, recipients or uploads are
 changed. Continue with `docs/backlog/queue.json`, not a blanket “complete” claim.
+
+## Dice/8-Ball: first bounded dependency utility
+
+The dependency-utilities task now has a real **local-only** implementation,
+not another handoff or entry shell. Source pins:
+
+| Preserved original | Bytes | SHA256 |
+| --- | ---: | --- |
+| `apps/hacker-dice-mystic-8-ball` — complete selected 3D/CSS edition | 47,383 | `8fb4346da59402cf73edc89832d5398b2e21141501e16e05b62f3c8a053fcbc7` |
+| `apps/hacker-dice-mystic-8-ball-1` — distinct canvas/collapsible-panel edition, not separately restored | 26,706 | `eb34fc8636575f906e13ae906c45484711e88bd685b5b04be99b4678045c0658` |
+
+Both original answer pools match: **18 standard phrases / 9 group-name phrases**,
+not a claim to contain the classic 20-answer set or contact/endorse live groups.
+The selected original three-panel HTML/CSS, all **D4/D6/D8/D10/D12/D20/D100**
+controls, Three.js geometries/animation and CSS fallback are retained. The
+canonical repair adapter/core are `dice-ball.mjs`, `dice-ball-core.mjs` and
+`dice-ball-runtime.mjs`. No app identity/allowlist, XDC/APK or original is changed.
+
+### Exact compatible dependency, not a global downgrade
+
+`three-r128` is the exact npm alias **`npm:three@0.128.0`**, separate from the
+unchanged shared **`three@0.170.0`** dependency. `package-lock.json` pins its npm
+SHA512; the builder independently checks version, unmodified minified file
+length/SHA256 and the complete MIT notice SHA256 before embedding. Library
+SHA256: `9274bbcec8d96168626c732b5d31c775aa8cfb7eaa0599bec0c175908a2c1ce2`;
+notice: `7dddf7c5b8fd10ee654db8857d75d104b5557889aa5a91fc4ca545ea7c07062f`.
+
+Install with `npm ci --ignore-scripts --no-audit --no-fund`. No package lifecycle
+script, old CDN fallback or runtime fetch is needed. The full Three.js MIT notice
+is embedded as inert text in **every** generated/self-downloaded HTML. Original
+CDN bytes were not fetched, so byte equality to that lead is not claimed. An old
+compatible MIT dependency is not an independent vulnerability/security review,
+and its license does not resolve redistribution rights for the imported app.
+
+```sh
+node tools/utility-restoration/build-local.mjs dice-ball
+node tools/utility-restoration/build-local.mjs dice-ball --check
+TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs dice-ball --check
+TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs dice-ball --check
+node --test tests/dice-ball-restoration.test.mjs
+node tests/dice-ball-restoration-browser.mjs
+```
+
+The fixed ignored `.cache/utility-restoration/dice-ball/` output contains only
+`index.html` and `provenance.json`. `--check` verifies exact regenerated content;
+linked/hard-linked files and directories, other output paths/options and source/
+dependency drift fail closed. Nothing is acquired by the builder or uploaded.
+Generated cache files are disposable: rebuild them from the maintained sources
+and locked dependencies rather than assuming a later session retained the cache.
+
+### Repairs and bounds
+
+- Initialize the renderer before any shape update; missing WebGL or real context
+  loss reaches a useful CSS fallback instead of a scene error or stuck button.
+  Renderer resources, animation frames and object URLs are cleaned up explicitly.
+- Authoritative outcomes use **Math.random toy sampling**, separately from the
+  decorative animation. All seven face ranges and theoretical expected values
+  are controlled independently. D10's cylinder, D100's sphere and CSS's cube are
+  explicit **visual proxies**, not accurate polyhedral faces, physics, wagering
+  fairness, predictions, cryptographic randomness or security certification.
+- The count/average includes all completed die types **since Reset**, while the
+  EV is for the selected die. Last-roll odds retain the actual completed die.
+  Reset cancels a pending die and resets statistics but retains completed history.
+- Custom input is at most **4,096 UTF-16 code units per addition / 160 per answer /
+  32 unique custom answers per mode**. Commas delimit entries (not an import or
+  general CSV parser). Exact duplicates are ignored; invalid batches are refused
+  atomically. Other control bytes are refused. Both mode pools remain separate.
+  All tag/answer/history values use text nodes, never user-derived `innerHTML`.
+- History is the last **100** completed entries, newest first; statistics have a
+  one-million-roll bound before Reset. Request timestamps are device-clock UTC,
+  not independent server-observation or evidence-ledger timestamps.
+- Roll/shake completions are bound to both timer identity and monotonic operation
+  tokens. Reset/changed die invalidate a pending die; mode/custom changes
+  invalidate a pending oracle. Clear History, Stop and hidden/pagehide cancel
+  both, so captured old callbacks cannot repopulate cleared state or lose a new
+  pending timer. Stop pauses idle frames too. Persisted-page resume does not
+  replay cancelled work. Lifecycle fixtures are not physical-device acceptance.
+- CSV is an explicit **plaintext** history download: quoted fields, doubled
+  quotes, CRLF rows, unambiguous ISO UTC request times and apostrophe-prefixed
+  formula-leading fields. This mitigation is not universal spreadsheet safety.
+  Empty history is refused rather than silently downloading an empty file.
+- A real offline HTML self-download uses the pristine initial document, excluding
+  all session/custom/history values. It preserves the full app/dependency/notice
+  and boots from `file://`. No fabricated import feature, persistent browser
+  storage, network startup, telemetry, account, live oracle or provider API.
+  The two scripts have explicit hash CSP entries, without inline handlers/eval.
+
+### Local evidence and remaining work
+
+**16 Node cases and 11 actual Chromium workflows pass, zero failures/skips**.
+The unit suite independently enumerates all supported faces/EV, random endpoints
+and refusal controls; tests atomic bounds, mode/token/replay/history semantics,
+independent CSV parsing, source/dependency pins, deterministic single-file output,
+timezones and stale/symlink-output refusals. The browser suite exercises painted
+real WebGL pixels, every die, automatic/explicit CSS, actual context loss, inert
+hostile answers, keyboard/error/mobile flows, real CSV files and saved self HTML
+reboot. Controlled RNG, captured late callbacks and explicitly **synthetic**
+visibility/pagehide fixtures test real browser handlers; they do not simulate
+Android instrumentation or certify BFCache/device/host behavior universally.
+Every browser fixture rejects remote requests/CSP violations/uncaught errors and
+checks no storage reads/writes. Initial smoke/build guard corrections are not
+substituted for the passing complete suites. Logs are ignored at
+`.cache/ordered-utilities/dice-ball/{regression-node-final.tap,dice-ball-browser-final.tap}`; no source/runtime
+artifact or session data is uploaded by the new CI controls.
+
+Status: **implemented-locally-release-blocked**. Unknown original source rights,
+independent privacy/security and old-dependency review, reviewed public/catalog/
+XDC/volume packaging and applicable exact-head native/physical-host acceptance
+remain separate. **The dependency task as a whole is still in progress**; source
+accounting stays 196 artifacts /177 pending reviews, not a new public app count.
+
+Quine Viewer has since been implemented as the **second** bounded local utility;
+see its dedicated section below and `secondCandidate` in `docs/backlog/queue.json`.
+The dependency task is not complete. Its separately pinned `nextCandidate` is
+now the ACME Labs suite, which has only inert static triage. Keep the separate
+hardware research task and wallet/ENS/Banano/security gates open.
+
+### Saved-download regression follow-up
+
+The broader regression run exposed a cipher browser-test synchronization defect:
+its helper read a just-created filename before Chrome finished writing it, so the
+unchanged `>1,000,000`-character assertion failed even though the eventual saved
+file was **1,165,108 bytes**. This failed run is retained, not counted as acceptance.
+The cipher runtime/source was not changed to hide it.
+
+All three utility browser suites now use `tests/lib-utility-downloads.mjs`: observe
+real `Browser.downloadWillBegin` / `downloadProgress`, require **completed** plus
+matching positive total/received/on-disk/read bytes, then run the existing size,
+content and actual offline-reopen checks. The original **five-second** download
+wait and all functional/native assertions remain intact. No arbitrary sleep,
+smaller output threshold, substitute fixture or skip was used to mask the race.
+`tests/utility-downloads.test.mjs` adds **three original synthetic observer cases**
+proving that a filename/stable file/in-progress event is insufficient, canceled/
+unsafe-name downloads fail and even a completed event cannot certify truncated
+bytes. These three are separate from the 16 Dice cases, not additional browser
+workflows. CI requires both the observer controls and all real browser suites.
+
+
+Historical pre-Quine broader local regression: **160 Node cases** (including the 16 Dice and
+three observer controls), **30 distinct Chromium workflows (9+10+11)** and
+**48 Python hardware-integrity cases**, all zero failures/skips. The combined
+command and ignored logs are in `docs/backlog/queue.json` /
+`docs/backlog/README.md`. Package/catalog and all three launcher-profile checks
+have explicit zero-exit receipts; this is not remote CI or native acceptance.
+
+## Quine Viewer: second bounded dependency utility
+
+Status: **implemented-locally-release-blocked**, not another handoff, source-list
+shell or new public app. The complete original `apps/quine_viewer (1).html` is
+unchanged: **58,077 bytes**, SHA256
+`8f28725c34a5aae0caf91f4e6b7d3eab8c0ac17bcbf81f624f93adeb7b804785`.
+Its entire 919-line source was read statically; the unsafe original runtime was
+**never executed**. Original DOM/CSS and all browse/filter/structure/diagnostics/
+audit/compiler/inlining/export/Quine routes remain, implemented through authored
+bounded local adapters. Only original public synthetic projects have run in them,
+not user/private projects or arbitrary imports from the repository.
+
+```sh
+node tools/utility-restoration/build-local.mjs quine-viewer
+node tools/utility-restoration/build-local.mjs quine-viewer --check
+TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs quine-viewer --check
+TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs quine-viewer --check
+node --test tests/quine-restoration.test.mjs
+node tests/quine-restoration-browser.mjs
+```
+
+The fixed ignored `.cache/utility-restoration/quine-viewer/` output contains only
+`index.html` and `provenance.json`. Common output symlink/hard-link, stale-content,
+source-drift and option guards remain in force; no catalog/allowlist/XDC/APK is
+written. Rebuild cache outputs in a later session rather than treating them as
+persisted source artifacts.
+
+### Local compiler and library provenance
+
+`quine-dependencies.lock.json` deliberately adopts **15 package records / 1,652
+file identities**, including exact size/SHA256, npm integrity, package metadata
+and complete license texts. All 15 full notices were read and are embedded in
+every viewer/project export. Builds verify this lock; they do not silently update
+it, acquire packages or fall back to a CDN. Install via the repository lock using
+`npm ci --ignore-scripts --no-audit --no-fund`.
+
+| Role | Exact localized dependency |
+| --- | --- |
+| Data-only worker compiler/parsers | Babel standalone 7.29.17; parse5 8.0.1; PostCSS 8.5.28; postcss-value-parser 4.2.0 |
+| Optional child-frame styling/icons | Tailwind browser 4.1.17; Lucide React 0.468.0 |
+| Child-frame runtime | React/ReactDOM 19.2.6; scheduler 0.27.0; clsx 2.1.1; tailwind-merge 3.4.0 |
+| Build tool | esbuild 0.28.2 (repository lock) |
+
+Supporting lock entries retain their full MIT/BSD-2-Clause/ISC notices; Lucide's
+Feather attribution is retained. Shared React/modern Three are not downgraded.
+This is verification of the selected npm inputs/metadata/notices, **not** equality
+to floating original jsDelivr/unpkg/esm.sh sources, exhaustive toolchain-binary
+attestation, an independent vulnerability audit or permission to redistribute
+the supplied utility. Original floating/latest resource leads remain unaccepted.
+
+### Supported real operations and explicit refusals
+
+- Native raw-DEFLATE/stored/data-descriptor ZIP reader checks central/local
+  metadata, actual decompressed bytes and CRC32, entry/type/path conflicts,
+  Unicode/UTF-8 names, duplicate/case ambiguity, ratio, overlap and truncation.
+  Traversal, links/devices, preambles/gaps, encrypted/multi-disk/ZIP64/unsupported
+  archives fail atomically; the previous imported session remains. Separate ZIPs
+  remain separate projects even with identical paths. Loose binary bytes are
+  preserved, not lossy text-converted. No host files are extracted or executed.
+- Reachable JS/JSX/TS/TSX uses actual Babel AST transforms and per-module CommonJS
+  factories, not regex concatenation. Named/default/namespace imports, aliases,
+  reexports, documented cycles, `@/` → selected-root `src/`, static dynamic
+  imports, JSON, literal `?raw`, image/font/media `?url` and local CSS work.
+  An App-only entry receives an explicit `createRoot` wrapper. Config/package
+  scripts and unreachable source are data, not executable compiler inputs.
+- Only the pinned React/DOM/JSX, clsx/tailwind-merge and opted-in Lucide imports
+  resolve as packages. Curated compatible React 19 ranges are checked. This is
+  **not full Vite, TypeScript typechecking, SSR, Node or arbitrary npm resolution**.
+  Missing/ambiguous sources, unsupported packages/frameworks/ranges, CSS Modules,
+  executable Tailwind plugin/config/source/reference directives, `import.meta`,
+  top-level await/for-await, computed import/require and build features fail
+  visibly, without partial success or a fabricated service/CDN fallback.
+- Parsed HTML diagnostics/audit stay inert and report actual references,
+  handlers and module/frame flags; the score is a compatibility heuristic, **not
+  security approval or full runtime/network analysis**. The separate HTML route
+  actually inlines local scripts, recursive CSS `@import`/`url()`, inline style
+  URLs and binary assets. Inline handlers become listeners; active navigation/
+  frames/base/refresh are suppressed with warnings. Unsupported srcset/async/
+  module timing and missing/remote dependencies are refused. Exact parser-time,
+  `document.write`, event-scope and universal fidelity are not promised.
+- Project downloads contain **plaintext source** in a portable, unstarted,
+  consent-gated wrapper. Real saved exports and the real noopener Blob-tab route
+  run the same opaque preview only after a separate checkbox. Self-download
+  captures the pristine viewer before imports, excludes projects/results/session
+  and reopens the complete compiler offline. Clearing does not erase old files.
+
+### Bounds, consent and lifecycle
+
+| Limit | Value |
+| --- | --- |
+| Combined input / expanded data / individual file | 16 / 32 / 4 MiB |
+| Files/ZIP entries / projects / expansion ratio | 256 / 8 / 200:1 |
+| UTF-8 source / reachable script input | 1 / 2 MiB |
+| Reachable modules / aggregate transformed module output | 128 / 4 MiB |
+| CSS input / combined inlined stylesheets | 2 / 2 MiB |
+| Payload / encoded preview or standalone HTML | 12 / 16 MiB |
+| Paths / nesting / AST/HTML node bound | 240 UTF-8 bytes / 24 / 100,000 |
+| Classic scripts / rewritten handlers / combined scripts / stylesheets | 256 / 256 / 512 / 256 |
+| Disposable-worker parent termination / preview wall timer | 8 seconds hard / 15 seconds **best effort** |
+
+Repeated asset expansion and standalone JSON/data-script encoding are bounded
+before giant output assembly. Parent source display is truncated visibly at
+65,536 characters without changing retained input/export bytes; filter input is
+bounded at 240 characters and titles at 120. Every compiler/inliner needs explicit
+transformation consent. Project execution needs **additional trusted-project
+consent**: the parent never inserts project HTML into itself or evaluates it.
+
+Preview is `sandbox="allow-scripts"`, **without `allow-same-origin`**, form,
+popup, download or top-navigation permissions. Child CSP denies ordinary remote
+resources/connects/nested frames/workers; capabilities/referrers are restricted.
+File-origin opaque frames could not load parent Blob scripts, so bounded base64
+data-script URLs are used instead of granting same-origin access. These controls
+are **not hostile-code CPU/memory or comprehensive-network isolation**: yielding
+Stop/wall timers cannot contain an infinite main-thread loop, resource exhaustion,
+WebRTC, self-navigation or browser vulnerabilities. Use only trusted, authorized
+projects; do not run unknown code to claim a security test.
+
+Stop, navigation, input/option changes, Clear, hiding and pagehide terminate jobs/
+frames and invalidate stale results. Owned worker/export/tab URLs are revoked;
+nonpersisted disposal cannot mutate the session. Timer generation and worker
+identity guards prevent captured canceled callbacks from stopping/repopulating a
+newer operation. Synthetic visibility/BFCache controls are not universal real-
+device lifecycle or Android instrumentation acceptance. No startup remote request,
+telemetry or browser-storage read/write is introduced.
+
+### Evidence and remaining gates
+
+**25 Node cases / 16 actual Chromium workflows pass, zero failures/skips.**
+The independent native-zlib ZIP writer is cross-checked with CPython; a separate
+fixed-metadata CPython ZIP and member SHA256 controls are retained. Actual browser
+flows prove React TSX counter/lazy modules, aliases/scopes, literal hostile text,
+Lucide SVG, real 3×2 PNG decoding, Tailwind padding/color, CSS and classic event
+handlers; separate projects/refusal/option invalidation; actual completed-CDP/
+exact-byte downloads and saved compiler/project reboots; noopener tab; 320px
+keyboard/scroll/hit-target behavior; captured real-worker stale messages; actual
+8-second termination of an **original synthetic infinite worker**; and actual
+15-second expiry of a **yielding** preview. Normal fixtures have no unexpected
+requests/errors/CSP violations/storage access. The restricted-project fixture
+expects specific **child** CSP failures and no escaped requests; a separate
+original error fixture checks inert child error text, not zero intentional errors.
+
+Initial failed browser/worker-assumption/mobile-harness and unfinished timer-guard
+unit runs are retained as failed receipts, not acceptance. Async CSP worker
+errors are now checked through actual error/no-message observations rather than
+assuming the Worker constructor throws. Real pointer interactions wait for a
+visible hit target; no sandbox, size/reopen check, worker deadline or native gate
+was weakened. Current focused logs are under
+`.cache/ordered-utilities/quine-viewer/`; exact combined regression commands and
+scope are in the active queue and `docs/backlog/README.md`.
+
+Source/provenance/redistribution rights, independent security/privacy/dependency/
+compiler review, reviewed public packaging and applicable exact-head native/
+physical-device/actual-host gates remain **open**. This does not close all
+177 pending source reviews or add to the 106/110/2 catalogs. The next separately
+pinned **ACME Labs suite** has only static triage: review the complete advertised
+23-tool inline module, original beacon/fonts, storage, actual operations versus
+live-service demos and clean exports before any authorized execution.

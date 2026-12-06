@@ -96,3 +96,195 @@ test('new operational handoff/evidence files are explicitly denied from public c
   assert.deepEqual(queue.releaseGate.nativeCases, [8, 8, 3, 1, 1]);
   assert.equal(queue.releaseGate.sourceApkByteLimit, 100000000);
 });
+
+test('completion contract preserves dirty work and separate app/hardware workstreams without fake dispatch', () => {
+  const contract = queue.executionContract;
+  for (const key of ['preserveDirtyWorktree', 'readFreshBranchHeadAndStatus']) assert.equal(contract[key], true, key);
+  for (const key of ['createOrSwitchBranch', 'reopenTerminalOriginalTasks', 'reaskSettledHardwareScope', 'statusOnlyRoundCountsAsImplementation', 'blockedMeansComplete', 'unattendedExternalTransactionsAuthorized']) assert.equal(contract[key], false, key);
+  for (const field of ['task_id', 'current_branch', 'current_head', 'worktree_changes', 'implementation_or_new_evidence', 'commands', 'passed_failed_skipped_and_scope', 'remaining_gates', 'next_executable_tranche']) assert.ok(contract.checkpointFields.includes(field), field);
+  assert.equal(queue.activeWorkstreams.length, 2);
+  assert.equal(queue.activeWorkstreams.find(w => w.id === 'app-restoration').nextExecutableTask, queue.nextExecutableTask);
+  assert.equal(queue.nextExecutableTask, 'dependency-bound-utilities-portals');
+  const hardware = queue.activeWorkstreams.find(w => w.id === 'pi-hardware');
+  assert.equal(hardware.nextExecutableTask, 'pi-hardware-price-shipping-eagle');
+  assert.equal(backlog.activeContinuation.additionalResearchTask, hardware.nextExecutableTask);
+  assert.ok(!backlog.nextTranche.some(t => t.id === hardware.nextExecutableTask), 'hardware entries do not become restored app identities');
+  assert.equal(queue.copilotHandoff.localWorkingTreeHandoffOnly, true);
+  assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
+  assert.equal(queue.copilotHandoff.repositoryTaskCreated, false);
+  for (const field of ['repository', 'current_branch', 'current_head', 'dirty_worktree_preserved', 'selected_task_ids', 'test_plan_and_remaining_gates']) assert.ok(queue.copilotHandoff.acknowledgementRequired.includes(field), field);
+});
+
+test('hardware task retains all356 settled scope and incomplete research/CAD evidence without changing app counts', () => {
+  const task = queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle');
+  const scope = task.settledScope;
+  const validation = JSON.parse(read(task.deliveredEvidence.validation));
+  const price = JSON.parse(read('docs/catalogues/pi-price-evidence.json'));
+  assert.equal(task.state, 'partially-researched-not-complete');
+  assert.equal(task.kind, 'hardware-research-and-engineering-not-app-restoration');
+  assert.equal(scope.catalogueEntries, 356);
+  assert.equal(scope.families, 29);
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../docs/catalogues/pi-hardware-catalogue.csv', import.meta.url))).digest('hex'), scope.catalogueSha256);
+  assert.equal(scope.quantityPerEntry, 1);
+  assert.equal(scope.quantityPerEntry, price.quantity);
+  assert.deepEqual(scope.comparisonGroups, ['new', 'used_refurbished']);
+  assert.equal(scope.preserveActualOfferConditions, true);
+  assert.equal(scope.sellerConsolidation, 'actual-seller-not-marketplace');
+  const destinations = [{ city: 'Kingshill', state: 'VI', zip: '00850' }, { city: 'Frederiksted', state: 'VI', zip: '00840' }];
+  assert.deepEqual(scope.destinations, destinations);
+  assert.deepEqual(price.destinations.map(({city, state, zip}) => ({city, state, zip})), destinations);
+  assert.deepEqual(scope.designFallbackOrder, ['GitHub', 'Archive.org']);
+  for (const method of ['Dogpile', 'searx.space', 'baresearch.org', 'libresearch.space', 'utilibre.org', 'SearXNG']) assert.ok(scope.requestedMethods.includes(method), method);
+  for (const file of Object.values(task.deliveredEvidence).filter(value => typeof value === 'string')) assert.ok(existsSync(new URL('../' + file, import.meta.url)), file);
+  assert.equal(task.deliveredEvidence.rowAccountingIsCompleteResearch, false);
+  assert.equal(task.deliveredEvidence.localIntegrityTestsAreFreshStockQuotesOrCadApproval, false);
+  assert.equal(task.deliveredEvidence.readCurrentCountsFromValidation, true);
+  const followup = task.lastBoundedFollowup;
+  assert.equal(followup.row, 'PI0001'); assert.equal(followup.model, 'Pi 1 Model A');
+  assert.equal(followup.independentRetrievalTimestamp, null, 'reference labels do not invent retrieval timestamps');
+  assert.equal(followup.newSourceIds.length, 7); assert.equal(followup.newCheckIds.length, 7);
+  for (const id of followup.newSourceIds) assert.ok(Object.hasOwn(price.sources, id), id);
+  assert.deepEqual(price.checks.filter(c => followup.newCheckIds.includes(c.id)).map(c => c.source_id), followup.newSourceIds);
+  assert.equal(followup.sourceRecordsBeforeAfter[1], validation.counts.source_records);
+  assert.equal(followup.researchChecksBeforeAfter[1], validation.counts.research_checks);
+  assert.equal(followup.independentNewRowCoverageBeforeAfter[1], validation.counts.rows_with_independent_new_query);
+  assert.equal(followup.independentUsedRefurbishedGroupRowCoverageBeforeAfter[1], validation.counts.rows_with_independent_used_refurbished_query);
+  for (const key of ['eligibleOffersAdded', 'validatedQuotesAdded', 'nativeDesignsAdded']) assert.equal(followup[key], 0, key);
+  for (const key of ['nativeCadOpened', 'ercRun', 'drcRun']) assert.equal(followup.localValidation[key], false, key);
+  assert.equal(followup.dateConflictsGloballyResolved, false);
+  assert.equal(validation.counts.catalogue_entries, scope.catalogueEntries);
+  for (const flag of ['complete_price_investigation', 'complete_designs_for_all_entries', 'erc_run', 'drc_run', 'manufacturing_approved']) assert.equal(validation[flag], false, flag);
+  assert.equal(backlog.activeContinuation.wholeBacklogComplete, false);
+  assert.ok(task.nextActions.length >= 5 && task.remainingGates.length >= 3);
+});
+
+test('Copilot prompt and scoped guidance demand real completion work, maintained checks and evidence limits', () => {
+  const scopedPath = '.github/instructions/pi-hardware-research.instructions.md';
+  const prompt = read(queue.copilotHandoff.prompt).replace(/\s+/gu, ' ');
+  const scoped = read(scopedPath).replace(/\s+/gu, ' ');
+  const global = read('.github/copilot-instructions.md');
+  assert.ok(queue.copilotHandoff.instructionFiles.includes(scopedPath));
+  assert.ok(global.includes(scopedPath));
+  assert.ok(prompt.includes(scopedPath));
+  assert.match(prompt, /remote session cannot see uncommitted/iu);
+  assert.match(prompt, /Do not declare the whole backlog complete/u);
+  for (const marker of ['dependency-bound-utilities-portals', 'pi-hardware-price-shipping-eagle', '356 entries / 29 groups', 'Kingshill VI 00850', 'Frederiksted VI 00840', 'Unknown is not zero', 'GitHub followed by Archive.org', 'audit_eagle.py', 'UNTESTED', 'full recipient address/contact submissions', 'not autonomous web research']) {
+    const normalized = marker.replace(/\s+/gu, ' ');
+    assert.ok((prompt + ' ' + scoped).includes(normalized), marker);
+  }
+  for (const marker of ['tests/test_pi_research.py', 'tests/pi-research-policy.test.mjs', 'tools/pi-research/build.py', 'source IDs', 'mass-relabel historical stock', 'do not rerun']) {
+    assert.ok((prompt + ' ' + scoped).toLowerCase().includes(marker.toLowerCase()), marker);
+  }
+  assert.match(read(scopedPath), /^---\napplyTo: ".*tools\/pi-research\/\*\*.*"\n---/u);
+  assert.ok(read('docs/backlog/README.md').includes('two separate active workstreams'));
+});
+
+test('delivered dependency utility has pinned source/dependency and real local evidence without closing release gates', () => {
+  const task = queue.tasks.find(t => t.id === queue.nextExecutableTask);
+  const candidate = task.firstCandidate;
+  const source = readFileSync(new URL('../' + candidate.source, import.meta.url));
+  assert.ok(task.sources.includes(candidate.source));
+  assert.equal(task.state, 'in-progress-local-utility-delivered');
+  assert.equal(candidate.state, 'implemented-locally-release-blocked');
+  assert.equal(source.byteLength, candidate.bytes);
+  assert.equal(createHash('sha256').update(source).digest('hex'), candidate.sha256);
+  assert.equal(candidate.staticInspectionOnly, false);
+  assert.equal(candidate.initialHandoffWasStaticOnly, true);
+  assert.equal(candidate.executedLocallyByRepositoryAgent, true);
+  assert.equal(candidate.publicReleaseApproved, false);
+  assert.equal(candidate.dependencyLead.originalCdnBytesVerified, false);
+  assert.ok(source.toString('utf8').includes(`src="${candidate.dependencyLead.sourceAttributeUrl}"`));
+  const localized = candidate.localizedDependency;
+  const lock = JSON.parse(read('package-lock.json')).packages['node_modules/three-r128'];
+  assert.equal(localized.licenseAndIntegrityVerified, true);
+  assert.equal(localized.originalCdnByteEqualityClaimed, false);
+  assert.equal(localized.npmIntegrity, lock.integrity);
+  assert.equal(localized.version, lock.version);
+  assert.equal(localized.sharedModernThreeUnchanged, '0.170.0');
+  assert.equal(createHash('sha256').update(readFileSync(new URL('../node_modules/three-r128/build/three.min.js', import.meta.url))).digest('hex'), localized.fileSha256);
+  assert.equal(candidate.localEvidence.unitCases, 16);
+  assert.equal(candidate.localEvidence.browserCases, 11);
+  assert.equal(candidate.localEvidence.failed, 0);
+  assert.equal(candidate.localEvidence.skipped, 0);
+  assert.equal(candidate.localEvidence.publicCatalogAdded, false);
+  assert.equal(candidate.localEvidence.nativeAcceptance, false);
+  assert.ok(candidate.remainingGates.some(s => s.includes('rights')));
+  assert.ok(candidate.nextActions.some(s => s.includes('unsupported import')));
+  assert.ok(read(queue.copilotHandoff.prompt).includes(candidate.sha256));
+  const workflow = read('.github/workflows/backlog-app-restoration-review.yml');
+  for (const marker of [candidate.source, candidate.alternate.source, 'tests/dice-ball-restoration*.mjs', candidate.localEvidence.unitCommand.replace('node --test ', ''), candidate.localEvidence.browserCommand, 'dice-ball-browser.log']) assert.ok(workflow.includes(marker), marker);
+  const commands = queue.executionContract.preflightCommands;
+  assert.deepEqual(commands.slice(0, 3), ['git status --short', 'git branch --show-current', 'git rev-parse HEAD']);
+  assert.ok(commands.some(c => c.includes('--out .cache/')));
+  assert.ok(commands.some(c => c.includes('tests/backlog-handoff.test.mjs') && c.includes('tests/pi-research-policy.test.mjs')));
+  assert.match(queue.executionContract.capabilityRule, /read-only Copilot chat cannot/iu);
+  assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
+  assert.ok(workflow.includes('tests/utility-downloads.test.mjs'));
+  assert.ok(workflow.includes('tests/lib-utility-downloads.mjs'));
+  for (const utility of ['gcw', 'cipher', 'dice-ball']) {
+    const test = read(`tests/${utility}-restoration-browser.mjs`);
+    assert.ok(test.includes('observeUtilityDownloads'));
+    assert.match(test, /eventsEnabled:\s*true/u);
+  }
+});
+
+test('delivered Quine keeps exact source/dependency pins, all real tools, independent local evidence and unclosed security/release gates', () => {
+  const task = queue.tasks.find(t => t.id === queue.nextExecutableTask), quine = task.secondCandidate;
+  assert.equal(quine.source, 'apps/quine_viewer (1).html');
+  const source = readFileSync(new URL('../' + quine.source, import.meta.url));
+  assert.equal(source.byteLength, quine.bytes); assert.equal(createHash('sha256').update(source).digest('hex'), quine.sha256);
+  assert.equal(quine.state, 'implemented-locally-release-blocked'); assert.equal(quine.staticInspectionOnly, false);
+  assert.equal(quine.executedLocally, true); assert.equal(quine.originalExecuted, false); assert.equal(quine.onlyOriginalSyntheticProjectsExecuted, true);
+  assert.equal(quine.initialHandoffWasStaticOnly, true); assert.equal(quine.publicReleaseApproved, false);
+  const localized = quine.localizedDependencies, lock = JSON.parse(read(localized.sourceLock)), packages = JSON.parse(read('package-lock.json')).packages;
+  assert.equal(lock.schema, 'quine-dependency-lock/1'); assert.equal(lock.packages.length, localized.packages); assert.equal(lock.files.length, localized.hashedFiles);
+  assert.equal(localized.completeNoticesReadAndEmbedded, true); assert.equal(localized.exactNpmIntegrityAndFileHashesVerified, true);
+  assert.equal(localized.originalCdnByteEqualityClaimed, false); assert.equal(localized.independentSecurityAudit, false);
+  for (const p of lock.packages) { assert.equal(packages[p.root].integrity, p.integrity, p.root); assert.equal(packages[p.root].version, p.version, p.root); }
+  assert.equal(quine.localEvidence.unitCases, 25); assert.equal(quine.localEvidence.browserCases, 16);
+  for (const key of ['failed', 'skipped']) assert.equal(quine.localEvidence[key], 0, key);
+  for (const key of ['publicCatalogAdded', 'nativeAcceptance', 'originalUtilityExecuted']) assert.equal(quine.localEvidence[key], false, key);
+  assert.equal(quine.limits.workerHardDeadlineMs, 8000); assert.equal(quine.limits.previewBestEffortWallMs, 15000);
+  assert.equal(quine.limits.combinedInlinedCssMiB, 2);
+  const regression = task.currentLocalRegression;
+  assert.equal(regression.state, 'passed-local-working-tree-only'); assert.equal(regression.branch, queue.branch);
+  assert.equal(regression.node.cases, quine.localEvidence.unitLogContainsCombinedCases);
+  assert.equal(regression.node.includesQuineUnitCases, quine.localEvidence.unitCases);
+  assert.equal(regression.node.includesSharedDownloadObserverCases, task.firstCandidate.localEvidence.sharedDownloadObserver.unitCases);
+  assert.ok(regression.node.command.includes(quine.localEvidence.unitCommand.replace('node --test ', '')));
+  assert.equal(regression.chromium.suites.reduce((n, s) => n + s.tests, 0), regression.chromium.totalCases);
+  assert.deepEqual(regression.chromium.suites.map(s => s.utility), ['gcw', 'cipher', 'dice-ball', 'quine']);
+  for (const suite of regression.chromium.suites) { assert.equal(suite.tests, suite.pass); assert.equal(suite.fail, 0); assert.equal(suite.skipped, 0); }
+  assert.equal(regression.chromium.suites.at(-1).tests, quine.localEvidence.browserCases);
+  assert.equal(regression.hardwareIntegrity.cases, queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle').lastBoundedFollowup.localValidation.pythonCases);
+  assert.equal(regression.utilityBuilds.builds, regression.utilityBuilds.builtUtilities.length);
+  assert.ok(regression.utilityBuilds.builtUtilities.includes('quine-viewer')); assert.equal(regression.utilityBuilds.freshnessChecks, 12);
+  assert.equal(regression.packageChecks.commands, 6); assert.equal(regression.packageChecks.compiledApk, false);
+  assert.equal(regression.packageChecks.publicApps, queue.sourceAccounting.publicApps);
+  assert.equal(regression.packageChecks.networkApps, queue.sourceAccounting.networkApps);
+  assert.equal(regression.packageChecks.privateApps, queue.sourceAccounting.privateAndroidApps);
+  for (const scope of ['node', 'chromium', 'hardwareIntegrity']) for (const key of ['failed', 'skipped']) assert.equal(regression[scope][key], 0, `${scope}.${key}`);
+  for (const key of ['remoteWorkflowDispatched', 'publicCatalogAdded', 'nativeAcceptance', 'wholeBacklogComplete']) assert.equal(regression[key], false, key);
+  assert.ok(quine.localEvidence.freshnessCommandsVerified);
+  assert.ok(quine.localEvidence.outputIdentity.bytes <= 16 * 1024 * 1024); assert.match(quine.localEvidence.outputIdentity.sha256, /^[\da-f]{64}$/u);
+  assert.ok(quine.remainingGates.some(s => s.includes('rights'))); assert.ok(quine.remainingGates.some(s => s.includes('hostile-code CPU/memory')));
+  assert.ok(quine.nextActions.some(s => s.includes('bound archive'))); assert.ok(quine.nextActions.some(s => s.includes('sandbox/CSP')));
+  const workflow = read('.github/workflows/backlog-app-restoration-review.yml');
+  for (const marker of [quine.source, 'tests/quine-restoration*.mjs', 'tests/lib-quine-fixtures.mjs', 'tests/fixtures/quine-independent-zip.json', 'tests/quine-restoration.test.mjs', quine.localEvidence.browserCommand, 'dice-ball quine-viewer; do', 'quine-browser.log']) assert.ok(workflow.includes(marker), marker);
+  const browser = read('tests/quine-restoration-browser.mjs'); assert.ok(browser.includes('observeUtilityDownloads')); assert.match(browser, /eventsEnabled:\s*true/u);
+  const prompt = read(queue.copilotHandoff.prompt); assert.ok(prompt.includes(quine.source)); assert.ok(prompt.includes(quine.sha256));
+  assert.equal(backlog.nextTranche.find(t => t.id === task.id).status, task.state); assert.equal(backlog.activeContinuation.wholeBacklogComplete, false);
+});
+
+test('following ACME suite is separately pinned and static-only, not another completed runtime or blanket release permission', () => {
+  const task = queue.tasks.find(t => t.id === queue.nextExecutableTask), next = task.nextCandidate;
+  assert.equal(next.source, 'apps/acme_suite_quine.html'); assert.ok(task.sources.includes(next.source));
+  const source = readFileSync(new URL('../' + next.source, import.meta.url));
+  assert.equal(source.byteLength, next.bytes); assert.equal(createHash('sha256').update(source).digest('hex'), next.sha256);
+  assert.equal(next.state, 'pinned-candidate-for-local-review-not-implemented'); assert.equal(next.staticInspectionOnly, true); assert.equal(next.executedLocally, false); assert.equal(next.publicReleaseApproved, false);
+  assert.equal(next.initialStaticFindings.fullSourceReviewed, false); assert.equal(next.initialStaticFindings.cloudflareBeacon, true);
+  assert.ok(read('.github/workflows/backlog-app-restoration-review.yml').includes(next.source));
+  for (const text of ['Cloudflare', 'advertised 23-tool', 'ACME Labs']) assert.ok(read(queue.copilotHandoff.prompt).includes(text), text);
+  assert.ok(next.nextActions.some(s => s.includes('complete immutable module'))); assert.ok(next.nextActions.some(s => s.includes('rights/security/native/public')));
+  assert.equal(queue.releaseGate.wholeBacklogComplete, false); assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
+});
