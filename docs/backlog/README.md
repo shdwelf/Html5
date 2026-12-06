@@ -65,13 +65,13 @@ Translations are authored, **not independently linguistically reviewed**. The
 first German mobile run exposed real select overflow; the real control was fixed
 without weakening the 320px assertion. Failed receipts are retained.
 
-Current selected local acceptance is **205 Node cases** (13 files, including
+The now-merged multilingual checkpoint passed **205 Node cases** (13 files, including
 17 Dice, eight shared i18n and eight **static** ACME inspector cases), **50 actual
 Chromium workflows** (9 GCWizard + 10 cipher + 15 Dice + 16 Quine), and **49 Python
 hardware-integrity cases**, zero failures/skips. Four utility builds/12 freshness
 checks, six local package/catalog checks and the unchanged 33-output hardware
-rebuild are separate zero-exit controls. Read exact commands/receipt paths in
-`currentLocalRegression`; these totals overlap the focused results and are not
+rebuild are separate zero-exit controls. Read its exact commands/receipt paths in
+`multilingualCheckpointRegression`; these totals overlap the focused results and are not
 added to historical totals below. They do **not** establish ACME runtime,
 library-wide translation, new hardware prices/quotes/designs, independent
 rights/security/language review or current exact-head native acceptance.
@@ -85,6 +85,50 @@ without an established code root cause/fix or weakened gate. The remote receipt
 never certifies current/new edits. GitHub timestamps are literal external metadata,
 not new acquisition dates or an override of the editorial reference clock.
 No recipient encryption/upload was run.
+
+## Continuing here — authored ACME computational core, full suite still open
+
+PR **#270 is merged** at `da3b29ab14f614badb9020de05d990b02a4eec9f`
+(merge `ebdc69060d0173439eafcc77c0a1fe9c1d6e6a66`) after its two applicable
+checks passed. It delivered the scoped multilingual UI/inert ACME review, not
+new Android or independent language/security acceptance. The actual checkpoint
+comment is recorded in `copilotHandoff.checkpointCoordination`; i18n edits are
+complete, read-only Copilot coordination continues and local ACME edits remain
+reserved against concurrent work. No new remote implementation session started.
+
+The [next authored ACME core](../../tools/utility-restoration/acme-core.md) now
+implements **actual exact fractions/semiconvergents, bounded exact factoring,
+strict Gregorian/ISO dates, 78-column calendars, monotonic countdown state,
+Unicode/line/byte transforms, toy shuffle, literal highlighting, palindrome and
+escaped inert HTML output**. No new third-party runtime, original bundle execution,
+raw markup, fake live HTTP or Base64 “encryption” is used. A fixed four-second
+worker client owns cancellation, stale IDs/listeners, termination and URL release.
+
+**22 core Node cases / five actual Chromium computational-worker workflows pass,
+zero failures/skips**, including independent algorithms and an actual completed
+HTML export/byte readback/offline reboot preserving leading/trailing Unicode text.
+A real original synthetic infinite worker is terminated by the unchanged deadline;
+a subsequent job succeeds. The initial 20/2 unit receipt (one unreduced expected
+fraction and a real wrapper-newline defect) is retained; exact parser/file-readback
+controls were added, not weakened. Detailed bounds/independent controls are in the
+guide. These five are **not** adapted-suite UI/browser/lifecycle/native acceptance.
+
+Current aggregate controls are **227 selected Node cases / 14 files**, **55 actual
+Chromium workflows** (the unchanged 50 utility UI workflows plus five original
+core fixtures) and **49 Python hardware-integrity cases**, zero failures/skips.
+Exact commands/receipts are in `currentLocalRegression`, including separate four
+builds/12 freshness checks, six package checks and the retained 33-output hardware
+check. Counts overlap focused controls and never add to historical totals.
+The first aggregate retry also caught a real Quine mobile pointer/navigation
+race (15/16): the closing sidebar could still hit-test over the compiler button.
+A controlled two-second transition reproduced a `DIV#dropzone` hit, then passed
+with the existing real-hit predicate plus visible compiler-view receipt. No forced
+DOM click, fixed sleep, larger timeout or weaker consent/preview/mobile assertion
+was introduced. Failed and positive/negative focused receipts remain in the queue.
+The full ACME UI/dependency/notices review, integration of all repaired operations,
+files/editor/calendar notes, complete lifecycle/mobile/accessibility/self-export
+controls, six manual-only rows and security/rights/public/native gates remain open.
+The independent 356-row Pi research/design/BOM workstream is unchanged/incomplete.
 
 ## Earlier implementation evidence — recheck before relying on it
 
@@ -211,7 +255,8 @@ stay open. Nothing is added to the public catalog or pending-source accounting.
 The **dependency task remains in progress**. Its new pinned `nextCandidate` is
 `apps/acme_suite_quine.html` (498,003 bytes, SHA256
 `ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
-The ACME Labs suite is still **unimplemented and unexecuted**. Its maintained
+The complete adapted ACME suite UI is still **unimplemented and unexecuted**;
+the separate authored computational core is described below. Its maintained
 [inert review](../../tools/utility-restoration/acme-review.md) now covers every
 advertised registry row and authored route: **23 rows / 17 components / six
 manual-only rows**, six pinned module regions and eight inspector tests. Findings

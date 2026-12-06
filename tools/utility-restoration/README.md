@@ -487,3 +487,27 @@ Dependency versions/notices/byte identities and independent security remain open
 Implement bounded real local operations/refusals after the dependency plan; do not
 substitute a launcher shell or fabricate services. Public/native/rights gates and
 the independent hardware workstream stay open.
+
+
+### ACME computational tranche — actual core, no completed suite UI
+
+[The authored core and worker](acme-core.md) now implement exact best-denominator
+fractions (including semiconvergents), bounded exact factorization, strict real
+Gregorian/ISO date arithmetic, 78-column calendars, monotonic countdown state,
+Unicode/line/toy-shuffle text operations, exact binary reversal, literal
+highlighting, palindrome checking and safe escaped HTML output. These are real
+operations, not source listings or fabricated HTTP/encryption results.
+
+**22 additional Node cases / five actual Chromium worker workflows pass**, zero
+failures/skips: independent math/date controls, bounded refusals, cancellation,
+stale messages, actual four-second termination of an original synthetic worker,
+resource ownership and real saved HTML byte-readback/reboot with hostile/Unicode
+text and exact leading/trailing LF preservation. This is a separate original
+computational fixture, **not the adapted ACME UI**, new public app, crypto/network
+service, full dependency review or native acceptance. No original bundle ran.
+
+No new third-party runtime is used by these adapters. Full suite UI integration
+still needs legitimate exact React/DOM/icon/CSS dependencies/full notices and
+review of every retained/repaired route before execution. Keep all remaining
+manual-only/native/security/rights gates and the separate hardware workstream
+open. Do not call the 23-tool suite complete or replace it with this core harness.

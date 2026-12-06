@@ -72,6 +72,13 @@ security audit, runtime implementation or execution. Base64-as-encryption,
 fabricated HTTP/date outputs, unsafe HTML/SVG and unverified dependency/notices
 need repair/refusal before adapted execution. No new public app identity or
 source-rights/security/native approval is inferred.
+The follow-on [authored ACME computational core](../tools/utility-restoration/acme-core.md)
+now provides actual exact/bounded math/date/calendar/text/byte operations and a
+cancellable four-second worker client: **22 Node / five original actual Chromium
+computational workflows pass**, including real escaped HTML file readback/reboot.
+It uses no third-party runtime and never ran the original bundle. Full retained
+suite UI/dependency/notices integration and every remaining gate stay unfinished;
+the original internal test fixture is not substituted as a restored suite.
 
 The active queue also preserves the separate **`pi-hardware-price-shipping-eagle`**
 workstream: all **356 named entries / 29 groups**, one per entry, new versus
