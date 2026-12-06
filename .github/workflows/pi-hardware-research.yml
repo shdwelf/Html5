@@ -1,0 +1,50 @@
+name: Pi hardware research integrity (not procurement or CAD approval)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pi-hardware-research.yml'
+      - '.github/copilot-instructions.md'
+      - '.github/instructions/pi-hardware-research.instructions.md'
+      - '.github/prompts/complete-backlog.prompt.md'
+      - 'docs/backlog/queue.json'
+      - 'tools/pi-research/**'
+      - 'docs/catalogues/pi-hardware-catalogue.csv'
+      - 'docs/catalogues/pi-price-evidence.json'
+      - 'docs/catalogues/pi-design-evidence.json'
+      - 'docs/catalogues/pi-eagle-source-lock.json'
+      - 'docs/catalogues/pi-research/**'
+      - 'tests/test_pi_research.py'
+      - 'tests/pi-research-policy.test.mjs'
+      - 'tools/wikiinajar/public-corpus-policy.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pi-research-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  public-evidence-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install only hash-pinned workbook dependencies
+        run: python -m pip install --require-hashes -r tools/pi-research/requirements.txt
+      - name: Rebuild offline from the retained public native-source ZIP
+        run: python tools/pi-research/build.py --check --source-dir .cache/clean-checkout-native-source-control
+      - name: Run original synthetic controls and unchanged public-source audits
+        run: python -W error::ResourceWarning tests/test_pi_research.py -v
+      - name: Check operational research stays out of offline app corpora
+        run: node --test tests/pi-research-policy.test.mjs
+      # No source acquisition, orders, checkouts, private inventory, diagnostics
+      # upload, EAGLE execution, ERC/DRC, native/device or manufacturing signoff.

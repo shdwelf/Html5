@@ -1,0 +1,24 @@
+{
+  "scope": "Original public synthetic fixture generated independently with CPython zipfile; no imported project code.",
+  "producer": "CPython standard-library zipfile / ZIP_DEFLATED / fixed 2000-01-01 metadata",
+  "bytes": 629,
+  "sha256": "8adbe7d89a86cb64ecda0e23e4e46387202987a8f526d307817608f2ab00a0cb",
+  "archiveBase64": "UEsDBBQAAAAIAAAAISgFkzZ9IAAAACAAAAALAAAAZml4dHVyZS50eHTzzEtJLUgFEnklCs4BlSUZ+XkKUZ4BCsn5eSVF+TlcAFBLAwQUAAAICAAAACEo56+C/xIAAAAQAAAADgAAAHByb2plY3Qvz4AudHh0Cw1x07XQUcjLL1FwDjAxNgcAUEsDBBQAAAAIAAAAIShzjAUpBQEAAAABAAAJAAAAYnl0ZXMuYmluAQAB//4AAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1OT1BRUlNUVVZXWFlaW1xdXl9gYWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr/AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/UEsBAhQDFAAAAAgAAAAhKAWTNn0gAAAAIAAAAAsAAAAAAAAAAAAAAKSBAAAAAGZpeHR1cmUudHh0UEsBAhQDFAAACAgAAAAhKOevgv8SAAAAEAAAAA4AAAAAAAAAAAAAAKSBSQAAAHByb2plY3Qvz4AudHh0UEsBAhQDFAAAAAgAAAAhKHOMBSkFAQAAAAEAAAkAAAAAAAAAAAAAAKSBhwAAAGJ5dGVzLmJpblBLBQYAAAAAAwADAKwAAACzAQAAAAA=",
+  "members": [
+    {
+      "name": "fixture.txt",
+      "bytesBase64": "SW5kZXBlbmRlbnQgQ1B5dGhvbiBaSVAgY29udHJvbAo=",
+      "sha256": "faa68e53b6a8826bfdb4603129c6ff351fc1f1cb11bacebb0bf68e28e8e0caba"
+    },
+    {
+      "name": "project/π.txt",
+      "bytesBase64": "VVRGLTgsIG5vdCBDUDQzNw==",
+      "sha256": "50e57bf70158d5c037872bf0c284508eb9f8c167e03228325fe5e011ab5af20b"
+    },
+    {
+      "name": "bytes.bin",
+      "bytesBase64": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn+AgYKDhIWGh4iJiouMjY6PkJGSk5SVlpeYmZqbnJ2en6ChoqOkpaanqKmqq6ytrq+wsbKztLW2t7i5uru8vb6/wMHCw8TFxsfIycrLzM3Oz9DR0tPU1dbX2Nna29zd3t/g4eLj5OXm5+jp6uvs7e7v8PHy8/T19vf4+fr7/P3+/w==",
+      "sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880"
+    }
+  ]
+}

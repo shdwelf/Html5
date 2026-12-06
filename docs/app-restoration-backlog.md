@@ -38,15 +38,50 @@ all **116 focused / 43 new** cases; **4 Node contracts** and **12 actual
 Chromium workflows** additionally pass, with TypeScript/build freshness.
 [Exact commands, independent fixtures and limits](../tools/recovery-review/README.md).
 These are not a new catalog app, APK, security audit or funded-wallet approval.
-The next ordered implementation is **bounded dependency utilities**, then the
-separately gated wallet/ENS/Banano variants.
+The bounded dependency tranche has now delivered the complete **Dice/8-Ball**
+utility for ignored local review: original WebGL/CSS paths, all seven dice,
+localized pinned MIT Three r128, inert bounded custom answers/history, safe CSV,
+clean self HTML and guarded reset/clear/mode/visibility/resource cleanup.
+**16 Node / 11 actual Chromium cases pass**, including real files/reboot and
+independent face/EV/CSV controls. Both original variants and the shared modern
+Three dependency are unchanged. No public catalog/native/security/rights approval
+is inferred, so source-review counts remain unchanged. See
+[commands and limitations](../tools/utility-restoration/README.md#dice8-ball-first-bounded-dependency-utility).
+The **second utility, Quine Viewer**, is now also implemented for ignored local
+review: original tool DOM/CSS retained, exact dependency/license lock, bounded
+ZIP/CRC/path parsing, actual AST module/TSX/React compile, HTML/CSS/asset inlining,
+separate-consent opaque preview, saved offline exports, noopener tab and clean
+compiler self-download. **25 Node / 16 actual Chromium workflows pass** on original
+synthetic projects only; the original unsafe runtime and user/private projects
+were never executed. Hard 8-second worker termination and best-effort 15-second
+yielding preview expiry, cancel/stale/option/disposal controls and 320px behavior
+are covered. It is **not** full Vite/SSR/Node, a security audit or hostile-code
+CPU/memory/network isolation. Rights/security/public/native gates remain open.
+[Exact Quine commands and scope](../tools/utility-restoration/README.md#quine-viewer-second-bounded-dependency-utility).
+**Next: separately pinned ACME Labs suite inside the still-open dependency task**,
+then separately gated wallet/ENS/Banano variants. ACME has only inert static
+triage; complete module/tool/dependency/privacy/rights review and runtime remain
+unfinished. No new public catalog identity or source-review completion is inferred.
+
+The active queue also preserves the separate **`pi-hardware-price-shipping-eagle`**
+workstream: all **356 named entries / 29 groups**, one per entry, new versus
+used/refurbished/open-box, actual-seller consolidation and BOTH **Kingshill
+VI 00850 / Frederiksted VI 00840**. Its CSV/XLSX/report, partial source discoveries
+and two original Blueberry EAGLE pairs are not complete price/shipping/BOM/design
+research or additional restored apps. Read the
+[scoped Copilot instructions](../.github/instructions/pi-hardware-research.instructions.md)
+and [live evidence/tool guide](../tools/pi-research/README.md). Continue actual
+research and authorized engineering; retain unknown charges, missing/proprietary
+sources and rights/toolchain/quote blockers. Do not substitute this stream for
+app implementation, invent CAD or mark owner/native/security gates complete.
 
 PR263/264/265/266 are merged; [the baseline receipt](backlog/baseline.json)
 retains the successful disposable GEE installation and bf49's actual **21/21**
 native result. These old receipts do not certify new edits. Subsequent sections
 retain earlier scoped evidence, not a claim that old 109-app/local-only stages
-or earlier PR-open statuses describe the present. The linked private Copilot
-chat requires sign-in here: **no message was sent or Autopilot mode changed**.
+or earlier PR-open statuses describe the present. An earlier private Copilot
+chat access probe required sign-in; this local instruction update is not a
+session dispatch: **no message was sent or Autopilot mode changed**.
 
 ## Correction to the earlier “six restored apps” claim
 

@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createHash } from 'node:crypto';
-import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from '../tools/utility-restoration/common.mjs';
 import { createGcwBuild, GCW_TOOL_IDS } from '../tools/utility-restoration/gcw.mjs';
 import { browserDeps, withBrowser } from './lib-browser.mjs';
+import { observeUtilityDownloads } from './lib-utility-downloads.mjs';
 const deps=await browserDeps();if(!deps)throw Error('Actual Chromium is mandatory; run npm ci.');
 const parent=join(ROOT,'.cache/ordered-utilities/gcw-browser');await mkdir(parent,{recursive:true});const work=await mkdtemp(join(parent,'run-'));
 const app=join(work,'index.html');await writeFile(app,createGcwBuild().get('index.html'));
@@ -15,10 +16,9 @@ const fixture={id:'synthetic',gcCode:'GC-TEST',title:'SYNTHETIC NOTES ONLY',note
 const jsonFile=join(work,'synthetic-notes.json');await writeFile(jsonFile,JSON.stringify({schema:'gcw-notes/1',notes:[fixture]}));
 let browser;
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
-async function saved(directory,before,suffix){for(let n=0;n<100;n++){const names=(await readdir(directory)).filter(name=>!before.has(name)&&name.endsWith(suffix));if(names.length){const file=join(directory,names[0]);return{path:file,text:await readFile(file,'utf8')}}await delay(50)}assert.fail('No completed actual download '+suffix);}
 async function boot(tool='caesar',location=url,preload=false){
  const context=await browser.createBrowserContext(),page=await context.newPage(),errors=[],requests=[],violations=[];
- page.setDefaultTimeout(6000);await page.setViewport({width:1320,height:1000});const directory=await mkdtemp(join(work,'download-'));const cdp=await page.createCDPSession();await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',browserContextId:context.id,downloadPath:directory});
+ page.setDefaultTimeout(6000);await page.setViewport({width:1320,height:1000});const directory=await mkdtemp(join(work,'download-'));const cdp=await page.createCDPSession(),downloads=observeUtilityDownloads(cdp,directory);await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',browserContextId:context.id,downloadPath:directory,eventsEnabled:true});
  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',async d=>{errors.push('Unexpected dialog');await d.dismiss()});await page.exposeFunction('gcwViolation',x=>violations.push(x));
  await page.evaluateOnNewDocument((preload,fixture)=>{
   document.addEventListener('securitypolicyviolation',e=>window.gcwViolation(e.violatedDirective));
@@ -29,7 +29,7 @@ async function boot(tool='caesar',location=url,preload=false){
  },preload,fixture);
  await page.setRequestInterception(true);page.on('request',r=>{if(/^(file:|data:|blob:)/u.test(r.url()))void r.continue().catch(()=>{});else{requests.push(r.url());void r.abort().catch(()=>{})}});
  await page.goto(location+'#tool='+tool,{waitUntil:'load'});await page.waitForSelector(`main[data-gcw-tool="${tool}"]`);
- return{page,directory,async close(){try{assert.deepEqual(errors,[]);assert.deepEqual(requests,[],'no remote request attempts');assert.deepEqual(violations,[],'no hidden CSP failures')}finally{await context.close()}}};
+ return{page,directory,saved:downloads.saved,async close(){try{assert.deepEqual(errors,[]);assert.deepEqual(requests,[],'no remote request attempts');assert.deepEqual(violations,[],'no hidden CSP failures')}finally{downloads.dispose();await context.close()}}};
 }
 async function set(page,selector,value){await page.$eval(selector,(element,value)=>{const proto=element.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(element,value);element.dispatchEvent(new Event('input',{bubbles:true}));element.dispatchEvent(new Event('change',{bubbles:true}));},String(value));}
 async function route(page,tool){await page.evaluate(id=>{location.hash='tool='+id},tool);await page.waitForSelector(`main[data-gcw-tool="${tool}"]`);}
@@ -59,7 +59,7 @@ try{await withBrowser(deps,async instance=>{
    assert.equal(await p.evaluate(()=>window.__noteReads),0);assert.equal(await p.evaluate(()=>window.__noteWrites),0);
    await(await p.$('[data-gcw-import-notes]')).uploadFile(jsonFile);await p.waitForFunction(()=>document.querySelector('input[placeholder="e.g. The Berlin Enigma"]').value==='SYNTHETIC NOTES ONLY');
    assert.ok((await mainText(p)).includes('N 29 E 7'));assert.equal(await p.$('main img,main script'),null);assert.equal(await p.evaluate(()=>window.pwned),undefined);
-   let before=new Set(await readdir(r.directory));await p.click('[data-gcw-export-notes]');assert.deepEqual(JSON.parse((await saved(r.directory,before,'.json')).text).notes,[fixture]);
+   let before=new Set(await readdir(r.directory));await p.click('[data-gcw-export-notes]');assert.deepEqual(JSON.parse((await r.saved(before,'.json')).text).notes,[fixture]);
    await route(p,'caesar');await route(p,'scratchpad');assert.equal(await p.$eval('input[placeholder="e.g. The Berlin Enigma"]',n=>n.value),fixture.title,'notes survive navigation in session memory');
    await p.reload({waitUntil:'load'});await p.waitForSelector('main[data-gcw-tool="scratchpad"]');assert.notEqual(await p.$eval('input[placeholder="e.g. The Berlin Enigma"]',n=>n.value),fixture.title,'reload does not restore legacy notes automatically');
    await p.click('[data-gcw-legacy-notes]');await p.waitForFunction(()=>document.querySelector('input[placeholder="e.g. The Berlin Enigma"]').value==='SYNTHETIC NOTES ONLY');assert.equal(await p.evaluate(()=>window.__noteReads),1);
@@ -113,7 +113,7 @@ try{await withBrowser(deps,async instance=>{
  await test('self HTML download excludes session DOM/data and reboots the complete app offline',async()=>{
   const r=await boot('scratchpad'),p=r.page;let download;try{
    await(await p.$('[data-gcw-import-notes]')).uploadFile(jsonFile);await p.waitForFunction(()=>document.body.textContent.includes('SYNTHETIC NOTES ONLY'));
-   const before=new Set(await readdir(r.directory));await p.click('header button[title="Download offline HTML"]');download=await saved(r.directory,before,'.html');assert.ok(!download.text.includes('SYNTHETIC NOTES ONLY'));assert.ok(download.text.length>400000);
+   const before=new Set(await readdir(r.directory));await p.click('header button[title="Download offline HTML"]');download=await r.saved(before,'.html');assert.ok(!download.text.includes('SYNTHETIC NOTES ONLY'));assert.ok(download.text.length>400000);
   }finally{await r.close()}
   const reboot=await boot('morse',pathToFileURL(download.path).href);try{assert.ok((await mainText(reboot.page)).includes('Morse'));}finally{await reboot.close()}
  });

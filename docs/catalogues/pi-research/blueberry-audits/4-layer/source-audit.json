@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "validation_scope": "XML identity, explicit electrical references and source BOM reconciliation ONLY; not EAGLE ERC, DRC, simulation, power integrity, layout or manufacturing acceptance",
+  "eagle_schematic_version": "9.0.0",
+  "eagle_board_version": "9.0.0",
+  "schematic_sha256": "03d5e3eb21dbc863cbbc30606fd25f1764b4c333d026cb364942133f34e2d0c1",
+  "board_sha256": "4b35b62a4eedb61520f5cb0cfeeea530944c18a762c4cb54e88cdae1461df8b3",
+  "source_bom_sha256": "b33620dd5e0fb57b9038f7056fe2e82604b783131ff0d25aabbb48dbd70ae2ad",
+  "schematic_parts": 412,
+  "schematic_sheets": 6,
+  "board_elements": 202,
+  "board_signals": 172,
+  "reference_errors": [],
+  "pair_identity_mismatches": [],
+  "packaged_schematic_parts_absent_from_board": [],
+  "explicit_contact_net_mismatches": [],
+  "explicit_contact_count_schematic": 857,
+  "contact_count_board": 857,
+  "bom_reconciliation": {
+    "upstream_lines": 85,
+    "upstream_quantity_sum": 202,
+    "unique_upstream_references": 202,
+    "quantity_reference_count_disagreements": [],
+    "duplicate_references": {},
+    "board_elements_missing_from_upstream_bom": [],
+    "upstream_bom_references_not_on_board": [],
+    "explicit_mpn_lines": 2,
+    "limitations": "Value differences require manual units/assembly-option review. CAD values are not complete orderable MPNs. Non-electrical logo/frame elements are not automatically buy-parts."
+  },
+  "eagle_application_opened": false,
+  "erc_run": false,
+  "drc_run": false,
+  "manufacturing_ready": false,
+  "notes": [
+    "Original CAD bytes must remain unchanged; mismatches are findings, not instructions to silently repair upstream.",
+    "Embedded supply symbols have no purchasable package and are not included in board-element BOM.",
+    "Repository license metadata is not a blanket license for every embedded third-party library."
+  ]
+}

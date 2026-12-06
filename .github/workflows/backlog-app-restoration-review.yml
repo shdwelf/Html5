@@ -5,11 +5,18 @@ on:
     paths:
       - '.github/workflows/backlog-app-restoration-review.yml'
       - '.github/copilot-instructions.md'
+      - '.github/instructions/pi-hardware-research.instructions.md'
       - '.github/prompts/complete-backlog.prompt.md'
       - 'docs/backlog/**'
       - 'tools/utility-restoration/**'
       - 'tests/gcw-restoration*.mjs'
       - 'tests/cipher-restoration*.mjs'
+      - 'tests/dice-ball-restoration*.mjs'
+      - 'tests/quine-restoration*.mjs'
+      - 'tests/lib-quine-fixtures.mjs'
+      - 'tests/fixtures/quine-independent-zip.json'
+      - 'tests/lib-utility-downloads.mjs'
+      - 'tests/utility-downloads.test.mjs'
       - 'tests/lib-cipher-bindings.mjs'
       - 'tests/fixtures/gcw-utm-proj.json'
       - 'tests/fixtures/cipher-enigma-reference.json'
@@ -18,6 +25,13 @@ on:
       - 'tools/ctf-database/**'
       - 'tests/ctf-database*.mjs'
       - 'tests/backlog-handoff.test.mjs'
+      - 'docs/catalogues/pi-hardware-catalogue.csv'
+      - 'docs/catalogues/pi-*.json'
+      - 'docs/catalogues/pi-research/**'
+      - 'apps/hacker-dice-mystic-8-ball'
+      - 'apps/hacker-dice-mystic-8-ball-1'
+      - 'apps/quine_viewer (1).html'
+      - 'apps/acme_suite_quine.html'
       - 'apps/CTF_Problem_Database_Offline.html'
       - '.github/workflows/html5-offline-launcher-build.yml'
       - 'apps/network-topology/**'
@@ -98,14 +112,16 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .cache/app-backlog
-          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
-          for utility in gcwizard cipher-suite; do
+          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/quine-restoration.test.mjs tests/utility-downloads.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
+          for utility in gcwizard cipher-suite dice-ball quine-viewer; do
             node tools/utility-restoration/build-local.mjs "$utility"
             TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs "$utility" --check
             TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs "$utility" --check
           done
           node tests/gcw-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/gcw-browser.log
           node tests/cipher-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/cipher-browser.log
+          node tests/dice-ball-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/dice-ball-browser.log
+          node tests/quine-restoration-browser.mjs 2>&1 | tee .cache/app-backlog/quine-browser.log
       - name: Check immutable sources, deterministic packages and exact public inventory
         run: |
           node scripts/build-backlog-apps.mjs --prepare-companions
@@ -148,6 +164,8 @@ jobs:
             .cache/app-backlog/utilities-node.log
             .cache/app-backlog/gcw-browser.log
             .cache/app-backlog/cipher-browser.log
+            .cache/app-backlog/dice-ball-browser.log
+            .cache/app-backlog/quine-browser.log
             .cache/app-backlog/node-validation.log
             .cache/app-backlog/browser-validation.log
             .cache/app-backlog/haiku-browser-validation.log

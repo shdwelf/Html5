@@ -1,25 +1,25 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mkdir, mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from '../tools/utility-restoration/common.mjs';
 import { createCipherBuild, CIPHER_TABS } from '../tools/utility-restoration/cipher.mjs';
 import { browserDeps, withBrowser } from './lib-browser.mjs';
+import { observeUtilityDownloads } from './lib-utility-downloads.mjs';
 const deps=await browserDeps();if(!deps)throw Error('Actual Chromium is mandatory; run npm ci.');
 const parent=join(ROOT,'.cache/ordered-utilities/cipher-browser');await mkdir(parent,{recursive:true});const work=await mkdtemp(join(parent,'run-'));
 const app=join(work,'index.html');await writeFile(app,createCipherBuild().get('index.html'));const url=pathToFileURL(app).href;
 const fixture={schema:'cipher-recipe/1',input:'SYNTHETIC RECIPE 🌍 <img src="https://invalid.example/pixel" onerror="window.pwned=1">',recipe:[{opId:'to-base64',params:{}},{opId:'from-base64',params:{}}]};
 const recipeFile=join(work,'recipe.json');await writeFile(recipeFile,JSON.stringify(fixture));
 let browser;const delay=ms=>new Promise(r=>setTimeout(r,ms));
-async function saved(dir,before,suffix){for(let n=0;n<100;n++){const name=(await readdir(dir)).find(x=>!before.has(x)&&x.endsWith(suffix));if(name){const path=join(dir,name);return{path,text:await readFile(path,'utf8')}}await delay(50)}assert.fail('No completed actual download '+suffix)}
 async function boot(tab='enigma',location=url){
- const context=await browser.createBrowserContext(),page=await context.newPage(),errors=[],requests=[],violations=[];page.setDefaultTimeout(5000);await page.setViewport({width:1320,height:1000});const directory=await mkdtemp(join(work,'download-'));const cdp=await page.createCDPSession();await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',browserContextId:context.id,downloadPath:directory});
+ const context=await browser.createBrowserContext(),page=await context.newPage(),errors=[],requests=[],violations=[];page.setDefaultTimeout(5000);await page.setViewport({width:1320,height:1000});const directory=await mkdtemp(join(work,'download-'));const cdp=await page.createCDPSession(),downloads=observeUtilityDownloads(cdp,directory);await cdp.send('Browser.setDownloadBehavior',{behavior:'allow',browserContextId:context.id,downloadPath:directory,eventsEnabled:true});
  page.on('pageerror',e=>errors.push(e.message));page.on('dialog',async d=>{errors.push('Unexpected dialog: '+d.message());await d.dismiss()});await page.exposeFunction('cipherViolation',x=>violations.push(x));
  await page.evaluateOnNewDocument(()=>{document.addEventListener('securitypolicyviolation',e=>window.cipherViolation(e.violatedDirective));window.__storageOps=[];for(const method of ['getItem','setItem','removeItem']){const orig=Storage.prototype[method];Storage.prototype[method]=function(...args){window.__storageOps.push([method,args[0]]);return orig.apply(this,args)}}});
  await page.setRequestInterception(true);page.on('request',r=>{if(/^(file:|data:|blob:)/u.test(r.url()))void r.continue().catch(()=>{});else{requests.push(r.url());void r.abort().catch(()=>{})}});
  await page.goto(location+'#tab='+tab,{waitUntil:'load'});await page.waitForSelector(`main[data-cipher-tab="${tab}"]`);
- return{page,directory,async close(){try{assert.deepEqual(errors,[],'no uncaught errors/dialogs');assert.deepEqual(requests,[],'no remote requests attempted');assert.deepEqual(violations,[],'no masked CSP failures');assert.deepEqual(await page.evaluate(()=>window.__storageOps),[],'session-only: no Web Storage reads/writes')}finally{await context.close()}}};
+ return{page,directory,saved:downloads.saved,async close(){try{assert.deepEqual(errors,[],'no uncaught errors/dialogs');assert.deepEqual(requests,[],'no remote requests attempted');assert.deepEqual(violations,[],'no masked CSP failures');assert.deepEqual(await page.evaluate(()=>window.__storageOps),[],'session-only: no Web Storage reads/writes')}finally{downloads.dispose();await context.close()}}};
 }
 async function set(page,selector,value){await page.$eval(selector,(e,v)=>{const proto=e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(proto,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));},String(value));}
 async function setAll(page,selector,values){const rows=await page.$$(selector);assert.equal(rows.length,values.length);for(let i=0;i<values.length;i++)await rows[i].evaluate((e,v)=>{const p=e.tagName==='TEXTAREA'?HTMLTextAreaElement.prototype:HTMLInputElement.prototype;Object.getOwnPropertyDescriptor(p,'value').set.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}));},values[i]);}
@@ -54,7 +54,7 @@ try{await withBrowser(deps,async instance=>{browser=instance;
  });
  await test('actual recipe download/reimport rejects hostile schema/oversized files, stays memory-only and handles clipboard rejection',async()=>{
   const r=await boot('kitchen'),p=r.page;try{await(await p.$('[data-cipher-import-recipe]')).uploadFile(recipeFile);await p.waitForFunction(()=>document.querySelector('[aria-label="Recipe input"]').value.includes('SYNTHETIC RECIPE'));assert.equal(await p.$eval('[aria-label="Recipe output"]',n=>n.textContent),fixture.input);assert.equal(await p.$('main img,main script'),null);assert.equal(await p.evaluate(()=>window.pwned),undefined);
-   const before=new Set(await readdir(r.directory));await p.click('[data-cipher-export-recipe]');const downloaded=await saved(r.directory,before,'.json');assert.deepEqual(JSON.parse(downloaded.text),fixture);await p.click('[data-cipher-clear-recipe]');await(await p.$('[data-cipher-import-recipe]')).uploadFile(downloaded.path);await p.waitForFunction(()=>document.querySelector('[aria-label="Recipe input"]').value.includes('SYNTHETIC RECIPE'));assert.equal(await p.$eval('[aria-label="Recipe input"]',n=>n.value),fixture.input);
+   const before=new Set(await readdir(r.directory));await p.click('[data-cipher-export-recipe]');const downloaded=await r.saved(before,'.json');assert.deepEqual(JSON.parse(downloaded.text),fixture);await p.click('[data-cipher-clear-recipe]');await(await p.$('[data-cipher-import-recipe]')).uploadFile(downloaded.path);await p.waitForFunction(()=>document.querySelector('[aria-label="Recipe input"]').value.includes('SYNTHETIC RECIPE'));assert.equal(await p.$eval('[aria-label="Recipe input"]',n=>n.value),fixture.input);
    for(const[name,content]of [['invalid.json',JSON.stringify({...fixture,extra:true})],['oversized.json','x'.repeat(128*1024+1)]]){const path=join(work,name);await writeFile(path,content);await(await p.$('[data-cipher-import-recipe]')).uploadFile(path);await waitContains(p,'Import refused; session unchanged');assert.equal(await p.$eval('[aria-label="Recipe input"]',n=>n.value),fixture.input);}
    await p.evaluate(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('synthetic denied')}}}));await p.click('[aria-label="Copy recipe output"]');await waitContains(p,'Clipboard unavailable or denied');
    await route(p,'manual');await route(p,'kitchen');assert.equal(await p.$eval('[aria-label="Recipe input"]',n=>n.value),fixture.input,'same-session recipe survives navigation in memory');await p.reload({waitUntil:'load'});await p.waitForSelector('[aria-label="Recipe input"]');assert.ok(!(await p.$eval('[aria-label="Recipe input"]',n=>n.value)).includes('SYNTHETIC RECIPE'),'reload does not restore session work');
@@ -84,7 +84,7 @@ try{await withBrowser(deps,async instance=>{browser=instance;
   }finally{await r.close()}
  });
  await test('self HTML download excludes rendered session/recipe data and reopens all tabs fully offline',async()=>{
-  const r=await boot('kitchen'),p=r.page;let downloaded;try{await(await p.$('[data-cipher-import-recipe]')).uploadFile(recipeFile);await p.waitForFunction(()=>document.querySelector('[aria-label="Recipe input"]').value.includes('SYNTHETIC RECIPE'));const before=new Set(await readdir(r.directory));await p.click('button[data-cipher-download-html]');downloaded=await saved(r.directory,before,'.html');assert.ok(!downloaded.text.includes('SYNTHETIC RECIPE'));assert.ok(downloaded.text.length>1000000);}finally{await r.close()}
+  const r=await boot('kitchen'),p=r.page;let downloaded;try{await(await p.$('[data-cipher-import-recipe]')).uploadFile(recipeFile);await p.waitForFunction(()=>document.querySelector('[aria-label="Recipe input"]').value.includes('SYNTHETIC RECIPE'));const before=new Set(await readdir(r.directory));await p.click('button[data-cipher-download-html]');downloaded=await r.saved(before,'.html');assert.ok(!downloaded.text.includes('SYNTHETIC RECIPE'));assert.ok(downloaded.text.length>1000000);}finally{await r.close()}
   const reopened=await boot('chaocipher',pathToFileURL(downloaded.path).href);try{assert.ok((await text(reopened.page)).includes('CHAOCIPHER'));await route(reopened.page,'kitchen');assert.ok(!(await reopened.page.$eval('[aria-label="Recipe input"]',n=>n.value)).includes('SYNTHETIC RECIPE'));}finally{await reopened.close()}
  });
  });}finally{/* withBrowser owns the actual Chromium process. */}
