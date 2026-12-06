@@ -181,7 +181,25 @@ test('single-file build is deterministic, retains complete UI/notice and hash-CS
   assert.ok(document.querySelector('.dice-review').textContent.includes('no verified physics'));
   const receipt = JSON.parse(a.get('provenance.json'));
   assert.equal(receipt.outputs['index.html'].sha256, hash(html)); assert.equal(receipt.originalAnswerPoolsEqual, true);
+  assert.deepEqual(receipt.localization.locales, ['en', 'de', 'es']); assert.equal(receipt.localization.keys, 96);
+  assert.equal(receipt.localization.networkRequired, false); assert.equal(receipt.localization.payloadTranslation, false);
+  assert.deepEqual([...document.querySelectorAll('#dice-language option')].map(n => n.value), ['en', 'de', 'es']);
+  assert.ok(Object.hasOwn(receipt.authoredInputs, 'i18n.mjs')); assert.ok(Object.hasOwn(receipt.authoredInputs, 'dice-ball-locales.mjs'));
+  assert.equal(document.querySelector('#custom-input').dir, 'auto');
   for (const flag of ['publicCatalogAdded', 'redistributionRightsVerified', 'independentSecurityAudit', 'nativeAcceptance']) assert.equal(receipt.acceptance[flag], false, flag);
+});
+
+test('core errors expose stable translation keys/values without changing English diagnostics, RNG or export schemas', () => {
+  const core = make();
+  for (const [action, code, message, values] of [
+    [() => core.sides('junk'), 'error.die', 'Choose a supported die', {}],
+    [() => core.setMode('other'), 'error.mode', 'Unknown oracle mode', {}],
+    [() => core.addCustom('x'.repeat(4097)), 'error.inputLimit', 'At most 4096 input characters', { limit: 4096 }],
+    [() => core.addCustom('x'.repeat(161)), 'error.answerLimit', 'Use nonempty answers of at most 160 characters; no control bytes', { limit: 160 }],
+    [() => core.addCustom(Array.from({ length: 33 }, (_, i) => 'a' + i).join(',')), 'error.customLimit', 'At most 32 custom answers per mode; nothing added', { limit: 32 }],
+  ]) assert.throws(action, error => { assert.equal(error.code, code); assert.equal(error.message, message); assert.deepEqual(error.values, values); assert.ok(Object.isFrozen(error.values)); return true; });
+  const pending = core.beginRoll(6); assert.equal(pending.result, 1); core.finishRoll(pending.token);
+  assert.equal(parseCsv(core.csv())[0][0], 'Time (UTC; request time)'); assert.equal(parseCsv(core.csv())[1][1], 'Dice');
 });
 
 test('CLI is ignored-output only, deterministic across timezones, and rejects unrelated options/utility paths', () => {

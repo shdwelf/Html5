@@ -38,12 +38,53 @@ unblocked tasks. Another status-only round or unchanged workbook is not progress
 The private inventory stays ignored; the original terminal register, old receipt
 timestamps, app identities and strict release/native gates remain unchanged.
 
-**Dispatch state:** these are local working-tree instructions and a prompt, not
-an acknowledged/running Copilot session. The connector lookup for this handoff
-was unsupported. No message, issue/task, mode change or remote agent was started.
-A remote checkout cannot read uncommitted files: use a local repository-capable
-Agent on this branch or copy the prompt explicitly. Do not manufacture a cloud
-branch/task, publish private data or disable Assisted approvals to simulate access.
+**Dispatch state:** an actual `@copilot` backlog request was posted on
+[PR #269](https://github.com/shdwelf/Html5/pull/269#issuecomment-7457906164).
+The owner supplied Copilot's acknowledgement: repository/metadata **read-only**,
+no in-place checkout/terminal, no code/backlog edits or tests, and agreement to the
+fixed-branch/concurrency hold. This is acknowledged coordination, **not a running
+implementation session**. The Arena agent continues locally. No linked private
+chat access, cloud task/branch, Autopilot setting or tool grant is claimed.
+A remote checkout cannot read uncommitted files; keep concurrent work reserved
+until a committed checkpoint/explicit hold release, never disable Assisted gates
+or manufacture a cloud branch merely to simulate progress.
+
+## Owner-priority tranche — offline multilingual Dice UI
+
+The reusable `tools/utility-restoration/i18n.mjs` now drives **English / German /
+Spanish** Dice/8-Ball UI with **96 complete keys per language**: visible and
+accessible labels, placeholder, safety/rights text, current status/errors, history
+headings and display decimals. URL/browser preferences negotiate regional tags
+with English fallback; a labelled live selector needs no storage/network/API.
+
+This is **Dice/8-Ball only**, not library-wide translation. Original/custom answers,
+license text, CSV schema/values, UTC request timestamps and other-app wordlists
+are unchanged. Switching during a pending die/oracle operation changes no RNG,
+timer/token, typed input or record. Hostile/Unicode strings stay inert text.
+Translations are authored, **not independently linguistically reviewed**. The
+first German mobile run exposed real select overflow; the real control was fixed
+without weakening the 320px assertion. Failed receipts are retained.
+
+Current selected local acceptance is **205 Node cases** (13 files, including
+17 Dice, eight shared i18n and eight **static** ACME inspector cases), **50 actual
+Chromium workflows** (9 GCWizard + 10 cipher + 15 Dice + 16 Quine), and **49 Python
+hardware-integrity cases**, zero failures/skips. Four utility builds/12 freshness
+checks, six local package/catalog checks and the unchanged 33-output hardware
+rebuild are separate zero-exit controls. Read exact commands/receipt paths in
+`currentLocalRegression`; these totals overlap the focused results and are not
+added to historical totals below. They do **not** establish ACME runtime,
+library-wide translation, new hardware prices/quotes/designs, independent
+rights/security/language review or current exact-head native acceptance.
+
+**PR #269 is merged** at earlier head
+`b91b3063604e943a4e2b0895a63e9465bee7c1d3`, merge
+`d342043471db12add1294ea9fbb7889497a6b8dc`: 24 successful checks / seven explicit
+skips / no pending or failed checks. The initial Android/RSA failures are retained;
+failed-only reruns of the unchanged head passed (jobs 146093275347 / 146093279562),
+without an established code root cause/fix or weakened gate. The remote receipt
+never certifies current/new edits. GitHub timestamps are literal external metadata,
+not new acquisition dates or an override of the editorial reference clock.
+No recipient encryption/upload was run.
 
 ## Earlier implementation evidence — recheck before relying on it
 
@@ -137,7 +178,7 @@ completion/reset/clear/mode/background/resource races. The exact MIT Three r128
 npm alias and full notice are local; shared modern Three is unchanged. No claim
 of original CDN byte equality, physics/fairness/prediction or cryptographic use.
 
-**16 Node cases / 11 actual Chromium workflows passed, zero failures/skips**:
+**17 Dice Node + eight shared i18n cases / 15 actual Chromium workflows pass, zero failures/skips** (the original 16/11 receipt is historical):
 independent face/EV/CSV controls, actual WebGL pixels/context loss and CSS,
 inert hostile strings, synthetic late-callback/lifecycle fixtures, real CSV and
 session-free self HTML downloads/reboot, no startup network/storage and 320px UI.
@@ -170,18 +211,24 @@ stay open. Nothing is added to the public catalog or pending-source accounting.
 The **dependency task remains in progress**. Its new pinned `nextCandidate` is
 `apps/acme_suite_quine.html` (498,003 bytes, SHA256
 `ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
-That advertised 23-tool ACME Labs suite is **static-triaged only, unimplemented
-and unexecuted**. Review the complete inline module, real tool/dependency/rights
-scope, original Cloudflare beacon/fonts, storage, input/work/output limits and
-exports before execution. Do not treat advertised launchers/server/network demos
-as tested services, lose hardware research or reopen delivered utilities.
+The ACME Labs suite is still **unimplemented and unexecuted**. Its maintained
+[inert review](../../tools/utility-restoration/acme-review.md) now covers every
+advertised registry row and authored route: **23 rows / 17 components / six
+manual-only rows**, six pinned module regions and eight inspector tests. Findings
+include Base64 plaintext/password called encryption, raw HTML/SVG sinks,
+fabricated HTTP success, input-length-based date parsing and a false palindrome
+sample. Full dependency integrity/notices/semantic-security review is still open;
+this is not a runtime/full-source security approval. Resolve dependencies and
+repair/refuse those claims before adapted execution. Never substitute a launcher
+shell, fabricate services, lose hardware work or reopen delivered utilities.
 
 A pasted message about a **read-only Copilot chat** does not describe the tools
 of every agent. This repository-capable Arena session performed the local Dice
-and Quine implementations/tests; no external Copilot session was contacted or
-granted tools.
-Check actual current-session capabilities once, then execute where writes and a
-terminal exist instead of passing the same prompt around again.
+and Quine implementations/tests. Copilot has since received the PR request and
+the owner supplied its read-only acknowledgement, but no repository-capable
+Copilot execution or grant of tools occurred. Check actual session capabilities
+once, then execute here where writes and a terminal exist instead of recursively
+passing the same prompt around.
 
 ## Hardware follow-up — concrete but still incomplete
 
@@ -197,14 +244,14 @@ added. [Evidence IDs, limits and next rows](../../tools/pi-research/README.md#bo
 Both USVI gaps, all 356 entries and the 2026-11-17 reference label remain;
 no historical observations were mass-redated or date conflicts globally closed.
 
-## Current post-Quine validation — local working tree
+## Historical post-Quine / pre-i18n validation
 
-The completed local regressions apply to base HEAD
-`8128bd2b8f5d72a87045b31465434cee894fa21b` **plus the current uncommitted
-implementation**, on existing branch `arena/74f27a74-html5`. They do not certify
-the base commit alone, a remote checkout, every repository test or a native device.
-The dependency task's `currentLocalRegression` in `queue.json` records each exact
-command, suite count, scope and ignored receipt path.
+These pre-i18n local regressions used base
+`8128bd2b8f5d72a87045b31465434cee894fa21b` plus the then-working implementation,
+later committed as `b91b3063604e943a4e2b0895a63e9465bee7c1d3`. They do not certify
+subsequent edits, a remote checkout, every repository test or a native device.
+They are preserved under `previousLocalRegression` in `queue.json`; the newer
+`currentLocalRegression` and the following scoped tranche supersede their totals.
 
 | Completed check | Passed | Failed | Skipped |
 | --- | ---: | ---: | ---: |
@@ -296,16 +343,18 @@ pre-Quine baseline. Quine was not implemented then; its later local results are
 separate above. Other dependency utilities, wallets, hardware investigation and
 all release gates remain unfinished. Historical receipts do not certify later code.
 
-## Activate in your own Copilot session
+## If you later use a repository-capable Copilot session
 
 An earlier private-conversation access probe required **Sign in to GitHub**;
-that historical observation is not a fresh session check. This handoff updates
-repository files only: no message was sent, no Copilot task was created and no
-Autopilot mode was observed or changed. A repository file cannot change its mode
-or enqueue work, and a remote session cannot see uncommitted working-tree edits.
-Do not commit the private conversation URL or session identifier.
+that historical observation is not a fresh session check. That earlier handoff
+was instructions-only; the later PR269 request and owner-provided read-only
+acknowledgement are recorded above. No cloud implementation task/branch or
+Autopilot setting was created. A repository file cannot grant tools or change a
+mode; a remote session cannot see uncommitted local edits. Do not commit private
+conversation/session locators. This is optional setup guidance, not a request to
+repeat the already-acknowledged read-only handoff while local work can continue.
 
-In your signed-in Copilot UI:
+In a signed-in repository-capable Copilot UI:
 
 1. Open the intended conversation. If it only supports ordinary chat, use the
    repository-capable session context; attaching a repository as reading

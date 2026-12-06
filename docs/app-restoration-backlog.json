@@ -125,7 +125,7 @@
     {
       "id": "dependency-bound-utilities-portals",
       "status": "in-progress-local-utility-delivered",
-      "scope": "Dice/8-Ball and Quine Viewer are complete ignored/local-only utility implementations, not new public apps. Dice retains original 3D/CSS and pinned MIT Three r128 with 16 Node / 11 Chromium controls. Quine retains original tool layout with bounded ZIP/CRC/path parsing, real AST module compile and HTML/CSS/assets, separate-consent opaque previews, saved/offline exports and clean self-download; 25 Node / 16 Chromium controls pass on authored synthetic projects only, not the original runtime. ACME Labs suite is the next separately pinned static-only review candidate. Other utilities and rights/security/public/native gates remain open. See tools/utility-restoration/README.md and docs/backlog/queue.json."
+      "scope": "Dice/8-Ball and Quine Viewer remain complete ignored/local-only implementations, not new public apps. Dice now has offline English/German/Spanish UI with a reusable text-only i18n foundation: 17 Dice unit + eight foundation cases and 15 Chromium workflows. Original/custom answers, CSV/UTC/license remain unchanged; not library-wide or independent linguistic review. Quine remains 25 Node / 16 Chromium workflows on original synthetic projects. ACME has inert review of 23 advertised rows/17 authored routes/six manual-only rows and eight inspector tests, not a runtime/dependency/security approval. Other utilities and rights/security/public/native gates remain open. See tools/utility-restoration/README.md and docs/backlog/queue.json."
     },
     {
       "id": "other-wallet-ens-banano-variants",
@@ -724,6 +724,6 @@
     "additionalResearchTask": "pi-hardware-price-shipping-eagle",
     "hardwareInstructions": ".github/instructions/pi-hardware-research.instructions.md",
     "separateWorkstreamMeaning": "The 356-row hardware research/design gaps are tracked in the active queue and do not add app identities or close app/rights/native gates.",
-    "currentLocalUtility": "dice-ball and quine-viewer: implemented-locally-release-blocked; dependency task remains in progress, next candidate is the separately pinned ACME Labs suite (static triage only)."
+    "currentLocalUtility": "dice-ball (offline English/German/Spanish UI) and quine-viewer: implemented-locally-release-blocked. ACME is next: all 23 registry rows/17 authored components statically reviewed with six manual-only rows; no ACME runtime/full dependency-security approval. See active queue for scoped current/historical test receipts."
   }
 }
