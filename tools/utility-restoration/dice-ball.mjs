@@ -6,6 +6,8 @@ import { JSDOM } from 'jsdom';
 import { ROOT, hash, once } from './common.mjs';
 import { createDiceBallCore } from './dice-ball-core.mjs';
 import { installDiceBall } from './dice-ball-runtime.mjs';
+import { createUtilityI18n, validateUtilityMessages } from './i18n.mjs';
+import { DICE_LOCALES, DICE_MESSAGES } from './dice-ball-locales.mjs';
 
 export const DICE_SOURCE = Object.freeze({ file: 'apps/hacker-dice-mystic-8-ball', bytes: 47383, sha256: '8fb4346da59402cf73edc89832d5398b2e21141501e16e05b62f3c8a053fcbc7' });
 export const DICE_ALTERNATE = Object.freeze({ file: 'apps/hacker-dice-mystic-8-ball-1', bytes: 26706, sha256: 'eb34fc8636575f906e13ae906c45484711e88bd685b5b04be99b4678045c0658' });
@@ -82,7 +84,7 @@ export function diceScript(snapshot = readDiceSource()) {
   roll3D = roll3D.slice(0, resultStart) + '            diceResult = result;\n        }';
   patches.set('rollDice3D', roll3D);
   let animate = once(original('animate'), 'animationId = requestAnimationFrame(animate);', 'animationId = null;\n            if (!APP.animating()) return;\n            animationId = requestAnimationFrame(animate);');
-  animate = once(animate, 'renderer.render(scene, camera);', "try { renderer.render(scene, camera); } catch { APP.fallback('Rendering failed; switched to CSS'); }");
+  animate = once(animate, 'renderer.render(scene, camera);', "try { renderer.render(scene, camera); } catch { APP.fallback('feedback.renderReason'); }");
   patches.set('animate', animate);
   let resize = once(original('onWindowResize'), "const canvas = document.getElementById('dice-canvas');", "if (renderKind !== 'webgl' || !renderer) return;\n            const canvas = document.getElementById('dice-canvas');");
   resize = once(resize, 'const width = container.clientWidth;', 'const width = Math.max(1, container.clientWidth);');
@@ -153,9 +155,14 @@ const VIEW = {
   dispose() { disposeWebGL(); window.removeEventListener('resize', onWindowResize); }
 };
 const DICE_CORE = createDiceBallCore({ answers: { standard: standardAnswers, hacker: hackerAnswers } });
-const APP = installDiceBall({ core: DICE_CORE, view: VIEW, pristine: pristineHtml });
+let requestedLanguage = null;
+try { requestedLanguage = new URL(location.href).searchParams.get('lang'); } catch {}
+const I18N = createUtilityI18n({ locales: DICE_LOCALES, messages: DICE_MESSAGES, preferences: [requestedLanguage, ...(navigator.languages ?? [navigator.language])] });
+const APP = installDiceBall({ core: DICE_CORE, view: VIEW, pristine: pristineHtml, i18n: I18N });
 APP.init();`;
-  const script = `const pristineHtml = '<!doctype html>\\n' + document.documentElement.outerHTML;\nconst createDiceBallCore = ${createDiceBallCore.toString()};\nconst installDiceBall = ${installDiceBall.toString()};\n${legacy}\n${viewCode}`;
+  validateUtilityMessages({ locales: DICE_LOCALES, messages: DICE_MESSAGES });
+  const inlineJson = value => JSON.stringify(value).replaceAll('<', '\\u003c').replaceAll('\u2028', '\\u2028').replaceAll('\u2029', '\\u2029');
+  const script = `const pristineHtml = '<!doctype html>\\n' + document.documentElement.outerHTML;\nconst createUtilityI18n = ${createUtilityI18n.toString()};\nconst DICE_LOCALES = ${inlineJson(DICE_LOCALES)};\nconst DICE_MESSAGES = ${inlineJson(DICE_MESSAGES)};\nconst createDiceBallCore = ${createDiceBallCore.toString()};\nconst installDiceBall = ${installDiceBall.toString()};\n${legacy}\n${viewCode}`;
   parse(script, { ecmaVersion: 'latest', sourceType: 'module' });
   if (/<\/script/iu.test(script)) throw Error('Dice unsafe script terminator');
   return script;
@@ -191,7 +198,40 @@ export function createDiceBuild() {
   const banner = document.createElement('aside'); banner.className = 'dice-review'; banner.setAttribute('role', 'note');
   banner.innerHTML = `<strong>Local restored snapshot — not a public release.</strong><p>Entertainment only. Math.random toy selection is independent of the decorative mesh: no verified physics, face orientation, gambling fairness, prediction or cryptographic security. D10/D100 are visual proxies; CSS uses a decorative cube for every die. Retains the supplied 18 standard answers and 9 group-name answers, not a live service or endorsement.</p><p>History (last 100 entries), statistics and custom answers are session memory only. Reset cancels a pending die; mode/custom edits cancel a pending oracle; Clear History/Stop/backgrounding cancel both. CSV is an explicit plaintext export with escaped formula starts. HTML self-download excludes your session. No import, persistent storage, telemetry or network.</p><p>Original application provenance/redistribution rights, independent security and native/device acceptance remain open. Three.js 0.128.0 is separately pinned and MIT-licensed; that does not license the whole app.</p><div class="dice-toolbar"><button id="dice-stop" type="button">Stop animations / pending results</button><button id="dice-self" type="button">Download offline app (no session)</button><button id="dice-css" type="button">Use CSS fallback</button></div><p id="dice-feedback" role="status" aria-live="polite"></p><details><summary>Three.js MIT notice</summary><pre>${escape(dependency.license)}</pre></details>`;
   document.body.prepend(banner);
-  document.querySelector('style').textContent += '\nhtml,body{max-width:100%;overflow-wrap:anywhere}.container,.panel,.flex-group{min-width:0}.dice-review{max-width:1200px;width:100%;padding:12px;border:1px solid #58a6ff;border-radius:8px;margin:0 0 16px;background:#102331;font:13px/1.5 system-ui,sans-serif}.dice-review p{margin:8px 0}.dice-review pre{white-space:pre-wrap;overflow-wrap:anywhere}.dice-toolbar{display:flex;flex-wrap:wrap;gap:8px}.dice-toolbar button{font-size:13px;white-space:normal;max-width:100%}.tag{max-width:100%;overflow-wrap:anywhere}.tag .remove-tag{padding:0 8px;flex-shrink:0}.ball-answer{overflow-wrap:anywhere;white-space:normal}.ball-window{max-height:100%;overflow:auto;overflow-wrap:anywhere}.history-table td{min-width:0;overflow-wrap:anywhere}:focus-visible{outline:2px solid #79c0ff;outline-offset:3px}.canvas-overlay{max-width:100%;font-size:11px}.dice-review [data-error="true"]{color:#ffb2aa}';
+  document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr';
+  const mark = (node, key) => {
+    if (!node || !Object.hasOwn(DICE_MESSAGES.en, key)) throw Error('Dice translated binding drift: ' + key);
+    node.dataset.i18n = key; node.textContent = DICE_MESSAGES.en[key];
+  };
+  const bindings = [
+    ['header h1', 'app.title'], ['header .subtitle', 'app.subtitle'], ['#roll-btn', 'action.roll'], ['#dice-reset', 'action.reset'],
+    ['.canvas-overlay', 'die.overlay'], ['#canvas-loading', 'die.loading'], ['#mode-standard', 'mode.standard'], ['#mode-hacker', 'mode.hacker'],
+    ['.panel h3', 'custom.title'], ['.input-hint', 'custom.hint'], ['#answers-add', 'action.add'], ['#answers-clear', 'action.clearAnswers'],
+    ['#history-clear', 'action.clearHistory'], ['#history-export', 'action.csv'], ['#dice-stop', 'action.stop'], ['#dice-self', 'action.self'], ['#dice-css', 'action.css'],
+    ['.dice-review strong', 'review.title'], ['.dice-review summary', 'review.notice'],
+  ];
+  for (const [selector, key] of bindings) {
+    const nodes = document.querySelectorAll(selector); if (nodes.length !== 1) throw Error('Dice translated selector drift: ' + selector);
+    mark(nodes[0], key);
+  }
+  ['panel.dice', 'panel.ball', 'panel.history'].forEach((key, i) => mark(document.querySelectorAll('.panel h2')[i], key));
+  ['stat.total', 'stat.odds', 'stat.average', 'stat.expected'].forEach((key, i) => mark(document.querySelectorAll('.stat-label')[i], key));
+  ['review.toy', 'review.memory', 'review.rights'].forEach((key, i) => mark(banner.querySelectorAll(':scope > p')[i], key));
+  for (const option of options) mark(option, 'die.' + option.value);
+  const ballHint = ball.nextElementSibling;
+  if (ballHint?.textContent.trim() !== 'Click the 8-Ball to consult the oracle.') throw Error('Dice original oracle hint drift');
+  mark(ballHint, 'ball.hint');
+  for (const [node, attribute, key] of [[document.getElementById('dice-type'), 'aria-label', 'die.label'], [ball, 'aria-label', 'ball.label'], [input, 'aria-label', 'custom.label'], [input, 'placeholder', 'custom.placeholder']]) {
+    node.setAttribute('data-i18n-' + attribute, key); node.setAttribute(attribute, DICE_MESSAGES.en[key]);
+  }
+  input.dir = 'auto';
+  const languageRow = document.createElement('div'); languageRow.className = 'dice-language';
+  const label = document.createElement('label'); label.htmlFor = 'dice-language'; mark(label, 'locale.label');
+  const languageSelect = document.createElement('select'); languageSelect.id = 'dice-language';
+  for (const locale of DICE_LOCALES) { const option = document.createElement('option'); option.value = locale.id; option.lang = locale.id; option.textContent = locale.label; languageSelect.append(option); }
+  languageRow.append(label, languageSelect);
+  const coverage = document.createElement('p'); mark(coverage, 'locale.scope'); banner.prepend(languageRow); banner.append(coverage);
+  document.querySelector('style').textContent += '\nhtml,body{max-width:100%;overflow-wrap:anywhere}.container,.panel,.flex-group{min-width:0}.dice-review{max-width:1200px;width:100%;padding:12px;border:1px solid #58a6ff;border-radius:8px;margin:0 0 16px;background:#102331;font:13px/1.5 system-ui,sans-serif}.dice-review p{margin:8px 0}.dice-review pre{white-space:pre-wrap;overflow-wrap:anywhere}.dice-toolbar{display:flex;flex-wrap:wrap;gap:8px}.dice-toolbar button{font-size:13px;white-space:normal;max-width:100%}.tag{max-width:100%;overflow-wrap:anywhere}.tag .remove-tag{padding:0 8px;flex-shrink:0}.ball-answer{overflow-wrap:anywhere;white-space:normal}.ball-window{max-height:100%;overflow:auto;overflow-wrap:anywhere}.history-table td{min-width:0;overflow-wrap:anywhere}:focus-visible{outline:2px solid #79c0ff;outline-offset:3px}.canvas-overlay{max-width:100%;font-size:11px}.dice-review [data-error="true"]{color:#ffb2aa}.dice-language{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}.dice-language label{font-weight:600}#dice-language{max-width:100%;width:230px;min-width:0;font-size:14px}.tag bdi{min-width:0;overflow-wrap:anywhere}#dice-type{max-width:100%;min-width:0}';
   const codeHash = code => createHash('sha256').update(code).digest('base64');
   const policy = `default-src 'none'; script-src 'sha256-${codeHash(dependency.code)}' 'sha256-${codeHash(script)}'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'`;
   if (/<\/script/iu.test(dependency.code)) throw Error('Unsafe dependency terminator');
@@ -205,7 +245,8 @@ export function createDiceBuild() {
     selection: 'Complete 47,383-byte 3D/CSS edition selected; separate 26,706-byte canvas/collapsible-panel edition remains unchanged and is not silently counted as another restoration.',
     originalAnswerPoolsEqual: JSON.stringify(snapshot.answers) === JSON.stringify(alternate.answers),
     dependency: DICE_THREE,
-    authoredInputs: Object.fromEntries(['dice-ball.mjs', 'dice-ball-core.mjs', 'dice-ball-runtime.mjs'].map(name => [name, hash(readFileSync(join(ROOT, 'tools/utility-restoration', name)))])),
+    localization: { ...validateUtilityMessages({ locales: DICE_LOCALES, messages: DICE_MESSAGES }), scope: 'Dice/8-Ball UI only, not other utilities, imported/user answers, license text, UTC timestamps or stable CSV schema. Session-only selection; optional lang URL preference then browser language, with English fallback. Authored translations, not independent linguistic review.' },
+    authoredInputs: Object.fromEntries(['dice-ball.mjs', 'dice-ball-core.mjs', 'dice-ball-runtime.mjs', 'i18n.mjs', 'dice-ball-locales.mjs'].map(name => [name, hash(readFileSync(join(ROOT, 'tools/utility-restoration', name)))])),
     outputs: { 'index.html': { bytes: Buffer.byteLength(html), sha256: hash(html) } },
     acceptance: { localReviewOnly: true, publicCatalogAdded: false, redistributionRightsVerified: false, independentSecurityAudit: false, nativeAcceptance: false, wageringOrCryptographicRandomness: false },
   };

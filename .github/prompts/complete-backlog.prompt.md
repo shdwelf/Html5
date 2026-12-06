@@ -93,8 +93,11 @@ select Allow all or disable safeguards merely to automate backlog execution.
 
 ## Current continuation: execute both workstreams, not another completion claim
 
-This prompt is a repository handoff, **not evidence that Copilot was contacted,
-started, switched into Autopilot or finished anything**. A remote session cannot
+This prompt alone is not dispatch evidence. An actual PR269 `@copilot` request
+was posted, and the owner supplied a **read-only** acknowledgement: no in-place
+checkout/terminal, changes or tests. That is not a repository-capable running
+implementation session, Autopilot activation or backlog completion. Respect its
+validation/concurrency hold and the actual checkpoint recorded in the queue. A remote session cannot
 see uncommitted working-tree changes. Use a repository-capable Agent session on
 the existing branch in place, or explicitly report missing files/access. Do not
 create a cloud-agent branch, issue, PR or external message merely to simulate
@@ -145,8 +148,13 @@ utility and a pinned, separately preserved canvas variant. The compatible
 MIT Three.js r128 package is localized through the exact `three-r128` npm alias;
 the shared modern Three dependency is unchanged. Original CDN byte equality
 is NOT claimed. See `firstCandidate.localEvidence` and
-`tools/utility-restoration/README.md`: **16 Node / 11 actual Chromium cases**
-passed locally, not remotely or on a physical/native host. Re-run its maintained
+`tools/utility-restoration/README.md`: **17 Dice Node + eight shared i18n / 15
+actual Chromium cases** pass locally, not remotely or on a physical/native host.
+The owner-priority offline English/German/Spanish UI tranche uses `i18n.mjs` and
+96 complete authored keys per language. Preserve text-only translation,
+URL/browser negotiation/English fallback and presentation-only session changes;
+never translate source/custom answers, licenses, CSV/UTC schemas or cryptographic
+wordlists. This is Dice-only, not all apps or independently reviewed translations. Re-run its maintained
 build/check/tests if you change it; do not restore it again as unimplemented.
 Do not invent an unsupported import feature, physics/fairness/prediction claim
 or rights/public-release approval. All those gates remain separate.
@@ -168,12 +176,17 @@ fallback, independent security, rights/public/native/device approval is implied.
 Continue the same dependency task with its separately pinned `nextCandidate`,
 **ACME Labs** `apps/acme_suite_quine.html` (498,003 bytes; SHA256
 `ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
-This advertised 23-tool suite has only inert DOM/Acorn/resource triage and
-has NOT been fully reviewed, implemented or executed. Read its complete inline
-module and every real operation, distinguish local tools from server/network
-simulations or live-service/rights gates, remove original **Cloudflare** beacon/
-font/preconnect/modulepreload connections, review storage/DOM/self-download and
-pin legitimate dependencies/notices before authorized local execution. Do not
+The advertised 23-tool suite now has an inert all-row/authored-route review:
+**23 registry rows, 17 components, six manual-only rows**, six contiguous pinned
+module regions and eight inspector cases in `tests/acme-review.test.mjs`. Read
+`tools/utility-restoration/acme-review.md` / `acme-review.mjs`. This is NOT a full
+dependency/security review or an implemented/executed ACME runtime. Its claimed
+SecurePage embeds Base64 plaintext/password, HTTP ping invents success metrics,
+date_parse derives results from input length and HTML/SVG sinks are unsafe.
+Read/verify the complete immutable module and every operation; adopt legitimate
+exact dependencies/full notices, remove original **Cloudflare** beacon/fonts/
+preconnect/modulepreload and implicit storage/self-download problems, and
+repair/refuse fabricated/unsafe operations before authorized local execution. Do not
 substitute a branded launcher shell or fabricate servers. Add independent real
 algorithm/refusal/error/cancel/export/self-reopen/320px Chromium checks. Keep all
 rights/security/native/public gates open; record precise blockers and continue

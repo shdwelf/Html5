@@ -42,10 +42,15 @@ The bounded dependency tranche has now delivered the complete **Dice/8-Ball**
 utility for ignored local review: original WebGL/CSS paths, all seven dice,
 localized pinned MIT Three r128, inert bounded custom answers/history, safe CSV,
 clean self HTML and guarded reset/clear/mode/visibility/resource cleanup.
-**16 Node / 11 actual Chromium cases pass**, including real files/reboot and
+**17 Dice Node + eight shared i18n / 15 actual Chromium cases pass**, including real files/reboot and
 independent face/EV/CSV controls. Both original variants and the shared modern
-Three dependency are unchanged. No public catalog/native/security/rights approval
-is inferred, so source-review counts remain unchanged. See
+Three dependency are unchanged. The owner-priority multilingual tranche adds
+**English/German/Spanish UI**, 96 complete keys per locale, a reusable text-only
+foundation, accessible live selection/locale decimals and English fallback with
+no storage/network. Source/custom answers, license, CSV/UTC and cryptographic
+wordlists stay unchanged. This is Dice-only, not library-wide or independently
+language-reviewed. No public catalog/native/security/rights approval is inferred,
+so source-review counts remain unchanged. See
 [commands and limitations](../tools/utility-restoration/README.md#dice8-ball-first-bounded-dependency-utility).
 The **second utility, Quine Viewer**, is now also implemented for ignored local
 review: original tool DOM/CSS retained, exact dependency/license lock, bounded
@@ -59,9 +64,14 @@ are covered. It is **not** full Vite/SSR/Node, a security audit or hostile-code
 CPU/memory/network isolation. Rights/security/public/native gates remain open.
 [Exact Quine commands and scope](../tools/utility-restoration/README.md#quine-viewer-second-bounded-dependency-utility).
 **Next: separately pinned ACME Labs suite inside the still-open dependency task**,
-then separately gated wallet/ENS/Banano variants. ACME has only inert static
-triage; complete module/tool/dependency/privacy/rights review and runtime remain
-unfinished. No new public catalog identity or source-review completion is inferred.
+then separately gated wallet/ENS/Banano variants. ACME now has an
+[inert all-row/authored-route review](../tools/utility-restoration/acme-review.md):
+**23 advertised rows / 17 components / six manual-only rows**, six pinned module
+regions and eight inspector cases. This is not a full embedded-dependency or
+security audit, runtime implementation or execution. Base64-as-encryption,
+fabricated HTTP/date outputs, unsafe HTML/SVG and unverified dependency/notices
+need repair/refusal before adapted execution. No new public app identity or
+source-rights/security/native approval is inferred.
 
 The active queue also preserves the separate **`pi-hardware-price-shipping-eagle`**
 workstream: all **356 named entries / 29 groups**, one per entry, new versus
@@ -80,8 +90,11 @@ retains the successful disposable GEE installation and bf49's actual **21/21**
 native result. These old receipts do not certify new edits. Subsequent sections
 retain earlier scoped evidence, not a claim that old 109-app/local-only stages
 or earlier PR-open statuses describe the present. An earlier private Copilot
-chat access probe required sign-in; this local instruction update is not a
-session dispatch: **no message was sent or Autopilot mode changed**.
+chat access probe required sign-in. A later actual PR269 `@copilot` backlog
+request was posted; the owner supplied a read-only acknowledgement without a
+checkout/terminal, edits or tests. That is coordination, **not an implementation
+session or Autopilot-mode change**. The local Arena agent continues on the fixed
+branch while exact-head merge checks and concurrency holds remain separate.
 
 ## Correction to the earlier “six restored apps” claim
 

@@ -1,24 +1,29 @@
 /** Bounded entertainment-only state; no storage, imports, network or HTML. */
 export function createDiceBallCore({ answers, random = Math.random, now = Date.now } = {}) {
+  // Stable UI error keys preserve English diagnostics/API behavior and keep
+  // translation out of random selection, payloads and machine-readable data.
+  function refuse(code, message, values = {}) {
+    const error = new Error(message); error.code = code; error.values = Object.freeze({ ...values }); throw error;
+  }
   const SIDES = Object.freeze([4, 6, 8, 10, 12, 20, 100]);
   const limits = Object.freeze({ input: 4096, answer: 160, customPerMode: 32, history: 100 });
   const modes = ['standard', 'hacker'];
   const base = {}, custom = { standard: [], hacker: [] };
   for (const mode of modes) {
     const values = answers?.[mode];
-    if (!Array.isArray(values) || !values.length || values.length > 100 || values.some(s => typeof s !== 'string' || !s.trim() || s.length > limits.answer)) throw Error('Invalid original answer pool');
+    if (!Array.isArray(values) || !values.length || values.length > 100 || values.some(s => typeof s !== 'string' || !s.trim() || s.length > limits.answer)) refuse('error.pool', 'Invalid original answer pool');
     base[mode] = Object.freeze([...values]);
   }
-  if (typeof random !== 'function' || typeof now !== 'function') throw Error('Missing random/clock provider');
+  if (typeof random !== 'function' || typeof now !== 'function') refuse('error.provider', 'Missing random/clock provider');
   let mode = 'standard', history = [], count = 0, sum = 0, sequence = 0;
   let roll = null, ball = null, lastRoll = null, lastBall = null;
   const validMode = value => {
-    if (!modes.includes(value)) throw Error('Unknown oracle mode');
+    if (!modes.includes(value)) refuse('error.mode', 'Unknown oracle mode');
     return value;
   };
   function sides(value) {
     if (typeof value === 'string' && /^(4|6|8|10|12|20|100)$/u.test(value)) value = Number(value);
-    if (!SIDES.includes(value)) throw Error('Choose a supported die');
+    if (!SIDES.includes(value)) refuse('error.die', 'Choose a supported die');
     return value;
   }
   function odds(value) {
@@ -27,16 +32,16 @@ export function createDiceBallCore({ answers, random = Math.random, now = Date.n
   }
   function pick(length) {
     const value = random();
-    if (!Number.isFinite(value) || value < 0 || value >= 1) throw Error('Random source refused');
+    if (!Number.isFinite(value) || value < 0 || value >= 1) refuse('error.random', 'Random source refused');
     return Math.floor(value * length);
   }
   function timestamp() {
     const value = now();
-    if (!Number.isSafeInteger(value) || value < 0 || value > 8640000000000000) throw Error('Clock refused');
+    if (!Number.isSafeInteger(value) || value < 0 || value > 8640000000000000) refuse('error.clock', 'Clock refused');
     return new Date(value).toISOString();
   }
   function token() {
-    if (sequence >= Number.MAX_SAFE_INTEGER) throw Error('Session limit reached; reload');
+    if (sequence >= Number.MAX_SAFE_INTEGER) refuse('error.session', 'Session limit reached; reload');
     return ++sequence;
   }
   function record(entry) {
@@ -47,7 +52,7 @@ export function createDiceBallCore({ answers, random = Math.random, now = Date.n
   function beginRoll(value) {
     const n = sides(value);
     if (roll) return null;
-    if (count >= 1000000) throw Error('One million rolls reached; reset the statistics');
+    if (count >= 1000000) refuse('error.rollLimit', 'One million rolls reached; reset the statistics');
     const result = pick(n) + 1, time = timestamp();
     roll = Object.freeze({ token: token(), sides: n, result, timestamp: time });
     return { ...roll };
@@ -84,11 +89,11 @@ export function createDiceBallCore({ answers, random = Math.random, now = Date.n
     return mode;
   }
   function addCustom(text) {
-    if (typeof text !== 'string' || text.length > limits.input) throw Error(`At most ${limits.input} input characters`);
+    if (typeof text !== 'string' || text.length > limits.input) refuse('error.inputLimit', `At most ${limits.input} input characters`, { limit: limits.input });
     const entries = text.split(',').map(s => s.trim()).filter(Boolean);
-    if (!entries.length || entries.some(s => s.length > limits.answer || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(s))) throw Error(`Use nonempty answers of at most ${limits.answer} characters; no control bytes`);
+    if (!entries.length || entries.some(s => s.length > limits.answer || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/u.test(s))) refuse('error.answerLimit', `Use nonempty answers of at most ${limits.answer} characters; no control bytes`, { limit: limits.answer });
     const combined = [...new Set([...custom[mode], ...entries])];
-    if (combined.length > limits.customPerMode) throw Error(`At most ${limits.customPerMode} custom answers per mode; nothing added`);
+    if (combined.length > limits.customPerMode) refuse('error.customLimit', `At most ${limits.customPerMode} custom answers per mode; nothing added`, { limit: limits.customPerMode });
     custom[mode] = combined;
     ball = null;
     return [...combined];
@@ -96,7 +101,7 @@ export function createDiceBallCore({ answers, random = Math.random, now = Date.n
   function clearCustom() { custom[mode] = []; ball = null; }
   function removeCustom(which, index) {
     validMode(which);
-    if (!Number.isInteger(index) || index < 0 || index >= custom[which].length) throw Error('Unknown custom answer');
+    if (!Number.isInteger(index) || index < 0 || index >= custom[which].length) refuse('error.answer', 'Unknown custom answer');
     custom[which].splice(index, 1);
     if (ball?.mode === which) ball = null;
   }

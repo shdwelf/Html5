@@ -76,6 +76,8 @@ test('historical actual native/GEE/merge evidence never pretends to be current-h
   assert.deepEqual(baseline.pullRequests.map(pr => pr.number), [263, 264, 265, 266]);
   assert.ok(baseline.pullRequests.every(pr => pr.state === 'MERGED' && pr.mergeCommit.oid));
   assert.equal(queue.releaseGate.acceptOldCiForNewHead, false);
+  assert.equal(queue.precedingPullRequest.number, 269); assert.equal(queue.precedingPullRequest.state, 'MERGED');
+  assert.equal(queue.precedingPullRequest.checksAtMerge.failed, 0); assert.equal(queue.precedingPullRequest.checksAtMerge.pending, 0); assert.equal(queue.precedingPullRequest.acceptsSubsequentEdits, false);
   assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
   assert.equal(queue.copilotHandoff.autopilotMode, 'not-observed-not-changed');
   assert.equal(queue.copilotHandoff.repositoryTaskCreated, false);
@@ -109,7 +111,12 @@ test('completion contract preserves dirty work and separate app/hardware workstr
   assert.equal(hardware.nextExecutableTask, 'pi-hardware-price-shipping-eagle');
   assert.equal(backlog.activeContinuation.additionalResearchTask, hardware.nextExecutableTask);
   assert.ok(!backlog.nextTranche.some(t => t.id === hardware.nextExecutableTask), 'hardware entries do not become restored app identities');
-  assert.equal(queue.copilotHandoff.localWorkingTreeHandoffOnly, true);
+  assert.equal(queue.copilotHandoff.localWorkingTreeHandoffOnly, false);
+  const dispatch = queue.copilotHandoff.pullRequestComment, acknowledgement = queue.copilotHandoff.acknowledgement;
+  assert.equal(dispatch.posted, true); assert.equal(dispatch.number, 269); assert.equal(dispatch.id, 7457906164);
+  assert.equal(dispatch.url, 'https://github.com/shdwelf/Html5/pull/269#issuecomment-7457906164');
+  assert.equal(acknowledgement.source, 'owner-provided Copilot reply'); assert.equal(acknowledgement.fixedBranchAndCoordinationHoldAcknowledged, true);
+  for (const key of ['localCheckout', 'terminal', 'filesChanged', 'testsRun', 'implementationSessionStarted', 'localDirtyWorktreeIndependentlyInspected']) assert.equal(acknowledgement[key], false, key);
   assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
   assert.equal(queue.copilotHandoff.repositoryTaskCreated, false);
   for (const field of ['repository', 'current_branch', 'current_head', 'dirty_worktree_preserved', 'selected_task_ids', 'test_plan_and_remaining_gates']) assert.ok(queue.copilotHandoff.acknowledgementRequired.includes(field), field);
@@ -202,8 +209,8 @@ test('delivered dependency utility has pinned source/dependency and real local e
   assert.equal(localized.version, lock.version);
   assert.equal(localized.sharedModernThreeUnchanged, '0.170.0');
   assert.equal(createHash('sha256').update(readFileSync(new URL('../node_modules/three-r128/build/three.min.js', import.meta.url))).digest('hex'), localized.fileSha256);
-  assert.equal(candidate.localEvidence.unitCases, 16);
-  assert.equal(candidate.localEvidence.browserCases, 11);
+  assert.equal(candidate.localEvidence.unitCases, 17);
+  assert.equal(candidate.localEvidence.browserCases, 15);
   assert.equal(candidate.localEvidence.failed, 0);
   assert.equal(candidate.localEvidence.skipped, 0);
   assert.equal(candidate.localEvidence.publicCatalogAdded, false);
@@ -248,7 +255,8 @@ test('delivered Quine keeps exact source/dependency pins, all real tools, indepe
   assert.equal(quine.limits.combinedInlinedCssMiB, 2);
   const regression = task.currentLocalRegression;
   assert.equal(regression.state, 'passed-local-working-tree-only'); assert.equal(regression.branch, queue.branch);
-  assert.equal(regression.node.cases, quine.localEvidence.unitLogContainsCombinedCases);
+  assert.equal(task.previousLocalRegression.node.cases, quine.localEvidence.unitLogContainsCombinedCases, 'old Quine receipt is preserved as historical');
+  assert.equal(regression.node.cases, 205); assert.equal(regression.node.includesI18nFoundationCases, 8); assert.equal(regression.node.includesAcmeStaticReviewCases, 8);
   assert.equal(regression.node.includesQuineUnitCases, quine.localEvidence.unitCases);
   assert.equal(regression.node.includesSharedDownloadObserverCases, task.firstCandidate.localEvidence.sharedDownloadObserver.unitCases);
   assert.ok(regression.node.command.includes(quine.localEvidence.unitCommand.replace('node --test ', '')));
@@ -287,4 +295,34 @@ test('following ACME suite is separately pinned and static-only, not another com
   for (const text of ['Cloudflare', 'advertised 23-tool', 'ACME Labs']) assert.ok(read(queue.copilotHandoff.prompt).includes(text), text);
   assert.ok(next.nextActions.some(s => s.includes('complete immutable module'))); assert.ok(next.nextActions.some(s => s.includes('rights/security/native/public')));
   assert.equal(queue.releaseGate.wholeBacklogComplete, false); assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
+});
+
+
+test('owner-priority multilingual tranche is real offline Dice UI only, with all shipped catalogs and unchanged payload/release boundaries', () => {
+  const task = queue.tasks.find(t => t.id === queue.nextExecutableTask), candidate = task.firstCandidate, locale = candidate.interfaceLocalization;
+  assert.deepEqual(locale.locales, ['en', 'de', 'es']); assert.equal(locale.keysPerLocale, 96);
+  assert.equal(locale.foundationUnitCases, 8); assert.equal(locale.focusedUnitCases, candidate.localEvidence.unitCases + locale.foundationUnitCases);
+  assert.equal(locale.browserCases, candidate.localEvidence.browserCases);
+  for (const flag of ['networkRequired', 'persistentLocaleStorage', 'payloadsTranslated', 'libraryWideTranslation', 'independentLinguisticReview']) assert.equal(locale[flag], false, flag);
+  for (const path of [locale.foundation, locale.messages, 'tests/utility-i18n.test.mjs']) assert.ok(task.sources.includes(path), path);
+  assert.ok(locale.unchangedPayloads.includes('stable CSV schema/field values')); assert.ok(locale.unchangedPayloads.includes('original/custom oracle answers'));
+  const workflow = read('.github/workflows/backlog-app-restoration-review.yml'); assert.ok(workflow.includes(locale.unitCommand.replace('node --test ', '')));
+  assert.match(read(locale.foundation), /Runtime still falls/u); assert.match(read(locale.messages), /independently/u);
+  assert.equal(candidate.previousLocalEvidence.unitCases, 16); assert.equal(candidate.previousLocalEvidence.browserCases, 11);
+  assert.equal(task.previousLocalRegression.node.cases, 186); assert.equal(task.previousLocalRegression.chromium.totalCases, 46);
+  assert.equal(task.currentLocalRegression.chromium.totalCases, 50);
+});
+
+test('ACME authored-route review has reproducible static-only evidence and exact unresolved dependency/runtime gates', () => {
+  const task = queue.tasks.find(t => t.id === queue.nextExecutableTask), review = task.nextCandidate.staticReview;
+  assert.equal(review.advertisedRows, 23); assert.equal(review.interactiveRoutes, 17); assert.equal(review.manualOnlyRows, 6);
+  assert.equal(review.unitCases, 8); assert.equal(review.moduleStatements, 107); assert.equal(review.pinnedContiguousModuleRegions, 6);
+  assert.equal(review.authoredRegistryAndRoutesReviewed, true);
+  for (const key of ['fullDependencySemanticAudit', 'originalExecuted', 'runtimeImplemented', 'dependencyIntegrityVerified', 'completeNoticesVerified', 'independentSecurityAudit']) assert.equal(review[key], false, key);
+  for (const path of [review.inspector, review.guide, 'tests/acme-review.test.mjs']) { assert.ok(task.sources.includes(path), path); assert.ok(existsSync(new URL('../' + path, import.meta.url)), path); }
+  for (const marker of ['Base64', 'HTTP', 'date_parse', 'palindrome', 'manual-only']) assert.ok(review.criticalFindings.some(text => text.includes(marker)), marker);
+  assert.match(read(review.guide), /No ACME runtime has been implemented or executed/u);
+  const workflow = read('.github/workflows/backlog-app-restoration-review.yml'); assert.ok(workflow.includes('tests/acme-review.test.mjs'));
+  assert.equal(task.nextCandidate.initialStaticFindings.fullSourceReviewed, false, 'historical initial triage stays historical, not rewritten as a full audit');
+  assert.equal(queue.releaseGate.wholeBacklogComplete, false);
 });

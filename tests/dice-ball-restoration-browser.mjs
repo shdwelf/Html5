@@ -13,7 +13,7 @@ const work = await mkdtemp(join(parent, 'run-')), app = join(work, 'index.html')
 await writeFile(app, createDiceBuild().get('index.html'), { mode: 0o600 });
 const url = pathToFileURL(app).href, delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 let browser;
-async function boot({ location = url, css = false, random = 0.25 } = {}) {
+async function boot({ location = url, css = false, random = 0.25, lang, languages = ['en-US'] } = {}) {
   const context = await browser.createBrowserContext(), page = await context.newPage();
   const errors = [], requests = [], violations = [], directory = await mkdtemp(join(work, 'downloads-'));
   page.setDefaultTimeout(6000); await page.setViewport({ width: 1280, height: 1000 });
@@ -21,7 +21,8 @@ async function boot({ location = url, css = false, random = 0.25 } = {}) {
   page.on('pageerror', error => errors.push(error.message));
   page.on('dialog', async dialog => { errors.push('Unexpected dialog'); await dialog.dismiss(); });
   await page.exposeFunction('diceViolation', value => violations.push(value));
-  await page.evaluateOnNewDocument((css, random) => {
+  await page.evaluateOnNewDocument((css, random, languages) => {
+    Object.defineProperty(navigator, 'languages', { configurable: true, value: languages });
     document.addEventListener('securitypolicyviolation', event => window.diceViolation(event.violatedDirective));
     window.__storage = { reads: 0, writes: 0 };
     const get = Storage.prototype.getItem, set = Storage.prototype.setItem;
@@ -37,15 +38,17 @@ async function boot({ location = url, css = false, random = 0.25 } = {}) {
       const getContext = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function (kind, ...args) { return /webgl/u.test(kind) ? null : getContext.call(this, kind, ...args); };
     }
-  }, css, random);
+  }, css, random, languages);
   await page.setRequestInterception(true);
   page.on('request', request => {
     if (/^(file:|data:|blob:)/u.test(request.url())) void request.continue().catch(() => {});
     else { requests.push(request.url()); void request.abort().catch(() => {}); }
   });
-  await page.goto(location, { waitUntil: 'load' });
+  const target = new URL(location); if (lang !== undefined) target.searchParams.set('lang', lang);
+  await page.goto(target.href, { waitUntil: 'load' });
   await page.waitForFunction(() => ['webgl', 'css'].includes(document.body.dataset.diceEngine));
-  assert.match(await page.$eval('#dice-feedback', n => n.textContent), /Local review ready/u);
+  const selectedLanguage = await page.$eval('html', n => n.lang);
+  assert.match(await page.$eval('#dice-feedback', n => n.textContent), { en: /Local review ready/u, de: /Lokale Prüfung bereit/u, es: /Revisión local lista/u }[selectedLanguage]);
   return { page, directory, saved: downloads.saved, async close() {
     try { assert.deepEqual(errors, []); assert.deepEqual(violations, [], 'no hidden CSP failures'); assert.deepEqual(requests, [], 'no remote request attempts'); assert.deepEqual(await page.evaluate(() => window.__storage), { reads: 0, writes: 0 }); }
     finally { downloads.dispose(); await context.close(); }
@@ -231,4 +234,86 @@ await withBrowser(deps, async instance => {
     } finally { await r.close(); }
   });
 
+  await test('English/German/Spanish UI, accessible labels and decimals switch live without changing a pending roll, typed input or completed data', async () => {
+    const r = await boot({ css: true }), p = r.page;
+    try {
+      await input(p, 'UNSAVED_مرحبا_é'); await holdCompletions(p); await p.click('#roll-btn');
+      await p.select('#dice-language', 'de');
+      assert.equal(await p.$eval('html', n => n.lang + ':' + n.dir), 'de:ltr');
+      assert.equal(await text(p, '#roll-btn'), 'Würfeln'); assert.equal(await text(p, '#dice-result-text'), 'Wurf läuft…');
+      assert.equal(await p.$eval('#dice-type', n => n.getAttribute('aria-label')), 'Anzahl der Würfelflächen wählen');
+      assert.equal(await text(p, '#stat-ev'), '3,5'); assert.equal(await p.$eval('#roll-btn', n => n.disabled), true);
+      await p.select('#dice-language', 'es'); assert.equal(await text(p, '#dice-result-text'), 'Tirando…');
+      assert.equal(await text(p, '#roll-btn'), 'Tirar dados'); assert.equal(await p.$eval('#custom-input', n => n.value), 'UNSAVED_مرحبا_é');
+      await release(p, 0); assert.equal(await text(p, '#dice-result-text'), 'Resultado: 2');
+      assert.equal(await text(p, '#stat-rolls'), '1'); assert.equal((await rows(p))[0][1], 'Dados');
+      assert.equal(await text(p, '#history-wrapper th'), 'Hora (UTC)'); assert.equal(await p.$eval('#history-wrapper td', n => n.dataset.label), 'Hora (UTC)');
+      await p.select('#dice-language', 'en'); assert.equal(await text(p, '#dice-result-text'), 'Result: 2'); assert.equal(await text(p, '#stat-ev'), '3.5');
+      assert.equal(await p.evaluate(() => window.__held.length), 1); assert.equal((await rows(p)).length, 1);
+      await p.click('#ball'); await p.select('#dice-language', 'de');
+      assert.equal(await text(p, '#ball-text'), '…'); assert.equal(await p.$eval('#ball', n => n.getAttribute('aria-disabled')), 'true');
+      await p.select('#dice-language', 'es'); assert.equal(await p.evaluate(() => window.__held.length), 2);
+      await release(p, 1); assert.equal(await text(p, '#ball-text'), 'Ask again later', 'supplied answer is not translated');
+      assert.equal((await rows(p))[0][4], 'Ask again later'); assert.equal((await rows(p)).length, 2);
+      await p.select('#dice-language', 'de'); await release(p, 1); assert.equal((await rows(p)).length, 2, 'switching cannot replay an answer');
+      assert.equal(await p.$eval('#custom-input', n => n.value), 'UNSAVED_مرحبا_é');
+    } finally { await r.close(); }
+  });
+  await test('regional URL/browser language negotiation and unsupported/malformed fallback work offline without storage or translated payloads', async () => {
+    const fixtures = [
+      { lang: 'de-CH', languages: ['es-MX'], expected: 'de', label: 'Würfeln' },
+      { lang: 'unsupported', languages: ['zz', 'es-AR'], expected: 'es', label: 'Tirar dados' },
+      { lang: '__proto__', languages: ['fr-FR'], expected: 'en', label: 'Roll Dice' },
+      { lang: 'de<script>', languages: ['zz'], expected: 'en', label: 'Roll Dice' },
+    ];
+    for (const { expected, label, ...options } of fixtures) {
+      const r = await boot({ ...options, css: true });
+      try {
+        assert.equal(await r.page.$eval('html', n => n.lang), expected); assert.equal(await text(r.page, '#roll-btn'), label);
+        assert.equal(await r.page.$eval('#dice-language', n => n.value), expected);
+        assert.match(await text(r.page, '.dice-review pre'), /The MIT License/u);
+      } finally { await r.close(); }
+    }
+  });
+  await test('localized errors retranslate, Unicode/hostile answers remain inert and real CSV/self downloads preserve stable schemas and clean offline reboot', async () => {
+    const r = await boot({ css: true, lang: 'de', random: 1 - Number.EPSILON }), p = r.page; let file;
+    const marker = 'SESSION_PRIVATE_مرحبا_é', hostile = '<img src="https://invalid.example/i18n" onerror="window.pwned=1">';
+    try {
+      await add(p, 'x'.repeat(4097)); assert.match(await text(p, '#dice-feedback'), /Abgelehnt: Höchstens 4096/u);
+      await p.select('#dice-language', 'es'); assert.match(await text(p, '#dice-feedback'), /Rechazado: Como máximo 4096/u);
+      assert.equal(await p.$$eval('#custom-tags .tag', n => n.length), 0);
+      await add(p, hostile + ',' + marker); assert.equal(await p.$('#custom-tags img,#custom-tags script'), null);
+      await p.click('#ball'); await p.waitForFunction(() => document.querySelectorAll('#history-wrapper tbody tr').length === 1);
+      assert.equal(await text(p, '#ball-text'), marker); assert.equal((await rows(p))[0][4], marker);
+      await p.select('#dice-language', 'de'); assert.equal(await text(p, '#ball-text'), marker); assert.equal(await p.evaluate(() => window.pwned), undefined);
+      let before = new Set(await readdir(r.directory)); await p.click('#history-export');
+      const csv = csvRows((await r.saved(before, '.csv')).text); assert.equal(csv[0][0], 'Time (UTC; request time)'); assert.equal(csv[1][1], '8-Ball'); assert.equal(csv[1][2], 'standard'); assert.equal(csv[1][4], marker);
+      before = new Set(await readdir(r.directory)); await p.click('#dice-self'); file = await r.saved(before, '.html');
+      assert.equal(file.text.includes(marker), false); assert.equal(file.text.includes(hostile), false); assert.ok(file.text.includes('Español'));
+      await p.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: false })));
+      const previous = await p.$eval('html', n => n.lang);
+      await p.$eval('#dice-language', n => { n.value = 'es'; n.dispatchEvent(new Event('change')); });
+      assert.equal(await p.$eval('html', n => n.lang), previous, 'disposed UI cannot mutate locale');
+    } finally { await r.close(); }
+    const reboot = await boot({ location: pathToFileURL(file.path).href, css: true, lang: 'es-MX' });
+    try {
+      assert.equal(await text(reboot.page, '#stat-rolls'), '0'); assert.deepEqual(await rows(reboot.page), []);
+      assert.equal(await text(reboot.page, '#roll-btn'), 'Tirar dados'); await reboot.page.click('#roll-btn');
+      await reboot.page.waitForFunction(() => document.querySelector('#stat-rolls').textContent === '1'); assert.equal(await text(reboot.page, '#dice-result-text'), 'Resultado: 2');
+    } finally { await reboot.close(); }
+  });
+  await test('German/Spanish 320px selector, keyboard focus, long labels and original Unicode custom text remain usable in real Chromium', async () => {
+    const r = await boot({ css: true }), p = r.page;
+    try {
+      await p.setViewport({ width: 320, height: 844 }); await add(p, 'نص_أصلي_é');
+      for (const language of ['de', 'es']) {
+        await p.select('#dice-language', language); await p.focus('#dice-language');
+        assert.equal(await p.evaluate(() => document.activeElement.id), 'dice-language');
+        await p.keyboard.press('Tab'); assert.notEqual(await p.evaluate(() => document.activeElement.id), 'dice-language');
+        assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true, language);
+        assert.ok((await text(p, '#custom-tags')).includes('نص_أصلي_é'));
+        await p.screenshot({ path: join(work, 'dice-i18n-' + language + '-320px.png'), fullPage: true });
+      }
+    } finally { await r.close(); }
+  });
 });

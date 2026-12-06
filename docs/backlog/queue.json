@@ -236,7 +236,13 @@
         "tests/quine-restoration-browser.mjs",
         "tests/lib-quine-fixtures.mjs",
         "tests/fixtures/quine-independent-zip.json",
-        "apps/acme_suite_quine.html"
+        "apps/acme_suite_quine.html",
+        "tools/utility-restoration/i18n.mjs",
+        "tools/utility-restoration/dice-ball-locales.mjs",
+        "tests/utility-i18n.test.mjs",
+        "tools/utility-restoration/acme-review.mjs",
+        "tools/utility-restoration/acme-review.md",
+        "tests/acme-review.test.mjs"
       ],
       "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
       "acceptance": [
@@ -283,12 +289,12 @@
           "sharedModernThreeUnchanged": "0.170.0",
           "originalCdnByteEqualityClaimed": false
         },
-        "implementation": "Guarded ignored-output builder preserves complete three-panel UI, all seven dice, 18 standard/9 name answers, original 3D/CSS animation paths, modes/custom answers/history/CSV. Repairs initialization order, inert DOM text, bounded atomic custom input, exact odds/session statistics, token- and timer-bound completion, stop/reset/clear/mode/visibility/unload races, safe CSV quoting/formula prefixes and session-free offline self-download. Hash-only code CSP, no remote startup/storage; explicit toy randomness and decorative D10/D100/CSS proxies, not physics/fairness/prediction/crypto approval.",
+        "implementation": "Guarded ignored-output builder preserves complete three-panel UI, all seven dice, 18 standard/9 name answers, original 3D/CSS animation paths, modes/custom answers/history/CSV. Repairs initialization order, inert DOM text, bounded atomic custom input, exact odds/session statistics, token- and timer-bound completion, stop/reset/clear/mode/visibility/unload races, safe CSV quoting/formula prefixes and session-free offline self-download. Hash-only code CSP, no remote startup/storage; explicit toy randomness and decorative D10/D100/CSS proxies, not physics/fairness/prediction/crypto approval. Offline English/German/Spanish UI now uses a reusable text-only translation layer, stable error keys, complete authored safety/status/accessible strings and live session-only language selection. Original/custom answers, license text, CSV/UTC and all core operations are preserved; this is not library-wide translation or independent linguistic review.",
         "localEvidence": {
           "unitCommand": "node --test tests/dice-ball-restoration.test.mjs",
-          "unitCases": 16,
+          "unitCases": 17,
           "browserCommand": "node tests/dice-ball-restoration-browser.mjs",
-          "browserCases": 11,
+          "browserCases": 15,
           "failed": 0,
           "skipped": 0,
           "freshnessCommands": [
@@ -298,8 +304,8 @@
             "TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs dice-ball --check"
           ],
           "logs": [
-            ".cache/ordered-utilities/dice-ball/regression-node-final.tap",
-            ".cache/ordered-utilities/dice-ball/dice-ball-browser-final.tap"
+            ".cache/merge-and-i18n/logs/regression-node-final.tap",
+            ".cache/merge-and-i18n/logs/dice-i18n-browser-verified.tap"
           ],
           "output": ".cache/utility-restoration/dice-ball/index.html",
           "provenance": ".cache/utility-restoration/dice-ball/provenance.json",
@@ -309,7 +315,7 @@
           "sharedDownloadObserver": {
             "unitCommand": "node --test tests/utility-downloads.test.mjs",
             "unitCases": 3,
-            "scope": "Shared Chromium completed-event/exact-byte synchronization, also used by GCWizard/cipher browser checks. Synthetic observer controls are separate from the 16 utility cases and 11 Chromium workflows; no size/content/reopen assertion or original deadline is weakened."
+            "scope": "Three shared completed-download observer controls, separate from 17 Dice unit cases, eight foundation i18n cases and 15 Chromium workflows; no size/content/reopen assertion or original deadline is weakened."
           },
           "unitCasesIncludedInCombinedRegression": true,
           "combinedNodeCases": 160,
@@ -319,11 +325,53 @@
         "remainingGates": [
           "Original application provenance/redistribution rights and independent privacy/security review, including this old compatibility dependency, before any public packaging. A verified MIT library does not license the entire app.",
           "Reviewed catalog/XDC/volume changes and applicable exact-head native/device/actual messenger-host acceptance; no new public identity or APK is approved."
-        ]
+        ],
+        "previousLocalEvidence": {
+          "scope": "Historical pre-i18n Dice evidence committed in b91b3063604e943a4e2b0895a63e9465bee7c1d3, not acceptance of subsequent edits.",
+          "unitCases": 16,
+          "browserCases": 11,
+          "logs": [
+            ".cache/ordered-utilities/dice-ball/regression-node-final.tap",
+            ".cache/ordered-utilities/dice-ball/dice-ball-browser-final.tap"
+          ]
+        },
+        "interfaceLocalization": {
+          "state": "implemented-locally-release-blocked",
+          "locales": [
+            "en",
+            "de",
+            "es"
+          ],
+          "keysPerLocale": 96,
+          "foundation": "tools/utility-restoration/i18n.mjs",
+          "messages": "tools/utility-restoration/dice-ball-locales.mjs",
+          "unitCommand": "node --test tests/utility-i18n.test.mjs",
+          "foundationUnitCases": 8,
+          "focusedUnitCommand": "node --test tests/utility-i18n.test.mjs tests/dice-ball-restoration.test.mjs",
+          "focusedUnitCases": 25,
+          "browserCommand": "node tests/dice-ball-restoration-browser.mjs",
+          "browserCases": 15,
+          "scope": "Dice/8-Ball UI, safety/status/error/accessible labels and display decimals only. Session-only selector; optional lang URL preference before browser-language negotiation and English fallback. Runtime English entry fallback with a complete-shipped-catalog build gate.",
+          "networkRequired": false,
+          "persistentLocaleStorage": false,
+          "payloadsTranslated": false,
+          "libraryWideTranslation": false,
+          "independentLinguisticReview": false,
+          "unchangedPayloads": [
+            "original/custom oracle answers",
+            "Three.js MIT notice",
+            "stable CSV schema/field values",
+            "UTC request timestamps",
+            "other-app cryptographic wordlists"
+          ],
+          "presentationOnly": "Changing language does not redraw RNG, restart/cancel pending roll/oracle timers, change typed input/history or replay results. User text remains inert Unicode text.",
+          "retainedFailedReceipt": ".cache/merge-and-i18n/logs/dice-i18n-browser-initial.tap",
+          "resolvedDefect": "German die option made the select 343px wide in a 320px viewport. Bound the real control with max-width:100%; unchanged no-horizontal-overflow assertion passes."
+        }
       },
-      "implementation": "Two complete bounded utilities are implemented/tested for ignored local review only: Dice/8-Ball and Quine Viewer. All original source bytes and the distinct Dice canvas variant are preserved. Quine retains all tools with actual module compile, HTML/CSS/asset export and consented opaque execution, not an entry shell. Other dependency utilities/portals and all release/rights/security/native gates remain open; this task is not complete.",
+      "implementation": "Two complete bounded utilities are implemented/tested for ignored local review only: Dice/8-Ball and Quine Viewer. All original source bytes and the distinct Dice canvas variant are preserved. Quine retains all tools with actual module compile, HTML/CSS/asset export and consented opaque execution, not an entry shell. Other dependency utilities/portals and all release/rights/security/native gates remain open; this task is not complete. The next owner-priority tranche adds reusable offline en/de/es UI support to Dice only. ACME has a maintained inert all-row/authored-route review with concrete fabricated/unsafe-operation findings, not a runtime or full dependency/security approval.",
       "nextActions": [
-        "Preserve and verify both delivered Dice/8-Ball and Quine Viewer implementations; do not reopen them as unimplemented or mark the whole dependency tranche complete.",
+        "Preserve and verify delivered Dice/8-Ball (including offline en/de/es UI) and Quine Viewer implementations; do not reopen them as unimplemented or mark the dependency task/library-wide translation complete.",
         "Continue nextCandidate (pinned ACME Labs suite) with a complete source/dependency/tool review before authorized local execution. If blocked, retain the exact reason and select another unblocked source from the ignored inventory.",
         "Do not count local repairs as a public catalogue/source-rights review. The 196/177 artifact-review accounting stays unchanged until separately authorized evidence changes it.",
         "Wallet/ENS/Banano variants remain separately security-gated after dependency utility work. Keep the independent 356-row hardware workstream active; do not substitute app work for hardware investigation."
@@ -444,7 +492,7 @@
         "staticInspectionOnly": true,
         "executedLocally": false,
         "publicReleaseApproved": false,
-        "scope": "ACME Labs HTML5 Software Suite, advertised 23-item launcher/Unix-X11/math/text/web/PostScript/fun tool collection. Only inert DOM/Acorn and resource-marker triage occurred; tool completeness, dependencies, algorithms and fidelity are not yet reviewed or implemented.",
+        "scope": "All 23 advertised registry rows and 17 authored dispatch/component bodies now have an inert, source-pinned per-tool review; six rows are manual-only. No original or adapted ACME runtime has executed/been implemented. Full embedded-dependency integrity/notices/semantic-security review and real repaired operations remain open.",
         "initialStaticFindings": {
           "inlineModuleBytes": 357262,
           "inlineTopLevelStatements": 107,
@@ -455,16 +503,153 @@
           "fullSourceReviewed": false
         },
         "nextActions": [
-          "Read the complete immutable module and every advertised tool route, compare real local operations versus demos/live network/server/rights gates, and identify actual embedded dependencies/notices. No original app code has run.",
-          "Remove original Cloudflare beacon/font/preconnect and any modulepreload network behavior before authorized local execution. Review all storage, user-derived DOM and self-download paths; establish bounded input/work/output/time/cancel semantics rather than substituting a branded launcher shell.",
+          "Verify the complete immutable module and every reviewed registry/route using acme-review.mjs/acme-review.md. Adopt exact legitimate dependency sources/full notices; review the remaining embedded-library/privacy/security/fidelity issues. No original app code has run.",
+          "Before adapted local execution remove original Cloudflare beacon/font/preconnect/modulepreload behavior and implicit storage. Repair/refuse fabricated encryption/network/date claims and raw HTML/SVG, with bounded input/work/output/time/cancel semantics; never substitute a branded launcher shell.",
           "Preserve all real supported operations and original bytes; add independent algorithm/refusal controls, actual offline Chromium workflows, real saved outputs/self-reopen and 320px/resource-cleanup checks. Keep rights/security/native/public gates open and record exact blockers rather than fabricate server/network services."
-        ]
+        ],
+        "staticReview": {
+          "inspector": "tools/utility-restoration/acme-review.mjs",
+          "guide": "tools/utility-restoration/acme-review.md",
+          "command": "node tools/utility-restoration/acme-review.mjs",
+          "unitCommand": "node --test tests/acme-review.test.mjs",
+          "unitCases": 8,
+          "report": ".cache/merge-and-i18n/logs/acme-review-final.json",
+          "advertisedRows": 23,
+          "interactiveRoutes": 17,
+          "manualOnlyRows": 6,
+          "moduleStatements": 107,
+          "pinnedContiguousModuleRegions": 6,
+          "authoredRegistryAndRoutesReviewed": true,
+          "fullDependencySemanticAudit": false,
+          "originalExecuted": false,
+          "runtimeImplemented": false,
+          "criticalFindings": [
+            "Base64 plaintext/password mislabeled strong encryption; raw HTML preview",
+            "Unescaped SVG payloads inserted as markup; output SVG not PostScript",
+            "HTTP 200/bytes/latency/loss fabricated without a request/server",
+            "date_parse derives now-offset from input.length modulo 14",
+            "Supplied 112-code-unit palindrome sample first mismatches at offset 3",
+            "Six advertised rows are manual-only; byte reversal/regex/math/date/time semantics need repair"
+          ],
+          "dependencyLeadsOnly": [
+            "React/ReactDOM literal version 19.2.6 and Scheduler-like code",
+            "Lucide-style React SVG factory/path literals",
+            "Tailwind-style compiled CSS"
+          ],
+          "dependencyIntegrityVerified": false,
+          "completeNoticesVerified": false,
+          "independentSecurityAudit": false,
+          "scope": "Eight inspector/data/refusal/source-pin/timezone tests only; not ACME runtime/browser/native acceptance."
+        }
       },
       "currentLocalRegression": {
         "state": "passed-local-working-tree-only",
         "branch": "arena/74f27a74-html5",
-        "baseHead": "8128bd2b8f5d72a87045b31465434cee894fa21b",
-        "scope": "Selected maintained utility/handoff/policy/CTF/wiki/XDC/Recovery-contract and hardware-integrity controls. Not whole-repository tests, immutable-original Quine execution, user/private projects, independent security, rights, remote CI or native/device acceptance.",
+        "baseHead": "b91b3063604e943a4e2b0895a63e9465bee7c1d3",
+        "scope": "Selected utility/i18n/inert-ACME-review/handoff/policy/CTF/wiki/XDC/Recovery-contract and hardware-integrity controls on this base plus the current local edits. Not whole-repository tests, ACME runtime/original execution, independent linguistic/security/rights review, current remote CI or native/device acceptance.",
+        "node": {
+          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs",
+          "cases": 205,
+          "failed": 0,
+          "skipped": 0,
+          "includesQuineUnitCases": 25,
+          "includesSharedDownloadObserverCases": 3,
+          "log": ".cache/merge-and-i18n/logs/regression-node-final.tap",
+          "includesI18nFoundationCases": 8,
+          "includesAcmeStaticReviewCases": 8
+        },
+        "chromium": {
+          "totalCases": 50,
+          "failed": 0,
+          "skipped": 0,
+          "suites": [
+            {
+              "utility": "gcw",
+              "command": "node tests/gcw-restoration-browser.mjs",
+              "log": ".cache/merge-and-i18n/logs/gcw-browser-verified.tap",
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "cipher",
+              "command": "node tests/cipher-restoration-browser.mjs",
+              "log": ".cache/merge-and-i18n/logs/cipher-browser-verified.tap",
+              "tests": 10,
+              "pass": 10,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "dice-ball",
+              "command": "node tests/dice-ball-restoration-browser.mjs",
+              "log": ".cache/merge-and-i18n/logs/dice-i18n-browser-verified.tap",
+              "tests": 15,
+              "pass": 15,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "quine",
+              "command": "node tests/quine-restoration-browser.mjs",
+              "log": ".cache/merge-and-i18n/logs/quine-browser-verified.tap",
+              "tests": 16,
+              "pass": 16,
+              "fail": 0,
+              "skipped": 0
+            }
+          ]
+        },
+        "hardwareIntegrity": {
+          "command": "python3 -W error::ResourceWarning tests/test_pi_research.py -v",
+          "cases": 49,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/merge-and-i18n/logs/pi-regression-final.log",
+          "offlineCheckCommand": "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control",
+          "offlineCheckLog": ".cache/merge-and-i18n/logs/pi-offline-check-final.log",
+          "all33RetainedOutputContentsAndHashesMatch": true
+        },
+        "utilityBuilds": {
+          "builtUtilities": [
+            "gcwizard",
+            "cipher-suite",
+            "dice-ball",
+            "quine-viewer"
+          ],
+          "builds": 4,
+          "freshnessChecks": 12,
+          "allExits": 0,
+          "timezones": [
+            "default",
+            "Pacific/Honolulu",
+            "Europe/Berlin"
+          ],
+          "receipt": ".cache/merge-and-i18n/logs/build-checks-receipt.json"
+        },
+        "packageChecks": {
+          "commands": 6,
+          "allExits": 0,
+          "receipt": ".cache/merge-and-i18n/logs/package-checks-receipt.json",
+          "publicApps": 106,
+          "networkApps": 110,
+          "privateApps": 2,
+          "compiledApk": false
+        },
+        "workflow": ".github/workflows/backlog-app-restoration-review.yml",
+        "remoteWorkflowDispatched": false,
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false,
+        "wholeBacklogComplete": false,
+        "commandExitReceipt": ".cache/merge-and-i18n/logs/regression-exits.json",
+        "visuallyInspectedScreenshots": [
+          ".cache/ordered-utilities/dice-ball/browser/run-TQqMjf/dice-i18n-de-320px.png",
+          ".cache/ordered-utilities/dice-ball/browser/run-TQqMjf/dice-i18n-es-320px.png"
+        ]
+      },
+      "previousLocalRegression": {
+        "scope": "Historical selected post-Quine/pre-i18n working tree committed as b91b3063604e943a4e2b0895a63e9465bee7c1d3, not acceptance of later changes.",
         "node": {
           "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs",
           "cases": 186,
@@ -553,11 +738,6 @@
           "privateApps": 2,
           "compiledApk": false
         },
-        "workflow": ".github/workflows/backlog-app-restoration-review.yml",
-        "remoteWorkflowDispatched": false,
-        "publicCatalogAdded": false,
-        "nativeAcceptance": false,
-        "wholeBacklogComplete": false,
         "staticChecks": {
           "workflowDocuments": 2,
           "bashRunBlocks": 9,
@@ -570,11 +750,6 @@
           "outputAndProvenanceIdentitiesMatch": true,
           "scope": "Static syntax/contracts/immutable identities only; not runtime, remote CI, rights or native acceptance",
           "receipt": ".cache/ordered-utilities/quine-viewer/static-checks-receipt.json"
-        },
-        "visuallyInspectedScreenshot": {
-          "path": ".cache/ordered-utilities/quine-viewer/browser/run-MroVFc/quine-320px.png",
-          "viewportWidth": 320,
-          "scope": "Latest real Chromium mobile-width stopped-preview/export/consent view; not a physical device or exhaustive visual audit."
         }
       }
     },
@@ -813,12 +988,12 @@
     "messageSentToLinkedChat": false,
     "autopilotMode": "not-observed-not-changed",
     "repositoryTaskCreated": false,
-    "reason": "Repository instructions and a ready-to-run prompt are available locally. No Copilot session acknowledgement, message delivery, task dispatch or mode change was obtained. The Copilot connector lookup was unsupported here; saved files are not a running agent, and remote sessions cannot see uncommitted edits.",
+    "reason": "An actual @copilot backlog request was posted on PR269. The owner supplied a read-only Copilot acknowledgement: it can inspect repository/metadata, but has no in-place checkout/terminal and made no edits or tests. This is delivered/acknowledged coordination, not a repository-capable implementation session. The Arena agent continues locally. No linked private chat, new cloud task/branch or Autopilot-mode change is claimed.",
     "instructionFiles": [
       ".github/copilot-instructions.md",
       ".github/instructions/pi-hardware-research.instructions.md"
     ],
-    "localWorkingTreeHandoffOnly": true,
+    "localWorkingTreeHandoffOnly": false,
     "acknowledgementRequired": [
       "repository",
       "current_branch",
@@ -826,7 +1001,27 @@
       "dirty_worktree_preserved",
       "selected_task_ids",
       "test_plan_and_remaining_gates"
-    ]
+    ],
+    "pullRequestComment": {
+      "posted": true,
+      "number": 269,
+      "id": 7457906164,
+      "url": "https://github.com/shdwelf/Html5/pull/269#issuecomment-7457906164",
+      "requestedHead": "b91b3063604e943a4e2b0895a63e9465bee7c1d3",
+      "coordinationHold": "No concurrent remote edits/merge during exact-head validation or reserved local multilingual work; a committed checkpoint and explicit release are still required."
+    },
+    "acknowledgement": {
+      "source": "owner-provided Copilot reply",
+      "repositoryAndHeadIdentified": true,
+      "localDirtyWorktreeIndependentlyInspected": false,
+      "repositoryMetadataReadAccess": true,
+      "localCheckout": false,
+      "terminal": false,
+      "filesChanged": false,
+      "testsRun": false,
+      "implementationSessionStarted": false,
+      "fixedBranchAndCoordinationHoldAcknowledged": true
+    }
   },
   "activeWorkstreams": [
     {
@@ -873,5 +1068,28 @@
       "node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs"
     ],
     "capabilityRule": "Check actual tools in the current session. A read-only Copilot chat cannot apply patches/run tests; report that session limitation once, without claiming this writable repository is unavailable or pretending a mode switch grants tools. A repository-capable local agent can execute this queue in place. Never recursively substitute another handoff for implementation or claim external Copilot dispatch."
+  },
+  "precedingPullRequest": {
+    "headRefOid": "b91b3063604e943a4e2b0895a63e9465bee7c1d3",
+    "mergeCommit": {
+      "oid": "d342043471db12add1294ea9fbb7889497a6b8dc"
+    },
+    "mergedAt": "2026-12-06T13:31:20Z",
+    "number": 269,
+    "state": "MERGED",
+    "url": "https://github.com/shdwelf/Html5/pull/269",
+    "checksAtMerge": {
+      "successful": 24,
+      "skipped": 7,
+      "failed": 0,
+      "pending": 0,
+      "headSha": "b91b3063604e943a4e2b0895a63e9465bee7c1d3",
+      "androidJob": 146093275347,
+      "rsaJob": 146093279562,
+      "rerunAttempt": 2
+    },
+    "clockNote": "GitHub-reported mergedAt is literal external metadata, not an override of the 2026-11-17 editorial reference/acquisition date or a new hardware retrieval timestamp.",
+    "acceptsSubsequentEdits": false,
+    "initialFailures": "debug-apk and large-rsa originally failed; unchanged-head failed-only reruns passed. A code root cause/fix was not established and no gate/timeout was weakened."
   }
 }

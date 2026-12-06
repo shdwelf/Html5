@@ -17,6 +17,8 @@ on:
       - 'tests/fixtures/quine-independent-zip.json'
       - 'tests/lib-utility-downloads.mjs'
       - 'tests/utility-downloads.test.mjs'
+      - 'tests/utility-i18n.test.mjs'
+      - 'tests/acme-review.test.mjs'
       - 'tests/lib-cipher-bindings.mjs'
       - 'tests/fixtures/gcw-utm-proj.json'
       - 'tests/fixtures/cipher-enigma-reference.json'
@@ -112,7 +114,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .cache/app-backlog
-          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/quine-restoration.test.mjs tests/utility-downloads.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
+          node --test tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/quine-restoration.test.mjs tests/utility-downloads.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs 2>&1 | tee .cache/app-backlog/utilities-node.log
           for utility in gcwizard cipher-suite dice-ball quine-viewer; do
             node tools/utility-restoration/build-local.mjs "$utility"
             TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs "$utility" --check

@@ -165,7 +165,7 @@ node tools/utility-restoration/build-local.mjs dice-ball
 node tools/utility-restoration/build-local.mjs dice-ball --check
 TZ=Pacific/Honolulu node tools/utility-restoration/build-local.mjs dice-ball --check
 TZ=Europe/Berlin node tools/utility-restoration/build-local.mjs dice-ball --check
-node --test tests/dice-ball-restoration.test.mjs
+node --test tests/dice-ball-restoration.test.mjs tests/utility-i18n.test.mjs
 node tests/dice-ball-restoration-browser.mjs
 ```
 
@@ -213,9 +213,44 @@ and locked dependencies rather than assuming a later session retained the cache.
   storage, network startup, telemetry, account, live oracle or provider API.
   The two scripts have explicit hash CSP entries, without inline handlers/eval.
 
+### Offline multilingual interface — first scoped tranche
+
+`i18n.mjs` is a reusable self-contained text-only translation layer;
+`dice-ball-locales.mjs` supplies **English / Deutsch / Español**, with **96 keys
+per locale** and exact key/placeholder parity checked at build time. A labelled
+language selector changes all authored UI labels, accessible names, placeholders,
+safety/rights warnings, status/errors and history headings; `lang`/`dir` and
+locale-appropriate display decimals change too. The optional `?lang=de-CH`
+preference precedes browser language negotiation; unsupported languages fall back
+to English. Selection is session-only: no storage, translation API, CDN or fetch.
+
+Language changes are presentation-only. Pending dice/oracle timers, RNG draws,
+typed input, original/custom answers and retained records do not change or replay.
+Dynamic messages retain stable internal descriptors so current statuses/errors
+retranslate without parsing translated strings. Arbitrary text, including Unicode
+and hostile-looking markup, remains text; custom tags use isolated `bdi` text.
+
+Original 18/9 answer pools, custom answers, cryptographic wordlists in other apps,
+license notices, UTC request timestamps and stable CSV field/schema values are
+**not translated**. A pristine self-download contains all three UI catalogs but
+no current language/session payload; it negotiates anew when reopened offline.
+This translates **Dice/8-Ball only**, not the 106-app library, Quine or every other
+utility. These are authored translations, **not independently language-reviewed**.
+The shared foundation has a synthetic RTL/Unicode metadata control; no Arabic or
+other unshipped translation is claimed.
+
+The i18n cases cover fallback, malformed tags/catalogs/placeholders, copied/frozen
+metadata, literal substitutions and offline `Intl`/serialization. Four additional
+real-Chromium workflows cover live switching during both pending operations,
+regional negotiation, localized atomic errors, unchanged Unicode/CSV/answer data,
+clean real self-download/reboot and German/Spanish 320px keyboard/layout. The
+first mobile run caught a 50px die-select overflow with the longer German label;
+`max-width:100%` fixed the real control, without relaxing the width assertion.
+Retain the failed initial receipt rather than count it as acceptance.
+
 ### Local evidence and remaining work
 
-**16 Node cases and 11 actual Chromium workflows pass, zero failures/skips**.
+**17 Dice Node cases, eight shared i18n cases and 15 actual Chromium workflows pass, zero failures/skips**. The older 16/11 receipt is historical, before the multilingual tranche.
 The unit suite independently enumerates all supported faces/EV, random endpoints
 and refusal controls; tests atomic bounds, mode/token/replay/history semantics,
 independent CSV parsing, source/dependency pins, deterministic single-file output,
@@ -228,7 +263,8 @@ Android instrumentation or certify BFCache/device/host behavior universally.
 Every browser fixture rejects remote requests/CSP violations/uncaught errors and
 checks no storage reads/writes. Initial smoke/build guard corrections are not
 substituted for the passing complete suites. Logs are ignored at
-`.cache/ordered-utilities/dice-ball/{regression-node-final.tap,dice-ball-browser-final.tap}`; no source/runtime
+`.cache/merge-and-i18n/logs/` (current tranche) and
+`.cache/ordered-utilities/dice-ball/` (historical); no source/runtime
 artifact or session data is uploaded by the new CI controls.
 
 Status: **implemented-locally-release-blocked**. Unknown original source rights,
@@ -240,7 +276,8 @@ accounting stays 196 artifacts /177 pending reviews, not a new public app count.
 Quine Viewer has since been implemented as the **second** bounded local utility;
 see its dedicated section below and `secondCandidate` in `docs/backlog/queue.json`.
 The dependency task is not complete. Its separately pinned `nextCandidate` is
-now the ACME Labs suite, which has only inert static triage. Keep the separate
+now the ACME Labs suite: every authored registry/route has an inert review,
+but dependencies/security and a repaired runtime remain open. Keep the separate
 hardware research task and wallet/ENS/Banano/security gates open.
 
 ### Saved-download regression follow-up
@@ -425,6 +462,28 @@ Source/provenance/redistribution rights, independent security/privacy/dependency
 compiler review, reviewed public packaging and applicable exact-head native/
 physical-device/actual-host gates remain **open**. This does not close all
 177 pending source reviews or add to the 106/110/2 catalogs. The next separately
-pinned **ACME Labs suite** has only static triage: review the complete advertised
-23-tool inline module, original beacon/fonts, storage, actual operations versus
-live-service demos and clean exports before any authorized execution.
+pinned **ACME Labs suite** now has the authored-route review below, but no
+runtime or complete dependency/security approval. Resolve dependency/notices and
+repair/refuse the unsafe/fabricated operations before adapted local execution.
+
+
+## ACME Labs: authored-route review, not a delivered runtime
+
+The next pinned suite now has a maintained **inert** inspector and a disposition
+for every one of its **23 advertised rows: 17 routed components / six manual-only
+entries**. See [the complete per-tool review](acme-review.md) and run:
+
+```sh
+node tools/utility-restoration/acme-review.mjs
+node --test tests/acme-review.test.mjs
+```
+
+The eight inspector cases do not execute the original or certify its runtime.
+Source/region hashes bind the full module; literal-only extraction rejects
+executable/getter/interpolated/prototype data. Actual findings include Base64
+plaintext/password advertised as encryption, unsafe HTML/SVG sinks, fabricated
+HTTP results, input-length-based date parsing and a false palindrome sample.
+Dependency versions/notices/byte identities and independent security remain open.
+Implement bounded real local operations/refusals after the dependency plan; do not
+substitute a launcher shell or fabricate services. Public/native/rights gates and
+the independent hardware workstream stay open.
