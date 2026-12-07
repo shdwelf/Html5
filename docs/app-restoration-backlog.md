@@ -63,22 +63,32 @@ yielding preview expiry, cancel/stale/option/disposal controls and 320px behavio
 are covered. It is **not** full Vite/SSR/Node, a security audit or hostile-code
 CPU/memory/network isolation. Rights/security/public/native gates remain open.
 [Exact Quine commands and scope](../tools/utility-restoration/README.md#quine-viewer-second-bounded-dependency-utility).
-**Next: separately pinned ACME Labs suite inside the still-open dependency task**,
-then separately gated wallet/ENS/Banano variants. ACME now has an
-[inert all-row/authored-route review](../tools/utility-restoration/acme-review.md):
-**23 advertised rows / 17 components / six manual-only rows**, six pinned module
-regions and eight inspector cases. This is not a full embedded-dependency or
-security audit, runtime implementation or execution. Base64-as-encryption,
-fabricated HTTP/date outputs, unsafe HTML/SVG and unverified dependency/notices
-need repair/refusal before adapted execution. No new public app identity or
-source-rights/security/native approval is inferred.
-The follow-on [authored ACME computational core](../tools/utility-restoration/acme-core.md)
-now provides actual exact/bounded math/date/calendar/text/byte operations and a
-cancellable four-second worker client: **22 Node / five original actual Chromium
-computational workflows pass**, including real escaped HTML file readback/reboot.
-It uses no third-party runtime and never ran the original bundle. Full retained
-suite UI/dependency/notices integration and every remaining gate stay unfinished;
-the original internal test fixture is not substituted as a restored suite.
+The **third retained local utility, ACME Labs**, is now implemented with its full
+header/card/list/catalog/router/manual-history shell, all **23 registry rows /
+17 route positions /six manual-only rows** and original literal data. Legitimate
+adopted JS/CSS/full notices are locked (**nine packages /95 files**), including
+full Feather MIT and upstream-pinned Acorn AUTHORS; linux-x64 host binary/SRI
+identity is a separate bounded control, not a full native source audit. The
+original runtime never executes. Authored operations include exact math/date/
+calendar/text/bytes, three real buffers/dated notes, explicit atomic plaintext
+JSON/UTF-8/binary files, structural DeCSS source (NOT sanitization), fixed SVG
+and honest illustrations/clock/Canvas. Unsafe SecurePage/http_ping/server/native
+capabilities refuse; manual-only rows are not implemented apps.
+**19 Node /21 actual Chromium workflows pass locally**, separate from eight
+inert-inspector /22 core /five computational fixtures. They require actual
+completed files/exact readback/offline reboots, full-size Unicode collection
+round trips, repeated pristine session-free self-export, unchanged four-second
+worker termination, ownership/stale/stop/background and 320px focus/layout checks.
+[Exact source/notices, route semantics, commands, retained failures and limits](../tools/utility-restoration/acme-suite.md).
+This is not full upstream fidelity, original-app rights, independent security/
+accuracy/language/native source/public/device approval or a new app count.
+
+The dependency task remains open. **Owner order now proceeds to hardware
+research, then outstanding independent reviews/approvals**; other dependency
+sources/wallet/ENS/Banano work is still separately tracked. Never replace the
+suite with the internal fixture/launcher, invent services or self-certify human
+or device authority. Current/historical aggregate receipts are kept separate
+in `docs/backlog/queue.json`.
 
 The active queue also preserves the separate **`pi-hardware-price-shipping-eagle`**
 workstream: all **356 named entries / 29 groups**, one per entry, new versus

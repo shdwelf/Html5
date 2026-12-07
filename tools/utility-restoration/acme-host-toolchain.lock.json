@@ -1,0 +1,44 @@
+{
+  "schema": "acme-host-toolchain-lock/1",
+  "scope": "Exact linux-x64 npm esbuild binary/package identity and associated full MIT notice only. Host build tool, not included in offline suite. Not source-to-binary reproducibility, full Go/third-party/native source license or vulnerability audit; other optional platforms are not reviewed or permitted by this lock.",
+  "platform": "linux",
+  "arch": "x64",
+  "package": {
+    "root": "node_modules/@esbuild/linux-x64",
+    "name": "@esbuild/linux-x64",
+    "version": "0.28.2",
+    "resolved": "https://registry.npmjs.org/@esbuild/linux-x64/-/linux-x64-0.28.2.tgz",
+    "integrity": "sha512-4xTZr1FUmSoQW4XIWmit3tzQrUTZM+N3P0XV8xROKYF50XfI7xeO90+1bZvNwxIufQ9hDQVRJH5YhgPVF8A/HQ==",
+    "license": "MIT",
+    "associatedFullNotice": "node_modules/esbuild/LICENSE.md"
+  },
+  "receipt": {
+    "tarballBytes": 4741809,
+    "tarballSha256": "9573bb2233aab0f9ea7647d5cca9726113cc1768de61d66b17267f4db84488f6",
+    "regularMembers": 3,
+    "allRegularMembersMatch": true,
+    "lifecycleRun": false
+  },
+  "files": [
+    {
+      "path": "node_modules/@esbuild/linux-x64/README.md",
+      "bytes": 141,
+      "sha256": "3b0ebdffe92e5b77c948c4ac0bf4bc4a38803b15405d0425b517705221c27a2f"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-x64/bin/esbuild",
+      "bytes": 11427952,
+      "sha256": "e1698a3d5c6c0798fee4fd3b5cc816651f460c63d390a7a26ea4beb0b1884100"
+    },
+    {
+      "path": "node_modules/@esbuild/linux-x64/package.json",
+      "bytes": 372,
+      "sha256": "a3924c1835c7849adeb3d82ac24525da0d4190607b60d05265dc6746bde2ddb8"
+    },
+    {
+      "path": "node_modules/esbuild/LICENSE.md",
+      "bytes": 1069,
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    }
+  ]
+}

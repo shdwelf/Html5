@@ -1,0 +1,586 @@
+{
+  "schema": "acme-dependency-lock/1",
+  "scope": "Exact adopted runtime/worker npm JS, host JS/CSS compiler inputs and full notices. Not original embedded/CDN byte equality, original-app rights, a complete host/native-binary or independent security/vulnerability audit. Separate exact linux-x64 host binary/SRI identity controls do not establish a complete native source/third-party audit.",
+  "packages": [
+    {
+      "root": "node_modules/acorn",
+      "name": "acorn",
+      "version": "8.19.0",
+      "license": "MIT",
+      "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+      "resolved": "https://registry.npmjs.org/acorn/-/acorn-8.19.0.tgz",
+      "licenses": [
+        "node_modules/acorn/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/entities",
+      "name": "entities",
+      "version": "8.0.0",
+      "license": "BSD-2-Clause",
+      "integrity": "sha512-zwfzJecQ/Uej6tusMqwAqU/6KL2XaB2VZ2Jg54Je6ahNBGNH6Ek6g3jjNCF0fG9EWQKGZNddNjU5F1ZQn/sBnA==",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-8.0.0.tgz",
+      "licenses": [
+        "node_modules/entities/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/esbuild",
+      "name": "esbuild",
+      "version": "0.28.2",
+      "license": "MIT",
+      "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+      "resolved": "https://registry.npmjs.org/esbuild/-/esbuild-0.28.2.tgz",
+      "licenses": [
+        "node_modules/esbuild/LICENSE.md"
+      ]
+    },
+    {
+      "root": "node_modules/lucide-react",
+      "name": "lucide-react",
+      "version": "0.468.0",
+      "license": "ISC",
+      "integrity": "sha512-6koYRhnM2N0GGZIdXzSeiNwguv1gt/FAjZOiPl76roBi3xKEXa4WmfpxgQwTTL4KipXjefrnf3oV4IsYhi4JFA==",
+      "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.468.0.tgz",
+      "licenses": [
+        "node_modules/lucide-react/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/parse5",
+      "name": "parse5",
+      "version": "8.0.1",
+      "license": "MIT",
+      "integrity": "sha512-z1e/HMG90obSGeidlli3hj7cbocou0/wa5HacvI3ASx34PecNjNQeaHNo5WIZpWofN9kgkqV1q5YvXe3F0FoPw==",
+      "resolved": "https://registry.npmjs.org/parse5/-/parse5-8.0.1.tgz",
+      "licenses": [
+        "node_modules/parse5/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/react",
+      "name": "react",
+      "version": "19.2.6",
+      "license": "MIT",
+      "integrity": "sha512-sfWGGfavi0xr8Pg0sVsyHMAOziVYKgPLNrS7ig+ivMNb3wbCBw3KxtflsGBAwD3gYQlE/AEZsTLgToRrSCjb0Q==",
+      "resolved": "https://registry.npmjs.org/react/-/react-19.2.6.tgz",
+      "licenses": [
+        "node_modules/react/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/react-dom",
+      "name": "react-dom",
+      "version": "19.2.6",
+      "license": "MIT",
+      "integrity": "sha512-0prMI+hvBbPjsWnxDLxlCGyM8PN6UuWjEUCYmZhO67xIV9Xasa/r/vDnq+Xyq4Lo27g8QSbO5YzARu0D1Sps3g==",
+      "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.6.tgz",
+      "licenses": [
+        "node_modules/react-dom/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/scheduler",
+      "name": "scheduler",
+      "version": "0.27.0",
+      "license": "MIT",
+      "integrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+      "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+      "licenses": [
+        "node_modules/scheduler/LICENSE"
+      ]
+    },
+    {
+      "root": "node_modules/tailwindcss",
+      "name": "tailwindcss",
+      "version": "4.1.17",
+      "license": "MIT",
+      "integrity": "sha512-j9Ee2YjuQqYT9bbRTfTZht9W/ytp5H+jJpZKiYdP/bpnXARAuELt9ofP0lPnmHjbga7SNQIxdTAXCmtKVYjN+Q==",
+      "resolved": "https://registry.npmjs.org/tailwindcss/-/tailwindcss-4.1.17.tgz",
+      "licenses": [
+        "node_modules/tailwindcss/LICENSE"
+      ]
+    }
+  ],
+  "supplementalNotices": [
+    "tools/utility-restoration/notices/feather-MIT.txt",
+    "tools/utility-restoration/notices/acorn-AUTHORS.txt"
+  ],
+  "files": [
+    {
+      "path": "node_modules/acorn/LICENSE",
+      "bytes": 1099,
+      "sha256": "76a876cf886ff9be2a8b5e2e86514fed06223c8c9f0c1e9ee9606e93841e00b7"
+    },
+    {
+      "path": "node_modules/acorn/dist/acorn.mjs",
+      "bytes": 234658,
+      "sha256": "76254fc76529713b4dfd2532972d17a991ffd9aafeebb1f977445b5506b9fb0b"
+    },
+    {
+      "path": "node_modules/acorn/package.json",
+      "bytes": 1067,
+      "sha256": "04d6fecaafb5e3d20a38fc3b64fed84bb3830a7759a8c00400ebcb87331fec00"
+    },
+    {
+      "path": "node_modules/entities/LICENSE",
+      "bytes": 1260,
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164"
+    },
+    {
+      "path": "node_modules/entities/dist/decode-codepoint.js",
+      "bytes": 1160,
+      "sha256": "f09dbc23d35abbf96718dfdd04def3c1d3444495541d050c69a12706ee76dbb1"
+    },
+    {
+      "path": "node_modules/entities/dist/decode.js",
+      "bytes": 22923,
+      "sha256": "5e3e1c938416abcb354ff4d7808f0a010d27d0e4170195c6f95f2e6895cb081a"
+    },
+    {
+      "path": "node_modules/entities/dist/escape.js",
+      "bytes": 4740,
+      "sha256": "c898ee1bfdaa487bdc4157b318f13dd67e8697fd82a22eefd270ddb7440561ee"
+    },
+    {
+      "path": "node_modules/entities/dist/generated/decode-data-html.js",
+      "bytes": 32453,
+      "sha256": "a845d1bb8e661abad2642088c646031523dc58b6e8bd0453308b0d71c01c8b8f"
+    },
+    {
+      "path": "node_modules/entities/dist/generated/decode-data-xml.js",
+      "bytes": 314,
+      "sha256": "e11599611184b79a44d80cf0c135f4eeaf09e0ccac8845da54333177336a20ed"
+    },
+    {
+      "path": "node_modules/entities/dist/internal/bin-trie-flags.js",
+      "bytes": 942,
+      "sha256": "4f2d90d78b57cc2549cda4c53c7b5a1ca6176fcf746da1bd4ad4e6e9608ea89d"
+    },
+    {
+      "path": "node_modules/entities/dist/internal/decode-shared.js",
+      "bytes": 617,
+      "sha256": "51a2120afeae660916954be58f323c718b0415b78e9719c0b0279f49f3cc0d96"
+    },
+    {
+      "path": "node_modules/entities/package.json",
+      "bytes": 2563,
+      "sha256": "86e28ac6361377a9c0a82dc7ce849b16bfcc6b13d862c563bbf9b3fe9267773a"
+    },
+    {
+      "path": "node_modules/esbuild/LICENSE.md",
+      "bytes": 1069,
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681"
+    },
+    {
+      "path": "node_modules/esbuild/lib/main.js",
+      "bytes": 97463,
+      "sha256": "61ec0ba144ff93f4bf0e96ad6fab6f430ede0aa13e27ace8063ed63ba416b3cd"
+    },
+    {
+      "path": "node_modules/esbuild/package.json",
+      "bytes": 3980,
+      "sha256": "9d0bc453f4e791553c4cc2298ba023b409241fd9801e494741666eb0f6051490"
+    },
+    {
+      "path": "node_modules/lucide-react/LICENSE",
+      "bytes": 880,
+      "sha256": "1e7290b35280a048667bbf0ebabac1c7fd52a75300e8b2946ac165715997f2bc"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/Icon.js",
+      "bytes": 1084,
+      "sha256": "0f32b03eb0954f9ebdb5dc318e7b37822af2c3382ddba639ef8d21eb9b8f2671"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/createLucideIcon.js",
+      "bytes": 747,
+      "sha256": "5f7b042b874dcd7d6ef305916a1d832558ef65579ad587bb98c691f0ab55ef97"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/defaultAttributes.js",
+      "bytes": 493,
+      "sha256": "3fbda9c562e40235e174ec10aeddc4fab3a1c0d354d4724a17fa1bb3b6f67133"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/arrow-down-up.js",
+      "bytes": 558,
+      "sha256": "4290560aec30c8f6ba6370fa323bff87e604f8ea7f0d5cb7d5352cfc6a974be8"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/arrow-left.js",
+      "bytes": 454,
+      "sha256": "e872eee927c65800f0487b685ae5de4d4b60b75402d644e9183d316aa4e67b6f"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/binary.js",
+      "bytes": 692,
+      "sha256": "9fdfcd67eb96e005d02cc412dc3cfb74605391dbc42d697b61ca5e5c50cb64bb"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/book-open.js",
+      "bytes": 593,
+      "sha256": "3b8661fb85a139cd2b241c6adda0b414401ee1afd0c82c436a02a79c99743575"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/calendar.js",
+      "bytes": 569,
+      "sha256": "7a7de7b3bf0aae54d4c45887f883a53d0a28254d306ab36a4e58954db8cc83e4"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/check.js",
+      "bytes": 388,
+      "sha256": "4ed0383658264e54eed77d1efc5acc72cc1b33d0f12d7f5100c9ebdfca4b8fc2"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/chevron-right.js",
+      "bytes": 419,
+      "sha256": "4a26373403aa35ba876af5a6619764839cda9672e257efb3f0af216597fb9e11"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/clock.js",
+      "bytes": 464,
+      "sha256": "5407f2f8ce5a1de40361f21b31f2643972c8119469cccbe21a3a2fbe0367f827"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/code.js",
+      "bytes": 458,
+      "sha256": "fe81ce6871d0f3f3b0114fb84e60ba212ffebbd2b1e6e8225b98d4582eda08a0"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/command.js",
+      "bytes": 468,
+      "sha256": "bac37c6a1a5ea116101879c12233680b2a368af2339b41f0dea6cc00a9513352"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/copy.js",
+      "bytes": 520,
+      "sha256": "a1493ffd2fd67ac33569820b5db71cb1ccc9da2013a3ddd8b79c36013b6d4b98"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/download.js",
+      "bytes": 563,
+      "sha256": "843a9d5764c65594e0b5d85808c41373ee9096e10177d369a2da9e31b32fb19a"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/external-link.js",
+      "bytes": 558,
+      "sha256": "7dd85d35ece0598f622d790439d3aecba93b9d381b565fa28eafaa90fba1213c"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/file-text.js",
+      "bytes": 646,
+      "sha256": "225eb4bf9bb2fbce57368bed00e0c695381e7dc4a9dc878895f5ba6d77aeb812"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/globe.js",
+      "bytes": 532,
+      "sha256": "9017e1293fc4bbf56ad61cefb0e41068eae6ebc6b1090d3136ee939944035574"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/hash.js",
+      "bytes": 612,
+      "sha256": "b46e6c4239f3acca33fe284356637384637c2179518a3eafb39d2029cb76445b"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/history.js",
+      "bytes": 529,
+      "sha256": "37716e5aa81090ee485adbd6afb9ab8a8a43527c3dd46e6b317cef809b3607b3"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/hourglass.js",
+      "bytes": 707,
+      "sha256": "63aa8581e1bca29a19f510f0a664e67fd617919b57a1fd29043c372ceb246740"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/info.js",
+      "bytes": 491,
+      "sha256": "3dd5582e081db53314fa5ce09c68081dc4ff56217b69b374b0ad807551fcc74e"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/layout-grid.js",
+      "bytes": 688,
+      "sha256": "c29e26734d7d68cbcab5d8eb177c0f11c58f0b8c5fc3031512669677cd1b54a6"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/list.js",
+      "bytes": 612,
+      "sha256": "6d4787ab683974a989568803e9210e873e14d77123bbcd0a1f83cb23f82208f8"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/monitor.js",
+      "bytes": 571,
+      "sha256": "adf1a55ab0c2eb7b90d9afed63abe630ca34f3c249b71950afbc027567de221d"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/moon.js",
+      "bytes": 407,
+      "sha256": "f87d4efd9039b08f1d01f94a84cc4a4520e1df934ebe245e68d18ac4057b43b1"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/music.js",
+      "bytes": 513,
+      "sha256": "2cb47cbea429b024602293044a63fed715c90860cef6b49c1fc54304cd98f29f"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/printer.js",
+      "bytes": 647,
+      "sha256": "1444a80ee28baed21bedc3c001f65a45dea3b79280202fcbbc0f2d89d16a31cb"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/refresh-cw.js",
+      "bytes": 628,
+      "sha256": "25b6399146808678d3ce8f3dd4967ca103c5c8e912d02b2fc8a0616d510775f8"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/search.js",
+      "bytes": 456,
+      "sha256": "396bb76f9187a26eb72f612f45f9c29673839e92b6e734c0f80191ae1ab77941"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/server.js",
+      "bytes": 668,
+      "sha256": "a63982a9761be5214cd7dbd7564630759c4b0dcd9f783a69a0d408c37886e8cb"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/shield.js",
+      "bytes": 571,
+      "sha256": "0b72550c530c4fd01e40739a774a3184fe4f5a2e0d0f18b279fe6cc4fd639e62"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/shuffle.js",
+      "bytes": 693,
+      "sha256": "0919b3fbc5973e6e09d5fdec65c65b0819cd8e76dd3dca59e9651bb14f8f3965"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/star.js",
+      "bytes": 765,
+      "sha256": "8df744663436b5a8cc5ee759512ee2061f019048697f301b5803bad822c7cf55"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/tag.js",
+      "bytes": 631,
+      "sha256": "923f814d0015f23077a375f775d5c6985f0fe44d3f794a45131abeee4f5b372a"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/icons/terminal.js",
+      "bytes": 483,
+      "sha256": "d1c3bc74fe3929161abdb9b09cf39663895dc4f5ef96a0b7623d9074c84ff418"
+    },
+    {
+      "path": "node_modules/lucide-react/dist/esm/shared/src/utils.js",
+      "bytes": 538,
+      "sha256": "62f6e8581ea4233a887a1e51514c5c791d65fce8d1e350f5439e62e75898c919"
+    },
+    {
+      "path": "node_modules/lucide-react/package.json",
+      "bytes": 2306,
+      "sha256": "609e78dffe97aab720c105246eca516f0aaac1de60725e53c0f5abb908b08320"
+    },
+    {
+      "path": "node_modules/parse5/LICENSE",
+      "bytes": 1109,
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d"
+    },
+    {
+      "path": "node_modules/parse5/dist/common/doctype.js",
+      "bytes": 4661,
+      "sha256": "855d8cd764782cdc73003a9847d03ed261c5158f6a6901e563ccd4d3b92c8b16"
+    },
+    {
+      "path": "node_modules/parse5/dist/common/error-codes.js",
+      "bytes": 4746,
+      "sha256": "b38ae5ac4f2a31ce2e1cfeca35cf7b89cc66736cd5be068cc433a3ccaca78be2"
+    },
+    {
+      "path": "node_modules/parse5/dist/common/foreign-content.js",
+      "bytes": 6299,
+      "sha256": "129a84a9d04b6050b6896de45a70e1ee468434e19bdd6486e3aef3405d137cac"
+    },
+    {
+      "path": "node_modules/parse5/dist/common/html.js",
+      "bytes": 17554,
+      "sha256": "e6cf93f387be70ddcd4f2bec67fbeb53161094f6306d834de461ec888a9dab76"
+    },
+    {
+      "path": "node_modules/parse5/dist/common/token.js",
+      "bytes": 834,
+      "sha256": "52dac9efba3a637771818d633a5cf1df30c7913d05ff23235150c88319ea035a"
+    },
+    {
+      "path": "node_modules/parse5/dist/common/unicode.js",
+      "bytes": 2989,
+      "sha256": "69a0a52be895d2bcf88850beead4a098c5305c0b5669d1e8a0fe26f621ea25c6"
+    },
+    {
+      "path": "node_modules/parse5/dist/index.js",
+      "bytes": 1355,
+      "sha256": "b825162aced2e79be8d68d45efb1f89ec34ed4189467195a071a0d7b694a19d4"
+    },
+    {
+      "path": "node_modules/parse5/dist/parser/formatting-element-list.js",
+      "bytes": 4301,
+      "sha256": "a6e04b000b228a0bf7eba4e5462b343ec1e13dbfbe40bce913ade646bbde4461"
+    },
+    {
+      "path": "node_modules/parse5/dist/parser/index.js",
+      "bytes": 107124,
+      "sha256": "23eb8e0f6b45abc36132c08f067899e0e615acbe9069762ba7780a66db78e65d"
+    },
+    {
+      "path": "node_modules/parse5/dist/parser/open-element-stack.js",
+      "bytes": 10918,
+      "sha256": "fe4b609a572c9aa06fbd45ac53632b3ad565168903f4126a6f98d5a9d1f42999"
+    },
+    {
+      "path": "node_modules/parse5/dist/serializer/index.js",
+      "bytes": 5269,
+      "sha256": "bb11a62d05d463bf756814d89227ea889733d3808fe7ebe27cb4f607ed85a4c7"
+    },
+    {
+      "path": "node_modules/parse5/dist/tokenizer/index.js",
+      "bytes": 98338,
+      "sha256": "810ebc73056d41c9ed5e4718d0973b87bc90306ca010d0c8533ed81669f58a58"
+    },
+    {
+      "path": "node_modules/parse5/dist/tokenizer/preprocessor.js",
+      "bytes": 7021,
+      "sha256": "12199175a31eb461dcecefa10ce2536c69ab92cdd2a1f67da3ea20b214599ac1"
+    },
+    {
+      "path": "node_modules/parse5/dist/tree-adapters/default.js",
+      "bytes": 5232,
+      "sha256": "14b6408b0abb1c041e645644f977db34da280239be8a59a2eb3c9e282e89b7c4"
+    },
+    {
+      "path": "node_modules/parse5/package.json",
+      "bytes": 1323,
+      "sha256": "159187fd5c0c0c17456282f4cf7beab91eb46dfc717928522938c947007282b7"
+    },
+    {
+      "path": "node_modules/react-dom/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "node_modules/react-dom/cjs/react-dom-client.production.js",
+      "bytes": 536016,
+      "sha256": "e7e8275ddedd11991183aec736095ba33e90fd4ce04a8dbb413efce1dae6050b"
+    },
+    {
+      "path": "node_modules/react-dom/cjs/react-dom.production.js",
+      "bytes": 6655,
+      "sha256": "ec8130a495522e7b601a112d6344fc387c0d081fc927b6a9bd7cc3eced3f72dd"
+    },
+    {
+      "path": "node_modules/react-dom/client.js",
+      "bytes": 1373,
+      "sha256": "00e348ab3d6bc2eef908345d0bc4e008c95bcfecec060dfda5c4967953761396"
+    },
+    {
+      "path": "node_modules/react-dom/index.js",
+      "bytes": 1359,
+      "sha256": "ba1a3e33489f868371561777607e3ee5091df0f7ea3f1a10f789d6b86e4c1505"
+    },
+    {
+      "path": "node_modules/react-dom/package.json",
+      "bytes": 3063,
+      "sha256": "2c195b9bfa1b4f7dee5dd6f955c0fbb716e83c3e9c2e7a80b5e19c5a18507718"
+    },
+    {
+      "path": "node_modules/react/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "node_modules/react/cjs/react-jsx-runtime.production.js",
+      "bytes": 976,
+      "sha256": "1e46f15002696985e80c61d47aaa30dabb03c954270a690f5f7dfbbacfa9002b"
+    },
+    {
+      "path": "node_modules/react/cjs/react.production.js",
+      "bytes": 17217,
+      "sha256": "f4860eb156f9cab3878103a196822083db8fe6e7a1bba701acbd372c9a75b92c"
+    },
+    {
+      "path": "node_modules/react/index.js",
+      "bytes": 186,
+      "sha256": "60caffdecbdc5db3bc4ec4e83df9488345ccb271d07533b9210bf5750918d97e"
+    },
+    {
+      "path": "node_modules/react/jsx-runtime.js",
+      "bytes": 210,
+      "sha256": "b392951a77d0a2e6a6bd017e49d768481ae5b63c4109c6c31f622cf7b2433edc"
+    },
+    {
+      "path": "node_modules/react/package.json",
+      "bytes": 1248,
+      "sha256": "e631b6ac066fa758d9b36f226d96e8fc05425d1e8993ffcc99c6de2d6aa7268c"
+    },
+    {
+      "path": "node_modules/scheduler/LICENSE",
+      "bytes": 1088,
+      "sha256": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93"
+    },
+    {
+      "path": "node_modules/scheduler/cjs/scheduler.production.js",
+      "bytes": 10181,
+      "sha256": "679adff761d31e9426604f80c0e99be44a3e6f4c6834b0218ecf0312a67c171f"
+    },
+    {
+      "path": "node_modules/scheduler/index.js",
+      "bytes": 194,
+      "sha256": "145965504d60007bc25486ab930b0367867dcd5d579ccd343c148d69349a7cfb"
+    },
+    {
+      "path": "node_modules/scheduler/package.json",
+      "bytes": 564,
+      "sha256": "393bb96b7e481bf50189a1a02c7e0e7f4d01acba5abc6fbe7d214638624462fc"
+    },
+    {
+      "path": "node_modules/tailwindcss/LICENSE",
+      "bytes": 1071,
+      "sha256": "60e0b68c0f35c078eef3a5d29419d0b03ff84ec1df9c3f9d6e39a519a5ae7985"
+    },
+    {
+      "path": "node_modules/tailwindcss/dist/chunk-GFBUASX3.mjs",
+      "bytes": 23400,
+      "sha256": "ddaaba8cec3f9ed287aac0fa4e2459e5e83b3e14de83756e2ba63a88191ea8fb"
+    },
+    {
+      "path": "node_modules/tailwindcss/dist/chunk-HTB5LLOP.mjs",
+      "bytes": 7973,
+      "sha256": "d5839f7c2a02b18e2f803a3722124f133a3a2a060aec3ccfc21d0f16f2cf75e3"
+    },
+    {
+      "path": "node_modules/tailwindcss/dist/chunk-MEY3PWYT.mjs",
+      "bytes": 230659,
+      "sha256": "b68a4445f31503450d89550ab8331c9c2923ee727e0de31bc62eb5c626ab03e2"
+    },
+    {
+      "path": "node_modules/tailwindcss/dist/lib.mjs",
+      "bytes": 218,
+      "sha256": "f0645fb12db00dda138af7640839aabb52fb909dda9313aa7f393af27c72b0a8"
+    },
+    {
+      "path": "node_modules/tailwindcss/index.css",
+      "bytes": 27442,
+      "sha256": "9da184fcea99913bcb061bb00a8b6b2ca71f710eb443bc9b715011bd541e390e"
+    },
+    {
+      "path": "node_modules/tailwindcss/package.json",
+      "bytes": 2495,
+      "sha256": "ede004fb21ce5d3b2912d2679fe2dbcff5ab9972ac0e9fc422c5d52c8ed9c947"
+    },
+    {
+      "path": "tools/utility-restoration/notices/acorn-AUTHORS.txt",
+      "bytes": 1826,
+      "sha256": "509b2d8f739a34ab8cf91c5f75653af633b421ca8913162ccad5271277e68c38"
+    },
+    {
+      "path": "tools/utility-restoration/notices/feather-MIT.txt",
+      "bytes": 1082,
+      "sha256": "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee"
+    }
+  ]
+}

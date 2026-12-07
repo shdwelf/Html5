@@ -1,0 +1,239 @@
+{
+  "schema": "acme-source-review/1",
+  "scope": "Local adapted suite source/dependency/notice disposition. Original runtime and source references are read only as data, never executed. Authored adapter UI has separately scoped real Chromium acceptance, not original-app, independent rights, vulnerability, security, astronomy, native/server or device approval. No retrieval timestamp is inferred from upstream commit/package metadata.",
+  "npmSources": {
+    "scope": "Exact registry tarball SRI and available installed-member source/notice identity, not original bundle equality, application rights or vulnerability audit",
+    "packages": [
+      {
+        "name": "react",
+        "version": "19.2.6",
+        "integrity": "sha512-sfWGGfavi0xr8Pg0sVsyHMAOziVYKgPLNrS7ig+ivMNb3wbCBw3KxtflsGBAwD3gYQlE/AEZsTLgToRrSCjb0Q==",
+        "tarballBytes": 24804,
+        "tarballSha256": "3869e1f44439eadc02e9570135b594715702374a0d8a30c7771b853698422283",
+        "regularMembers": 27,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.6",
+        "integrity": "sha512-0prMI+hvBbPjsWnxDLxlCGyM8PN6UuWjEUCYmZhO67xIV9Xasa/r/vDnq+Xyq4Lo27g8QSbO5YzARu0D1Sps3g==",
+        "tarballBytes": 1276390,
+        "tarballSha256": "a840fde16696a9a35d06c906796b9c066dcbd214e49d0467d638d5fd4a4c5b11",
+        "regularMembers": 43,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "scheduler",
+        "version": "0.27.0",
+        "integrity": "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q==",
+        "tarballBytes": 10015,
+        "tarballSha256": "ab26ce35ce4032f04b78cfc5bbb4cfe13358e9fe7a5433a8aa6315c3debc5095",
+        "regularMembers": 15,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "lucide-react",
+        "version": "0.468.0",
+        "integrity": "sha512-6koYRhnM2N0GGZIdXzSeiNwguv1gt/FAjZOiPl76roBi3xKEXa4WmfpxgQwTTL4KipXjefrnf3oV4IsYhi4JFA==",
+        "tarballBytes": 2739588,
+        "tarballSha256": "2d28371e4c354765e6a2e47c23468fff1c65494b312e98e7713aff63079e891a",
+        "regularMembers": 3521,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "tailwindcss",
+        "version": "4.1.17",
+        "integrity": "sha512-j9Ee2YjuQqYT9bbRTfTZht9W/ytp5H+jJpZKiYdP/bpnXARAuELt9ofP0lPnmHjbga7SNQIxdTAXCmtKVYjN+Q==",
+        "tarballBytes": 180331,
+        "tarballSha256": "a982aca547e9fd562835b7a4fd9eaa8010198efbe115d9aa5a27b5f0e5275552",
+        "regularMembers": 34,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "esbuild",
+        "version": "0.28.2",
+        "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==",
+        "tarballBytes": 34207,
+        "tarballSha256": "e045f94c235c7adc50e77ba2a579c7bec41b496b6b47c3a7845f7c1e19959a88",
+        "regularMembers": 7,
+        "fullNotices": [
+          "package/LICENSE.md"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "parse5",
+        "version": "8.0.1",
+        "integrity": "sha512-z1e/HMG90obSGeidlli3hj7cbocou0/wa5HacvI3ASx34PecNjNQeaHNo5WIZpWofN9kgkqV1q5YvXe3F0FoPw==",
+        "tarballBytes": 56234,
+        "tarballSha256": "d94ec8606e3cef24b8ec001ac121df5d7938f015be69615da27b53a082f86832",
+        "regularMembers": 33,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "entities",
+        "version": "8.0.0",
+        "integrity": "sha512-zwfzJecQ/Uej6tusMqwAqU/6KL2XaB2VZ2Jg54Je6ahNBGNH6Ek6g3jjNCF0fG9EWQKGZNddNjU5F1ZQn/sBnA==",
+        "tarballBytes": 86968,
+        "tarballSha256": "8e8b16388e19c12fc80f9f75f518a0f83d99428be6765a38f04c264a078cc25b",
+        "regularMembers": 58,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Available installed regular files compared; esbuild platform-installed bin stub replacement excluded. No install lifecycle/imported app execution or independent security approval."
+      },
+      {
+        "name": "acorn",
+        "version": "8.19.0",
+        "integrity": "sha512-oJlA3XiRm7Cyk6qFD2Jn8ak9B7jSy0qy00ADO3+8dpT0LSjFihQYv4C02LFCSYJV3Q37xYwwRy5m+IpIiUzqWw==",
+        "tarballBytes": 134282,
+        "tarballSha256": "c6fad21ffa1f2ba20338bf1dde1de911c2093c1aaf7b3af17c477661bd3bfaaf",
+        "regularMembers": 10,
+        "fullNotices": [
+          "package/LICENSE"
+        ],
+        "installedRegularFilesMatchTarball": true,
+        "scope": "Every regular packaged file compared to installed bytes. No package lifecycle or supplied application execution."
+      }
+    ]
+  },
+  "references": [
+    {
+      "name": "thttpd-man",
+      "repository": "jpouellet/thttpd",
+      "blob": "040f74c372466b5562f719d9f7fa91fc687b35a0",
+      "bytes": 24416,
+      "sha256": "1dec37e4d6a04cfaf0c6752bf8ec2396e13eb9c9fb6221765a6426c247763199",
+      "executed": false,
+      "commit": "0066035fc65d190186486a478c61f0b592e7224c",
+      "rootTree": "34a073e0b4e9bc42af094dd3a3fe93efe035bc6d",
+      "path": "thttpd.8",
+      "url": "https://github.com/jpouellet/thttpd/blob/0066035fc65d190186486a478c61f0b592e7224c/thttpd.8"
+    },
+    {
+      "name": "mini-httpd-man",
+      "repository": "peter-leonov/mini_httpd",
+      "blob": "1d6bbe74b86127180cfad11a2a80c9848588d70a",
+      "bytes": 17040,
+      "sha256": "2b0d28c23463a80b909a4ec6237fe7da54bb2679db2f30b168c851b22f851ee7",
+      "executed": false,
+      "commit": "a4f3e6447ec0ce655b8283f201a764ea13a50f53",
+      "rootTree": "3195eb720af3cd0988a64c9ee8a98f72121f07e6",
+      "path": "mini_httpd.8",
+      "url": "https://github.com/peter-leonov/mini_httpd/blob/a4f3e6447ec0ce655b8283f201a764ea13a50f53/mini_httpd.8"
+    },
+    {
+      "name": "mini-httpd-example",
+      "repository": "peter-leonov/mini_httpd",
+      "blob": "219f44a31eb315be2d70a03217dc1bc161a7ed1a",
+      "bytes": 186,
+      "sha256": "9c398c7eb6e2229493cdf1b02509fbc65f70e57869b7b571b4ac41e5e6234447",
+      "executed": false,
+      "commit": "a4f3e6447ec0ce655b8283f201a764ea13a50f53",
+      "rootTree": "3195eb720af3cd0988a64c9ee8a98f72121f07e6",
+      "path": "example.conf",
+      "url": "https://github.com/peter-leonov/mini_httpd/blob/a4f3e6447ec0ce655b8283f201a764ea13a50f53/example.conf"
+    },
+    {
+      "name": "skyfield-almanac-tests",
+      "repository": "skyfielders/python-skyfield",
+      "blob": "5365b40d81c2924058ce91947e03a4a731772e7f",
+      "bytes": 5558,
+      "sha256": "05ce8d4244701e2f2a99d775412e9fd1c3cd9a89fc12d65fdd6e076fe16b7406",
+      "executed": false,
+      "commit": "31a6ed7584cd09b6e48e07546a4b5921e1cd5bb4",
+      "rootTree": "330f32ff7ac8a0ebbc1cf1033105bc5b9d55fc19",
+      "path": "skyfield/tests/test_almanac.py",
+      "url": "https://github.com/skyfielders/python-skyfield/blob/31a6ed7584cd09b6e48e07546a4b5921e1cd5bb4/skyfield/tests/test_almanac.py"
+    },
+    {
+      "name": "Feather MIT notice for acknowledged Lucide portions",
+      "repository": "feathericons/feather",
+      "commit": "3dc050d97405062eba78aa57115c0a15c63abdaa",
+      "rootTree": "0931eea98d0c6652cc9980baf65b79c5fea09553",
+      "blob": "1f4f4336baff1185dc78ae9e78cac46628dcc869",
+      "bytes": 1082,
+      "sha256": "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee",
+      "executed": false,
+      "path": "LICENSE",
+      "url": "https://github.com/feathericons/feather/blob/3dc050d97405062eba78aa57115c0a15c63abdaa/LICENSE"
+    },
+    {
+      "name": "Acorn AUTHORS cross-referenced by the full MIT notice but omitted from npm tarball",
+      "repository": "acornjs/acorn",
+      "tag": "8.19.0",
+      "annotatedTag": "cc5f8b1a71dea483da4968a67d3ae170b37dd845",
+      "commit": "0e0ece7cc7202624d4aca531be4b515b0114b5d0",
+      "rootTree": "2188b98c3ee7c425ca02a04c0f5fe509b9a498f6",
+      "path": "AUTHORS",
+      "url": "https://github.com/acornjs/acorn/blob/0e0ece7cc7202624d4aca531be4b515b0114b5d0/AUTHORS",
+      "blob": "dc64dabef022eea06a9824f87b34feaa7634dede",
+      "bytes": 1826,
+      "sha256": "509b2d8f739a34ab8cf91c5f75653af633b421ca8913162ccad5271277e68c38",
+      "executed": false
+    }
+  ],
+  "retainedShellReview": {
+    "bindings": [
+      "Vb",
+      "Zb",
+      "Kb",
+      "Jb",
+      "fp",
+      "vp"
+    ],
+    "disposition": "Retain complete header, card/list views, icon positions, route/manual/history navigation and main catalog layout. Exact guarded patches make home/list actions keyboard accessible; label search/sort/theme/icon controls; key route mounts; remove implicit storage/fake boot; replace clipboard/self-export; keep favorites/recent/themes in session. Rewrite false all-port/sandbox/license/test claims. About/palette/toasts/lifecycle are authored with native modal focus, bounded text and explicit cleanup.",
+    "originalDependencyRegions": "Original preload, React/DOM/Scheduler lead, Lucide lead and startup are entirely excluded from execution. Original compiled first stylesheet and second toast keyframes are accounted/pinned but replaced by legitimate newly compiled CSS plus authored CSS. No original dependency-byte equality is claimed.",
+    "allRoutes": "All 17 route positions dispatch to authored bounded operation/demo/refusal components. Six original manual-only rows and all supplied registry/manual/history, line pools, globe art, palindrome and quine sample strings are retained inertly.",
+    "limitations": [
+      "SecurePage refuses: no password collection, Base64 security, raw preview or encryption implementation.",
+      "http_ping/server execution refuses: no request/metrics; config is reviewed local text only, not native validation.",
+      "DeCSS parses in the bounded worker and returns source text only, not a sanitizer or active preview.",
+      "SVG uses a fixed allowlisted tree and escaped text; format/novelty labels and missing fake_ids remain honest.",
+      "Mean Moon phase and manually shaded globe are illustrations, not ephemerides or maps; Canvas demos are not X11 ports.",
+      "Speech requires a browser-reported local English voice and an explicit action; engine-local metadata is not independent engine/network certification.",
+      "Pristine self export excludes mutable session DOM and canonicalizes only whitespace text nodes directly under html/head/body, not script/style/literal bytes. Actual Chromium-completed exports/readback and repeated offline reboots are separately tested; not original-byte quine equality."
+    ]
+  },
+  "reviewGates": {
+    "dependencySourceAndFullNoticesAdopted": true,
+    "originalDependencyEqualityVerified": false,
+    "originalApplicationRightsVerified": false,
+    "independentSecurityAudit": false,
+    "fullHostNativeBinaryAudit": false,
+    "publicPackagingApproved": false,
+    "nativeDeviceAcceptance": false
+  },
+  "hostToolchainIdentity": {
+    "lock": "tools/utility-restoration/acme-host-toolchain.lock.json",
+    "scope": "Exact optional linux-x64 esbuild 0.28.2 npm tarball SRI and all three regular members (including the native executable) match installed bytes. Associated full esbuild MIT notice retained. Every build verifies the explicit host identity lock before the first buildSync call. Overridden/unreviewed platforms refuse. No native source rebuild, complete Go/third-party license audit, other optional-platform audit or independent security approval.",
+    "fullNativeSourceAudit": false,
+    "binaryBundledInSuite": false
+  }
+}

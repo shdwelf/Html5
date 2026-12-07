@@ -32,14 +32,14 @@
     "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
     "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition.",
     "lastLocalRecheck": {
-      "workingTreeBaseHead": "8128bd2b8f5d72a87045b31465434cee894fa21b",
+      "workingTreeBaseHead": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
       "sources": 196,
       "pendingSourceArtifacts": 177,
       "publicApps": 106,
       "networkApps": 110,
       "privateAndroidApps": 2,
       "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
-      "scope": "Fresh unchanged aggregate audit during local Quine tranche, not a new rights/source disposition."
+      "scope": "Fresh unchanged aggregate audit during the complete retained ACME UI tranche, not a new rights/source disposition."
     }
   },
   "nextExecutableTask": "dependency-bound-utilities-portals",
@@ -249,7 +249,22 @@
         "tools/utility-restoration/acme-worker.mjs",
         "tools/utility-restoration/acme-worker-entry.mjs",
         "tests/acme-core.test.mjs",
-        "tests/acme-core-browser.mjs"
+        "tests/acme-core-browser.mjs",
+        "tools/utility-restoration/acme.mjs",
+        "tools/utility-restoration/acme-icons.mjs",
+        "tools/utility-restoration/acme-suite.css",
+        "tools/utility-restoration/acme-suite-runtime.jsx",
+        "tools/utility-restoration/acme-suite-core.mjs",
+        "tools/utility-restoration/acme-css-source.mjs",
+        "tools/utility-restoration/acme-suite-worker.mjs",
+        "tools/utility-restoration/acme-dependencies.lock.json",
+        "tools/utility-restoration/acme-host-toolchain.lock.json",
+        "tools/utility-restoration/acme-source-review.json",
+        "tools/utility-restoration/acme-suite.md",
+        "tools/utility-restoration/notices/feather-MIT.txt",
+        "tools/utility-restoration/notices/acorn-AUTHORS.txt",
+        "tests/acme-restoration.test.mjs",
+        "tests/acme-restoration-browser.mjs"
       ],
       "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
       "acceptance": [
@@ -376,12 +391,12 @@
           "resolvedDefect": "German die option made the select 343px wide in a 320px viewport. Bound the real control with max-width:100%; unchanged no-horizontal-overflow assertion passes."
         }
       },
-      "implementation": "Two complete bounded utilities are implemented/tested for ignored local review only: Dice/8-Ball and Quine Viewer. All original source bytes and the distinct Dice canvas variant are preserved. Quine retains all tools with actual module compile, HTML/CSS/asset export and consented opaque execution, not an entry shell. Other dependency utilities/portals and all release/rights/security/native gates remain open; this task is not complete. The next owner-priority tranche adds reusable offline en/de/es UI support to Dice only. ACME has a maintained inert all-row/authored-route review with concrete fabricated/unsafe-operation findings, not a runtime or full dependency/security approval. The next authored ACME computational tranche now provides actual exact/bounded operations, worker cancellation/stale guards and real browser/export controls without third-party runtime/original execution. Complete suite UI integration/dependency review and the remaining routes are still in progress.",
+      "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer and the complete retained ACME local adaptation are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows and full shell/data with adopted exact legitimate dependencies/notices; authored operations/files/buffers/notes, honest illustrations and explicit security/network/native refusals have real unit/Chromium evidence. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open. Owner order proceeds next to the separate hardware research workstream, then independent reviews/approvals.",
       "nextActions": [
-        "Preserve and verify delivered Dice/8-Ball (including offline en/de/es UI) and Quine Viewer implementations; do not reopen them as unimplemented or mark the dependency task/library-wide translation complete.",
-        "Continue nextCandidate (pinned ACME Labs suite) with a complete source/dependency/tool review before authorized local execution. If blocked, retain the exact reason and select another unblocked source from the ignored inventory.",
-        "Do not count local repairs as a public catalogue/source-rights review. The 196/177 artifact-review accounting stays unchanged until separately authorized evidence changes it.",
-        "Wallet/ENS/Banano variants remain separately security-gated after dependency utility work. Keep the independent 356-row hardware workstream active; do not substitute app work for hardware investigation."
+        "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine and complete retained ACME local adaptation, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
+        "Follow currentOwnerSequence: complete the ACME local checkpoint, then perform concrete per-model hardware research under pi-hardware-price-shipping-eagle before the outstanding independent reviews/approvals. Keep unknown quotes/native/proprietary/rights blockers explicit.",
+        "Do not count local implementation or registry source identity/full notices as a public catalogue/source-rights, vulnerability or full native-source audit. Accounting remains 196 artifacts /177 pending reviews.",
+        "Wallet/ENS/Banano variants and all rights/security/public/native/device/language approvals remain separate. No invented services, quotes/CAD or self-certified independent authority."
       ],
       "secondCandidate": {
         "source": "apps/quine_viewer (1).html",
@@ -495,9 +510,9 @@
         "source": "apps/acme_suite_quine.html",
         "bytes": 498003,
         "sha256": "ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0",
-        "state": "core-implemented-suite-ui-incomplete",
+        "state": "implemented-locally-release-blocked",
         "publicReleaseApproved": false,
-        "scope": "All 23 advertised registry rows and 17 authored dispatch/components have an inert pinned review; six rows remain manual-only. A new authored dependency-free computational core and cancellable worker implement real bounded math/date/text/byte operations, independently tested. The supplied bundle and adapted complete suite UI have never run; full UI dependency/notices/semantic-security review, integration and other operations remain unfinished.",
+        "scope": "Complete retained header/card/list/router/manual-history/main shell and all inert original registry/manual/sample payloads. All 23 rows/17 route positions retained, six manual-only rows not implemented. Legitimate locally bundled adopted JS/CSS/full notices plus authored bounded real operations/files/three buffers/dated notes, honest demos and explicit security/network/native refusals. Original runtime never executed; not original dependency-byte equality, full upstream ports, independent rights/security/full-native-source or public/device acceptance.",
         "initialStaticFindings": {
           "inlineModuleBytes": 357262,
           "inlineTopLevelStatements": 107,
@@ -508,9 +523,9 @@
           "fullSourceReviewed": false
         },
         "nextActions": [
-          "Verify the complete immutable module and all-row/authored-route review and reuse the delivered dependency-free computational core/worker. Resolve legitimate exact React/DOM/icon/CSS sources/full notices and remaining shell/dependency/privacy/security/fidelity issues before adapted suite UI execution; no original bundle has run.",
-          "Integrate real bounded core operations into the retained full suite with explicit local text/binary/calendar files and editor buffers/notes. Remove original beacon/fonts/preconnect/modulepreload/implicit storage and repair/refuse unsafe/fabricated HTML/SVG/security/server/date suboperations. Do not replace the suite with the internal core fixture or a launcher shell.",
-          "Preserve all real supported operations and original bytes; add independent algorithm/refusal controls, actual offline Chromium workflows, real saved outputs/self-reopen and 320px/resource-cleanup checks. Keep rights/security/native/public gates open and record exact blockers rather than fabricate server/network services."
+          "Reverify the complete immutable module, retained full suite and all supported/refused operations with the exact adopted source/notice/host identity locks, unit and mandatory actual Chromium file/export/reopen/ownership/320px controls. No original bundle execution or automatic lock fallback.",
+          "Keep six manual-only rows, SecurePage/http_ping/native/server/fake_ids refusals and illustrations honest. Preserve original literals/attribution and exact bytes; do not substitute a launcher shell or inflate counts.",
+          "Follow owner order to independent hardware research, then outstanding rights/security/native/public/language/accuracy reviews/approvals. Tests do not supply those authorities."
         ],
         "staticReview": {
           "inspector": "tools/utility-restoration/acme-review.mjs",
@@ -602,39 +617,137 @@
           "newPublicApp": false,
           "independentSecurityAudit": false,
           "nativeAcceptance": false,
-          "remaining": "Resolve legitimate exact UI dependencies/full notices and review the retained shell/all routes before suite UI execution; integrate this core into complete useful operations/files/buffers/notes, repair/refuse remaining unsafe/fabricated operations, wire full route/input/background lifecycle and pristine self-download, then actual full-suite/mobile/accessibility/browser acceptance. Six manual-only rows and all original rights/public/security/native gates stay open."
+          "remaining": "Historical core fixture evidence is separate from the later retainedSuite UI acceptance. Preserve exact bounded semantics, four-second worker/client cancellation/stale ownership and independent algorithms. The separate actual retained suite now integrates operations/files/buffers/notes/lifecycle/pristine export; original-app rights, full native source audit and independent security/public/device/accuracy gates remain open."
         },
         "originalInspectionOnly": true,
         "originalExecutedLocally": false,
         "authoredCoreExecutedLocally": true,
-        "adaptedSuiteUiExecutedLocally": false
+        "adaptedSuiteUiExecutedLocally": true,
+        "retainedSuite": {
+          "state": "implemented-locally-release-blocked",
+          "guide": "tools/utility-restoration/acme-suite.md",
+          "builder": "tools/utility-restoration/acme.mjs",
+          "runtime": "tools/utility-restoration/acme-suite-runtime.jsx",
+          "worker": "tools/utility-restoration/acme-suite-worker.mjs",
+          "sourceReview": "tools/utility-restoration/acme-source-review.json",
+          "registryRows": 23,
+          "routes": 17,
+          "manualOnlyRows": 6,
+          "retainedBindings": [
+            "Vb",
+            "Zb",
+            "Kb",
+            "Jb",
+            "fp",
+            "vp"
+          ],
+          "dependencies": {
+            "sourceLock": "tools/utility-restoration/acme-dependencies.lock.json",
+            "packages": 9,
+            "hashedFiles": 95,
+            "fullNoticesEmbedded": true,
+            "registrySriAndAvailableMembersCompared": true,
+            "featherFullNotice": "tools/utility-restoration/notices/feather-MIT.txt",
+            "acornContributors": "tools/utility-restoration/notices/acorn-AUTHORS.txt",
+            "hostIdentityLock": "tools/utility-restoration/acme-host-toolchain.lock.json",
+            "hostPlatform": "linux-x64",
+            "hostTarballAllRegularMembersCompared": true,
+            "originalDependencyEquality": false,
+            "fullNativeSourceAudit": false,
+            "independentSecurityAudit": false
+          },
+          "localEvidence": {
+            "unitCommand": "node --test tests/acme-restoration.test.mjs",
+            "unitCases": 19,
+            "unitLog": ".cache/acme-ui/logs/acme-suite-node-final.tap",
+            "browserCommand": "node tests/acme-restoration-browser.mjs",
+            "browserCases": 21,
+            "browserLog": ".cache/acme-ui/logs/acme-suite-browser-final.tap",
+            "failed": 0,
+            "skipped": 0,
+            "originalExecuted": false,
+            "publicCatalogAdded": false,
+            "nativeAcceptance": false,
+            "outputIdentity": {
+              "bytes": 601674,
+              "sha256": "835561e83f2bc009a05e60eab0f2692d61b5f00650dad52d5e1887795d9dce10"
+            },
+            "scope": "Actual retained suite/all manual/route workflows; useful operations, real local/maximum-collection files, actual completed CDP exports/exact byte readback/offline reopen, unchanged four-second deadline, cancel/stale/Stop/clear/background controls, real Canvas pixels/clock, synthetic local-speech eligibility/late callback fixture, 320px labels/modal/keyboard layout. No unexpected requests/storage/CSP/browser errors. Not independent audio/device/ephemeris/security/rights/native acceptance."
+          },
+          "limits": {
+            "textUnits": 65536,
+            "textLines": 4096,
+            "singleUtf8FileBytes": 262144,
+            "collectionJsonFileBytes": 2097152,
+            "binaryFileBytes": 1048576,
+            "datedNotes": 256,
+            "noteUnits": 120,
+            "vectorFieldUnits": 128,
+            "selfBytes": 16777216,
+            "workerDeadlineMs": 4000,
+            "canvasMaxMs": 60000
+          },
+          "retainedFailures": [
+            {
+              "log": ".cache/acme-ui/logs/browser-initial.tap",
+              "tests": 20,
+              "passed": 17,
+              "failed": 3,
+              "causes": [
+                "Repeated self-export gained an HTML parser boundary newline. Canonicalize only initial html/head/body whitespace text nodes; script/style/literal bytes untouched.",
+                "Absolutely positioned visually-hidden calendar labels escaped the horizontal scroll containment at 320px. A positioned calendar containing block fixes actual width, no clipping the document.",
+                "Input test helper selected but did not delete when text was empty. Use actual Backspace before typing; no forced click or weakened empty-input assertion."
+              ]
+            },
+            {
+              "log": ".cache/acme-ui/logs/browser-corrected-2.tap",
+              "tests": 21,
+              "passed": 20,
+              "failed": 1,
+              "cause": "Late clipboard assertion incorrectly read body.textContent including inline source literal Copied to clipboard. Check complete rendered #root, including statuses/toasts, instead; no lifecycle assertion dropped."
+            }
+          ],
+          "openGates": [
+            "Original application attribution/provenance/redistribution rights",
+            "Independent security/privacy/compiler/accuracy review",
+            "Full native source/Go/third-party audit and other optional host platforms",
+            "Independent language review; ACME UI not translated",
+            "Public packaging and applicable device/actual-host/owner approvals"
+          ],
+          "wholeUpstreamPort": false,
+          "encryptionImplemented": false,
+          "actualServerOrHttpPingImplemented": false,
+          "manualOnlyRowsImplemented": false,
+          "newPublicApp": false
+        }
       },
       "currentLocalRegression": {
         "state": "passed-local-working-tree-only",
         "branch": "arena/74f27a74-html5",
-        "baseHead": "da3b29ab14f614badb9020de05d990b02a4eec9f",
-        "scope": "Selected utility/i18n/inert-source-review/authored-ACME-core/handoff/policy/CTF/wiki/XDC/Recovery and hardware-integrity controls on this base plus current edits. Includes computational worker/browser fixtures, not an adapted ACME suite UI, original/private execution, whole-repository/native/rights/language/security acceptance.",
+        "baseHead": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
+        "scope": "Fresh selected utility/i18n/inert-review/ACME-core/complete-retained-suite/handoff/policy/CTF/wiki/XDC/Recovery and unchanged hardware-integrity controls on base4a4 plus current edits. Includes actual adapted suite/files/mobile/lifecycle/pristine export, not original/private execution, whole-repository/native/rights/language/security/owner acceptance.",
         "node": {
-          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs",
-          "cases": 227,
+          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs tests/acme-restoration.test.mjs",
+          "cases": 247,
           "failed": 0,
           "skipped": 0,
           "includesQuineUnitCases": 25,
           "includesSharedDownloadObserverCases": 3,
-          "log": ".cache/acme-core/logs/regression-node-final.tap",
+          "log": ".cache/acme-ui/logs/regression-node-final.tap",
           "includesI18nFoundationCases": 8,
           "includesAcmeStaticReviewCases": 8,
-          "includesAcmeCoreCases": 22
+          "includesAcmeCoreCases": 22,
+          "includesAcmeSuiteCases": 19
         },
         "chromium": {
-          "totalCases": 55,
+          "totalCases": 76,
           "failed": 0,
           "skipped": 0,
           "suites": [
             {
               "utility": "gcw",
               "command": "node tests/gcw-restoration-browser.mjs",
-              "log": ".cache/acme-core/logs/gcw-browser-verified.tap",
+              "log": ".cache/acme-ui/logs/gcw-browser-final.tap",
               "tests": 9,
               "pass": 9,
               "fail": 0,
@@ -643,7 +756,7 @@
             {
               "utility": "cipher",
               "command": "node tests/cipher-restoration-browser.mjs",
-              "log": ".cache/acme-core/logs/cipher-browser-verified.tap",
+              "log": ".cache/acme-ui/logs/cipher-browser-final.tap",
               "tests": 10,
               "pass": 10,
               "fail": 0,
@@ -652,7 +765,7 @@
             {
               "utility": "dice-ball",
               "command": "node tests/dice-ball-restoration-browser.mjs",
-              "log": ".cache/acme-core/logs/dice-i18n-browser-verified.tap",
+              "log": ".cache/acme-ui/logs/dice-ball-browser-final.tap",
               "tests": 15,
               "pass": 15,
               "fail": 0,
@@ -661,7 +774,7 @@
             {
               "utility": "quine",
               "command": "node tests/quine-restoration-browser.mjs",
-              "log": ".cache/acme-core/logs/quine-browser-verified.tap",
+              "log": ".cache/acme-ui/logs/quine-browser-final.tap",
               "tests": 16,
               "pass": 16,
               "fail": 0,
@@ -670,12 +783,21 @@
             {
               "utility": "acme-core",
               "command": "node tests/acme-core-browser.mjs",
-              "log": ".cache/acme-core/logs/acme-core-browser-verified.tap",
+              "log": ".cache/acme-ui/logs/acme-core-browser-final.tap",
               "tests": 5,
               "pass": 5,
               "fail": 0,
               "skipped": 0,
               "scope": "Original internal computational/client/worker fixture, NOT the adapted suite UI."
+            },
+            {
+              "utility": "acme-suite",
+              "command": "node tests/acme-restoration-browser.mjs",
+              "tests": 21,
+              "log": ".cache/acme-ui/logs/acme-suite-browser-final.tap",
+              "pass": 21,
+              "fail": 0,
+              "skipped": 0
             }
           ],
           "retainedInitialQuineMobileFailure": {
@@ -693,9 +815,9 @@
           "cases": 49,
           "failed": 0,
           "skipped": 0,
-          "log": ".cache/acme-core/logs/pi-regression-final.log",
+          "log": ".cache/acme-ui/logs/pi-regression-final.log",
           "offlineCheckCommand": "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control",
-          "offlineCheckLog": ".cache/acme-core/logs/pi-offline-check-final.log",
+          "offlineCheckLog": ".cache/acme-ui/logs/pi-offline-check-final.log",
           "all33RetainedOutputContentsAndHashesMatch": true
         },
         "utilityBuilds": {
@@ -703,22 +825,23 @@
             "gcwizard",
             "cipher-suite",
             "dice-ball",
-            "quine-viewer"
+            "quine-viewer",
+            "acme-suite"
           ],
-          "builds": 4,
-          "freshnessChecks": 12,
+          "builds": 5,
+          "freshnessChecks": 15,
           "allExits": 0,
           "timezones": [
             "default",
             "Pacific/Honolulu",
             "Europe/Berlin"
           ],
-          "receipt": ".cache/acme-core/logs/build-checks-receipt.json"
+          "receipt": ".cache/acme-ui/logs/build-checks-receipt.json"
         },
         "packageChecks": {
           "commands": 6,
           "allExits": 0,
-          "receipt": ".cache/acme-core/logs/package-checks-receipt.json",
+          "receipt": ".cache/acme-ui/logs/package-checks-receipt.json",
           "publicApps": 106,
           "networkApps": 110,
           "privateApps": 2,
@@ -729,14 +852,34 @@
         "publicCatalogAdded": false,
         "nativeAcceptance": false,
         "wholeBacklogComplete": false,
-        "commandExitReceipt": ".cache/acme-core/logs/regression-exits.json",
+        "commandExitReceipt": ".cache/acme-ui/logs/regression-exits.json",
         "retainedInitialAggregateReceipt": {
           "log": ".cache/acme-core/logs/regression-node-initial-failed.tap",
           "tests": 227,
           "passed": 225,
           "failed": 2,
           "cause": "Two stale handoff contracts still expected exactly four browser suites/last suite Quine and the old complete-module action wording. Updated the exact five-suite list, selected Quine by identity and preserved the required full-source review directive; no runtime, source or release gate weakened."
-        }
+        },
+        "retainedInitialAcmeUiFailures": [
+          {
+            "log": ".cache/acme-ui/logs/browser-initial.tap",
+            "tests": 20,
+            "passed": 17,
+            "failed": 3,
+            "causes": [
+              "Repeated self-export gained an HTML parser boundary newline. Canonicalize only initial html/head/body whitespace text nodes; script/style/literal bytes untouched.",
+              "Absolutely positioned visually-hidden calendar labels escaped the horizontal scroll containment at 320px. A positioned calendar containing block fixes actual width, no clipping the document.",
+              "Input test helper selected but did not delete when text was empty. Use actual Backspace before typing; no forced click or weakened empty-input assertion."
+            ]
+          },
+          {
+            "log": ".cache/acme-ui/logs/browser-corrected-2.tap",
+            "tests": 21,
+            "passed": 20,
+            "failed": 1,
+            "cause": "Late clipboard assertion incorrectly read body.textContent including inline source literal Copied to clipboard. Check complete rendered #root, including statuses/toasts, instead; no lifecycle assertion dropped."
+          }
+        ]
       },
       "previousLocalRegression": {
         "scope": "Historical selected post-Quine/pre-i18n working tree committed as b91b3063604e943a4e2b0895a63e9465bee7c1d3, not acceptance of later changes.",
@@ -947,6 +1090,135 @@
           ".cache/ordered-utilities/dice-ball/browser/run-TQqMjf/dice-i18n-de-320px.png",
           ".cache/ordered-utilities/dice-ball/browser/run-TQqMjf/dice-i18n-es-320px.png"
         ]
+      },
+      "computationalCheckpointRegression": {
+        "state": "passed-local-working-tree-only",
+        "branch": "arena/74f27a74-html5",
+        "baseHead": "da3b29ab14f614badb9020de05d990b02a4eec9f",
+        "scope": "Selected utility/i18n/inert-source-review/authored-ACME-core/handoff/policy/CTF/wiki/XDC/Recovery and hardware-integrity controls on this base plus current edits. Includes computational worker/browser fixtures, not an adapted ACME suite UI, original/private execution, whole-repository/native/rights/language/security acceptance.",
+        "node": {
+          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs",
+          "cases": 227,
+          "failed": 0,
+          "skipped": 0,
+          "includesQuineUnitCases": 25,
+          "includesSharedDownloadObserverCases": 3,
+          "log": ".cache/acme-core/logs/regression-node-final.tap",
+          "includesI18nFoundationCases": 8,
+          "includesAcmeStaticReviewCases": 8,
+          "includesAcmeCoreCases": 22
+        },
+        "chromium": {
+          "totalCases": 55,
+          "failed": 0,
+          "skipped": 0,
+          "suites": [
+            {
+              "utility": "gcw",
+              "command": "node tests/gcw-restoration-browser.mjs",
+              "log": ".cache/acme-core/logs/gcw-browser-verified.tap",
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "cipher",
+              "command": "node tests/cipher-restoration-browser.mjs",
+              "log": ".cache/acme-core/logs/cipher-browser-verified.tap",
+              "tests": 10,
+              "pass": 10,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "dice-ball",
+              "command": "node tests/dice-ball-restoration-browser.mjs",
+              "log": ".cache/acme-core/logs/dice-i18n-browser-verified.tap",
+              "tests": 15,
+              "pass": 15,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "quine",
+              "command": "node tests/quine-restoration-browser.mjs",
+              "log": ".cache/acme-core/logs/quine-browser-verified.tap",
+              "tests": 16,
+              "pass": 16,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "acme-core",
+              "command": "node tests/acme-core-browser.mjs",
+              "log": ".cache/acme-core/logs/acme-core-browser-verified.tap",
+              "tests": 5,
+              "pass": 5,
+              "fail": 0,
+              "skipped": 0,
+              "scope": "Original internal computational/client/worker fixture, NOT the adapted suite UI."
+            }
+          ],
+          "retainedInitialQuineMobileFailure": {
+            "log": ".cache/acme-core/logs/quine-browser-mobile-initial-failed.tap",
+            "passed": 15,
+            "failed": 1,
+            "symptom": "Mobile navigation missed the compiler (#optTitle absent). The closing sidebar still hit-tested over the toolbar.",
+            "controlledNegative": ".cache/acme-core/quine-sidebar-control.tap",
+            "controlledHitEvidence": ".cache/ordered-utilities/quine-viewer/browser/run-0YWDmQ/mobile-compiler-hit-failure.json",
+            "repair": "Reproduced direct-pointer miss with only the original fixture sidebar transition extended to 2s (hit DIV#dropzone, sidebar right 272px). Use existing real-hit predicate and a visible compiler-view receipt before form actions. No forced DOM click/fixed sleep, altered application CSS, increased timeout or weakened consent/preview/320px/native assertion."
+          }
+        },
+        "hardwareIntegrity": {
+          "command": "python3 -W error::ResourceWarning tests/test_pi_research.py -v",
+          "cases": 49,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/acme-core/logs/pi-regression-final.log",
+          "offlineCheckCommand": "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control",
+          "offlineCheckLog": ".cache/acme-core/logs/pi-offline-check-final.log",
+          "all33RetainedOutputContentsAndHashesMatch": true
+        },
+        "utilityBuilds": {
+          "builtUtilities": [
+            "gcwizard",
+            "cipher-suite",
+            "dice-ball",
+            "quine-viewer"
+          ],
+          "builds": 4,
+          "freshnessChecks": 12,
+          "allExits": 0,
+          "timezones": [
+            "default",
+            "Pacific/Honolulu",
+            "Europe/Berlin"
+          ],
+          "receipt": ".cache/acme-core/logs/build-checks-receipt.json"
+        },
+        "packageChecks": {
+          "commands": 6,
+          "allExits": 0,
+          "receipt": ".cache/acme-core/logs/package-checks-receipt.json",
+          "publicApps": 106,
+          "networkApps": 110,
+          "privateApps": 2,
+          "compiledApk": false
+        },
+        "workflow": ".github/workflows/backlog-app-restoration-review.yml",
+        "remoteWorkflowDispatched": false,
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false,
+        "wholeBacklogComplete": false,
+        "commandExitReceipt": ".cache/acme-core/logs/regression-exits.json",
+        "retainedInitialAggregateReceipt": {
+          "log": ".cache/acme-core/logs/regression-node-initial-failed.tap",
+          "tests": 227,
+          "passed": 225,
+          "failed": 2,
+          "cause": "Two stale handoff contracts still expected exactly four browser suites/last suite Quine and the old complete-module action wording. Updated the exact five-suite list, selected Quine by identity and preserved the required full-source review directive; no runtime, source or release gate weakened."
+        }
       }
     },
     {
@@ -1225,7 +1497,7 @@
       "committedI18nCheckpoint": "da3b29ab14f614badb9020de05d990b02a4eec9f",
       "i18nEditingReservationComplete": true,
       "readOnlyContractStillApplies": true,
-      "currentLocalReservation": "ACME computational core, queue and tests. No concurrent remote edits/merge/branch/cloud task.",
+      "currentLocalReservation": "Complete retained ACME UI/dependency/notices/tests checkpoint, followed by the authorized hardware workstream. Read-only coordination is not concurrent write/merge/new-branch/cloud-task authority.",
       "implementationSessionStarted": false
     }
   },
@@ -1276,26 +1548,26 @@
     "capabilityRule": "Check actual tools in the current session. A read-only Copilot chat cannot apply patches/run tests; report that session limitation once, without claiming this writable repository is unavailable or pretending a mode switch grants tools. A repository-capable local agent can execute this queue in place. Never recursively substitute another handoff for implementation or claim external Copilot dispatch."
   },
   "precedingPullRequest": {
-    "headRefOid": "da3b29ab14f614badb9020de05d990b02a4eec9f",
+    "headRefOid": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
     "mergeCommit": {
-      "oid": "ebdc69060d0173439eafcc77c0a1fe9c1d6e6a66"
+      "oid": "bcf4f1d13ab18ec67e9907e70bb3bc0f280c4444"
     },
-    "mergedAt": "2026-12-06T13:42:21Z",
-    "number": 270,
+    "mergedAt": "2026-12-06T14:03:24Z",
+    "number": 271,
     "state": "MERGED",
-    "url": "https://github.com/shdwelf/Html5/pull/270",
+    "url": "https://github.com/shdwelf/Html5/pull/271",
     "checksAtMerge": {
       "successful": 2,
       "skipped": 0,
       "failed": 0,
       "pending": 0,
-      "headSha": "da3b29ab14f614badb9020de05d990b02a4eec9f",
-      "restoredAppsJob": 146101357855,
-      "publicEvidenceJob": 146101358377
+      "headSha": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
+      "restoredAppsJob": 146108648632,
+      "publicEvidenceJob": 146108648872
     },
     "clockNote": "GitHub-reported mergedAt is literal external metadata, not an override of the 2026-11-17 editorial reference/acquisition date or a new hardware retrieval timestamp.",
     "acceptsSubsequentEdits": false,
-    "scope": "Only two path-applicable checks ran; no new Android/recipient/security/whole-library-language acceptance is inferred."
+    "scope": "Historical bounded ACME computational-core checkpoint only. Its two path-applicable checks do not certify the later retained-suite UI or hardware changes, original-app rights, independent security, native/device or language acceptance."
   },
   "mergedCheckpoints": [
     {
@@ -1342,6 +1614,38 @@
       "clockNote": "GitHub-reported mergedAt is literal external metadata, not an override of the 2026-11-17 editorial reference/acquisition date or a new hardware retrieval timestamp.",
       "acceptsSubsequentEdits": false,
       "scope": "Only two path-applicable checks ran; no new Android/recipient/security/whole-library-language acceptance is inferred."
+    },
+    {
+      "headRefOid": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
+      "mergeCommit": {
+        "oid": "bcf4f1d13ab18ec67e9907e70bb3bc0f280c4444"
+      },
+      "mergedAt": "2026-12-06T14:03:24Z",
+      "number": 271,
+      "state": "MERGED",
+      "url": "https://github.com/shdwelf/Html5/pull/271",
+      "checksAtMerge": {
+        "successful": 2,
+        "skipped": 0,
+        "failed": 0,
+        "pending": 0,
+        "headSha": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
+        "restoredAppsJob": 146108648632,
+        "publicEvidenceJob": 146108648872
+      },
+      "clockNote": "GitHub-reported mergedAt is literal external metadata, not an override of the 2026-11-17 editorial reference/acquisition date or a new hardware retrieval timestamp.",
+      "acceptsSubsequentEdits": false,
+      "scope": "Historical bounded ACME computational-core checkpoint only. Its two path-applicable checks do not certify the later retained-suite UI or hardware changes, original-app rights, independent security, native/device or language acceptance."
     }
-  ]
+  ],
+  "currentOwnerSequence": {
+    "confirmedOrder": [
+      "acme-ui-dependency-notices",
+      "acme-retained-suite-integration",
+      "pi-hardware-price-shipping-eagle",
+      "outstanding-independent-reviews-and-approvals"
+    ],
+    "nextAfterLocalSuiteCheckpoint": "pi-hardware-price-shipping-eagle",
+    "meaning": "The two ACME tranches are scoped local work only, not original-app rights/full native-source or independent security approval. Hardware remains separate and unfinished; independent human/device/rights authority cannot be self-certified. Default nextExecutableTask remains the open dependency task, overridden by this explicit owner order."
+  }
 }

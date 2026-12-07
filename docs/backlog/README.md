@@ -49,6 +49,56 @@ A remote checkout cannot read uncommitted files; keep concurrent work reserved
 until a committed checkpoint/explicit hold release, never disable Assisted gates
 or manufacture a cloud branch merely to simulate progress.
 
+## Current retained-suite tranche — ACME local implementation, hardware next
+
+The [complete retained ACME adaptation](../../tools/utility-restoration/acme-suite.md)
+now preserves the real full catalog/header/card/list/router/manual-history shell,
+all **23 rows /17 route positions /six manual-only rows** and supplied literal
+manual/globe/lyric/sample data. It is not a branded launcher or a full upstream
+Unix/X11/server/security port. Original dependency/runtime/startup/compiled CSS,
+beacon/fonts/preloads/storage and unsafe operations are never executed.
+
+Legitimate adopted JS/CSS/full notices are locked for **nine packages /95 files**,
+including full Feather MIT and upstream-pinned Acorn AUTHORS. A separate linux-x64
+native-esbuild package/binary SRI/member identity lock is checked before bundling,
+not described as a complete native source/Go/third-party or vulnerability audit.
+Actual bounded math/date/calendar/text/byte tools, three buffers/dated notes,
+atomic plaintext files/collections, safe SVG/source-text CSS removal, finite
+lyrics, honest illustrations/Canvas/clock and explicit security/network/native
+refusals are wired in the real retained suite.
+
+**19 focused Node /21 actual Chromium workflows pass, zero failures/skips**,
+separate from eight static inspector /22 core /five computational fixture cases.
+They cover actual operations and all manuals/routes, completed real files/exact
+readback/offline reboot, maximum-size Unicode buffer collection round trips,
+pristine repeated session-free export, the unchanged four-second deadline, real
+Canvas pixels/clock, stale/cancel/route/background ownership and 320px keyboard/
+labels/native-modal focus. Initial 17/20 and later 20/21 failures and exact fixes
+remain in the suite guide/queue; no byte/width/deadline/native gate was weakened.
+Output is ignored/local only; no source artifact is uploaded as CI diagnostics.
+The combined current regression passed **247 selected Node /76 actual Chromium /49
+Python cases**, zero failures/skips, plus **five local builds /15 freshness /six
+package checks** and the unchanged offline hardware rebuild. All 50 recorded
+commands exited zero; YAML/frontmatter, nine shell blocks, JSON/syntax and original
+source/register identities were checked separately. Exact commands and receipts
+are in `currentLocalRegression`; historical 4a4/core evidence is retained in
+`computationalCheckpointRegression`, never repurposed as UI acceptance.
+
+PR **#271 is already merged**, source head
+`4a4fd50cf411af5c7e81cba0dde5eac39909aa6d`, merge
+`bcf4f1d13ab18ec67e9907e70bb3bc0f280c4444`, with its two applicable checks passed.
+That is the historical core checkpoint, not CI for these later UI edits; do not
+merge it again. Read actual current branch/HEAD/PR/checks before any new operation.
+Read-only Copilot coordination grants no concurrent write/merge/new-branch task.
+
+**Confirmed order:** UI dependency/notices review → complete retained local suite
+→ **hardware research next** → outstanding independent reviews/approvals. The
+first two are implemented locally. The dependency task and all original-app
+rights, independent security/privacy/compiler/accuracy/language, full native
+source, public/device/actual-host/owner gates remain open; tests do not supply
+those authorities. Other source/wallet variants remain tracked. No catalogs,
+196/177 source-review accounting or terminal register counts changed.
+
 ## Owner-priority tranche — offline multilingual Dice UI
 
 The reusable `tools/utility-restoration/i18n.mjs` now drives **English / German /
@@ -86,7 +136,7 @@ never certifies current/new edits. GitHub timestamps are literal external metada
 not new acquisition dates or an override of the editorial reference clock.
 No recipient encryption/upload was run.
 
-## Continuing here — authored ACME computational core, full suite still open
+## Historical computational checkpoint — before retained-suite integration
 
 PR **#270 is merged** at `da3b29ab14f614badb9020de05d990b02a4eec9f`
 (merge `ebdc69060d0173439eafcc77c0a1fe9c1d6e6a66`) after its two applicable
@@ -113,10 +163,10 @@ fraction and a real wrapper-newline defect) is retained; exact parser/file-readb
 controls were added, not weakened. Detailed bounds/independent controls are in the
 guide. These five are **not** adapted-suite UI/browser/lifecycle/native acceptance.
 
-Current aggregate controls are **227 selected Node cases / 14 files**, **55 actual
+That checkpoint's aggregate controls were **227 selected Node cases / 14 files**, **55 actual
 Chromium workflows** (the unchanged 50 utility UI workflows plus five original
 core fixtures) and **49 Python hardware-integrity cases**, zero failures/skips.
-Exact commands/receipts are in `currentLocalRegression`, including separate four
+Its exact commands/receipts are in `computationalCheckpointRegression`, including four
 builds/12 freshness checks, six package checks and the retained 33-output hardware
 check. Counts overlap focused controls and never add to historical totals.
 The first aggregate retry also caught a real Quine mobile pointer/navigation
@@ -125,10 +175,9 @@ A controlled two-second transition reproduced a `DIV#dropzone` hit, then passed
 with the existing real-hit predicate plus visible compiler-view receipt. No forced
 DOM click, fixed sleep, larger timeout or weaker consent/preview/mobile assertion
 was introduced. Failed and positive/negative focused receipts remain in the queue.
-The full ACME UI/dependency/notices review, integration of all repaired operations,
-files/editor/calendar notes, complete lifecycle/mobile/accessibility/self-export
-controls, six manual-only rows and security/rights/public/native gates remain open.
-The independent 356-row Pi research/design/BOM workstream is unchanged/incomplete.
+Those receipts predate the retained-suite integration described above and do not
+certify it. Six manual-only rows and security/rights/public/native gates remain
+open; the independent 356-row Pi research/design/BOM workstream is incomplete.
 
 ## Earlier implementation evidence — recheck before relying on it
 
@@ -255,17 +304,15 @@ stay open. Nothing is added to the public catalog or pending-source accounting.
 The **dependency task remains in progress**. Its new pinned `nextCandidate` is
 `apps/acme_suite_quine.html` (498,003 bytes, SHA256
 `ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
-The complete adapted ACME suite UI is still **unimplemented and unexecuted**;
-the separate authored computational core is described below. Its maintained
-[inert review](../../tools/utility-restoration/acme-review.md) now covers every
-advertised registry row and authored route: **23 rows / 17 components / six
-manual-only rows**, six pinned module regions and eight inspector tests. Findings
-include Base64 plaintext/password called encryption, raw HTML/SVG sinks,
-fabricated HTTP success, input-length-based date parsing and a false palindrome
-sample. Full dependency integrity/notices/semantic-security review is still open;
-this is not a runtime/full-source security approval. Resolve dependencies and
-repair/refuse those claims before adapted execution. Never substitute a launcher
-shell, fabricate services, lose hardware work or reopen delivered utilities.
+The later [complete retained local adaptation](../../tools/utility-restoration/acme-suite.md)
+now implements the suite shell and repaired useful operations with legitimate
+exact dependencies/notices and actual files/Chromium tests; the original unsafe
+runtime stays unexecuted. Six rows are still manual-only; demos/refusals are not
+full upstream/security/server/native ports. Read the current local section and
+`nextCandidate.retainedSuite`, not the historical computational-only receipt,
+for precise source/notices/host-identity scope and remaining independent gates.
+Never substitute a launcher, fabricate services, lose hardware work or reopen
+delivered utilities as unimplemented.
 
 A pasted message about a **read-only Copilot chat** does not describe the tools
 of every agent. This repository-capable Arena session performed the local Dice
@@ -501,7 +548,7 @@ snippets, filtering/sorting, real saved JSON/HTML, standalone file reboot and
 security audit. New operational queue/evidence files are explicitly excluded
 from public Wiki/SITE-K corpora; no unrelated large delivery is regenerated.
 
-**Next executable task: ACME Labs suite review within bounded dependency utilities.** Remaining queue items must produce concrete
+**Next owner-ordered tranche: separate hardware research after the ACME retained-suite local checkpoint.** Remaining queue items must produce concrete
 implementations and evidence, not another status-only backlog round. The
 original 31-task register, restricted/private sources and historical timestamps
 remain unchanged. GitHub-reported clocks in `baseline.json` are literal remote

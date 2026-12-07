@@ -13,10 +13,11 @@ export function createAcmeWorkerProtocol({ core, post, defer = callback => setTi
       case 'fraction': return core.closestFraction(input, argument);
       case 'date-offset': return core.offsetDate(input, argument);
       case 'text-html': return core.textToHtml(input, argument);
+      case 'strip-css': noArgument(); if (typeof core.stripCssSource !== 'function') throw Error('CSS source parser is not installed in this computational worker.'); return core.stripCssSource(input);
       case 'literal-highlight': return core.highlightLiteral(input, argument);
       case 'date-parse': noArgument(); return core.parseDate(input);
       case 'calendar': noArgument(); return core.calendar(input);
-      case 'reverse-lines': case 'reverse-codepoints': case 'shuffle-lines': noArgument(); return core.transformText(input, operation);
+      case 'reverse-lines': case 'reverse-codepoints': case 'shuffle-lines': case 'reverse-paragraphs': noArgument(); return core.transformText(input, operation);
       case 'byte-reverse': noArgument(); return core.reverseBytes(input);
       case 'palindrome': noArgument(); return core.palindrome(input);
       default: { const error = Error('Unsupported operation. No encryption, live HTTP/server, natural-language guessing or DeCSS sanitization is fabricated.'); error.code = 'operation'; throw error; }

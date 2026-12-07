@@ -276,9 +276,10 @@ accounting stays 196 artifacts /177 pending reviews, not a new public app count.
 Quine Viewer has since been implemented as the **second** bounded local utility;
 see its dedicated section below and `secondCandidate` in `docs/backlog/queue.json`.
 The dependency task is not complete. Its separately pinned `nextCandidate` is
-now the ACME Labs suite: every authored registry/route has an inert review,
-but dependencies/security and a repaired runtime remain open. Keep the separate
-hardware research task and wallet/ENS/Banano/security gates open.
+now the ACME Labs suite, whose complete retained local adaptation is described
+below and in `acme-suite.md`. Keep its explicit refusals/manual-only rows and
+all independent rights/security/public/native gates, the separate hardware
+research task and wallet/ENS/Banano/security gates open.
 
 ### Saved-download regression follow-up
 
@@ -462,52 +463,58 @@ Source/provenance/redistribution rights, independent security/privacy/dependency
 compiler review, reviewed public packaging and applicable exact-head native/
 physical-device/actual-host gates remain **open**. This does not close all
 177 pending source reviews or add to the 106/110/2 catalogs. The next separately
-pinned **ACME Labs suite** now has the authored-route review below, but no
-runtime or complete dependency/security approval. Resolve dependency/notices and
-repair/refuse the unsafe/fabricated operations before adapted local execution.
+pinned **ACME Labs suite** now has the complete retained local adaptation below,
+not a new public app or complete dependency/security approval.
 
+## ACME Labs — complete retained local adaptation / release-blocked
 
-## ACME Labs: authored-route review, not a delivered runtime
+[Full source/notice plan, per-route semantics, exact commands, files/ownership,
+acceptance and remaining gates](acme-suite.md).
 
-The next pinned suite now has a maintained **inert** inspector and a disposition
-for every one of its **23 advertised rows: 17 routed components / six manual-only
-entries**. See [the complete per-tool review](acme-review.md) and run:
+The actual complete header/cards/list/router/manual-history/main shell is
+retained, with **23 rows / 17 routes / six manual-only rows** and all supplied
+manual/history/sample/lyric/globe data. Original runtime/startup/dependency leads,
+compiled styles, beacon/fonts/preloads, implicit storage and unsafe/fabricated
+operations never run. Legitimate adopted React/DOM/Scheduler/Lucide/Tailwind and
+the authored bounded worker/operations provide the useful suite, not a launcher.
 
 ```sh
-node tools/utility-restoration/acme-review.mjs
-node --test tests/acme-review.test.mjs
+node tools/utility-restoration/build-local.mjs acme-suite
+node tools/utility-restoration/build-local.mjs acme-suite --check
+node --test tests/acme-review.test.mjs tests/acme-core.test.mjs tests/acme-restoration.test.mjs
+node tests/acme-core-browser.mjs
+node tests/acme-restoration-browser.mjs
 ```
 
-The eight inspector cases do not execute the original or certify its runtime.
-Source/region hashes bind the full module; literal-only extraction rejects
-executable/getter/interpolated/prototype data. Actual findings include Base64
-plaintext/password advertised as encryption, unsafe HTML/SVG sinks, fabricated
-HTTP results, input-length-based date parsing and a false palindrome sample.
-Dependency versions/notices/byte identities and independent security remain open.
-Implement bounded real local operations/refusals after the dependency plan; do not
-substitute a launcher shell or fabricate services. Public/native/rights gates and
-the independent hardware workstream stay open.
+The new suite controls are **19 Node / 21 actual Chromium workflows**, separate
+from the eight static-inspector / 22 core / five computational fixture cases.
+Exact source/full notices are locked for **nine npm packages / 95 files** with
+full supplemental Feather MIT and Acorn AUTHORS. Host-only linux-x64 esbuild's
+exact optional-package SRI/all-member binary identity is separately checked
+before bundling, not claimed as native source reproducibility or a full audit.
+Output stays ignored under `.cache/utility-restoration/acme-suite/`; builds never
+refresh a lock or publish a catalog entry.
 
+Useful operations include exact fractions/factor/date/calendar/text/bytes, three
+real independent buffers, dated notes, atomic plaintext JSON and local UTF-8/
+binary files, structural DeCSS **source text, not sanitization**, fixed safe SVG,
+finite lyrics and honest Moon/globe/Canvas/clock demonstrations. **SecurePage and
+http_ping/server execution refuse**, with no fake encryption/network results.
+All six manual-only rows stay unimplemented; route count is not port count.
 
-### ACME computational tranche — actual core, no completed suite UI
+Tests cover completed real exports/readback/offline reboots, maximum-buffer
+collection round trips (separate 2 MiB JSON bound), pristine repeated self-export,
+unchanged four-second termination, actual worker/Canvas pixels, stop/input/mode/
+route/background ownership, stale callbacks, 320px layout/labels/keyboard/modal
+focus and no unexpected network/storage/CSP/browser errors. Initial failures
+and root-cause fixes remain in the guide/queue, not counted as passes. Hash CSP,
+bounds and synthetic fault controls are not hostile-code/device/security proof.
 
-[The authored core and worker](acme-core.md) now implement exact best-denominator
-fractions (including semiconvergents), bounded exact factorization, strict real
-Gregorian/ISO date arithmetic, 78-column calendars, monotonic countdown state,
-Unicode/line/toy-shuffle text operations, exact binary reversal, literal
-highlighting, palindrome checking and safe escaped HTML output. These are real
-operations, not source listings or fabricated HTTP/encryption results.
-
-**22 additional Node cases / five actual Chromium worker workflows pass**, zero
-failures/skips: independent math/date controls, bounded refusals, cancellation,
-stale messages, actual four-second termination of an original synthetic worker,
-resource ownership and real saved HTML byte-readback/reboot with hostile/Unicode
-text and exact leading/trailing LF preservation. This is a separate original
-computational fixture, **not the adapted ACME UI**, new public app, crypto/network
-service, full dependency review or native acceptance. No original bundle ran.
-
-No new third-party runtime is used by these adapters. Full suite UI integration
-still needs legitimate exact React/DOM/icon/CSS dependencies/full notices and
-review of every retained/repaired route before execution. Keep all remaining
-manual-only/native/security/rights gates and the separate hardware workstream
-open. Do not call the 23-tool suite complete or replace it with this core harness.
+No original bundle was executed. Original-app rights/provenance, independent
+security/privacy/compiler/accuracy/language review, full native-source audit,
+public packaging and applicable device/actual-host/owner approvals remain open.
+Dice-only English/German/Spanish support and all machine/sample/license payloads
+are unchanged. Owner order now proceeds to the independent **356-row hardware
+research** workstream, then outstanding independent reviews/approvals. These
+local app results neither deliver a price/shipping quote/CAD/BOM nor complete
+the dependency task, 177 pending source reviews or the whole backlog.
