@@ -365,6 +365,8 @@ class PriceProjectionTests(unittest.TestCase):
                              (sid, condition, independent))
             self.assertEqual(c["models"], ["Pi 1 Model A" if cid == "C0278" else "Pi 1 Model B"])
             self.assertEqual(self.ledger["sources"][sid]["review_date"], "2026-11-17")
+            self.assertEqual(self.ledger["sources"][sid]["review_date_basis"], "reference-review-label")
+            self.assertIsNone(self.ledger["sources"][sid]["independent_retrieval_timestamp"])
         self.assertEqual(self.ledger["sources"]["META-RPI1B-DOGPILE-N"]["kind"], "retrieval-failure")
         self.assertEqual(self.ledger["sources"]["META-RPI1B-UTILIBRE-O"]["chunks"], [0, 1, 2])
         self.assertEqual(len(self.ledger["method_attempts"]), 24)
@@ -471,6 +473,64 @@ class PriceProjectionTests(unittest.TestCase):
         bad["review_date"] = "2026-12-05"
         with self.assertRaisesRegex(ValueError, "reference dates"):
             validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, bad, self.design)
+
+    def test_source_review_dates_can_differ_without_redating_the_catalogue_or_other_sources(self):
+        # Authored hypothetical later review, not an actual retrieval receipt.
+        ledger = copy.deepcopy(self.ledger)
+        source_id = next(o["source_id"] for o in ledger["offers"] if o["id"] == "O0154")
+        ledger["sources"][source_id].update(review_date="2026-11-18",
+                                             review_date_basis="recorded-source-review-date")
+        validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, ledger, self.design)
+        projected = project(self.rows, ledger, self.design)
+        row = next(o for o in projected["offers"] if o["id"] == "O0154")
+        self.assertEqual(row["review_reference_date"], "2026-11-18")
+        self.assertIn("recorded-source-review-date", row["date_basis"])
+        self.assertIsNone(row["independent_retrieval_timestamp"])
+        self.assertIsNone(row["retrieval_timestamp_source"])
+        self.assertEqual(ledger["reference_date"], "2026-11-17")
+        self.assertEqual(ledger["sources"]["RPI1A-PRIDOPIA-PRIMARY"], self.ledger["sources"]["RPI1A-PRIDOPIA-PRIMARY"])
+        self.assertEqual(projected["allocation_totals"], self.output["allocation_totals"])
+
+    def test_source_chronology_validation_rejects_invalid_dates_and_untraceable_timestamps(self):
+        source_id = "RPI1A-PRIDOPIA-PRIMARY"
+        cases = [
+            {"review_date": "2026-11-18"},  # No independently declared review basis.
+            {"review_date": "2026-02-30"}, {"review_date": "20261117"}, {"review_date": None},
+            {"review_date_basis": "publisher-date"}, {"review_date_basis": []},
+            {"date_conflict": "false"},
+            {"retrieval_timestamp_source": "receipt without a timestamp"},
+            {"independent_retrieval_timestamp": "2026-11-17T12:00:00Z"},
+        ]
+        for stamp in ("2026-11-17", "2026-11-17T12:00:00", "2026-02-30T12:00:00Z",
+                      "2026-11-17 12:00:00Z", "2026-11-17T12:00:00+00:60", True):
+            cases.append({"independent_retrieval_timestamp": stamp,
+                          "retrieval_timestamp_source": "Authored synthetic test only"})
+        for fields in cases:
+            ledger = copy.deepcopy(self.ledger)
+            ledger["sources"][source_id].update(fields)
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "source .*date|source .*timestamp"):
+                validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, ledger, self.design)
+
+    def test_recorded_retrieval_time_survives_projection_but_never_erases_date_conflicts(self):
+        ledger = copy.deepcopy(self.ledger)
+        # These are synthetic values to exercise preservation, NOT new evidence.
+        stamp, receipt = "2026-11-18T09:30:00+02:00", "Authored synthetic control; no network retrieval"
+        base_offer = next(o for o in ledger["offers"] if o["id"] == "O0154")
+        ledger["sources"][base_offer["source_id"]].update(
+            independent_retrieval_timestamp=stamp, retrieval_timestamp_source=receipt, date_conflict=True)
+        conflicted_offer = next(o for o in ledger["offers"] if o["id"] == "O0304")
+        ledger["sources"][conflicted_offer["source_id"]].update(
+            independent_retrieval_timestamp=stamp, retrieval_timestamp_source=receipt)
+        validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, ledger, self.design)
+        offers = {o["id"]: o for o in project(self.rows, ledger, self.design)["offers"]}
+        for oid in ("O0154", "O0304"):
+            self.assertEqual(offers[oid]["independent_retrieval_timestamp"], stamp)
+            self.assertEqual(offers[oid]["retrieval_timestamp_source"], receipt)
+            self.assertEqual(offers[oid]["review_reference_date"], "2026-11-17")
+            self.assertFalse(offers[oid]["eligible_merchandise_only"])
+            self.assertIn("source-date-conflict-needs-revalidation", offers[oid]["exclusion_reasons"])
+        for source in self.ledger["sources"].values():
+            self.assertIsNone(source.get("independent_retrieval_timestamp"), "real sources have no independently retained receipt")
 
     def test_local_watcher_writes_honest_coverage_not_an_autonomous_research_claim(self):
         with tempfile.TemporaryDirectory() as temp:

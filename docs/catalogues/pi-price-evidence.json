@@ -3605,7 +3605,10 @@
       "chunks": [
         0
       ],
-      "review_date": "2026-11-17"
+      "review_date": "2026-11-17",
+      "review_date_basis": "reference-review-label",
+      "independent_retrieval_timestamp": null,
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "META-RPI1B-BARE-U": {
       "url": "https://baresearch.org/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20used%20buy&categories=general&language=en",
@@ -3615,7 +3618,10 @@
       "chunks": [
         0
       ],
-      "review_date": "2026-11-17"
+      "review_date": "2026-11-17",
+      "review_date_basis": "reference-review-label",
+      "independent_retrieval_timestamp": null,
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "META-RPI1B-LIBRE-R": {
       "url": "https://libresearch.space/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20refurbished%20buy&categories=general&language=en",
@@ -3625,7 +3631,10 @@
       "chunks": [
         0
       ],
-      "review_date": "2026-11-17"
+      "review_date": "2026-11-17",
+      "review_date_basis": "reference-review-label",
+      "independent_retrieval_timestamp": null,
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "META-RPI1B-UTILIBRE-O": {
       "url": "https://search.utilibre.org/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20open-box%20buy&categories=general&language=en",
@@ -3637,7 +3646,10 @@
         1,
         2
       ],
-      "review_date": "2026-11-17"
+      "review_date": "2026-11-17",
+      "review_date_basis": "reference-review-label",
+      "independent_retrieval_timestamp": null,
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "RPI1A-PRIDOPIA-PRIMARY": {
       "url": "https://pridopia.co.uk/opencart/index.php?route=product/product&product_id=56",
@@ -3647,7 +3659,10 @@
       "chunks": [
         0
       ],
-      "review_date": "2026-11-17"
+      "review_date": "2026-11-17",
+      "review_date_basis": "reference-review-label",
+      "independent_retrieval_timestamp": null,
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "RPI1B-EBAY-256054430084-PRIMARY": {
       "url": "https://www.ebay.com/itm/256054430084",
@@ -3661,7 +3676,9 @@
       ],
       "review_date": "2026-11-17",
       "review_scope": "partial-primary-fragments-0-2-of-19",
-      "independent_retrieval_timestamp": null
+      "independent_retrieval_timestamp": null,
+      "review_date_basis": "reference-review-label",
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "RPI1B-EBAY-227393741457-PRIMARY": {
       "url": "https://www.ebay.com/itm/227393741457",
@@ -3675,7 +3692,9 @@
       ],
       "review_date": "2026-11-17",
       "review_scope": "partial-primary-fragments-0-2-of-19",
-      "independent_retrieval_timestamp": null
+      "independent_retrieval_timestamp": null,
+      "review_date_basis": "reference-review-label",
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     },
     "RPI1B-EBAY-SEARCH-MIXED": {
       "url": "https://www.ebay.com/sch/i.html?_nkw=raspberry+pi+1+model+b&_sop=12",
@@ -3686,7 +3705,10 @@
         0
       ],
       "review_date": "2026-11-17",
-      "review_scope": "fragment-0-of-24-only"
+      "review_scope": "fragment-0-of-24-only",
+      "review_date_basis": "reference-review-label",
+      "independent_retrieval_timestamp": null,
+      "review_date_note": "Editorial reference label only. An independent retrieval time was not retained; this label is not an as-of inventory observation."
     }
   },
   "sellers": {
@@ -14836,7 +14858,7 @@
     "Raspberry Pi / Pi 1 Model A": "Bounded condition follow-up C0267-C0273: Dogpile unavailable; separate new/used/refurbished/open-box queries did not establish an eligible offer. RPI1A-ADA1344-PRIMARY and RPI1A-CORE1344-PRIMARY are retired/reference pages despite copied IN STOCK prose; no Model A+ or Model B substitution. No current orderable item price or either USVI quote established. Review label2026-11-17 is not an independently recorded source retrieval timestamp. Follow-up C0278 retains Pridopia Pi1-a GBP20.00/Out Of Stock with condition not stated; not a new-condition candidate or USVI quote.",
     "Raspberry Pi / Pi 1 Model B": "Follow-up C0274-C0281: separate condition attempts (Dogpile unavailable, Bare/Libre empty, all three Utilibre chunks nonqualifying), mixed eBay search partial, plus two partial exact primary listings. Hollitronic2 USD34.99 Used/New No Box has RAM/revision and date conflicts; kaaar-bftju4zv USD22.00 Used/Rev2/512MB lacks confirmed ready quantity-one stock and has a date conflict. Mainland/default23462 postage is not either USVI quote. Old sold soborne01 record remains unchanged. Review label2026-11-17 is not an independent retrieval timestamp; no market-absence claim."
   },
-  "observation_date_basis": "Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation.",
+  "observation_date_basis": "Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation. Per-source review_date_basis distinguishes a reference label from a separately recorded source-review date. An independent retrieval timestamp requires its own explicit timezone and receipt; none is retained for these real source records. Rebuild time, local/server clocks and source publication/dispatch metadata never fill that gap.",
   "research_limitations": [
     "Retrieved pages may be cached; stated stock is not reserved or checkout-verified.",
     "Combined-condition single-model queries and grouped OR searches are not independent new/used/refurbished offer verification.",
@@ -15140,7 +15162,8 @@
       ],
       "review_reference_date": "2026-11-17",
       "independent_retrieval_timestamp": null,
-      "finding": "Pridopia original Model A is GBP20.00/Out Of Stock with unstated condition. Two original Model B primary listings are partial/date-conflicted and stay out of all item baskets; default mainland shipping is not either USVI quote. Separate Model B condition queries have honest unavailable/empty/noisy outcomes. GitHub current/historical documentation identity/discovery is not native CAD or a BOM; Archive.org fallback is pending, not claimed performed."
+      "finding": "Pridopia original Model A is GBP20.00/Out Of Stock with unstated condition. Two original Model B primary listings are partial/date-conflicted and stay out of all item baskets; default mainland shipping is not either USVI quote. Separate Model B condition queries have honest unavailable/empty/noisy outcomes. GitHub current/historical documentation identity/discovery is not native CAD or a BOM; Archive.org fallback is pending, not claimed performed.",
+      "date_note": "All eight dates are explicitly editorial reference labels, not independently timed retrievals or historical stock observations. No exact retrieval timestamp is invented from later server metadata or the build clock."
     }
   ]
 }

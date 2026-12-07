@@ -43,10 +43,18 @@ Destinations are **Kingshill VI 00850** and **Frederiksted VI 00840**, not a sin
 “Frederiksted 00850” address. Neither ZIP substitutes for an address-validated
 carrier transaction.
 
-Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation.
+Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation. Per-source review_date_basis distinguishes a reference label from a separately recorded source-review date. An independent retrieval timestamp requires its own explicit timezone and receipt; none is retained for these real source records. Rebuild time, local/server clocks and source publication/dispatch metadata never fill that gap.
+
+Per-source editorial labels and separately recorded review dates retain their
+explicit basis. The legacy `review_reference_date` offer column is not an
+independently timed stock observation. A retrieval timestamp needs its own
+timezone and receipt; absent receipts remain blank, never filled from a build,
+server, publication or dispatch date. No independent retrieval time is retained
+for the current real source records.
 
 Post-reference publication/update dates are preserved as source claims and
-excluded where they create an explicit unresolved as-of conflict. No historical
+excluded where they create an explicit unresolved as-of conflict. Recording a
+review or retrieval time cannot erase that conflict. No historical
 inventory reconstruction is claimed. Design-source pins use reported
 at/before-reference commits where needed; immutable catalogue identity-source
 links can point to separately versioned documents and are not price timestamps.

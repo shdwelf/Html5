@@ -166,9 +166,10 @@ six package checks**, the unchanged offline 33-output hardware rebuild and all
 shell blocks, two frontmatter documents and original source/register identities
 were checked separately. These scoped counts overlap the focused controls; they
 are not added together or treated as current-head remote/release acceptance.
-The later combined hardware follow-up passes **247 /76 /52** respectively; its
-new 52-case hardware scope and the earlier 49-case snapshot remain separately
-recorded in the queue, without implying new stock, quotes, CAD or approvals.
+The later combined hardware/source-chronology follow-up passes **247 /76 /55**
+respectively; its 55-case hardware scope, intermediate 52-case bounded-evidence
+run and earlier 49-case snapshot remain separately recorded in the queue, without
+implying new stock, quotes, CAD or approvals.
 
 ## Remaining authority and next order
 

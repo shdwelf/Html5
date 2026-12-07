@@ -9,7 +9,7 @@
     },
     {
       "path": "docs/catalogues/pi-price-evidence.json",
-      "sha256": "96baedd714eb127f3f0dd5cc0c6b7b5aaac7a6fc2af5ef4933c1ebe135a4705c"
+      "sha256": "780e1cf745acc6e43e51032574323516edc2e20fc44c63a5ee52bf7e2fe25d67"
     },
     {
       "path": "docs/catalogues/pi-design-evidence.json",
@@ -21,11 +21,11 @@
     },
     {
       "path": "tools/pi-research/core.py",
-      "sha256": "d1d0745eaba8b0bbedf51111502e2d911ef2323e098a0c14c503e83b1feaa5e4"
+      "sha256": "7b861feb058b933868f2d83622bf13f6dcbdf11eb7724d154580a47c72c94bf0"
     },
     {
       "path": "tools/pi-research/build.py",
-      "sha256": "0c0326ec8f6b6dd074c5a019bd8dfebc70561bdfb61e543e06fe92a682c6b7a2"
+      "sha256": "c431a8b9eb483df6f23554efde8a237a51b696d5a3f0fcbfb0c40963de83e19d"
     },
     {
       "path": "tools/pi-research/audit_eagle.py",
@@ -128,8 +128,8 @@
     },
     {
       "path": "evidence-sources.csv",
-      "bytes": 115153,
-      "sha256": "4b004f3d74542982c8c3a66a2259dad08241a0a8e9e6e182a8dd63fa65a90360"
+      "bytes": 117118,
+      "sha256": "36f3b0c2f0e6f8d0899e41f9b7fff23560d59b7e1eb26186225015ce808d437d"
     },
     {
       "path": "like-for-like.csv",
@@ -143,8 +143,8 @@
     },
     {
       "path": "offers.csv",
-      "bytes": 306564,
-      "sha256": "c77df534e2672aad53d6e9a90cf1cee7e32f2d0ebfcc638dc41b60ae060d7215"
+      "bytes": 306896,
+      "sha256": "3a14dc2f9550373a08489c7039110f40c09ca9e6ba6b9e1953f525210dc40f82"
     },
     {
       "path": "partial-allocation-totals.csv",
@@ -163,13 +163,13 @@
     },
     {
       "path": "pi-hardware-comparison.xlsx",
-      "bytes": 559253,
-      "sha256": "154657d51e59b951082fafeb14b99e939ea81acd5b8993a1e87109e389588db9"
+      "bytes": 562574,
+      "sha256": "00650964861c5d84dbf9b8b006ad2c2a41dc313a6cdbf24612a334af5d4d26d6"
     },
     {
       "path": "pi-hardware-research-report.md",
-      "bytes": 22774,
-      "sha256": "16ca03204f1c0ec1c308062a9a3ec58200d1dd13bb777e8d09f597d3526168a7"
+      "bytes": 23598,
+      "sha256": "ea3ab508d635a698deb018340ef2507e5c694023abc86457a04a30feda927d08"
     },
     {
       "path": "research-backlog.csv",
@@ -183,8 +183,8 @@
     },
     {
       "path": "seller-basket-items.csv",
-      "bytes": 40658,
-      "sha256": "f103747e0d89949d32b503721b37ed5de6f69a4c7981b36de02e06913cab063b"
+      "bytes": 40722,
+      "sha256": "82b4549e1072ec53b198a1b7ba72c4a16f3ab7d0097f8358002a3a03290d51d6"
     },
     {
       "path": "seller-coverage-baskets.csv",

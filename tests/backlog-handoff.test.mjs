@@ -155,7 +155,8 @@ test('hardware task retains all356 settled scope and incomplete research/CAD evi
   assert.equal(followup.independentRetrievalTimestamp, null, 'reference labels do not invent retrieval timestamps');
   assert.equal(followup.newSourceIds.length, 8); assert.equal(followup.newCheckIds.length, 8);
   assert.deepEqual(followup.newOfferIds, ['O0303', 'O0304', 'O0305']);
-  assert.equal(followup.localValidation.pythonCases, 52); assert.equal(followup.localValidation.policyNodeCases, 3);
+  assert.equal(followup.localValidation.pythonCases, 55); assert.equal(followup.localValidation.policyNodeCases, 3);
+  assert.equal(followup.preChronologyValidation.pythonCases, 52); assert.equal(followup.sourceChronology.perSourceReviewDateBasisValidated, true); assert.equal(followup.sourceChronology.realIndependentRetrievalTimestampAdded, false); assert.equal(followup.sourceChronology.dateConflictsCleared, false);
   assert.equal(followup.designDispositionRowsBeforeAfter[1], validation.counts.rows_with_design_source_disposition);
   assert.equal(followup.designEvidence.archiveFallback, 'pending-not-queried-in-this-tranche-configured-network-restriction');
   assert.equal(followup.designEvidence.fullNativeDesignAdded, false); assert.equal(followup.designEvidence.blanketCircuitRightsApproved, false);
@@ -358,7 +359,7 @@ test('complete retained ACME UI has exact source/full-notice and host locks, rea
   for(const path of [suite.guide,suite.builder,suite.runtime,suite.worker,suite.sourceReview,dependencies.sourceLock,dependencies.hostIdentityLock,dependencies.featherFullNotice,dependencies.acornContributors,'tests/acme-restoration.test.mjs','tests/acme-restoration-browser.mjs']){assert.ok(task.sources.includes(path),path);assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);}
   assert.equal(suite.localEvidence.unitCases,19);assert.equal(suite.localEvidence.browserCases,21);for(const key of ['failed','skipped'])assert.equal(suite.localEvidence[key],0);
   const aggregate=task.currentLocalRegression, prior=task.retainedSuiteCheckpointRegression;
-  assert.deepEqual([aggregate.node.cases,aggregate.chromium.totalCases,aggregate.hardwareIntegrity.cases],[247,76,52]);assert.deepEqual([prior.node.cases,prior.chromium.totalCases,prior.hardwareIntegrity.cases],[247,76,49]);
+  assert.deepEqual([aggregate.node.cases,aggregate.chromium.totalCases,aggregate.hardwareIntegrity.cases],[247,76,55]);assert.deepEqual([prior.node.cases,prior.chromium.totalCases,prior.hardwareIntegrity.cases],[247,76,49]);
   assert.equal(aggregate.chromium.suites.reduce((n,row)=>n+row.tests,0),76);assert.equal(aggregate.utilityBuilds.builds,5);assert.equal(aggregate.utilityBuilds.freshnessChecks,15);
   for(const section of ['node','chromium','hardwareIntegrity'])for(const key of ['failed','skipped'])assert.equal(aggregate[section][key],0);for(const key of ['publicCatalogAdded','nativeAcceptance','wholeBacklogComplete'])assert.equal(aggregate[key],false);
   assert.equal(suite.limits.collectionJsonFileBytes,2097152);assert.equal(suite.limits.workerDeadlineMs,4000);assert.equal(suite.limits.canvasMaxMs,60000);

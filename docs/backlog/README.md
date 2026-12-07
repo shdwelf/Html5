@@ -76,7 +76,7 @@ Canvas pixels/clock, stale/cancel/route/background ownership and 320px keyboard/
 labels/native-modal focus. Initial 17/20 and later 20/21 failures and exact fixes
 remain in the suite guide/queue; no byte/width/deadline/native gate was weakened.
 Output is ignored/local only; no source artifact is uploaded as CI diagnostics.
-The combined current regression passed **247 selected Node /76 actual Chromium /52
+The combined current regression passed **247 selected Node /76 actual Chromium /55
 Python cases**, zero failures/skips, plus **five local builds /15 freshness /six
 package checks** and the refreshed bounded-evidence offline hardware rebuild. All 50 recorded
 commands exited zero; YAML/frontmatter, nine shell blocks, JSON/syntax and original
@@ -84,7 +84,9 @@ source/register identities were checked separately. Exact commands and receipts
 are in `currentLocalRegression`; the pre-hardware-update **247/76/49** suite
 checkpoint is retained in `retainedSuiteCheckpointRegression`, and historical
 4a4/core evidence in `computationalCheckpointRegression`. Neither is repurposed
-as acceptance of later edits.
+as acceptance of later edits. The intermediate **247/76/52** hardware snapshot
+is separately preserved in `boundedEvidenceCheckpointRegression`; the three
+additional current hardware cases exercise per-source chronology, not new stock.
 
 PR **#271 is already merged**, source head
 `4a4fd50cf411af5c7e81cba0dde5eac39909aa6d`, merge
@@ -347,11 +349,14 @@ Git-blob/SHA256 verified and read. Design dispositions move 39→41 (pending 317
 is pending under the configured network restriction, not falsely recorded as
 queried or absent. Documentation licensing is not blanket circuit approval.
 
-**52 Python /three corpus-policy Node cases**, build and all 33-output offline
+**55 Python /three corpus-policy Node cases**, build and all 33-output offline
 freshness checks pass, zero failures/skips. Eligible offers/subtotals, zero
 accepted destination quotes/landed totals/orderable BOMs/ERC/DRC/approvals and all
 356 rows/both ZIP gaps remain unchanged. Reference labels stay 2026-11-17 without
-invented retrieval timestamps. [Exact IDs, limits and next rows](../../tools/pi-research/README.md#current-bounded-original-pi-1-ab-follow-up).
+invented retrieval timestamps. Per-source recorded review dates can now differ
+from the catalogue reference; a separately receipted retrieval timestamp is
+preserved, never silently inferred or discarded. Neither clears stock/date
+conflicts. [Exact IDs, limits and next rows](../../tools/pi-research/README.md#current-bounded-original-pi-1-ab-follow-up).
 
 ## Historical post-Quine / pre-i18n validation
 

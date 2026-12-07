@@ -30,6 +30,18 @@ post-reference conflicts; do not change dates or clocks merely to make them pass
 The original catalogue remains immutable even where an identity-source version
 has different chronology from the later design-source review.
 
+Source chronology is no longer forced to the catalogue reference date. Existing
+labels keep their original values; a genuinely recorded later review uses an
+explicit `recorded-source-review-date` basis rather than mass-redating the ledger.
+The legacy projected `review_reference_date` column contains that source label;
+`date_basis` explains its meaning. An independent retrieval time must carry an
+ISO8601 timezone and a separate `retrieval_timestamp_source` receipt, and is
+preserved instead of replaced with a hardcoded null. All eight current follow-up
+sources explicitly remain **reference labels with no independent retrieval time**.
+Neither label nor retrieval time proves fresh/as-of stock, clears a date conflict
+or supplies either destination quote. Later publisher/server metadata is not
+used to invent an observation time.
+
 Scope: one unit per named entry; new versus used/refurbished/open-box, with actual
 conditions visible; actual seller consolidation; **Kingshill VI 00850 AND
 Frederiksted VI 00840**. Unused surplus stays separately labelled. No FX conversion.
@@ -221,7 +233,7 @@ Documentation/discovery dispositions 39→41, pending 317→315, but native pair
 and allocation subtotals are unchanged; **zero new eligible offers, destination
 quotes, landed totals, native designs, orderable BOMs, ERC/DRC or approvals**.
 
-Maintained **52 Python tests /three corpus-policy Node cases**, build and clean-
+Maintained **55 Python tests /three corpus-policy Node cases**, build and clean-
 source-directory offline `--check` pass, zero failures/skips; all 33 output contents,
 retained hashes and manifest inputs match. Workbook read-me counts are now derived
 from the projection, not stale 302/39 literals. The original catalogue/register/
