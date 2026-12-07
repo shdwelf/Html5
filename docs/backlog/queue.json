@@ -32,14 +32,15 @@
     "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
     "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition.",
     "lastLocalRecheck": {
-      "workingTreeBaseHead": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
+      "workingTreeBaseHead": "f42d334bc53ec74563d6fed692a2b1b66fc4eae7",
       "sources": 196,
       "pendingSourceArtifacts": 177,
       "publicApps": 106,
       "networkApps": 110,
       "privateAndroidApps": 2,
       "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
-      "scope": "Fresh unchanged aggregate audit during the complete retained ACME UI tranche, not a new rights/source disposition."
+      "scope": "Fresh unchanged aggregate source audit during final retained-suite plus bounded hardware-evidence regression; not a new source-rights/disposition decision.",
+      "log": ".cache/pi-research-followup/logs/final-regression/source-inventory-final.log"
     }
   },
   "nextExecutableTask": "dependency-bound-utilities-portals",
@@ -659,10 +660,10 @@
           "localEvidence": {
             "unitCommand": "node --test tests/acme-restoration.test.mjs",
             "unitCases": 19,
-            "unitLog": ".cache/acme-ui/logs/acme-suite-node-final.tap",
+            "unitLog": ".cache/pi-research-followup/logs/final-regression/acme-suite-node-final.tap",
             "browserCommand": "node tests/acme-restoration-browser.mjs",
             "browserCases": 21,
-            "browserLog": ".cache/acme-ui/logs/acme-suite-browser-final.tap",
+            "browserLog": ".cache/pi-research-followup/logs/final-regression/acme-suite-browser-final.tap",
             "failed": 0,
             "skipped": 0,
             "originalExecuted": false,
@@ -724,8 +725,8 @@
       "currentLocalRegression": {
         "state": "passed-local-working-tree-only",
         "branch": "arena/74f27a74-html5",
-        "baseHead": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
-        "scope": "Fresh selected utility/i18n/inert-review/ACME-core/complete-retained-suite/handoff/policy/CTF/wiki/XDC/Recovery and unchanged hardware-integrity controls on base4a4 plus current edits. Includes actual adapted suite/files/mobile/lifecycle/pristine export, not original/private execution, whole-repository/native/rights/language/security/owner acceptance.",
+        "baseHead": "f42d334bc53ec74563d6fed692a2b1b66fc4eae7",
+        "scope": "Fresh selected utility/i18n/inert-review/ACME-core/complete-retained-suite/handoff/policy/CTF/wiki/XDC/Recovery and newly updated bounded hardware-evidence integrity controls on basef42 plus current edits. Includes actual adapted suite/files/mobile/lifecycle/pristine export, not original/private execution, whole-repository/native/rights/language/security/owner acceptance.",
         "node": {
           "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs tests/acme-restoration.test.mjs",
           "cases": 247,
@@ -733,7 +734,7 @@
           "skipped": 0,
           "includesQuineUnitCases": 25,
           "includesSharedDownloadObserverCases": 3,
-          "log": ".cache/acme-ui/logs/regression-node-final.tap",
+          "log": ".cache/pi-research-followup/logs/final-regression/regression-node-final.tap",
           "includesI18nFoundationCases": 8,
           "includesAcmeStaticReviewCases": 8,
           "includesAcmeCoreCases": 22,
@@ -747,7 +748,7 @@
             {
               "utility": "gcw",
               "command": "node tests/gcw-restoration-browser.mjs",
-              "log": ".cache/acme-ui/logs/gcw-browser-final.tap",
+              "log": ".cache/pi-research-followup/logs/final-regression/gcw-browser-final.tap",
               "tests": 9,
               "pass": 9,
               "fail": 0,
@@ -756,7 +757,7 @@
             {
               "utility": "cipher",
               "command": "node tests/cipher-restoration-browser.mjs",
-              "log": ".cache/acme-ui/logs/cipher-browser-final.tap",
+              "log": ".cache/pi-research-followup/logs/final-regression/cipher-browser-final.tap",
               "tests": 10,
               "pass": 10,
               "fail": 0,
@@ -765,7 +766,7 @@
             {
               "utility": "dice-ball",
               "command": "node tests/dice-ball-restoration-browser.mjs",
-              "log": ".cache/acme-ui/logs/dice-ball-browser-final.tap",
+              "log": ".cache/pi-research-followup/logs/final-regression/dice-ball-browser-final.tap",
               "tests": 15,
               "pass": 15,
               "fail": 0,
@@ -774,7 +775,7 @@
             {
               "utility": "quine",
               "command": "node tests/quine-restoration-browser.mjs",
-              "log": ".cache/acme-ui/logs/quine-browser-final.tap",
+              "log": ".cache/pi-research-followup/logs/final-regression/quine-browser-final.tap",
               "tests": 16,
               "pass": 16,
               "fail": 0,
@@ -783,7 +784,7 @@
             {
               "utility": "acme-core",
               "command": "node tests/acme-core-browser.mjs",
-              "log": ".cache/acme-ui/logs/acme-core-browser-final.tap",
+              "log": ".cache/pi-research-followup/logs/final-regression/acme-core-browser-final.tap",
               "tests": 5,
               "pass": 5,
               "fail": 0,
@@ -794,7 +795,7 @@
               "utility": "acme-suite",
               "command": "node tests/acme-restoration-browser.mjs",
               "tests": 21,
-              "log": ".cache/acme-ui/logs/acme-suite-browser-final.tap",
+              "log": ".cache/pi-research-followup/logs/final-regression/acme-suite-browser-final.tap",
               "pass": 21,
               "fail": 0,
               "skipped": 0
@@ -812,13 +813,14 @@
         },
         "hardwareIntegrity": {
           "command": "python3 -W error::ResourceWarning tests/test_pi_research.py -v",
-          "cases": 49,
+          "cases": 52,
           "failed": 0,
           "skipped": 0,
-          "log": ".cache/acme-ui/logs/pi-regression-final.log",
+          "log": ".cache/pi-research-followup/logs/final-regression/pi-regression-final.log",
           "offlineCheckCommand": "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control",
-          "offlineCheckLog": ".cache/acme-ui/logs/pi-offline-check-final.log",
-          "all33RetainedOutputContentsAndHashesMatch": true
+          "offlineCheckLog": ".cache/pi-research-followup/logs/final-regression/pi-offline-check-final.log",
+          "all33RetainedOutputContentsAndHashesMatch": true,
+          "evidenceScope": "PI0001/PI0002 reference-labelled follow-up: eight new sources/checks, three excluded listing leads and two documentation-only dispositions, not new stock/quotes/native approval."
         },
         "utilityBuilds": {
           "builtUtilities": [
@@ -836,12 +838,12 @@
             "Pacific/Honolulu",
             "Europe/Berlin"
           ],
-          "receipt": ".cache/acme-ui/logs/build-checks-receipt.json"
+          "receipt": ".cache/pi-research-followup/logs/final-regression/build-checks-receipt.json"
         },
         "packageChecks": {
           "commands": 6,
           "allExits": 0,
-          "receipt": ".cache/acme-ui/logs/package-checks-receipt.json",
+          "receipt": ".cache/pi-research-followup/logs/final-regression/package-checks-receipt.json",
           "publicApps": 106,
           "networkApps": 110,
           "privateApps": 2,
@@ -852,7 +854,7 @@
         "publicCatalogAdded": false,
         "nativeAcceptance": false,
         "wholeBacklogComplete": false,
-        "commandExitReceipt": ".cache/acme-ui/logs/regression-exits.json",
+        "commandExitReceipt": ".cache/pi-research-followup/logs/final-regression/regression-exits.json",
         "retainedInitialAggregateReceipt": {
           "log": ".cache/acme-core/logs/regression-node-initial-failed.tap",
           "tests": 227,
@@ -879,7 +881,16 @@
             "failed": 1,
             "cause": "Late clipboard assertion incorrectly read body.textContent including inline source literal Copied to clipboard. Check complete rendered #root, including statuses/toasts, instead; no lifecycle assertion dropped."
           }
-        ]
+        ],
+        "postMetadataNodeRecheck": {
+          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs tests/acme-restoration.test.mjs",
+          "cases": 247,
+          "failed": 0,
+          "skipped": 0,
+          "exit": 0,
+          "log": ".cache/pi-research-followup/logs/final-regression/node-post-metadata.tap",
+          "scope": "Repeated after final queue/history/handoff-count metadata edits; utility runtime and hardware canonical inputs unchanged from the completed combined run."
+        }
       },
       "previousLocalRegression": {
         "scope": "Historical selected post-Quine/pre-i18n working tree committed as b91b3063604e943a4e2b0895a63e9465bee7c1d3, not acceptance of later changes.",
@@ -1219,6 +1230,166 @@
           "failed": 2,
           "cause": "Two stale handoff contracts still expected exactly four browser suites/last suite Quine and the old complete-module action wording. Updated the exact five-suite list, selected Quine by identity and preserved the required full-source review directive; no runtime, source or release gate weakened."
         }
+      },
+      "retainedSuiteCheckpointRegression": {
+        "state": "passed-local-working-tree-only",
+        "branch": "arena/74f27a74-html5",
+        "baseHead": "4a4fd50cf411af5c7e81cba0dde5eac39909aa6d",
+        "scope": "Fresh selected utility/i18n/inert-review/ACME-core/complete-retained-suite/handoff/policy/CTF/wiki/XDC/Recovery and unchanged hardware-integrity controls on base4a4 plus current edits. Includes actual adapted suite/files/mobile/lifecycle/pristine export, not original/private execution, whole-repository/native/rights/language/security/owner acceptance.",
+        "node": {
+          "command": "node --test tests/quine-restoration.test.mjs tests/dice-ball-restoration.test.mjs tests/utility-downloads.test.mjs tests/gcw-restoration.test.mjs tests/cipher-restoration.test.mjs tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs tests/ctf-database.test.mjs tests/wikiinajar.test.mjs tests/webxdc-packages.test.mjs tests/recovery-migration-contract.test.mjs tests/utility-i18n.test.mjs tests/acme-review.test.mjs tests/acme-core.test.mjs tests/acme-restoration.test.mjs",
+          "cases": 247,
+          "failed": 0,
+          "skipped": 0,
+          "includesQuineUnitCases": 25,
+          "includesSharedDownloadObserverCases": 3,
+          "log": ".cache/acme-ui/logs/regression-node-final.tap",
+          "includesI18nFoundationCases": 8,
+          "includesAcmeStaticReviewCases": 8,
+          "includesAcmeCoreCases": 22,
+          "includesAcmeSuiteCases": 19
+        },
+        "chromium": {
+          "totalCases": 76,
+          "failed": 0,
+          "skipped": 0,
+          "suites": [
+            {
+              "utility": "gcw",
+              "command": "node tests/gcw-restoration-browser.mjs",
+              "log": ".cache/acme-ui/logs/gcw-browser-final.tap",
+              "tests": 9,
+              "pass": 9,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "cipher",
+              "command": "node tests/cipher-restoration-browser.mjs",
+              "log": ".cache/acme-ui/logs/cipher-browser-final.tap",
+              "tests": 10,
+              "pass": 10,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "dice-ball",
+              "command": "node tests/dice-ball-restoration-browser.mjs",
+              "log": ".cache/acme-ui/logs/dice-ball-browser-final.tap",
+              "tests": 15,
+              "pass": 15,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "quine",
+              "command": "node tests/quine-restoration-browser.mjs",
+              "log": ".cache/acme-ui/logs/quine-browser-final.tap",
+              "tests": 16,
+              "pass": 16,
+              "fail": 0,
+              "skipped": 0
+            },
+            {
+              "utility": "acme-core",
+              "command": "node tests/acme-core-browser.mjs",
+              "log": ".cache/acme-ui/logs/acme-core-browser-final.tap",
+              "tests": 5,
+              "pass": 5,
+              "fail": 0,
+              "skipped": 0,
+              "scope": "Original internal computational/client/worker fixture, NOT the adapted suite UI."
+            },
+            {
+              "utility": "acme-suite",
+              "command": "node tests/acme-restoration-browser.mjs",
+              "tests": 21,
+              "log": ".cache/acme-ui/logs/acme-suite-browser-final.tap",
+              "pass": 21,
+              "fail": 0,
+              "skipped": 0
+            }
+          ],
+          "retainedInitialQuineMobileFailure": {
+            "log": ".cache/acme-core/logs/quine-browser-mobile-initial-failed.tap",
+            "passed": 15,
+            "failed": 1,
+            "symptom": "Mobile navigation missed the compiler (#optTitle absent). The closing sidebar still hit-tested over the toolbar.",
+            "controlledNegative": ".cache/acme-core/quine-sidebar-control.tap",
+            "controlledHitEvidence": ".cache/ordered-utilities/quine-viewer/browser/run-0YWDmQ/mobile-compiler-hit-failure.json",
+            "repair": "Reproduced direct-pointer miss with only the original fixture sidebar transition extended to 2s (hit DIV#dropzone, sidebar right 272px). Use existing real-hit predicate and a visible compiler-view receipt before form actions. No forced DOM click/fixed sleep, altered application CSS, increased timeout or weakened consent/preview/320px/native assertion."
+          }
+        },
+        "hardwareIntegrity": {
+          "command": "python3 -W error::ResourceWarning tests/test_pi_research.py -v",
+          "cases": 49,
+          "failed": 0,
+          "skipped": 0,
+          "log": ".cache/acme-ui/logs/pi-regression-final.log",
+          "offlineCheckCommand": "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/ordered-utilities/quine-viewer/absent-native-source-control",
+          "offlineCheckLog": ".cache/acme-ui/logs/pi-offline-check-final.log",
+          "all33RetainedOutputContentsAndHashesMatch": true
+        },
+        "utilityBuilds": {
+          "builtUtilities": [
+            "gcwizard",
+            "cipher-suite",
+            "dice-ball",
+            "quine-viewer",
+            "acme-suite"
+          ],
+          "builds": 5,
+          "freshnessChecks": 15,
+          "allExits": 0,
+          "timezones": [
+            "default",
+            "Pacific/Honolulu",
+            "Europe/Berlin"
+          ],
+          "receipt": ".cache/acme-ui/logs/build-checks-receipt.json"
+        },
+        "packageChecks": {
+          "commands": 6,
+          "allExits": 0,
+          "receipt": ".cache/acme-ui/logs/package-checks-receipt.json",
+          "publicApps": 106,
+          "networkApps": 110,
+          "privateApps": 2,
+          "compiledApk": false
+        },
+        "workflow": ".github/workflows/backlog-app-restoration-review.yml",
+        "remoteWorkflowDispatched": false,
+        "publicCatalogAdded": false,
+        "nativeAcceptance": false,
+        "wholeBacklogComplete": false,
+        "commandExitReceipt": ".cache/acme-ui/logs/regression-exits.json",
+        "retainedInitialAggregateReceipt": {
+          "log": ".cache/acme-core/logs/regression-node-initial-failed.tap",
+          "tests": 227,
+          "passed": 225,
+          "failed": 2,
+          "cause": "Two stale handoff contracts still expected exactly four browser suites/last suite Quine and the old complete-module action wording. Updated the exact five-suite list, selected Quine by identity and preserved the required full-source review directive; no runtime, source or release gate weakened."
+        },
+        "retainedInitialAcmeUiFailures": [
+          {
+            "log": ".cache/acme-ui/logs/browser-initial.tap",
+            "tests": 20,
+            "passed": 17,
+            "failed": 3,
+            "causes": [
+              "Repeated self-export gained an HTML parser boundary newline. Canonicalize only initial html/head/body whitespace text nodes; script/style/literal bytes untouched.",
+              "Absolutely positioned visually-hidden calendar labels escaped the horizontal scroll containment at 320px. A positioned calendar containing block fixes actual width, no clipping the document.",
+              "Input test helper selected but did not delete when text was empty. Use actual Backspace before typing; no forced click or weakened empty-input assertion."
+            ]
+          },
+          {
+            "log": ".cache/acme-ui/logs/browser-corrected-2.tap",
+            "tests": 21,
+            "passed": 20,
+            "failed": 1,
+            "cause": "Late clipboard assertion incorrectly read body.textContent including inline source literal Copied to clipboard. Check complete rendered #root, including statuses/toasts, instead; no lifecycle assertion dropped."
+          }
+        ]
       }
     },
     {
@@ -1322,68 +1493,298 @@
         "No orders/payments/accounts, seller messages, forwarding bookings, full recipient address/contact submissions, connected-app writes/uploads or access-restriction bypass are authorized by this handoff."
       ],
       "lastBoundedFollowup": {
-        "row": "PI0001",
+        "rows": [
+          "PI0001",
+          "PI0002"
+        ],
         "family": "Raspberry Pi",
-        "model": "Pi 1 Model A",
+        "models": [
+          "Pi 1 Model A",
+          "Pi 1 Model B"
+        ],
         "reviewReferenceDate": "2026-11-17",
         "independentRetrievalTimestamp": null,
         "newSourceIds": [
-          "META-RPI1A-DOGPILE-N",
-          "META-RPI1A-BARE-U",
-          "META-RPI1A-LIBRE-R",
-          "META-RPI1A-UTILIBRE-O",
-          "RPI1A-NEW-SEARCH",
-          "RPI1A-ADA1344-PRIMARY",
-          "RPI1A-CORE1344-PRIMARY"
+          "META-RPI1B-DOGPILE-N",
+          "META-RPI1B-BARE-U",
+          "META-RPI1B-LIBRE-R",
+          "META-RPI1B-UTILIBRE-O",
+          "RPI1A-PRIDOPIA-PRIMARY",
+          "RPI1B-EBAY-256054430084-PRIMARY",
+          "RPI1B-EBAY-227393741457-PRIMARY",
+          "RPI1B-EBAY-SEARCH-MIXED"
         ],
         "newCheckIds": [
-          "C0267",
-          "C0268",
-          "C0269",
-          "C0270",
-          "C0271",
-          "C0272",
-          "C0273"
+          "C0274",
+          "C0275",
+          "C0276",
+          "C0277",
+          "C0278",
+          "C0279",
+          "C0280",
+          "C0281"
+        ],
+        "newOfferIds": [
+          "O0303",
+          "O0304",
+          "O0305"
         ],
         "sourceRecordsBeforeAfter": [
-          346,
-          353
+          353,
+          361
+        ],
+        "offerRecordsBeforeAfter": [
+          302,
+          305
         ],
         "researchChecksBeforeAfter": [
-          266,
-          273
+          273,
+          281
+        ],
+        "sellersBeforeAfter": [
+          82,
+          85
         ],
         "methodAttemptsBeforeAfter": [
-          16,
-          20
+          20,
+          24
         ],
         "independentNewRowCoverageBeforeAfter": [
-          3,
+          4,
           4
         ],
         "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
-          2,
-          3
+          3,
+          4
         ],
-        "result": "Scoped separate-condition queries, honest service/empty/noisy outcomes and two exact retired/reference primary pages added. Repeated legacy IN STOCK prose did not override No longer stocked/Retired Product status. No exact ready-stock item offer, destination-validated quote, landed total, native design or orderable BOM was added; no market-absence claim.",
+        "designDispositionRowsBeforeAfter": [
+          39,
+          41
+        ],
+        "result": "Eight new sources/checks, three excluded exact-model offer leads, three actual sellers and two documentation-only design dispositions. Pridopia Model A GBP20/OOS has unstated condition. Partial Used Model B listings USD34.99 and USD22 retain default-mainland/post-reference delivery and configuration/stock caveats, never eligible current prices or USVI quotes. Dogpile failure, Bare/Libre empty and all three Utilibre chunks remain honest scoped outcomes. GitHub model/history/notice content hashes are verified; no native circuit/BOM or independent rights conclusion follows.",
         "eligibleOffersAdded": 0,
         "validatedQuotesAdded": 0,
         "nativeDesignsAdded": 0,
         "dateConflictsGloballyResolved": false,
-        "nextTranche": "Continue exact-model secondary-condition primary-listing verification for Pi 1 Model A, then separate Pi 1 Model B conditions. Retain date-conflicted historical offers as ineligible, and continue authoritative source/revision/BOM gaps independently.",
+        "oldSourceOfferAndCheckFactsPreserved": true,
+        "designEvidence": {
+          "currentCommit": "adc6175c45fda13ab7f9930436e181811b5dd46a",
+          "currentRootTree": "a381fde90e66a4bfe0560e3aabdfdac57ee35228",
+          "historicalCommit": "0e86773f5170f708f306471960dcdb66e263ebed",
+          "historicalRootTree": "52b76addde87737effb0b5f15e23003ac51720db",
+          "newCurrentFilesRead": [
+            "LICENSE.md",
+            "documentation/asciidoc/computers/sbcs/sbc-models.adoc"
+          ],
+          "historicalSourceIds": [
+            "RPI-DOCS-HISTORICAL-SCHEMATICS",
+            "RPI-DOCS-HISTORICAL-LICENCE"
+          ],
+          "lengthGitBlobSha1AndSha256Verified": true,
+          "originalCodeExecuted": false,
+          "archiveFallback": "pending-not-queried-in-this-tranche-configured-network-restriction",
+          "fullNativeDesignAdded": false,
+          "blanketCircuitRightsApproved": false
+        },
+        "nextTranche": "Continue unresolved exact-condition primary listings and PCB/RAM/condition/date/ready-stock verification for PI0001/PI0002; next bounded model rows PI0003/PI0004 must stay distinct A+/B+. Continue legitimate GitHub native-source/BOM investigation and Archive.org fallback only when access permits; no seller/address/transaction or independent approval authority is implied.",
         "localValidation": {
-          "pythonCases": 49,
+          "pythonCases": 52,
+          "policyNodeCases": 3,
           "failed": 0,
           "skipped": 0,
           "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
-          "buildLog": ".cache/ordered-utilities/quine-viewer/hardware-build.log",
-          "testLog": ".cache/ordered-utilities/quine-viewer/pi-regression-final.log",
-          "checkLog": ".cache/ordered-utilities/quine-viewer/pi-offline-check-final.log",
+          "buildLog": ".cache/pi-research-followup/logs/build.log",
+          "testLog": ".cache/pi-research-followup/logs/python-tests.log",
+          "checkLog": ".cache/pi-research-followup/logs/offline-check.log",
+          "policyLog": ".cache/pi-research-followup/logs/corpus-policy.tap",
+          "commandExitReceipt": ".cache/pi-research-followup/logs/command-exits.json",
+          "outputManifestSha256": "5ec861e0da06a72a86e9e5cc0d525be75399e47d74209b553774750530d44d26",
+          "originalCatalogueRegisterSourceLockAndNativeZipUnchanged": true,
           "nativeCadOpened": false,
           "ercRun": false,
-          "drcRun": false
+          "drcRun": false,
+          "combinedRegressionReceipt": ".cache/pi-research-followup/logs/final-regression/regression-exits.json"
         }
-      }
+      },
+      "boundedFollowups": [
+        {
+          "row": "PI0001",
+          "family": "Raspberry Pi",
+          "model": "Pi 1 Model A",
+          "reviewReferenceDate": "2026-11-17",
+          "independentRetrievalTimestamp": null,
+          "newSourceIds": [
+            "META-RPI1A-DOGPILE-N",
+            "META-RPI1A-BARE-U",
+            "META-RPI1A-LIBRE-R",
+            "META-RPI1A-UTILIBRE-O",
+            "RPI1A-NEW-SEARCH",
+            "RPI1A-ADA1344-PRIMARY",
+            "RPI1A-CORE1344-PRIMARY"
+          ],
+          "newCheckIds": [
+            "C0267",
+            "C0268",
+            "C0269",
+            "C0270",
+            "C0271",
+            "C0272",
+            "C0273"
+          ],
+          "sourceRecordsBeforeAfter": [
+            346,
+            353
+          ],
+          "researchChecksBeforeAfter": [
+            266,
+            273
+          ],
+          "methodAttemptsBeforeAfter": [
+            16,
+            20
+          ],
+          "independentNewRowCoverageBeforeAfter": [
+            3,
+            4
+          ],
+          "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
+            2,
+            3
+          ],
+          "result": "Scoped separate-condition queries, honest service/empty/noisy outcomes and two exact retired/reference primary pages added. Repeated legacy IN STOCK prose did not override No longer stocked/Retired Product status. No exact ready-stock item offer, destination-validated quote, landed total, native design or orderable BOM was added; no market-absence claim.",
+          "eligibleOffersAdded": 0,
+          "validatedQuotesAdded": 0,
+          "nativeDesignsAdded": 0,
+          "dateConflictsGloballyResolved": false,
+          "nextTranche": "Continue exact-model secondary-condition primary-listing verification for Pi 1 Model A, then separate Pi 1 Model B conditions. Retain date-conflicted historical offers as ineligible, and continue authoritative source/revision/BOM gaps independently.",
+          "localValidation": {
+            "pythonCases": 49,
+            "failed": 0,
+            "skipped": 0,
+            "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
+            "buildLog": ".cache/ordered-utilities/quine-viewer/hardware-build.log",
+            "testLog": ".cache/ordered-utilities/quine-viewer/pi-regression-final.log",
+            "checkLog": ".cache/ordered-utilities/quine-viewer/pi-offline-check-final.log",
+            "nativeCadOpened": false,
+            "ercRun": false,
+            "drcRun": false
+          }
+        },
+        {
+          "rows": [
+            "PI0001",
+            "PI0002"
+          ],
+          "family": "Raspberry Pi",
+          "models": [
+            "Pi 1 Model A",
+            "Pi 1 Model B"
+          ],
+          "reviewReferenceDate": "2026-11-17",
+          "independentRetrievalTimestamp": null,
+          "newSourceIds": [
+            "META-RPI1B-DOGPILE-N",
+            "META-RPI1B-BARE-U",
+            "META-RPI1B-LIBRE-R",
+            "META-RPI1B-UTILIBRE-O",
+            "RPI1A-PRIDOPIA-PRIMARY",
+            "RPI1B-EBAY-256054430084-PRIMARY",
+            "RPI1B-EBAY-227393741457-PRIMARY",
+            "RPI1B-EBAY-SEARCH-MIXED"
+          ],
+          "newCheckIds": [
+            "C0274",
+            "C0275",
+            "C0276",
+            "C0277",
+            "C0278",
+            "C0279",
+            "C0280",
+            "C0281"
+          ],
+          "newOfferIds": [
+            "O0303",
+            "O0304",
+            "O0305"
+          ],
+          "sourceRecordsBeforeAfter": [
+            353,
+            361
+          ],
+          "offerRecordsBeforeAfter": [
+            302,
+            305
+          ],
+          "researchChecksBeforeAfter": [
+            273,
+            281
+          ],
+          "sellersBeforeAfter": [
+            82,
+            85
+          ],
+          "methodAttemptsBeforeAfter": [
+            20,
+            24
+          ],
+          "independentNewRowCoverageBeforeAfter": [
+            4,
+            4
+          ],
+          "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
+            3,
+            4
+          ],
+          "designDispositionRowsBeforeAfter": [
+            39,
+            41
+          ],
+          "result": "Eight new sources/checks, three excluded exact-model offer leads, three actual sellers and two documentation-only design dispositions. Pridopia Model A GBP20/OOS has unstated condition. Partial Used Model B listings USD34.99 and USD22 retain default-mainland/post-reference delivery and configuration/stock caveats, never eligible current prices or USVI quotes. Dogpile failure, Bare/Libre empty and all three Utilibre chunks remain honest scoped outcomes. GitHub model/history/notice content hashes are verified; no native circuit/BOM or independent rights conclusion follows.",
+          "eligibleOffersAdded": 0,
+          "validatedQuotesAdded": 0,
+          "nativeDesignsAdded": 0,
+          "dateConflictsGloballyResolved": false,
+          "oldSourceOfferAndCheckFactsPreserved": true,
+          "designEvidence": {
+            "currentCommit": "adc6175c45fda13ab7f9930436e181811b5dd46a",
+            "currentRootTree": "a381fde90e66a4bfe0560e3aabdfdac57ee35228",
+            "historicalCommit": "0e86773f5170f708f306471960dcdb66e263ebed",
+            "historicalRootTree": "52b76addde87737effb0b5f15e23003ac51720db",
+            "newCurrentFilesRead": [
+              "LICENSE.md",
+              "documentation/asciidoc/computers/sbcs/sbc-models.adoc"
+            ],
+            "historicalSourceIds": [
+              "RPI-DOCS-HISTORICAL-SCHEMATICS",
+              "RPI-DOCS-HISTORICAL-LICENCE"
+            ],
+            "lengthGitBlobSha1AndSha256Verified": true,
+            "originalCodeExecuted": false,
+            "archiveFallback": "pending-not-queried-in-this-tranche-configured-network-restriction",
+            "fullNativeDesignAdded": false,
+            "blanketCircuitRightsApproved": false
+          },
+          "nextTranche": "Continue unresolved exact-condition primary listings and PCB/RAM/condition/date/ready-stock verification for PI0001/PI0002; next bounded model rows PI0003/PI0004 must stay distinct A+/B+. Continue legitimate GitHub native-source/BOM investigation and Archive.org fallback only when access permits; no seller/address/transaction or independent approval authority is implied.",
+          "localValidation": {
+            "pythonCases": 52,
+            "policyNodeCases": 3,
+            "failed": 0,
+            "skipped": 0,
+            "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
+            "buildLog": ".cache/pi-research-followup/logs/build.log",
+            "testLog": ".cache/pi-research-followup/logs/python-tests.log",
+            "checkLog": ".cache/pi-research-followup/logs/offline-check.log",
+            "policyLog": ".cache/pi-research-followup/logs/corpus-policy.tap",
+            "commandExitReceipt": ".cache/pi-research-followup/logs/command-exits.json",
+            "outputManifestSha256": "5ec861e0da06a72a86e9e5cc0d525be75399e47d74209b553774750530d44d26",
+            "originalCatalogueRegisterSourceLockAndNativeZipUnchanged": true,
+            "nativeCadOpened": false,
+            "ercRun": false,
+            "drcRun": false,
+            "combinedRegressionReceipt": ".cache/pi-research-followup/logs/final-regression/regression-exits.json"
+          }
+        }
+      ]
     }
   ],
   "blockedGates": [
@@ -1497,7 +1898,7 @@
       "committedI18nCheckpoint": "da3b29ab14f614badb9020de05d990b02a4eec9f",
       "i18nEditingReservationComplete": true,
       "readOnlyContractStillApplies": true,
-      "currentLocalReservation": "Complete retained ACME UI/dependency/notices/tests checkpoint, followed by the authorized hardware workstream. Read-only coordination is not concurrent write/merge/new-branch/cloud-task authority.",
+      "currentLocalReservation": "ACME retained-suite/dependency/notices local checkpoint committed as f42d334bc53ec74563d6fed692a2b1b66fc4eae7; bounded PI0001/PI0002 hardware continuation active. Exact-head PR checks/merge pending. Read-only acknowledgement grants no concurrent write/merge/new-branch/cloud-task authority.",
       "implementationSessionStarted": false
     }
   },

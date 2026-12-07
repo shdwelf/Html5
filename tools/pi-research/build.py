@@ -162,13 +162,13 @@ def readme_rows(x, ledger):
         {"section": "Reference date and evidence", "details": ledger["observation_date_basis"]},
         {"section": "Evidence counts", "details": json.dumps(c, ensure_ascii=False)},
         {"section": "Comparison356", "details": "One row per original entry, unchanged order; model-level lowest reviewed REPRESENTATIVE configuration within currency. Different RAM/storage/kits must not be treated as like-for-like. Filter Offers for exact alternatives."},
-        {"section": "Offers", "details": "All 302 offer-or-lead records retained, including sold/out/quote-only/configuration/currency/date conflicts. Only eligible_merchandise_only=true enters item subtotals. That flag is NOT USVI deliverability."},
+        {"section": "Offers", "details": f"All {c['offer_or_lead_records']} offer-or-lead records retained, including sold/out/quote-only/configuration/currency/date conflicts and unstated conditions. Only eligible_merchandise_only=true enters item subtotals. That flag is NOT USVI deliverability."},
         {"section": "Coverage", "details": "1424 rows=356 entries×2condition groups×2ZIPs. Mixed/grouped search checks are not independent condition verification. A sold product page still counts as a page observation, NOT stock."},
         {"section": "Seller baskets", "details": "ALTERNATIVE seller-coverage baskets. One representative configuration per catalogue entry at each actual seller. Never add baskets across sellers or conditions: the same entry appears in alternatives. No consolidated shipping rates are known."},
         {"section": "Partial allocation", "details": "One chosen offer per entry per condition/currency scenario. Lowest reviewed ITEM-price heuristic, not delivered-cost or seller-count optimization. USD/EUR and new/used scenarios are alternatives, not a grand total. Most catalogue rows are missing accepted prices."},
         {"section": "Like for like", "details": "Only manually reviewed matching configuration keys within the SAME currency and condition group. No FX rates, RAM substitutions or cross-condition winner inferred."},
         {"section": "Shipping evidence", "details": "Four city/state/ZIP-only anonymous checkout attempts, six displayed service lines. Destinations were not echoed/validated; amounts are indicative only. Policy tariffs are separate from quotes. Tax/duty/brokerage/insurance/forwarding and all accepted landed totals remain unknown."},
-        {"section": "Design matrix", "details": "356 explicit dispositions;39 have some source-discovery/review evidence. TWO original native EAGLE pairs retained in the companion ZIP;354 are not delivered. PDFs, Allegro, mechanical STEP, pinouts and module footprints are not EAGLE board designs."},
+        {"section": "Design matrix", "details": f"356 explicit dispositions;{c['rows_with_design_source_disposition']} have some source-discovery/review evidence. {c['native_eagle_pairs_delivered']} original native EAGLE pairs retained in the companion ZIP;{c['remaining_native_eagle_entries']} are not delivered. Documentation, PDFs, Allegro, mechanical STEP, pinouts and module footprints are not EAGLE board designs."},
         {"section": "Blueberry limitations", "details": "Static XML/library/explicit-net/source-BOM reconciliation only. No EAGLE opened/ERC/DRC/implicit supply/value/footprint/function approval. Four-layer author says UNTESTED. Source BOM is not a fully specified/orderable manufacturing BOM."},
         {"section": "Component leads", "details": "Four early Blueberry component checks, NONE a fully procurable BOM. TI PW/PWR distributor stock 0; PWR alternate suffix not approved. BSS138TA exact ordering code and ADV7611 exact suffix/HDMI purchase eligibility unresolved."},
         {"section": "Backlog", "details": "All 356 entries remain open for research and engineering; per-row concrete next actions. Source discovery and honest row accounting are not completion acceptance."},
@@ -180,6 +180,9 @@ def readme_rows(x, ledger):
 
 def report(x, ledger, source_package):
     c = x["counts"]
+    followups = [{"Rows": ", ".join(f["rows"]), "Source IDs": ", ".join(f["source_ids"]),
+                  "Check IDs": ", ".join(f["check_ids"]), "Finding / limits": f["finding"]}
+                 for f in ledger.get("bounded_followups", [])]
     coverage = [
         {"Measure": "Catalogue dispositions", "Recorded": f"{c['catalogue_entries']} entries /{c['families']} groups", "Meaning": "All original rows retained; not all individually researched"},
         {"Measure": "Price evidence", "Recorded": f"{c['source_records']} sources; {c['offer_or_lead_records']} offer-or-lead records; {c['research_checks']} checks; {c['seller_identities']} sellers", "Meaning": "Includes sold, unresolved, grouped and failed checks"},
@@ -279,6 +282,16 @@ The workbook exposes both kinds rather than inflate 356 into completed research.
 The two secondary-condition priced rows are **one used and one open-box**;
 there is **no eligible ready-stock refurbished offer** in the subtotal. Quote-only
 refurbished listings remain visible in `Offers`, without an invented buyable price.
+
+## Bounded follow-up evidence (not completed research)
+
+{markdown_table(followups, ['Rows','Source IDs','Check IDs','Finding / limits'])}
+
+These are reference-labelled observations with no independently recorded retrieval
+timestamp. Partial fragments, unavailable/condition-unknown products, conflicting
+condition prose and later-dated delivery metadata remain explicitly qualified.
+No default mainland postage is reused for either destination. New documentation
+dispositions are not full native designs, BOMs or rights/engineering approval.
 
 ## What enters a merchandise subtotal
 
@@ -391,6 +404,13 @@ relicense of every embedded library. No imported ULP, firmware or executable ran
 
 ### Important non-EAGLE and partial-source findings
 
+- Original Raspberry Pi A/B now have pinned official model-identity documentation
+  and a separately pinned 2021 schematics-index/notice review. The original models
+  are distinct from A+/B+; no complete original native circuit/BOM was acquired.
+  Linked reduced PDF references for other models are not substitutes. Documentation
+  CC BY-SA wording/link scope does not establish external circuit rights. The
+  Archive.org fallback is pending under this tranche's network restriction, not
+  claimed searched/failed and not evidence of absence.
 - Original Raspberry Pi Pico/H and W/WH official design links identify **Cadence
   Allegro**, not EAGLE; permission text is recorded. Pico 2 license text is not proof
   of a downloaded PCB source. Pico symbols/minimal reference designs are not the

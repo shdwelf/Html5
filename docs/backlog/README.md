@@ -76,13 +76,15 @@ Canvas pixels/clock, stale/cancel/route/background ownership and 320px keyboard/
 labels/native-modal focus. Initial 17/20 and later 20/21 failures and exact fixes
 remain in the suite guide/queue; no byte/width/deadline/native gate was weakened.
 Output is ignored/local only; no source artifact is uploaded as CI diagnostics.
-The combined current regression passed **247 selected Node /76 actual Chromium /49
+The combined current regression passed **247 selected Node /76 actual Chromium /52
 Python cases**, zero failures/skips, plus **five local builds /15 freshness /six
-package checks** and the unchanged offline hardware rebuild. All 50 recorded
+package checks** and the refreshed bounded-evidence offline hardware rebuild. All 50 recorded
 commands exited zero; YAML/frontmatter, nine shell blocks, JSON/syntax and original
 source/register identities were checked separately. Exact commands and receipts
-are in `currentLocalRegression`; historical 4a4/core evidence is retained in
-`computationalCheckpointRegression`, never repurposed as UI acceptance.
+are in `currentLocalRegression`; the pre-hardware-update **247/76/49** suite
+checkpoint is retained in `retainedSuiteCheckpointRegression`, and historical
+4a4/core evidence in `computationalCheckpointRegression`. Neither is repurposed
+as acceptance of later edits.
 
 PR **#271 is already merged**, source head
 `4a4fd50cf411af5c7e81cba0dde5eac39909aa6d`, merge
@@ -324,17 +326,32 @@ passing the same prompt around.
 
 ## Hardware follow-up — concrete but still incomplete
 
-Catalogue row **PI0001 / Pi 1 Model A** now has seven new source records and
-**C0267–C0273**: scoped separate new/used/refurbished/open-box queries, honest
-unavailable/empty/noisy metasearch outcomes and two exact retired/reference-page
-reviews. Copied “IN STOCK” prose did not override the explicit retired status or
-create a buyable offer. Current source/check coverage is **353 / 273**, up from
-346 / 266; offers/sellers remain 302 / 82. Independent-query row coverage is now
-**4 new / 3 secondary-condition-group rows**, not 356 independent investigations.
-No eligible item offer, validated quote, landed total, native design or BOM was
-added. [Evidence IDs, limits and next rows](../../tools/pi-research/README.md#bounded-pi-1-model-a-follow-up).
-Both USVI gaps, all 356 entries and the 2026-11-17 reference label remain;
-no historical observations were mass-redated or date conflicts globally closed.
+The earlier **PI0001** follow-up **C0267–C0273** remains historical: unavailable/
+empty/noisy exact-condition attempts plus two retired/reference primary pages,
+not buyable stock despite copied IN STOCK prose. Its 353/273 source/check receipt
+and 49-case integrity run are preserved in `boundedFollowups` and the historical
+computational/retained-suite regression, never relabelled as new research.
+
+The new **PI0001 /PI0002** tranche adds **eight source/check records C0274–C0281**,
+**three excluded offer leads O0303–O0305**, three actual sellers and **two official
+identity-documentation-only design dispositions**. Current totals are **361
+sources /305 offers-or-leads /281 checks /85 sellers**. Separate Model B condition
+attempts have honest service/empty/noisy outcomes; all three Utilibre chunks were
+read. Pridopia original Model A is GBP20/OOS with condition unstated. Two partial
+Model B pages show Used prices but retain date/configuration/ready-stock gaps;
+default mainland postage is not either USVI quote. No old fact or ID was replaced.
+
+Pinned current/historical Raspberry Pi documentation/index/notices were byte/
+Git-blob/SHA256 verified and read. Design dispositions move 39→41 (pending 317→315),
+**not** native designs: still two original pairs /354 missing. Archive.org fallback
+is pending under the configured network restriction, not falsely recorded as
+queried or absent. Documentation licensing is not blanket circuit approval.
+
+**52 Python /three corpus-policy Node cases**, build and all 33-output offline
+freshness checks pass, zero failures/skips. Eligible offers/subtotals, zero
+accepted destination quotes/landed totals/orderable BOMs/ERC/DRC/approvals and all
+356 rows/both ZIP gaps remain unchanged. Reference labels stay 2026-11-17 without
+invented retrieval timestamps. [Exact IDs, limits and next rows](../../tools/pi-research/README.md#current-bounded-original-pi-1-ab-follow-up).
 
 ## Historical post-Quine / pre-i18n validation
 

@@ -159,13 +159,16 @@ in `.cache/acme-ui/logs/`; exact accepted current aggregate commands, outcomes,
 output identities and historical checkpoints are in `docs/backlog/queue.json`.
 The suite never claims that a failed/partial run is acceptance.
 
-The completed combined local run passed **247 selected Node / 76 actual Chromium /
-49 Python cases**, with zero failures/skips, **five builds / 15 freshness checks /
+The retained-suite implementation checkpoint, before the later hardware-evidence
+update, passed **247 selected Node / 76 actual Chromium / 49 Python cases**, with zero failures/skips, **five builds / 15 freshness checks /
 six package checks**, the unchanged offline 33-output hardware rebuild and all
 50 recorded command exits zero. JSON/syntax, two workflow YAML documents, nine
 shell blocks, two frontmatter documents and original source/register identities
 were checked separately. These scoped counts overlap the focused controls; they
 are not added together or treated as current-head remote/release acceptance.
+The later combined hardware follow-up passes **247 /76 /52** respectively; its
+new 52-case hardware scope and the earlier 49-case snapshot remain separately
+recorded in the queue, without implying new stock, quotes, CAD or approvals.
 
 ## Remaining authority and next order
 

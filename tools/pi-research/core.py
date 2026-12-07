@@ -29,7 +29,10 @@ def condition_group(condition):
     if condition in ("used", "refurbished", "open-box"):
         return "used_refurbished"
     # Unused surplus is not silently called either factory new or refurbished.
-    return "other_surplus"
+    if condition in ("unused-surplus-original-packaging", "unused-surplus-repackaged"):
+        return "other_surplus"
+    # An unstated condition is not evidence of surplus, factory-new or used stock.
+    return "unresolved"
 
 
 def decimal_price(value):
@@ -112,8 +115,9 @@ def eligibility_reasons(offer, ledger):
         reasons.append("exact-product-url-not-extracted")
     if offer.get("retrieval_status") == "redirected-to-product-aggregator":
         reasons.append("seller-item-redirected-to-aggregator")
-    if condition_group(offer["condition"]) not in CONDITION_GROUPS:
-        reasons.append("surplus-condition-kept-separate")
+    group = condition_group(offer["condition"])
+    if group not in CONDITION_GROUPS:
+        reasons.append("surplus-condition-kept-separate" if group == "other_surplus" else "condition-not-established")
     return reasons
 
 

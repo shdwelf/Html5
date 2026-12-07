@@ -310,11 +310,33 @@
           "bytes": 34446,
           "git_blob_sha1": "cdcd81acbe4b51a6331b5c6f004e8083c7663330",
           "url": "https://github.com/raspberrypi/documentation/blob/adc6175c45fda13ab7f9930436e181811b5dd46a/documentation/asciidoc/microcontrollers/pico-series/about_pico.adoc"
+        },
+        {
+          "path": "LICENSE.md",
+          "bytes": 18771,
+          "git_blob_sha1": "4b2db9cd3d2845d6fb8315ac10d23cf38a68260f",
+          "sha256": "234247fb0cd987c3dd6a1918ca62cf5b9a519e5e9cbbf8007a63a8913206e2df",
+          "url": "https://github.com/raspberrypi/documentation/blob/adc6175c45fda13ab7f9930436e181811b5dd46a/LICENSE.md",
+          "content_review": "Complete text read after byte length/Git blob SHA1/SHA256 verification; documentation/notice only, not native CAD."
+        },
+        {
+          "path": "documentation/asciidoc/computers/sbcs/sbc-models.adoc",
+          "bytes": 39353,
+          "git_blob_sha1": "8a1efa93b57fb69c5289e2344eba6544ca51ce19",
+          "sha256": "c51d726e0f1396cded56209cbe4e835466c30defd6f7d0aab039ad5c86b1af49",
+          "url": "https://github.com/raspberrypi/documentation/blob/adc6175c45fda13ab7f9930436e181811b5dd46a/documentation/asciidoc/computers/sbcs/sbc-models.adoc",
+          "content_review": "Complete text read after byte length/Git blob SHA1/SHA256 verification; documentation/notice only, not native CAD."
         }
       ],
       "pin_selection": "latest commit reported by GitHub at/before reference-date end; not historical stock proof",
       "later_live_head": "dca9d9cedacc285d6376b89a3079dfea04a304d2",
-      "later_live_head_date": "2026-12-02T11:23:51Z"
+      "later_live_head_date": "2026-12-02T11:23:51Z",
+      "bounded_tree_review": {
+        "entries": 1107,
+        "truncated": false,
+        "scope": "Only this pinned documentation tree; no full native EAGLE/KiCad/Allegro-format candidate found by bounded filename/extension listing. Not a global design-absence or per-file electrical audit.",
+        "original_code_executed": false
+      }
     },
     "rubikpi-ai/documentation": {
       "commit": "3388bb9b6639654f9e34a90f35017ae1788b3654",
@@ -610,6 +632,37 @@
       "url": "https://dl.radxa.com/rock4/4d/docs/hw/Radxa_ROCK_4D_SCH_V1.11.pdf",
       "review_scope": "chunk0 of10",
       "finding": "Official V1.11 RK3576/LPDDR5,28-sheet index,May15,2025. PDF-reference discovery only; no full electrical review or conversion."
+    },
+    "RPI-DOCS-HISTORICAL-SCHEMATICS": {
+      "url": "https://github.com/raspberrypi/documentation/blob/0e86773f5170f708f306471960dcdb66e263ebed/hardware/raspberrypi/schematics/README.md",
+      "review_scope": "Complete text, length/Git blob SHA1/SHA256 verified; pinned historical repository version only.",
+      "finding": "Read the 2021 index before the New documentation site deletion commit75e6050edd9e1b0c47c58623133dc05a02c16351. Its linked schematics are PDF/reduced references for A+/B+/later/Zero, not full original Model A or B native sources. No linked PDF downloaded or converted. This bounded omission is not proof of global design absence; the distinct original Model B article remains an unreviewed lead.",
+      "repository": "raspberrypi/documentation",
+      "commit": "0e86773f5170f708f306471960dcdb66e263ebed",
+      "tree_sha": "52b76addde87737effb0b5f15e23003ac51720db",
+      "commit_date": "2021-07-23T12:07:26Z",
+      "bytes": 1308,
+      "git_blob_sha1": "d0e7ea8452f323370420a69b87cbd0f4055617fd",
+      "sha256": "9beebb53414e1af40283006a939c246975183eaa2220051870230f08abfc60f7",
+      "executed": false
+    },
+    "RPI-DOCS-HISTORICAL-LICENCE": {
+      "url": "https://github.com/raspberrypi/documentation/blob/0e86773f5170f708f306471960dcdb66e263ebed/LICENCE.md",
+      "review_scope": "Complete text, length/Git blob SHA1/SHA256 verified; pinned historical repository version only.",
+      "finding": "Documentation notice links CC BY-SA4.0 despite prose shortening its name to Attribution4.0. Preserve that literal distinction. Documentation licensing is not a blanket licence for externally linked schematics, proprietary chips, trademarks/patents or a reconstructed production board; independent per-file rights still open.",
+      "repository": "raspberrypi/documentation",
+      "commit": "0e86773f5170f708f306471960dcdb66e263ebed",
+      "tree_sha": "52b76addde87737effb0b5f15e23003ac51720db",
+      "commit_date": "2021-07-23T12:07:26Z",
+      "bytes": 523,
+      "git_blob_sha1": "24d47f39caaebe7e5a868ea93883aebda1566c82",
+      "sha256": "24c6213da973d912df2be9600fb0bf42fce9bc5135cb45a1e79fc7e1e695b0b0",
+      "executed": false
+    },
+    "RPI-ORIGINAL-AB-FALLBACK": {
+      "url": "https://github.com/raspberrypi/documentation/commit/0e86773f5170f708f306471960dcdb66e263ebed",
+      "review_scope": "GitHub current and historical documentation reviewed; Archive.org not queried in this tranche.",
+      "finding": "GitHub-first bounded investigation yielded model-identity documentation and a historical partial-source index, not a complete original A/B native design or BOM. Archive.org fallback is still pending: this execution environment permits network requests only to its configured allowlisted hosts. No failed Archive request, no absence or licensing conclusion is invented."
     }
   },
   "records": [
@@ -1377,6 +1430,42 @@
       "drc_run": false,
       "manufacturing_ready": false,
       "notes": "SoftwareSDKtree reviewed;no completeoriginalART-PiCAD/BOMaccepted. Third-partyART-PiII,smartdistributionboxandexpansionboardsnot originalSTM32H750ART-Pi."
+    },
+    {
+      "family": "Raspberry Pi",
+      "model": "Pi 1 Model A",
+      "design_status": "official-identity-documentation-native-source-unestablished",
+      "revision": "original Model A/B family; exact PCB subrevision not established",
+      "native_format": "not-established; documentation only, no native circuit acquired",
+      "repository": "raspberrypi/documentation",
+      "schematic_source_urls": [
+        "https://github.com/raspberrypi/documentation/blob/adc6175c45fda13ab7f9930436e181811b5dd46a/documentation/asciidoc/computers/sbcs/sbc-models.adoc",
+        "https://github.com/raspberrypi/documentation/blob/0e86773f5170f708f306471960dcdb66e263ebed/hardware/raspberrypi/schematics/README.md"
+      ],
+      "bom_status": "not-established",
+      "eagle_file_delivered": false,
+      "erc_run": false,
+      "drc_run": false,
+      "manufacturing_ready": false,
+      "notes": "Pinned official original A/B section establishes 256MB, one USB, no built-in Ethernet, BCM2835/26-pin GPIO, distinct from A+/B+. Current1107-entry tree and historical1308-byte schematics index reviewed within stated scope; no full original native source/BOM accepted. Historical linked reduced PDFs for other models are not substitutes. Root documentation CC BY-SA text/notice is not blanket circuit rights. Archive.org fallback remains pending due configured network allowlist; no retrieval failure or global-absence claim."
+    },
+    {
+      "family": "Raspberry Pi",
+      "model": "Pi 1 Model B",
+      "design_status": "official-identity-documentation-native-source-unestablished",
+      "revision": "original Model A/B family; exact PCB subrevision not established",
+      "native_format": "not-established; documentation only, no native circuit acquired",
+      "repository": "raspberrypi/documentation",
+      "schematic_source_urls": [
+        "https://github.com/raspberrypi/documentation/blob/adc6175c45fda13ab7f9930436e181811b5dd46a/documentation/asciidoc/computers/sbcs/sbc-models.adoc",
+        "https://github.com/raspberrypi/documentation/blob/0e86773f5170f708f306471960dcdb66e263ebed/hardware/raspberrypi/schematics/README.md"
+      ],
+      "bom_status": "not-established",
+      "eagle_file_delivered": false,
+      "erc_run": false,
+      "drc_run": false,
+      "manufacturing_ready": false,
+      "notes": "Pinned official original A/B section establishes 512MB (previously256MB), two USB and LAN9512/100BASE-T, BCM2835/26-pin GPIO, distinct from A+/B+. Current1107-entry tree and historical1308-byte schematics index reviewed within stated scope; no full original native source/BOM accepted. Historical linked reduced PDFs for other models are not substitutes. Root documentation CC BY-SA text/notice is not blanket circuit rights. Archive.org fallback remains pending due configured network allowlist; no retrieval failure or global-absence claim."
     }
   ],
   "component_reviews": [

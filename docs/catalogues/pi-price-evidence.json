@@ -3596,6 +3596,97 @@
         0
       ],
       "review_date": "2026-11-17"
+    },
+    "META-RPI1B-DOGPILE-N": {
+      "url": "https://www.dogpile.com/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20new%20buy",
+      "summary": "Separate exact-model new query returned search temporarily unavailable. No result/stock/absence inference; a service failure is not an independent condition-result query.",
+      "kind": "retrieval-failure",
+      "query": "\"Raspberry Pi 1 Model B\" new buy",
+      "chunks": [
+        0
+      ],
+      "review_date": "2026-11-17"
+    },
+    "META-RPI1B-BARE-U": {
+      "url": "https://baresearch.org/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20used%20buy&categories=general&language=en",
+      "summary": "Separate exact-model used query through BareSearch returned no results. Scoped empty result, not evidence of market absence, current stock or a validated used offer.",
+      "kind": "search-result",
+      "query": "\"Raspberry Pi 1 Model B\" used buy",
+      "chunks": [
+        0
+      ],
+      "review_date": "2026-11-17"
+    },
+    "META-RPI1B-LIBRE-R": {
+      "url": "https://libresearch.space/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20refurbished%20buy&categories=general&language=en",
+      "summary": "Separate exact-model refurbished query through LibreSearch returned no results. No ready-stock refurbishment, price or destination delivery established.",
+      "kind": "search-result",
+      "query": "\"Raspberry Pi 1 Model B\" refurbished buy",
+      "chunks": [
+        0
+      ],
+      "review_date": "2026-11-17"
+    },
+    "META-RPI1B-UTILIBRE-O": {
+      "url": "https://search.utilibre.org/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20open-box%20buy&categories=general&language=en",
+      "summary": "All three returned chunks reviewed. Generic/wrong-model boards, accessories, historical documentation and unrelated results; no exact original Model B open-box offer established. A historical Model B schematics article is only a lead, not a reviewed design. November20/2026 feed metadata is later than the reference label and is not accepted stock or an observation timestamp.",
+      "kind": "search-result",
+      "query": "\"Raspberry Pi 1 Model B\" open-box buy",
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "review_date": "2026-11-17"
+    },
+    "RPI1A-PRIDOPIA-PRIMARY": {
+      "url": "https://pridopia.co.uk/opencart/index.php?route=product/product&product_id=56",
+      "summary": "Exact original Raspberry Pi Model A, SKU Pi1-a, 256MB, one USB and no Ethernet: displayed GBP20.00 and explicit Out Of Stock. New/used/refurbished condition is not established in the reviewed page. No quantity-one ready stock or either USVI destination quote; this is not Model A+.",
+      "kind": "fetched-page",
+      "query": "",
+      "chunks": [
+        0
+      ],
+      "review_date": "2026-11-17"
+    },
+    "RPI1B-EBAY-256054430084-PRIMARY": {
+      "url": "https://www.ebay.com/itm/256054430084",
+      "summary": "Primary fragments0-2 of19 only: USED RASPBERRY PI 1 MODEL B SKU8495, actual seller Hollitronic2, USD34.99 or Best Offer, Used condition but seller note New No Box, two available stated. RAM/PCB revision is not verified in these fragments. USD6 USPS display is to default23462, NOT00850/00840. Delivery Dec10-15 conflicts with the Nov17 reference; no historical/fresh stock or USVI quote accepted. Earlier USD37.49 search snippet is not the observed primary price.",
+      "kind": "fetched-page",
+      "query": "",
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "review_date": "2026-11-17",
+      "review_scope": "partial-primary-fragments-0-2-of-19",
+      "independent_retrieval_timestamp": null
+    },
+    "RPI1B-EBAY-227393741457-PRIMARY": {
+      "url": "https://www.ebay.com/itm/227393741457",
+      "summary": "Primary fragments0-2 of19 only: Vintage Raspberry Pi 1 Model B Rev2 512MB Single Board Computer 2011.12 Retro!!, actual seller kaaar-bftju4zv, Used, USD22.00 or Best Offer,512MB stated. Buy It Now control is not an independently confirmed ready quantity-one stock statement. USD15 UPS Ground and Dec11-17 delivery are for default23462, NOT00850/00840, and conflict with the Nov17 reference. Title2011.12 is not an authenticated manufacturing date. No current eligible offer or quote accepted.",
+      "kind": "fetched-page",
+      "query": "",
+      "chunks": [
+        0,
+        1,
+        2
+      ],
+      "review_date": "2026-11-17",
+      "review_scope": "partial-primary-fragments-0-2-of-19",
+      "independent_retrieval_timestamp": null
+    },
+    "RPI1B-EBAY-SEARCH-MIXED": {
+      "url": "https://www.ebay.com/sch/i.html?_nkw=raspberry+pi+1+model+b&_sop=12",
+      "summary": "Only fragment0 of24 reviewed: mixed-condition marketplace search/filter page with unrelated RAM/processor variants and default shipping ZIP20011. No complete result-list, exact-condition independent search or seller/stock/price/USVI-quote verification is inferred.",
+      "kind": "search-result",
+      "query": "raspberry pi 1 model b",
+      "chunks": [
+        0
+      ],
+      "review_date": "2026-11-17",
+      "review_scope": "fragment-0-of-24-only"
     }
   },
   "sellers": {
@@ -4608,6 +4699,42 @@
       "carriers": "",
       "consolidation": "",
       "notes": "Warehouse and exact USVI lane unverified; stock according to retrieved catalogue, not checkout.",
+      "shipping_00850_status": "not-quoted",
+      "shipping_00840_status": "not-quoted",
+      "shipping_00850_usd": null,
+      "shipping_00840_usd": null
+    },
+    "pridopia": {
+      "name": "Pridopia",
+      "policy_source_id": "",
+      "usvi_policy": "not-established",
+      "carriers": "",
+      "consolidation": "",
+      "notes": "Partial primary listing review only. Mainland/default shipping is not a USVI quote; no address, cart, account, seller communication or transaction submitted.",
+      "shipping_00850_status": "not-quoted",
+      "shipping_00840_status": "not-quoted",
+      "shipping_00850_usd": null,
+      "shipping_00840_usd": null
+    },
+    "ebay-hollitronic2": {
+      "name": "Hollitronic2 via eBay",
+      "policy_source_id": "",
+      "usvi_policy": "not-established",
+      "carriers": "",
+      "consolidation": "",
+      "notes": "Partial primary listing review only. Mainland/default shipping is not a USVI quote; no address, cart, account, seller communication or transaction submitted.",
+      "shipping_00850_status": "not-quoted",
+      "shipping_00840_status": "not-quoted",
+      "shipping_00850_usd": null,
+      "shipping_00840_usd": null
+    },
+    "ebay-kaaar-bftju4zv": {
+      "name": "kaaar-bftju4zv via eBay",
+      "policy_source_id": "",
+      "usvi_policy": "not-established",
+      "carriers": "",
+      "consolidation": "",
+      "notes": "Partial primary listing review only. Mainland/default shipping is not a USVI quote; no address, cart, account, seller communication or transaction submitted.",
       "shipping_00850_status": "not-quoted",
       "shipping_00840_status": "not-quoted",
       "shipping_00850_usd": null,
@@ -10469,6 +10596,75 @@
         "not_a_usvi_delivery_confirmation": true
       },
       "comparison_key": "aipi-eyes-s1-board"
+    },
+    {
+      "id": "O0303",
+      "family": "Raspberry Pi",
+      "model": "Pi 1 Model A",
+      "seller_id": "pridopia",
+      "condition": "not-stated",
+      "price": "20.00",
+      "price_max": null,
+      "currency": "GBP",
+      "price_kind": "exact-configuration",
+      "configuration": "Original Model A, Pi1-a,256MB,one USB,no Ethernet; condition not stated",
+      "stock": "out-of-stock-stated",
+      "model_match": "exact-model",
+      "source_id": "RPI1A-PRIDOPIA-PRIMARY",
+      "product_url": "https://pridopia.co.uk/opencart/index.php?route=product/product&product_id=56",
+      "notes": "Displayed price retained as an unavailable lead only. Do not infer factory new, used, refurbished or either destination delivery from a retail page.",
+      "product_url_status": "observed-link"
+    },
+    {
+      "id": "O0304",
+      "family": "Raspberry Pi",
+      "model": "Pi 1 Model B",
+      "seller_id": "ebay-hollitronic2",
+      "condition": "used",
+      "price": "34.99",
+      "price_max": null,
+      "currency": "USD",
+      "price_kind": "exact-configuration",
+      "configuration": "Original Model B SKU8495; RAM and exact PCB revision not established in reviewed primary fragments",
+      "stock": "in-stock-stated",
+      "model_match": "exact-model",
+      "source_id": "RPI1B-EBAY-256054430084-PRIMARY",
+      "product_url": "https://www.ebay.com/itm/256054430084",
+      "notes": "Used is the actual platform condition; conflicting New No Box prose is not permission to relabel it new/open-box/refurbished. Two available is a page statement only. Default23462 USD6 USPS is not a USVI lane. Date/configuration conflicts and partial review exclude the price.",
+      "product_url_status": "observed-link",
+      "date_conflict": true,
+      "configuration_conflict": true,
+      "merchandise_review": {
+        "status": "partial-primary-price-read-not-qualified",
+        "source_id": "RPI1B-EBAY-256054430084-PRIMARY",
+        "quantity_one": true,
+        "not_a_usvi_delivery_confirmation": true
+      }
+    },
+    {
+      "id": "O0305",
+      "family": "Raspberry Pi",
+      "model": "Pi 1 Model B",
+      "seller_id": "ebay-kaaar-bftju4zv",
+      "condition": "used",
+      "price": "22.00",
+      "price_max": null,
+      "currency": "USD",
+      "price_kind": "exact-configuration",
+      "configuration": "Original Model B Rev2,512MB board as titled; exact unit identity/function not independently verified",
+      "stock": "availability-not-confirmed",
+      "model_match": "exact-model",
+      "source_id": "RPI1B-EBAY-227393741457-PRIMARY",
+      "product_url": "https://www.ebay.com/itm/227393741457",
+      "notes": "Used condition and fixed listing price retained, not an accepted current quote. Buy It Now alone does not establish ready stock; partial review and date conflict remain. Default23462 USD15 UPS is not a USVI lane.",
+      "product_url_status": "observed-link",
+      "date_conflict": true,
+      "merchandise_review": {
+        "status": "partial-primary-price-read-stock-and-date-unresolved",
+        "source_id": "RPI1B-EBAY-227393741457-PRIMARY",
+        "quantity_one": false,
+        "not_a_usvi_delivery_confirmation": true
+      }
     }
   ],
   "checks": [
@@ -14520,6 +14716,110 @@
       "condition_query_mode": "single-condition",
       "id": "C0273",
       "independent_condition_search": false
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "META-RPI1B-DOGPILE-N",
+      "scope": "individual-model-search",
+      "conditions": "new",
+      "finding": "Separate exact-model new query returned search temporarily unavailable. No result/stock/absence inference; a service failure is not an independent condition-result query.",
+      "condition_query_mode": "single-condition",
+      "id": "C0274",
+      "independent_condition_search": false
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "META-RPI1B-BARE-U",
+      "scope": "individual-model-search",
+      "conditions": "used",
+      "finding": "Separate exact-model used query through BareSearch returned no results. Scoped empty result, not evidence of market absence, current stock or a validated used offer.",
+      "condition_query_mode": "single-condition",
+      "id": "C0275",
+      "independent_condition_search": true
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "META-RPI1B-LIBRE-R",
+      "scope": "individual-model-search",
+      "conditions": "refurbished",
+      "finding": "Separate exact-model refurbished query through LibreSearch returned no results. No ready-stock refurbishment, price or destination delivery established.",
+      "condition_query_mode": "single-condition",
+      "id": "C0276",
+      "independent_condition_search": true
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "META-RPI1B-UTILIBRE-O",
+      "scope": "individual-model-search",
+      "conditions": "open-box",
+      "finding": "All three returned chunks reviewed. Generic/wrong-model boards, accessories, historical documentation and unrelated results; no exact original Model B open-box offer established. A historical Model B schematics article is only a lead, not a reviewed design. November20/2026 feed metadata is later than the reference label and is not accepted stock or an observation timestamp.",
+      "condition_query_mode": "single-condition",
+      "id": "C0277",
+      "independent_condition_search": true
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model A"
+      ],
+      "source_id": "RPI1A-PRIDOPIA-PRIMARY",
+      "scope": "individual-product-page",
+      "conditions": "not-stated",
+      "finding": "Exact original Raspberry Pi Model A, SKU Pi1-a, 256MB, one USB and no Ethernet: displayed GBP20.00 and explicit Out Of Stock. New/used/refurbished condition is not established in the reviewed page. No quantity-one ready stock or either USVI destination quote; this is not Model A+.",
+      "condition_query_mode": "condition-not-established",
+      "id": "C0278",
+      "independent_condition_search": false
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "RPI1B-EBAY-256054430084-PRIMARY",
+      "scope": "individual-product-page",
+      "conditions": "used",
+      "finding": "Primary fragments0-2 of19 only: USED RASPBERRY PI 1 MODEL B SKU8495, actual seller Hollitronic2, USD34.99 or Best Offer, Used condition but seller note New No Box, two available stated. RAM/PCB revision is not verified in these fragments. USD6 USPS display is to default23462, NOT00850/00840. Delivery Dec10-15 conflicts with the Nov17 reference; no historical/fresh stock or USVI quote accepted. Earlier USD37.49 search snippet is not the observed primary price.",
+      "condition_query_mode": "single-condition",
+      "id": "C0279",
+      "independent_condition_search": false
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "RPI1B-EBAY-227393741457-PRIMARY",
+      "scope": "individual-product-page",
+      "conditions": "used",
+      "finding": "Primary fragments0-2 of19 only: Vintage Raspberry Pi 1 Model B Rev2 512MB Single Board Computer 2011.12 Retro!!, actual seller kaaar-bftju4zv, Used, USD22.00 or Best Offer,512MB stated. Buy It Now control is not an independently confirmed ready quantity-one stock statement. USD15 UPS Ground and Dec11-17 delivery are for default23462, NOT00850/00840, and conflict with the Nov17 reference. Title2011.12 is not an authenticated manufacturing date. No current eligible offer or quote accepted.",
+      "condition_query_mode": "single-condition",
+      "id": "C0280",
+      "independent_condition_search": false
+    },
+    {
+      "family": "Raspberry Pi",
+      "models": [
+        "Pi 1 Model B"
+      ],
+      "source_id": "RPI1B-EBAY-SEARCH-MIXED",
+      "scope": "individual-model-search",
+      "conditions": "new;used;refurbished;open-box",
+      "finding": "Only fragment0 of24 reviewed: mixed-condition marketplace search/filter page with unrelated RAM/processor variants and default shipping ZIP20011. No complete result-list, exact-condition independent search or seller/stock/price/USVI-quote verification is inferred.",
+      "condition_query_mode": "mixed-conditions-not-independent",
+      "id": "C0281",
+      "independent_condition_search": false
     }
   ],
   "row_notes": {
@@ -14533,7 +14833,8 @@
     "Orange Pi / Lite 2": "ElectroPeak grid shows $0.0000 without a verified buyable listing; treated as an unpriced placeholder, never zero-cost hardware. Exact active listing still needed.",
     "Orange Pi / Win Plus": "ElectroPeak grid shows $0.0000 without a verified buyable listing; treated as an unpriced placeholder, never zero-cost hardware. Exact active listing still needed.",
     "Orange Pi / Win": "ElectroPeak grid shows $0.0000 without a verified buyable listing; treated as an unpriced placeholder, never zero-cost hardware. Exact active listing still needed.",
-    "Raspberry Pi / Pi 1 Model A": "Bounded condition follow-up C0267-C0273: Dogpile unavailable; separate new/used/refurbished/open-box queries did not establish an eligible offer. RPI1A-ADA1344-PRIMARY and RPI1A-CORE1344-PRIMARY are retired/reference pages despite copied IN STOCK prose; no Model A+ or Model B substitution. No current orderable item price or either USVI quote established. Review label2026-11-17 is not an independently recorded source retrieval timestamp."
+    "Raspberry Pi / Pi 1 Model A": "Bounded condition follow-up C0267-C0273: Dogpile unavailable; separate new/used/refurbished/open-box queries did not establish an eligible offer. RPI1A-ADA1344-PRIMARY and RPI1A-CORE1344-PRIMARY are retired/reference pages despite copied IN STOCK prose; no Model A+ or Model B substitution. No current orderable item price or either USVI quote established. Review label2026-11-17 is not an independently recorded source retrieval timestamp. Follow-up C0278 retains Pridopia Pi1-a GBP20.00/Out Of Stock with condition not stated; not a new-condition candidate or USVI quote.",
+    "Raspberry Pi / Pi 1 Model B": "Follow-up C0274-C0281: separate condition attempts (Dogpile unavailable, Bare/Libre empty, all three Utilibre chunks nonqualifying), mixed eBay search partial, plus two partial exact primary listings. Hollitronic2 USD34.99 Used/New No Box has RAM/revision and date conflicts; kaaar-bftju4zv USD22.00 Used/Rev2/512MB lacks confirmed ready quantity-one stock and has a date conflict. Mainland/default23462 postage is not either USVI quote. Old sold soborne01 record remains unchanged. Review label2026-11-17 is not an independent retrieval timestamp; no market-absence claim."
   },
   "observation_date_basis": "Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation.",
   "research_limitations": [
@@ -14787,7 +15088,59 @@
       "source_id": "META-RPI1A-UTILIBRE-O",
       "status": "no-exact-model-open-box-offer-established",
       "counts_as_individual_price_verification": false
+    },
+    {
+      "source_id": "META-RPI1B-DOGPILE-N",
+      "status": "service-unavailable",
+      "counts_as_individual_price_verification": false
+    },
+    {
+      "source_id": "META-RPI1B-BARE-U",
+      "status": "empty-results",
+      "counts_as_individual_price_verification": false
+    },
+    {
+      "source_id": "META-RPI1B-LIBRE-R",
+      "status": "empty-results",
+      "counts_as_individual_price_verification": false
+    },
+    {
+      "source_id": "META-RPI1B-UTILIBRE-O",
+      "status": "no-exact-model-open-box-offer-established",
+      "counts_as_individual_price_verification": false
     }
   ],
-  "reference_date": "2026-11-17"
+  "reference_date": "2026-11-17",
+  "bounded_followups": [
+    {
+      "id": "pi1ab-primary-and-official-source-followup",
+      "rows": [
+        "PI0001",
+        "PI0002"
+      ],
+      "source_ids": [
+        "META-RPI1B-DOGPILE-N",
+        "META-RPI1B-BARE-U",
+        "META-RPI1B-LIBRE-R",
+        "META-RPI1B-UTILIBRE-O",
+        "RPI1A-PRIDOPIA-PRIMARY",
+        "RPI1B-EBAY-256054430084-PRIMARY",
+        "RPI1B-EBAY-227393741457-PRIMARY",
+        "RPI1B-EBAY-SEARCH-MIXED"
+      ],
+      "check_ids": [
+        "C0274",
+        "C0275",
+        "C0276",
+        "C0277",
+        "C0278",
+        "C0279",
+        "C0280",
+        "C0281"
+      ],
+      "review_reference_date": "2026-11-17",
+      "independent_retrieval_timestamp": null,
+      "finding": "Pridopia original Model A is GBP20.00/Out Of Stock with unstated condition. Two original Model B primary listings are partial/date-conflicted and stay out of all item baskets; default mainland shipping is not either USVI quote. Separate Model B condition queries have honest unavailable/empty/noisy outcomes. GitHub current/historical documentation identity/discovery is not native CAD or a BOM; Archive.org fallback is pending, not claimed performed."
+    }
+  ]
 }
