@@ -43,10 +43,18 @@ Destinations are **Kingshill VI 00850** and **Frederiksted VI 00840**, not a sin
 “Frederiksted 00850” address. Neither ZIP substitutes for an address-validated
 carrier transaction.
 
-Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation.
+Reference/review date 2026-11-17, from session date, not a seller publication timestamp. Live or cached retrieval cannot reconstruct historical as-of inventory. Source publication/update/dispatch dates are separate claims; explicit later-dated conflicts remain excluded pending revalidation. Per-source review_date_basis distinguishes a reference label from a separately recorded source-review date. An independent retrieval timestamp requires its own explicit timezone and receipt; none is retained for these real source records. Rebuild time, local/server clocks and source publication/dispatch metadata never fill that gap.
+
+Per-source editorial labels and separately recorded review dates retain their
+explicit basis. The legacy `review_reference_date` offer column is not an
+independently timed stock observation. A retrieval timestamp needs its own
+timezone and receipt; absent receipts remain blank, never filled from a build,
+server, publication or dispatch date. No independent retrieval time is retained
+for the current real source records.
 
 Post-reference publication/update dates are preserved as source claims and
-excluded where they create an explicit unresolved as-of conflict. No historical
+excluded where they create an explicit unresolved as-of conflict. Recording a
+review or retrieval time cannot erase that conflict. No historical
 inventory reconstruction is claimed. Design-source pins use reported
 at/before-reference commits where needed; immutable catalogue identity-source
 links can point to separately versioned documents and are not price timestamps.
@@ -56,12 +64,12 @@ links can point to separately versioned documents and are not price timestamps.
 | Measure | Recorded | Meaning |
 | --- | --- | --- |
 | Catalogue dispositions | 356 entries /29 groups | All original rows retained; not all individually researched |
-| Price evidence | 353 sources; 302 offer-or-lead records; 273 checks; 82 sellers | Includes sold, unresolved, grouped and failed checks |
+| Price evidence | 361 sources; 305 offer-or-lead records; 281 checks; 85 sellers | Includes sold, unresolved, grouped and failed checks |
 | Reviewed merchandise candidates | 40 offer records; 33 new rows; 2 used/open-box rows | Item price/configuration/quantity-one stock stated; not delivered offers |
-| Independent exact-model condition queries | 4 new rows; 3 used/refurbished-group rows | Combined-condition/grouped queries do not count; not exhaustive market coverage |
+| Independent exact-model condition queries | 4 new rows; 4 used/refurbished-group rows | Combined-condition/grouped queries do not count; not exhaustive market coverage |
 | Individual primary product-page observations | 61 new rows; 7 used/refurbished rows | May be unavailable/sold; not independent condition searches |
 | Destination-condition accounting | 1424 rows | 356×2 condition groups×2 ZIPs; all accepted landed totals unknown |
-| Design-source dispositions | 39 reviewed/discovery rows; 317 pending | Many are file/index/link discovery only |
+| Design-source dispositions | 41 reviewed/discovery rows; 315 pending | Many are file/index/link discovery only |
 | Native EAGLE | 2 pairs delivered; 354 not delivered | Existing original Blueberry sources; no ERC/DRC or manufacturing approval |
 
 A row marked pending means **not yet established**, not “unavailable,” “no design
@@ -71,6 +79,18 @@ The workbook exposes both kinds rather than inflate 356 into completed research.
 The two secondary-condition priced rows are **one used and one open-box**;
 there is **no eligible ready-stock refurbished offer** in the subtotal. Quote-only
 refurbished listings remain visible in `Offers`, without an invented buyable price.
+
+## Bounded follow-up evidence (not completed research)
+
+| Rows | Source IDs | Check IDs | Finding / limits |
+| --- | --- | --- | --- |
+| PI0001, PI0002 | META-RPI1B-DOGPILE-N, META-RPI1B-BARE-U, META-RPI1B-LIBRE-R, META-RPI1B-UTILIBRE-O, RPI1A-PRIDOPIA-PRIMARY, RPI1B-EBAY-256054430084-PRIMARY, RPI1B-EBAY-227393741457-PRIMARY, RPI1B-EBAY-SEARCH-MIXED | C0274, C0275, C0276, C0277, C0278, C0279, C0280, C0281 | Pridopia original Model A is GBP20.00/Out Of Stock with unstated condition. Two original Model B primary listings are partial/date-conflicted and stay out of all item baskets; default mainland shipping is not either USVI quote. Separate Model B condition queries have honest unavailable/empty/noisy outcomes. GitHub current/historical documentation identity/discovery is not native CAD or a BOM; Archive.org fallback is pending, not claimed performed. |
+
+These are reference-labelled observations with no independently recorded retrieval
+timestamp. Partial fragments, unavailable/condition-unknown products, conflicting
+condition prose and later-dated delivery metadata remain explicitly qualified.
+No default mainland postage is reused for either destination. New documentation
+dispositions are not full native designs, BOMs or rights/engineering approval.
 
 ## What enters a merchandise subtotal
 
@@ -180,8 +200,8 @@ forwarding booking or connected-app upload/write was made.
 
 ## Design-source matrix and EAGLE work
 
-Every row has an explicit design disposition. There are **39 reviewed/discovery
-dispositions**, not completed electronic designs; the other 317 still require
+Every row has an explicit design disposition. There are **41 reviewed/discovery
+dispositions**, not completed electronic designs; the other 315 still require
 individual source discovery. Exact revision/native format, complete schematic,
 BOM, rights, library identities and orderable parts must be established before
 any reconstruction or conversion. A filename alone is not design validation.
@@ -215,6 +235,13 @@ relicense of every embedded library. No imported ULP, firmware or executable ran
 
 ### Important non-EAGLE and partial-source findings
 
+- Original Raspberry Pi A/B now have pinned official model-identity documentation
+  and a separately pinned 2021 schematics-index/notice review. The original models
+  are distinct from A+/B+; no complete original native circuit/BOM was acquired.
+  Linked reduced PDF references for other models are not substitutes. Documentation
+  CC BY-SA wording/link scope does not establish external circuit rights. The
+  Archive.org fallback is pending under this tranche's network restriction, not
+  claimed searched/failed and not evidence of absence.
 - Original Raspberry Pi Pico/H and W/WH official design links identify **Cadence
   Allegro**, not EAGLE; permission text is recorded. Pico 2 license text is not proof
   of a downloaded PCB source. Pico symbols/minimal reference designs are not the
@@ -274,6 +301,10 @@ complete orderable-BOM total, assembly quote or fabrication release is provided.
 | META-RPI1A-BARE-U | empty-results | https://baresearch.org/search?q=%22Raspberry%20Pi%201%20Model%20A%22%20used%20buy&categories=general&language=en |
 | META-RPI1A-LIBRE-R | empty-results | https://libresearch.space/search?q=%22Raspberry%20Pi%201%20Model%20A%22%20refurbished%20buy&categories=general&language=en |
 | META-RPI1A-UTILIBRE-O | no-exact-model-open-box-offer-established | https://search.utilibre.org/search?q=%22Raspberry%20Pi%201%20Model%20A%22%20open-box%20buy&categories=general&language=en |
+| META-RPI1B-DOGPILE-N | service-unavailable | https://www.dogpile.com/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20new%20buy |
+| META-RPI1B-BARE-U | empty-results | https://baresearch.org/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20used%20buy&categories=general&language=en |
+| META-RPI1B-LIBRE-R | empty-results | https://libresearch.space/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20refurbished%20buy&categories=general&language=en |
+| META-RPI1B-UTILIBRE-O | no-exact-model-open-box-offer-established | https://search.utilibre.org/search?q=%22Raspberry%20Pi%201%20Model%20B%22%20open-box%20buy&categories=general&language=en |
 
 The SearX directory is not a hardware search result. Empty/irrelevant/failed
 transport is not a “no hardware/design exists” finding. Dogpile's unavailable

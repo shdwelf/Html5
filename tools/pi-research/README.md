@@ -30,6 +30,18 @@ post-reference conflicts; do not change dates or clocks merely to make them pass
 The original catalogue remains immutable even where an identity-source version
 has different chronology from the later design-source review.
 
+Source chronology is no longer forced to the catalogue reference date. Existing
+labels keep their original values; a genuinely recorded later review uses an
+explicit `recorded-source-review-date` basis rather than mass-redating the ledger.
+The legacy projected `review_reference_date` column contains that source label;
+`date_basis` explains its meaning. An independent retrieval time must carry an
+ISO8601 timezone and a separate `retrieval_timestamp_source` receipt, and is
+preserved instead of replaced with a hardcoded null. All eight current follow-up
+sources explicitly remain **reference labels with no independent retrieval time**.
+Neither label nor retrieval time proves fresh/as-of stock, clears a date conflict
+or supplies either destination quote. Later publisher/server metadata is not
+used to invent an observation time.
+
 Scope: one unit per named entry; new versus used/refurbished/open-box, with actual
 conditions visible; actual seller consolidation; **Kingshill VI 00850 AND
 Frederiksted VI 00840**. Unused surplus stays separately labelled. No FX conversion.
@@ -152,7 +164,7 @@ Root BSD-3-Clause is not a blanket relicense of embedded SparkFun/GeekAmmo/other
 libraries. Preserve root and embedded notices, and independently review rights
 and engineering before derivative design or fabrication.
 
-## Bounded Pi 1 Model A follow-up
+## Historical bounded Pi 1 Model A follow-up
 
 New source IDs `META-RPI1A-DOGPILE-N`, `META-RPI1A-BARE-U`,
 `META-RPI1A-LIBRE-R`, `META-RPI1A-UTILIBRE-O`, `RPI1A-NEW-SEARCH`,
@@ -167,7 +179,7 @@ notices. That boilerplate did not become an eligible current offer, a Model A+
 substitution or a destination quote. Core fragment 0 alone was reviewed, not the
 entire page. No cart, account, seller contact or recipient submission occurred.
 
-The regenerated handoff now has **353 sources / 302 offer-or-lead records / 273
+That historical follow-up produced **353 sources / 302 offer-or-lead records / 273
 checks / 82 sellers**. Independent new-query row coverage moves **3→4**, secondary-
 condition-group query coverage **2→3** (not exhaustive primary verification).
 New primary-product-observation coverage moves **60→61** rows. **No eligible
@@ -177,6 +189,60 @@ records keep the **2026-11-17 reference review label** and no independently reco
 retrieval timestamp; no old evidence was mass-redated and other historical date
 conflicts are not globally resolved. Next: secondary-condition exact primary
 listings for Pi 1 Model A, then separate Pi 1 Model B checks and independent design gaps.
+
+## Current bounded original Pi 1 A/B follow-up
+
+**PI0001 / PI0002**, new source IDs `META-RPI1B-DOGPILE-N`,
+`META-RPI1B-BARE-U`, `META-RPI1B-LIBRE-R`, `META-RPI1B-UTILIBRE-O`,
+`RPI1A-PRIDOPIA-PRIMARY`, `RPI1B-EBAY-256054430084-PRIMARY`,
+`RPI1B-EBAY-227393741457-PRIMARY` and `RPI1B-EBAY-SEARCH-MIXED`, with
+**C0274–C0281**, continue the actual bounded investigation after the ACME local
+implementation checkpoint. No earlier source/offer/check ID was overwritten.
+
+- Separate Model B condition attempts: Dogpile unavailable; BareSearch used and
+  LibreSearch refurbished empty; **all three** Utilibre open-box chunks reviewed
+  without an exact qualifying offer. Empty/noisy results are not market absence.
+  Only fragment0/24 of the mixed-condition eBay search was reviewed; it is not an
+  independent condition query or complete listing survey.
+- Original Model A **Pi1-a /256MB**, Pridopia **GBP20.00 /Out Of Stock**. Condition
+  was not stated: the new `unresolved` group is neither new/used nor surplus.
+- Two partial primary Model B reviews (**fragments0–2/19 each**), not complete page
+  audits: Hollitronic2 **USD34.99 /Used**, conflicting “New No Box” prose and RAM/
+  revision gap; kaaar-bftju4zv **USD22.00 /Used /Rev2 /512MB**, ready quantity-one
+  stock not confirmed. December delivery metadata conflicts with the Nov17 label.
+  Default **23462** USD6 USPS /USD15 UPS are NOT either requested USVI lane.
+  All three new offer leads **O0303–O0305 remain excluded** from priced baskets.
+- Official documentation commit `adc6175c45fda13ab7f9930436e181811b5dd46a`, root
+  `a381fde90e66a4bfe0560e3aabdfdac57ee35228`: the full 39,353-byte model text and
+  18,771-byte licence were read after length/Git-blob/SHA256 verification. The
+  original A/B identities are distinct from A+/B+. A bounded 1107-entry tree
+  listing is not a global native-design absence finding.
+- GitHub history led to commit `0e86773f5170f708f306471960dcdb66e263ebed`, root
+  `52b76addde87737effb0b5f15e23003ac51720db`: complete 1,308-byte schematics index
+  and 523-byte notice verified/read. Linked reduced PDFs for other models are
+  not full original A/B native sources. Documentation CC BY-SA text/links do not
+  establish blanket circuit/chip/patent/embedded-file rights. **Archive.org is
+  still pending**, not queried or called unavailable in this tranche, because
+  of the configured network restriction. No native circuit/BOM was acquired.
+
+Current handoff: **361 sources /305 offer-or-lead records /281 checks /85 sellers**;
+method attempts 20→24. Independent new-row query coverage stays4; secondary-group
+row coverage3→4. These count separate queries, not exhaustive/primary verification.
+Documentation/discovery dispositions 39→41, pending 317→315, but native pairs stay
+**two /354 missing**, not41 completed designs. Existing eligible item candidates
+and allocation subtotals are unchanged; **zero new eligible offers, destination
+quotes, landed totals, native designs, orderable BOMs, ERC/DRC or approvals**.
+
+Maintained **55 Python tests /three corpus-policy Node cases**, build and clean-
+source-directory offline `--check` pass, zero failures/skips; all 33 output contents,
+retained hashes and manifest inputs match. Workbook read-me counts are now derived
+from the projection, not stale 302/39 literals. The original catalogue/register/
+source lock/ACME and Blueberry native ZIP remain byte-identical. These are data-
+integrity results, not current stock, quote, native CAD or independent review.
+Reference labels remain **2026-11-17** with no independent retrieval timestamp;
+old dates/facts and unresolved temporal conflicts are preserved. Next: exact
+primary condition/revision/ready-stock gaps for these rows, then distinct
+**PI0003/PI0004 (A+/B+)**, plus legitimate native-source/history gaps.
 
 ## Safety and remaining work
 

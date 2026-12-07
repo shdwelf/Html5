@@ -1,13 +1,15 @@
 # ACME Labs suite — pinned, inert route review
 
-**This inspector is static only. No supplied ACME bundle or adapted suite UI has
-been executed.** A separate [authored computational core/worker](acme-core.md)
-now implements tested bounded math/date/text/byte operations; the inspector does
-not execute that code or certify its UI/security/dependency acceptance.
-This is the next source inside `dependency-bound-utilities-portals`, not a new
-restored/public app. Original bytes, catalogs and the terminal task register are
-unchanged. All original-app rights/provenance, dependency, independent security,
-public/native/device/host gates remain open.
+**This inspector is static only. No supplied ACME bundle has been executed.**
+The initial inspector checkpoint preceded any adapted UI execution. A separate
+[authored computational core/worker](acme-core.md) and later
+[complete retained local adaptation](acme-suite.md) now have their own scoped
+unit/real-browser controls; the inspector does not execute or certify them.
+This stays inside `dependency-bound-utilities-portals`, not a new public app.
+Original bytes, catalogs and the terminal task register are unchanged. Original-
+app rights/provenance, independent security, full native-source audit and
+public/native/device/host gates remain open; the adopted dependency/notices scope
+is documented separately and never authenticates the original bundle.
 
 ```sh
 node tools/utility-restoration/acme-review.mjs
@@ -85,20 +87,22 @@ text without consent. Replace this with explicit bounded session/file semantics.
 Handle clipboard rejections and every timer/animation/speech/worker/URL lifetime;
 serializing the current DOM is not a session-free or exact-byte quine.
 
-## Next executable tranche
+## Follow-on implementation (separate evidence)
 
-The dependency-free authored math/date/text/byte core now has 22 unit and five
-real Chromium worker/export workflows; see `acme-core.md` for exact boundaries.
-This is not the complete suite UI or a full dependency audit. Resolve the UI
-dependency/notices plan and integrate those operations into the retained full
-suite, not a launcher shell, with explicit refusals for unsupported native/server/
-security operations and real files/buffers/notes/lifecycle/self-export controls.
-Keep the six original manual-only rows honest. Do not execute the imported
-runtime or build a misleading “secure” or “live” demo just to create coverage.
+The dependency-free authored core has 22 unit/five real Chromium computational
+fixtures; [the complete retained suite](acme-suite.md) separately adds 19 Node /
+21 actual Chromium workflows and adopted exact JS/CSS/full-notice sources. All
+23 rows/17 routes/six manual-only rows and supplied literal data remain intact.
+Unsafe/fabricated operations are repaired or honestly refused, never run to
+create coverage. The eight inspector cases remain **static** controls, not UI
+acceptance or extra delivered apps.
 
-Acceptance needs independent algorithm/negative controls, actual offline Chromium
-operations, completed real exports/readback/reopen, 320px keyboard/layout, bounded
-work/cancel/stale/lifecycle tests and clean self-download. The eight new static
-review cases verify this inspector and its evidence limits; **they are not ACME
-runtime/browser tests**. The separate 356-row Pi research/design/BOM workstream
-and every remaining rights/security/public/native gate remain unfinished.
+The original pre-execution requirements above remain a record of what was found;
+see the suite guide and `acme-source-review.json` for actual adopted sources,
+notices, host binary identity scope, useful files/buffers/notes/operations,
+pristine export and remaining boundaries. Independent algorithm/negative tests,
+real saved/readback/reopen, 320px keyboard/layout and cancel/stale/cleanup controls
+are distinct from original-app rights, full native/compiler/security approval.
+Next in owner order is the separate 356-row hardware research/design/BOM
+workstream, then outstanding independent reviews/approvals. Neither this
+inspector nor app tests close those gates.

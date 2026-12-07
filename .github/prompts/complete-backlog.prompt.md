@@ -173,32 +173,48 @@ the yielding 15-second preview timer/Stop and CSP are NOT hostile-code CPU/memor
 WebRTC, self-navigation or browser-bug containment. No full Vite/SSR/Node/plugin
 fallback, independent security, rights/public/native/device approval is implied.
 
-Continue the same dependency task with its separately pinned `nextCandidate`,
-**ACME Labs** `apps/acme_suite_quine.html` (498,003 bytes; SHA256
-`ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`).
-The advertised 23-tool suite now has an inert all-row/authored-route review:
-**23 registry rows, 17 components, six manual-only rows**, six contiguous pinned
-module regions and eight inspector cases in `tests/acme-review.test.mjs`. Read
-`tools/utility-restoration/acme-review.md` / `acme-review.mjs`. This is NOT a full
-dependency/security review or an implemented/executed ACME runtime. Its claimed
-SecurePage embeds Base64 plaintext/password, HTTP ping invents success metrics,
-date_parse derives results from input length and HTML/SVG sinks are unsafe.
-The next authored dependency-free `acme-core.mjs` / `acme-worker*.mjs` /
-`acme-jobs.mjs` tranche now provides real exact/bounded math/date/calendar/text/
-byte operations (22 Node / five original actual Chromium computational fixtures),
-including safe saved HTML/readback, cancellation and an actual fixed 4-second
-worker deadline. Reuse those adapters; the core fixture is NOT the complete
-suite UI. Read `acme-core.md` and resolve the legitimate UI dependency/notices
-plan plus retained shell/all-route review before suite UI execution.
-Read/verify the complete immutable module and every operation; adopt legitimate
-exact dependencies/full notices, remove original **Cloudflare** beacon/fonts/
-preconnect/modulepreload and implicit storage/self-download problems, and
-repair/refuse fabricated/unsafe operations before authorized local execution. Do not
-substitute a branded launcher shell or fabricate servers. Add independent real
-algorithm/refusal/error/cancel/export/self-reopen/320px Chromium checks. Keep all
-rights/security/native/public gates open; record precise blockers and continue
-other unblocked sources if necessary. Two delivered utilities do not complete
-all dependency work.
+The same dependency task's pinned `nextCandidate`, **ACME Labs**
+`apps/acme_suite_quine.html` (498,003 bytes; SHA256
+`ff4de047984c96ae42c71bf37f660b8086d19bf004f52a77f20cb1ade62342b0`),
+is now **implemented-locally-release-blocked** as the complete retained local
+suite, not just the original internal computational fixture or a launcher.
+Read `tools/utility-restoration/acme-suite.md`, `acme-source-review.json` and
+`nextCandidate.retainedSuite`. The advertised 23-tool label means **23 registry
+rows /17 routes /six manual-only rows**, not 23 completed upstream ports. Keep
+all original literal/manual/sample/globe/lyric data and attribution; six manual
+rows and unsupported security/server/native/fake_ids operations stay honest.
+
+The complete immutable module was reviewed/data-parsed and its retained shell
+patched with exact guards. Original **Cloudflare** beacon/fonts/preconnect/
+modulepreload/storage/unsafe runtime never executes. Legitimate adopted React/
+DOM/Scheduler/Lucide/Tailwind/parser inputs and full notices are locked separately:
+**nine packages /95 files**, full Feather MIT and upstream-pinned Acorn AUTHORS.
+The linux-x64 host compiler has a separate pre-build exact optional-package SRI/
+all-member binary identity check, not full native source/reproducibility/security
+approval. No build may silently refresh locks or use an unreviewed host fallback.
+
+The retained suite's **19 Node /21 actual Chromium** controls cover real bounded
+math/date/calendar/text/byte operations, three independent buffers/dated notes,
+atomic 2 MiB plaintext collection JSON (so maximum-size Unicode buffers really
+round-trip), single UTF-8/binary files, structural DeCSS source text (NOT a
+sanitizer), fixed safe SVG, stored lyrics, honest Moon/globe/Canvas/clock demos
+and explicit SecurePage/http_ping/server refusals. Actual completed exports,
+exact readback/offline reboot, pristine repeated self-export, unchanged four-
+second worker termination, stale/read/clipboard/speech/frame/input/Stop/clear/
+route/background cleanup and 320px labels/modal/keyboard controls are required.
+The separate eight static inspector /22 core /five computational fixture cases
+are not extra UI workflows. Preserve failed receipts and actual root-cause fixes;
+never weaken an assertion, deadline, full-source/data retention or native gate.
+Original runtime was never executed; no independent rights/security/accuracy/
+language/full-native-source/public/device approval or app count follows.
+
+**Confirmed owner order:** ACME UI dependencies/licenses → complete retained
+suite integration → **hardware research next** → outstanding independent reviews/
+approvals. The first two are now scoped local implementations; continue the
+separate hardware workstream below, not another unchanged status/handoff. Keep
+all rights/security/native/public gates open and never self-certify independent
+authority. Other dependency sources/wallet/ENS/Banano work remains tracked, not
+silently completed by these three local utilities.
 
 ### B. Hardware research/engineering — separate and still unfinished
 

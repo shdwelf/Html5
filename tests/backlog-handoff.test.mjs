@@ -76,7 +76,7 @@ test('historical actual native/GEE/merge evidence never pretends to be current-h
   assert.deepEqual(baseline.pullRequests.map(pr => pr.number), [263, 264, 265, 266]);
   assert.ok(baseline.pullRequests.every(pr => pr.state === 'MERGED' && pr.mergeCommit.oid));
   assert.equal(queue.releaseGate.acceptOldCiForNewHead, false);
-  assert.deepEqual(queue.mergedCheckpoints.map(p => p.number), [269, 270]); assert.equal(queue.precedingPullRequest.number, 270); assert.equal(queue.precedingPullRequest.state, 'MERGED');
+  assert.deepEqual(queue.mergedCheckpoints.map(p => p.number), [269, 270, 271]); assert.equal(queue.precedingPullRequest.number, 271); assert.equal(queue.precedingPullRequest.state, 'MERGED');
   assert.equal(queue.precedingPullRequest.checksAtMerge.failed, 0); assert.equal(queue.precedingPullRequest.checksAtMerge.pending, 0); assert.equal(queue.precedingPullRequest.acceptsSubsequentEdits, false);
   assert.equal(queue.copilotHandoff.messageSentToLinkedChat, false);
   assert.equal(queue.copilotHandoff.autopilotMode, 'not-observed-not-changed');
@@ -146,10 +146,21 @@ test('hardware task retains all356 settled scope and incomplete research/CAD evi
   assert.equal(task.deliveredEvidence.rowAccountingIsCompleteResearch, false);
   assert.equal(task.deliveredEvidence.localIntegrityTestsAreFreshStockQuotesOrCadApproval, false);
   assert.equal(task.deliveredEvidence.readCurrentCountsFromValidation, true);
-  const followup = task.lastBoundedFollowup;
-  assert.equal(followup.row, 'PI0001'); assert.equal(followup.model, 'Pi 1 Model A');
+  const followup = task.lastBoundedFollowup, historical = task.boundedFollowups[0];
+  assert.equal(historical.row, 'PI0001'); assert.equal(historical.model, 'Pi 1 Model A');
+  assert.equal(historical.newSourceIds.length, 7); assert.equal(historical.localValidation.pythonCases, 49);
+  assert.deepEqual(task.boundedFollowups.at(-1), followup);
+  assert.deepEqual(followup.rows, ['PI0001', 'PI0002']);
+  assert.deepEqual(followup.models, ['Pi 1 Model A', 'Pi 1 Model B']);
   assert.equal(followup.independentRetrievalTimestamp, null, 'reference labels do not invent retrieval timestamps');
-  assert.equal(followup.newSourceIds.length, 7); assert.equal(followup.newCheckIds.length, 7);
+  assert.equal(followup.newSourceIds.length, 8); assert.equal(followup.newCheckIds.length, 8);
+  assert.deepEqual(followup.newOfferIds, ['O0303', 'O0304', 'O0305']);
+  assert.equal(followup.localValidation.pythonCases, 55); assert.equal(followup.localValidation.policyNodeCases, 3);
+  assert.equal(followup.preChronologyValidation.pythonCases, 52); assert.equal(followup.sourceChronology.perSourceReviewDateBasisValidated, true); assert.equal(followup.sourceChronology.realIndependentRetrievalTimestampAdded, false); assert.equal(followup.sourceChronology.dateConflictsCleared, false);
+  assert.equal(followup.designDispositionRowsBeforeAfter[1], validation.counts.rows_with_design_source_disposition);
+  assert.equal(followup.designEvidence.archiveFallback, 'pending-not-queried-in-this-tranche-configured-network-restriction');
+  assert.equal(followup.designEvidence.fullNativeDesignAdded, false); assert.equal(followup.designEvidence.blanketCircuitRightsApproved, false);
+  assert.equal(followup.oldSourceOfferAndCheckFactsPreserved, true);
   for (const id of followup.newSourceIds) assert.ok(Object.hasOwn(price.sources, id), id);
   assert.deepEqual(price.checks.filter(c => followup.newCheckIds.includes(c.id)).map(c => c.source_id), followup.newSourceIds);
   assert.equal(followup.sourceRecordsBeforeAfter[1], validation.counts.source_records);
@@ -253,7 +264,7 @@ test('delivered Quine keeps exact source/dependency pins, all real tools, indepe
   for (const key of ['publicCatalogAdded', 'nativeAcceptance', 'originalUtilityExecuted']) assert.equal(quine.localEvidence[key], false, key);
   assert.equal(quine.limits.workerHardDeadlineMs, 8000); assert.equal(quine.limits.previewBestEffortWallMs, 15000);
   assert.equal(quine.limits.combinedInlinedCssMiB, 2);
-  const regression = task.currentLocalRegression;
+  const regression = task.computationalCheckpointRegression; // Retain the scoped pre-UI aggregate, not evidence for later UI edits.
   assert.equal(regression.state, 'passed-local-working-tree-only'); assert.equal(regression.branch, queue.branch);
   assert.equal(task.previousLocalRegression.node.cases, quine.localEvidence.unitLogContainsCombinedCases, 'old Quine receipt is preserved as historical');
   assert.equal(regression.node.cases, 227); assert.equal(regression.node.includesI18nFoundationCases, 8); assert.equal(regression.node.includesAcmeStaticReviewCases, 8);
@@ -264,7 +275,7 @@ test('delivered Quine keeps exact source/dependency pins, all real tools, indepe
   assert.deepEqual(regression.chromium.suites.map(s => s.utility), ['gcw', 'cipher', 'dice-ball', 'quine', 'acme-core']);
   for (const suite of regression.chromium.suites) { assert.equal(suite.tests, suite.pass); assert.equal(suite.fail, 0); assert.equal(suite.skipped, 0); }
   assert.equal(regression.chromium.suites.find(s => s.utility === 'quine').tests, quine.localEvidence.browserCases);
-  assert.equal(regression.hardwareIntegrity.cases, queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle').lastBoundedFollowup.localValidation.pythonCases);
+  assert.equal(regression.hardwareIntegrity.cases, queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle').boundedFollowups[0].localValidation.pythonCases, 'historical computational receipt does not claim later hardware tests');
   assert.equal(regression.utilityBuilds.builds, regression.utilityBuilds.builtUtilities.length);
   assert.ok(regression.utilityBuilds.builtUtilities.includes('quine-viewer')); assert.equal(regression.utilityBuilds.freshnessChecks, 12);
   assert.equal(regression.packageChecks.commands, 6); assert.equal(regression.packageChecks.compiledApk, false);
@@ -278,18 +289,18 @@ test('delivered Quine keeps exact source/dependency pins, all real tools, indepe
   assert.ok(quine.remainingGates.some(s => s.includes('rights'))); assert.ok(quine.remainingGates.some(s => s.includes('hostile-code CPU/memory')));
   assert.ok(quine.nextActions.some(s => s.includes('bound archive'))); assert.ok(quine.nextActions.some(s => s.includes('sandbox/CSP')));
   const workflow = read('.github/workflows/backlog-app-restoration-review.yml');
-  for (const marker of [quine.source, 'tests/quine-restoration*.mjs', 'tests/lib-quine-fixtures.mjs', 'tests/fixtures/quine-independent-zip.json', 'tests/quine-restoration.test.mjs', quine.localEvidence.browserCommand, 'dice-ball quine-viewer; do', 'quine-browser.log']) assert.ok(workflow.includes(marker), marker);
+  for (const marker of [quine.source, 'tests/quine-restoration*.mjs', 'tests/lib-quine-fixtures.mjs', 'tests/fixtures/quine-independent-zip.json', 'tests/quine-restoration.test.mjs', quine.localEvidence.browserCommand, 'dice-ball quine-viewer acme-suite; do', 'quine-browser.log']) assert.ok(workflow.includes(marker), marker);
   const browser = read('tests/quine-restoration-browser.mjs'); assert.ok(browser.includes('observeUtilityDownloads')); assert.match(browser, /eventsEnabled:\s*true/u);
   const prompt = read(queue.copilotHandoff.prompt); assert.ok(prompt.includes(quine.source)); assert.ok(prompt.includes(quine.sha256));
   assert.equal(backlog.nextTranche.find(t => t.id === task.id).status, task.state); assert.equal(backlog.activeContinuation.wholeBacklogComplete, false);
 });
 
-test('following ACME suite keeps its source inert and core separate, not a completed suite runtime or blanket release permission', () => {
+test('retained ACME suite keeps its original source unexecuted and core/static evidence separate from local UI or release approval', () => {
   const task = queue.tasks.find(t => t.id === queue.nextExecutableTask), next = task.nextCandidate;
   assert.equal(next.source, 'apps/acme_suite_quine.html'); assert.ok(task.sources.includes(next.source));
   const source = readFileSync(new URL('../' + next.source, import.meta.url));
   assert.equal(source.byteLength, next.bytes); assert.equal(createHash('sha256').update(source).digest('hex'), next.sha256);
-  assert.equal(next.state, 'core-implemented-suite-ui-incomplete'); assert.equal(next.originalInspectionOnly, true); assert.equal(next.originalExecutedLocally, false); assert.equal(next.authoredCoreExecutedLocally, true); assert.equal(next.adaptedSuiteUiExecutedLocally, false); assert.equal(next.publicReleaseApproved, false);
+  assert.equal(next.state, 'implemented-locally-release-blocked'); assert.equal(next.originalInspectionOnly, true); assert.equal(next.originalExecutedLocally, false); assert.equal(next.authoredCoreExecutedLocally, true); assert.equal(next.adaptedSuiteUiExecutedLocally, true); assert.equal(next.publicReleaseApproved, false);
   assert.equal(next.initialStaticFindings.fullSourceReviewed, false); assert.equal(next.initialStaticFindings.cloudflareBeacon, true);
   assert.ok(read('.github/workflows/backlog-app-restoration-review.yml').includes(next.source));
   for (const text of ['Cloudflare', 'advertised 23-tool', 'ACME Labs']) assert.ok(read(queue.copilotHandoff.prompt).includes(text), text);
@@ -310,10 +321,10 @@ test('owner-priority multilingual tranche is real offline Dice UI only, with all
   assert.match(read(locale.foundation), /Runtime still falls/u); assert.match(read(locale.messages), /independently/u);
   assert.equal(candidate.previousLocalEvidence.unitCases, 16); assert.equal(candidate.previousLocalEvidence.browserCases, 11);
   assert.equal(task.previousLocalRegression.node.cases, 186); assert.equal(task.previousLocalRegression.chromium.totalCases, 46);
-  assert.equal(task.multilingualCheckpointRegression.node.cases, 205); assert.equal(task.multilingualCheckpointRegression.chromium.totalCases, 50); assert.equal(task.currentLocalRegression.chromium.totalCases, 55);
+  assert.equal(task.multilingualCheckpointRegression.node.cases, 205); assert.equal(task.multilingualCheckpointRegression.chromium.totalCases, 50); assert.equal(task.computationalCheckpointRegression.chromium.totalCases, 55);
 });
 
-test('ACME authored-route review has reproducible static-only evidence and exact unresolved dependency/runtime gates', () => {
+test('ACME authored-route inspector and computational checkpoint keep their historical static/core-only scope despite later retained-suite work', () => {
   const task = queue.tasks.find(t => t.id === queue.nextExecutableTask), review = task.nextCandidate.staticReview;
   assert.equal(review.advertisedRows, 23); assert.equal(review.interactiveRoutes, 17); assert.equal(review.manualOnlyRows, 6);
   assert.equal(review.unitCases, 8); assert.equal(review.moduleStatements, 107); assert.equal(review.pinnedContiguousModuleRegions, 6);
@@ -321,7 +332,7 @@ test('ACME authored-route review has reproducible static-only evidence and exact
   for (const key of ['fullDependencySemanticAudit', 'originalExecuted', 'runtimeImplemented', 'dependencyIntegrityVerified', 'completeNoticesVerified', 'independentSecurityAudit']) assert.equal(review[key], false, key);
   for (const path of [review.inspector, review.guide, 'tests/acme-review.test.mjs']) { assert.ok(task.sources.includes(path), path); assert.ok(existsSync(new URL('../' + path, import.meta.url)), path); }
   for (const marker of ['Base64', 'HTTP', 'date_parse', 'palindrome', 'manual-only']) assert.ok(review.criticalFindings.some(text => text.includes(marker)), marker);
-  assert.match(read(review.guide), /No supplied ACME bundle or adapted suite UI has\s+been executed/u);
+  assert.match(read(review.guide), /No supplied ACME bundle has been executed/u);
   const workflow = read('.github/workflows/backlog-app-restoration-review.yml'); assert.ok(workflow.includes('tests/acme-review.test.mjs'));
   assert.equal(task.nextCandidate.initialStaticFindings.fullSourceReviewed, false, 'historical initial triage stays historical, not rewritten as a full audit');
   const computation = task.nextCandidate.computationalCore;
@@ -334,4 +345,28 @@ test('ACME authored-route review has reproducible static-only evidence and exact
   assert.equal(queue.copilotHandoff.checkpointCoordination.readOnlyContractStillApplies, true);
   assert.equal(queue.copilotHandoff.checkpointCoordination.i18nEditingReservationComplete, true);
   assert.equal(queue.releaseGate.wholeBacklogComplete, false);
+});
+
+
+test('complete retained ACME UI has exact source/full-notice and host locks, real files/browser controls, honest counts/refusals and the confirmed hardware-next order', () => {
+  const task=queue.tasks.find(t=>t.id==='dependency-bound-utilities-portals'), next=task.nextCandidate, suite=next.retainedSuite;
+  assert.equal(suite.state,'implemented-locally-release-blocked');assert.equal(next.adaptedSuiteUiExecutedLocally,true);assert.equal(next.originalExecutedLocally,false);
+  assert.equal(suite.registryRows,23);assert.equal(suite.routes,17);assert.equal(suite.manualOnlyRows,6);assert.deepEqual(suite.retainedBindings,['Vb','Zb','Kb','Jb','fp','vp']);
+  const dependencies=suite.dependencies,lock=JSON.parse(read(dependencies.sourceLock)),host=JSON.parse(read(dependencies.hostIdentityLock));
+  assert.equal(lock.packages.length,9);assert.equal(lock.files.length,95);assert.equal(dependencies.packages,9);assert.equal(dependencies.hashedFiles,95);assert.equal(dependencies.fullNoticesEmbedded,true);assert.equal(dependencies.registrySriAndAvailableMembersCompared,true);
+  for(const row of lock.files){const bytes=readFileSync(new URL('../'+row.path,import.meta.url));assert.equal(row.bytes,bytes.length,row.path);assert.equal(row.sha256,createHash('sha256').update(bytes).digest('hex'),row.path);}
+  assert.equal(host.platform,'linux');assert.equal(host.arch,'x64');assert.equal(host.receipt.allRegularMembersMatch,true);assert.equal(host.receipt.regularMembers,3);assert.equal(host.receipt.lifecycleRun,false);assert.equal(host.package.version,'0.28.2');
+  for(const path of [suite.guide,suite.builder,suite.runtime,suite.worker,suite.sourceReview,dependencies.sourceLock,dependencies.hostIdentityLock,dependencies.featherFullNotice,dependencies.acornContributors,'tests/acme-restoration.test.mjs','tests/acme-restoration-browser.mjs']){assert.ok(task.sources.includes(path),path);assert.ok(existsSync(new URL('../'+path,import.meta.url)),path);}
+  assert.equal(suite.localEvidence.unitCases,19);assert.equal(suite.localEvidence.browserCases,21);for(const key of ['failed','skipped'])assert.equal(suite.localEvidence[key],0);
+  const aggregate=task.currentLocalRegression, prior=task.retainedSuiteCheckpointRegression;
+  assert.deepEqual([aggregate.node.cases,aggregate.chromium.totalCases,aggregate.hardwareIntegrity.cases],[247,76,55]);assert.deepEqual([prior.node.cases,prior.chromium.totalCases,prior.hardwareIntegrity.cases],[247,76,49]);
+  assert.equal(aggregate.chromium.suites.reduce((n,row)=>n+row.tests,0),76);assert.equal(aggregate.utilityBuilds.builds,5);assert.equal(aggregate.utilityBuilds.freshnessChecks,15);
+  for(const section of ['node','chromium','hardwareIntegrity'])for(const key of ['failed','skipped'])assert.equal(aggregate[section][key],0);for(const key of ['publicCatalogAdded','nativeAcceptance','wholeBacklogComplete'])assert.equal(aggregate[key],false);
+  assert.equal(suite.limits.collectionJsonFileBytes,2097152);assert.equal(suite.limits.workerDeadlineMs,4000);assert.equal(suite.limits.canvasMaxMs,60000);
+  for(const key of ['originalExecuted','publicCatalogAdded','nativeAcceptance'])assert.equal(suite.localEvidence[key],false);for(const key of ['wholeUpstreamPort','encryptionImplemented','actualServerOrHttpPingImplemented','manualOnlyRowsImplemented','newPublicApp'])assert.equal(suite[key],false);
+  for(const key of ['originalDependencyEquality','fullNativeSourceAudit','independentSecurityAudit'])assert.equal(dependencies[key],false);
+  const workflow=read('.github/workflows/backlog-app-restoration-review.yml');for(const marker of ['tests/acme-restoration*.mjs','tests/acme-restoration.test.mjs',suite.localEvidence.browserCommand,'quine-viewer acme-suite; do','acme-suite-browser.log'])assert.ok(workflow.includes(marker),marker);
+  const browser=read('tests/acme-restoration-browser.mjs');assert.ok(browser.includes('observeUtilityDownloads'));assert.match(browser,/eventsEnabled:\s*true/u);assert.ok(browser.includes('2097153'));assert.ok(browser.includes('innerWidth'));assert.ok(browser.includes('3900'));
+  assert.deepEqual(queue.currentOwnerSequence.confirmedOrder,['acme-ui-dependency-notices','acme-retained-suite-integration','pi-hardware-price-shipping-eagle','outstanding-independent-reviews-and-approvals']);assert.equal(queue.currentOwnerSequence.nextAfterLocalSuiteCheckpoint,'pi-hardware-price-shipping-eagle');
+  assert.equal(queue.releaseGate.wholeBacklogComplete,false);assert.equal(suite.retainedFailures[0].passed,17);assert.equal(suite.retainedFailures[0].failed,3);assert.equal(suite.retainedFailures[1].failed,1);
 });

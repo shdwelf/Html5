@@ -4,11 +4,13 @@ A positive merchandise subtotal means only a reviewed quantity-one item price
 and a seller stock statement. It never means USVI orderability or landed cost.
 """
 from collections import defaultdict
+from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 import csv
 import hashlib
 import json
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
 BASELINE_SHA256 = "d667347963b3f59ade905d52a69e7f1f7e1d8d31292b7c7974bfa357bd63d6c5"
@@ -17,6 +19,41 @@ CONDITION_GROUPS = ("new", "used_refurbished")
 CURRENCIES = frozenset(("USD", "EUR", "GBP", "CAD", "AUD", "UAH"))
 PRODUCT_SCOPES = frozenset(("individual-product-page", "product-page-review"))
 UNKNOWN_CHARGES = ("shipping", "tax", "duty", "brokerage", "insurance", "forwarding", "landed_total")
+SOURCE_DATE_BASES = {
+    "reference-review-label": "reference-review-label; live-or-cached-retrieval-not-historical-stock-proof",
+    "recorded-source-review-date": "recorded-source-review-date; retrieval-time-is-separate-not-stock-proof",
+}
+
+
+def iso_date(value):
+    try:
+        return isinstance(value, str) and date.fromisoformat(value).isoformat() == value
+    except ValueError:
+        return False
+
+
+def zoned_timestamp(value):
+    if not isinstance(value, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])", value):
+        return False
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).utcoffset() is not None
+    except ValueError:
+        return False
+
+
+def source_date_fields(source):
+    """Project declared chronology, never infer a retrieval time from a label.
+
+    Legacy review_reference_date is the source's editorial date/label, not an
+    inventory observation. The basis distinguishes a reference label from a
+    separately recorded review; a real retrieval receipt is independent of both.
+    """
+    basis = source.get("review_date_basis", "reference-review-label")
+    return {"review_reference_date": source["review_date"],
+            "date_basis": SOURCE_DATE_BASES[basis],
+            "independent_retrieval_timestamp": source.get("independent_retrieval_timestamp"),
+            "retrieval_timestamp_source": source.get("retrieval_timestamp_source")}
 
 
 def identity(row):
@@ -29,7 +66,10 @@ def condition_group(condition):
     if condition in ("used", "refurbished", "open-box"):
         return "used_refurbished"
     # Unused surplus is not silently called either factory new or refurbished.
-    return "other_surplus"
+    if condition in ("unused-surplus-original-packaging", "unused-surplus-repackaged"):
+        return "other_surplus"
+    # An unstated condition is not evidence of surplus, factory-new or used stock.
+    return "unresolved"
 
 
 def decimal_price(value):
@@ -102,7 +142,10 @@ def eligibility_reasons(offer, ledger):
         reasons.append("configuration-not-identified")
     if offer.get("configuration_conflict"):
         reasons.append("configuration-conflict")
-    if offer.get("date_conflict"):
+    if offer.get("date_conflict") or any(
+            ledger["sources"][sid].get("date_conflict")
+            for sid in {offer["source_id"], offer.get("superseded_by_source_id")}
+            if sid in ledger["sources"]):
         reasons.append("source-date-conflict-needs-revalidation")
     if offer["stock"] != "in-stock-stated":
         reasons.append("not-stated-ready-stock-quantity-one")
@@ -112,8 +155,9 @@ def eligibility_reasons(offer, ledger):
         reasons.append("exact-product-url-not-extracted")
     if offer.get("retrieval_status") == "redirected-to-product-aggregator":
         reasons.append("seller-item-redirected-to-aggregator")
-    if condition_group(offer["condition"]) not in CONDITION_GROUPS:
-        reasons.append("surplus-condition-kept-separate")
+    group = condition_group(offer["condition"])
+    if group not in CONDITION_GROUPS:
+        reasons.append("surplus-condition-kept-separate" if group == "other_surplus" else "condition-not-established")
     return reasons
 
 
@@ -130,16 +174,28 @@ def validate(catalogue_bytes, rows, ledger, design):
     if ledger.get("quantity") != 1:
         errors.append("scope must remain one unit per entry")
     reference_date = ledger.get("reference_date")
-    if reference_date != ledger.get("review_date") or reference_date != design.get("reference_date"):
-        errors.append("price/design reference dates disagree")
-    if any(s.get("review_date") != reference_date for s in ledger["sources"].values()):
-        errors.append("source review labels disagree with the declared reference date")
+    if (not iso_date(reference_date) or reference_date != ledger.get("review_date")
+            or reference_date != design.get("reference_date")):
+        errors.append("price/design reference dates disagree or are invalid")
     if {(z["city"], z["zip"]) for z in ledger["destinations"]} != {("Kingshill", "00850"), ("Frederiksted", "00840")}:
         errors.append("both distinct destination identities are required")
     source_ids = set(ledger["sources"])
     for sid, source in ledger["sources"].items():
         if not web_url(source.get("url")):
             errors.append("invalid source URL: " + sid)
+        basis = source.get("review_date_basis", "reference-review-label")
+        if (not iso_date(source.get("review_date")) or not isinstance(basis, str)
+                or basis not in SOURCE_DATE_BASES):
+            errors.append("invalid source review date/basis: " + sid)
+        elif basis == "reference-review-label" and source["review_date"] != reference_date:
+            errors.append("source reference label differs; declare a recorded-source-review-date: " + sid)
+        stamp, receipt = source.get("independent_retrieval_timestamp"), source.get("retrieval_timestamp_source")
+        if stamp is not None and (not zoned_timestamp(stamp) or not isinstance(receipt, str) or not receipt.strip()):
+            errors.append("source retrieval timestamp needs an explicit timezone and receipt: " + sid)
+        if stamp is None and receipt is not None:
+            errors.append("source retrieval timestamp receipt without a timestamp: " + sid)
+        if "date_conflict" in source and not isinstance(source["date_conflict"], bool):
+            errors.append("source date conflict must be boolean: " + sid)
     for seller_id, seller in ledger["sellers"].items():
         sid = seller.get("policy_source_id")
         if sid and sid not in source_ids:
@@ -219,9 +275,7 @@ def project(rows, ledger, design):
                         eligible_merchandise_only=not reasons, exclusion_reasons=reasons,
                         evidence_url=source["url"], latest_evidence_id=latest_id,
                         latest_evidence_url=ledger["sources"][latest_id]["url"],
-                        source_kind=source["kind"], review_reference_date=source["review_date"],
-                        date_basis="reference-review-label; live-or-cached-retrieval-not-historical-stock-proof",
-                        independent_retrieval_timestamp=None,
+                        source_kind=source["kind"], **source_date_fields(source),
                         evidence_summary=ledger["sources"][latest_id]["summary"])
         for zipcode in ("00850", "00840"):
             enriched["shipping_" + zipcode + "_status"] = "not-address-validated"
