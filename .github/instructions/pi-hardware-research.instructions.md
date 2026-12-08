@@ -30,9 +30,10 @@ handoff or an unchanged regenerated workbook is not new research.
 
 Re-read the canonical price/design ledgers, the source lock and
 `docs/catalogues/pi-research/validation.json`; do not copy old totals as fresh
-results. The retained handoff is partial: 33 new entries, one used entry and one
-open-box entry have reviewed item-price candidates; no ready-stock refurbished
-subtotal or accepted landed total exists. Only two original Blueberry native
+results. The retained handoff is partial: after the PI0009–PI0013 tranche, 33 new
+rows, three used rows and one open-box row have reviewed item-price candidates;
+condition counts can overlap and are not extra units to buy. No ready-stock
+refurbished subtotal or accepted landed total exists. Only two original Blueberry native
 EAGLE pairs are delivered; **354 entries are not delivered**. These are starting
 limitations, not targets to preserve after genuine evidence improves.
 

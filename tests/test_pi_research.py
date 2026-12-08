@@ -23,7 +23,8 @@ import audit_eagle as eagle
 from core import (BASELINE_SHA256, condition_group, eligibility_reasons,
                   load_inputs, project, validate, web_url)
 from package_sources import checked_path, package_sources, verify_data
-from build import archive_payloads, check_outputs, readme_rows
+from build import archive_payloads, check_outputs, readme_rows, secondary_coverage_text
+from shipping import load_shipping, shipping_tables, validate_shipping
 
 OUTPUT = ROOT / "docs/catalogues/pi-research"
 
@@ -277,7 +278,9 @@ class PriceProjectionTests(unittest.TestCase):
                 self.assertIsNone(row[field])
         self.assertEqual(self.output["counts"]["complete_landed_totals"], 0)
         for row in self.output["offers"]:
-            self.assertEqual(row["review_reference_date"], "2026-11-17")
+            source = self.ledger["sources"][row["source_id"]]
+            self.assertEqual(row["review_reference_date"], source["review_date"])
+            self.assertIn(source.get("review_date_basis", "reference-review-label"), row["date_basis"])
             self.assertIsNone(row["independent_retrieval_timestamp"])
 
     def test_unavailable_and_ambiguous_records_cannot_qualify(self):
@@ -286,7 +289,8 @@ class PriceProjectionTests(unittest.TestCase):
         cases = [{"stock": "sold"}, {"stock": "out-of-stock-stated"}, {"stock": "lead-time"},
                  {"price_kind": "from"}, {"currency": "dollar-unspecified"}, {"price": "0"},
                  {"price": "NaN"}, {"price": "Infinity"}, {"price": "-1"}, {"price_max": "100"},
-                 {"date_conflict": True}, {"configuration_conflict": True}, {"model_match": "unresolved"},
+                 {"date_conflict": True}, {"configuration_conflict": True}, {"functional_condition_gap": "missing camera clasp"},
+                 {"model_match": "unresolved"},
                  {"product_url": "https://[bad"}, {"product_url_status": "not-extracted"},
                  {"merchandise_review": {}}, {"superseded_by_source_id": "ADA-SHIP"}]
         for mutation in cases:
@@ -314,7 +318,7 @@ class PriceProjectionTests(unittest.TestCase):
 
     def test_grouped_and_combined_checks_do_not_inflate_independent_coverage(self):
         c = self.output["counts"]
-        self.assertEqual((c["rows_with_independent_new_query"], c["rows_with_independent_used_refurbished_query"]), (4, 4))
+        self.assertEqual((c["rows_with_independent_new_query"], c["rows_with_independent_used_refurbished_query"]), (15, 15))
         self.assertLess(c["rows_with_independent_new_query"], 356)
         self.assertTrue(any("not-independent" in r["new_research_status"] for r in self.output["comparison"]))
 
@@ -369,7 +373,8 @@ class PriceProjectionTests(unittest.TestCase):
             self.assertIsNone(self.ledger["sources"][sid]["independent_retrieval_timestamp"])
         self.assertEqual(self.ledger["sources"]["META-RPI1B-DOGPILE-N"]["kind"], "retrieval-failure")
         self.assertEqual(self.ledger["sources"]["META-RPI1B-UTILIBRE-O"]["chunks"], [0, 1, 2])
-        self.assertEqual(len(self.ledger["method_attempts"]), 24)
+        ab_method_ids = {"META-RPI1B-DOGPILE-N", "META-RPI1B-BARE-U", "META-RPI1B-LIBRE-R", "META-RPI1B-UTILIBRE-O"}
+        self.assertEqual({m["source_id"] for m in self.ledger["method_attempts"]} & ab_method_ids, ab_method_ids)
         offers = {o["id"]: o for o in self.output["offers"]}
         a, b1, b2 = (offers[cid] for cid in ("O0303", "O0304", "O0305"))
         self.assertEqual((a["condition"], a["condition_group"], a["price"], a["currency"], a["stock"]),
@@ -392,9 +397,8 @@ class PriceProjectionTests(unittest.TestCase):
         pi1b = self.output["comparison"][1]
         self.assertEqual((pi1b["new_independent_queries"], pi1b["used_refurbished_independent_queries"],
                           pi1b["used_refurbished_primary_product_checks"]), (0, 3, 3))
-        self.assertEqual(self.output["counts"]["eligible_merchandise_offer_records"], 40)
-        self.assertEqual((len(self.ledger["sources"]), len(self.ledger["checks"]), len(self.ledger["sellers"])),
-                         (361, 281, 85))
+        # Historical facts above remain scoped to their original IDs. Current
+        # aggregate counts are pinned separately in the Pi4/Pi5/Zero controls.
 
     def test_original_pi1ab_documentation_history_is_not_native_design_or_blanket_circuit_rights(self):
         repo = self.design["repositories"]["raspberrypi/documentation"]
@@ -420,12 +424,12 @@ class PriceProjectionTests(unittest.TestCase):
             self.assertEqual(row["bom_status"], "not-established")
             for flag in ("eagle_file_delivered", "erc_run", "drc_run", "manufacturing_ready", "component_procurement_complete"):
                 self.assertFalse(row[flag])
-        self.assertEqual(self.output["counts"]["rows_with_design_source_disposition"], 41)
+        self.assertEqual(self.output["counts"]["rows_with_design_source_disposition"], 52)
 
     def test_workbook_readme_uses_projected_counts_not_stale_literal_totals(self):
         readme = {r["section"]: r["details"] for r in readme_rows(self.output, self.ledger)}
-        self.assertIn("All 305 offer-or-lead records", readme["Offers"])
-        self.assertIn(";41 have some source-discovery/review evidence", readme["Design matrix"])
+        self.assertIn("All 328 offer-or-lead records", readme["Offers"])
+        self.assertIn(";52 have some source-discovery/review evidence", readme["Design matrix"])
         synthetic = copy.deepcopy(self.output)
         synthetic["counts"].update(offer_or_lead_records=999, rows_with_design_source_disposition=88,
                                     native_eagle_pairs_delivered=3, remaining_native_eagle_entries=353)
@@ -436,6 +440,38 @@ class PriceProjectionTests(unittest.TestCase):
         self.assertIn("3 original native EAGLE pairs", readme["Design matrix"])
         self.assertIn(";353 are not delivered", readme["Design matrix"])
 
+    def test_plus_followup_separates_all_eight_queries_from_primary_failures_and_excluded_offers(self):
+        checks = {c["id"]: c for c in self.ledger["checks"]}
+        for n in range(282, 290):
+            c = checks[f"C{n:04d}"]
+            self.assertTrue(c["independent_condition_search"])
+            self.assertEqual(len(c["models"]), 1)
+        offers = {o["id"]: o for o in self.output["offers"]}
+        for oid in ("O0306", "O0307", "O0308", "O0309"):
+            o = offers[oid]
+            self.assertFalse(o["eligible_merchandise_only"])
+            self.assertNotIn(oid, {a["offer_id"] for a in self.output["allocation"]})
+            self.assertIsNone(o["landed_total_00850"])
+            self.assertIsNone(o["landed_total_00840"])
+            self.assertIn("reference-review-label", o["date_basis"])
+        self.assertEqual((offers["O0308"]["stock"], offers["O0308"]["price_kind"]), ("sold-ended", "lot-of-two"))
+        self.assertEqual((offers["O0309"]["currency"], offers["O0309"]["price"]), ("EUR", "34.00"))
+        self.assertIn("source-date-conflict-needs-revalidation", offers["O0307"]["exclusion_reasons"])
+        self.assertEqual(self.ledger["sources"]["RPI1BP-NEWARK68X0156"]["kind"], "retrieval-failure")
+        tranche = next(f for f in self.ledger["bounded_followups"] if f["id"] == "pi1plus-separate-condition-and-primary-followup")
+        self.assertTrue({offers[oid]["source_id"] for oid in ("O0306", "O0307", "O0308", "O0309")} <= set(tranche["source_ids"]))
+
+    def test_plus_official_product_pages_do_not_become_circuits_or_complete_research(self):
+        for row in self.output["designs"][2:4]:
+            self.assertIn(row["model"], ("Pi 1 Model A+", "Pi 1 Model B+"))
+            self.assertEqual(row["design_status"], "official-identity-documentation-native-source-unestablished")
+            self.assertFalse(row["eagle_file_delivered"])
+            self.assertFalse(row["erc_run"])
+            self.assertFalse(row["drc_run"])
+            self.assertFalse(row["manufacturing_ready"])
+        self.assertEqual(self.output["counts"]["native_eagle_pairs_delivered"], 2)
+        self.assertEqual(self.output["counts"]["open_backlog_rows"], 356)
+
     def test_partial_allocation_has_no_duplicate_entry_within_scenario(self):
         keys = [(a["row_id"], a["condition_group"], a["currency"]) for a in self.output["allocation"]]
         self.assertEqual(len(keys), len(set(keys)))
@@ -444,10 +480,10 @@ class PriceProjectionTests(unittest.TestCase):
 
     def test_seller_basket_and_allocation_totals_fixed_controls(self):
         totals = {(a["condition_group"], a["currency"]): (a["rows_covered"], a["merchandise_subtotal"]) for a in self.output["allocation_totals"]}
-        self.assertEqual(totals, {("new", "USD"): (33, "2380.76"), ("new", "EUR"): (1, "35.59"), ("used_refurbished", "USD"): (2, "85.00")})
+        self.assertEqual(totals, {("new", "USD"): (33, "2380.76"), ("new", "EUR"): (1, "35.59"), ("used_refurbished", "USD"): (4, "149.99")})
         friendly = next(b for b in self.output["seller_baskets"] if b["seller_id"] == "friendlyelec")
         self.assertEqual((friendly["catalogue_rows_covered"], friendly["merchandise_subtotal"]), (9, "974.99"))
-        self.assertEqual(len(self.output["offers"]), 305)
+        self.assertEqual(len(self.output["offers"]), 328)
 
     def test_duplicate_marketplace_alias_not_a_second_seller(self):
         sellers = [s for s in self.ledger["sellers"] if "rolorolo" in s.lower()]
@@ -539,8 +575,8 @@ class PriceProjectionTests(unittest.TestCase):
                                   capture_output=True, text=True)
             self.assertEqual(proc.returncode, 0, proc.stderr)
             result = json.loads(out.read_text())
-            self.assertEqual(result["counts"]["rows_with_independent_new_query"], 4)
-            self.assertEqual(result["counts"]["rows_with_independent_used_refurbished_query"], 4)
+            self.assertEqual(result["counts"]["rows_with_independent_new_query"], 15)
+            self.assertEqual(result["counts"]["rows_with_independent_used_refurbished_query"], 15)
             self.assertEqual(len(result["row_coverage"]), 356)
             self.assertEqual(result["watcher_kind"], "local-ledger-projection-only-not-autonomous-web-research")
 
@@ -549,7 +585,364 @@ class PriceProjectionTests(unittest.TestCase):
         self.assertEqual(sum(r["eagle_file_delivered"] for r in d), 2)
         self.assertEqual({r["family"] for r in d if r["eagle_file_delivered"]}, {"Blueberry-PI"})
         self.assertFalse(any(r["manufacturing_ready"] for r in d))
-        self.assertEqual(sum(r["design_status"] == "source-discovery-pending" for r in d), 315)
+        self.assertEqual(sum(r["design_status"] == "source-discovery-pending" for r in d), 304)
+
+
+class Pi4ZeroFollowupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, cls.ledger, cls.design = load_inputs(ROOT)
+        cls.output = project(cls.rows, cls.ledger, cls.design)
+        cls.tranche = next(f for f in cls.ledger["bounded_followups"]
+                           if f["id"] == "pi4-pi5-zero-four-condition-and-source-followup")
+        cls.offers = {o["id"]: o for o in cls.output["offers"]}
+
+    def test_new_evidence_has_fixed_counts_and_declared_review_not_a_retrieval_timestamp(self):
+        counts = self.output["counts"]
+        expected = dict(source_records=453, offer_or_lead_records=328, research_checks=373,
+                        seller_identities=101, eligible_merchandise_offer_records=42,
+                        new_rows_with_merchandise_candidates=33,
+                        used_refurbished_rows_with_merchandise_candidates=4,
+                        used_only_rows_with_merchandise_candidates=3, open_box_rows_with_merchandise_candidates=1,
+                        refurbished_rows_with_merchandise_candidates=0,
+                        rows_with_independent_new_query=15, rows_with_independent_used_refurbished_query=15,
+                        rows_with_primary_new_product_check=68, rows_with_primary_used_refurbished_product_check=15,
+                        rows_with_design_source_disposition=52, native_eagle_pairs_delivered=2,
+                        remaining_native_eagle_entries=354, open_backlog_rows=356)
+        for field, value in expected.items():
+            self.assertEqual(counts[field], value, field)
+        self.assertEqual(self.tranche["after_counts"], counts)
+        self.assertEqual(len(self.ledger["method_attempts"]), 74)
+        self.assertEqual(self.tranche["check_ids"], [f"C{i:04d}" for i in range(326,374)])
+        self.assertEqual(self.tranche["offer_ids"], [f"O{i:04d}" for i in range(315,329)])
+        self.assertEqual(self.tranche["review_reference_date"], "2026-11-17")
+        for sid in self.tranche["source_ids"]:
+            source = self.ledger["sources"][sid]
+            self.assertEqual((source["review_date"], source["review_date_basis"]),
+                             ("2026-11-17", "recorded-source-review-date"))
+            self.assertIsNone(source["independent_retrieval_timestamp"])
+            self.assertIsNone(source.get("retrieval_timestamp_source"))
+
+    def test_twenty_condition_queries_are_not_twenty_extra_models_or_primary_reviews(self):
+        selected = [c for c in self.ledger["checks"] if c["id"] in self.tranche["check_ids"]]
+        independent = [c for c in selected if c["independent_condition_search"]]
+        models = [row["model"] for row in self.rows[8:13]]
+        self.assertEqual(len(independent), 20)
+        self.assertEqual({(c["models"][0], c["conditions"]) for c in independent},
+                         {(model, condition) for model in models for condition in ("new", "used", "refurbished", "open-box")})
+        requested = [c for c in selected if c["scope"] == "requested-search-method-attempt"]
+        self.assertEqual(len(requested), 5)
+        self.assertTrue(all(not c["independent_condition_search"] for c in requested))
+        self.assertIn("unavailable", self.ledger["sources"]["META-RPI45Z-DOGPILE-N"]["summary"])
+        self.assertIn("not a product search", self.ledger["sources"]["META-RPI45Z-SEARX-DIRECTORY"]["summary"])
+        for row in self.output["comparison"][8:13]:
+            self.assertEqual((row["new_independent_queries"], row["used_refurbished_independent_queries"]), (1, 3))
+
+    def test_eligible_used_candidates_keep_ram_adapter_actual_stock_and_one_allocation(self):
+        eligible = [oid for oid in self.tranche["offer_ids"] if self.offers[oid]["eligible_merchandise_only"]]
+        self.assertEqual(eligible, ["O0315", "O0317", "O0321"])
+        for oid, price, quantity in (("O0315", "40.00", 1), ("O0317", "62.99", 3), ("O0321", "24.99", 1)):
+            offer = self.offers[oid]
+            self.assertEqual((offer["condition"], offer["price"], offer["stock_quantity_stated"]), ("used", price, quantity))
+            self.assertTrue(offer["merchandise_review"]["quantity_one"])
+            self.assertIsNone(offer["landed_total_00850"])
+            self.assertIsNone(offer["landed_total_00840"])
+        for oid in ("O0315", "O0317"):
+            self.assertIn("HDMI-to-microHDMI adapter", self.offers[oid]["configuration"])
+            self.assertIn("RPI4B-SICKLE-STORE-API", self.offers[oid]["corroborating_source_ids"])
+            self.assertNotIn("comparison_key", self.offers[oid], "not like-for-like with other RAM/bare-board offers")
+        chosen = {a["offer_id"] for a in self.output["allocation"]}
+        self.assertTrue({"O0315", "O0321"} <= chosen)
+        self.assertNotIn("O0317", chosen, "8GB alternative is not an extra Pi4 to buy")
+        sickle_basket = next(b for b in self.output["seller_baskets"] if b["seller_id"] == "sickle-and-scythe")
+        self.assertEqual((sickle_basket["catalogue_rows_covered"], sickle_basket["merchandise_subtotal"]), (1, "40.00"))
+        self.assertEqual([s for s in self.ledger["sellers"] if "baily" in s], ["ebay-baily"])
+
+    def test_refreshes_keep_previous_observations_and_do_not_add_units(self):
+        self.assertEqual(len(self.tranche["refreshed_offer_ids"]), 6)
+        for oid in self.tranche["refreshed_offer_ids"]:
+            current = self.offers[oid]
+            previous = current["previous_observations"]
+            self.assertEqual(len(previous), 1)
+            self.assertEqual(previous[0]["id"], current["id"])
+            self.assertEqual(previous[0]["product_url"], current["product_url"])
+            self.assertEqual(previous[0]["seller_id"], current["seller_id"])
+            self.assertNotEqual(previous[0]["source_id"], current["source_id"])
+            self.assertEqual(self.ledger["sources"][current["source_id"]]["refresh_of_offer_ids"], [oid])
+            self.assertEqual(sum(o["id"] == oid for o in self.output["offers"]), 1)
+        prior_ada = self.offers["O0167"]["previous_observations"][0]
+        self.assertEqual(eligibility_reasons(prior_ada, self.ledger), [], "historical source/stock fact not erased")
+        self.assertIn("source-date-conflict-needs-revalidation", self.offers["O0167"]["exclusion_reasons"])
+        for oid in ("O0068", "O0087", "O0085", "O0076"):
+            self.assertEqual(self.offers[oid]["stock"], "out-of-stock-stated")
+        for oid in ("O0079", "O0076"):
+            self.assertIn("configuration-conflict", self.offers[oid]["exclusion_reasons"])
+        zw_sequence = self.ledger["sources"]["RPIZW-PS-PRIMARY-REVIEW"]["observation_sequence"]
+        self.assertEqual([o["stock"] for o in zw_sequence], ["not-verified", "out-of-stock-stated"])
+        self.assertTrue(all(o["independent_retrieval_timestamp"] is None for o in zw_sequence))
+
+    def test_date_kit_damage_sold_refurbished_and_variant_gaps_remain_excluded(self):
+        expected = {
+            "O0316": "configuration-conflict", "O0318": "source-date-conflict-needs-revalidation",
+            "O0319": "not-stated-ready-stock-quantity-one", "O0320": "functional-condition-gap",
+            "O0322": "configuration-conflict", "O0323": "not-stated-ready-stock-quantity-one",
+            "O0324": "no-positive-finite-item-price", "O0325": "quantity-one-not-confirmed",
+            "O0326": "price-range-not-exact-price", "O0327": "not-stated-ready-stock-quantity-one",
+            "O0328": "no-positive-finite-item-price"}
+        for oid, reason in expected.items():
+            self.assertFalse(self.offers[oid]["eligible_merchandise_only"], oid)
+            self.assertIn(reason, self.offers[oid]["exclusion_reasons"], oid)
+        self.assertEqual((self.offers["O0318"]["price"], self.offers["O0318"]["stock_quantity_stated"]), ("29.95", 2))
+        self.assertEqual((self.offers["O0322"]["condition"], self.offers["O0322"]["price"]), ("open-box", "47.45"))
+        self.assertIn("missing locking clasp", self.offers["O0320"]["configuration"])
+        self.assertIsNone(self.offers["O0324"]["price"], "accepted BestOffer price was undisclosed")
+        self.assertEqual(self.offers["O0324"]["displayed_price"], "34.99")
+        self.assertEqual(self.offers["O0325"]["currency"], "INR")
+        self.assertIn("currency-iso-not-confirmed", self.offers["O0325"]["exclusion_reasons"])
+        self.assertIsNone(self.offers["O0328"]["price"], "selected New price must not price unselected OpenBox")
+        self.assertNotIn("date_conflict", self.offers["O0321"], "prospective delivery estimate alone is not a conflict")
+
+    def test_offer_history_validation_fails_on_mismatched_or_orphan_history(self):
+        for field, value in (("id", "O9999"), ("seller_id", "other"), ("source_id", "MISSING"),
+                             ("product_url", "https://example.org/different-product")):
+            ledger = copy.deepcopy(self.ledger)
+            offer = next(o for o in ledger["offers"] if o["id"] == "O0167")
+            offer["previous_observations"][0][field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "previous offer observation"):
+                validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, ledger, self.design)
+        for value in (None, {}, "not-a-list", [None]):
+            ledger = copy.deepcopy(self.ledger)
+            next(o for o in ledger["offers"] if o["id"] == "O0167")["previous_observations"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "observation history|previous offer observation"):
+                validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, ledger, self.design)
+
+    def test_historical_baseline_reconstructs_from_refresh_history_without_rewriting_old_facts(self):
+        ledger, design = copy.deepcopy(self.ledger), copy.deepcopy(self.design)
+        new_sources, new_offers = set(self.tranche["source_ids"]), set(self.tranche["offer_ids"])
+        ledger["sources"] = {sid: value for sid, value in ledger["sources"].items() if sid not in new_sources}
+        ledger["checks"] = [c for c in ledger["checks"] if c["source_id"] not in new_sources]
+        ledger["method_attempts"] = [m for m in ledger["method_attempts"] if m["source_id"] not in new_sources]
+        new_sellers = {o["seller_id"] for o in ledger["offers"] if o["id"] in new_offers}
+        prior_sellers = {o["seller_id"] for o in ledger["offers"] if o["id"] not in new_offers}
+        ledger["offers"] = [o["previous_observations"][0] if o["id"] in self.tranche["refreshed_offer_ids"] else o
+                            for o in ledger["offers"] if o["id"] not in new_offers]
+        ledger["sellers"] = {sid: value for sid, value in ledger["sellers"].items() if sid not in new_sellers - prior_sellers}
+        old_policy = ledger["sellers"]["pishop"]["previous_policy_observations"][0]
+        ledger["sellers"]["pishop"] = old_policy
+        ledger["bounded_followups"] = [f for f in ledger["bounded_followups"] if f["id"] != self.tranche["id"]]
+        new_models = {row["model"] for row in self.rows[8:13]}
+        design["records"] = [r for r in design["records"] if not (r["family"] == "Raspberry Pi" and r["model"] in new_models)]
+        validate((ROOT / "docs/catalogues/pi-hardware-catalogue.csv").read_bytes(), self.rows, ledger, design)
+        historical = project(self.rows, ledger, design)
+        self.assertEqual(historical["counts"], self.tranche["before_counts"])
+        self.assertEqual((len(ledger["sources"]), len(ledger["offers"]), len(ledger["checks"]), len(ledger["sellers"])), (405, 314, 325, 91))
+        self.assertEqual(len(ledger["method_attempts"]), 49)
+        self.assertEqual(historical["counts"]["eligible_merchandise_offer_records"], 40)
+        self.assertEqual(historical["counts"]["rows_with_design_source_disposition"], 47)
+        totals = {(a["condition_group"], a["currency"]): (a["rows_covered"], a["merchandise_subtotal"]) for a in historical["allocation_totals"]}
+        self.assertEqual(totals, {("new", "USD"): (33, "2380.76"), ("new", "EUR"): (1, "35.59"), ("used_refurbished", "USD"): (2, "85.00")})
+
+    def test_bounded_native_searches_and_corrected_zero_documents_never_become_native_designs(self):
+        ext = self.design["external_sources"]
+        for sid in ("RPI4-GITHUB-NATIVE-BOUNDED", "RPI5-GITHUB-NATIVE-BOUNDED", "RPIZERO-GITHUB-NATIVE-BOUNDED"):
+            self.assertEqual(ext[sid]["total_count"], 0)
+            self.assertIs(ext[sid]["incomplete_results"], False)
+            self.assertIn("not a global absence", ext[sid]["finding"])
+            self.assertFalse(ext[sid]["executed"])
+        for sid, count in (("RPI45Z-ARCHIVE-BROAD", 15), ("RPI4-ARCHIVE-BOUNDED", 1),
+                           ("RPI5-ARCHIVE-BOUNDED", 0), ("RPIZERO-ARCHIVE-BOUNDED", 1)):
+            self.assertEqual(ext[sid]["num_found"], count)
+        self.assertIn("RP-008365-DS", ext["RPIZERO-MISLABELED-MECHANICAL"]["url"])
+        self.assertIn("MECHANICAL PDF/RPI-ZERO-V1_2", ext["RPIZERO-MISLABELED-MECHANICAL"]["finding"])
+        self.assertIn("RP-008366-DS", ext["RPIZERO-CORRECT-REDUCED"]["url"])
+        self.assertIn("rev1.3,2016-11-16", ext["RPIZERO-CORRECT-REDUCED"]["finding"])
+        self.assertIn("not queried", ext["RPI-ORIGINAL-AB-FALLBACK"]["review_scope"], "historical pending fallback not silently rewritten")
+        for row in self.output["designs"][8:13]:
+            self.assertEqual(row["bom_status"], "not-established")
+            for flag in ("eagle_file_delivered", "erc_run", "drc_run", "manufacturing_ready", "component_procurement_complete"):
+                self.assertFalse(row[flag])
+        files = {f["path"].split("/")[-1]: f for f in self.design["repositories"]["raspberrypi/documentation"]["files"]}
+        self.assertEqual((files["zero-models.adoc"]["bytes"], files["zero-models.adoc"]["git_blob_sha1"], files["zero-models.adoc"]["sha256"]),
+                         (11901, "b257f4f8962077db32556702bfe263cf05cffce6", "927faa6fdd07102cc17089dac849563cf0bb44b4e44e1e707e8bae7b95ab1b20"))
+        self.assertEqual((files["zero-intro.adoc"]["bytes"], files["zero-intro.adoc"]["sha256"]),
+                         (3032, "d1855bc7c67e44deb19eb14976ad45a73abcadbd294368d35833a5fd94ff862b"))
+
+    def test_secondary_summary_tracks_real_and_synthetic_counts_without_additive_claims(self):
+        text = secondary_coverage_text(self.output["counts"])
+        self.assertIn("cover 4 rows: 3 with used offers, 1 with open-box offers and 0 with refurbished", text)
+        self.assertIn("may overlap", text)
+        self.assertIn("No eligible ready-stock refurbished", text)
+        counts = dict(self.output["counts"], used_refurbished_rows_with_merchandise_candidates=9,
+                      used_only_rows_with_merchandise_candidates=6, open_box_rows_with_merchandise_candidates=4,
+                      refurbished_rows_with_merchandise_candidates=2)
+        text = secondary_coverage_text(counts)
+        self.assertIn("cover 9 rows: 6 with used offers, 4 with open-box offers and 2 with refurbished", text)
+        self.assertNotIn("No eligible ready-stock refurbished", text)
+        self.assertEqual(next(r["details"] for r in readme_rows(self.output, self.ledger) if r["section"] == "Condition candidates"),
+                         secondary_coverage_text(self.output["counts"]))
+
+
+class CarrierReferenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows, cls.ledger, _ = load_inputs(ROOT)
+        cls.evidence = load_shipping(ROOT, cls.rows, cls.ledger["reference_date"])
+        cls.tables = shipping_tables(cls.evidence, cls.rows, cls.ledger["destinations"])
+
+    def test_conditional_retail_rates_are_not_destination_quotes(self):
+        rates = self.tables["carrier_rates"]
+        self.assertEqual(len(rates), 6)
+        self.assertEqual([r["published_postage_usd"] for r in rates], ["14.65", "25.80", "36.10", None, None, None])
+        self.assertEqual(rates[0]["inside_dimensions_inches"], "8-5/8 x 5-3/8 x 1-5/8")
+        self.assertEqual(rates[0]["effective_date_stated"], "2026-10-04")
+        self.assertTrue(all(r["is_destination_quote"] is False and r["accepted_for_landed_total"] is False for r in rates))
+        self.assertEqual(len(self.tables["carrier_sources"]), 13)
+        for source in self.tables["carrier_sources"]:
+            self.assertIsNone(source["independent_retrieval_timestamp"])
+            self.assertLessEqual(len(source["chunks_reviewed"]), source["total_chunks_returned"])
+
+    def test_every_entry_destination_retains_unknown_measurements_charges_and_service(self):
+        gaps = self.tables["shipping_gaps"]
+        self.assertEqual(len(gaps), 712)
+        self.assertEqual({(g["row_id"], g["city"], g["zip"]) for g in gaps},
+                         {(f"PI{i:04d}", city, zipcode) for i in range(1,357)
+                          for city, zipcode in (("Kingshill", "00850"), ("Frederiksted", "00840"))})
+        for gap in gaps:
+            for field in ("measured_packed_weight_kg", "measured_outer_length_inches", "measured_outer_width_inches",
+                          "measured_outer_height_inches", "verified_shipping_origin_postcode", "verified_country_of_origin",
+                          "verified_package_count", "shipping", "tax", "duty", "brokerage", "insurance", "forwarding", "landed_total"):
+                self.assertIsNone(gap[field], (gap["row_id"], field))
+            for field in ("flat_rate_fit_confirmed", "lead_is_measured_outer_package", "actual_seller_consolidation_confirmed",
+                          "usps_service_accepted", "ups_service_accepted", "fedex_service_accepted", "address_validated_quote"):
+                self.assertIs(gap[field], False)
+
+    def test_one_seller_logistics_lead_is_not_a_generic_shipping_weight_or_verified_origin(self):
+        leads = [g for g in self.tables["shipping_gaps"] if g["gross_weight_g_lead"] is not None]
+        self.assertEqual(len(leads), 2)
+        self.assertEqual({g["model"] for g in leads}, {"Pi 3 Model A+"})
+        for lead in leads:
+            self.assertEqual((lead["gross_weight_g_lead"], lead["dimensions_mm_lead"]), ("65", "120 x 75 x 20"))
+            self.assertFalse(lead["lead_is_measured_outer_package"])
+            self.assertIsNone(lead["measured_packed_weight_kg"])
+            self.assertIsNone(lead["verified_country_of_origin"])
+
+    def test_reference_validation_refuses_quote_promotion_invalid_amounts_and_orphan_sources(self):
+        mutations = [("accepted_for_landed_total", True), ("is_destination_quote", None),
+                     ("source_id", "MISSING"), ("published_postage_usd", "NaN"),
+                     ("published_postage_usd", "-1"), ("published_postage_usd", 0)]
+        for field, value in mutations:
+            bad = copy.deepcopy(self.evidence)
+            bad["rate_references"][0][field] = value
+            with self.assertRaises(ValueError, msg=(field,value)):
+                validate_shipping(bad, self.rows, self.ledger["reference_date"])
+        bad = copy.deepcopy(self.evidence)
+        bad["sources"][0]["chunks_reviewed"] = [33]
+        with self.assertRaisesRegex(ValueError, "source scope"):
+            validate_shipping(bad, self.rows, self.ledger["reference_date"])
+
+    def test_reference_validation_refuses_unverified_lead_promotion_and_wrong_zip(self):
+        for field in ("is_measured_outer_shipping_package", "applies_to_all_sellers_or_revisions"):
+            bad = copy.deepcopy(self.evidence)
+            bad["logistics_leads"][0][field] = True
+            with self.assertRaisesRegex(ValueError, "logistics lead promoted"):
+                validate_shipping(bad, self.rows, self.ledger["reference_date"])
+        with self.assertRaisesRegex(ValueError, "both distinct destination"):
+            shipping_tables(self.evidence, self.rows, [{"city":"Frederiksted", "zip":"00850"}])
+
+    def test_pi2_pi3_tranche_keeps_redirects_unavailable_conditions_and_native_gaps_explicit(self):
+        tranche = next(f for f in self.ledger["bounded_followups"]
+                       if f["id"] == "pi2-pi3-four-condition-and-shipping-input-followup")
+        checks = {c["id"]: c for c in self.ledger["checks"]}
+        self.assertEqual(len(tranche["source_ids"]), 29)
+        self.assertEqual(len(tranche["check_ids"]), 29)
+        selected = [checks[c] for c in tranche["check_ids"]]
+        self.assertEqual(sum(c["independent_condition_search"] for c in selected), 16)
+        self.assertEqual({c["conditions"] for c in selected if c["independent_condition_search"]},
+                         {"new", "used", "refurbished", "open-box"})
+        for sid in ("RPI2B-EBAY405815746463-REDIRECT", "RPI2B-EBAY116745427854-REDIRECT"):
+            self.assertIn("1837497964", self.ledger["sources"][sid]["summary"])
+        offers = {o["id"]: o for o in self.ledger["offers"]}
+        for oid in ("O0310", "O0311", "O0312", "O0313", "O0314"):
+            self.assertTrue(eligibility_reasons(offers[oid], self.ledger), oid)
+        self.assertIsNone(offers["O0311"]["price"])
+        self.assertIsNone(offers["O0312"]["price"], "linked New alternative must not price open-box unit")
+        self.assertEqual(offers["O0313"]["stock"], "sold-ended")
+        plus = next(f for f in self.ledger["bounded_followups"] if f["id"] == "pi1plus-separate-condition-and-primary-followup")
+        for sid in plus["source_ids"]:
+            self.assertEqual(self.ledger["sources"][sid]["review_date_basis"], "reference-review-label")
+        self.assertNotIn("date_conflict", offers["O0309"], "prospective delivery date alone is not a date conflict")
+        designs = project(self.rows, self.ledger, load_inputs(ROOT)[2])["designs"][4:8]
+        self.assertTrue(all(not r["eagle_file_delivered"] and not r["manufacturing_ready"] for r in designs))
+
+
+    def test_device_leads_and_usps_only_policy_are_not_outer_packages_or_lane_quotes(self):
+        leads = [g for g in self.tables["shipping_gaps"] if g["device_weight_g_lead"] is not None]
+        self.assertEqual(len(leads), 4)
+        expected = {"Pi Zero": ("9", "65 x 30 x 5"), "Pi Zero W": ("9.3", "66 x 30.5 x 5")}
+        for lead in leads:
+            self.assertEqual((lead["device_weight_g_lead"], lead["device_dimensions_mm_lead"]), expected[lead["model"]])
+            self.assertIsNone(lead["gross_weight_g_lead"])
+            self.assertIsNone(lead["dimensions_mm_lead"])
+            self.assertIsNone(lead["measured_packed_weight_kg"])
+            self.assertIsNone(lead["verified_shipping_origin_postcode"])
+            self.assertFalse(lead["flat_rate_fit_confirmed"])
+            self.assertFalse(lead["usps_service_accepted"])
+        policy = next(s for s in self.tables["carrier_sources"] if s["id"] == "RPI45Z-PS-USVI-SUPPORT")
+        self.assertIn("USVI USPS ONLY", policy["finding"])
+        for source in self.tables["carrier_sources"][:8]:
+            self.assertEqual(source["date_basis"], self.evidence["date_basis"], "legacy basis not blanket-redated")
+        for source in self.tables["carrier_sources"][8:]:
+            self.assertEqual(source["review_date_basis"], "recorded-source-review-date")
+            self.assertIn("recorded-source-review-date", source["date_basis"])
+            self.assertEqual(source["review_reference_date"], "2026-11-17")
+
+    def test_carrier_and_requirements_keep_independent_per_source_chronology(self):
+        # Authored later review/receipt fixture, not an actual network timestamp.
+        evidence = copy.deepcopy(self.evidence)
+        rate = evidence["rate_references"][0]
+        sources = {s["id"]: s for s in evidence["sources"]}
+        self.assertNotEqual(rate["source_id"], rate["requirements_source_id"])
+        stamp, receipt = "2026-11-18T09:00:00+01:00", "Authored synthetic control only"
+        sources[rate["source_id"]].update(review_date="2026-11-18", review_date_basis="recorded-source-review-date",
+                                          independent_retrieval_timestamp=stamp, retrieval_timestamp_source=receipt)
+        sources[rate["requirements_source_id"]].update(review_date="2026-11-19", review_date_basis="recorded-source-review-date")
+        validate_shipping(evidence, self.rows, self.ledger["reference_date"])
+        tables = shipping_tables(evidence, self.rows, self.ledger["destinations"])
+        result = tables["carrier_rates"][0]
+        self.assertEqual((result["review_reference_date"], result["independent_retrieval_timestamp"], result["retrieval_timestamp_source"]),
+                         ("2026-11-18", stamp, receipt))
+        self.assertEqual(result["requirements_review_reference_date"], "2026-11-19")
+        self.assertIsNone(result["requirements_independent_retrieval_timestamp"])
+        self.assertIn("recorded-source-review-date", result["date_basis"])
+        self.assertIn("recorded-source-review-date", result["requirements_date_basis"])
+        self.assertEqual(evidence["reference_date"], "2026-11-17")
+        self.assertFalse(result["is_destination_quote"])
+        self.assertFalse(result["accepted_for_landed_total"])
+        self.assertEqual(result["published_postage_usd"], "14.65")
+        self.assertEqual(result["effective_date_stated"], "2026-10-04")
+
+    def test_carrier_chronology_validation_rejects_untraceable_or_mislabeled_dates(self):
+        cases = [{"review_date": "2026-11-18"}, {"review_date": "2026-02-30"},
+                 {"review_date_basis": "publisher-date"}, {"review_date_basis": []},
+                 {"retrieval_timestamp_source": "receipt without a timestamp"},
+                 {"independent_retrieval_timestamp": "2026-11-17T09:00:00Z"},
+                 {"independent_retrieval_timestamp": "2026-11-17T09:00:00", "retrieval_timestamp_source": "synthetic"}]
+        for fields in cases:
+            evidence = copy.deepcopy(self.evidence)
+            evidence["sources"][0].update(fields)
+            with self.subTest(fields=fields), self.assertRaisesRegex(ValueError, "carrier .*source"):
+                validate_shipping(evidence, self.rows, self.ledger["reference_date"])
+
+    def test_carrier_duplicate_leads_and_invalid_device_weights_are_rejected(self):
+        evidence = copy.deepcopy(self.evidence)
+        evidence["logistics_leads"].append(copy.deepcopy(evidence["logistics_leads"][0]))
+        with self.assertRaisesRegex(ValueError, "duplicate logistics"):
+            validate_shipping(evidence, self.rows, self.ledger["reference_date"])
+        for value in (0, "NaN", "-1", True):
+            evidence = copy.deepcopy(self.evidence)
+            evidence["logistics_leads"][-1]["device_weight_g_lead"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "logistics weight"):
+                validate_shipping(evidence, self.rows, self.ledger["reference_date"])
 
 
 class OutputFreshnessTests(unittest.TestCase):
@@ -590,7 +983,7 @@ class RetainedDeliveryTests(unittest.TestCase):
         cls.manifest = json.loads((OUTPUT / "delivery-manifest.json").read_text())
 
     def test_every_output_and_input_hash_matches_retained_bytes(self):
-        self.assertEqual(len(self.manifest["files"]), 33)
+        self.assertEqual(len(self.manifest["files"]), 36)
         for f in self.manifest["files"]:
             data = (OUTPUT / f["path"]).read_bytes()
             self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (f["bytes"], f["sha256"]))
@@ -645,7 +1038,7 @@ class RetainedDeliveryTests(unittest.TestCase):
             names = archive.namelist()
             self.assertFalse(any("vbaProject" in n or n.startswith("xl/externalLinks/") or "connections" in n for n in names))
             book = ET.fromstring(archive.read("xl/workbook.xml"))
-            self.assertEqual(len(book.findall("{*}sheets/{*}sheet")), 22)
+            self.assertEqual(len(book.findall("{*}sheets/{*}sheet")), 25)
             for name in names:
                 if name.startswith("xl/worksheets/") and name.endswith(".xml"):
                     sheet = ET.fromstring(archive.read(name))

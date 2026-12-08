@@ -575,3 +575,90 @@ implementations and evidence, not another status-only backlog round. The
 original 31-task register, restricted/private sources and historical timestamps
 remain unchanged. GitHub-reported clocks in `baseline.json` are literal remote
 metadata, not rewritten to match an editorial/session label.
+
+### Subsequent hardware continuation before the business draft pack
+
+PI0003/PI0004 C0282–C0296 added15 source/check records and four excluded offers,
+not completed hardware procurement. That checkpoint had376 sources /309 leads /
+296 checks /88 sellers /43 documentation-or-discovery dispositions and passed
+57 Python /three policy Node /33-output offline checks. Those are historical
+checkpoint counts, not current-tranche totals or procurement acceptance.
+
+The subsequent PI0005–PI0008 tranche C0297–C0325 adds29 sources/checks,16
+independent exact-condition queries and five excluded offers. At that checkpoint, price
+ledger totals were **405 sources /314 offer-or-lead records /325 checks /91
+sellers /49 method attempts**; design/documentation dispositions are **47**.
+The separate carrier register has **eight sources /six conditional service
+references /712 entry×destination input gaps**. Published USPS retail Flat Rate
+prices are conditional tariffs, not box assignments, accepted freight or
+landed quotes. All measured outer packages and accepted charges remain unknown.
+
+That checkpoint's offline integrity run passed **63 Python cases /three hardware
+policy Node cases** and checks all **36 output contents, retained byte hashes
+and manifest inputs**; the workbook has25 sheets. The preceding247/76/55 full
+retained-suite aggregate remains historical. No fresh full retained-suite
+browser/CI receipt or native/rights/engineering approval is inferred.
+
+All356 hardware rows remain open; no new eligible offer, validated destination
+quote, landed total, orderable BOM or native design was added. Both USVI ZIPs
+and the two original Blueberry pairs are unchanged. Source dates remain
+editorial labels with no independent retrieval timestamps; chronology is not
+globally resolved. See the Pi research guide for the scoped follow-up and gaps.
+
+A separate [draft-only ACH banking addendum](../business-structure-pack/README.md)
+now contains blank entity-banking and CalPERS verification worksheets. The ACH
+standard replaces the prior CHIPS restriction for all five proposed entities,
+including both nonprofits. It does not qualify a bank, verify any personal
+case, complete the full formation pack or establish a manufacturing business.
+
+
+### Current hardware checkpoint — Pi4 / Pi5 / Zero
+
+PI0009–PI0013 **C0326–C0373** records48 new source/check records,20 separate
+condition queries,14 new offer leads **O0315–O0328**, and six same-item refreshes
+with earlier observations retained. Current totals are **453 sources /328
+leads /373 checks /101 sellers /74 method attempts**. Three new USED merchandise-
+only candidates are Sickle Pi4B2GB40 dollars, Pi4B8GB62.99 dollars (each with HDMI
+adapter), and frost*byte ZeroW24.99 dollars. These are alternatives/stock statements,
+not physical tests or USVI delivery offers. The prior Adafruit6007 current
+eligibility is withdrawn for a future-banner conflict; its earlier observation
+is not erased. Net eligible offers **40→42**; priced secondary rows **2→4**.
+
+New sources use **2026-11-17 /recorded-source-review-date** with no independent
+retrieval receipts. Future/cached update/banner conflicts, PiShop MPN/configuration
+conflicts, a damaged camera clasp, sold listings, unresolved kits and refurbished/
+variant/currency gaps remain excluded. Primary Baily is open-box, not refurbished.
+No earlier source labels are blanket-redated; no refresh creates extra units.
+
+Documentation/discovery dispositions **47→52 /304 pending**, not five delivered
+circuits. Three bounded GitHub code queries were followed by actual Archive.org
+queries, not global absence findings. The historical original-A/B fallback scope
+remains unchanged. Zero **RP-008365 is mechanical rev1.2; RP-008366 is reduced
+schematic rev1.3**; neither is native CAD/BOM. Native delivery stays two original
+Blueberry pairs/354 missing; all engineering/rights gates remain open.
+
+Carrier sources are now13 (five also in the price ledger; do not sum as unique),
+with six unchanged conditional references and712 destination input gaps. New
+Zero/W measurements are device-only; PiShop's USVI USPS-only policy is not a
+quote. Source-specific carrier chronology and requirement-source chronology are
+tested without redating the eight original sources. All unknown charges remain
+blank, never zero.
+
+The maintained **76 Python /three hardware-policy Node cases** and **36-output
+offline retained-ZIP freshness check** pass, zero failures/skips; XLSX25 sheets.
+These receipts do not certify full-suite/browser/remote CI, physical stock,
+accepted freight/landed quotes, orderable BOMs or ERC/DRC/manufacturing approval.
+All356 research rows stay open. Next bounded tranche: **PI0014–PI0016 /Pi400,
+Pi500, Pi500+**, with exact keyboard/layout/RAM/kit identity, separate conditions,
+primary seller/stock/MOQ evidence, both destination gaps and legitimate native
+source/BOM/rights review. The separate business pack remains paused/incomplete.
+
+
+The focused regression command
+`node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs`
+passes **56/56 Node cases, zero failures/skips**. This total includes the three
+hardware-policy cases; they are not counted again as additional cases. One initial
+handoff assertion still applied the historical zero-added-offers expectation to
+the new tranche; it now explicitly targets the historical tranche by ID while a
+separate test asserts the new three-added/one-withdrawn delta. No acceptance gate
+was relaxed and no publication or full-suite/native receipt is inferred.

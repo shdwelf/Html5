@@ -53,9 +53,21 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // Scoped metasearch/archive/readiness receipts are operational research.
   "docs/research/metasearch-readiness/review.json",
   "docs/research/metasearch-readiness/validation.json",
+  // Blank business/banking drafts are not approved public app content. Keep
+  // their machine-readable evidence and printable/downloadable copies out too.
+  "docs/business-structure-pack/sources.json",
+  "docs/business-structure-pack/banking-policy.json",
+  "docs/business-structure-pack/banking-sources.json",
+  "docs/business-structure-pack/banking-delivery-manifest.json",
+  "docs/business-structure-pack/banking-addendum.html",
+  "docs/business-structure-pack/banking-addendum.zip",
   // Price/design research handoff and native-CAD originals are not approved
   // offline app manuals or app-package assets. Keep exact operational paths out.
   "docs/catalogues/pi-price-evidence.json",
+  "docs/catalogues/pi-carrier-evidence.json",
+  "docs/catalogues/pi-research/carrier-reference-rates.csv",
+  "docs/catalogues/pi-research/carrier-source-notes.csv",
+  "docs/catalogues/pi-research/shipping-input-gaps.csv",
   "docs/catalogues/pi-design-evidence.json",
   "docs/catalogues/pi-eagle-source-lock.json",
   "docs/catalogues/pi-research/blueberry-audits/2-layer/cad-elements-bom.csv",
@@ -173,6 +185,11 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   // Live typed-vault/legacy-crypto migration evidence is operational, not a
   // new public manual or wallet/security approval.
   "docs/research/creative-suite/crypto-module-review.md",
+  // Draft entity banking / personal-use CalPERS blank worksheets are not
+  // approved additions to public offline manuals; never bundle completed copies.
+  "docs/business-structure-pack/README.md",
+  "docs/business-structure-pack/documents/04-ach-banking-checklist.md",
+  "docs/business-structure-pack/documents/05-calpers-direct-deposit-worksheet.md",
   // Row-complete but explicitly unfinished hardware procurement/design report.
   "docs/catalogues/pi-research/pi-hardware-research-report.md",
   // Dependency/provenance reviews and disposable-lab/VM backlog evidence are

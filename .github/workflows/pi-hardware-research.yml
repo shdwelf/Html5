@@ -11,6 +11,7 @@ on:
       - 'tools/pi-research/**'
       - 'docs/catalogues/pi-hardware-catalogue.csv'
       - 'docs/catalogues/pi-price-evidence.json'
+      - 'docs/catalogues/pi-carrier-evidence.json'
       - 'docs/catalogues/pi-design-evidence.json'
       - 'docs/catalogues/pi-eagle-source-lock.json'
       - 'docs/catalogues/pi-research/**'

@@ -36,8 +36,10 @@ explicit `recorded-source-review-date` basis rather than mass-redating the ledge
 The legacy projected `review_reference_date` column contains that source label;
 `date_basis` explains its meaning. An independent retrieval time must carry an
 ISO8601 timezone and a separate `retrieval_timestamp_source` receipt, and is
-preserved instead of replaced with a hardcoded null. All eight current follow-up
-sources explicitly remain **reference labels with no independent retrieval time**.
+preserved instead of replaced with a hardcoded null. The historical A/B follow-up's
+eight sources remain **reference labels with no independent retrieval time**.
+PI0009–PI0013 instead records48 source reviews with an explicit
+`recorded-source-review-date` basis; no independent retrieval receipt is invented.
 Neither label nor retrieval time proves fresh/as-of stock, clears a date conflict
 or supplies either destination quote. Later publisher/server metadata is not
 used to invent an observation time.
@@ -190,7 +192,7 @@ retrieval timestamp; no old evidence was mass-redated and other historical date
 conflicts are not globally resolved. Next: secondary-condition exact primary
 listings for Pi 1 Model A, then separate Pi 1 Model B checks and independent design gaps.
 
-## Current bounded original Pi 1 A/B follow-up
+## Historical bounded original Pi 1 A/B follow-up
 
 **PI0001 / PI0002**, new source IDs `META-RPI1B-DOGPILE-N`,
 `META-RPI1B-BARE-U`, `META-RPI1B-LIBRE-R`, `META-RPI1B-UTILIBRE-O`,
@@ -225,7 +227,7 @@ implementation checkpoint. No earlier source/offer/check ID was overwritten.
   still pending**, not queried or called unavailable in this tranche, because
   of the configured network restriction. No native circuit/BOM was acquired.
 
-Current handoff: **361 sources /305 offer-or-lead records /281 checks /85 sellers**;
+That historical handoff: **361 sources /305 offer-or-lead records /281 checks /85 sellers**;
 method attempts 20→24. Independent new-row query coverage stays4; secondary-group
 row coverage3→4. These count separate queries, not exhaustive/primary verification.
 Documentation/discovery dispositions 39→41, pending 317→315, but native pairs stay
@@ -254,3 +256,175 @@ All 356 entries remain in a concrete research/design backlog. Proprietary/missin
 native designs require authoritative sources and rights, not fabricated CAD.
 This work does not certify unrelated app/native/printing/OCR/security/rights or
 remote-publication gates, and does not alter the app catalog or Android packages.
+
+## Subsequent A+/B+ tranche — still not completion
+
+Checks **C0282–C0296** add 15 sources for PI0003/PI0004: eight separate
+new/used/refurbished/open-box queries, five primary attempts (Newark HTTP500)
+and two full official product-page identity reviews. O0306–O0309 retain four
+**excluded** leads: DigiKey SC0562 GBP14.94 ex VAT (partial review; quantity-one /
+configuration gaps); Adafruit1914 USD29.95 /84 stock statement (future holiday
+banner/cached chronology unresolved); QuickBlueCat USD59.97 SOLD lot of two
+(never divided into a one-unit price); arcade-factory EUR34 open-box (all three
+chunks read; eMMC/16GB, quantity-one/configuration gaps and default Canadian
+shipping). O0309's prospective-delivery-only date flag was subsequently removed:
+a prospective delivery range alone is not a date conflict. The other gaps still
+exclude it. No new USVI quote or eligible merchandise candidate is added.
+Exact reviewed chunks, queries, seller identities and contradictions remain in
+the canonical ledger.
+
+That checkpoint had **376 sources /309 offer-or-lead records /296 checks /88
+sellers**, **43 design/documentation dispositions /313 pending**, and passed
+**57 Python /three policy Node cases /33-output offline rebuild**. Those are
+historical checkpoint results. Source-review bases were subsequently relabelled
+as **reference-review-label**: editorial labels, not recovered independent
+retrieval times. Prior history was not wholesale redated; chronology remains
+open, and the O0309 correction is disclosed rather than presented as a stock
+or shipping approval.
+
+## Pi2/Pi3 condition tranche and separate carrier inputs
+
+PI0005–PI0008 checks **C0297–C0325** add29 sources/checks:16 actual separate
+new/used/refurbished/open-box queries, nine product-page observations (including
+two redirects) and four bounded official identity/documentation pages.
+**O0310–O0314 are all excluded**: SparkFun stock/backorder and unstated-condition
+conflicts; VILARGE and GigaParts unavailable products with no qualifying current
+price; a SOLD open-box listing; and a DISCONTINUED Seeed product. A linked NEW
+alternative cannot price GigaParts' open-box item. PiShop observations corroborate
+existing offers rather than duplicating allocation. No eligible offer or native
+design was added.
+
+At that checkpoint, price-ledger totals were **405 sources /314 offer-or-lead records /325
+checks /91 sellers /49 method attempts**. Design/documentation dispositions are
+**47 /309 pending**. Native delivery remains **two original Blueberry pairs
+/354 missing**, not four new circuit packages. All **356 research rows remain
+open**.
+
+The separate `docs/catalogues/pi-carrier-evidence.json` contains **eight bounded
+sources /six conditional carrier references**. Generated
+`carrier-source-notes.csv`, `carrier-reference-rates.csv` and
+`shipping-input-gaps.csv` preserve **712 entry×destination gaps** across Kingshill
+VI00850 and Frederiksted VI00840. USPS retail Small/Medium/Large Flat Rate
+**USD14.65/25.80/36.10** are conditional published tariffs only. No entry has a
+verified packing assignment, measured outer package, seller-accepted service or
+accepted destination charge. The Seeed65g/120×75×20mm/UK-origin text is a seller
+logistics lead, not measured shipping packaging or verified origin. There is no
+category-weight estimator, assigned shipment count or universal tax/duty model.
+Unknown actual freight/tax/duty/landed fields stay blank.
+
+That checkpoint's maintained run passed **63 Python /three hardware policy Node
+cases**, and the offline check matches all **36 output contents, retained byte
+hashes and manifest inputs**; the real XLSX has **25 sheets**. These are local
+integrity results, not a fresh full retained-suite browser/CI receipt, live stock
+validation or native/rights/manufacturing approval. Source date labels remain
+editorial with no new independent retrieval timestamp; no global chronology
+resolution is claimed.
+
+Hardware cannot honestly be marked finished while stock/revision/condition,
+both destination quotes, proprietary CAD/BOM access and independent engineering
+remain unresolved. Separate business planning drafts must not claim this
+research establishes a factory, owned process IP, certifications, export
+eligibility or customers.
+
+
+## Current Pi4 / Pi5 / Zero condition and source tranche
+
+**PI0009–PI0013 /C0326–C0373** adds48 price source/check records:20 separate
+new/used/refurbished/open-box queries, five requested-method attempts,19 primary
+item pages, one public seller Store API and three shipping policies. Repeated
+query attempts are not extra rows or primary verifications. **O0315–O0328** adds14
+offer/lead observations and ten actual seller identities. Baily's existing
+`ebay-baily` identity is reused. Dogpile remains unavailable, the three other
+requested endpoints were partial/noisy, and searx.space was only a directory;
+none establishes market absence. No blocker-relaxation, RFQ or contact link ran.
+
+Six existing-item observations are refreshed **in place with full prior
+observations retained**: O0079/O0068/O0087/O0085/O0076/O0167. Old source facts and
+labels remain unchanged. A refresh is not an extra unit in allocation. The earlier
+stock-unverified PiShop ZeroW rendering and subsequent complete Notify Me/OOS
+rendering are both scoped in its observation sequence, without invented times.
+
+- **O0315 used Pi4B/2GB USD40 /stock1** and **O0317 used Pi4B/8GB USD62.99 /stock3**
+  at Sickle and Scythe include an HDMI adapter, no PSU/case/SD/cables. Public GET
+  Store API corroborates SKU/price/minimum1, not physical RAM/authenticity or
+  refurbishment. **O0316 4GB USD47** is excluded for4GB-title/2GB-spec conflict.
+- **O0321 used ZeroWv1.1 USD24.99 /last1**, frost*byte, is a merchandise-only bare-
+  board candidate. An older description's2available is not the current pane count.
+- **O0318 new ZeroV1.3 USD29.95 /2available**, stsumo, differs from the26.95/4available
+  snippet and has a December7 update later than this trusted **November17** session
+  date; excluded. **O0167 Adafruit6007 USD90 /in-stock/max2** has a future November25
+  banner: its current eligibility is withdrawn while the previous observation
+  stays intact. New source reviews explicitly use **2026-11-17 /
+  recorded-source-review-date**, not a December date from a summary or page.
+- Codebun's59-dollar used ZeroV1.3 is missing its camera-connector clasp;
+  `functional-condition-gap` excludes it from intact-board subtotals. Thanves'
+ 190-dollar Pi5/8GB open-box complete kit is not a bare board and lacks an explicit
+  ready-stock statement. Baily's47.45-dollar starter bundle is **open-box, not
+  refurbished**, and its photo-only contents remain unresolved. Sold/accepted-
+  Best-Offer, INR/RFQ refurbished, unselected EUR range and unpriced Rokland open-box
+  variants stay excluded. Unknown or undisclosed prices stay blank.
+
+Current totals: **453 price sources /328 offer-or-lead records /373 checks /101
+sellers /74 method attempts**; **42 eligible item offers** (three added, one
+withdrawn; net+2). Independent new/secondary-group query row coverage moves
+**10→15 /10→15**; primary-page row coverage is **68 new /15 secondary**. New priced
+row coverage stays33; secondary priced rows move2→4 (**three used /one open-box**,
+zero refurbished). USD secondary partial allocation is **four rows /149.99**,
+not the sum of both Pi4 RAM alternatives. New USD33rows/2380.76 and new
+EUR1row/35.59 are unchanged, alternative scenarios—not a delivered grand total.
+
+Design/documentation dispositions move **47→52 /304 pending**. Four documentation
+blobs at commit`adc6175c45fda13ab7f9930436e181811b5dd46a`, root
+`a381fde90e66a4bfe0560e3aabdfdac57ee35228`, were byte/Git-blob/SHA256 verified and
+read. Three bounded official-org code queries returned0/incomplete=false, then
+Archive.org was actually queried: broad15 results, titlePi4=1 reducedPDF,
+titlePi5=0, titleZero=1 mechanical case. This is neither global absence nor a
+complete all-variant search. The historical original-A/B fallback-not-queried
+record retains its original scope. Uploader PDM/viruscheck metadata is not
+manufacturer/rights/safety authentication.
+
+The pinned Zero documentation swaps two labels: **RP-008365-DS returns a
+mechanical rev1.2 drawing**, while **RP-008366-DS returns the original Zero rev1.3
+REDUCED schematic /2016-11-16**. Official Pi4/ZeroW/Zero2W reduced PDFs and Pi5
+model/port/mechanical documentation are not native production CAD/BOMs. The
+Attribution4.0 sentence versus linked/legal BY-SA4.0 mismatch is retained; no
+blanket circuit/patent/trademark/embedded-file rights approval is claimed.
+Native delivery remains **two original Blueberry pairs /354 missing**.
+
+The carrier ledger now has **13 sources /six unchanged conditional references /
+712 input-gap rows**. Five carrier source IDs also occur in the price ledger;
+**do not add the two source counts as unique sources**. New Zero9g/65×30×5mm and
+ZeroW9.3g/66×30.5×5mm leads are explicitly device-only. PiShop's support article
+states USVI USPS only; Sickle's generic eligible-US/free-standard policy does not
+confirm USVI delivery. Neither device sizes, seller addresses nor tariffs establish
+packing, origin, fitting boxes or destination charges. Source-specific carrier
+review/basis/receipt fields are now separately validated/projected, including the
+rate's requirements source; the eight old source labels are not blanket-redated.
+
+**76 Python tests /three hardware-policy Node cases** pass with zero failures or
+skips. All **36 output contents, retained hashes and manifest inputs** match the
+offline retained-ZIP rebuild; the real XLSX still has **25 sheets**. Controls
+reconstruct and assert the historical405/314/325/91 and40-eligible baseline from
+retained refresh history, preserve historical tranches by ID, and test condition-
+count reporting, damaged-board rejection and independent carrier chronology.
+The initial test run had one obsolete historical-test key lookup failure; the
+corrected scoped source-ID assertion and complete rerun pass. No research or
+engineering gate was weakened to resolve it.
+
+All356 rows stay open: **zero validated freight/landed quotes, orderable BOMs,
+new native designs, ERC/DRC or manufacturing approvals**. Next bounded rows are
+**PI0014–PI0016 /Pi400, Pi500, Pi500+**, preserving keyboard/layout/RAM/kit identity,
+with separate condition queries and exact seller/stock/quantity-one evidence,
+then legitimate full-native-source/BOM/rights review. Existing Pi4/Pi5/Zero gaps
+remain open; later stock or source changes require new truthful observations,
+not replaying one-shot writers or mass-redating old evidence.
+
+
+The focused regression command
+`node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs`
+passes **56/56 Node cases, zero failures/skips**. This total includes the three
+hardware-policy cases; they are not counted again as additional cases. One initial
+handoff assertion still applied the historical zero-added-offers expectation to
+the new tranche; it now explicitly targets the historical tranche by ID while a
+separate test asserts the new three-added/one-withdrawn delta. No acceptance gate
+was relaxed and no publication or full-suite/native receipt is inferred.

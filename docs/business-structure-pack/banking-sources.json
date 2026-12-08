@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "scope": "Banking addendum only: six successfully read official public sources and one failed directory-access attempt. No bank-specific lookup, case evidence, independent retrieval timestamp or current-law legal opinion.",
+  "sources": [
+    {
+      "id": "FED-ACH",
+      "title": "Federal Reserve Board — Automated Clearinghouse Services",
+      "url": "https://www.federalreserve.gov/paymentsystems/fedach_about.htm",
+      "chunks_reviewed": [
+        0
+      ],
+      "review_scope": "Entire returned page; last-update label 2024-12-13. No individual-bank routing search.",
+      "finding": "FedACH and EPN are the two national ACH operators; they exchange and settle interoperator payments. This is network-level information, not product or payer approval.",
+      "status": "primary-reviewed",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "TCH-EPN",
+      "title": "The Clearing House — ACH Services / EPN",
+      "url": "https://www.theclearinghouse.org/payment-systems/ACH",
+      "chunks_reviewed": [
+        0
+      ],
+      "review_scope": "Chunk 0 of 2, including operator role, interoperation and common uses. No bank-specific participation or account-product assessment.",
+      "finding": "EPN is The Clearing House ACH service and is interoperable with the other ACH operator. ACH and wire/correspondent capabilities must not be conflated.",
+      "status": "primary-bounded",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "TCH-EPN-FAQ",
+      "title": "The Clearing House — EPN FAQs",
+      "url": "https://www.theclearinghouse.org/payment-systems/ACH/FAQs",
+      "chunks_reviewed": [
+        0
+      ],
+      "review_scope": "Entire returned FAQ. Linked operating rules and participant directory were not reviewed in this update.",
+      "finding": "EPN participation is available to eligible US depository financial institutions and does not require ownership of The Clearing House. This does not show a specific bank or account qualifies.",
+      "status": "primary-reviewed",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "NACHA-ABOUT",
+      "title": "Nacha — About Us / ACH Network governance",
+      "url": "https://www.nacha.org/content/about-us",
+      "chunks_reviewed": [
+        0
+      ],
+      "review_scope": "Chunk 0 of 3; governance, operating rules and network description only, not bank membership status or all operating rules.",
+      "finding": "Nacha develops and administers ACH operating rules; network governance is distinct from a named bank product receiving a particular payer's deposit.",
+      "status": "primary-bounded",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "CALPERS-DD",
+      "title": "CalPERS — Direct Deposit",
+      "url": "https://www.calpers.ca.gov/retirees/retirement-checks/direct-deposit",
+      "chunks_reviewed": [
+        0
+      ],
+      "review_scope": "Entire returned page: enrollment, out-of-state residents, NACHA wording, foreign-EFT policy and returned-deposit/check guidance. No personal case, authenticated account or bank was accessed.",
+      "finding": "Out-of-state guidance refers to belonging to NACHA, not the CHIPS participant list. Bank/product/routing and payer acceptance need confirmation. Guidance also addresses foreign transfers, returned funds and keeping an existing account open until confirmation.",
+      "status": "primary-reviewed",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "CALPERS-DD-FORM",
+      "title": "CalPERS Direct Deposit Authorization, CalPERS-1288",
+      "url": "https://www.calpers.ca.gov/documents/direct-deposit-authorization/download?inline=",
+      "chunks_reviewed": [
+        0
+      ],
+      "review_scope": "Entire returned parsed form, including bank certification, payee certification, account choices, trust-document requirements and privacy notice. No form was filled, signed or submitted.",
+      "finding": "Requires nine-digit routing and account/payee information; bank completes its section when required and certifies acceptance. Foreign-transfer certification needs truthful fact-specific review. This is not evidence of any customer's rejection reason.",
+      "status": "primary-reviewed",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "FED-ROUTING-LOOKUP",
+      "title": "Federal Reserve E-Payments Routing Directory — access attempt",
+      "url": "https://www.frbservices.org/EPaymentsDirectory/",
+      "chunks_reviewed": [],
+      "review_scope": "Fetch failed; no directory content, institution record or routing number was reviewed.",
+      "finding": "No conclusion about any bank can be drawn from this access failure. No negative participation inference or account eligibility finding.",
+      "status": "access-failed",
+      "review_reference_date": null,
+      "review_date_basis": "bounded-session-note-no-independent-retrieval-clock-or-legal-as-of-opinion",
+      "independent_retrieval_timestamp": null
+    }
+  ]
+}
