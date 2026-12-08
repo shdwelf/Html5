@@ -20,6 +20,7 @@ import zipfile
 from audit_eagle import bounded_bytes, spreadsheet_safe
 from core import BASELINE_SHA256, load_inputs, project, web_url
 from package_sources import PACKAGE_NAME, package_sources, verify_data, checked_path
+from shipping import INPUT as CARRIER_INPUT, load_shipping, shipping_tables
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_NAME = "pi-hardware-research-report.md"
@@ -154,6 +155,18 @@ def markdown_table(rows, fields):
                      + ["| " + " | ".join(escape(row.get(f)) for f in fields) + " |" for row in rows])
 
 
+def secondary_coverage_text(counts):
+    """Condition counts are overlapping row coverage, not a sum of units to buy."""
+    text = (f"Secondary-condition merchandise candidates cover {counts['used_refurbished_rows_with_merchandise_candidates']} rows: "
+            f"{counts['used_only_rows_with_merchandise_candidates']} with used offers, "
+            f"{counts['open_box_rows_with_merchandise_candidates']} with open-box offers and "
+            f"{counts['refurbished_rows_with_merchandise_candidates']} with refurbished offers. "
+            "These condition counts may overlap on a row; do not add them as extra units. ")
+    if not counts['refurbished_rows_with_merchandise_candidates']:
+        text += "No eligible ready-stock refurbished offer enters a subtotal. "
+    return text + "Quote-only and excluded listings remain visible in Offers without an invented buyable price."
+
+
 def readme_rows(x, ledger):
     c = x["counts"]
     return [
@@ -161,6 +174,7 @@ def readme_rows(x, ledger):
         {"section": "Scope", "details": "One unit per named catalogue entry; new versus used/refurbished/open-box kept separate; actual seller identity, not marketplace name. Both Kingshill VI 00850 and Frederiksted VI 00840. Catalogue includes historical/DIY/modules/carriers/MCUs/aliases, not 356 Linux SBCs."},
         {"section": "Reference date and evidence", "details": ledger["observation_date_basis"]},
         {"section": "Evidence counts", "details": json.dumps(c, ensure_ascii=False)},
+        {"section": "Condition candidates", "details": secondary_coverage_text(c)},
         {"section": "Comparison356", "details": "One row per original entry, unchanged order; model-level lowest reviewed REPRESENTATIVE configuration within currency. Different RAM/storage/kits must not be treated as like-for-like. Filter Offers for exact alternatives."},
         {"section": "Offers", "details": f"All {c['offer_or_lead_records']} offer-or-lead records retained, including sold/out/quote-only/configuration/currency/date conflicts and unstated conditions. Only eligible_merchandise_only=true enters item subtotals. That flag is NOT USVI deliverability."},
         {"section": "Coverage", "details": "1424 rows=356 entries×2condition groups×2ZIPs. Mixed/grouped search checks are not independent condition verification. A sold product page still counts as a page observation, NOT stock."},
@@ -168,6 +182,7 @@ def readme_rows(x, ledger):
         {"section": "Partial allocation", "details": "One chosen offer per entry per condition/currency scenario. Lowest reviewed ITEM-price heuristic, not delivered-cost or seller-count optimization. USD/EUR and new/used scenarios are alternatives, not a grand total. Most catalogue rows are missing accepted prices."},
         {"section": "Like for like", "details": "Only manually reviewed matching configuration keys within the SAME currency and condition group. No FX rates, RAM substitutions or cross-condition winner inferred."},
         {"section": "Shipping evidence", "details": "Four city/state/ZIP-only anonymous checkout attempts, six displayed service lines. Destinations were not echoed/validated; amounts are indicative only. Policy tariffs are separate from quotes. Tax/duty/brokerage/insurance/forwarding and all accepted landed totals remain unknown."},
+        {"section": "Carrier references and input gaps", "details": "Separate conditional published-postage/service/tax references; USPS retail Flat Rate14.65/25.80/36.10 is not a seller/SKU or USVI address quote.712 per-entry/destination gap rows retain unverified packing/origin/weight and blank charges. No category weights,61-quotable claim,250-row replacement or universal duty/excise assumption is adopted."},
         {"section": "Design matrix", "details": f"356 explicit dispositions;{c['rows_with_design_source_disposition']} have some source-discovery/review evidence. {c['native_eagle_pairs_delivered']} original native EAGLE pairs retained in the companion ZIP;{c['remaining_native_eagle_entries']} are not delivered. Documentation, PDFs, Allegro, mechanical STEP, pinouts and module footprints are not EAGLE board designs."},
         {"section": "Blueberry limitations", "details": "Static XML/library/explicit-net/source-BOM reconciliation only. No EAGLE opened/ERC/DRC/implicit supply/value/footprint/function approval. Four-layer author says UNTESTED. Source BOM is not a fully specified/orderable manufacturing BOM."},
         {"section": "Component leads", "details": "Four early Blueberry component checks, NONE a fully procurable BOM. TI PW/PWR distributor stock 0; PWR alternate suffix not approved. BSS138TA exact ordering code and ADV7611 exact suffix/HDMI purchase eligibility unresolved."},
@@ -178,8 +193,12 @@ def readme_rows(x, ledger):
     ]
 
 
-def report(x, ledger, source_package):
+def report(x, ledger, source_package, carriers=None):
     c = x["counts"]
+    carrier_rows = [{"Service": r["service"], "Published retail USD": r["published_postage_usd"],
+                     "Inside inches": r["inside_dimensions_inches"], "Quote?": "NO",
+                     "Evidence": f"[{r['source_id']}]({r['evidence_url']})"}
+                    for r in (carriers or {}).get("carrier_rates", [])]
     followups = [{"Rows": ", ".join(f["rows"]), "Source IDs": ", ".join(f["source_ids"]),
                   "Check IDs": ", ".join(f["check_ids"]), "Finding / limits": f["finding"]}
                  for f in ledger.get("bounded_followups", [])]
@@ -235,6 +254,9 @@ total has been established for either destination.
   shipping evidence, design matrix, component leads, BOMs and per-row backlog.
 - [356-row comparison CSV](pi-hardware-comparison.csv).
 - [1,424-row destination/condition coverage](destination-condition-coverage.csv).
+- [Carrier rate references](carrier-reference-rates.csv), [bounded source notes](carrier-source-notes.csv)
+  and [712 per-entry/destination shipping-input gaps](shipping-input-gaps.csv). These
+  references are separate from prices, quote evidence and landed totals.
 - [All offer/lead records and exclusions](offers.csv), [evidence](evidence-sources.csv)
   and [research checks](research-checks.csv).
 - [Seller coverage baskets](seller-coverage-baskets.csv),
@@ -287,19 +309,54 @@ A row marked pending means **not yet established**, not “unavailable,” “no
 exists,” or “free.” Mixed-condition OR searches and broad seller catalogues are
 useful leads but do not establish independent per-row new/used/refurbished checks.
 The workbook exposes both kinds rather than inflate 356 into completed research.
-The two secondary-condition priced rows are **one used and one open-box**;
-there is **no eligible ready-stock refurbished offer** in the subtotal. Quote-only
-refurbished listings remain visible in `Offers`, without an invented buyable price.
+{secondary_coverage_text(c)}
 
 ## Bounded follow-up evidence (not completed research)
 
 {markdown_table(followups, ['Rows','Source IDs','Check IDs','Finding / limits'])}
 
-These are reference-labelled observations with no independently recorded retrieval
-timestamp. Partial fragments, unavailable/condition-unknown products, conflicting
+These use per-source reference/review labels, not independently recorded retrieval
+timestamps. Partial fragments, unavailable/condition-unknown products, conflicting
 condition prose and later-dated delivery metadata remain explicitly qualified.
 No default mainland postage is reused for either destination. New documentation
 dispositions are not full native designs, BOMs or rights/engineering approval.
+
+### Pi4 / Pi5 / Zero follow-up: what changed
+
+PI0009–PI0013 adds **C0326–C0373 /48 price-ledger sources**, including20
+separate condition queries. Repeated queries are not extra models or primary
+verifications. **O0315–O0328** retain14 distinct offer/lead observations;
+O0079/O0068/O0087/O0085/O0076/O0167 are same-seller-item refreshes with their
+previous observations retained, **not extra units**.
+
+- Sickle and Scythe's seller-tested **USED Pi4B/2GB USD40 /stock1** (O0315) and
+  **8GB USD62.99 /stock3** (O0317) include an HDMI adapter. Published Store API
+  SKU/price/minimum1 corroborates the pages, not actual RAM/authenticity or USVI
+  delivery. The **4GB USD47** title conflicts with2GB specifications and remains
+  excluded. Tested/cleaned used is not independently refurbished.
+- frost*byte's **USED ZeroWv1.1 USD24.99 /last1** (O0321) is a bare-board
+  merchandise candidate. The older seller description's2available is not the
+  current pane count. Country-of-origin and dispatch-location text are unverified.
+- Primary stsumo ZeroV1.3 **USD29.95 /2available**, not the search26.95/4available,
+  has a **December7 update after the trusted November17 session date** and is
+  excluded (O0318). Adafruit6007 **USD90 /in-stock/max2** has a future November25
+  banner: current O0167 eligibility is withdrawn, not silently dated December.
+  Its prior observation stays in history. No independent retrieval time exists.
+- Codebun's **USD59 used ZeroV1.3** discloses a missing camera-connector clasp;
+  it is not an intact/full-function candidate. Thanves' **USD190 open-box Pi5/8GB
+  kit** is not a bare board and explicit ready stock remains unverified. Baily's
+  **USD47.45 starter bundle is open-box, not refurbished**; photo-only contents
+  remain unresolved. Sold listings, an INR/RFQ refurbished lead, an unselected
+  EUR refurbished range and Rokland's unpriced open-box option stay excluded.
+- PiShop Zero/W/2W and Pi5/2GB show back-in-stock notifications. Pi4/4GB
+  SC0194-versus-SC0193 and Zero2W SC1176-versus-SC1146 labels remain unresolved.
+  No refreshed price is counted twice at the same seller/configuration.
+
+New source reviews explicitly use **2026-11-17 /recorded-source-review-date**;
+old labels and explicit future/cached-metadata conflicts are preserved. A
+prospective delivery estimate alone is not a publication/update conflict. These
+changes add three used item offers and withdraw one earlier item offer; they
+add **zero destination freight/landed quotes, orderable BOMs or native designs**.
 
 ## What enters a merchandise subtotal
 
@@ -373,6 +430,47 @@ shipping origin, carrier handoff and returns still matter. Marketplace non-USVI
 postage displays are not reused as USVI freight. See `Seller policies` and linked
 source records for limits; a generic US threshold is not a territory promise.
 
+### Published carrier references — not basket quotes or a packing model
+
+{markdown_table(carrier_rows, ['Service','Published retail USD','Inside inches','Quote?','Evidence'])}
+
+The USPS Notice123 domestic Retail table, effective2026-10-04, corroborates the
+Small/Medium/Large Flat Rate postage values **USD14.65 /25.80 /36.10**. This does
+**not** establish that any catalogue SKU plus protective packing fits, that a
+seller offers that service, or that a full address is accepted. These values
+never populate per-offer/destination freight or landed totals. Actual packaging
+must close within its normal folds and comply with weight/content rules. No
+“61 quotable rows,”250-row replacement catalogue or lowest-postage winner follows.
+
+USPS Ground Advantage geography/pricing, the UPS2026 USVI guide opening and
+FedEx2026 USVI service sections were reviewed within the scopes in `Carrier sources`.
+They establish general service/input requirements, not exact seller/postcode
+acceptance, an all-in rate or delivery dates. UPS billable-weight and multibox
+rules require actual shipments, not assumed seller consolidation. Future-effective
+2027 rates and dynamic later-dated banners are not retroactive rate evidence.
+
+`Shipping input gaps` retains356 entries × both destinations = **712 rows**.
+All measured outer-package weights/dimensions, verified warehouse/origin,
+package counts, packing fit and address-validated quotes remain unestablished.
+Seeed SKU102110207 lists a **65g /120×75×20mm** gross-logistics lead for Pi3A+,
+but scope, padding and actual shipping carton are unverified; it remains a lead,
+not a measured shipment or a new ready-stock offer. PiShop's original Zero
+**9g /65×30×5mm** and ZeroW **9.3g /66×30.5×5mm** are explicitly DEVICE-only
+leads, not padded packages or Flat Rate assignments. The later per-source policy
+review explicitly lists **USVI USPS only** for PiShop. Sickle's generic eligible-US
+free-standard policy does not establish USVI eligibility. Neither a policy/contact
+address nor seller item-location text proves dispatch origin. Source-specific
+review dates/bases and any retrieval receipt are separate from the carrier
+ledger's original reference label; no source was blanket-redated. No
+category-weight/value averages were imported.
+
+The historical2022 BIR booklet describes business-use excise on invoice plus5%
+markup with category rates and exemptions (including an other-items4% catch-all).
+It does **not** support a universal2.5% rate or applying4% to every row. Historical,
+unofficial duty-credit text likewise does not establish an extra6% on every
+shipment. Current purpose/category/origin/credit/exemption determinations remain
+with BIR/CBP and the tax adviser; no per-SKU rate or tax amount is adopted.
+
 All accepted **freight, tax, duty, brokerage, insurance, forwarding and landed
 fields stay blank/unknown** unless established for the transaction. No order,
 payment, account, full street address/contact submission, seller message,
@@ -416,9 +514,24 @@ relicense of every embedded library. No imported ULP, firmware or executable ran
   and a separately pinned 2021 schematics-index/notice review. The original models
   are distinct from A+/B+; no complete original native circuit/BOM was acquired.
   Linked reduced PDF references for other models are not substitutes. Documentation
-  CC BY-SA wording/link scope does not establish external circuit rights. The
-  Archive.org fallback is pending under this tranche's network restriction, not
-  claimed searched/failed and not evidence of absence.
+  CC BY-SA wording/link scope does not establish external circuit rights. For
+  that historical original-A/B tranche, Archive.org was not queried; its pending
+  fallback record is preserved rather than rewritten as a completed search.
+- The distinct Pi4/Pi5/Zero tranche really performed **GitHub then Archive.org**:
+  three bounded official-org code queries (one phrase/extension each) returned0
+  with incomplete_results=false. Archive's broad query returned15items; exact
+  title queries returned Pi4=1 reducedPDF, Pi5=0, Zero=1 mechanical case. These
+  are scoped searches, not global absence or a complete all-revision native audit.
+  The Pi4 archive item's15-file metadata lists a reducedPDF, not nativeCAD/BOM;
+  uploader public-domain/viruscheck labels do not authenticate rights or safety.
+- Pi4, ZeroW and Zero2W official documents are **reduced schematics**, not full
+  native circuits. In pinned Zero documentation the labels are swapped:
+  **RP-008365-DS is mechanical rev1.2**, while **RP-008366-DS is the Zero rev1.3
+  reduced schematic (2016-11-16)**. Content, not a link label or an extracted
+  .opj title, determines format. Pi5 model/port/mechanical documentation likewise
+  does not establish native production CAD or an orderable BOM. Verified
+  documentation licence text says Attribution4.0 but links/contains BY-SA4.0;
+  that mismatch and circuit/patent/trademark/embedded-library rights remain open.
 - Original Raspberry Pi Pico/H and W/WH official design links identify **Cadence
   Allegro**, not EAGLE; permission text is recorded. Pico 2 license text is not proof
   of a downloaded PCB source. Pico symbols/minimal reference designs are not the
@@ -556,6 +669,8 @@ def verify_projection(rows, x):
 
 def build(root, out, source_root, fetch_missing=False):
     rows, ledger, design = load_inputs(root)
+    carrier_evidence = load_shipping(root, rows, ledger["reference_date"])
+    carriers = shipping_tables(carrier_evidence, rows, ledger["destinations"])
     out.mkdir(parents=True, exist_ok=True)
     source_package = package_sources(root, source_root, out, fetch_missing)
     x = project(rows, ledger, design)
@@ -571,7 +686,9 @@ def build(root, out, source_root, fetch_missing=False):
         ("Method attempts", extra["methods"]), ("Design matrix356", x["designs"]), ("Design files", extra["files"]),
         ("Design external sources", extra["external"]), ("Component leads", design["component_reviews"]),
         ("Blueberry static audits", extra["audit"]), ("Blueberry CAD elements", source_package["cad_rows"]),
-        ("Blueberry upstream BOM", source_package["upstream_rows"]), ("Backlog356", x["backlog"])]
+        ("Blueberry upstream BOM", source_package["upstream_rows"]), ("Backlog356", x["backlog"]),
+        ("Carrier sources", carriers["carrier_sources"]), ("Carrier references", carriers["carrier_rates"]),
+        ("Shipping input gaps", carriers["shipping_gaps"])]
     outputs = {
         "pi-hardware-comparison.csv": x["comparison"], "offers.csv": x["offers"],
         "destination-condition-coverage.csv": x["coverage"], "seller-coverage-baskets.csv": x["seller_baskets"],
@@ -582,11 +699,13 @@ def build(root, out, source_root, fetch_missing=False):
         "design-source-matrix.csv": x["designs"], "design-source-files.csv": extra["files"],
         "design-external-sources.csv": extra["external"], "component-source-leads.csv": design["component_reviews"],
         "blueberry-static-audits.csv": extra["audit"], "blueberry-cad-elements.csv": source_package["cad_rows"],
-        "blueberry-upstream-boms.csv": source_package["upstream_rows"], "research-backlog.csv": x["backlog"]}
+        "blueberry-upstream-boms.csv": source_package["upstream_rows"], "research-backlog.csv": x["backlog"],
+        "carrier-source-notes.csv": carriers["carrier_sources"], "carrier-reference-rates.csv": carriers["carrier_rates"],
+        "shipping-input-gaps.csv": carriers["shipping_gaps"]}
     for name, records in outputs.items():
         write_csv(out / name, records)
     workbook(tables, out / WORKBOOK_NAME, ledger["reference_date"])
-    (out / REPORT_NAME).write_text(report(x, ledger, source_package), encoding="utf-8")
+    (out / REPORT_NAME).write_text(report(x, ledger, source_package, carriers), encoding="utf-8")
     validation = {"schema": 1, "reference_date": ledger["reference_date"], "status": "offline-data-invariants-passed-NOT-completion-or-engineering-acceptance",
                   "counts": x["counts"], "checks": ["catalogue-SHA256-and356-unique-entries29-groups", "no-orphan-offers-checks-sources-or-design-records",
                   "explicit-condition-search-accounting", "independent-356-row-comparison-design-backlog-order", "all1424-destination-condition-combinations",
@@ -595,15 +714,19 @@ def build(root, out, source_root, fetch_missing=False):
                   "native_eagle_application_opened": False, "erc_run": False, "drc_run": False,
                   "manufacturing_approved": False, "complete_price_investigation": False,
                   "complete_designs_for_all_entries": False, "workbook_sheets": len(tables),
-                  "native_source_members_sha256": source_package["content_sha256"]}
+                  "native_source_members_sha256": source_package["content_sha256"],
+                  "carrier_reference_sources": len(carriers["carrier_sources"]),
+                  "conditional_carrier_references": len(carriers["carrier_rates"]),
+                  "shipping_input_gap_rows": len(carriers["shipping_gaps"]),
+                  "measured_outer_shipping_packages": 0, "carrier_references_are_destination_quotes": False}
     (out / "validation.json").write_text(json.dumps(validation, ensure_ascii=False, indent=2) + "\n")
     files = list(outputs) + [WORKBOOK_NAME, REPORT_NAME, PACKAGE_NAME, "validation.json"]
     files += [f"blueberry-audits/{layer}-layer/{filename}" for layer in ("2", "4")
               for filename in ("source-audit.json", "cad-elements-bom.csv", "upstream-bom-transcribed.csv", "embedded-library-notices.json")]
     inputs = ["docs/catalogues/pi-hardware-catalogue.csv", "docs/catalogues/pi-price-evidence.json",
-              "docs/catalogues/pi-design-evidence.json", "docs/catalogues/pi-eagle-source-lock.json"]
+              "docs/catalogues/pi-design-evidence.json", "docs/catalogues/pi-eagle-source-lock.json", CARRIER_INPUT]
     tools = ["tools/pi-research/core.py", "tools/pi-research/build.py", "tools/pi-research/audit_eagle.py",
-             "tools/pi-research/package_sources.py", "tools/pi-research/requirements.txt"]
+             "tools/pi-research/package_sources.py", "tools/pi-research/shipping.py", "tools/pi-research/requirements.txt"]
     manifest = {"schema": 1, "reference_date": ledger["reference_date"], "scope": "Public hardware research outputs only; hashes are integrity identities, not independent timestamps, sourcing or engineering approval.",
                 "inputs": [{"path": p, "sha256": hashlib.sha256((root / p).read_bytes()).hexdigest()} for p in inputs + tools],
                 "files": [{"path": p, "bytes": (out / p).stat().st_size, "sha256": hashlib.sha256((out / p).read_bytes()).hexdigest()} for p in sorted(files)]}

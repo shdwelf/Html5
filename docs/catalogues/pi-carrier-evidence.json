@@ -1,0 +1,305 @@
+{
+  "schema": 1,
+  "reference_date": "2026-11-17",
+  "date_basis": "editorial-reference-label-not-independent-retrieval-or-stock-time",
+  "scope": "Bounded public carrier/tax references and per-entry missing shipping inputs. Not destination quotes, seller commitments, customs classification or a packed-weight model. No invented category weights, values, origin, package count or tax rate.",
+  "validated_quotes_added": 0,
+  "sources": [
+    {
+      "id": "USPS-N123-2026-10",
+      "url": "https://pe.usps.com/text/dmm300/Notice123.htm",
+      "chunks_reviewed": [
+        0,
+        1
+      ],
+      "total_chunks_returned": 33,
+      "effective_date_stated": "2026-10-04",
+      "finding": "Domestic Retail Flat Rate table: Small box USD14.65, Medium boxes USD25.80, Large box USD36.10. Inside/outside sizes are distinct; these are published postage references, not any seller/SKU/basket quote. Most of this price list was not reviewed.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "USPS-PM-REQUIREMENTS",
+      "url": "https://www.usps.com/ship/priority-mail.htm",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 3,
+      "effective_date_stated": null,
+      "finding": "Flat Rate packaging up to70lb must close within normal folds. Own-box postage requires weight/zone; maximum combined length/girth108in and dimensional/nonstandard charges can matter. This general page does not establish seller use, actual packed fit or address-level USVI availability. Do not promise the headline2-3days for this lane.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "USPS-GA-FAQ",
+      "url": "https://faq.usps.com/s/article/USPS-Ground-Advantage",
+      "chunks_reviewed": [
+        0,
+        1
+      ],
+      "total_chunks_returned": 2,
+      "effective_date_stated": null,
+      "finding": "FAQ dated2026-09-30: territories/possessions in general geography, up to70lb, price depends on actual weight and origin/destination ZIP zone; dimension/oversize rules and offshore slower-service caveats apply. Continental2-5days is not a guaranteed USVI transit estimate. No lane-specific amount or delivery date obtained.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "UPS-VI-2026-GUIDE",
+      "url": "https://assets.ups.com/adobe/assets/urn:aaid:aem:8882ad24-7197-4a81-8b9a-93563d1c4e82/original/as/rate-service-guide-vi-us-en.pdf",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 7,
+      "effective_date_stated": "2026-06-07",
+      "finding": "USVI guide distinguishes export from imports with Consignee Payment Option: Express Saver and Expedited import service descriptions, not every product or postcode. Billable weight is greater of actual rounded pounds and rounded-inch LxWxH/139. Same-waybill multibox rules require actual packages, not an assumed merged seller basket. No import rate table, fuel/accessorial or either-address quotation accepted.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "FEDEX-VI-2026-GUIDE",
+      "url": "https://www.fedex.com/content/dam/fedex/international/rates/fedex-rates-all-en-vi-2026.pdf",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 13,
+      "effective_date_stated": "2026-01-05",
+      "finding": "USVI2026 guide v080326 opening/service sections only. International service families and package/freight distinctions; availability varies by postcode/place/date. No full import-rate/surcharge table or packed-basket quote reviewed; no FedEx Ground-to-USVI assumption.2027 guide is future-effective, not a replacement for2026 rates.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "BIR-EXCISE-2022",
+      "url": "https://bir.vi.gov/content/booklets/tax_structure.pdf",
+      "chunks_reviewed": [
+        4
+      ],
+      "total_chunks_returned": 6,
+      "effective_date_stated": null,
+      "finding": "Historical2022 booklet excise section: business-purpose imports/local manufacture, invoice value plus5percent markup, category-specific rates; other-items catch-all4percent unless exempt. This is not a current per-SKU ruling and does not justify2.5percent, or applying4percent to all356 entries. Purpose/exemption/category/timing and current law need BIR/CPA confirmation. No excise amount calculated.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "VI-DUTY525-HISTORICAL",
+      "url": "https://law.justia.com/codes/virgin-islands/2019/title-33/subtitle-1/part-i/chapter-12/525/",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 1,
+      "effective_date_stated": null,
+      "finding": "Unofficial historical2019 code: foreign-origin goods from US Customs Zone have a duty-credit/top-up rule;6percent is not simply extra duty on every shipment. Site warns newer versions exist. Not primary current CBP/BIR classification or a calculation rule adopted by this workbook. No assumed country of origin or duty credit.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "SEEED-3AP-LOGISTICS-LEAD",
+      "url": "https://www.seeedstudio.com/Raspberry-Pi-3-Model-A-p-1.html",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 1,
+      "effective_date_stated": null,
+      "finding": "SKU102110207 table lists G.W65g,120x75x20mm, COO UNITED KINGDOM and excludes battery; seller says Discontinued. Scope of dimensions/gross weight versus protected outer mailing package is not verified. Table has different HS/USHS/EUHS codes, not a tax classification accepted here. No weight/dimension is promoted to measured shipping input.",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "RPI45Z-PS-SHIPPING-POLICY",
+      "url": "https://www.pishop.us/shipping/",
+      "chunks_reviewed": [
+        0,
+        1
+      ],
+      "total_chunks_returned": 2,
+      "effective_date_stated": null,
+      "finding": "Complete returned policy explicitly includes USVI where carrier service exists, methods/costs at checkout and residential orders over450 signature. Forwarders require prior approval. NewCastleDE19720 policy warehouse/contact address is NOT verified item dispatch origin. No basket quote, packed dimensions, duty or tax established.",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "price_ledger_source_id": "RPI45Z-PS-SHIPPING-POLICY"
+    },
+    {
+      "id": "RPI45Z-PS-USVI-SUPPORT",
+      "url": "https://support.pishop.us/article/42-where-do-you-ship-orders-to-and-how",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 1,
+      "effective_date_stated": null,
+      "finding": "Complete support article updatedNovember10,2026: USVI USPS ONLY; rates set by weight/cart; GroundAdvantage for ordersunder30,PriorityMail otherwise listed; full addresses required, residentialover450 signature, forwarderspriorapproval. Not evidence of either postcode/address acceptance, item origin or a quoted charge.",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "price_ledger_source_id": "RPI45Z-PS-USVI-SUPPORT"
+    },
+    {
+      "id": "RPI4B-SICKLE-SHIPPING",
+      "url": "https://sickleandscythe.com/shipping-policy/",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 2,
+      "effective_date_stated": null,
+      "finding": "Substantive shipping-policy chunk0 of2: US-based retailer ships eligible US orders/free standard subject to destination/product/carrier restrictions;1-3businessday processing; USPS/UPS/FedEx/DHL possibilities. No explicit USVI acceptance, warehouse postcode, outer package, basket rate or customs/tax evidence.",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "price_ledger_source_id": "RPI4B-SICKLE-SHIPPING"
+    },
+    {
+      "id": "RPIZERO-PS-PRIMARY-REVIEW",
+      "url": "https://www.pishop.us/product/raspberry-pi-zero/",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 2,
+      "effective_date_stated": null,
+      "finding": "Primary New original ZeroV1.3 SC0019 SKU800 USD10/max3; back-in-stock notification. No WiFi/Bluetooth, no soldered header, board only.65x30x5mm/9g are device-only, NOT protected shipping dimensions/weight. O0087 refreshed without duplication.",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "price_ledger_source_id": "RPIZERO-PS-PRIMARY-REVIEW"
+    },
+    {
+      "id": "RPIZW-PS-PRIMARY-REVIEW",
+      "url": "https://www.pishop.us/product/raspberry-pi-zero-w/",
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 1,
+      "effective_date_stated": null,
+      "finding": "Complete returned page: New ZeroW SC0020 SKU808 USD17.25; explicit back-in-stock notification, so still OOS.66x30.5x5mm/9.3g device-only measurements are not packed inputs. O0085 refreshed, preserving its prior OOS observation. Earlier follow-up rendering did not expose a reliable stock state; the later complete rendering explicitly Notify Me resolves this observation to OOS, not ready stock. Both scoped observations are retained in sequence without invented times.",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "price_ledger_source_id": "RPIZW-PS-PRIMARY-REVIEW"
+    }
+  ],
+  "rate_references": [
+    {
+      "id": "USPS-SMALL-RETAIL",
+      "carrier": "USPS",
+      "service": "Priority Mail Small Flat Rate Box, Retail",
+      "source_id": "USPS-N123-2026-10",
+      "requirements_source_id": "USPS-PM-REQUIREMENTS",
+      "published_postage_usd": "14.65",
+      "inside_dimensions_inches": "8-5/8 x 5-3/8 x 1-5/8",
+      "outside_dimensions_inches": "8-11/16 x 5-7/16 x 1-3/4",
+      "maximum_weight_lb": "70",
+      "conditions": "Actual USPS Flat Rate box; contents plus protection fit with normal closure; mailable contents; seller accepts service and destination; revalidate rate at mailing. No per-SKU fit established.",
+      "is_destination_quote": false,
+      "accepted_for_landed_total": false
+    },
+    {
+      "id": "USPS-MEDIUM-RETAIL",
+      "carrier": "USPS",
+      "service": "Priority Mail Medium Flat Rate Boxes, Retail",
+      "source_id": "USPS-N123-2026-10",
+      "requirements_source_id": "USPS-PM-REQUIREMENTS",
+      "published_postage_usd": "25.80",
+      "inside_dimensions_inches": "11 x 8-1/2 x 5-1/2 OR 13-5/8 x 11-7/8 x 3-3/8",
+      "outside_dimensions_inches": "11-1/4 x 8-3/4 x 6 OR 14-1/8 x 12 x 3-1/2",
+      "maximum_weight_lb": "70",
+      "conditions": "Actual appropriate USPS box and normal closure with padding; not a guessed dimensional tier or orderable seller service; no356-entry package-fit allocation.",
+      "is_destination_quote": false,
+      "accepted_for_landed_total": false
+    },
+    {
+      "id": "USPS-LARGE-RETAIL",
+      "carrier": "USPS",
+      "service": "Priority Mail Large Flat Rate Box, Retail",
+      "source_id": "USPS-N123-2026-10",
+      "requirements_source_id": "USPS-PM-REQUIREMENTS",
+      "published_postage_usd": "36.10",
+      "inside_dimensions_inches": "12 x 11-3/4 x 5-1/2",
+      "outside_dimensions_inches": "12-1/4 x 12 x 6",
+      "maximum_weight_lb": "70",
+      "conditions": "Published retail box price, not a guaranteed seller price, courier minimum, all-in fee, return rate or USVI delivery promise. Actual packing/mailability and seller booking remain unverified.",
+      "is_destination_quote": false,
+      "accepted_for_landed_total": false
+    },
+    {
+      "id": "USPS-GA-INPUTS",
+      "carrier": "USPS",
+      "service": "Ground Advantage",
+      "source_id": "USPS-GA-FAQ",
+      "requirements_source_id": "USPS-GA-FAQ",
+      "published_postage_usd": null,
+      "inside_dimensions_inches": null,
+      "outside_dimensions_inches": null,
+      "maximum_weight_lb": "70",
+      "conditions": "Actual origin ZIP, destination, packaged weight/dimensions, mailing date and contents needed. No measured inputs or rate-calculator result for either address; no continental transit promise adopted.",
+      "is_destination_quote": false,
+      "accepted_for_landed_total": false
+    },
+    {
+      "id": "UPS-IMPORT-INPUTS",
+      "carrier": "UPS",
+      "service": "Express Saver / Expedited import with Consignee Payment Option, guide-level only",
+      "source_id": "UPS-VI-2026-GUIDE",
+      "requirements_source_id": "UPS-VI-2026-GUIDE",
+      "published_postage_usd": null,
+      "inside_dimensions_inches": null,
+      "outside_dimensions_inches": null,
+      "maximum_weight_lb": null,
+      "conditions": "Service coverage and origin import-zone require confirmation. Actual billable weight/outer packages, fuel, demand/residential/remote-area charges, brokerage/disbursement and shipper/account terms unresolved. Guide-level description is not seller or ZIP acceptance.",
+      "is_destination_quote": false,
+      "accepted_for_landed_total": false
+    },
+    {
+      "id": "FEDEX-IMPORT-INPUTS",
+      "carrier": "FedEx",
+      "service": "International service families, postcode-specific eligibility unresolved",
+      "source_id": "FEDEX-VI-2026-GUIDE",
+      "requirements_source_id": "FEDEX-VI-2026-GUIDE",
+      "published_postage_usd": null,
+      "inside_dimensions_inches": null,
+      "outside_dimensions_inches": null,
+      "maximum_weight_lb": "150",
+      "conditions": "General small-package service-family ceiling, not proof every service/seller accepts150lb to either address. Packed measurements, origin, contents, service/account terms, current fuel/demand/clearance fees and destination acceptance unquoted.",
+      "is_destination_quote": false,
+      "accepted_for_landed_total": false
+    }
+  ],
+  "logistics_leads": [
+    {
+      "family": "Raspberry Pi",
+      "model": "Pi 3 Model A+",
+      "source_id": "SEEED-3AP-LOGISTICS-LEAD",
+      "seller_sku": "102110207",
+      "gross_weight_g_lead": "65",
+      "dimensions_mm_lead": "120 x 75 x 20",
+      "country_of_origin_lead": "UNITED KINGDOM",
+      "is_measured_outer_shipping_package": false,
+      "applies_to_all_sellers_or_revisions": false,
+      "notes": "Seller logistics lead only; not accepted packed measurements or origin evidence for other boards. Seller discontinued; no price/stock/quote qualification follows."
+    },
+    {
+      "family": "Raspberry Pi",
+      "model": "Pi Zero",
+      "source_id": "RPIZERO-PS-PRIMARY-REVIEW",
+      "seller_sku": "800 / SC0019",
+      "gross_weight_g_lead": null,
+      "dimensions_mm_lead": null,
+      "country_of_origin_lead": null,
+      "device_weight_g_lead": "9",
+      "device_dimensions_mm_lead": "65 x 30 x 5",
+      "is_measured_outer_shipping_package": false,
+      "applies_to_all_sellers_or_revisions": false,
+      "notes": "PiShop DEVICE-only dimensions/weight; seller OOS. No padded outer package/weight, FlatRate fit, verified COO/dispatch postcode, service/basket/address quote or charges established."
+    },
+    {
+      "family": "Raspberry Pi",
+      "model": "Pi Zero W",
+      "source_id": "RPIZW-PS-PRIMARY-REVIEW",
+      "seller_sku": "808 / SC0020",
+      "gross_weight_g_lead": null,
+      "dimensions_mm_lead": null,
+      "country_of_origin_lead": null,
+      "device_weight_g_lead": "9.3",
+      "device_dimensions_mm_lead": "66 x 30.5 x 5",
+      "is_measured_outer_shipping_package": false,
+      "applies_to_all_sellers_or_revisions": false,
+      "notes": "PiShop DEVICE-only dimensions/weight; seller OOS. No padded outer package/weight, FlatRate fit, verified COO/dispatch postcode, service/basket/address quote or charges established."
+    }
+  ],
+  "rejected_model_assumptions": [
+    "250-SKU register is not the canonical356-entry catalogue.",
+    "Category averages, USD60/USD650 goods assumptions,1.2kg base weight and unmeasured packed dimensions are not evidence.",
+    "61 genuinely quotable rows is unsupported; no address-validated quotes or landed totals exist.",
+    "USPS14.65/25.80/36.10 values are verified only as conditional published retail Flat Rate references; no SKU fit or winner assigned.",
+    "Universal6percent duty plus2.5percent excise is not supported; do not replace with4percent across all rows either."
+  ]
+}

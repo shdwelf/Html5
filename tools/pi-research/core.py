@@ -56,6 +56,25 @@ def source_date_fields(source):
             "retrieval_timestamp_source": source.get("retrieval_timestamp_source")}
 
 
+def source_chronology_errors(source, reference_date):
+    """Validate declared chronology without consulting a host or publisher clock."""
+    errors = []
+    basis = source.get("review_date_basis", "reference-review-label")
+    if (not iso_date(source.get("review_date")) or not isinstance(basis, str)
+            or basis not in SOURCE_DATE_BASES):
+        errors.append("invalid source review date/basis")
+    elif basis == "reference-review-label" and source["review_date"] != reference_date:
+        errors.append("source reference label differs; declare a recorded-source-review-date")
+    stamp, receipt = source.get("independent_retrieval_timestamp"), source.get("retrieval_timestamp_source")
+    if stamp is not None and (not zoned_timestamp(stamp) or not isinstance(receipt, str) or not receipt.strip()):
+        errors.append("source retrieval timestamp needs an explicit timezone and receipt")
+    if stamp is None and receipt is not None:
+        errors.append("source retrieval timestamp receipt without a timestamp")
+    if "date_conflict" in source and not isinstance(source["date_conflict"], bool):
+        errors.append("source date conflict must be boolean")
+    return errors
+
+
 def identity(row):
     return row["family"], row["model"]
 
@@ -142,6 +161,8 @@ def eligibility_reasons(offer, ledger):
         reasons.append("configuration-not-identified")
     if offer.get("configuration_conflict"):
         reasons.append("configuration-conflict")
+    if offer.get("functional_condition_gap"):
+        reasons.append("functional-condition-gap")
     if offer.get("date_conflict") or any(
             ledger["sources"][sid].get("date_conflict")
             for sid in {offer["source_id"], offer.get("superseded_by_source_id")}
@@ -183,19 +204,7 @@ def validate(catalogue_bytes, rows, ledger, design):
     for sid, source in ledger["sources"].items():
         if not web_url(source.get("url")):
             errors.append("invalid source URL: " + sid)
-        basis = source.get("review_date_basis", "reference-review-label")
-        if (not iso_date(source.get("review_date")) or not isinstance(basis, str)
-                or basis not in SOURCE_DATE_BASES):
-            errors.append("invalid source review date/basis: " + sid)
-        elif basis == "reference-review-label" and source["review_date"] != reference_date:
-            errors.append("source reference label differs; declare a recorded-source-review-date: " + sid)
-        stamp, receipt = source.get("independent_retrieval_timestamp"), source.get("retrieval_timestamp_source")
-        if stamp is not None and (not zoned_timestamp(stamp) or not isinstance(receipt, str) or not receipt.strip()):
-            errors.append("source retrieval timestamp needs an explicit timezone and receipt: " + sid)
-        if stamp is None and receipt is not None:
-            errors.append("source retrieval timestamp receipt without a timestamp: " + sid)
-        if "date_conflict" in source and not isinstance(source["date_conflict"], bool):
-            errors.append("source date conflict must be boolean: " + sid)
+        errors.extend(error + ": " + sid for error in source_chronology_errors(source, reference_date))
     for seller_id, seller in ledger["sellers"].items():
         sid = seller.get("policy_source_id")
         if sid and sid not in source_ids:
@@ -213,6 +222,15 @@ def validate(catalogue_bytes, rows, ledger, design):
                 errors.append("missing superseding source: " + offer["id"])
         if offer.get("merchandise_review", {}).get("source_id") not in (None, offer["source_id"]):
             errors.append("stale explicit merchandise review: " + offer["id"])
+        history = offer.get("previous_observations", [])
+        if not isinstance(history, list):
+            errors.append("invalid offer observation history: " + offer["id"])
+            continue
+        for previous in history:
+            if (not isinstance(previous, dict) or previous.get("id") != offer["id"]
+                    or any(previous.get(field) != offer.get(field) for field in ("family", "model", "seller_id", "product_url"))
+                    or previous.get("source_id") not in source_ids):
+                errors.append("orphan/mismatched previous offer observation: " + offer["id"])
     check_ids = [c.get("id") for c in ledger["checks"]]
     if len(check_ids) != len(set(check_ids)) or None in check_ids:
         errors.append("missing/duplicate research check IDs")

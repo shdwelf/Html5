@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "scope": "Draft banking addendum only, not the full business/formation pack.",
+  "complete_business_pack": false,
+  "bank_account_or_retirement_case_approved": false,
+  "qualified_accounts": 0,
+  "entity_assessments": 5,
+  "individual_markdown_documents": 2,
+  "selected_reviewed_public_sources": 6,
+  "failed_directory_access_attempts": 1,
+  "zip_members": [
+    "banking-addendum/README.md",
+    "banking-addendum/SHA256SUMS.txt",
+    "banking-addendum/banking-addendum.html",
+    "banking-addendum/banking-policy.json",
+    "banking-addendum/banking-sources.json",
+    "banking-addendum/documents/04-ach-banking-checklist.md",
+    "banking-addendum/documents/05-calpers-direct-deposit-worksheet.md"
+  ],
+  "inputs": [
+    {
+      "path": "tools/business-pack/build-banking-addendum.mjs",
+      "bytes": 19224,
+      "sha256": "d59fc8c25cd939d0b3ad4df1e05b3b931d2481962da987c44b42a71df9d44559"
+    },
+    {
+      "path": "docs/business-structure-pack/README.md",
+      "bytes": 4516,
+      "sha256": "bbd3ec23eea0e7c240acb3d6bb71a1e089f5d292c36cea0a431de19867716535"
+    },
+    {
+      "path": "docs/business-structure-pack/banking-policy.json",
+      "bytes": 3228,
+      "sha256": "6f39c4fc7668a714d5444b86be94a1e97f83838858de9988e7baf9f055474af9"
+    },
+    {
+      "path": "docs/business-structure-pack/sources.json",
+      "bytes": 28815,
+      "sha256": "8d53355ddf5ced604c532e729737c433760ced619be83badd80bce8c3bd1f0bb"
+    },
+    {
+      "path": "docs/business-structure-pack/documents/04-ach-banking-checklist.md",
+      "bytes": 9589,
+      "sha256": "d7dd2f780b9ca18bb7f4674236865bca7f7a9935b2432792a8c9daae054cfe0a"
+    },
+    {
+      "path": "docs/business-structure-pack/documents/05-calpers-direct-deposit-worksheet.md",
+      "bytes": 8979,
+      "sha256": "939ecc2308483cebf9f4097645774934c4097f77ffc2f8fbfb9494c5352bfc63"
+    }
+  ],
+  "files": [
+    {
+      "path": "banking-addendum.html",
+      "bytes": 28868,
+      "sha256": "b7462ef133c00dbf213e31584dcb7ee8e754c4fa186e10a45c678c2d5857e934"
+    },
+    {
+      "path": "banking-sources.json",
+      "bytes": 5913,
+      "sha256": "ad469b46d888cf8e725035c01f712e7f1d0b1b02f7bc7cc37cfb2fb6b729d9b9"
+    },
+    {
+      "path": "banking-addendum.zip",
+      "bytes": 23041,
+      "sha256": "3abdbc3b805521f097d6797f201760020ecc32675aa0bf012e913aef34212041"
+    }
+  ]
+}

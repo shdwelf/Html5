@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "status": "draft-only",
+  "complete_business_pack": false,
+  "decision_basis": "Explicit user selection: ach-all. This supersedes the earlier direct-CHIPS restriction for every entity; there is no nonprofit exception.",
+  "standard": {
+    "required_capability": "verified-account-level-ACH-credit-receipt",
+    "permitted_operators": ["FedACH", "EPN"],
+    "documented_indirect_access_allowed": true,
+    "direct_chips_participation_required": false,
+    "direct_epn_participation_required": false,
+    "clearing_house_ownership_required": false,
+    "wire_instructions_alone_satisfy_ach": false,
+    "bank_brand_alone_satisfies_entity_or_product_match": false,
+    "account_opening_or_payer_acceptance_guaranteed": false,
+    "ach_origination_inferred_from_receiving_capability": false
+  },
+  "entities": [
+    {"id": "cayman-company", "description": "Proposed Cayman exempted company", "requires_ach_credit_receipt": true, "assessment_status": "unassessed"},
+    {"id": "us-manufacturing-corporation", "description": "Proposed US PCB corporation planning an S election", "requires_ach_credit_receipt": true, "assessment_status": "unassessed"},
+    {"id": "hosting-llc", "description": "Proposed Hosting LLC wholly owned by the US corporation", "requires_ach_credit_receipt": true, "assessment_status": "unassessed"},
+    {"id": "pcb-association-c6", "description": "Separate proposed section 501(c)(6) PCB association", "requires_ach_credit_receipt": true, "assessment_status": "unassessed"},
+    {"id": "chess-social-club-c7", "description": "Separate proposed section 501(c)(7) chess/social club", "requires_ach_credit_receipt": true, "assessment_status": "unassessed"}
+  ],
+  "independent_gates": [
+    "Exact contracting bank legal entity, branch and account-booking jurisdiction",
+    "Official licence/regulatory identity and account-product eligibility",
+    "Account legally titled to the actual entity, with authorized signatories",
+    "Bank-confirmed ACH receiving routing and product capability, including any authorized indirect path",
+    "Acceptance by the intended sender for the intended payment and account type",
+    "KYC, beneficial-ownership/control, source-of-funds and source-of-wealth evidence as requested",
+    "Fees, limits, holds, return/reversal handling and operational controls",
+    "Separate approval for any ACH origination, payroll or collection service"
+  ],
+  "bank_assessments": [],
+  "qualified_account_count": 0,
+  "personal_retirement": {
+    "separate_from_entity_banking": true,
+    "case_data_included": false,
+    "bank_rejection_reason_verified": false,
+    "entity_accounts_are_personal_pension_workarounds": false,
+    "worksheet": "documents/05-calpers-direct-deposit-worksheet.md"
+  },
+  "source_ids": ["FED-ACH", "TCH-EPN", "TCH-EPN-FAQ", "NACHA-ABOUT", "CALPERS-DD", "CALPERS-DD-FORM"],
+  "access_attempt_source_ids": ["FED-ROUTING-LOOKUP"],
+  "documents": ["documents/04-ach-banking-checklist.md", "documents/05-calpers-direct-deposit-worksheet.md"],
+  "privacy": "Public-safe blank templates only. Do not enter customer account numbers, SSNs, benefit identifiers, signatures, identity documents or private banking correspondence in this repository."
+}

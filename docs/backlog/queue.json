@@ -1599,7 +1599,8 @@
         "docs/catalogues/pi-research/validation.json",
         "docs/catalogues/pi-research/research-backlog.csv",
         "tools/pi-research/README.md",
-        ".github/instructions/pi-hardware-research.instructions.md"
+        ".github/instructions/pi-hardware-research.instructions.md",
+        "docs/catalogues/pi-carrier-evidence.json"
       ],
       "work": "Continue actual all-row price/shipping and authoritative EAGLE/BOM/component-source investigation, not another unchanged workbook or status-only round. Preserve missing/proprietary/unavailable design and quote gaps rather than fabricate completion.",
       "settledScope": {
@@ -1650,13 +1651,17 @@
         "nativeSourcePackage": "docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip",
         "readCurrentCountsFromValidation": true,
         "rowAccountingIsCompleteResearch": false,
-        "localIntegrityTestsAreFreshStockQuotesOrCadApproval": false
+        "localIntegrityTestsAreFreshStockQuotesOrCadApproval": false,
+        "carrierEvidence": "docs/catalogues/pi-carrier-evidence.json",
+        "carrierSources": "docs/catalogues/pi-research/carrier-source-notes.csv",
+        "conditionalCarrierReferences": "docs/catalogues/pi-research/carrier-reference-rates.csv",
+        "shippingInputGaps": "docs/catalogues/pi-research/shipping-input-gaps.csv"
       },
       "nextActions": [
-        "Reconcile evidence chronology against the trusted session date. Reference labels and publisher/server/commit/dispatch dates are not independent retrieval timestamps. Keep unresolved future/cached metadata conflicts ineligible; do not mass-redate historical observations or replay cache generators.",
-        "Take a bounded unresolved row tranche without dropping any of the 356; run actual separate exact-model condition checks, primary seller/configuration/stock/price/MOQ/currency review and preserve failures as scoped failures.",
-        "Consolidate actual-seller item baskets and track BOTH destination quote gaps. Published tariffs and anonymous ZIP-only displays are not address-validated shipping; unknown charges remain blank, never zero.",
-        "Establish exact PCB revision, authoritative full schematic/native source/BOM, per-file and embedded-library rights; pin commit/tree and file hashes. No PDF/module/footprint/mechanical model substitution or invented EAGLE circuit.",
+        "Continue after PI0009-PI0013 with truthful source-specific chronology. Trusted session date2026-11-17; preserve original source labels, prior offer observations and unresolved future/cached update/banner conflicts. Do not infer retrieval time from a summary, server, build or publisher timestamp; do not replay one-shot cache writers.",
+        "Next bounded exact-model tranche: PI0014/PI0015/PI0016 (Pi400/Pi500/Pi500+), preserving keyboard/layout/RAM/kit differences. Run separate new/used/refurbished/open-box searches and exact primary seller/configuration/price/stock/MOQ checks; retain failures and all356 original rows.",
+        "Preserve actual-seller alternatives and one unit per entry/condition/currency allocation. New Sickle Pi4B RAM alternatives are not extra units; PiShop/Adafruit refresh history is not an added unit. Both USVI lanes remain unquoted; device sizes, seller addresses and conditional tariffs never fill measured-package/origin/charge gaps.",
+        "Continue authoritative full nativeCAD/BOM/revision/rights discovery. PI0009-PI0013 bounded GitHub then actual Archive.org queries are not global absence; original A/B historical pending-fallback scope remains unchanged. Zero RP-008365 mechanical and RP-008366 reduced schematic are not full native circuits.",
         "Resolve complete orderable MPN/package/rating/tolerance/population and distributor stock/MOQ/packaging; perform real CAD opening/ERC/DRC and independent engineering only when authorized sources/toolchain permit, otherwise retain precise blockers.",
         "Update canonical evidence and CSV/XLSX/report/backlog, run the maintained offline build/check and independent controls, report exact new evidence IDs and actual coverage changes; do not replay one-shot cache writers."
       ],
@@ -1674,147 +1679,289 @@
         "No orders/payments/accounts, seller messages, forwarding bookings, full recipient address/contact submissions, connected-app writes/uploads or access-restriction bypass are authorized by this handoff."
       ],
       "lastBoundedFollowup": {
+        "id": "pi4-pi5-zero-four-condition-and-source-followup",
         "rows": [
-          "PI0001",
-          "PI0002"
+          "PI0009",
+          "PI0010",
+          "PI0011",
+          "PI0012",
+          "PI0013"
         ],
         "family": "Raspberry Pi",
         "models": [
-          "Pi 1 Model A",
-          "Pi 1 Model B"
+          "Pi 4 Model B",
+          "Pi 5",
+          "Pi Zero",
+          "Pi Zero W",
+          "Pi Zero 2 W"
         ],
         "reviewReferenceDate": "2026-11-17",
+        "reviewDateBasis": "recorded-source-review-date",
         "independentRetrievalTimestamp": null,
         "newSourceIds": [
-          "META-RPI1B-DOGPILE-N",
-          "META-RPI1B-BARE-U",
-          "META-RPI1B-LIBRE-R",
-          "META-RPI1B-UTILIBRE-O",
-          "RPI1A-PRIDOPIA-PRIMARY",
-          "RPI1B-EBAY-256054430084-PRIMARY",
-          "RPI1B-EBAY-227393741457-PRIMARY",
-          "RPI1B-EBAY-SEARCH-MIXED"
+          "RPI4B-Q3-N",
+          "RPI4B-Q3-U",
+          "RPI4B-Q3-R",
+          "RPI4B-Q3-O",
+          "RPI5-Q3-N",
+          "RPI5-Q3-U",
+          "RPI5-Q3-R",
+          "RPI5-Q3-O",
+          "RPIZERO-Q3-N",
+          "RPIZERO-Q3-U",
+          "RPIZERO-Q3-R",
+          "RPIZERO-Q3-O",
+          "RPIZW-Q3-N",
+          "RPIZW-Q3-U",
+          "RPIZW-Q3-R",
+          "RPIZW-Q3-O",
+          "RPIZ2W-Q3-N",
+          "RPIZ2W-Q3-U",
+          "RPIZ2W-Q3-R",
+          "RPIZ2W-Q3-O",
+          "META-RPI45Z-DOGPILE-N",
+          "META-RPI45Z-BARE-U",
+          "META-RPI45Z-LIBRE-R",
+          "META-RPI45Z-UTILIBRE-O",
+          "META-RPI45Z-SEARX-DIRECTORY",
+          "RPI4B-PS4GB-PRIMARY-REVIEW",
+          "RPI5-PS2GB-PRIMARY-REVIEW",
+          "RPIZERO-PS-PRIMARY-REVIEW",
+          "RPIZW-PS-PRIMARY-REVIEW",
+          "RPIZ2W-PS-PRIMARY-REVIEW",
+          "RPI5-ADA6007-PRIMARY-REVIEW",
+          "RPI4B-SICKLE2GB-PRIMARY",
+          "RPI4B-SICKLE4GB-PRIMARY",
+          "RPI4B-SICKLE8GB-PRIMARY",
+          "RPIZERO-EBAY168833558035-PRIMARY",
+          "RPI5-EBAY198834317102-KIT",
+          "RPIZERO-EBAY198604362911-DAMAGED",
+          "RPIZW-EBAY206716390541-PRIMARY",
+          "RPIZW-EBAY227590488772-OPENBOX",
+          "RPIZERO-EBAY137815050885-SOLD",
+          "RPIZ2W-EBAY206654182299-SOLD",
+          "RPI4B-COMPILED-REFURB-INR",
+          "RPI5-REPAIRTECH-REFURB-RANGE",
+          "RPIZ2W-ROKLAND-VARIANTS",
+          "RPI4B-SICKLE-STORE-API",
+          "RPI45Z-PS-SHIPPING-POLICY",
+          "RPI45Z-PS-USVI-SUPPORT",
+          "RPI4B-SICKLE-SHIPPING"
         ],
         "newCheckIds": [
-          "C0274",
-          "C0275",
-          "C0276",
-          "C0277",
-          "C0278",
-          "C0279",
-          "C0280",
-          "C0281"
+          "C0326",
+          "C0327",
+          "C0328",
+          "C0329",
+          "C0330",
+          "C0331",
+          "C0332",
+          "C0333",
+          "C0334",
+          "C0335",
+          "C0336",
+          "C0337",
+          "C0338",
+          "C0339",
+          "C0340",
+          "C0341",
+          "C0342",
+          "C0343",
+          "C0344",
+          "C0345",
+          "C0346",
+          "C0347",
+          "C0348",
+          "C0349",
+          "C0350",
+          "C0351",
+          "C0352",
+          "C0353",
+          "C0354",
+          "C0355",
+          "C0356",
+          "C0357",
+          "C0358",
+          "C0359",
+          "C0360",
+          "C0361",
+          "C0362",
+          "C0363",
+          "C0364",
+          "C0365",
+          "C0366",
+          "C0367",
+          "C0368",
+          "C0369",
+          "C0370",
+          "C0371",
+          "C0372",
+          "C0373"
         ],
         "newOfferIds": [
-          "O0303",
-          "O0304",
-          "O0305"
+          "O0315",
+          "O0316",
+          "O0317",
+          "O0318",
+          "O0319",
+          "O0320",
+          "O0321",
+          "O0322",
+          "O0323",
+          "O0324",
+          "O0325",
+          "O0326",
+          "O0327",
+          "O0328"
         ],
-        "sourceRecordsBeforeAfter": [
-          353,
-          361
+        "refreshedOfferIds": [
+          "O0079",
+          "O0068",
+          "O0087",
+          "O0085",
+          "O0076",
+          "O0167"
         ],
-        "offerRecordsBeforeAfter": [
-          302,
-          305
+        "eligibleOfferIdsAdded": [
+          "O0315",
+          "O0317",
+          "O0321"
         ],
-        "researchChecksBeforeAfter": [
-          273,
-          281
-        ],
-        "sellersBeforeAfter": [
-          82,
-          85
+        "eligibleOfferIdsWithdrawn": [
+          "O0167"
         ],
         "methodAttemptsBeforeAfter": [
-          20,
-          24
+          49,
+          74
+        ],
+        "sourceRecordsBeforeAfter": [
+          405,
+          453
+        ],
+        "offerRecordsBeforeAfter": [
+          314,
+          328
+        ],
+        "researchChecksBeforeAfter": [
+          325,
+          373
+        ],
+        "sellersBeforeAfter": [
+          91,
+          101
+        ],
+        "eligibleOffersBeforeAfter": [
+          40,
+          42
         ],
         "independentNewRowCoverageBeforeAfter": [
-          4,
-          4
+          10,
+          15
         ],
         "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
-          3,
-          4
+          10,
+          15
+        ],
+        "primaryNewRowCoverageBeforeAfter": [
+          65,
+          68
+        ],
+        "primaryUsedRefurbishedRowCoverageBeforeAfter": [
+          10,
+          15
         ],
         "designDispositionRowsBeforeAfter": [
-          39,
-          41
+          47,
+          52
         ],
-        "result": "Eight new sources/checks, three excluded exact-model offer leads, three actual sellers and two documentation-only design dispositions. Pridopia Model A GBP20/OOS has unstated condition. Partial Used Model B listings USD34.99 and USD22 retain default-mainland/post-reference delivery and configuration/stock caveats, never eligible current prices or USVI quotes. Dogpile failure, Bare/Libre empty and all three Utilibre chunks remain honest scoped outcomes. GitHub model/history/notice content hashes are verified; no native circuit/BOM or independent rights conclusion follows.",
-        "eligibleOffersAdded": 0,
+        "result": "Twenty separate condition queries plus five requested-method attempts, nineteen primary item pages, one public seller API and three shipping policies; 14 new offer/lead records and six existing-item refreshes. Three new eligible USED item offers across Pi4B and ZeroW; prior Adafruit6007 current eligibility withdrawn for future-banner conflict (old observation preserved). Kits, damaged-camera unit, sold items, unselected/refurbished/range/currency and cached-date conflicts remain excluded. Five new bounded design dispositions with byte-verified official documentation, actual GitHub then Archive.org fallback and corrected swapped Zero document labels; no full native CAD/BOM/rights, destination freight/landed quote or engineering acceptance. All356 rows stay open.",
+        "eligibleOffersAdded": 3,
+        "eligibleOffersWithdrawn": 1,
+        "netEligibleOfferChange": 2,
         "validatedQuotesAdded": 0,
         "nativeDesignsAdded": 0,
         "dateConflictsGloballyResolved": false,
-        "oldSourceOfferAndCheckFactsPreserved": true,
-        "designEvidence": {
-          "currentCommit": "adc6175c45fda13ab7f9930436e181811b5dd46a",
-          "currentRootTree": "a381fde90e66a4bfe0560e3aabdfdac57ee35228",
-          "historicalCommit": "0e86773f5170f708f306471960dcdb66e263ebed",
-          "historicalRootTree": "52b76addde87737effb0b5f15e23003ac51720db",
-          "newCurrentFilesRead": [
-            "LICENSE.md",
-            "documentation/asciidoc/computers/sbcs/sbc-models.adoc"
-          ],
-          "historicalSourceIds": [
-            "RPI-DOCS-HISTORICAL-SCHEMATICS",
-            "RPI-DOCS-HISTORICAL-LICENCE"
-          ],
-          "lengthGitBlobSha1AndSha256Verified": true,
-          "originalCodeExecuted": false,
-          "archiveFallback": "pending-not-queried-in-this-tranche-configured-network-restriction",
-          "fullNativeDesignAdded": false,
-          "blanketCircuitRightsApproved": false
-        },
-        "nextTranche": "Continue unresolved exact-condition primary listings and PCB/RAM/condition/date/ready-stock verification for PI0001/PI0002; next bounded model rows PI0003/PI0004 must stay distinct A+/B+. Continue legitimate GitHub native-source/BOM investigation and Archive.org fallback only when access permits; no seller/address/transaction or independent approval authority is implied.",
-        "localValidation": {
-          "pythonCases": 55,
-          "policyNodeCases": 3,
-          "failed": 0,
-          "skipped": 0,
-          "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
-          "buildLog": ".cache/pi-research-followup/logs/source-chronology/build.log",
-          "testLog": ".cache/pi-research-followup/logs/source-chronology/python-tests.log",
-          "checkLog": ".cache/pi-research-followup/logs/source-chronology/offline-check.log",
-          "policyLog": ".cache/pi-research-followup/logs/source-chronology/corpus-policy.tap",
-          "commandExitReceipt": ".cache/pi-research-followup/logs/source-chronology/command-exits.json",
-          "outputManifestSha256": "7e02a5dc27c75fa6f2df787aca58ac2933a91831b0cf67b2a38818240b9c315e",
-          "originalCatalogueRegisterSourceLockAndNativeZipUnchanged": true,
-          "nativeCadOpened": false,
-          "ercRun": false,
-          "drcRun": false,
-          "combinedRegressionReceipt": ".cache/pi-research-followup/logs/chronology-final-regression/regression-exits.json"
-        },
-        "preChronologyValidation": {
-          "pythonCases": 52,
-          "policyNodeCases": 3,
-          "failed": 0,
-          "skipped": 0,
-          "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
-          "buildLog": ".cache/pi-research-followup/logs/build.log",
-          "testLog": ".cache/pi-research-followup/logs/python-tests.log",
-          "checkLog": ".cache/pi-research-followup/logs/offline-check.log",
-          "policyLog": ".cache/pi-research-followup/logs/corpus-policy.tap",
-          "commandExitReceipt": ".cache/pi-research-followup/logs/command-exits.json",
-          "outputManifestSha256": "5ec861e0da06a72a86e9e5cc0d525be75399e47d74209b553774750530d44d26",
-          "originalCatalogueRegisterSourceLockAndNativeZipUnchanged": true,
-          "nativeCadOpened": false,
-          "ercRun": false,
-          "drcRun": false,
-          "combinedRegressionReceipt": ".cache/pi-research-followup/logs/final-regression/regression-exits.json"
-        },
         "sourceChronology": {
-          "perSourceReviewDateBasisValidated": true,
-          "differentRecordedReviewDateSupported": true,
-          "independentRetrievalTimestampPreservedWhenReceipted": true,
+          "trustedSessionDate": "2026-11-17",
+          "oldSourceLabelsPreserved": true,
+          "previousOfferObservationsPreserved": true,
           "realIndependentRetrievalTimestampAdded": false,
-          "currentEightSourceDates": "explicit editorial reference-review-label only; retrieval timestamps remain null",
-          "dateConflictsCleared": false,
-          "oldSourceLabelsMassRedated": false,
-          "preRebuildFreshnessFailure": ".cache/pi-research-followup/logs/source-chronology-python.log",
-          "scope": "Chronology representation/validation and three authored synthetic controls, not a recovered observation time or new stock/quote evidence."
-        }
+          "sourceFutureUpdateOrBannerConflictsRetained": true,
+          "prospectiveDeliveryAloneIsDateConflict": false,
+          "refreshedItemCreatesAdditionalAllocatedUnit": false
+        },
+        "designEvidence": {
+          "archiveFallback": "performed-after-bounded-github-searches-not-global-absence",
+          "newExternalSourceIds": [
+            "RPI45-DOCS-PIN-REVIEW",
+            "RPIZERO-DOCS-PIN-REVIEW",
+            "RPI-DOCS-LICENSE-PIN-REVIEW",
+            "RPI4-GITHUB-NATIVE-BOUNDED",
+            "RPI5-GITHUB-NATIVE-BOUNDED",
+            "RPIZERO-GITHUB-NATIVE-BOUNDED",
+            "RPI45Z-ARCHIVE-BROAD",
+            "RPI4-ARCHIVE-BOUNDED",
+            "RPI5-ARCHIVE-BOUNDED",
+            "RPIZERO-ARCHIVE-BOUNDED",
+            "RPI4-ARCHIVE-REDUCED-METADATA",
+            "RPI4-OFFICIAL-REDUCED",
+            "RPIZ2W-OFFICIAL-REDUCED",
+            "RPIZW-OFFICIAL-REDUCED",
+            "RPIZERO-MISLABELED-MECHANICAL",
+            "RPIZERO-CORRECT-REDUCED"
+          ],
+          "officialOrgCodeQueries": 3,
+          "archiveBroadResults": 15,
+          "archiveTitlePi4Results": 1,
+          "archiveTitlePi5Results": 0,
+          "archiveTitleZeroResults": 1,
+          "fullNativeDesignAdded": false,
+          "blanketCircuitRightsApproved": false,
+          "zeroDocumentLabelCorrection": "RP-008365-DS mechanical rev1.2; RP-008366-DS reduced schematic rev1.3/2016-11-16, neither native CAD/BOM"
+        },
+        "carrierEvidence": {
+          "separateFromPriceSourceCount": true,
+          "sourceRecords": 13,
+          "sourceRecordsBefore": 8,
+          "sourceIdsAlsoInPriceLedger": [
+            "RPI45Z-PS-SHIPPING-POLICY",
+            "RPI45Z-PS-USVI-SUPPORT",
+            "RPI4B-SICKLE-SHIPPING",
+            "RPIZERO-PS-PRIMARY-REVIEW",
+            "RPIZW-PS-PRIMARY-REVIEW"
+          ],
+          "doNotSumSourceCounts": true,
+          "conditionalReferences": 6,
+          "entryDestinationInputGaps": 712,
+          "measuredOuterPackages": 0,
+          "validatedQuotes": 0,
+          "acceptedChargesAdded": false,
+          "deviceOnlyLeadsAdded": 2,
+          "categoryPackingModelOrUniversalTaxAssumptionsAdopted": false,
+          "sourceSpecificChronologyTested": true
+        },
+        "localValidation": {
+          "pythonCases": 76,
+          "policyNodeCases": 3,
+          "failed": 0,
+          "skipped": 0,
+          "all36OutputContentsRetainedHashesAndManifestInputsMatch": true,
+          "workbookSheets": 25,
+          "buildLog": ".cache/pi-4-zero-followup/build-confirmed.log",
+          "testLog": ".cache/pi-4-zero-followup/tests-confirmed.log",
+          "checkLog": ".cache/pi-4-zero-followup/freshness-confirmed.log",
+          "policyLog": ".cache/pi-4-zero-followup/policy-confirmed.tap",
+          "outputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
+          "nativeCadOpened": false,
+          "ercRun": false,
+          "drcRun": false,
+          "scope": "Local offline research-integrity controls only, not current physical stock, USVI orderability, fresh full retained-suite/browser/CI, independent rights or manufacturing acceptance.",
+          "focusedNodeCases": 56,
+          "focusedNodeIncludesThreeHardwarePolicyCases": true,
+          "focusedNodeLog": ".cache/pi-4-zero-followup/focused-node-confirmed.tap",
+          "focusedNodeCommand": "node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs"
+        },
+        "nextTranche": "PI0014-PI0016 (Pi400, Pi500, Pi500+; preserve exact keyboard/layout/RAM/kit identity): actual separate new/used/refurbished/open-box queries, exact primary seller/configuration/stock/MOQ and both-lane shipment inputs, then authoritative full nativeCAD/BOM/rights discovery. Revisit excluded Pi4/Pi5/Zero condition/chronology and native gaps without replaying writers or assuming a freight/tax model."
       },
       "boundedFollowups": [
         {
@@ -2022,6 +2169,566 @@
             "preRebuildFreshnessFailure": ".cache/pi-research-followup/logs/source-chronology-python.log",
             "scope": "Chronology representation/validation and three authored synthetic controls, not a recovered observation time or new stock/quote evidence."
           }
+        },
+        {
+          "rows": [
+            "PI0003",
+            "PI0004"
+          ],
+          "family": "Raspberry Pi",
+          "models": [
+            "Pi 1 Model A+",
+            "Pi 1 Model B+"
+          ],
+          "reviewReferenceDate": "2026-11-17",
+          "independentRetrievalTimestamp": null,
+          "newSourceIds": [
+            "RPI1AP-QUERY-N",
+            "RPI1AP-QUERY-U",
+            "RPI1AP-QUERY-R",
+            "RPI1BP-QUERY-N",
+            "RPI1BP-QUERY-U",
+            "RPI1BP-QUERY-R",
+            "RPI1AP-QUERY-O",
+            "RPI1BP-QUERY-O",
+            "RPI1AP-DK-SC0562",
+            "RPI1BP-ADA1914",
+            "RPI1BP-EBAY117441820618",
+            "RPI1BP-NEWARK68X0156",
+            "RPI1BP-EBAY116769560189",
+            "RPI1AP-OFFICIAL",
+            "RPI1BP-OFFICIAL"
+          ],
+          "newCheckIds": [
+            "C0282",
+            "C0283",
+            "C0284",
+            "C0285",
+            "C0286",
+            "C0287",
+            "C0288",
+            "C0289",
+            "C0290",
+            "C0291",
+            "C0292",
+            "C0293",
+            "C0294",
+            "C0295",
+            "C0296"
+          ],
+          "newOfferIds": [
+            "O0306",
+            "O0307",
+            "O0308",
+            "O0309"
+          ],
+          "sourceRecordsBeforeAfter": [
+            361,
+            376
+          ],
+          "offerRecordsBeforeAfter": [
+            305,
+            309
+          ],
+          "researchChecksBeforeAfter": [
+            281,
+            296
+          ],
+          "sellersBeforeAfter": [
+            85,
+            88
+          ],
+          "methodAttemptsBeforeAfter": [
+            24,
+            33
+          ],
+          "independentNewRowCoverageBeforeAfter": [
+            4,
+            6
+          ],
+          "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
+            4,
+            6
+          ],
+          "designDispositionRowsBeforeAfter": [
+            41,
+            43
+          ],
+          "result": "Eight actual separate condition queries; five primary attempts (one HTTP500), two official identity pages; four excluded offers. Sold lot, future/cached metadata, configuration/quantity-one gaps remain ineligible. Official A+/B+ documentation is not native CAD/BOM; no new destination quote, landed total, eligible offer or approval. All356 entries remain open; hardware research is not complete.",
+          "eligibleOffersAdded": 0,
+          "validatedQuotesAdded": 0,
+          "nativeDesignsAdded": 0,
+          "dateConflictsGloballyResolved": false,
+          "oldSourceOfferAndCheckFactsPreserved": true,
+          "designEvidence": {
+            "archiveFallback": "pending-not-queried-in-this-tranche-configured-network-restriction",
+            "fullNativeDesignAdded": false,
+            "blanketCircuitRightsApproved": false
+          },
+          "nextTranche": "All356 remain open. Resolve original/plus-model stock/PCB/condition/configuration and actual address-validated quotes for BOTH USVI ZIPs. Next Pi2/3/Zero families and legitimate native CAD/BOM gaps; no substitution or manufactured completion.",
+          "localValidation": {
+            "pythonCases": 57,
+            "policyNodeCases": 3,
+            "failed": 0,
+            "skipped": 0,
+            "all33OutputContentsRetainedHashesAndManifestInputsMatch": true,
+            "buildLog": ".cache/pi-next-tranche/build.log",
+            "testLog": ".cache/pi-next-tranche/python-tests.log",
+            "checkLog": ".cache/pi-next-tranche/offline-check.log",
+            "policyLog": ".cache/pi-next-tranche/policy.tap",
+            "outputManifestSha256": "3f70d596fa6d75b2a25592981e16a48176faf5cf439820f7dab11f80e2b46576",
+            "originalCatalogueRegisterSourceLockAndNativeZipUnchanged": true,
+            "nativeCadOpened": false,
+            "ercRun": false,
+            "drcRun": false
+          }
+        },
+        {
+          "id": "pi2-pi3-four-condition-and-shipping-input-followup",
+          "rows": [
+            "PI0005",
+            "PI0006",
+            "PI0007",
+            "PI0008"
+          ],
+          "family": "Raspberry Pi",
+          "models": [
+            "Pi 2 Model B",
+            "Pi 3 Model A+",
+            "Pi 3 Model B",
+            "Pi 3 Model B+"
+          ],
+          "reviewReferenceDate": "2026-11-17",
+          "reviewDateBasis": "reference-review-label",
+          "independentRetrievalTimestamp": null,
+          "newSourceIds": [
+            "RPI2B-Q2-N",
+            "RPI2B-Q2-U",
+            "RPI3AP-Q2-N",
+            "RPI3AP-Q2-U",
+            "RPI3B-Q2-N",
+            "RPI3B-Q2-U",
+            "RPI3BP-Q2-N",
+            "RPI3BP-Q2-U",
+            "RPI2B-Q2-R",
+            "RPI2B-Q2-O",
+            "RPI3AP-Q2-R",
+            "RPI3AP-Q2-O",
+            "RPI3B-Q2-R",
+            "RPI3B-Q2-O",
+            "RPI3BP-Q2-R",
+            "RPI3BP-Q2-O",
+            "RPI3B-PS-CORROBORATE",
+            "RPI3BP-PS-CORROBORATE",
+            "RPI3AP-SPARKFUN-15139",
+            "RPI2B-EBAY405815746463-REDIRECT",
+            "RPI2B-EBAY116745427854-REDIRECT",
+            "RPI3B-VILARGE-OOS-REFRESH",
+            "RPI3B-GIGAPARTS-OOS",
+            "RPI3BP-EBAY334587872906-SOLD",
+            "RPI3AP-SEEED-102110207",
+            "RPI2B-OFFICIAL-IDENTITY",
+            "RPI3AP-OFFICIAL-IDENTITY",
+            "RPI3B-OFFICIAL-IDENTITY",
+            "RPI3BP-OFFICIAL-IDENTITY"
+          ],
+          "newCheckIds": [
+            "C0297",
+            "C0298",
+            "C0299",
+            "C0300",
+            "C0301",
+            "C0302",
+            "C0303",
+            "C0304",
+            "C0305",
+            "C0306",
+            "C0307",
+            "C0308",
+            "C0309",
+            "C0310",
+            "C0311",
+            "C0312",
+            "C0313",
+            "C0314",
+            "C0315",
+            "C0316",
+            "C0317",
+            "C0318",
+            "C0319",
+            "C0320",
+            "C0321",
+            "C0322",
+            "C0323",
+            "C0324",
+            "C0325"
+          ],
+          "newOfferIds": [
+            "O0310",
+            "O0311",
+            "O0312",
+            "O0313",
+            "O0314"
+          ],
+          "sourceRecordsBeforeAfter": [
+            376,
+            405
+          ],
+          "offerRecordsBeforeAfter": [
+            309,
+            314
+          ],
+          "researchChecksBeforeAfter": [
+            296,
+            325
+          ],
+          "sellersBeforeAfter": [
+            88,
+            91
+          ],
+          "methodAttemptsBeforeAfter": [
+            33,
+            49
+          ],
+          "independentNewRowCoverageBeforeAfter": [
+            6,
+            10
+          ],
+          "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
+            6,
+            10
+          ],
+          "designDispositionRowsBeforeAfter": [
+            43,
+            47
+          ],
+          "result": "Sixteen actual separate new/used/refurbished/open-box queries, nine product-page observations (two redirects), four bounded official identity pages, five excluded offer records and three new actual sellers. PiShop O0083/O0155 corroborated, not duplicated. No new eligible item offer, address-validated freight/landed quote, native CAD/BOM, rights approval or engineering acceptance. See separate carrier reference/gap tables for conditional tariffs and unestablished weights/outer packaging. All356 research rows remain open.",
+          "eligibleOffersAdded": 0,
+          "validatedQuotesAdded": 0,
+          "nativeDesignsAdded": 0,
+          "dateConflictsGloballyResolved": false,
+          "priorSourceEditsDisclosed": [
+            "Earlier plus-source review bases relabelled as editorial reference labels, not recovered retrieval dates.",
+            "O0309 prospective-delivery-only date flag removed; configuration, quantity-one and destination evidence still exclude it. No general chronology acceptance."
+          ],
+          "designEvidence": {
+            "archiveFallback": "pending-not-queried-in-this-tranche-configured-network-restriction",
+            "fullNativeDesignAdded": false,
+            "blanketCircuitRightsApproved": false
+          },
+          "carrierEvidence": {
+            "separateFromPriceSourceCount": true,
+            "sourceRecords": 8,
+            "conditionalReferences": 6,
+            "entryDestinationInputGaps": 712,
+            "measuredOuterPackages": 0,
+            "validatedQuotes": 0,
+            "acceptedChargesAdded": false,
+            "categoryPackingModelOrUniversalTaxAssumptionsAdopted": false
+          },
+          "nextTranche": "All356 rows remain open. Continue actual exact-condition seller/orderability checks and measured shipment/origin/service evidence for BOTH distinct destinations. Conditional carrier tariffs do not assign boxes or create landed quotes. Continue legitimate full-native-CAD/BOM/rights work and independent engineering gates without substituting reduced PDFs or invented circuits.",
+          "localValidation": {
+            "pythonCases": 63,
+            "policyNodeCases": 3,
+            "failed": 0,
+            "skipped": 0,
+            "all36OutputContentsRetainedHashesAndManifestInputsMatch": true,
+            "workbookSheets": 25,
+            "buildLog": ".cache/pi-carrier-tranche/build.log",
+            "testLog": ".cache/pi-carrier-tranche/tests-confirmed-run.log",
+            "checkLog": ".cache/pi-carrier-tranche/freshness-confirmed.log",
+            "policyLog": ".cache/pi-carrier-tranche/policy-confirmed.tap",
+            "outputManifestSha256": "eadf3ba70f0a2767f01aaa8702dd5535b010f73b09672d7c65ddb5584b8a8883",
+            "nativeCadOpened": false,
+            "ercRun": false,
+            "drcRun": false,
+            "scope": "Current local offline research-integrity tests only; no fresh full retained-suite browser/Node/CI receipt or native/rights/manufacturing acceptance is inferred."
+          }
+        },
+        {
+          "id": "pi4-pi5-zero-four-condition-and-source-followup",
+          "rows": [
+            "PI0009",
+            "PI0010",
+            "PI0011",
+            "PI0012",
+            "PI0013"
+          ],
+          "family": "Raspberry Pi",
+          "models": [
+            "Pi 4 Model B",
+            "Pi 5",
+            "Pi Zero",
+            "Pi Zero W",
+            "Pi Zero 2 W"
+          ],
+          "reviewReferenceDate": "2026-11-17",
+          "reviewDateBasis": "recorded-source-review-date",
+          "independentRetrievalTimestamp": null,
+          "newSourceIds": [
+            "RPI4B-Q3-N",
+            "RPI4B-Q3-U",
+            "RPI4B-Q3-R",
+            "RPI4B-Q3-O",
+            "RPI5-Q3-N",
+            "RPI5-Q3-U",
+            "RPI5-Q3-R",
+            "RPI5-Q3-O",
+            "RPIZERO-Q3-N",
+            "RPIZERO-Q3-U",
+            "RPIZERO-Q3-R",
+            "RPIZERO-Q3-O",
+            "RPIZW-Q3-N",
+            "RPIZW-Q3-U",
+            "RPIZW-Q3-R",
+            "RPIZW-Q3-O",
+            "RPIZ2W-Q3-N",
+            "RPIZ2W-Q3-U",
+            "RPIZ2W-Q3-R",
+            "RPIZ2W-Q3-O",
+            "META-RPI45Z-DOGPILE-N",
+            "META-RPI45Z-BARE-U",
+            "META-RPI45Z-LIBRE-R",
+            "META-RPI45Z-UTILIBRE-O",
+            "META-RPI45Z-SEARX-DIRECTORY",
+            "RPI4B-PS4GB-PRIMARY-REVIEW",
+            "RPI5-PS2GB-PRIMARY-REVIEW",
+            "RPIZERO-PS-PRIMARY-REVIEW",
+            "RPIZW-PS-PRIMARY-REVIEW",
+            "RPIZ2W-PS-PRIMARY-REVIEW",
+            "RPI5-ADA6007-PRIMARY-REVIEW",
+            "RPI4B-SICKLE2GB-PRIMARY",
+            "RPI4B-SICKLE4GB-PRIMARY",
+            "RPI4B-SICKLE8GB-PRIMARY",
+            "RPIZERO-EBAY168833558035-PRIMARY",
+            "RPI5-EBAY198834317102-KIT",
+            "RPIZERO-EBAY198604362911-DAMAGED",
+            "RPIZW-EBAY206716390541-PRIMARY",
+            "RPIZW-EBAY227590488772-OPENBOX",
+            "RPIZERO-EBAY137815050885-SOLD",
+            "RPIZ2W-EBAY206654182299-SOLD",
+            "RPI4B-COMPILED-REFURB-INR",
+            "RPI5-REPAIRTECH-REFURB-RANGE",
+            "RPIZ2W-ROKLAND-VARIANTS",
+            "RPI4B-SICKLE-STORE-API",
+            "RPI45Z-PS-SHIPPING-POLICY",
+            "RPI45Z-PS-USVI-SUPPORT",
+            "RPI4B-SICKLE-SHIPPING"
+          ],
+          "newCheckIds": [
+            "C0326",
+            "C0327",
+            "C0328",
+            "C0329",
+            "C0330",
+            "C0331",
+            "C0332",
+            "C0333",
+            "C0334",
+            "C0335",
+            "C0336",
+            "C0337",
+            "C0338",
+            "C0339",
+            "C0340",
+            "C0341",
+            "C0342",
+            "C0343",
+            "C0344",
+            "C0345",
+            "C0346",
+            "C0347",
+            "C0348",
+            "C0349",
+            "C0350",
+            "C0351",
+            "C0352",
+            "C0353",
+            "C0354",
+            "C0355",
+            "C0356",
+            "C0357",
+            "C0358",
+            "C0359",
+            "C0360",
+            "C0361",
+            "C0362",
+            "C0363",
+            "C0364",
+            "C0365",
+            "C0366",
+            "C0367",
+            "C0368",
+            "C0369",
+            "C0370",
+            "C0371",
+            "C0372",
+            "C0373"
+          ],
+          "newOfferIds": [
+            "O0315",
+            "O0316",
+            "O0317",
+            "O0318",
+            "O0319",
+            "O0320",
+            "O0321",
+            "O0322",
+            "O0323",
+            "O0324",
+            "O0325",
+            "O0326",
+            "O0327",
+            "O0328"
+          ],
+          "refreshedOfferIds": [
+            "O0079",
+            "O0068",
+            "O0087",
+            "O0085",
+            "O0076",
+            "O0167"
+          ],
+          "eligibleOfferIdsAdded": [
+            "O0315",
+            "O0317",
+            "O0321"
+          ],
+          "eligibleOfferIdsWithdrawn": [
+            "O0167"
+          ],
+          "methodAttemptsBeforeAfter": [
+            49,
+            74
+          ],
+          "sourceRecordsBeforeAfter": [
+            405,
+            453
+          ],
+          "offerRecordsBeforeAfter": [
+            314,
+            328
+          ],
+          "researchChecksBeforeAfter": [
+            325,
+            373
+          ],
+          "sellersBeforeAfter": [
+            91,
+            101
+          ],
+          "eligibleOffersBeforeAfter": [
+            40,
+            42
+          ],
+          "independentNewRowCoverageBeforeAfter": [
+            10,
+            15
+          ],
+          "independentUsedRefurbishedGroupRowCoverageBeforeAfter": [
+            10,
+            15
+          ],
+          "primaryNewRowCoverageBeforeAfter": [
+            65,
+            68
+          ],
+          "primaryUsedRefurbishedRowCoverageBeforeAfter": [
+            10,
+            15
+          ],
+          "designDispositionRowsBeforeAfter": [
+            47,
+            52
+          ],
+          "result": "Twenty separate condition queries plus five requested-method attempts, nineteen primary item pages, one public seller API and three shipping policies; 14 new offer/lead records and six existing-item refreshes. Three new eligible USED item offers across Pi4B and ZeroW; prior Adafruit6007 current eligibility withdrawn for future-banner conflict (old observation preserved). Kits, damaged-camera unit, sold items, unselected/refurbished/range/currency and cached-date conflicts remain excluded. Five new bounded design dispositions with byte-verified official documentation, actual GitHub then Archive.org fallback and corrected swapped Zero document labels; no full native CAD/BOM/rights, destination freight/landed quote or engineering acceptance. All356 rows stay open.",
+          "eligibleOffersAdded": 3,
+          "eligibleOffersWithdrawn": 1,
+          "netEligibleOfferChange": 2,
+          "validatedQuotesAdded": 0,
+          "nativeDesignsAdded": 0,
+          "dateConflictsGloballyResolved": false,
+          "sourceChronology": {
+            "trustedSessionDate": "2026-11-17",
+            "oldSourceLabelsPreserved": true,
+            "previousOfferObservationsPreserved": true,
+            "realIndependentRetrievalTimestampAdded": false,
+            "sourceFutureUpdateOrBannerConflictsRetained": true,
+            "prospectiveDeliveryAloneIsDateConflict": false,
+            "refreshedItemCreatesAdditionalAllocatedUnit": false
+          },
+          "designEvidence": {
+            "archiveFallback": "performed-after-bounded-github-searches-not-global-absence",
+            "newExternalSourceIds": [
+              "RPI45-DOCS-PIN-REVIEW",
+              "RPIZERO-DOCS-PIN-REVIEW",
+              "RPI-DOCS-LICENSE-PIN-REVIEW",
+              "RPI4-GITHUB-NATIVE-BOUNDED",
+              "RPI5-GITHUB-NATIVE-BOUNDED",
+              "RPIZERO-GITHUB-NATIVE-BOUNDED",
+              "RPI45Z-ARCHIVE-BROAD",
+              "RPI4-ARCHIVE-BOUNDED",
+              "RPI5-ARCHIVE-BOUNDED",
+              "RPIZERO-ARCHIVE-BOUNDED",
+              "RPI4-ARCHIVE-REDUCED-METADATA",
+              "RPI4-OFFICIAL-REDUCED",
+              "RPIZ2W-OFFICIAL-REDUCED",
+              "RPIZW-OFFICIAL-REDUCED",
+              "RPIZERO-MISLABELED-MECHANICAL",
+              "RPIZERO-CORRECT-REDUCED"
+            ],
+            "officialOrgCodeQueries": 3,
+            "archiveBroadResults": 15,
+            "archiveTitlePi4Results": 1,
+            "archiveTitlePi5Results": 0,
+            "archiveTitleZeroResults": 1,
+            "fullNativeDesignAdded": false,
+            "blanketCircuitRightsApproved": false,
+            "zeroDocumentLabelCorrection": "RP-008365-DS mechanical rev1.2; RP-008366-DS reduced schematic rev1.3/2016-11-16, neither native CAD/BOM"
+          },
+          "carrierEvidence": {
+            "separateFromPriceSourceCount": true,
+            "sourceRecords": 13,
+            "sourceRecordsBefore": 8,
+            "sourceIdsAlsoInPriceLedger": [
+              "RPI45Z-PS-SHIPPING-POLICY",
+              "RPI45Z-PS-USVI-SUPPORT",
+              "RPI4B-SICKLE-SHIPPING",
+              "RPIZERO-PS-PRIMARY-REVIEW",
+              "RPIZW-PS-PRIMARY-REVIEW"
+            ],
+            "doNotSumSourceCounts": true,
+            "conditionalReferences": 6,
+            "entryDestinationInputGaps": 712,
+            "measuredOuterPackages": 0,
+            "validatedQuotes": 0,
+            "acceptedChargesAdded": false,
+            "deviceOnlyLeadsAdded": 2,
+            "categoryPackingModelOrUniversalTaxAssumptionsAdopted": false,
+            "sourceSpecificChronologyTested": true
+          },
+          "localValidation": {
+            "pythonCases": 76,
+            "policyNodeCases": 3,
+            "failed": 0,
+            "skipped": 0,
+            "all36OutputContentsRetainedHashesAndManifestInputsMatch": true,
+            "workbookSheets": 25,
+            "buildLog": ".cache/pi-4-zero-followup/build-confirmed.log",
+            "testLog": ".cache/pi-4-zero-followup/tests-confirmed.log",
+            "checkLog": ".cache/pi-4-zero-followup/freshness-confirmed.log",
+            "policyLog": ".cache/pi-4-zero-followup/policy-confirmed.tap",
+            "outputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
+            "nativeCadOpened": false,
+            "ercRun": false,
+            "drcRun": false,
+            "scope": "Local offline research-integrity controls only, not current physical stock, USVI orderability, fresh full retained-suite/browser/CI, independent rights or manufacturing acceptance.",
+            "focusedNodeCases": 56,
+            "focusedNodeIncludesThreeHardwarePolicyCases": true,
+            "focusedNodeLog": ".cache/pi-4-zero-followup/focused-node-confirmed.tap",
+            "focusedNodeCommand": "node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs"
+          },
+          "nextTranche": "PI0014-PI0016 (Pi400, Pi500, Pi500+; preserve exact keyboard/layout/RAM/kit identity): actual separate new/used/refurbished/open-box queries, exact primary seller/configuration/stock/MOQ and both-lane shipment inputs, then authoritative full nativeCAD/BOM/rights discovery. Revisit excluded Pi4/Pi5/Zero condition/chronology and native gaps without replaying writers or assuming a freight/tax model."
         }
       ]
     }
@@ -2286,6 +2993,17 @@
       "outstanding-independent-reviews-and-approvals"
     ],
     "nextAfterLocalSuiteCheckpoint": "pi-hardware-price-shipping-eagle",
-    "meaning": "The two ACME tranches are scoped local work only, not original-app rights/full native-source or independent security approval. Hardware remains separate and unfinished; independent human/device/rights authority cannot be self-certified. Default nextExecutableTask remains the open dependency task, overridden by this explicit owner order."
+    "meaning": "The two ACME tranches are scoped local work only, not original-app rights/full native-source or independent security approval. Hardware remains separate and unfinished; independent human/device/rights authority cannot be self-certified. Default nextExecutableTask remains the open dependency task, overridden by this explicit owner order.",
+    "additionalRequestedWork": {
+      "afterHardwareResearch": "offshore-pcb-hosting-association-document-pack",
+      "state": "drafts-requested-jurisdiction-unresolved-not-filed",
+      "ownerAssumptions": {
+        "usJurisdiction": "undecided",
+        "shareholder": "owner-stated US citizen/resident individual; not independently verified",
+        "nonprofits": "separate c6 business league and c7 chess/social club"
+      },
+      "doesNotCloseHardwareResearch": true,
+      "noAccountsFilingsSignaturesTransactionsOrPrivateUploads": true
+    }
   }
 }
