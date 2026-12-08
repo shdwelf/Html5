@@ -42,7 +42,8 @@ jobs:
         with:
           node-version: '22'
       - name: Install hash-pinned WASM synthesis dependencies only
-        run: python -m pip install --require-hashes --only-binary=:all: --target .cache/pi-hdl-tools/python -r tools/pi-hdl/requirements-tools.txt
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --target .cache/pi-hdl-tools/python -r tools/pi-hdl/requirements-tools.txt
       - name: Install distribution GHDL and report the actual version
         run: |
           sudo apt-get update

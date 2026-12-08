@@ -112,11 +112,11 @@
     },
     {
       "path": "tests/pi-hdl-policy.test.mjs",
-      "sha256": "ab4c44e644ec3840658196ed59808fbdf0b06797b21abba347be0ba3cb690384"
+      "sha256": "2378c88fbfff2b5d08268cd395c877dbdfd834f60a2f0259aa21288d15335eba"
     },
     {
       "path": ".github/workflows/pi-hdl.yml",
-      "sha256": "bfab1dbcacc11d17814c3bea958a523cf62c1b8bf846833a3c2fa910418c29aa"
+      "sha256": "b0988cba43f6ca3d071f0759359ae802f19c15b3d1e5a2a97164ee7877356ede"
     }
   ],
   "generated": [

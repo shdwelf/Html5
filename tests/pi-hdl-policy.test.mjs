@@ -56,6 +56,9 @@ test('HDL CI requires real Yosys and GHDL including faults, without silent skips
     'tests/test_pi_hdl_tools.py -v', 'tests/test_pi_hdl.py -v', 'build.py --check',
     '--require-hashes --only-binary=:all:', 'ghdl --version', 'actions/setup-node@v4',
     'node-version: \'22\'', "      - 'tests/pi-hdl-policy.test.mjs'", "      - 'docs/backlog/queue.json'"]) assert.ok(workflow.includes(marker), marker);
+  // A trailing colon followed by space in --only-binary=:all: must be in a
+  // block scalar, not an invalid YAML plain run value.
+  assert.match(workflow, /name: Install hash-pinned WASM synthesis dependencies only\n\s+run: \|\n\s+python/u);
   assert.match(workflow, /permissions:\s*\n\s+contents: read/u);
   assert.doesNotMatch(workflow, /pull_request_target|actions\/upload-artifact|continue-on-error/u);
   assert.equal(task.boundedHdlCheckpoint.ciRequiresGhdlAndYosysWithoutSkips, true);
