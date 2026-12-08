@@ -53,6 +53,8 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // Scoped metasearch/archive/readiness receipts are operational research.
   "docs/research/metasearch-readiness/review.json",
   "docs/research/metasearch-readiness/validation.json",
+  // Street-atlas acquisition/access research is not licensed public map data.
+  "docs/research/thomas-guide/source-register.json",
   // Blank business/banking drafts are not approved public app content. Keep
   // their machine-readable evidence and printable/downloadable copies out too.
   "docs/business-structure-pack/sources.json",
@@ -199,6 +201,7 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/virtualization-backlog-source-review.md",
   "docs/octoplus-a03s-source-review.md",
   "docs/metasearch-archive-readiness-review.md",
+  "docs/thomas-guide-street-atlas-review.md",
   "docs/android-sdk-toolchain-followup.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",

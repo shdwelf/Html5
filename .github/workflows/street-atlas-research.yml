@@ -1,0 +1,33 @@
+name: Street-atlas research boundaries (not map acquisition or rights clearance)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/street-atlas-research.yml'
+      - 'docs/thomas-guide-street-atlas-review.md'
+      - 'docs/research/thomas-guide/**'
+      - 'tests/thomas-guide-research.test.mjs'
+      - 'tools/wikiinajar/public-corpus-policy.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: street-atlas-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  documentary-boundaries:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Offline source-register and public-corpus refusal controls
+        run: node --test tests/thomas-guide-research.test.mjs
+      # No metasearch scraping, restricted scans, disc/executable downloads,
+      # login, lending bypass, Hotline server/tracker connection, map payload,
+      # online export, source upload, purchase or third-party execution.

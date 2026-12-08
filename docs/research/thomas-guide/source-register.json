@@ -1,0 +1,113 @@
+{
+  "schema": "thomas-guide-source-review/1",
+  "referenceDate": "2026-11-17",
+  "dateBasis": "session-reference-label-not-an-independent-retrieval-timestamp",
+  "independentRetrievalTimestamp": null,
+  "scope": "Bounded Thomas Brothers / Thomas Guide street-atlas discovery; not terrain-relief mapping, not an exhaustive catalogue or rights clearance",
+  "dateCaveat": "Dynamic pages and the SearXNG directory returned versions/news later than the session reference date. These are literal returned observations, not historical-as-of availability or acquisition timestamps.",
+  "target": {
+    "publisherFamily": "Thomas Bros. Maps / Thomas Brothers Maps / Thomas Guide",
+    "requiredFeatures": ["detailed-local-streets", "street-name-index", "page-and-grid-references"],
+    "optionalOutput": "SVG, only when actual vector geometry/labels and lawful data rights are established",
+    "notEquivalent": ["terrain hillshade", "a city-name poster", "a page/grid overlay without streets", "a scanned image wrapped in SVG", "a different publisher's generic metropolitan atlas"],
+    "terrainkIsProperName": true,
+    "exactCoverageAndEditionSelectedByOwner": null
+  },
+  "methodAttempts": [
+    {"id":"M01","method":"Dogpile","url":"https://www.dogpile.com/search?q=%22Thomas+Guide%22+%22Thomas+Bros%22","query":"\"Thomas Guide\" \"Thomas Bros\"","outcome":"page-reached-results-temporarily-unavailable","limit":"Returned service message, not a zero-result inventory or permission to disable privacy protections."},
+    {"id":"M02","method":"DuckDuckGo HTML","url":"https://duckduckgo.com/html/?q=%22Thomas+Guide%22+%22Thomas+Bros%22+archive","query":"\"Thomas Guide\" \"Thomas Bros\" archive","outcome":"fetch-failed","limit":"This endpoint failed; the separate standard search succeeded. One earlier parallel failure reported HTTP500, but it is not attributed to a specific endpoint here."},
+    {"id":"M03","method":"searx.space","url":"https://searx.space/","query":null,"outcome":"directory-reached-selected-listed-instance","limit":"Instance directory, not a search. Only chunk0/19 reviewed; its 76-online/version/clock claims were not independently validated."},
+    {"id":"M04","method":"BareSearch JSON","url":"https://baresearch.org/search?q=%22Thomas%20Guide%22%20%22Thomas%20Bros%22&format=json","query":"\"Thomas Guide\" \"Thomas Bros\"","outcome":"fetch-failed","limit":"No JSON search result acquired."},
+    {"id":"M05","method":"LibreSearch JSON","url":"https://libresearch.space/search?q=%22Thomas%20Guide%22%20%22Thomas%20Bros%22&format=json","query":"\"Thomas Guide\" \"Thomas Bros\"","outcome":"fetch-failed","limit":"No JSON search result acquired; HTML was tested separately."},
+    {"id":"M06","method":"Utilibre Search JSON","url":"https://search.utilibre.org/search?q=%22Thomas%20Guide%22%20%22Thomas%20Bros%22&format=json","query":"\"Thomas Guide\" \"Thomas Bros\"","outcome":"fetch-failed","limit":"No JSON search result acquired; HTML was tested separately."},
+    {"id":"M07","method":"BareSearch HTML","url":"https://baresearch.org/search?q=%22Thomas%20Guide%22","query":"\"Thomas Guide\"","outcome":"returned-no-results","limit":"Only this exact request; not proof no Thomas Guide exists."},
+    {"id":"M08","method":"LibreSearch HTML","url":"https://libresearch.space/search?q=%22Thomas%20Guide%22","query":"\"Thomas Guide\"","outcome":"relevant-discovery-with-malformed-redirect-links","limit":"Chunk0/6. Brave snippets identify Thomas Maps; http://go/v1 redirect targets were NOT followed or promoted to primary URLs/prices."},
+    {"id":"M09","method":"Utilibre Search HTML","url":"https://search.utilibre.org/search?q=%22Thomas%20Guide%22","query":"\"Thomas Guide\"","outcome":"mixed-noisy-results-with-relevant-mapbooks4u-and-library-history-leads","limit":"Chunk0/2 only; many results are unrelated people/retailers."},
+    {"id":"M10","method":"Utilibre home","url":"https://utilibre.org/","query":null,"outcome":"tools-directory-not-metasearch-results","limit":"Returned redirect to /en/; chunk0/2. Keep distinct from search.utilibre.org."},
+    {"id":"M11","method":"SearXNG selected from directory","url":"https://searx.ononoki.org/search?q=%22Thomas%20Guide%22%20%22Thomas%20Bros%22","query":"\"Thomas Guide\" \"Thomas Bros\"","outcome":"mixed-noisy-results-with-mapbooks4u-lead","limit":"Chunk0/2. Instance health and unrelated search results are not map availability evidence."},
+    {"id":"M12","method":"DuckDuckGo standard","url":"https://duckduckgo.com/?q=%22Thomas+Guide%22+maps+archive.org&ia=web","query":"\"Thomas Guide\" maps archive.org","outcome":"relevant-archive-book-and-digital-edition-results","limit":"Chunk0/2; actual item pages separately reviewed."},
+    {"id":"M13","method":"Archive.org advanced search","url":"https://archive.org/advancedsearch.php?q=%28title%3A%22Thomas+Guide%22+OR+creator%3A%22Thomas+Bros.+Maps%22%29&output=json&rows=20&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=mediatype&fl%5B%5D=access-restricted-item","query":"title:\"Thomas Guide\" OR creator:\"Thomas Bros. Maps\"","outcome":"31-hits-first-20-returned-including-false-positives","limit":"Not all31 reviewed, no completeness/rights inference. A Golden Gate record dated1915 is unverified metadata, not accepted as a 1915 edition."},
+    {"id":"M14","method":"Archive.org software query","url":"https://archive.org/advancedsearch.php?q=%28%22Thomas+Guide%22+AND+mediatype%3Asoftware%29&output=json&rows=10&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=mediatype","query":"\"Thomas Guide\" AND mediatype:software","outcome":"3-hits-3-listings-inspected","limit":"A software listing/visible ISO link is not license, completeness, safe execution or SVG extraction."},
+    {"id":"M15","method":"Hotline public-web discovery","url":null,"query":"\"Thomas Guide\" \"Hotline\" \"server\"","outcome":"no-verified-map-hit-protocol-and-unrelated-results-returned","limit":"Public web query only. No tracker/server connection, port scan, authentication, file download or bypass performed."},
+    {"id":"M16","method":"GitHub repository search","url":"https://api.github.com/search/repositories?q=%22Thomas%20Guide%22%20maps&per_page=10","query":"\"Thomas Guide\" maps","outcome":"0-hits-incomplete_results-false","limit":"Only repository metadata/default search scope, not all GitHub code/history or global absence."},
+    {"id":"M17","method":"GitHub repository search","url":"https://api.github.com/search/repositories?q=%22Thomas%20Bros%22%20maps&per_page=10","query":"\"Thomas Bros\" maps","outcome":"0-hits-incomplete_results-false","limit":"Different from explicit in:readme scope below."},
+    {"id":"M18","method":"GitHub repository search","url":"https://api.github.com/search/repositories?q=thomasguide&per_page=8","query":"thomasguide","outcome":"1-hit-thomaston17/thomasguide-unreviewed","limit":"Name match only, not accepted as a map source."},
+    {"id":"M19","method":"GitHub README search","url":"https://api.github.com/search/repositories?q=%22Thomas%20Guide%22%20in%3Areadme%20maps&per_page=8","query":"\"Thomas Guide\" in:readme maps","outcome":"11-hits-first8-reviewed-as-discovery","limit":"Included HugeMaps; other repositories not exhaustively reviewed or executed."},
+    {"id":"M20","method":"GitHub README search","url":"https://api.github.com/search/repositories?q=%22Thomas%20Bros%22%20in%3Areadme%20maps&per_page=8","query":"\"Thomas Bros\" in:readme maps","outcome":"3-hits-incomplete_results-false","limit":"HugeMaps is an OSM restyling lead, not official Thomas Guide data."}
+  ],
+  "items": [
+    {"id":"TG-LAOC-1990","title":"Los Angeles and Orange counties street guide & directory","url":"https://archive.org/details/losangelesorange0000thom","kind":"scanned-book","cataloguePublicationYear":1989,"captionEdition":"1990 Thomas Guide","publisher":"Thomas Bros. Maps","catalogueCodes":["TBM4154","0881303828","0881303836"],"indexEvidence":"Catalogue explicitly includes indexes; preview contents separately lists street and points-of-interest index, key maps and detail pages.","access":"restricted-lending-preview","chunksReviewed":[0,1],"totalChunksReturned":2,"qualityLimits":["tight binding/cut text","catalogue says fold-out map but Foldoutcount0; inclusion not verified","complete scan/index not inspected"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-LA-1992","title":"Los Angeles County street guide and directory","url":"https://archive.org/details/losangelescounty0000thom","kind":"scanned-book","cataloguePublicationYear":1991,"captionEdition":"1992 Los Angeles County Thomas Guide","publisher":"Thomas Bros. Maps","catalogueCodes":["TBM30542","0881305146"],"indexEvidence":"Catalogue says includes indexes and LA/Orange/San Diego foldout map.","access":"restricted-lending-preview","chunksReviewed":[0,1],"totalChunksReturned":2,"qualityLimits":["irregular pagination and cut-off text","two uploader-site reviews allege missing pages588,599,600; not independently inspected","catalogue Foldoutcount0; completeness unverified"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-SB-1991","title":"San Bernardino County street guide & directory","url":"https://archive.org/details/sanbernardinocou0000thom_z5d1","kind":"scanned-book","cataloguePublicationYear":1990,"captionEdition":"1991 San Bernardino County Thomas Guide","publisher":"Thomas Bros. Maps","catalogueCodes":["TBM3051","0881304417"],"indexEvidence":"Preview contents separately identifies street/POI index, detail maps, arterial maps and freeway access maps.","access":"restricted-lending-preview","chunksReviewed":[0,1],"totalChunksReturned":2,"qualityLimits":["tight binding/cut text","complete coverage and index not inspected","catalogue says fold-out map but Foldoutcount0"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-DIGITAL-2006-61","title":"Thomas Guide 2006 Street Guide Digital Edition Version6.1","url":"https://archive.org/details/B-001-035-804-ALL","kind":"legacy-software-listing","cataloguePublicationYear":2005,"captionEdition":"2006 / version6.1","publisher":"Uploader attributes Rand McNally; Thomas Bros. Maps","indexEvidence":"Only item metadata and listed files inspected; no search/index function verified.","access":"visible-ISO-listing-rights-unestablished","listedPayload":"Image.iso","displayedItemSize":"113.9M","chunksReviewed":[0,1],"totalChunksReturned":2,"qualityLimits":["geographic coverage not established by this title","no license or complete installation established","not a bootable GEE ISO"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-DIGITAL-LAOC-2005","title":"Rand McNally Thomas Guide Street Guide2005 Los Angeles Orange Counties (Win95)(2004)(Eng)","url":"https://archive.org/details/Rand_McNally_Thomas_Guide_Street_Guide_2005_Los_Angeles_Orange_Counties_Win95_20","kind":"legacy-software-listing","cataloguePublicationYear":null,"captionEdition":"Uploader title2005; production2004 claimed in title","publisher":"Uploader attributes Rand McNally","indexEvidence":"Only catalogue and visible ISO listing, not actual program behavior.","access":"visible-ISO-listing-rights-unestablished","listedPayload":"RandMcNally-ThomasGuideStreetGuide2005-LosAngelesOrangeCounties-Win95.iso","displayedItemSize":"121.0M","chunksReviewed":[0],"totalChunksReturned":2,"qualityLimits":["contents/serial/compatibility not verified","no Windows binary or map payload executed/downloaded"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-DIGITAL-SBRIV-2006","title":"Thomas Guide2006 Street Guide San Bernardino And Riverside Counties","url":"https://archive.org/details/thomas-guide-2006-street-guide-san-bernardino-and-riverside-counties-6.1-2005-05-english-cd","kind":"legacy-software-listing","cataloguePublicationYear":2005,"captionEdition":"2006 / version6.1 /2005-05 per uploader","publisher":"Uploader attributes Thomas Guide","indexEvidence":"Item description only; no program/index test.","access":"software-catalogue-rights-unestablished","displayedItemSize":"299.3M","chunksReviewed":[0],"totalChunksReturned":2,"qualityLimits":["metadata/listed disc image only","no complete payload manifest or installation verified"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-LAOC-57-PUBLISHER","title":"Thomas Guide: Los Angeles and Orange Counties57th Edition","url":"https://randpublishing.com/thomas-guide-los-angeles-and-orange-counties-street-guide-56th-edition.html","kind":"publisher-print-edition","cataloguePublicationYear":2025,"captionEdition":"57th edition per body; URL says56th and page title55th","publisher":"Rand McNally Publishing / Thomas Brothers Maps","catalogueCodes":["0528029223","9780528029226"],"indexEvidence":"Publisher explicitly says maps/POI/indexes revised, block numbers on maps and in index,400+ cities/communities, landscape lay-flat spiral binding.","access":"retail-description-not-download","listedPrice":"$54.99","stockQuantityVerified":false,"chunksReviewed":[0],"totalChunksReturned":2,"qualityLimits":["stale title/URL edition mismatch; identify by body and ISBN","sample gallery mixes57th covers with images named2022; current interior pages not guaranteed","no SVG delivery or address-validated shipping quote established"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"TG-SONOMA-LIBRARY","title":"Thomas Guides collection for Sonoma and adjacent counties,1953-2007","url":"https://archival.sonomalibrary.org/repositories/3/resources/725","kind":"physical-library-finding-aid","cataloguePublicationYear":null,"captionEdition":"Collection SPC-00239 /30 unique maps","publisher":"Sonoma County Library","indexEvidence":"Finding aid explicitly says each volume includes an index.","access":"in-person-noncirculating-arranged-reproduction","chunksReviewed":[0],"totalChunksReturned":2,"qualityLimits":["physical holding is not an online map scan","library disclaims original copyright ownership; personal/research use and reproduction arrangements do not grant public-online reuse"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false},
+    {"id":"OSM-HUGEMAPS-LEAD","title":"HugeMaps","url":"https://github.com/elcamino/hugemaps","kind":"unexecuted-independent-OSM-generator","cataloguePublicationYear":null,"captionEdition":"Repository head66ce3e86c4abd1d551ce00b077ec8687e7b70fb1 shown","publisher":"elcamino/hugemaps, not Thomas Bros.","indexEvidence":"README claims A-H by1-10 grid and PDF/SVG output. Grid is not a verified alphabetical multi-page street index.","access":"public-source-license-unresolved","chunksReviewed":[0],"totalChunksReturned":4,"qualityLimits":["no license identified in GitHub metadata/root listing","claimed100% labels and arbitrary output size not tested","not official Thomas Guide map/index data or page numbering"],"officialSvgEstablished":false,"reusePermissionEstablished":false,"payloadDownloaded":false}
+  ],
+  "terrainkSourceReview": {
+    "repository":"yousifamanuel/terraink",
+    "commit":"f8ca56c74b0b8024e51e60ce0a9b554234d4573c",
+    "rootTree":"9760b97731afd660d1538d9fe21873d26b501acd",
+    "commitReportedDate":"2026-11-17T02:14:33Z",
+    "selection":"Latest GitHub commit returned with until=2026-11-17T23:59:59Z; not a claim about runtime deployment",
+    "files":[
+      {"path":"README.md","gitBlobSha1":"8786fe6d5caabe276e86943a6d5296c3c26f2ea9","bytes":9552,"sha256":"7e95c13f5c7f13d49c670a5660dd806b4ec4c00cfcb9af4a77dc9f007e4bfd62"},
+      {"path":"LICENSE","gitBlobSha1":"ee5838a95cb8b0fa9558b35b82c597155ee21270","bytes":1031,"sha256":"999f77ca21a9b8d1ca58c68d41e99a187037b7a89e440685253d38221808c1c8"},
+      {"path":"TRADEMARK.md","gitBlobSha1":"1d1dbc2b80ea890f4ef2a5ef9b81ccb35a4983eb","bytes":1804,"sha256":"32e3484067835d587c9cc38b5d694bf3fac3c5ec35da38fad3f3eb8a78bed9c9"}
+    ],
+    "finding":"Proper name of an OSM/OpenMapTiles/OpenFreeMap/MapLibre city-poster engine with layered SVG export; not terrain relief or official Thomas Guide content. Selected README does not establish an alphabetical street/page index or all minor-road coverage.",
+    "licenseTextFinding":"LICENSE grants AGPL version3 or later, with retained attribution and commercial dual-license reservation. README describes new changes since2026-04-03 as AGPL and earlier code MIT; trademark is separate. A badge is not full dependency/data/branding clearance.",
+    "externalInstructionsNotFollowed":"README asks upstream contributors to target its dev branch and use its bug/feature forms. No upstream PR, branch change, account action, email or form submission was performed.",
+    "executed":false,
+    "svgExportTested":false,
+    "allDependenciesReviewed":false
+  },
+  "supportingSources": [
+    {
+      "id": "TG-DE-SELLER-HISTORY",
+      "url": "http://www.mapbooks4u.com/page/150909/",
+      "chunksReviewed": [0, 1],
+      "totalChunksReturned": 3,
+      "finding": "Seller describes Digital Edition as matching printed books page for page, address/POI search and custom maps, discontinued with XP-or-earlier limitations. Historical seller statements, not our installed compatibility/stock test or proof that a particular Archive disc is complete."
+    },
+    {
+      "id": "TG-PAGE-GRID-EXPLANATION",
+      "url": "http://www.mapbooks4u.com/site/579673/page/193102",
+      "chunksReviewed": [1],
+      "totalChunksReturned": 3,
+      "finding": "Seller explains street index by city/block range to page, column letter and row number; PageFinder map and geographic rather than sequential page numbers. Half-mile A1-J7 grids and same-area page numbering are stated for the described system, not retroactively assumed for every older edition or converted into coordinates."
+    },
+    {
+      "id": "TG-DE-RESTRICTIONS-EXCERPT",
+      "url": "http://www.mapbooks4u.com/site/579673/page/1422135",
+      "chunksReviewed": [1],
+      "totalChunksReturned": 3,
+      "finding": "Seller reproduces limited licensee/not-for-resale duplication and retained copyright-notice restrictions, including a250-copy/impression limit and separate release for more. This is not the complete authenticated license for the located disc, a grant to this project, open-data permission or public online redistribution clearance.",
+      "externalActionsNotTaken": "Page asks readers to shop or telephone licensing; no purchase, telephone call, message, account, form or license request was made."
+    }
+  ],
+  "otherEncyclopediaDiscovery": {
+    "scope":"Only bounded catalogue searches for four requested families; not all encyclopedias, no full-volume/software/rights review",
+    "queries":[
+      {"family":"Compton's","query":"title:(compton encyclopedia)","numFound":11,"rowsReturned":8,"examples":["in.ernet.dli.2015.350508","Compton1995"],"url":"https://archive.org/advancedsearch.php?q=title%3A%28compton%20encyclopedia%29&output=json&rows=8&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=mediatype"},
+      {"family":"Grolier","query":"title:(grolier encyclopedia)","numFound":164,"rowsReturned":8,"examples":["grolierencyclope0078unse","grolier-1995-multimedia-encyclopedia-7.0-release-6-for-mac"],"url":"https://archive.org/advancedsearch.php?q=title%3A%28grolier%20encyclopedia%29&output=json&rows=8&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=mediatype"},
+      {"family":"Encyclopaedia Britannica","query":"title:(britannica encyclopaedia)","numFound":1983,"rowsReturned":5,"examples":["gri_33125011197858","in.ernet.dli.2015.207286"],"url":"https://archive.org/advancedsearch.php?q=title%3A%28britannica+encyclopaedia%29&output=json&rows=5&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=mediatype","limit":"Mixed media/false positives; not1983 distinct editions."},
+      {"family":"World Book","query":"title:(\"world book\" encyclopedia)","numFound":1081,"rowsReturned":5,"examples":["worldbookencyclo0004unse_n3x4","wbdss-500"],"url":"https://archive.org/advancedsearch.php?q=title%3A%28%22world+book%22+encyclopedia%29&output=json&rows=5&fl%5B%5D=identifier&fl%5B%5D=title&fl%5B%5D=date&fl%5B%5D=mediatype","limit":"Mixed volumes/print/software, not1081 independent encyclopedias."}
+    ],
+    "payloadsDownloaded":0,
+    "complete":false
+  },
+  "acceptance": {
+    "targetIdentityResolved":true,
+    "exactOwnerCountyAndEditionResolved":false,
+    "completeBookAcquired":false,
+    "completeIndexInspected":false,
+    "officialSvgAcquired":false,
+    "copyrightClearanceObtained":false,
+    "hotlineServerConnected":false,
+    "legacySoftwareExecuted":false,
+    "ordersOrAccountsOrMessages":false
+  }
+}

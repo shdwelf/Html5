@@ -13,7 +13,7 @@
     },
     {
       "path": "docs/catalogues/pi-design-evidence.json",
-      "sha256": "3b8cc2198574a1a6b4300fd69cc24b2059c143543216763d0b5e03ac0ab7d776"
+      "sha256": "84cad9e9e1a1e97892b5c6898ca437587612c2a501fcf2dc1c4fc5eb6c34e009"
     },
     {
       "path": "docs/catalogues/pi-eagle-source-lock.json",
@@ -121,13 +121,13 @@
     },
     {
       "path": "component-source-leads.csv",
-      "bytes": 2007,
-      "sha256": "d62462fa35017a1b20b630aa9530838ed005917a480346662f98d5ec00f78050"
+      "bytes": 5013,
+      "sha256": "563942e647d9aede7e4bd4790fec80e35955247bd9a6dad18748fd662fe9fb27"
     },
     {
       "path": "design-external-sources.csv",
-      "bytes": 16564,
-      "sha256": "8aa698a325471ebe3fee6ef8e42ac3e018abb406e0e4d024241b9ba0bffffe0e"
+      "bytes": 24429,
+      "sha256": "f8887a949a14b75df6e4e191e8a211fdb360a605f82fbc5e2f5323a889572a42"
     },
     {
       "path": "design-source-files.csv",
@@ -181,8 +181,8 @@
     },
     {
       "path": "pi-hardware-comparison.xlsx",
-      "bytes": 749625,
-      "sha256": "279853d1b02407d392b3ab980d822e54b27c8558ed33ae954ed031b2f46a0ca0"
+      "bytes": 756644,
+      "sha256": "eb7c68dff52b86f681d96549e076ae5f159a29846f7b33de39ff9ba9f92b9813"
     },
     {
       "path": "pi-hardware-research-report.md",

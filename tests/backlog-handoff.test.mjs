@@ -196,7 +196,7 @@ test('hardware task retains all356 settled scope and incomplete research/CAD evi
   assert.ok(task.nextActions.length >= 5 && task.remainingGates.length >= 3);
 });
 
-test('Pi4/Pi5/Zero handoff matches current evidence without rewriting historical tranches or promoting quotes', () => {
+test('Pi4/Pi5/Zero historical price tranche stays pinned while the newer component handoff matches current outputs', () => {
   const task = queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle');
   const current = task.lastBoundedFollowup;
   const price = JSON.parse(read('docs/catalogues/pi-price-evidence.json'));
@@ -249,7 +249,12 @@ test('Pi4/Pi5/Zero handoff matches current evidence without rewriting historical
   assert.equal(current.localValidation.pythonCases, 76);
   assert.equal(current.localValidation.policyNodeCases, 3);
   assert.equal(current.localValidation.workbookSheets, 25);
-  assert.equal(current.localValidation.outputManifestSha256, createHash('sha256').update(read('docs/catalogues/pi-research/delivery-manifest.json')).digest('hex'));
+  // Preserve the actual earlier price-checkpoint receipt; the new component
+  // evidence legitimately regenerated the workbook/projections, not old stock.
+  assert.equal(current.localValidation.outputManifestSha256, '758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c');
+  const latest = task.boundedHdlCheckpoint.localValidation;
+  assert.equal(latest.previousPriceCheckpointOutputManifestSha256, current.localValidation.outputManifestSha256);
+  assert.equal(latest.currentHardwareOutputManifestSha256, createHash('sha256').update(read('docs/catalogues/pi-research/delivery-manifest.json')).digest('hex'));
   assert.equal(current.localValidation.all36OutputContentsRetainedHashesAndManifestInputsMatch, true);
   for (const key of ['failed','skipped']) assert.equal(current.localValidation[key], 0);
   for (const key of ['nativeCadOpened','ercRun','drcRun']) assert.equal(current.localValidation[key], false);

@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "scope": "Bounded original ideal RTL + source-derived wiring only; no full-board/NI/MATLAB/physical-VLSI acceptance",
+  "inputs": [
+    {
+      "path": "docs/catalogues/pi-design-evidence.json",
+      "sha256": "84cad9e9e1a1e97892b5c6898ca437587612c2a501fcf2dc1c4fc5eb6c34e009"
+    },
+    {
+      "path": "docs/catalogues/pi-eagle-source-lock.json",
+      "sha256": "65df2ce1681c1a683232501c34f3f051e8fd13fc62702e50ad94d449e481cd22"
+    },
+    {
+      "path": "docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip",
+      "sha256": "a97afef211151f533c5356a01423f1ae8f788fb4b663e389d3de69db6e4125eb"
+    },
+    {
+      "path": "docs/catalogues/pi-hardware-catalogue.csv",
+      "sha256": "d667347963b3f59ade905d52a69e7f1f7e1d8d31292b7c7974bfa357bd63d6c5"
+    },
+    {
+      "path": "tools/pi-hdl/build.py",
+      "sha256": "7b650b90b49f237c86f1ddd935e2751b176d48d3a0805b658a3e3d7bea006282"
+    },
+    {
+      "path": "tools/pi-hdl/verify.py",
+      "sha256": "dab43afc511de213fd5cfca28aa665a3da2b6d78be55495a45ac24addd0dc3c2"
+    },
+    {
+      "path": "tools/pi-hdl/pi_hdl/__init__.py",
+      "sha256": "ea0d0a9141da435b4a797a8486dbc8e8874b01e972841e1e7f710185234e76c4"
+    },
+    {
+      "path": "tools/pi-hdl/pi_hdl/evidence.py",
+      "sha256": "f74cefae261897f335a95ad2218caee11edad6e7220ea59e6aeb14c3495d46b9"
+    },
+    {
+      "path": "tools/pi-hdl/pi_hdl/build.py",
+      "sha256": "bba238ec8a3ba2f2f28bcbb7eed529015c4f7d31b3dead7cbfa86cf18c41b6dc"
+    },
+    {
+      "path": "tools/pi-hdl/pi_hdl/verify.py",
+      "sha256": "c32d6c5fc079273ee5bf92b325991efbf8d6d23253553436d131c3d3f164e40f"
+    },
+    {
+      "path": "tools/pi-hdl/README.md",
+      "sha256": "38f334d67c026f1e7113a0954a54716f22496628e2b094c83550c5a959ac7c21"
+    },
+    {
+      "path": "tools/pi-hdl/UPSTREAM-NOTICE.md",
+      "sha256": "ab37637312ad5b61827e24f94eed54d7c4a5afe19fed895341777b746e4f5c14"
+    },
+    {
+      "path": "tools/pi-hdl/requirements-tools.txt",
+      "sha256": "e83e24df8f4aa9f6605a2380769f1e06fd099aeab3efa42d85c41fefad46f637"
+    },
+    {
+      "path": "tools/pi-hdl/rtl/alvc244_logic.vhd",
+      "sha256": "9d1358e477e4e7b87ce2058384a0fae88ef49358730d0f906ce576fc99c5845a"
+    },
+    {
+      "path": "tools/pi-hdl/rtl/alvc244_logic.v",
+      "sha256": "431c067eb47cc93d36680b3d3238f76e760fe0f526c09acfd9f8e2ebf890d5cf"
+    },
+    {
+      "path": "tools/pi-hdl/ni/ni_alvc244_ip.vhd",
+      "sha256": "2136db14827ccb87235a6ae4e25e5bbc7ca436d711b4ea479409f979cd9c1489"
+    },
+    {
+      "path": "tools/pi-hdl/ni/README.md",
+      "sha256": "ba1af2f5f7c0a737fe004f7b93e5f8df2506380042ddbacf8fc84b8a9b0b1184"
+    },
+    {
+      "path": "tools/pi-hdl/matlab/alvc244_ref.m",
+      "sha256": "b8705752525b547ed723a070726f3f00e5f37d4c33a53297d95a301abf3bce6c"
+    },
+    {
+      "path": "tools/pi-hdl/matlab/tb_alvc244.m",
+      "sha256": "63fd7cdb72e9bfba27f7799812a81eee73e27d4061de876f69045dd28cd5b69a"
+    },
+    {
+      "path": "tools/pi-hdl/matlab/generate_hdl.m",
+      "sha256": "80c173a9bcb1015572de5bb88e21d1aa29ba0650ba01be853857067c99a698e3"
+    },
+    {
+      "path": "tools/pi-hdl/matlab/README.md",
+      "sha256": "09f2df62362abd11d7753f9f6c86b5f38d2b04884be18907e3e779da8d691cfe"
+    },
+    {
+      "path": "tools/pi-hdl/sim/tb_alvc244.vhd",
+      "sha256": "8f8577718f3b7f36a3e807609583c3ce18e61f2bf610d1ba67768d036ded9866"
+    },
+    {
+      "path": "tools/pi-hdl/sim/contracts.v",
+      "sha256": "e7802ccac5f723d6ea9307756d67a40ec76d10c9145197153616934b274a77d8"
+    },
+    {
+      "path": "tools/pi-hdl/vlsi/README.md",
+      "sha256": "f5c4df4168da790b3f67453cfdf5500e2ec7da4bb68d0cd5665fcd4037f8ed58"
+    },
+    {
+      "path": "tools/pi-hdl/integration-sources.json",
+      "sha256": "49a555a875b92854ea9bd177f264a76b3ee024d0db487fe8157d509bed991536"
+    },
+    {
+      "path": "tests/test_pi_hdl.py",
+      "sha256": "1a37e88c179ac43066a5fb6e1090af366ef7b4d31924dbb3b6be27e74de22252"
+    },
+    {
+      "path": "tests/test_pi_hdl_tools.py",
+      "sha256": "ecbf8785d347cdd1f8a4730a0db94de09aa4dbfc3ea2816ad8beae79ffe3bbec"
+    },
+    {
+      "path": "tests/pi-hdl-policy.test.mjs",
+      "sha256": "ab4c44e644ec3840658196ed59808fbdf0b06797b21abba347be0ba3cb690384"
+    },
+    {
+      "path": ".github/workflows/pi-hdl.yml",
+      "sha256": "bfab1dbcacc11d17814c3bea958a523cf62c1b8bf846833a3c2fa910418c29aa"
+    }
+  ],
+  "generated": [
+    {
+      "path": "generated/blueberry_vga_buffers.v",
+      "bytes": 3113,
+      "sha256": "b3034570f7ee113f577ca743101e5ad677111d4d222a924b9d8eed764735c314"
+    },
+    {
+      "path": "generated/blueberry_vga_buffers.vhd",
+      "bytes": 3696,
+      "sha256": "30c87a13cd14feedc63422c7925bb2234e9ed72008e2f46183ca2681227e1a9b"
+    },
+    {
+      "path": "generated/blueberry_vga_ref.m",
+      "bytes": 2135,
+      "sha256": "71c9f3cadd06954f9057d81c637682ae7228b852a7ee2c7254c2d62b4b3e2123"
+    },
+    {
+      "path": "generated/bom-placement-gaps.csv",
+      "bytes": 123288,
+      "sha256": "e6ddc68c981ff6fa655fa489493145a823ecac2232e3baf5e1a8287538fbc3b3"
+    },
+    {
+      "path": "generated/manufacturer-pin-checks.csv",
+      "bytes": 31645,
+      "sha256": "83cc253a1124ac78af20d8b6a9a40f2739351c298850e98f74440e8e9040380f"
+    },
+    {
+      "path": "generated/source-map.json",
+      "bytes": 10667,
+      "sha256": "95f6ab151f215ce08313ff1bbe7b37e60600e393aae960d01061d9542666b485"
+    },
+    {
+      "path": "generated/truth-vectors.csv",
+      "bytes": 11126,
+      "sha256": "f0ddb9abcd45c2fa13d10705e2dc33b2bd701d1a7fece37787399a6e0815d3cb"
+    },
+    {
+      "path": "generated/video-lane-map.csv",
+      "bytes": 1942,
+      "sha256": "2f8ee07edc8f3db21dec7d42ebb1834058b8de0d48ca0d45afe423e67c9599da"
+    }
+  ]
+}

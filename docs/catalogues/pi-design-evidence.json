@@ -886,6 +886,218 @@
       "review_date": "2026-11-17",
       "review_date_basis": "recorded-source-review-date",
       "independent_retrieval_timestamp": null
+    },
+    "ENG-TI-244-DATASHEET": {
+      "url": "https://www.ti.com/lit/ds/symlink/sn74alvc244.pdf",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 4,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Manufacturer SCES188G/RevG pin table, ordering table and operating conditions reviewed. PW20pinTSSOP tube/PWR tape-reel; VCC1.65-3.6V, recommended input0-3.6V; unused inputs tiedVCC/GND. OE low enables outputs; high-Z during powerup/down requires OE pulled toVCC per data sheet. These operating constraints are not a complete circuit/footprint/timing approval. Pin table manually transcribed independently of the CAD for a bounded60-pin-assignment comparison on U2/U3/U4.",
+      "executed": false,
+      "datasheet_revision": "SCES188G Rev.G",
+      "pin_map": {
+        "1OE": "1",
+        "1A1": "2",
+        "2Y4": "3",
+        "1A2": "4",
+        "2Y3": "5",
+        "1A3": "6",
+        "2Y2": "7",
+        "1A4": "8",
+        "2Y1": "9",
+        "GND": "10",
+        "2A1": "11",
+        "1Y4": "12",
+        "2A2": "13",
+        "1Y3": "14",
+        "2A3": "15",
+        "1Y2": "16",
+        "2A4": "17",
+        "1Y1": "18",
+        "2OE": "19",
+        "VCC": "20"
+      },
+      "active_low_pins": [
+        "1OE",
+        "2OE"
+      ]
+    },
+    "ENG-TI-244-CARRIER": {
+      "url": "https://www.ti.com/product/SN74ALVC244/part-details/SN74ALVC244PWR",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 2,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Primary exact PWR page says ACTIVE but Outofstock; displayed USD0.664 at1-99 is not ready inventory. Manufacturer explicitly says PW70/tube and PWR2000/T&R products exactly same/different carrier; ordering identity relation confirmed, not stock or board-assembly release. Package20pinTSSOP/PW,-40to85C. No login, cart, reeling service or lot/date-code request used.",
+      "executed": false
+    },
+    "ENG-DIODES-TA-ORDERING": {
+      "url": "https://www.diodes.com/datasheet/download/BSS138(Z).pdf",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 3,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Manufacturer PDF ordering table explicitly BSS138TA,markingSS,SOT23,7inch reel/8mm tape/3000pcs;50V N-channel/200mA,gate-source±20V,3.5ohm max atVGS5V. This resolves the exact historical TA ordering-code identity gap, not current availability/lifecycle, full footprint/pin mapping, suitability or a two-unit purchase. Indexed NRND text was not independently legible in the returned selected chunk and is not promoted to a complete current lifecycle finding.",
+      "executed": false
+    },
+    "ENG-DIODES-TA-LEGACY": {
+      "url": "https://www.diodes.com/assets/Datasheets/products_inactive_data/BSS138Z.pdf",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 3,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Manufacturer legacy/inactive-directory PDF reached from Future datasheet link. Selected ordering-table text also explicitly BSS138TA/3000reel/SOT23. Directory name and search-index NRND text alone are not an exact current EOL determination or automatic authorization to substitute BSS138-7-F.",
+      "executed": false
+    },
+    "ENG-FUTURE-TA-STOCK": {
+      "url": "https://www.futureelectronics.com/p/2028338",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0,
+        1
+      ],
+      "total_chunks_returned": 2,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Complete returned primary: Diodes BSS138TA SOT23,Stock0/USA0/factory0,MOQ3000/multiple3000;unitUSD0.0447 at3000,total134.10. Search0.0547 differs; do not use snippet. Onorder3000/dock12-31-2026 is a prospective receipt, not ready stock or a review timestamp. DistributorActive label/useBSS138-7-F suggestion retained without overriding manufacturer/lifecycle/alternate review. Country-origin China/HTS/EAR99 claims not verified customs advice or USVI quote. No login/CAD-form/account/cart/contact action.",
+      "executed": false
+    },
+    "ENG-ARROW-PWR-STOCK": {
+      "url": "https://www.arrow.com/en/products/sn74alvc244pwr/texas-instruments.html?utm_currency=USD&region=nac",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0
+      ],
+      "total_chunks_returned": 1,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Complete returned primary: exact SN74ALVC244PWR,3parts in stock,CutStrip,USD0.6720 unit,minimum1/increment1,shipsfromJapan seller claim. Stated originDE/datecode2345 are not independently verified. USD7 custom-reel service not included or requested. This is a component sourcing lead, not an approved substitution, guaranteed physical stock, either USVI quote or a complete BOM; no price rounding to cents before any future approved calculation.",
+      "executed": false,
+      "exact_mpn": "SN74ALVC244PWR",
+      "stock_quantity_stated": 3,
+      "unit_price_usd": "0.6720",
+      "minimum_quantity_stated": 1,
+      "packaging": "Cut Strip"
+    },
+    "ENG-ADI-7611-ORDERING": {
+      "url": "https://www.analog.com/media/en/technical-documentation/data-sheets/adv7611.pdf",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "total_chunks_returned": 5,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Selected RevE/April2025 general-description/power-spec, Table4 pin-function descriptions, supply-sequencing and ordering-guide text reviewed:64leadLQFP_EP10x10mm,SW-64-3;BSWZ/BSWZ-RL,BSWZ-P/BSWZ-P-RL,WBSWZ/WBSWZ-RL variants;ZRoHS,Wautomotive,-Pnon-HDCP. DVDD/PVDD/CVDD1.71-1.89V and DVDDIO/TVDD3.14-3.46V. Table4 requires active-lowRESET minimum5ms; hold low during rail powerup;3.3V before1.8V or constrained simultaneous rise. Table4 and exposed-pad0 note, NOT the garbled preceding extracted diagram, independently transcribed for65 pin-assignment comparisons. Upstream family-only U$5 does not select HDCP/grade/exactsuffix. UG180 remains required; HDMI-adopter purchase gate remains open. No full timing/sequencing/footprint/electrical or sourcing approval.",
+      "executed": false,
+      "datasheet_revision": "Rev.E April2025",
+      "pin_functions_by_pad": {
+        "0": "GND",
+        "1": "HPA_A/INT2",
+        "2": "CVDD",
+        "3": "RXA_C-",
+        "4": "RXA_C+",
+        "5": "TVDD",
+        "6": "RXA_0-",
+        "7": "RXA_0+",
+        "8": "TVDD",
+        "9": "RXA_1-",
+        "10": "RXA_1+",
+        "11": "TVDD",
+        "12": "RXA_2-",
+        "13": "RXA_2+",
+        "14": "CVDD",
+        "15": "P23",
+        "16": "P22",
+        "17": "P21",
+        "18": "P20",
+        "19": "P19",
+        "20": "P18",
+        "21": "P17",
+        "22": "P16",
+        "23": "DVDDIO",
+        "24": "DVDD",
+        "25": "LLC",
+        "26": "P15",
+        "27": "P14",
+        "28": "P13",
+        "29": "P12",
+        "30": "P11",
+        "31": "P10",
+        "32": "P9",
+        "33": "P8",
+        "34": "DVDDIO",
+        "35": "P7",
+        "36": "P6",
+        "37": "P5",
+        "38": "P4",
+        "39": "P3",
+        "40": "DVDD",
+        "41": "P2",
+        "42": "P1",
+        "43": "P0",
+        "44": "DVDDIO",
+        "45": "DE",
+        "46": "HS",
+        "47": "VS/FIELD/ALSB",
+        "48": "AP",
+        "49": "SCLK/INT2",
+        "50": "LRCLK",
+        "51": "MCLK/INT2",
+        "52": "DVDD",
+        "53": "SCL",
+        "54": "SDA",
+        "55": "INT1",
+        "56": "RESET",
+        "57": "PVDD",
+        "58": "XTALP",
+        "59": "XTALN",
+        "60": "DVDD",
+        "61": "CEC",
+        "62": "DDCA_SCL",
+        "63": "DDCA_SDA",
+        "64": "RXA_5V"
+      },
+      "active_low_pins": [
+        "RESET"
+      ]
+    },
+    "ENG-DK-PWR-PARTIAL": {
+      "url": "https://www.digikey.com/en/products/detail/texas-instruments/SN74ALVC244PWR/374032",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "chunks_reviewed": [
+        0,
+        9
+      ],
+      "total_chunks_returned": 13,
+      "review_scope": "Returned chunks listed only; facts/ordering/pin assignment review, not a full electrical or current lifecycle certification",
+      "finding": "Only returned chunks0/9 of13 reviewed; navigation text did not establish current price/stock. Earlier zero-stock DigiKey observation remains historical, not silently refreshed from a search snippet or Arrow stock. No primary stock update or absence finding.",
+      "executed": false
     }
   },
   "records": [
@@ -1986,6 +2198,133 @@
       "quantity_for_one_design": 1,
       "purchasable": false,
       "notes": "ManufacturerrequiresHDMIadopterstatusforpurchase. Industrial/professional/automotivevariants;HDCP/noHDCPnotinterchangeablebyassumption. Noattempttobypassrequirements."
+    },
+    {
+      "id": "BC-TI-PW-PWR-CARRIER-CONFIRMED",
+      "design_family": "Blueberry-PI",
+      "design_model": "4-layer design",
+      "references": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "upstream_mpn": "SN74ALVC244PW",
+      "candidate_mpn": "SN74ALVC244PWR",
+      "manufacturer": "Texas Instruments",
+      "status": "manufacturer-carrier-equivalence-confirmed-not-assembly-release",
+      "source_ids": [
+        "ENG-TI-244-DATASHEET",
+        "ENG-TI-244-CARRIER"
+      ],
+      "quantity_for_one_design": 3,
+      "purchasable": false,
+      "identity_gap_resolved": true,
+      "alternate_engineering_approved": false,
+      "notes": "Manufacturer confirms same part/different tube-versus-tape carrier. Independent selection, assembly packaging, footprint/electrical/timing and stock/fulfilment approval still required. Historical BC-TI-PWR zero-stock/uncertain-suffix review is retained unchanged.",
+      "source_urls": [
+        "https://www.ti.com/lit/ds/symlink/sn74alvc244.pdf",
+        "https://www.ti.com/product/SN74ALVC244/part-details/SN74ALVC244PWR"
+      ],
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "BC-TI-PWR-ARROW-STOCK-LEAD",
+      "design_family": "Blueberry-PI",
+      "design_model": "4-layer design",
+      "references": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "upstream_mpn": "SN74ALVC244PW",
+      "candidate_mpn": "SN74ALVC244PWR",
+      "manufacturer": "Texas Instruments",
+      "status": "primary-component-stock-lead-not-approved-bom",
+      "source_ids": [
+        "ENG-ARROW-PWR-STOCK",
+        "ENG-TI-244-CARRIER"
+      ],
+      "quantity_for_one_design": 3,
+      "price": "0.6720",
+      "currency": "USD",
+      "stock": 3,
+      "minimum_quantity": 1,
+      "packaging": "Cut Strip",
+      "purchasable": false,
+      "source_stock_stated": true,
+      "alternate_engineering_approved": false,
+      "notes": "Exact primary component listing has3 cutstrip parts,minimum1. Price4decimal precision retained; no complete BOM/landed total or stock guarantee. Original manufacturer/DigiKey zero-stock notes were not overwritten; no custom-reel fee or USVI origin/quote inferred.",
+      "source_urls": [
+        "https://www.arrow.com/en/products/sn74alvc244pwr/texas-instruments.html?utm_currency=USD&region=nac",
+        "https://www.ti.com/product/SN74ALVC244/part-details/SN74ALVC244PWR"
+      ],
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "BC-BSS138TA-IDENTITY-CONFIRMED",
+      "design_family": "Blueberry-PI",
+      "design_model": "4-layer design",
+      "references": [
+        "U5",
+        "U6"
+      ],
+      "upstream_mpn": "BSS138TA",
+      "manufacturer": "Diodes Incorporated",
+      "status": "exact-historical-ordercode-confirmed-stock-zero-bulk-only",
+      "source_ids": [
+        "ENG-DIODES-TA-ORDERING",
+        "ENG-DIODES-TA-LEGACY",
+        "ENG-FUTURE-TA-STOCK"
+      ],
+      "quantity_for_one_design": 2,
+      "price": "0.0447",
+      "currency": "USD",
+      "price_basis": "3000-unit-tier-only-not-two-unit-cost",
+      "stock": 0,
+      "minimum_quantity": 3000,
+      "purchasable": false,
+      "identity_gap_resolved": true,
+      "alternate_engineering_approved": false,
+      "notes": "Manufacturer exactTA ordering table resolves prior name ambiguity. Current lifecycle/NRND/obsolete/alternate status must be reconciled rather than derived from indexed or directory labels. No2-unit available purchase; not automatically replace withBSS138-7-F.",
+      "source_urls": [
+        "https://www.diodes.com/datasheet/download/BSS138(Z).pdf",
+        "https://www.diodes.com/assets/Datasheets/products_inactive_data/BSS138Z.pdf",
+        "https://www.futureelectronics.com/p/2028338"
+      ],
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null
+    },
+    {
+      "id": "BC-ADV7611-SUFFIX-GUIDE",
+      "design_family": "Blueberry-PI",
+      "design_model": "4-layer design",
+      "references": [
+        "U$5"
+      ],
+      "upstream_mpn": "ADV7611 family only",
+      "manufacturer": "Analog Devices",
+      "status": "suffix-options-documented-upstream-selection-unresolved",
+      "source_ids": [
+        "ENG-ADI-7611-ORDERING"
+      ],
+      "quantity_for_one_design": 1,
+      "price": null,
+      "currency": null,
+      "stock": null,
+      "purchasable": false,
+      "alternate_engineering_approved": false,
+      "notes": "-P denotes nonHDCP;Wautomotive,ZRoHS;RLtape/reel. CAD/BOMfamily-only remains exactsuffix/HDCP/grade unknown. No full pinmap/powersequencing/UG180/footprint or HDMI-adopter procurement acceptance.",
+      "source_urls": [
+        "https://www.analog.com/media/en/technical-documentation/data-sheets/adv7611.pdf"
+      ],
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null
     }
   ],
   "limitations": [
@@ -1997,5 +2336,204 @@
     "Archive uploader identity/licensing is not authenticated; unavailable mirrors are not evidence of absence.",
     "GitHub live heads with post-reference dates were separately noted; where possible a reported commit at/before2026-11-17 was selected. This is source-version pinning, not historical inventory reconstruction.",
     "PI0009-PI0013: actual bounded GitHub then Archive.org fallback reviewed; uploader PDM is unauthenticated and official PDFs remain reduced/mechanical references. Zero RP-008365/RP-008366 labels are swapped in the pinned documentation; native format follows actual returned content, not link text or extracted .opj title. No new native circuit/BOM/rights approval."
+  ],
+  "engineering_environment": {
+    "review_date": "2026-11-17",
+    "review_date_basis": "recorded-source-review-date",
+    "independent_retrieval_timestamp": null,
+    "scope": "Sandbox PATH executable lookup and Python pcbnew import-spec availability only; not a filesystem-wide installation search or a CAD execution test",
+    "executables": {
+      "eagle": false,
+      "kicad-cli": false,
+      "eeschema": false,
+      "pcbnew": false
+    },
+    "python_pcbnew_available": false,
+    "native_cad_opened": false,
+    "erc_run": false,
+    "drc_run": false
+  },
+  "pin_assignment_reviews": [
+    {
+      "id": "TI-244-20-PIN-ASSIGNMENTS",
+      "design_model": "4-layer design",
+      "references": [
+        "U2",
+        "U3",
+        "U4"
+      ],
+      "source_id": "ENG-TI-244-DATASHEET",
+      "pin_functions_by_pad": {
+        "1": "1OE",
+        "2": "1A1",
+        "3": "2Y4",
+        "4": "1A2",
+        "5": "2Y3",
+        "6": "1A3",
+        "7": "2Y2",
+        "8": "1A4",
+        "9": "2Y1",
+        "10": "GND",
+        "11": "2A1",
+        "12": "1Y4",
+        "13": "2A2",
+        "14": "1Y3",
+        "15": "2A3",
+        "16": "1Y2",
+        "17": "2A4",
+        "18": "1Y1",
+        "19": "2OE",
+        "20": "VCC"
+      },
+      "cad_pin_aliases": {
+        "1~OE": "1OE",
+        "2~OE": "2OE"
+      },
+      "cad_pad_aliases": {},
+      "alias_scope": "Two explicit active-low name spellings only; no inferred package geometry or pin renumbering."
+    },
+    {
+      "id": "ADI-7611-65-PIN-ASSIGNMENTS",
+      "design_model": "4-layer design",
+      "references": [
+        "U$5"
+      ],
+      "source_id": "ENG-ADI-7611-ORDERING",
+      "pin_functions_by_pad": {
+        "0": "GND",
+        "1": "HPA_A/INT2",
+        "2": "CVDD",
+        "3": "RXA_C-",
+        "4": "RXA_C+",
+        "5": "TVDD",
+        "6": "RXA_0-",
+        "7": "RXA_0+",
+        "8": "TVDD",
+        "9": "RXA_1-",
+        "10": "RXA_1+",
+        "11": "TVDD",
+        "12": "RXA_2-",
+        "13": "RXA_2+",
+        "14": "CVDD",
+        "15": "P23",
+        "16": "P22",
+        "17": "P21",
+        "18": "P20",
+        "19": "P19",
+        "20": "P18",
+        "21": "P17",
+        "22": "P16",
+        "23": "DVDDIO",
+        "24": "DVDD",
+        "25": "LLC",
+        "26": "P15",
+        "27": "P14",
+        "28": "P13",
+        "29": "P12",
+        "30": "P11",
+        "31": "P10",
+        "32": "P9",
+        "33": "P8",
+        "34": "DVDDIO",
+        "35": "P7",
+        "36": "P6",
+        "37": "P5",
+        "38": "P4",
+        "39": "P3",
+        "40": "DVDD",
+        "41": "P2",
+        "42": "P1",
+        "43": "P0",
+        "44": "DVDDIO",
+        "45": "DE",
+        "46": "HS",
+        "47": "VS/FIELD/ALSB",
+        "48": "AP",
+        "49": "SCLK/INT2",
+        "50": "LRCLK",
+        "51": "MCLK/INT2",
+        "52": "DVDD",
+        "53": "SCL",
+        "54": "SDA",
+        "55": "INT1",
+        "56": "RESET",
+        "57": "PVDD",
+        "58": "XTALP",
+        "59": "XTALN",
+        "60": "DVDD",
+        "61": "CEC",
+        "62": "DDCA_SCL",
+        "63": "DDCA_SDA",
+        "64": "RXA_5V"
+      },
+      "cad_pin_aliases": {
+        "HSYNC": "HS",
+        "I2C/SCL": "SCL",
+        "I2C/SDA": "SDA",
+        "CVDD1": "CVDD",
+        "CVDD2": "CVDD",
+        "DVDD1": "DVDD",
+        "DVDD2": "DVDD",
+        "DVDD3": "DVDD",
+        "DVDD4": "DVDD",
+        "DVDDIO1": "DVDDIO",
+        "DVDDIO2": "DVDDIO",
+        "DVDDIO3": "DVDDIO",
+        "TVDD1": "TVDD",
+        "TVDD2": "TVDD",
+        "TVDD3": "TVDD",
+        "PAD": "GND"
+      },
+      "cad_pad_aliases": {
+        "P$1": "0"
+      },
+      "alias_scope": "Explicit manufacturer function aliases for repeated supply pins, HS/SCL/SDA and exposed ground pad0 versus CAD P$1. No automatic stripping of numeric signal names or assumed footprint fit."
+    }
+  ],
+  "native_delivery_locations": [
+    {
+      "row_id": "PI0314",
+      "family": "Blueberry-PI",
+      "model": "2-layer design",
+      "package": "blueberry-native-eagle-and-boms.zip",
+      "schematic_member": "upstream/Hardware/2-Layer-Version/Blueberry Pi.sch",
+      "board_member": "upstream/Hardware/2-Layer-Version/Blueberry Pi.brd"
+    },
+    {
+      "row_id": "PI0315",
+      "family": "Blueberry-PI",
+      "model": "4-layer design",
+      "package": "blueberry-native-eagle-and-boms.zip",
+      "schematic_member": "upstream/Hardware/4-Layer-Version/Blueberry Pi.sch",
+      "board_member": "upstream/Hardware/4-Layer-Version/Blueberry Pi.brd"
+    }
+  ],
+  "engineering_followups": [
+    {
+      "id": "schematic-access-component-identity-and-pinmap-followup",
+      "review_date": "2026-11-17",
+      "review_date_basis": "recorded-source-review-date",
+      "independent_retrieval_timestamp": null,
+      "source_ids": [
+        "ENG-TI-244-DATASHEET",
+        "ENG-TI-244-CARRIER",
+        "ENG-DIODES-TA-ORDERING",
+        "ENG-DIODES-TA-LEGACY",
+        "ENG-FUTURE-TA-STOCK",
+        "ENG-ARROW-PWR-STOCK",
+        "ENG-ADI-7611-ORDERING",
+        "ENG-DK-PWR-PARTIAL"
+      ],
+      "component_review_ids": [
+        "BC-TI-PW-PWR-CARRIER-CONFIRMED",
+        "BC-TI-PWR-ARROW-STOCK-LEAD",
+        "BC-BSS138TA-IDENTITY-CONFIRMED",
+        "BC-ADV7611-SUFFIX-GUIDE"
+      ],
+      "catalogue_rows_completed": 0,
+      "full_boms_approved": 0,
+      "new_native_designs_delivered": 0,
+      "finding": "Make existing schematics directly locatable; independently compare60TIpin assignments on3 existingbuffers and65ADIreceiver assignments, expand perreferenceBOM gaps, close2narrow component-identity questions. Inspect grounded bufferOE and receiverRESET tied to3.3V against manufacturer constraints; no topology change, full timing/geometry/supply approval or unperformed CAD/ERC/DRC."
+    }
   ]
 }

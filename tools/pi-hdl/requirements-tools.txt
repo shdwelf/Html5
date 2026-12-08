@@ -1,0 +1,7 @@
+# Optional Linux-x86_64 WASM synthesis tool, isolated from the application.
+# This is NOT GHDL, an NI compiler, MATLAB, a PDK, or a place-and-route flow.
+yowasp-yosys==0.71.0.0.post1285 --hash=sha256:29cbdacef195850d80b06293a390584060d07a396b08b92061aedb3221c089ba
+yowasp-runtime==1.96 --hash=sha256:4ff456a4a6dff9d689c7feac9f68fb1492bed4cf873450d7b41259fa31645783
+wasmtime==47.0.1 --hash=sha256:9724600b036c6e95c4fe952e29fad83b4f02bdc11d23f25c4ee3ffff2c1d7257
+platformdirs==4.5.0 --hash=sha256:e578a81bb873cbb89a41fcc904c7ef523cc18284b7e3b3ccf06aca1403b7ebd3
+click==8.3.0 --hash=sha256:9b9f285302c6e3064f4330c05f05b81945b2a39544279343e6e7c5f27a9baddc

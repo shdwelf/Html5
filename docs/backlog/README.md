@@ -6,6 +6,45 @@ owner/environment/security gates remain. Do not reopen/re-close old tasks to
 inflate progress. `queue.json` is the executable continuation, not a list of
 177 supposedly unique missing apps.
 
+## Latest owner engineering order — overrides default queues
+
+**Native schematics → bounded VLSI/VHDL → National Instruments → MATLAB →
+Earth Enterprise bootable QCOW2/ISO.** The older app/SKU defaults below are not
+permission to substitute a different workstream. The exact order is retained in
+`queue.json` → `currentOwnerSequence.explicitEngineeringOrder`.
+
+The [new bounded HDL handoff](../../tools/pi-hdl/README.md) uses the two actual
+retained Blueberry native schematic/board pairs and models only **18 U2/U3/U4
+digital-buffer lanes** on the four-layer design. The 356-entry /29-group catalogue
+and native-source bytes are unchanged. **125 manually sourced pin assignments**
+match the CAD: 107 have matching explicit nets and 18 have no explicit net in
+either file, which is not an intentional-NC approval. All375 BOM placements,
+15 raw value-text differences and five explicit MPN placements remain visible.
+No full-board conversion, NI device project, MATLAB result or physical chip is
+claimed. Grounded-OE power-up/contention and ADV7611 reset sequencing remain
+specific engineering findings, not circuit fixes.
+
+Fresh local checks: **37 offline HDL controls, four actual Yosys regression cases,
+two SAT contracts/two generic syntheses and 76 hardware-integrity cases pass**.
+The original real-tool test failure is retained: three `$scopeinfo` debug entries
+were mistaken for gates; they now remain in the raw netlist and are counted
+separately from zero functional board cells. One GHDL test class was **skipped
+locally because GHDL is absent**. CI requires actual GHDL compile/elaborate/
+simulation and both tool suites with no missing-tool skips; a Verilog proof is
+not a VHDL, NI, MATLAB or physical-design receipt. All36 generated hardware
+handoff outputs were rebuilt and match; that is not a fresh stock/quote check.
+
+The immediate [Thomas Guide correction](../thomas-guide-street-atlas-review.md)
+is also retained: an authentic indexed street atlas, **not a terrain render or
+Terraink poster**. Exact restricted book editions and legacy digital listings
+were found; no complete licensed map, official SVG or public redistribution
+permission was acquired. The bounded research stays outside public app corpora.
+
+GEE remains a separate later execution gate. Current preflight has about4GiB
+free, no Docker/QEMU/ISO tools and no `/dev/kvm`. The historical disposable install
+receipt is not an installed retained image; no encrypted/persistent/boot-tested
+QCOW2 or ISO, USGS import or published globe has been delivered by this tranche.
+
 ## Current execution contract: finish work, not just the handoff
 
 The ready-to-run prompt is

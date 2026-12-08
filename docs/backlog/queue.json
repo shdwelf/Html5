@@ -1600,7 +1600,13 @@
         "docs/catalogues/pi-research/research-backlog.csv",
         "tools/pi-research/README.md",
         ".github/instructions/pi-hardware-research.instructions.md",
-        "docs/catalogues/pi-carrier-evidence.json"
+        "docs/catalogues/pi-carrier-evidence.json",
+        "tools/pi-hdl/README.md",
+        "tools/pi-hdl/generated/source-map.json",
+        "tools/pi-hdl/generated/video-lane-map.csv",
+        "tools/pi-hdl/generated/manufacturer-pin-checks.csv",
+        "tools/pi-hdl/generated/bom-placement-gaps.csv",
+        "tools/pi-hdl/integration-sources.json"
       ],
       "work": "Continue actual all-row price/shipping and authoritative EAGLE/BOM/component-source investigation, not another unchanged workbook or status-only round. Preserve missing/proprietary/unavailable design and quote gaps rather than fabricate completion.",
       "settledScope": {
@@ -1658,6 +1664,7 @@
         "shippingInputGaps": "docs/catalogues/pi-research/shipping-input-gaps.csv"
       },
       "nextActions": [
+        "Honor currentOwnerSequence.explicitEngineeringOrder before resuming the older default SKU tranche. Use the retained actual native schematics, bounded U2/U3/U4 HDL, NI source import and MATLAB source handoff without claiming full-board VLSI or vendor execution; then resume genuinely bootable GEE QCOW2/ISO gates, not the disposable installation history.",
         "Continue after PI0009-PI0013 with truthful source-specific chronology. Trusted session date2026-11-17; preserve original source labels, prior offer observations and unresolved future/cached update/banner conflicts. Do not infer retrieval time from a summary, server, build or publisher timestamp; do not replay one-shot cache writers.",
         "Next bounded exact-model tranche: PI0014/PI0015/PI0016 (Pi400/Pi500/Pi500+), preserving keyboard/layout/RAM/kit differences. Run separate new/used/refurbished/open-box searches and exact primary seller/configuration/price/stock/MOQ checks; retain failures and all356 original rows.",
         "Preserve actual-seller alternatives and one unit per entry/condition/currency allocation. New Sickle Pi4B RAM alternatives are not extra units; PiShop/Adafruit refresh history is not an added unit. Both USVI lanes remain unquoted; device sizes, seller addresses and conditional tariffs never fill measured-package/origin/charge gaps.",
@@ -2730,7 +2737,67 @@
           },
           "nextTranche": "PI0014-PI0016 (Pi400, Pi500, Pi500+; preserve exact keyboard/layout/RAM/kit identity): actual separate new/used/refurbished/open-box queries, exact primary seller/configuration/stock/MOQ and both-lane shipment inputs, then authoritative full nativeCAD/BOM/rights discovery. Revisit excluded Pi4/Pi5/Zero condition/chronology and native gaps without replaying writers or assuming a freight/tax model."
         }
-      ]
+      ],
+      "boundedHdlCheckpoint": {
+        "state": "source-delivered-bounded-validation-vendor-and-physical-gates-open",
+        "guide": "tools/pi-hdl/README.md",
+        "manifest": "tools/pi-hdl/generated/manifest.json",
+        "ciWorkflow": ".github/workflows/pi-hdl.yml",
+        "scope": "Blueberry four-layer U2/U3/U4 ideal digital-buffer boundary only; no IC internals, analog ladder, HDMI receiver or whole-board conversion",
+        "selectedLanes": 18,
+        "manualManufacturerPinComparisons": 125,
+        "assignmentMismatches": 0,
+        "explicitNetComparisons": 107,
+        "bothWithoutExplicitNet": 18,
+        "noExplicitNetIsIntentionalNcApproval": false,
+        "bomCadPlacements": 375,
+        "rawValueTextDifferences": 15,
+        "explicitMpnPlacements": 5,
+        "nativePairsDelivered": 2,
+        "catalogueEntriesWithoutNativePairs": 354,
+        "localValidation": {
+          "offlineUnitCases": 37,
+          "offlineUnitFailures": 0,
+          "realYosysRegressionCases": 4,
+          "realYosysRegressionFailures": 0,
+          "missingGhdlClassSkips": 1,
+          "ghdlSimulationRunLocally": false,
+          "yosysSatContracts": 2,
+          "yosysGenericSyntheses": 2,
+          "boardFunctionalCells": 0,
+          "boardDebugScopeMetadataEntries": 3,
+          "yosysVersion": "Yosys0.71 / gitb4c586fd3",
+          "hardwareIntegrityCases": 76,
+          "hardwareIntegrityFailures": 0,
+          "hardwareGeneratedOutputsFresh": 36,
+          "receiptLocation": "dist/pi-hdl/verification/verification.json (ignored actual local output)",
+          "allOriginalNativeAndCatalogueByteIdentitiesUnchanged": true,
+          "scope": "Executed local source/Boolean controls only. GHDL VHDL simulation is a separate mandatory CI step, not inferred here.",
+          "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
+          "currentHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
+          "manifestScope": "New component-source/manually transcribed pin evidence required regenerating the projections; the earlier price tranche receipt and all price/carrier ledger bytes remain historical and unchanged."
+        },
+        "retainedInitialFailure": "Real Yosys positive regression first rejected three $scopeinfo debug entries as supposed logic cells. The verifier now retains raw metadata and counts it separately; synthetic connected-metadata/statistics-drift controls and actual positive/fault-injection tests pass. No SAT or electrical gate was weakened.",
+        "ciRequiresGhdlAndYosysWithoutSkips": true,
+        "niVendorCompilePerformed": false,
+        "matlabExecuted": false,
+        "hdlCoderExecuted": false,
+        "fpgaBitstreamProduced": false,
+        "pdkSelected": false,
+        "placedRouted": false,
+        "gdsiiProduced": false,
+        "nativeCadOpened": false,
+        "ercRun": false,
+        "drcRun": false,
+        "manufacturingApproved": false,
+        "remainingEngineeringFindings": [
+          "Grounded buffer OE versus startup/high-impedance recommendation; independent contention/power-up review needed",
+          "ADV7611 RESET on ADV7611_3V3 versus held-low rail-startup/minimum5ms reset requirement; review, not an automatic circuit edit",
+          "Exact assembly population/MPN/package/rating/footprint/rights and independent CAD/electrical/physical gates remain open"
+        ],
+        "priceOrCarrierLedgerChanged": false,
+        "ordersVendorAccountsSellerMessagesOrConnectedUploads": false
+      }
     }
   ],
   "blockedGates": [
@@ -2993,7 +3060,7 @@
       "outstanding-independent-reviews-and-approvals"
     ],
     "nextAfterLocalSuiteCheckpoint": "pi-hardware-price-shipping-eagle",
-    "meaning": "The two ACME tranches are scoped local work only, not original-app rights/full native-source or independent security approval. Hardware remains separate and unfinished; independent human/device/rights authority cannot be self-certified. Default nextExecutableTask remains the open dependency task, overridden by this explicit owner order.",
+    "meaning": "Earlier ACME tranches are retained completed local checkpoints, not current owner acceptance. The explicit current engineering order is native schematics, bounded VLSI/VHDL, National Instruments, MATLAB, then actual Earth Enterprise QCOW2/ISO work. It overrides the default app/SKU queue without closing any independent rights, quote, electrical, target, license, security or boot gate.",
     "additionalRequestedWork": {
       "afterHardwareResearch": "offshore-pcb-hosting-association-document-pack",
       "state": "drafts-requested-jurisdiction-unresolved-not-filed",
@@ -3004,6 +3071,20 @@
       },
       "doesNotCloseHardwareResearch": true,
       "noAccountsFilingsSignaturesTransactionsOrPrivateUploads": true
+    },
+    "explicitEngineeringOrder": [
+      "native-schematics",
+      "vlsi-vhdl",
+      "national-instruments",
+      "matlab",
+      "earthenterprise-bootable-qcow2-iso"
+    ],
+    "engineeringOrderOverridesDefaultAppOrSkuQueue": true,
+    "immediateStreetAtlasCorrection": {
+      "guide": "docs/thomas-guide-street-atlas-review.md",
+      "sourceRegister": "docs/research/thomas-guide/source-register.json",
+      "target": "Actual Thomas Brothers indexed street atlas, not terrain relief or a Terraink/OSM-poster substitute",
+      "completeMapOrOfficialSvgAcquired": false
     }
   }
 }
