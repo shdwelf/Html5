@@ -167,6 +167,18 @@ class RealLocalPKI(unittest.TestCase):
         f = self.out / "symlink.key"; f.symlink_to(self.out / "wg-client/wg0.conf")
         with self.assertRaises(lab.LabError): lab.read_secret(f)
 
+    def test_secure_dir_skips_chmod_when_already_private(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "k"; p.mkdir(mode=0o700); p.chmod(0o700)
+            with patch.object(Path, "chmod", side_effect=OSError(30, "Read-only file system")):
+                self.assertEqual(lab.secure_dir(p), p)
+
+    def test_secure_dir_wrong_mode_readonly_is_clear_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "k"; p.mkdir(mode=0o755); p.chmod(0o755)
+            with patch.object(Path, "chmod", side_effect=OSError(30, "Read-only file system")):
+                with self.assertRaises(lab.LabError): lab.secure_dir(p)
+
     def test_static_tls_crypt_key_size_and_peers(self):
         a = (self.out / "ovpn-server/tls-crypt.key").read_text()
         self.assertEqual(a, (self.out / "ovpn-client/tls-crypt.key").read_text())

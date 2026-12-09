@@ -86,7 +86,11 @@ def secure_dir(path):
     path.mkdir(parents=True, exist_ok=True, mode=0o700)
     if not path.is_dir() or path.stat().st_uid != os.geteuid():
         raise LabError("key directory must be owned by the invoking user")
-    path.chmod(0o700)
+    if stat.S_IMODE(path.stat().st_mode) != 0o700:
+        try:
+            path.chmod(0o700)
+        except OSError as error:
+            raise LabError("cannot set key-directory mode0700: " + (error.strerror or str(error))) from error
     return path
 
 
