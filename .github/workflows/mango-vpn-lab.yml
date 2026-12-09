@@ -38,13 +38,30 @@ jobs:
           PRIVATE_VPN_CONFIG_DIR=/nonexistent MANGO_HOST_NETWORK_ACK=dedicated-vm-split-tunnel \
             docker compose -f compose.private-host.json --profile wireguard config --quiet
           test -c /dev/net/tun
-      - name: Build and test two private tunnels plus down/up negative controls
+      - name: Build lab image
         working-directory: tools/mango-vpn-lab
         run: |
-          set -euo pipefail
-          python3 manage.py build
-          python3 manage.py up
-          python3 manage.py test
+          # results-receiver logs are not always retrievable; mirror a bounded,
+          # secret-free diagnostic tail into step annotations on failure.
+          if ! python3 manage.py build > /tmp/mango-step.log 2>&1; then
+            sed 's/[%\r]//g' /tmp/mango-step.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 2
+          fi
+      - name: Start isolated network
+        working-directory: tools/mango-vpn-lab
+        run: |
+          if ! python3 manage.py up > /tmp/mango-step.log 2>&1; then
+            sed 's/[%\r]//g' /tmp/mango-step.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 2
+          fi
+      - name: Test two private tunnels plus down/up negative controls
+        working-directory: tools/mango-vpn-lab
+        run: |
+          if ! python3 manage.py test > /tmp/mango-step.log 2>&1; then
+            sed 's/[%\r]//g' /tmp/mango-step.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 2
+          fi
+          cat /tmp/mango-step.log
       - name: Remove only this isolated project and its temporary keys
         if: always()
         working-directory: tools/mango-vpn-lab
