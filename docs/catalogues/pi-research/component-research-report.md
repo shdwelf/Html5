@@ -11,16 +11,16 @@ All data here are public-safe research. No private Drive document is included.
 
 ## Result of this bounded sourcing tranche
 
-- **58 specific files /29,998,675 bytes** acquired from pinned
+- **83 specific files /64,193,261 bytes** acquired from pinned
   GitHub blobs, verified by size/Git-blob/SHA256 **and exact commit→root-tree→
   directory→path/blob membership**. Git commit dates are publisher metadata, not
   acquisition receipts. PDFs stay in ignored caches.
-- **130 entries** now have newly recorded, cited platform/chip-family
-  labels. This is **not 130 fully sourced chip BOMs**. Other catalogue entries
+- **131 entries** now have newly recorded, cited platform/chip-family
+  labels. This is **not 131 fully sourced chip BOMs**. Other catalogue entries
   remain visible with a specific open prerequisite, not a fabricated processor.
   **The initial broad index-derived label intake is not independently audited
   per board**; even cited manufacturer labels require exact revision confirmation.
-- **25 technical-document records**, including **2 actual manufacturer whitepapers**.
+- **29 technical-document records**, including **2 actual manufacturer whitepapers**.
   Datasheets, product briefs, module specifications, IP-core descriptions and
   whitepapers are never conflated. An application-note section inside a datasheet
   is not a new standalone whitepaper.
@@ -121,7 +121,7 @@ not a released or manufacturing-complete assembly BOM.
 | Group | Entries | Platform labels | New BOM tables | Open |
 | --- | ---: | ---: | ---: | ---: |
 | Raspberry Pi | 32 | 19 | 0 | 32 |
-| Banana Pi | 92 | 88 | 0 | 92 |
+| Banana Pi | 92 | 89 | 0 | 92 |
 | Orange Pi | 67 | 0 | 0 | 67 |
 | FriendlyELEC NanoPi / ZeroPi | 57 | 0 | 0 | 57 |
 | Radxa ROCK / ROCK Pi | 25 | 0 | 0 | 25 |
@@ -183,7 +183,7 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
 
 ## Ordered remainder / gate before schematics
 
-1. Continue the **226 unrecorded platform-label rows**, and deepen the130 label-only
+1. Continue the **225 unrecorded platform-label rows**, and deepen the131 label-only
    rows to exact board/revision/assembly/component identity. Keep all356 present;
    family indexes and naming guesses never fill a full BOM.
 2. Prioritize authoritative **AiPi S1/S2 BOMs, Pico-family design/BOM packages,
@@ -362,3 +362,53 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
   - All54text lines read; no board networking, credentials, firmware uploads, ADB, mini-program or linked QR action performed.
 - **DOC-ARTPI-HARDWARE-METADATA** — https://github.com/RT-Thread-Studio/sdk-bsp-stm32h750-realthread-artpi/blob/d46b683271294eeb1a47973ec4e8a48d410a115c/RealThread_STMH750-ART-Pi.yaml
   - Only YAML text lines1–76/hardware fields reviewed; YAML was not interpreted and following project/build directives not executed.
+- **DOC-BPI-SCHEMATICS-README** — https://github.com/BPI-SINOVOIP/BPI-Schematics/blob/452a0bd6d31ad8114cbf78d4771155576e9190c9/README.md
+  - selected-content-reviewed
+- **DOC-BPI-M1-SCH** — https://github.com/BPI-SINOVOIP/BPI-Schematics/blob/452a0bd6d31ad8114cbf78d4771155576e9190c9/M1/M1-Schematic.pdf
+  - bytes-verified-content-scope-below
+- **DOC-BPI-M1P-SCH** — https://github.com/BPI-SINOVOIP/BPI-Schematics/blob/452a0bd6d31ad8114cbf78d4771155576e9190c9/M1_Plus/M1_Plus-Schematic.pdf
+  - bytes-verified-content-scope-below
+- **DOC-BPI-M2-SCH** — https://github.com/BPI-SINOVOIP/BPI-Schematics/blob/452a0bd6d31ad8114cbf78d4771155576e9190c9/M2/M2-Schematic.pdf
+  - bytes-verified-content-scope-below
+- **DOC-RADXA-HWDESIGN-README** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/README.md
+  - selected-content-reviewed
+- **DOC-RADXA-HWDESIGN-LICENSE** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/LICENSE
+  - selected-content-reviewed
+- **DOC-RADXA-N10-PADS-DSN** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/PADS/ROCK-PI-N10-V1.3.DSN
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-PADS-PCB** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/PADS/ROCK-PI-N10-V1.3.pcb
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-PCBDOC** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-PCB-V1.3.PrjPcb/dalang-v1.3_20211125.PcbDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-PCBPRJ** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-PCB-V1.3.PrjPcb/dalang-v1.3_20211125.PrjPcb
+  - selected-content-reviewed
+- **DOC-RADXA-N10-AD-SCH01** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/01.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH02** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/02.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH03** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/03.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH04** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/04.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH05** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/05.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH06** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/06.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH07** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/07.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH08** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/08.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH09** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/09.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH10** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/10.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH11** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/11.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCH12** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/12.SchDoc
+  - bytes-verified-native-cad-binary-not-parsed
+- **DOC-RADXA-N10-AD-SCHPRJ** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/VC099_V13_20211125.PrjPcb
+  - selected-content-reviewed
+- **DOC-RADXA-N10-AD-PRJSTRUCT** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/VC099_V13_20211125.PrjPcbStructure
+  - selected-content-reviewed
+- **DOC-RADXA-N10-AD-SCHLIB** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/VC099_V13_20211125_Library.SchLib
+  - bytes-verified-native-cad-binary-not-parsed

@@ -25,7 +25,7 @@
     },
     {
       "path": "docs/catalogues/pi-component-evidence.json",
-      "sha256": "65438f44a6bf7ad896c37ca206e8913d8dd671c17592a9e16368786907c14ea8"
+      "sha256": "27db384a5ee45389d1604d30b7addd7ece4cf9d9ab6a951b59cff23f98d37492"
     },
     {
       "path": "docs/catalogues/pi-component-notices/chameleon-CERN-OHL-S-2.0.txt",
@@ -85,7 +85,7 @@
     },
     {
       "path": "tests/test_pi_components.py",
-      "sha256": "b0547a66a43bf923fa3155300f84c07757854523a53e511a69f8ac7f1e15d6e0"
+      "sha256": "f869f286b63a85ef31ea7188d3c53d8cd0898dc53f45bff34b120f99b9a642ca"
     },
     {
       "path": "tests/pi-research-policy.test.mjs",
@@ -179,23 +179,23 @@
     },
     {
       "path": "component-coverage.csv",
-      "bytes": 320061,
-      "sha256": "ba02b036ffe9b1a65b0b090c2530cdaa92070503226d62c53d639a1335927730"
+      "bytes": 320517,
+      "sha256": "7e6fd5b07f0a7b89f743d4825f8b09aaed140624afc171f501d33a80795ee123"
     },
     {
       "path": "component-document-sources.csv",
-      "bytes": 85305,
-      "sha256": "b70a042efc5cec6720c67430d41d1b14bbe874ddee3eefa2d30312c4e46da266"
+      "bytes": 111739,
+      "sha256": "5ae018a350329b740f039af851cf145d06a7b5daf6cf126b8539e63d4bc1928b"
     },
     {
       "path": "component-group-coverage.csv",
       "bytes": 1082,
-      "sha256": "fe868ef32b95db871363c28c783b6024c4128ecdcac07edd867d2c378b83a2c3"
+      "sha256": "332097c67f3a4e38ed2d39b192fbdc95400b08e9a6e6822cf5f3d8dd51cab5bd"
     },
     {
       "path": "component-research-report.md",
-      "bytes": 29793,
-      "sha256": "b55674b3e7e40d9c4f654f6e8e6ac16aac347019622dc864cba7eff1827a5d56"
+      "bytes": 34908,
+      "sha256": "9353c3eb337d96dcc01af399cf2a55d80bd2b1face752174108a28439a48bf6a"
     },
     {
       "path": "component-source-leads.csv",
@@ -209,8 +209,8 @@
     },
     {
       "path": "component-technical-documents.csv",
-      "bytes": 13077,
-      "sha256": "23a3a7b6194fdb6cd35ddd0517c8d1132c8893435e2eb47d02ef003aa38fe4e2"
+      "bytes": 16414,
+      "sha256": "95722d5f612c4fa29f5113cc878725972c2c232ef0ec55caf66ae8c9558c438e"
     },
     {
       "path": "design-external-sources.csv",
@@ -224,8 +224,8 @@
     },
     {
       "path": "design-source-matrix.csv",
-      "bytes": 132799,
-      "sha256": "ff8db9adc2ab0f682e534c63f59ca7205e021da05daa0885c3fe8cd6fa726e9f"
+      "bytes": 132894,
+      "sha256": "921bc2583ebefd1cf8d086816c22334a654f22eeeca9df86ef6e0f7686b69b1e"
     },
     {
       "path": "destination-condition-coverage.csv",
@@ -264,13 +264,13 @@
     },
     {
       "path": "pi-hardware-comparison.csv",
-      "bytes": 217268,
-      "sha256": "e2336c708ca19d322d49864fdacb4b7d71c52e1ce5425a47aeb41150ddd1dcd1"
+      "bytes": 217367,
+      "sha256": "dbcc0dec82c85682d2d2fe4324c6644c5c519cf2cf1402726ba127e98f688155"
     },
     {
       "path": "pi-hardware-comparison.xlsx",
-      "bytes": 911786,
-      "sha256": "770a93a6eab51bad25180fdf661bc925edda926d8ed1bf00054bcef46eb189b9"
+      "bytes": 920418,
+      "sha256": "ccc6cf567c872434d60ed06ee8e4b29fe4c5c6ff0a5f44bd303ab28c49843224"
     },
     {
       "path": "pi-hardware-research-report.md",
@@ -279,8 +279,8 @@
     },
     {
       "path": "research-backlog.csv",
-      "bytes": 683699,
-      "sha256": "ea67a06e1e77071a89c95915bcb59de5a45353ad4c7e83787d6babf5c9d855b6"
+      "bytes": 683794,
+      "sha256": "180e195f8d1a8a2c3a57828934eb781dc18c9808b4d50c4bc442dd8dc810da30"
     },
     {
       "path": "research-checks.csv",
@@ -314,8 +314,8 @@
     },
     {
       "path": "validation.json",
-      "bytes": 3487,
-      "sha256": "c993aa4353422e0a28e30d530509d65dbb5d9213e59b2bd3ebb61ab7c974122a"
+      "bytes": 3488,
+      "sha256": "ca9b5412fd8c8e83bfc47ca0217a6ce3e156f219efd734bbdc2127f92bbf3203"
     }
   ]
 }
