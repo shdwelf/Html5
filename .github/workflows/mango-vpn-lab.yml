@@ -50,14 +50,14 @@ jobs:
       - name: Start isolated network
         working-directory: tools/mango-vpn-lab
         run: |
-          if ! python3 manage.py up > /tmp/mango-step.log 2>&1; then
-            { docker compose -f compose.json ps -a
-              for s in keys-init wg-server wg-client ovpn-server ovpn-client; do
-                echo "--- logs: $s"
-                docker compose -f compose.json logs "$s" --tail 25
-              done
-            } >> /tmp/mango-step.log 2>&1 || true
-            sed 's/[%\r]//g' /tmp/mango-step.log | tail -45 | while IFS= read -r l; do echo "::error::$l"; done
+          set +e
+          python3 manage.py up > /tmp/mango-step.log 2>&1
+          rc=$?
+          echo "manage-up-exit=$rc" >> /tmp/mango-step.log
+          docker compose -f compose.json ps -a --format '{{.Name}} {{.State}} {{.Status}}' >> /tmp/mango-step.log 2>&1
+          docker compose -f compose.json logs --no-color --tail 40 >> /tmp/mango-step.log 2>&1
+          if [ $rc -ne 0 ]; then
+            sed 's/[%\r]//g' /tmp/mango-step.log | tail -50 | while IFS= read -r l; do echo "::error::$l"; done
             exit 2
           fi
       - name: Test two private tunnels plus down/up negative controls
