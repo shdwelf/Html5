@@ -11,7 +11,7 @@ All data here are public-safe research. No private Drive document is included.
 
 ## Result of this bounded sourcing tranche
 
-- **83 specific files /64,193,261 bytes** acquired from pinned
+- **86 specific files /72,857,741 bytes** acquired from pinned
   GitHub blobs, verified by size/Git-blob/SHA256 **and exact commit→root-tree→
   directory→path/blob membership**. Git commit dates are publisher metadata, not
   acquisition receipts. PDFs stay in ignored caches.
@@ -20,7 +20,7 @@ All data here are public-safe research. No private Drive document is included.
   remain visible with a specific open prerequisite, not a fabricated processor.
   **The initial broad index-derived label intake is not independently audited
   per board**; even cited manufacturer labels require exact revision confirmation.
-- **36 technical-document records**, including **2 actual manufacturer whitepapers**.
+- **39 technical-document records**, including **2 actual manufacturer whitepapers**.
   Datasheets, product briefs, module specifications, IP-core descriptions and
   whitepapers are never conflated. An application-note section inside a datasheet
   is not a new standalone whitepaper.
@@ -412,3 +412,9 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
   - selected-content-reviewed
 - **DOC-RADXA-N10-AD-SCHLIB** — https://github.com/radxa/hw-design/blob/d1fdb2be2045bdc7488c0989382c62b63100fad6/rockpi_n10/AD/ROCK-PI-N10-SCH-V1.3.PrjPcb/VC099_V13_20211125_Library.SchLib
   - bytes-verified-native-cad-binary-not-parsed
+- **DOC-ALLWINNER-A20-DS** — https://github.com/BPI-SINOVOIP/Allwinner-Official-Documents/blob/39682f48c77ce8d206ec27fea30aac745c1c4a77/A20/A20_Datasheet_v1.5_20150510.pdf
+  - selected-content-reviewed
+- **DOC-ALLWINNER-A31S-DS** — https://github.com/BPI-SINOVOIP/Allwinner-Official-Documents/blob/39682f48c77ce8d206ec27fea30aac745c1c4a77/A31s/A31s_Datasheet_v1.5_20150510.pdf
+  - selected-content-reviewed
+- **DOC-ALLWINNER-A83T-DS** — https://github.com/BPI-SINOVOIP/Allwinner-Official-Documents/blob/39682f48c77ce8d206ec27fea30aac745c1c4a77/A83T/A83T_Datasheet_v1.3_20150510.pdf
+  - selected-content-reviewed

@@ -310,8 +310,8 @@ class CanonicalComponentEvidence(unittest.TestCase):
 
     def test_exact_independent_source_and_partial_coverage_totals(self):
         expected={'catalogue_entries':356,'groups':29,'open_entries':356,'platform_label_rows':131,
-                  'byte_verified_source_files':83,'byte_verified_source_bytes':64193261,'sources':105,
-                  'technical_documents':36,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
+                  'byte_verified_source_files':86,'byte_verified_source_bytes':72857741,'sources':108,
+                  'technical_documents':39,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
                   'parsed_bom_tables':3,'catalogue_matched_parsed_bom_tables':2,'unmatched_parsed_bom_tables':1,
                   'transcribed_bom_lines':132,'catalogue_matched_bom_lines':90,'quantity_count_conflict_rows':4,
                   'new_component_sourcing_leads':5,'complete_chip_sourcing':0,'complete_procurement_boms':0,

@@ -2825,10 +2825,10 @@
      "open_entries": 356,
      "platform_label_rows": 131,
      "platform_labels_are_complete_chip_sourcing": false,
-     "byte_verified_source_files": 83,
-     "byte_verified_source_bytes": 64193261,
-     "sources": 105,
-     "technical_documents": 36,
+     "byte_verified_source_files": 86,
+     "byte_verified_source_bytes": 72857741,
+     "sources": 108,
+     "technical_documents": 39,
      "actual_whitepapers": 2,
      "blocked_pdf_text_extractions": 5,
      "parsed_bom_tables": 3,
@@ -2852,15 +2852,15 @@
     "newNativePairs": 0,
     "ordersOrSellerContactOrConnectedUploads": false,
     "sourceIntegrity": {
-     "filesWithActualCommitRootDirectoryPathMembershipCheck": 83,
+     "filesWithActualCommitRootDirectoryPathMembershipCheck": 86,
      "method": "GitHub-commit-root-and-directory-tree-membership",
      "alsoChecked": [
       "exact-byte-length",
       "Git-blob-SHA1",
       "SHA256"
      ],
-     "cachedFilesRehashedOfflineThisCheckpoint": 83,
-     "cachedBytesRehashed": 64193261,
+     "cachedFilesRehashedOfflineThisCheckpoint": 86,
+     "cachedBytesRehashed": 72857741,
      "thirdPartyPdfOriginalsOrExcerptsPubliclyBundled": false,
      "sourceIntegrityIsManufacturerStockRightsOrElectricalApproval": false
     },
@@ -2901,7 +2901,7 @@
      "cleanNativeSourceDirectoryMaterializedFromRetainedZip": true,
      "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
      "previousBoundedHdlHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
-     "currentHardwareOutputManifestSha256": "15d266bbe26d60acafa8e0ee19155dfddb2f4ee35d4a235a2159c52ef4ad04fc",
+     "currentHardwareOutputManifestSha256": "9e0c87c983085da7676132a7a6a776c006ad5999671c0d91a8a777a5521e4d01",
      "previousHdlEvidenceManifestSha256": "aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7",
      "currentHdlEvidenceManifestSha256": "ef346e15d992bd73ac4a794f0acee820a9b79ae7c96a84098295dc2663e161cc",
      "hdlManifestChangeScope": "Only the control-input hash changed for sourcing-first handoff policy; all eight generated RTL/source maps remain byte-identical. No new HDL engineering or fresh GHDL/Yosys/vendor/physical acceptance claimed.",
@@ -2923,7 +2923,8 @@
      "hardwareHandoffHdlPolicySubsetIsPartOfSelected62": true,
      "hardwareOutputManifestSha256History": [
       "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
-      "a38f6302567b2b67a0c66281b99ad600403716c25c2e5ef9122069bb7d28712b"
+      "a38f6302567b2b67a0c66281b99ad600403716c25c2e5ef9122069bb7d28712b",
+      "15d266bbe26d60acafa8e0ee19155dfddb2f4ee35d4a235a2159c52ef4ad04fc"
      ]
     },
     "initialIntegrationFindings": "First policy run:18passed/4failed of22. Genuine supplemental44-output/32-sheet build made three historical-manifest/sheet assertions stale; the corpus asset exclusion patch had also lost a concurrent edit. Original25-sheet/36-output/manifest receipts are retained, a separate component checkpoint links current outputs, manifest controls were regenerated without RTL changes, and exact component paths were restored to exclusions. No stock, source, CAD, rights or engineering gate weakened.",

@@ -3381,6 +3381,129 @@
     "independent_retrieval_timestamp": null
    },
    "commit_date": "2022-06-19T01:11:18Z"
+  },
+  {
+   "id": "DOC-ALLWINNER-A20-DS",
+   "kind": "github-blob",
+   "repository": "BPI-SINOVOIP/Allwinner-Official-Documents",
+   "commit": "39682f48c77ce8d206ec27fea30aac745c1c4a77",
+   "tree_sha": "1c1b57b6689428bf515dedcc2d145be018343c62",
+   "path": "A20/A20_Datasheet_v1.5_20150510.pdf",
+   "git_blob_sha1": "8cca104f2bd99a87542e55cdae8b3dd9077349b3",
+   "bytes": 5223607,
+   "document_kind": "processor-datasheet",
+   "url": "https://github.com/BPI-SINOVOIP/Allwinner-Official-Documents/blob/39682f48c77ce8d206ec27fea30aac745c1c4a77/A20/A20_Datasheet_v1.5_20150510.pdf",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "9caaf17e9314725d67f4c07ca5d2683407efe45418ef8e22ae72c77ac4066678",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-12-09",
+   "review_date_basis": "recorded-source-review-date",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "chip-manufacturer-document-mirrored-in-board-maker-repository",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "39682f48c77ce8d206ec27fea30aac745c1c4a77",
+    "tree_sha": "1c1b57b6689428bf515dedcc2d145be018343c62",
+    "path": "A20/A20_Datasheet_v1.5_20150510.pdf",
+    "git_blob_sha1": "8cca104f2bd99a87542e55cdae8b3dd9077349b3",
+    "bytes": 5223607,
+    "commit_date_as_reported": "2015-06-09T00:38:21Z",
+    "independent_retrieval_timestamp": null
+   },
+   "commit_date": "2015-06-09T00:38:21Z",
+   "extraction_status": "selected-text-extracted",
+   "extraction_error": null,
+   "extracted_pdf_pages": [
+    1,
+    2,
+    3
+   ],
+   "pdf_page_count": 36,
+   "extraction_sha256": "9b091d5e871b45b182f1e3c090dce3528fca36b8f7a368802c90f0be15d9d9c1"
+  },
+  {
+   "id": "DOC-ALLWINNER-A31S-DS",
+   "kind": "github-blob",
+   "repository": "BPI-SINOVOIP/Allwinner-Official-Documents",
+   "commit": "39682f48c77ce8d206ec27fea30aac745c1c4a77",
+   "tree_sha": "1c1b57b6689428bf515dedcc2d145be018343c62",
+   "path": "A31s/A31s_Datasheet_v1.5_20150510.pdf",
+   "git_blob_sha1": "3168ea391cc383f971e6370c9b9e6d4b53f07d6b",
+   "bytes": 1701053,
+   "document_kind": "processor-datasheet",
+   "url": "https://github.com/BPI-SINOVOIP/Allwinner-Official-Documents/blob/39682f48c77ce8d206ec27fea30aac745c1c4a77/A31s/A31s_Datasheet_v1.5_20150510.pdf",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "bad6e2a475e0cbad919e8aa9448b00a4e9009f2848ac58e004359d2b1efbbdd3",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-12-09",
+   "review_date_basis": "recorded-source-review-date",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "chip-manufacturer-document-mirrored-in-board-maker-repository",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "39682f48c77ce8d206ec27fea30aac745c1c4a77",
+    "tree_sha": "1c1b57b6689428bf515dedcc2d145be018343c62",
+    "path": "A31s/A31s_Datasheet_v1.5_20150510.pdf",
+    "git_blob_sha1": "3168ea391cc383f971e6370c9b9e6d4b53f07d6b",
+    "bytes": 1701053,
+    "commit_date_as_reported": "2015-06-09T00:38:21Z",
+    "independent_retrieval_timestamp": null
+   },
+   "commit_date": "2015-06-09T00:38:21Z",
+   "extraction_status": "selected-text-extracted",
+   "extraction_error": null,
+   "extracted_pdf_pages": [
+    1,
+    2,
+    3
+   ],
+   "pdf_page_count": 34,
+   "extraction_sha256": "0c7e3c5fdca7c1d386cc4665fe52289efe4ee34ff0224c9dca4ae0d52922b6f8"
+  },
+  {
+   "id": "DOC-ALLWINNER-A83T-DS",
+   "kind": "github-blob",
+   "repository": "BPI-SINOVOIP/Allwinner-Official-Documents",
+   "commit": "39682f48c77ce8d206ec27fea30aac745c1c4a77",
+   "tree_sha": "1c1b57b6689428bf515dedcc2d145be018343c62",
+   "path": "A83T/A83T_Datasheet_v1.3_20150510.pdf",
+   "git_blob_sha1": "4d7c9a6f779cd40107c40417731930be14a1b74c",
+   "bytes": 1739820,
+   "document_kind": "processor-datasheet",
+   "url": "https://github.com/BPI-SINOVOIP/Allwinner-Official-Documents/blob/39682f48c77ce8d206ec27fea30aac745c1c4a77/A83T/A83T_Datasheet_v1.3_20150510.pdf",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "1491f25bf394df7c8d41f07179a039f33a3d7767f6ba298853d5eaa260653229",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-12-09",
+   "review_date_basis": "recorded-source-review-date",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "chip-manufacturer-document-mirrored-in-board-maker-repository",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "39682f48c77ce8d206ec27fea30aac745c1c4a77",
+    "tree_sha": "1c1b57b6689428bf515dedcc2d145be018343c62",
+    "path": "A83T/A83T_Datasheet_v1.3_20150510.pdf",
+    "git_blob_sha1": "4d7c9a6f779cd40107c40417731930be14a1b74c",
+    "bytes": 1739820,
+    "commit_date_as_reported": "2015-06-09T00:38:21Z",
+    "independent_retrieval_timestamp": null
+   },
+   "commit_date": "2015-06-09T00:38:21Z",
+   "extraction_status": "selected-text-extracted",
+   "extraction_error": null,
+   "extracted_pdf_pages": [
+    1,
+    2,
+    3
+   ],
+   "pdf_page_count": 35,
+   "extraction_sha256": "fa2f97cc1623d4b27ed9e6f1a69c931c3d4c9f560735626741c08c856ab3ed92"
   }
  ],
  "board_platforms": [
@@ -3639,7 +3762,8 @@
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "BPI-PLATFORM-INDEX",
-    "DOC-BPI-M1-SCH"
+    "DOC-BPI-M1-SCH",
+    "DOC-ALLWINNER-A20-DS"
    ],
    "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 with AXP209 PMU; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
@@ -3653,7 +3777,8 @@
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "BPI-PLATFORM-INDEX",
-    "DOC-BPI-M1P-SCH"
+    "DOC-BPI-M1P-SCH",
+    "DOC-ALLWINNER-A20-DS"
    ],
    "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO, M1/M1+ LRADC1 identification note) corroborates Allwinner A20; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
@@ -3784,7 +3909,8 @@
    "primary_chip": "A83T",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
-    "BPI-PLATFORM-INDEX"
+    "BPI-PLATFORM-INDEX",
+    "DOC-ALLWINNER-A83T-DS"
    ],
    "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
@@ -4073,7 +4199,8 @@
    "primary_chip": "A20",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
-    "BPI-PLATFORM-INDEX"
+    "BPI-PLATFORM-INDEX",
+    "DOC-ALLWINNER-A20-DS"
    ],
    "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
@@ -5095,7 +5222,8 @@
    "primary_chip": "A31s",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
-    "DOC-BPI-M2-SCH"
+    "DOC-BPI-M2-SCH",
+    "DOC-ALLWINNER-A31S-DS"
    ],
    "configuration_scope": "board-maker schematic PDF: page5 PMIC notes reference the A31s hardware design checklist; SoC not named in any title block; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
@@ -7574,6 +7702,59 @@
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
    "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-ALLWINNER-A20-DS",
+   "source_id": "DOC-ALLWINNER-A20-DS",
+   "title": "Allwinner A20 datasheet V1.5",
+   "manufacturer_or_author": "Allwinner Technology (document); mirrored in BPI-SINOVOIP repository",
+   "document_kind": "processor-datasheet",
+   "revision_as_seen": "V1.5 dated 2015-05-10 per filename and title page",
+   "catalogue_row_ids": [
+    "PI0034",
+    "PI0035",
+    "PI0067"
+   ],
+   "review_scope": "Title/overview pages text-extracted from the pinned PDF; full electrical review not performed.",
+   "finding": "Official Allwinner A20 datasheet (processor-datasheet): the chip-level reference for the A20 SoC that the maker schematics and platform labels show on PI0034 (BPI-M1), PI0035 (BPI-M1 Plus) and PI0067 (BPI-R1). Chip document only; it does not verify any board's population, orderable MPNs or revision.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-ALLWINNER-A31S-DS",
+   "source_id": "DOC-ALLWINNER-A31S-DS",
+   "title": "Allwinner A31s datasheet V1.5",
+   "manufacturer_or_author": "Allwinner Technology (document); mirrored in BPI-SINOVOIP repository",
+   "document_kind": "processor-datasheet",
+   "revision_as_seen": "V1.5 dated 2015-05-10 per filename and title page",
+   "catalogue_row_ids": [
+    "PI0033"
+   ],
+   "review_scope": "Title/overview pages text-extracted from the pinned PDF; full electrical review not performed.",
+   "finding": "Official Allwinner A31s datasheet (processor-datasheet): chip-level reference for the A31s named in the BPI-M2 schematic page-5 checklist note (PI0033). Chip document only; the board's title block still does not name the SoC and population/orderable MPNs remain unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-ALLWINNER-A83T-DS",
+   "source_id": "DOC-ALLWINNER-A83T-DS",
+   "title": "Allwinner A83T datasheet V1.3",
+   "manufacturer_or_author": "Allwinner Technology (document); mirrored in BPI-SINOVOIP repository",
+   "document_kind": "processor-datasheet",
+   "revision_as_seen": "V1.3 dated 2015-05-10 per filename and title page",
+   "catalogue_row_ids": [
+    "PI0045"
+   ],
+   "review_scope": "Title/overview pages text-extracted from the pinned PDF; full electrical review not performed.",
+   "finding": "Official Allwinner A83T datasheet (processor-datasheet): chip-level reference for the A83T platform label of the BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic/BOM corroboration.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
   }
  ],
  "component_sourcing": [
@@ -7802,7 +7983,8 @@
   "Orange Pi(67 entries) and FriendlyELEC NanoPi/ZeroPi(57) official hardware sources were not located on GitHub; those vendors distribute documents via their own sites/wikis outside the configured allowlist. No absence claim beyond GitHub search.",
   "radxa/hw-design contains ROCK Pi N10 design files only among the25 catalogue Radxa boards; native Altium/PADS binaries are byte-verified but unparsed, so no schematic-phase/ERC/DRC/BOM credit is derived.",
   "BPI-M2 SoC evidence is an in-document A31s checklist reference, not a title-block main-chip label; BPI-M1+ schematic title block reads BPi-M1-PRO and its model mapping relies on the repository path plus the in-document M1/M1+ identification note.",
-  "Sipeed official wiki hardware pages corroborate the 7 Lichee/Longan platform labels (V3s, F1C100s, SG2002, H618, D1, TH1520, S3); schematic PDFs themselves are served from dl.sipeed.com outside the configured allowlist and remain unacquired. Wiki pages are maker documentation, not chip-manufacturer authentication."
+  "Sipeed official wiki hardware pages corroborate the 7 Lichee/Longan platform labels (V3s, F1C100s, SG2002, H618, D1, TH1520, S3); schematic PDFs themselves are served from dl.sipeed.com outside the configured allowlist and remain unacquired. Wiki pages are maker documentation, not chip-manufacturer authentication.",
+  "Official Allwinner A20/A31s/A83T datasheets were acquired from the board maker's Allwinner-Official-Documents mirror (commit 39682f48c77c, 2015-06-09). The sibling A80 datasheet maps to no catalogue row and all four user manuals (34MB) were identified but not acquired: adding them would breach the policy source-byte bound (96 MiB). Datasheets are chip documents, not whitepapers, and none verifies any board's population."
  ],
  "scope": {
   "catalogue_entries": 356,
