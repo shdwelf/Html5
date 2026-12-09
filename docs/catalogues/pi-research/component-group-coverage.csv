@@ -1,10 +1,10 @@
 ﻿family,catalogue_entries,platform_labels_with_cited_source,rows_with_new_parsed_bom_table,rows_with_technical_document_reference,rows_with_actual_whitepaper_reference,full_procurement_boms,chip_sourcing_complete,open_entries
 Raspberry Pi,32,19,0,2,2,0,0,32
-Banana Pi,92,88,0,1,1,0,0,92
+Banana Pi,92,89,0,6,1,0,0,92
 Orange Pi,67,0,0,0,0,0,0,67
 FriendlyELEC NanoPi / ZeroPi,57,0,0,0,0,0,0,57
-Radxa ROCK / ROCK Pi,25,0,0,0,0,0,0,25
-Sipeed Lichee / Longan,7,7,0,0,0,0,0,7
+Radxa ROCK / ROCK Pi,25,0,0,1,0,0,0,25
+Sipeed Lichee / Longan,7,7,0,7,0,0,0,7
 MangoPi,10,0,0,0,0,0,0,10
 Cool Pi,15,0,0,0,0,0,0,15
 WalnutPi,5,5,0,0,0,0,0,5

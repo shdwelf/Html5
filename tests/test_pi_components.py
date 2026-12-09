@@ -309,9 +309,9 @@ class CanonicalComponentEvidence(unittest.TestCase):
         cls.sources={s['id']:s for s in cls.evidence['sources']}
 
     def test_exact_independent_source_and_partial_coverage_totals(self):
-        expected={'catalogue_entries':356,'groups':29,'open_entries':356,'platform_label_rows':130,
-                  'byte_verified_source_files':58,'byte_verified_source_bytes':29998675,'sources':80,
-                  'technical_documents':25,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
+        expected={'catalogue_entries':356,'groups':29,'open_entries':356,'platform_label_rows':131,
+                  'byte_verified_source_files':86,'byte_verified_source_bytes':72857741,'sources':108,
+                  'technical_documents':39,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
                   'parsed_bom_tables':3,'catalogue_matched_parsed_bom_tables':2,'unmatched_parsed_bom_tables':1,
                   'transcribed_bom_lines':132,'catalogue_matched_bom_lines':90,'quantity_count_conflict_rows':4,
                   'new_component_sourcing_leads':5,'complete_chip_sourcing':0,'complete_procurement_boms':0,
@@ -468,7 +468,14 @@ class CanonicalComponentEvidence(unittest.TestCase):
             'pi-research/blueberry-native-eagle-and-boms.zip':'a97afef211151f533c5356a01423f1ae8f788fb4b663e389d3de69db6e4125eb'}
         for name,sha in expected.items():self.assertEqual(hashlib.sha256((ROOT/'docs/catalogues'/name).read_bytes()).hexdigest(),sha,name)
         self.assertEqual(self.evidence['reference_date'],'2026-11-17')
-        self.assertTrue(all(s['review_date_basis']=='reference-review-label' and s['independent_retrieval_timestamp'] is None for s in self.sources.values()))
+        for s in self.sources.values():
+            self.assertIsNone(s['independent_retrieval_timestamp'])
+            if s['review_date']==self.evidence['reference_date']:
+                self.assertEqual(s['review_date_basis'],'reference-review-label',s['id'])
+            else:
+                # Later tranches declare their actual recorded review date.
+                self.assertEqual(s['review_date_basis'],'recorded-source-review-date',s['id'])
+                self.assertRegex(s['review_date'],r'^20[0-9]{2}-[0-9]{2}-[0-9]{2}$')
 
     def test_enrichment_retains_open_gates_and_does_not_change_legacy_counts(self):
         result=project(self.rows,self.price,self.design);before=copy.deepcopy(result['counts'])
