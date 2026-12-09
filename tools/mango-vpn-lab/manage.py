@@ -12,10 +12,14 @@ HERE = Path(__file__).resolve().parent
 PREFIX = ["docker", "compose", "-f", str(HERE / "compose.json")]
 
 
-def run(args, capture=False):
-    p = subprocess.run(PREFIX + args, cwd=HERE, capture_output=capture, text=True, check=False)
+def run(args, capture=False, show=False):
+    p = subprocess.run(PREFIX + args, cwd=HERE, capture_output=True, text=True, check=False)
     if p.returncode:
-        raise RuntimeError("Docker Compose command failed; no runtime acceptance inferred")
+        # Compose command diagnostics never contain lab secrets (lab.py withholds
+        # them by design); show a bounded tail so CI failures are actionable.
+        tail = ((p.stderr or "") + (p.stdout or ""))[-1200:].strip()
+        detail = (": " + tail) if show and tail else ""
+        raise RuntimeError("Docker Compose command failed (" + " ".join(args[:1]) + ")" + detail)
     return p.stdout if capture else ""
 
 
@@ -44,7 +48,8 @@ def test_lab():
         if endpoints <= states.keys() and all(states[s].get("Health") == "healthy" for s in endpoints):
             break
         if any(states.get(s, {}).get("State") in ("exited", "dead") for s in endpoints) or time.monotonic() > deadline:
-            raise RuntimeError("four current healthy endpoints were not observed; no tunnel result accepted")
+            summary = {s: {k: states.get(s, {}).get(k) for k in ("State", "Health", "Status")} for s in sorted(states)}
+            raise RuntimeError("four current healthy endpoints were not observed; no tunnel result accepted; states=" + json.dumps(summary))
         time.sleep(1)
     results = []
     for role in ("wg-client", "ovpn-client"):
@@ -67,11 +72,11 @@ def main():
     if not shutil.which("docker"):
         raise RuntimeError("Docker is absent; install on the dedicated test VM, not an unapproved host")
     if args.action == "config":
-        run(["config", "--quiet"])
+        run(["config", "--quiet"], show=True)
     elif args.action == "build":
-        run(["build", "--pull"])
+        run(["build", "--pull"], show=True)
     elif args.action == "up":
-        run(["up", "-d"])
+        run(["up", "-d"], show=True)
     elif args.action == "test":
         print(json.dumps(test_lab(), indent=2))
     elif args.action == "down":

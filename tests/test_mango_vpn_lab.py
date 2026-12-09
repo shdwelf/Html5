@@ -363,6 +363,15 @@ class ComposeAndSources(unittest.TestCase):
         self.assertEqual(java["archive_sha256"], pins["java"]["sha256"])
         self.assertEqual(tools["existing_sdr_qemu_pin_preserved"], pins["qemu"])
 
+    def test_dockerfile_base_digests_match_sources(self):
+        sources = json.loads((BASE / "sources.json").read_text())
+        debian = sources["base_images"]["debian"]["image"]
+        ubuntu = sources["base_images"]["ubuntu"]["image"]
+        self.assertIn("FROM " + debian, (BASE / "Dockerfile").read_text())
+        builders = (BASE / "builders/Dockerfile").read_text()
+        self.assertIn("FROM " + debian, builders)
+        self.assertIn("FROM " + ubuntu, builders)
+
     def test_ci_never_runs_private_profile_or_uploads_material(self):
         text = (ROOT / ".github/workflows/mango-vpn-lab.yml").read_text()
         self.assertIn("contents: read", text)

@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # These are x86 Linux BUILD HOSTS. Neither image is router/Tina firmware or a VM.
-FROM debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2 AS openwrt
+FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS openwrt
 ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
       bash bc binutils bison build-essential ca-certificates clang curl file flex \
@@ -20,7 +20,7 @@ CMD ["openwrt", "--preflight-only"]
 # Updated/maintained SDK prerequisite host. No proprietary SDK, vendor binaries,
 # old Python2/OpenSSL1.0 stack or downloaded board overlay is bundled/executed.
 # Legacy Tina host ABI requirements must be reviewed for the actual full SDK.
-FROM ubuntu:22.04@sha256:9abcaffc92a5279fff3a6a41635c0800ea33e528425fb389658806476e7defde AS tina
+FROM ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb AS tina
 ENV DEBIAN_FRONTEND=noninteractive PYTHONDONTWRITEBYTECODE=1
 RUN apt-get update && apt-get install -y --no-install-recommends \
       bash bc binutils bison build-essential ca-certificates cpio curl file flex \
