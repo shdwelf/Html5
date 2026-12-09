@@ -20,7 +20,7 @@ All data here are public-safe research. No private Drive document is included.
   remain visible with a specific open prerequisite, not a fabricated processor.
   **The initial broad index-derived label intake is not independently audited
   per board**; even cited manufacturer labels require exact revision confirmation.
-- **29 technical-document records**, including **2 actual manufacturer whitepapers**.
+- **36 technical-document records**, including **2 actual manufacturer whitepapers**.
   Datasheets, product briefs, module specifications, IP-core descriptions and
   whitepapers are never conflated. An application-note section inside a datasheet
   is not a new standalone whitepaper.

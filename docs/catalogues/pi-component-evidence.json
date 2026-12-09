@@ -4790,7 +4790,7 @@
    "source_ids": [
     "DOC-LICHEE-ZERO"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4803,7 +4803,7 @@
    "source_ids": [
     "DOC-LICHEE-NANO"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4816,7 +4816,7 @@
    "source_ids": [
     "DOC-LICHEE-RV-NANO"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4829,7 +4829,7 @@
    "source_ids": [
     "DOC-LONGAN-3H"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4842,7 +4842,7 @@
    "source_ids": [
     "DOC-LICHEE-RV"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4855,7 +4855,7 @@
    "source_ids": [
     "DOC-LICHEE-4A"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4868,7 +4868,7 @@
    "source_ids": [
     "DOC-LICHEE-ZEROPLUS"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus official Sipeed wiki hardware page corroboration; exact PCB revision, full ordercode, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7455,6 +7455,125 @@
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
    "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-ZERO",
+   "source_id": "DOC-LICHEE-ZERO",
+   "title": "LicheePi Zero official hardware page",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page as pinned 2026-11-17; Chinese/English mixed",
+   "catalogue_row_ids": [
+    "PI0274"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "States the board is designed on Allwinner V3s (ARM Cortex-A7 up to1.2GHz) with integrated 64MB DRAM; board section lists 40P RGB LCD, SDIO x2, 100M Ethernet with EPHY, OTG USB and MIPI CSI. Exact orderable MPNs/board revision unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-NANO",
+   "source_id": "DOC-LICHEE-NANO",
+   "title": "LicheePi Nano official hardware page",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page as pinned 2026-11-17; Chinese/English mixed",
+   "catalogue_row_ids": [
+    "PI0275"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "States the board is designed on Allwinner F1C100s (ARM926EJS, 408MHz nominal/600MHz overclock note) with SIP 32MB DDR1 and onboard 16MB NOR flash; TV-out, SDIO, 3xTWI/UART. Exact orderable MPNs/board revision unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-RV-NANO",
+   "source_id": "DOC-LICHEE-RV-NANO",
+   "title": "LicheeRV Nano official hardware page",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page as pinned 2026-11-17",
+   "catalogue_row_ids": [
+    "PI0276"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "Specifications table names SOPHGO SG2002: major core 1GHz RISC-V C906 or ARM A53 selectable, minor 700MHz C906, 8051 low-power core, 1TOPS INT8 NPU, integrated 256MB DDR3; E/W suffixes differ for RJ45/WiFi6+BLE5.4. Suffix/assembly of the catalogue entry unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-3H",
+   "source_id": "DOC-LONGAN-3H",
+   "title": "LonganPi 3H official board introduction",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page v1.0 dated 2023-12-08 as shown",
+   "catalogue_row_ids": [
+    "PI0277"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "States LonganPi 3H is based on the Longan Module 3H core board with Allwinner H618 (quad Cortex-A53 @1.5GHz) and up to 4GB 64-bit LPDDR4, HDMI 4K, GbE, onboard WiFi6/BT. Module-versus-board assembly and exact orderable MPNs unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-RV",
+   "source_id": "DOC-LICHEE-RV",
+   "title": "Lichee RV (Nezha CM) official hardware page",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page as pinned 2026-11-17",
+   "catalogue_row_ids": [
+    "PI0278"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "States Lichee RV / Nezha CM compute module uses Allwinner D1 (T-Head XuanTie C906) up to 1GHz with 512MB DDR3, two M.2 B-key 67-pin connectors, 4-layer PCB; Dock/Panel carriers list 1GB RAM variants. Catalogue entry's exact carrier/assembly unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-4A",
+   "source_id": "DOC-LICHEE-4A",
+   "title": "LicheePi 4A official board introduction",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page v1.1 dated 2023-07-21 as shown",
+   "catalogue_row_ids": [
+    "PI0279"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "States LicheePi 4A is built on the Lichee Module 4A with T-Head TH1520 (4xC910 @1.85GHz RV64GCV, 4TOPS NPU), up to 16GB LPDDR4X and 128GB eMMC. Module-mounted SoC consistent with the catalogue label; exact module/board revision and orderable MPNs unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-SIPEED-ZEROPLUS",
+   "source_id": "DOC-LICHEE-ZEROPLUS",
+   "title": "LicheePi Zero Plus official hardware page",
+   "manufacturer_or_author": "Sipeed wiki (official maker documentation)",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Page as pinned 2026-11-17; Chinese/English mixed",
+   "catalogue_row_ids": [
+    "PI0280"
+   ],
+   "review_scope": "Full markdown page read.",
+   "finding": "States the core board is designed on Allwinner S3 (ARM Cortex-A7 1.2GHz, described as V3s upgrade) with SIP 128MB DDR3, dual NGFF M.2 B-key 134-pin routing and optional SPI NOR/SD NAND/eMMC storage. Exact orderable MPNs/population unresolved.",
+   "rights_status": "no-blanket-document-or-circuit-republication-grant",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
   }
  ],
  "component_sourcing": [
@@ -7682,7 +7801,8 @@
   "BPI-SINOVOIP/BPI-Schematics covers only BPI-M1/M1+/M2 of the92 Banana Pi catalogue entries; no other Banana model gained documentation from this intake.",
   "Orange Pi(67 entries) and FriendlyELEC NanoPi/ZeroPi(57) official hardware sources were not located on GitHub; those vendors distribute documents via their own sites/wikis outside the configured allowlist. No absence claim beyond GitHub search.",
   "radxa/hw-design contains ROCK Pi N10 design files only among the25 catalogue Radxa boards; native Altium/PADS binaries are byte-verified but unparsed, so no schematic-phase/ERC/DRC/BOM credit is derived.",
-  "BPI-M2 SoC evidence is an in-document A31s checklist reference, not a title-block main-chip label; BPI-M1+ schematic title block reads BPi-M1-PRO and its model mapping relies on the repository path plus the in-document M1/M1+ identification note."
+  "BPI-M2 SoC evidence is an in-document A31s checklist reference, not a title-block main-chip label; BPI-M1+ schematic title block reads BPi-M1-PRO and its model mapping relies on the repository path plus the in-document M1/M1+ identification note.",
+  "Sipeed official wiki hardware pages corroborate the 7 Lichee/Longan platform labels (V3s, F1C100s, SG2002, H618, D1, TH1520, S3); schematic PDFs themselves are served from dl.sipeed.com outside the configured allowlist and remain unacquired. Wiki pages are maker documentation, not chip-manufacturer authentication."
  ],
  "scope": {
   "catalogue_entries": 356,
