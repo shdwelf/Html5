@@ -1,0 +1,66 @@
+name: Bounded Blueberry RTL (not NI, MATLAB or physical signoff)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/pi-hdl.yml'
+      - 'tools/pi-hdl/**'
+      - 'tools/pi-research/audit_eagle.py'
+      - 'tools/pi-research/package_sources.py'
+      - 'docs/catalogues/pi-design-evidence.json'
+      - 'docs/catalogues/pi-eagle-source-lock.json'
+      - 'docs/catalogues/pi-hardware-catalogue.csv'
+      - 'docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip'
+      - 'tests/test_pi_hdl.py'
+      - 'tests/test_pi_hdl_tools.py'
+      - 'tests/pi-hdl-policy.test.mjs'
+      - 'docs/backlog/queue.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pi-hdl-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bounded-rtl:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      PYTHONPATH: ${{ github.workspace }}/.cache/pi-hdl-tools/python
+      PI_HDL_YOSYS: ${{ github.workspace }}/.cache/pi-hdl-tools/python/bin/yowasp-yosys
+      PI_HDL_GHDL: /usr/bin/ghdl
+      PI_HDL_REQUIRE_TOOLS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install hash-pinned WASM synthesis dependencies only
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: --target .cache/pi-hdl-tools/python -r tools/pi-hdl/requirements-tools.txt
+      - name: Install distribution GHDL and report the actual version
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y ghdl
+          ghdl --version
+        # Signed runner-distribution package, not a bundled simulator or a
+        # claim of an immutable GHDL release archive. Actual version is logged.
+      - name: Check all source identities and deterministic outputs offline
+        run: python tools/pi-hdl/build.py --check
+      - name: Run original source, boundary and refusal controls
+        run: python -W error::ResourceWarning tests/test_pi_hdl.py -v
+      - name: Check the bounded handoff and source-manifest policy
+        run: node --test tests/pi-hdl-policy.test.mjs
+      - name: Require actual Verilog SAT/synthesis and VHDL simulation
+        run: python tools/pi-hdl/verify.py --yosys "$PI_HDL_YOSYS" --ghdl "$PI_HDL_GHDL" --require-yosys --require-ghdl
+      - name: Real-tool positive and fault-injection regressions (no skips allowed)
+        run: python -W error::ResourceWarning tests/test_pi_hdl_tools.py -v
+      # No vendor installers/licenses, NI remote compile, MATLAB, bitstreams,
+      # device programming, PDKs, physical design, source/diagnostics uploads,
+      # seller actions, guest installation or private inventories.

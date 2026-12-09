@@ -1,0 +1,131 @@
+{
+  "name": "mango-private-host",
+  "services": {
+    "wireguard": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "profiles": [
+        "wireguard"
+      ],
+      "network_mode": "host",
+      "entrypoint": [
+        "python3",
+        "/opt/mango/private_host.py"
+      ],
+      "command": [
+        "run",
+        "--protocol",
+        "wireguard",
+        "--accept-host-network",
+        "${MANGO_HOST_NETWORK_ACK:?Read PRIVATE-WORKFLOW.md and explicitly acknowledge a dedicated VM}"
+      ],
+      "environment": {
+        "MANGO_PRIVATE_HOST_CONTAINER": "1",
+        "MANGO_HOST_NETWORK_ACK": "${MANGO_HOST_NETWORK_ACK:?Required dedicated VM acknowledgement}"
+      },
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "devices": [
+        "/dev/net/tun:/dev/net/tun:rw"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${PRIVATE_VPN_CONFIG_DIR:?Absolute private config directory outside Git is required}",
+          "target": "/private-vpn",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "tmpfs": [
+        "/run:rw,nosuid,nodev,noexec,size=16m,mode=0700",
+        "/tmp:rw,nosuid,nodev,noexec,size=8m,mode=1777"
+      ],
+      "stop_grace_period": "20s"
+    },
+    "openvpn": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "profiles": [
+        "openvpn"
+      ],
+      "network_mode": "host",
+      "entrypoint": [
+        "python3",
+        "/opt/mango/private_host.py"
+      ],
+      "command": [
+        "run",
+        "--protocol",
+        "openvpn",
+        "--accept-host-network",
+        "${MANGO_HOST_NETWORK_ACK:?Read PRIVATE-WORKFLOW.md and explicitly acknowledge a dedicated VM}"
+      ],
+      "environment": {
+        "MANGO_PRIVATE_HOST_CONTAINER": "1",
+        "MANGO_HOST_NETWORK_ACK": "${MANGO_HOST_NETWORK_ACK:?Required dedicated VM acknowledgement}"
+      },
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "devices": [
+        "/dev/net/tun:/dev/net/tun:rw"
+      ],
+      "volumes": [
+        {
+          "type": "bind",
+          "source": "${PRIVATE_VPN_CONFIG_DIR:?Absolute private config directory outside Git is required}",
+          "target": "/private-vpn",
+          "read_only": true,
+          "bind": {
+            "create_host_path": false
+          }
+        }
+      ],
+      "tmpfs": [
+        "/run:rw,nosuid,nodev,noexec,size=16m,mode=0700",
+        "/tmp:rw,nosuid,nodev,noexec,size=8m,mode=1777"
+      ],
+      "stop_grace_period": "20s"
+    }
+  }
+}

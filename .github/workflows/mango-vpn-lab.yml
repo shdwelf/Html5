@@ -1,0 +1,79 @@
+name: Mango VPN lab · isolated controls only
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - 'tools/mango-vpn-lab/**'
+      - 'tests/test_mango_vpn_lab.py'
+      - '.github/workflows/mango-vpn-lab.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mango-isolated-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  isolated-lab:
+    if: github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Offline source, policy, key/PKI and negative controls
+        run: python3 -W error::ResourceWarning tests/test_mango_vpn_lab.py -v
+      - name: Validate Compose on a real Docker installation
+        working-directory: tools/mango-vpn-lab
+        run: |
+          set -euo pipefail
+          docker version
+          docker compose version
+          docker compose -f compose.json config --quiet
+          # Syntax only; no private file is opened, no host-network service runs.
+          PRIVATE_VPN_CONFIG_DIR=/nonexistent MANGO_HOST_NETWORK_ACK=dedicated-vm-split-tunnel \
+            docker compose -f compose.private-host.json --profile wireguard config --quiet
+          test -c /dev/net/tun
+      - name: Build lab image
+        working-directory: tools/mango-vpn-lab
+        run: |
+          # results-receiver logs are not always retrievable; mirror a bounded,
+          # secret-free diagnostic tail into step annotations on failure.
+          if ! python3 manage.py build > /tmp/mango-step.log 2>&1; then
+            sed 's/[%\r]//g' /tmp/mango-step.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 2
+          fi
+      - name: Start isolated network
+        working-directory: tools/mango-vpn-lab
+        run: |
+          # GitHub keeps at most 10 error annotations per step: rank the evidence.
+          set +e
+          python3 manage.py up > /tmp/mango-up.log 2>&1
+          rc=$?
+          if [ $rc -ne 0 ]; then
+            echo "::error::manage-up-exit=$rc"
+            grep -aiE 'error|failed|failure|refus|denied|invalid|cannot|exited|dependency' /tmp/mango-up.log | grep -avE 'Creat|Start' | head -2 | sed 's/[%\r]//g' | while IFS= read -r l; do echo "::error::UP $l"; done
+            docker compose -f compose.json ps -a --format '{{.Name}} {{.State}} {{.Status}}' 2>&1 | head -2 | sed 's/[%\r]//g' | while IFS= read -r l; do echo "::error::PS $l"; done
+            docker compose -f compose.json logs keys-init --no-color --tail 5 2>&1 | sed 's/[%\r]//g' | head -5 | while IFS= read -r l; do echo "::error::KI $l"; done
+            exit 2
+          fi
+      - name: Test two private tunnels plus down/up negative controls
+        working-directory: tools/mango-vpn-lab
+        run: |
+          if ! python3 manage.py test > /tmp/mango-step.log 2>&1; then
+            sed 's/[%\r]//g' /tmp/mango-step.log | tail -25 | while IFS= read -r l; do echo "::error::$l"; done
+            exit 2
+          fi
+          cat /tmp/mango-step.log
+      - name: Remove only this isolated project and its temporary keys
+        if: always()
+        working-directory: tools/mango-vpn-lab
+        run: python3 manage.py reset-keys --yes-delete-lab-keys
+
+# Never runs the private-host Compose profile, a firmware build, a full SDK,
+# QEMU, a KiwiSDR receiver, a secret upload or Docker Hub publication. No private
+# deployment workflow/runner is authorized merely by this public test job.

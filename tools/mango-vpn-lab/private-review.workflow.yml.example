@@ -1,0 +1,43 @@
+# TEMPLATE, intentionally outside .github/workflows: no self-hosted job is
+# registered/triggered by pushing this repository. Review runner isolation and
+# protected environment reviewers before deliberately installing this template.
+name: Private VPN host · manual review, never automatic deployment
+on:
+  workflow_dispatch:
+    inputs:
+      protocol:
+        type: choice
+        options: [wireguard, openvpn]
+        default: wireguard
+      acknowledge_dedicated_vm:
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: private-mango-vpn
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event.inputs.acknowledge_dedicated_vm == 'true' && vars.MANGO_PRIVATE_VPN_REVIEW_ENABLED == 'dedicated-vm-split-tunnel-v1'
+    runs-on: [self-hosted, linux, x64, mango-private-vpn]
+    environment: mango-private-vpn
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Schema/secret-permission check only, no host route changes
+        env:
+          VPN_PROTOCOL: ${{ inputs.protocol }}
+        working-directory: tools/mango-vpn-lab
+        run: |
+          set -euo pipefail
+          case "$VPN_PROTOCOL" in wireguard|openvpn) ;; *) exit 2 ;; esac
+          sudo -n env PRIVATE_VPN_CONFIG_DIR="/etc/mango-private-vpn/$VPN_PROTOCOL" \
+            MANGO_HOST_NETWORK_ACK=dedicated-vm-split-tunnel \
+            docker --context default compose -f compose.private-host.json \
+            --profile "$VPN_PROTOCOL" run --rm --no-deps --entrypoint python3 \
+            "$VPN_PROTOCOL" /opt/mango/private_host.py check --protocol "$VPN_PROTOCOL"
+# No provider data, rendered config, keys, logs, VM disks or artifact uploads.
+# A schema-valid result is NOT a handshake, route/DNS/egress or production test.

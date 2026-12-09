@@ -218,6 +218,15 @@ silently completed by these three local utilities.
 
 ### B. Hardware research/engineering — separate and still unfinished
 
+Latest owner order: **chip sourcing + actual whitepapers/technical documents +
+BOMs for all356 entries FIRST → remaining native schematics → bounded VLSI/VHDL
+→ NI → MATLAB → actual bootable GEE QCOW2/ISO**. This supersedes older first-SKU
+or schematic-first defaults. Read `docs/catalogues/pi-component-evidence.json`
+and the generated all356 component prerequisites/report. Partial labels, source
+transcriptions and stock leads are not full procurement BOMs. Do not enable the
+deferred renderer. Hold PR274 for the owner's hardware-schematic merge condition;
+green CI is not completion or independent engineering approval.
+
 Execute `pi-hardware-price-shipping-eagle` as a separate workstream. Read its
 scoped instructions and maintained tools README, the price/design/source-lock
 ledgers, `validation.json`, `design-source-matrix.csv` and `research-backlog.csv`.

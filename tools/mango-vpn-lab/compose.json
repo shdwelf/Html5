@@ -1,0 +1,414 @@
+{
+  "name": "mango-vpn-lab",
+  "services": {
+    "keys-init": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "build": {
+        "context": ".",
+        "dockerfile": "Dockerfile"
+      },
+      "command": [
+        "init",
+        "--out",
+        "/out"
+      ],
+      "network_mode": "none",
+      "tmpfs": [
+        "/tmp:rw,nosuid,nodev,noexec,size=16m,mode=1777"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "wg-server-keys",
+          "target": "/out/wg-server",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "wg-client-keys",
+          "target": "/out/wg-client",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "ovpn-server-keys",
+          "target": "/out/ovpn-server",
+          "volume": {
+            "nocopy": true
+          }
+        },
+        {
+          "type": "volume",
+          "source": "ovpn-client-keys",
+          "target": "/out/ovpn-client",
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ]
+    },
+    "wg-server": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "command": [
+        "run",
+        "wg-server"
+      ],
+      "environment": {
+        "MANGO_VPN_CONTAINER": "1"
+      },
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "devices": [
+        "/dev/net/tun:/dev/net/tun:rw"
+      ],
+      "sysctls": {
+        "net.ipv4.ip_forward": "0",
+        "net.ipv6.conf.all.disable_ipv6": "1",
+        "net.ipv6.conf.default.disable_ipv6": "1"
+      },
+      "tmpfs": [
+        "/run:rw,nosuid,nodev,noexec,size=16m,mode=0755",
+        "/tmp:rw,nosuid,nodev,noexec,size=8m,mode=1777"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "wg-server-keys",
+          "target": "/keys",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "networks": {
+        "mango-lab": {
+          "ipv4_address": "172.29.77.10"
+        }
+      },
+      "depends_on": {
+        "keys-init": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python3",
+          "/opt/mango/lab.py",
+          "verify",
+          "wg-server"
+        ],
+        "interval": "3s",
+        "timeout": "4s",
+        "retries": 25,
+        "start_period": "10s"
+      },
+      "stop_grace_period": "15s"
+    },
+    "wg-client": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "command": [
+        "run",
+        "wg-client"
+      ],
+      "environment": {
+        "MANGO_VPN_CONTAINER": "1"
+      },
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "devices": [
+        "/dev/net/tun:/dev/net/tun:rw"
+      ],
+      "sysctls": {
+        "net.ipv4.ip_forward": "0",
+        "net.ipv6.conf.all.disable_ipv6": "1",
+        "net.ipv6.conf.default.disable_ipv6": "1"
+      },
+      "tmpfs": [
+        "/run:rw,nosuid,nodev,noexec,size=16m,mode=0755",
+        "/tmp:rw,nosuid,nodev,noexec,size=8m,mode=1777"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "wg-client-keys",
+          "target": "/keys",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "networks": {
+        "mango-lab": {
+          "ipv4_address": "172.29.77.11"
+        }
+      },
+      "depends_on": {
+        "keys-init": {
+          "condition": "service_completed_successfully"
+        },
+        "wg-server": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python3",
+          "/opt/mango/lab.py",
+          "verify",
+          "wg-client"
+        ],
+        "interval": "3s",
+        "timeout": "4s",
+        "retries": 25,
+        "start_period": "10s"
+      },
+      "stop_grace_period": "15s"
+    },
+    "ovpn-server": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "command": [
+        "run",
+        "ovpn-server"
+      ],
+      "environment": {
+        "MANGO_VPN_CONTAINER": "1"
+      },
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "devices": [
+        "/dev/net/tun:/dev/net/tun:rw"
+      ],
+      "sysctls": {
+        "net.ipv4.ip_forward": "0",
+        "net.ipv6.conf.all.disable_ipv6": "1",
+        "net.ipv6.conf.default.disable_ipv6": "1"
+      },
+      "tmpfs": [
+        "/run:rw,nosuid,nodev,noexec,size=16m,mode=0755",
+        "/tmp:rw,nosuid,nodev,noexec,size=8m,mode=1777"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "ovpn-server-keys",
+          "target": "/keys",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "networks": {
+        "mango-lab": {
+          "ipv4_address": "172.29.77.12"
+        }
+      },
+      "depends_on": {
+        "keys-init": {
+          "condition": "service_completed_successfully"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python3",
+          "/opt/mango/lab.py",
+          "verify",
+          "ovpn-server"
+        ],
+        "interval": "3s",
+        "timeout": "4s",
+        "retries": 25,
+        "start_period": "10s"
+      },
+      "stop_grace_period": "15s"
+    },
+    "ovpn-client": {
+      "image": "mango-vpn-lab:local",
+      "pull_policy": "never",
+      "read_only": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "init": true,
+      "pids_limit": 96,
+      "mem_limit": "256m",
+      "restart": "no",
+      "logging": {
+        "driver": "local",
+        "options": {
+          "max-size": "1m",
+          "max-file": "2"
+        }
+      },
+      "command": [
+        "run",
+        "ovpn-client"
+      ],
+      "environment": {
+        "MANGO_VPN_CONTAINER": "1"
+      },
+      "cap_add": [
+        "NET_ADMIN"
+      ],
+      "devices": [
+        "/dev/net/tun:/dev/net/tun:rw"
+      ],
+      "sysctls": {
+        "net.ipv4.ip_forward": "0",
+        "net.ipv6.conf.all.disable_ipv6": "1",
+        "net.ipv6.conf.default.disable_ipv6": "1"
+      },
+      "tmpfs": [
+        "/run:rw,nosuid,nodev,noexec,size=16m,mode=0755",
+        "/tmp:rw,nosuid,nodev,noexec,size=8m,mode=1777"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "ovpn-client-keys",
+          "target": "/keys",
+          "read_only": true,
+          "volume": {
+            "nocopy": true
+          }
+        }
+      ],
+      "networks": {
+        "mango-lab": {
+          "ipv4_address": "172.29.77.13"
+        }
+      },
+      "depends_on": {
+        "keys-init": {
+          "condition": "service_completed_successfully"
+        },
+        "ovpn-server": {
+          "condition": "service_healthy"
+        }
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python3",
+          "/opt/mango/lab.py",
+          "verify",
+          "ovpn-client"
+        ],
+        "interval": "3s",
+        "timeout": "4s",
+        "retries": 25,
+        "start_period": "10s"
+      },
+      "stop_grace_period": "15s"
+    }
+  },
+  "networks": {
+    "mango-lab": {
+      "internal": true,
+      "ipam": {
+        "config": [
+          {
+            "subnet": "172.29.77.0/24"
+          }
+        ]
+      }
+    }
+  },
+  "volumes": {
+    "wg-server-keys": {},
+    "wg-client-keys": {},
+    "ovpn-server-keys": {},
+    "ovpn-client-keys": {}
+  }
+}

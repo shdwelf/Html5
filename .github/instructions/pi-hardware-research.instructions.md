@@ -1,5 +1,5 @@
 ---
-applyTo: "docs/catalogues/pi-*.csv,docs/catalogues/pi-*.json,docs/catalogues/pi-research/**,docs/pi-computers-catalogue.md,tools/pi-research/**,tests/test_pi_research.py,tests/pi-research-policy.test.mjs,.github/workflows/pi-hardware-research.yml"
+applyTo: "docs/catalogues/pi-*.csv,docs/catalogues/pi-*.json,docs/catalogues/pi-component-notices/**,docs/catalogues/pi-research/**,docs/pi-computers-catalogue.md,tools/pi-research/**,tests/test_pi_research.py,tests/test_pi_components.py,tests/pi-research-policy.test.mjs,.github/workflows/pi-hardware-research.yml"
 ---
 
 # Finish the hardware investigation; do not mistake a workbook for completion
@@ -43,7 +43,37 @@ different evidence levels. A product page is not an independent condition search
 Grouped OR/combined-condition queries do not close individual new/used/refurbished
 research. The 1,424 destination/condition rows are accounting, not 1,424 quotes.
 
-## Next research and sourcing tranche
+## Current owner priority — sourcing/documents/BOMs before schematics
+
+**Finish chip sourcing, whitepapers/technical documents and BOMs for all356
+entries first; only then start/complete the remaining hardware schematics.**
+This supersedes older schematic-first or next-SKU defaults, not the settled
+scope. The schematic-before-merge requirement still holds **PR274 unmerged**.
+Afterwards preserve **VLSI/VHDL → National Instruments → MATLAB → actual bootable
+GEE QCOW2/ISO**. Historical partial HDL/source handoffs are not current phase
+acceptance. Do not execute the inert `tools/pi-research/deferred/` draft.
+
+Read `pi-component-evidence.json` and the generated `component-coverage.csv`
+(all356 rows), component report, BOM lines, document/source register and sourcing
+leads. A family/platform label is not an exact manufacturer ordercode or full BOM.
+Transcribed quantity/reference mismatches, aliases, generic MPNs, DNP and memory
+conflicts remain explicit. An unmatched TINY200 table is not a MangoPi BOM.
+
+Classify **white paper, datasheet, product brief, module specification, processor
+IP description, user/reference manual and application note separately**. Linked,
+acquired/hash-verified, extracted, selected-content-reviewed and fully reviewed
+are distinct states. Never call encryption/parser failure/empty OCR a review.
+Root project licences do not relicense third-party chip PDFs. Preserve original
+BOM notices/source identities; do not publicly bundle restricted PDFs/extractions.
+
+Continue genuine chip/source/BOM research in bounded tranches, not just status
+rows. For every exact assembly resolve manufacturer/MPN/package/ratings/tolerance,
+population, source rights, lifecycle, traceable stock, MOQ/carrier, quantity-one
+cost and both USVI gaps. No purchase or seller contact is authorized. Original
+price/design/carrier observations are historical and never refreshed implicitly
+by this supplement. Offline validation must work without the acquisition cache.
+
+## Other price/shipping research — retained, not the current first step
 
 1. Select a bounded set of unresolved rows from `research-backlog.csv`; keep all
    other rows present and open. Run actual separate exact-model condition checks.

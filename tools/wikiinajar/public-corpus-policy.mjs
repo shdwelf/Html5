@@ -53,6 +53,8 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // Scoped metasearch/archive/readiness receipts are operational research.
   "docs/research/metasearch-readiness/review.json",
   "docs/research/metasearch-readiness/validation.json",
+  // Street-atlas acquisition/access research is not licensed public map data.
+  "docs/research/thomas-guide/source-register.json",
   // Blank business/banking drafts are not approved public app content. Keep
   // their machine-readable evidence and printable/downloadable copies out too.
   "docs/business-structure-pack/sources.json",
@@ -65,6 +67,17 @@ export const PUBLIC_CORPUS_EXCLUDED_ASSETS = Object.freeze([
   // offline app manuals or app-package assets. Keep exact operational paths out.
   "docs/catalogues/pi-price-evidence.json",
   "docs/catalogues/pi-carrier-evidence.json",
+  "docs/catalogues/pi-component-evidence.json",
+  "docs/catalogues/pi-component-notices/chameleon-CERN-OHL-S-2.0.txt",
+  "docs/catalogues/pi-component-notices/lizard-mirror-CERN-OHL-S-2.0.txt",
+  "docs/catalogues/pi-component-notices/tiny200-source-MIT-LICENSE.txt",
+  "docs/catalogues/pi-research/component-coverage.csv",
+  "docs/catalogues/pi-research/component-group-coverage.csv",
+  "docs/catalogues/pi-research/component-bom-documents.csv",
+  "docs/catalogues/pi-research/component-bom-lines.csv",
+  "docs/catalogues/pi-research/component-technical-documents.csv",
+  "docs/catalogues/pi-research/component-sourcing.csv",
+  "docs/catalogues/pi-research/component-document-sources.csv",
   "docs/catalogues/pi-research/carrier-reference-rates.csv",
   "docs/catalogues/pi-research/carrier-source-notes.csv",
   "docs/catalogues/pi-research/shipping-input-gaps.csv",
@@ -192,6 +205,7 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/business-structure-pack/documents/05-calpers-direct-deposit-worksheet.md",
   // Row-complete but explicitly unfinished hardware procurement/design report.
   "docs/catalogues/pi-research/pi-hardware-research-report.md",
+  "docs/catalogues/pi-research/component-research-report.md",
   // Dependency/provenance reviews and disposable-lab/VM backlog evidence are
   // repository research, not approved additions to the public offline manuals.
   "docs/java-dependency-source-review.md",
@@ -199,6 +213,7 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/virtualization-backlog-source-review.md",
   "docs/octoplus-a03s-source-review.md",
   "docs/metasearch-archive-readiness-review.md",
+  "docs/thomas-guide-street-atlas-review.md",
   "docs/android-sdk-toolchain-followup.md",
   // Encrypted release handoff is operational, not public offline app content.
   "docs/openpgp-recipient-release-review-2026-11-17.md",

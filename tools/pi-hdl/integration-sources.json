@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "referenceDate": "2026-11-17",
+  "dateBasis": "session-reference-label-not-an-independent-retrieval-timestamp",
+  "scope": "Documentation for authored source integration only; no vendor installation, license, device or timing acceptance",
+  "sources": [
+    {
+      "id": "NI-IPIN-MANUAL",
+      "url": "https://www.ni.com/docs/en-US/bundle/labview-fpga-module/page/integrating-third-party-ip-fpga-module.html",
+      "chunksReviewed": [0],
+      "totalChunksReturned": 2,
+      "finding": "IP Integration Node versus CLIP, SCTL use, std_logic/vector top ports and target/toolchain compatibility. Only the specified returned chunk was reviewed."
+    },
+    {
+      "id": "NI-VHDL-NO-CLOCK-EXAMPLE",
+      "url": "https://learn-cf.ni.com/teach/riodevguide/code/fpga_vhdl.html",
+      "chunksReviewed": [0, 1],
+      "totalChunksReturned": 2,
+      "finding": "Combinational example explicitly selects No Clock and no synchronous reset; correct entity/architecture, simulation model and port assignment must be selected in NI tools."
+    },
+    {
+      "id": "MW-HDL-CLI",
+      "url": "https://www.mathworks.com/help/hdlcoder/gs/generate-hdl-code-from-matlab-code-using-the-command-line-interface.html",
+      "chunksReviewed": [0, 1],
+      "totalChunksReturned": 2,
+      "finding": "coder.config('hdl'), TestBenchName, TargetLanguage, GenerateHDLTestBench and explicit third-party synthesis/implementation gates. Returned page labels itself R2026b; not a local version or license receipt."
+    },
+    {
+      "id": "MW-HDL-CONFIG",
+      "url": "https://www.mathworks.com/help/hdlcoder/ref/coder.hdlconfig.html",
+      "chunksReviewed": [0, 1],
+      "totalChunksReturned": 5,
+      "finding": "Configuration properties include TargetLanguage, TestBenchName, GenerateHDLTestBench, SynthesizeGeneratedCode and AdaptivePipelining. Other properties/chunks are not represented as reviewed."
+    }
+  ],
+  "niVendorCompilePerformed": false,
+  "matlabExecuted": false,
+  "hdlCoderExecuted": false,
+  "ownerSelectedNiDeviceOrVersion": null,
+  "ownerSelectedAsicPdk": null
+}

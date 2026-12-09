@@ -2,6 +2,16 @@
 
 **Reference/review date: 2026-11-17. Status: incomplete research, complete row accounting.**
 
+**Current owner priority: finish chip sourcing + actual whitepapers/technical
+references + BOMs for all356 entries BEFORE further schematics.** See the
+[new component research report](component-research-report.md),
+[all356 sourcing prerequisites](component-coverage.csv), [BOM lines](component-bom-lines.csv),
+[typed technical documents](component-technical-documents.csv) and
+[primary component observations](component-sourcing.csv). Labels/tables/green CI
+are not procurement or engineering approval. PR274 remains held for the owner's
+hardware-schematic merge condition; after sourcing/schematics preserve bounded
+VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO.
+
 The original **356 entries / 29 groups** are all present in the comparison and
 backlog. This is **not 356 finished investigations, 356 buyable computers, 356 EAGLE
 designs, or a complete delivered-cost comparison**. Prices and stock statements
@@ -424,7 +434,11 @@ are source-file discovery; Archive metadata is a later fallback, not a license.
 
 ## Ordered remainder and acceptance
 
-The [356-row backlog](research-backlog.csv) preserves every make/model. For each:
+The [356-row backlog](research-backlog.csv) preserves every make/model. **First**
+resolve the [all356 chip/document/BOM prerequisites](component-coverage.csv).
+Family labels, mirrored/source BOM transcriptions and stock leads remain partial.
+No remaining schematic work starts, and no PR merge is authorized, by this build.
+The following older price/shipping/design tasks remain open under that priority:
 
 1. Run actual separate exact-model new and used/refurbished research, resolve
    identity/PCB revision and preserve query/failure evidence without grouped

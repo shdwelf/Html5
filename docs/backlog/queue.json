@@ -1600,9 +1600,19 @@
         "docs/catalogues/pi-research/research-backlog.csv",
         "tools/pi-research/README.md",
         ".github/instructions/pi-hardware-research.instructions.md",
-        "docs/catalogues/pi-carrier-evidence.json"
+        "docs/catalogues/pi-carrier-evidence.json",
+        "tools/pi-hdl/README.md",
+        "tools/pi-hdl/generated/source-map.json",
+        "tools/pi-hdl/generated/video-lane-map.csv",
+        "tools/pi-hdl/generated/manufacturer-pin-checks.csv",
+        "tools/pi-hdl/generated/bom-placement-gaps.csv",
+        "tools/pi-hdl/integration-sources.json",
+        "docs/catalogues/pi-component-evidence.json",
+        "docs/catalogues/pi-research/component-coverage.csv",
+        "docs/catalogues/pi-research/component-research-report.md",
+        "tools/pi-research/components.py"
       ],
-      "work": "Continue actual all-row price/shipping and authoritative EAGLE/BOM/component-source investigation, not another unchanged workbook or status-only round. Preserve missing/proprietary/unavailable design and quote gaps rather than fabricate completion.",
+      "work": "Finish actual chip sourcing, correctly typed whitepapers/technical documents and BOMs for all356 entries first; only then remaining hardware schematics. Retain missing/proprietary/unverified/ordercode/population/stock/quote gaps explicitly. Family labels, parsed source tables, tests and row accounting never mean completion or permit PR274 merge.",
       "settledScope": {
         "catalogueEntries": 356,
         "families": 29,
@@ -1655,17 +1665,24 @@
         "carrierEvidence": "docs/catalogues/pi-carrier-evidence.json",
         "carrierSources": "docs/catalogues/pi-research/carrier-source-notes.csv",
         "conditionalCarrierReferences": "docs/catalogues/pi-research/carrier-reference-rates.csv",
-        "shippingInputGaps": "docs/catalogues/pi-research/shipping-input-gaps.csv"
+        "shippingInputGaps": "docs/catalogues/pi-research/shipping-input-gaps.csv",
+        "componentEvidence": "docs/catalogues/pi-component-evidence.json",
+        "componentReport": "docs/catalogues/pi-research/component-research-report.md",
+        "componentCoverage": "docs/catalogues/pi-research/component-coverage.csv",
+        "componentBomLines": "docs/catalogues/pi-research/component-bom-lines.csv"
       },
       "nextActions": [
-        "Continue after PI0009-PI0013 with truthful source-specific chronology. Trusted session date2026-11-17; preserve original source labels, prior offer observations and unresolved future/cached update/banner conflicts. Do not infer retrieval time from a summary, server, build or publisher timestamp; do not replay one-shot cache writers.",
-        "Next bounded exact-model tranche: PI0014/PI0015/PI0016 (Pi400/Pi500/Pi500+), preserving keyboard/layout/RAM/kit differences. Run separate new/used/refurbished/open-box searches and exact primary seller/configuration/price/stock/MOQ checks; retain failures and all356 original rows.",
-        "Preserve actual-seller alternatives and one unit per entry/condition/currency allocation. New Sickle Pi4B RAM alternatives are not extra units; PiShop/Adafruit refresh history is not an added unit. Both USVI lanes remain unquoted; device sizes, seller addresses and conditional tariffs never fill measured-package/origin/charge gaps.",
-        "Continue authoritative full nativeCAD/BOM/revision/rights discovery. PI0009-PI0013 bounded GitHub then actual Archive.org queries are not global absence; original A/B historical pending-fallback scope remains unchanged. Zero RP-008365 mechanical and RP-008366 reduced schematic are not full native circuits.",
-        "Resolve complete orderable MPN/package/rating/tolerance/population and distributor stock/MOQ/packaging; perform real CAD opening/ERC/DRC and independent engineering only when authorized sources/toolchain permit, otherwise retain precise blockers.",
-        "Update canonical evidence and CSV/XLSX/report/backlog, run the maintained offline build/check and independent controls, report exact new evidence IDs and actual coverage changes; do not replay one-shot cache writers."
+        "FIRST: finish chip sourcing, actual whitepapers/technical-document review and complete BOMs across all356 entries/29groups. Do not advance remaining schematics/HDL/NI/MATLAB/GEE or merge PR274 from a file count, green CI or partial platform labels.",
+        "Reconcile source BOMs before procuring: Chameleon quantity/refdes, eMMC and optional population conflicts; Lizard mirror original-author/revision and generic part/quantity gaps; TINY200r3 to MangoPi identity remains UNMATCHED, never a catalogue BOM without evidence.",
+        "Acquire/review authoritative per-entry hardware/BOM and module-versus-carrier identity, chip manufacturer/full orderable MPN/package/ratings/tolerance/population and rights. Pursue AiPi S1 XLS/S2 ZIP, Pico-family design packages and WalnutPi resource scope; record actual access restrictions and failures.",
+        "Review actual manufacturer whitepapers separately from datasheets, product briefs, module/IP descriptions, manuals and application notes. PDF bytes, selected text extraction and full technical review are different evidence levels. Never decrypt restricted files or execute macros, embedded actions, firmware or downloaded CAD/scripts.",
+        "Confirm current lifecycle, traceable quantity-one stock, MOQ/carrier/packaging and exact condition/variant. New component leads do not enter board-price subtotals or change existing price/carrier observations. Both KingshillVI00850 and FrederikstedVI00840 charges remain unknown without separate exact evidence.",
+        "Preserve reference labels and publisher/commit/retrieval/dispatch chronology independently. Read the trusted current session date; do not hardcode a date from a prior handoff, infer retrieval time from a host clock or replay one-shot cache writers.",
+        "Regenerate deterministic all356 coverage, BOM-line/document/source tables, workbook/report/backlog; run offline build/check plus component, original hardware and corpus-policy controls. Preserve exact original catalogue/sourceZIP and all historical price/design/carrier observations.",
+        "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL → National Instruments → MATLAB → actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
       ],
       "acceptance": [
+        "All356 entry chip-sourcing/whitepaper-and-technical-document/full-BOM prerequisites must be genuinely resolved before further schematic work. Family/platform labels and source BOM transcriptions without revision, full MPN/package/ratings/population, rights and lifecycle/stock/MOQ/carrier review do not satisfy this gate.",
         "All 356 original catalogue entries / 29 groups retain exact identity/order and transparent new versus used/refurbished/open-box dispositions; grouped or mixed-condition searches never count as independent all-row verification.",
         "Every accepted merchandise-only candidate identifies exact SKU/configuration, actual seller/condition, ISO currency, quantity-one stock/MOQ, positive fixed item price, primary evidence and truthful date basis; no sold, accessory/from, delayed, bulk-only, conflicting or wrong-model price enters an eligible subtotal.",
         "Both Kingshill 00850 and Frederiksted 00840 remain explicit. Exact basket freight/tax/duty/brokerage/insurance/forwarding/landed amounts are accepted only with the corresponding evidence; unknown is not zero. Seller alternatives/currencies/conditions/included modules are not double-counted.",
@@ -2730,7 +2747,191 @@
           },
           "nextTranche": "PI0014-PI0016 (Pi400, Pi500, Pi500+; preserve exact keyboard/layout/RAM/kit identity): actual separate new/used/refurbished/open-box queries, exact primary seller/configuration/stock/MOQ and both-lane shipment inputs, then authoritative full nativeCAD/BOM/rights discovery. Revisit excluded Pi4/Pi5/Zero condition/chronology and native gaps without replaying writers or assuming a freight/tax model."
         }
-      ]
+      ],
+      "boundedHdlCheckpoint": {
+        "state": "source-delivered-bounded-validation-vendor-and-physical-gates-open",
+        "guide": "tools/pi-hdl/README.md",
+        "manifest": "tools/pi-hdl/generated/manifest.json",
+        "ciWorkflow": ".github/workflows/pi-hdl.yml",
+        "scope": "Blueberry four-layer U2/U3/U4 ideal digital-buffer boundary only; no IC internals, analog ladder, HDMI receiver or whole-board conversion",
+        "selectedLanes": 18,
+        "manualManufacturerPinComparisons": 125,
+        "assignmentMismatches": 0,
+        "explicitNetComparisons": 107,
+        "bothWithoutExplicitNet": 18,
+        "noExplicitNetIsIntentionalNcApproval": false,
+        "bomCadPlacements": 375,
+        "rawValueTextDifferences": 15,
+        "explicitMpnPlacements": 5,
+        "nativePairsDelivered": 2,
+        "catalogueEntriesWithoutNativePairs": 354,
+        "localValidation": {
+          "offlineUnitCases": 37,
+          "offlineUnitFailures": 0,
+          "realYosysRegressionCases": 4,
+          "realYosysRegressionFailures": 0,
+          "missingGhdlClassSkips": 1,
+          "ghdlSimulationRunLocally": false,
+          "yosysSatContracts": 2,
+          "yosysGenericSyntheses": 2,
+          "boardFunctionalCells": 0,
+          "boardDebugScopeMetadataEntries": 3,
+          "yosysVersion": "Yosys0.71 / gitb4c586fd3",
+          "hardwareIntegrityCases": 76,
+          "hardwareIntegrityFailures": 0,
+          "hardwareGeneratedOutputsFresh": 36,
+          "receiptLocation": "dist/pi-hdl/verification/verification.json (ignored actual local output)",
+          "allOriginalNativeAndCatalogueByteIdentitiesUnchanged": true,
+          "scope": "Executed local source/Boolean controls only. GHDL VHDL simulation is a separate mandatory CI step, not inferred here.",
+          "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
+          "currentHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
+          "manifestScope": "New component-source/manually transcribed pin evidence required regenerating the projections; the earlier price tranche receipt and all price/carrier ledger bytes remain historical and unchanged."
+        },
+        "retainedInitialFailure": "Real Yosys positive regression first rejected three $scopeinfo debug entries as supposed logic cells. The verifier now retains raw metadata and counts it separately; synthetic connected-metadata/statistics-drift controls and actual positive/fault-injection tests pass. No SAT or electrical gate was weakened.",
+        "ciRequiresGhdlAndYosysWithoutSkips": true,
+        "niVendorCompilePerformed": false,
+        "matlabExecuted": false,
+        "hdlCoderExecuted": false,
+        "fpgaBitstreamProduced": false,
+        "pdkSelected": false,
+        "placedRouted": false,
+        "gdsiiProduced": false,
+        "nativeCadOpened": false,
+        "ercRun": false,
+        "drcRun": false,
+        "manufacturingApproved": false,
+        "remainingEngineeringFindings": [
+          "Grounded buffer OE versus startup/high-impedance recommendation; independent contention/power-up review needed",
+          "ADV7611 RESET on ADV7611_3V3 versus held-low rail-startup/minimum5ms reset requirement; review, not an automatic circuit edit",
+          "Exact assembly population/MPN/package/rating/footprint/rights and independent CAD/electrical/physical gates remain open"
+        ],
+        "priceOrCarrierLedgerChanged": false,
+        "ordersVendorAccountsSellerMessagesOrConnectedUploads": false
+      },
+      "componentResearchCheckpoint": {
+        "state": "all-entry-component-source-prerequisites-partial-not-complete",
+        "evidence": "docs/catalogues/pi-component-evidence.json",
+        "report": "docs/catalogues/pi-research/component-research-report.md",
+        "coverage": "docs/catalogues/pi-research/component-coverage.csv",
+        "groupCoverage": "docs/catalogues/pi-research/component-group-coverage.csv",
+        "bomLines": "docs/catalogues/pi-research/component-bom-lines.csv",
+        "technicalDocuments": "docs/catalogues/pi-research/component-technical-documents.csv",
+        "sourceRegister": "docs/catalogues/pi-research/component-document-sources.csv",
+        "guide": "tools/pi-research/README.md",
+        "scope": "All356 original entries/29groups; chip sourcing, correctly typed whitepapers/technical references and authoritative full BOMs BEFORE any remaining schematic phase. Native pairs/price/carrier ledgers are historical and unchanged.",
+        "counts": {
+          "catalogue_entries": 356,
+          "groups": 29,
+          "open_entries": 356,
+          "platform_label_rows": 130,
+          "platform_labels_are_complete_chip_sourcing": false,
+          "byte_verified_source_files": 58,
+          "byte_verified_source_bytes": 29998675,
+          "sources": 80,
+          "technical_documents": 25,
+          "actual_whitepapers": 2,
+          "blocked_pdf_text_extractions": 5,
+          "parsed_bom_tables": 3,
+          "catalogue_matched_parsed_bom_tables": 2,
+          "unmatched_parsed_bom_tables": 1,
+          "transcribed_bom_lines": 132,
+          "catalogue_matched_bom_lines": 90,
+          "quantity_count_conflict_rows": 4,
+          "new_component_sourcing_leads": 5,
+          "complete_chip_sourcing": 0,
+          "complete_procurement_boms": 0,
+          "schematic_prerequisites_met": 0
+        },
+        "reviewReferenceLabel": "2026-11-17",
+        "reviewDateBasis": "reference-review-label; no independently recorded acquisition/inventory/wall-clock review receipt",
+        "independentRetrievalTimestamp": null,
+        "labelIntakeIndependentlyAuditedPerBoard": false,
+        "remainingSchematicWorkStarted": false,
+        "pr274MergeConditionMet": false,
+        "procurementApproved": false,
+        "newNativePairs": 0,
+        "ordersOrSellerContactOrConnectedUploads": false,
+        "sourceIntegrity": {
+          "filesWithActualCommitRootDirectoryPathMembershipCheck": 58,
+          "method": "GitHub-commit-root-and-directory-tree-membership",
+          "alsoChecked": [
+            "exact-byte-length",
+            "Git-blob-SHA1",
+            "SHA256"
+          ],
+          "cachedFilesRehashedOfflineThisCheckpoint": 58,
+          "cachedBytesRehashed": 29998675,
+          "thirdPartyPdfOriginalsOrExcerptsPubliclyBundled": false,
+          "sourceIntegrityIsManufacturerStockRightsOrElectricalApproval": false
+        },
+        "bomReextraction": {
+          "boundedPublicSourceTables": 3,
+          "allScalarRowsMatchedCanonicalTranscription": true,
+          "catalogueMatchedTables": 2,
+          "catalogueMatchedLines": 90,
+          "unmatchedTiny200r3Lines": 42,
+          "independentExternalManualReview": false,
+          "procurementBomsCompleted": 0
+        },
+        "realExtractionFailuresRetained": {
+          "blockedPdfs": 5,
+          "ids": [
+            "PAPER-BB-V3S",
+            "PAPER-YUZUKI-AXP313A",
+            "PAPER-CLOCKWORK-AXP2101",
+            "PAPER-YUZUKI-CH343",
+            "PAPER-ARTPI-W25Q128"
+          ],
+          "alsoBlockedWorkbook": "BOM-TINY200-R1-IDENTITY-LEAD",
+          "latestArtPiTwoPdfBatchExitCode": 2,
+          "decryptionAttempted": false
+        },
+        "localValidation": {
+          "hardwarePythonCases": 76,
+          "hardwarePythonFailures": 0,
+          "hardwarePythonSkips": 0,
+          "componentPythonCases": 38,
+          "componentPythonFailures": 0,
+          "componentPythonSkips": 0,
+          "unchangedHdlOfflineUnitCasesRerun": 37,
+          "unchangedHdlOfflineUnitFailures": 0,
+          "hardwareGeneratedOutputs": 44,
+          "workbookSheets": 32,
+          "hardwareOfflineFreshnessCheckPassed": true,
+          "cleanNativeSourceDirectoryMaterializedFromRetainedZip": true,
+          "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
+          "previousBoundedHdlHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
+          "currentHardwareOutputManifestSha256": "21695193f8c096f6fb12a0a1d74bba668b7b74d4a5303c2b611c7854e0b88e21",
+          "previousHdlEvidenceManifestSha256": "aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7",
+          "currentHdlEvidenceManifestSha256": "ef346e15d992bd73ac4a794f0acee820a9b79ae7c96a84098295dc2663e161cc",
+          "hdlManifestChangeScope": "Only the control-input hash changed for sourcing-first handoff policy; all eight generated RTL/source maps remain byte-identical. No new HDL engineering or fresh GHDL/Yosys/vendor/physical acceptance claimed.",
+          "selectedNodeRegressionState": "passed",
+          "ciScope": "Workflow updated to hash-install synthetic-parser dependencies and run offline integrity controls; no current-commit remote CI result claimed.",
+          "commands": [
+            "PYTHONPATH=.cache/pi-components/python:.cache/pi-prices/lib python3 -W error::ResourceWarning tests/test_pi_components.py -v",
+            "PYTHONPATH=.cache/pi-prices/lib python3 -W error::ResourceWarning tests/test_pi_research.py -v",
+            "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-research/build.py --check --source-dir .cache/pi-components/absent-native-source-clean-check",
+            "PYTHONPATH=.cache/pi-prices/lib python3 tests/test_pi_hdl.py -v",
+            "PYTHONPATH=.cache/pi-prices/lib python3 tools/pi-hdl/build.py --check",
+            "python3 tools/pi-research/component_sources.py (offline; no flags)",
+            "node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs tests/pi-hdl-policy.test.mjs"
+          ],
+          "selectedNodeRegressionCases": 62,
+          "selectedNodeRegressionFailures": 0,
+          "selectedNodeRegressionSkips": 0,
+          "hardwareHandoffHdlPolicySubsetCases": 24,
+          "hardwareHandoffHdlPolicySubsetIsPartOfSelected62": true
+        },
+        "initialIntegrationFindings": "First policy run:18passed/4failed of22. Genuine supplemental44-output/32-sheet build made three historical-manifest/sheet assertions stale; the corpus asset exclusion patch had also lost a concurrent edit. Original25-sheet/36-output/manifest receipts are retained, a separate component checkpoint links current outputs, manifest controls were regenerated without RTL changes, and exact component paths were restored to exclusions. No stock, source, CAD, rights or engineering gate weakened.",
+        "remainingGates": [
+          "Deepen and independently audit all356 exact-board/revision/population identities;130 cited labels are not full chip sourcing.",
+          "Acquire authoritative full BOM/native/rights sources for remaining entries; AiPi official external XLS/ZIP and Pico packages remain unacquired; WalnutPi module versus IO-carrier scope stays separate.",
+          "Resolve Chameleon memory/quantity/AXP identity and Lizard mirror quantity/MPN/alias/author-revision conflicts. TINY200r3 remains unmatched.",
+          "Complete per-populated-reference manufacturer/full MPN/package/ratings/tolerance/DNP, real typed documents and lifecycle/authorized quantity-one stock/MOQ/carrier research. Keep Confidential/encrypted/proprietary/unavailable sources explicit.",
+          "Both Kingshill00850 and Frederiksted00840 seller/basket charges remain unknown, not zero; no contact/recipient/transaction authorization inferred.",
+          "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
+        ]
+      }
     }
   ],
   "blockedGates": [
@@ -2993,7 +3194,7 @@
       "outstanding-independent-reviews-and-approvals"
     ],
     "nextAfterLocalSuiteCheckpoint": "pi-hardware-price-shipping-eagle",
-    "meaning": "The two ACME tranches are scoped local work only, not original-app rights/full native-source or independent security approval. Hardware remains separate and unfinished; independent human/device/rights authority cannot be self-certified. Default nextExecutableTask remains the open dependency task, overridden by this explicit owner order.",
+    "meaning": "Latest owner instruction: finish chip sourcing, whitepapers/technical documents and BOMs for all356 hardware entries before further schematics; then bounded VLSI/VHDL, National Instruments, MATLAB and actual bootable GEE QCOW2/ISO. Earlier ACME/HDL checkpoints are historical partial work, not permission to skip the sourcing gate. The hardware-schematic requirement still holds PR274 unmerged.",
     "additionalRequestedWork": {
       "afterHardwareResearch": "offshore-pcb-hosting-association-document-pack",
       "state": "drafts-requested-jurisdiction-unresolved-not-filed",
@@ -3004,6 +3205,31 @@
       },
       "doesNotCloseHardwareResearch": true,
       "noAccountsFilingsSignaturesTransactionsOrPrivateUploads": true
+    },
+    "explicitEngineeringOrder": [
+      "all-entry-chip-sourcing-whitepapers-and-boms",
+      "native-schematics",
+      "vlsi-vhdl",
+      "national-instruments",
+      "matlab",
+      "earthenterprise-bootable-qcow2-iso"
+    ],
+    "engineeringOrderOverridesDefaultAppOrSkuQueue": true,
+    "immediateStreetAtlasCorrection": {
+      "guide": "docs/thomas-guide-street-atlas-review.md",
+      "sourceRegister": "docs/research/thomas-guide/source-register.json",
+      "target": "Actual Thomas Brothers indexed street atlas, not terrain relief or a Terraink/OSM-poster substitute",
+      "completeMapOrOfficialSvgAcquired": false
+    },
+    "sourcingBeforeSchematics": {
+      "appliesToCatalogueEntries": 356,
+      "groups": 29,
+      "complete": false,
+      "remainingSchematicsStartedByThisTranche": false,
+      "pr274MergeConditionMet": false,
+      "evidence": "docs/catalogues/pi-component-evidence.json",
+      "coverage": "docs/catalogues/pi-research/component-coverage.csv",
+      "report": "docs/catalogues/pi-research/component-research-report.md"
     }
   }
 }

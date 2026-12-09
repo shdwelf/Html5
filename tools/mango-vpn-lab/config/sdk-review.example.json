@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "target": "mangopi-mq-pro-d1",
+  "lunch": "d1-h_mq_pro-tina",
+  "sdk_git_commit": null,
+  "source_rights_reviewed": false,
+  "host_dependencies_reviewed": false,
+  "wireguard_backport_reviewed": false,
+  "vpn_security_reviewed": false,
+  "inputs": {
+    "envsetup": {
+      "path": "build/envsetup.sh",
+      "sha256": null
+    },
+    "lunch_menu": {
+      "path": "target/allwinner/d1-h-mq_pro/vendorsetup.sh",
+      "sha256": null
+    },
+    "kernel_config": {
+      "path": "device/config/chips/d1-h/configs/mq_pro/linux-5.4/config-5.4",
+      "sha256": null
+    },
+    "openvpn_recipe": {
+      "path": "package/network/services/openvpn/Makefile",
+      "sha256": null
+    },
+    "wireguard_recipe": {
+      "path": "REPLACE_WITH_ACTUAL_REVIEWED_WIREGUARD_RECIPE/Makefile",
+      "sha256": null
+    }
+  },
+  "artifacts": []
+}

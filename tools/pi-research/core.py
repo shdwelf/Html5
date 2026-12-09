@@ -381,11 +381,12 @@ def project(rows, ledger, design):
             c["purchase_disposition"] = "no accepted priced offer recorded; not a finding of unavailability"
         comparison.append(c)
         actions.append("quote both Kingshill00850 and Frederiksted00840 on an exact consolidated seller basket; retain all unknown charges")
+        actions.insert(0, "FIRST across all356: finish chip sourcing, actual whitepapers/typed technical documents and full revision-matched BOMs before further schematics; inspect component-coverage.csv")
+        actions.append("identify manufacturer/full orderable MPN/package/rating/tolerance/population for every BOM placement; lifecycle/source/stock/MOQ/carrier and both USVI charges remain incomplete")
         if not d["eagle_file_delivered"]:
-            actions.append("establish exact PCB revision, authoritative full schematic/BOM/native CAD and licensing before any EAGLE reconstruction")
+            actions.append("AFTER chip/document/BOM prerequisites: establish exact PCB revision, authoritative full native schematic/CAD and licensing before any EAGLE reconstruction")
         else:
-            actions.append("open the unmodified native pair in EAGLE; run real ERC/DRC and independently review supply/footprint/assembly options")
-        actions.append("identify orderable MPN/package/rating for every BOM placement; source/stock/MOQ/packaging/USVI charges remain incomplete")
+            actions.append("AFTER chip/document/BOM prerequisites: open the unmodified native pair in EAGLE; run real ERC/DRC and independently review supply/footprint/assembly options")
         backlog.append({"row_id": row["row_id"], "family": key[0], "model": key[1], "status": "open", "next_actions": actions,
                         "new_status": c["new_research_status"], "used_refurbished_status": c["used_refurbished_research_status"],
                         "design_status": d["design_status"], "fully_delivered_price_comparison_complete": False,

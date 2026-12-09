@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "protocol": "wireguard",
+  "remote_host": "",
+  "remote_port": 51820,
+  "addresses": [],
+  "allowed_ips": [],
+  "keepalive": 25
+}
