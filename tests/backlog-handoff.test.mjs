@@ -176,7 +176,9 @@ test('hardware task retains all356 settled scope and incomplete research/CAD evi
   assert.deepEqual(pi23.rows, ['PI0005', 'PI0006', 'PI0007', 'PI0008']);
   assert.equal(pi23.newSourceIds.length, 29); assert.equal(pi23.newCheckIds.length, 29);
   assert.deepEqual(pi23.newOfferIds, ['O0310', 'O0311', 'O0312', 'O0313', 'O0314']);
-  assert.equal(pi23.localValidation.pythonCases, 63); assert.equal(pi23.localValidation.workbookSheets, validation.workbook_sheets);
+  assert.equal(pi23.localValidation.pythonCases, 63);
+  assert.equal(pi23.localValidation.workbookSheets, 25, 'historical receipt is not rewritten when supplemental sheets are added');
+  assert.ok(pi23.localValidation.workbookSheets < validation.workbook_sheets);
   assert.equal(pi23.localValidation.all36OutputContentsRetainedHashesAndManifestInputsMatch, true);
   assert.equal(pi23.independentRetrievalTimestamp, null);
   assert.equal(pi23.reviewDateBasis, 'reference-review-label');
@@ -254,7 +256,10 @@ test('Pi4/Pi5/Zero historical price tranche stays pinned while the newer compone
   assert.equal(current.localValidation.outputManifestSha256, '758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c');
   const latest = task.boundedHdlCheckpoint.localValidation;
   assert.equal(latest.previousPriceCheckpointOutputManifestSha256, current.localValidation.outputManifestSha256);
-  assert.equal(latest.currentHardwareOutputManifestSha256, createHash('sha256').update(read('docs/catalogues/pi-research/delivery-manifest.json')).digest('hex'));
+  assert.equal(latest.currentHardwareOutputManifestSha256, '9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb', 'retain the actual earlier bounded HDL hardware receipt');
+  const component = task.componentResearchCheckpoint;
+  assert.equal(component.localValidation.previousBoundedHdlHardwareOutputManifestSha256, latest.currentHardwareOutputManifestSha256);
+  assert.equal(component.localValidation.currentHardwareOutputManifestSha256, createHash('sha256').update(read('docs/catalogues/pi-research/delivery-manifest.json')).digest('hex'));
   assert.equal(current.localValidation.all36OutputContentsRetainedHashesAndManifestInputsMatch, true);
   for (const key of ['failed','skipped']) assert.equal(current.localValidation[key], 0);
   for (const key of ['nativeCadOpened','ercRun','drcRun']) assert.equal(current.localValidation[key], false);
@@ -454,4 +459,33 @@ test('complete retained ACME UI has exact source/full-notice and host locks, rea
   const browser=read('tests/acme-restoration-browser.mjs');assert.ok(browser.includes('observeUtilityDownloads'));assert.match(browser,/eventsEnabled:\s*true/u);assert.ok(browser.includes('2097153'));assert.ok(browser.includes('innerWidth'));assert.ok(browser.includes('3900'));
   assert.deepEqual(queue.currentOwnerSequence.confirmedOrder,['acme-ui-dependency-notices','acme-retained-suite-integration','pi-hardware-price-shipping-eagle','outstanding-independent-reviews-and-approvals']);assert.equal(queue.currentOwnerSequence.nextAfterLocalSuiteCheckpoint,'pi-hardware-price-shipping-eagle');
   assert.equal(queue.releaseGate.wholeBacklogComplete,false);assert.equal(suite.retainedFailures[0].passed,17);assert.equal(suite.retainedFailures[0].failed,3);assert.equal(suite.retainedFailures[1].failed,1);
+});
+
+
+test('new component checkpoint matches real all-entry projections without rewriting historical research or opening the schematic merge gate', () => {
+  const task = queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle');
+  const component = task.componentResearchCheckpoint;
+  const validation = JSON.parse(read(task.deliveredEvidence.validation));
+  const manifest = JSON.parse(read('docs/catalogues/pi-research/delivery-manifest.json'));
+  const evidence = JSON.parse(read(component.evidence));
+  assert.deepEqual(component.counts, validation.component_research);
+  assert.equal(component.counts.catalogue_entries, 356); assert.equal(component.counts.groups, 29);
+  assert.equal(component.counts.open_entries, 356);
+  assert.equal(component.counts.complete_chip_sourcing, 0);
+  assert.equal(component.counts.complete_procurement_boms, 0);
+  assert.equal(component.counts.schematic_prerequisites_met, 0);
+  assert.equal(component.counts.sources, evidence.sources.length);
+  assert.equal(component.counts.technical_documents, evidence.papers.length);
+  assert.equal(component.localValidation.hardwareGeneratedOutputs, manifest.files.length);
+  assert.equal(component.localValidation.workbookSheets, validation.workbook_sheets);
+  assert.equal(component.localValidation.hardwarePythonCases, 76);
+  assert.equal(component.localValidation.componentPythonCases, 38);
+  for (const key of ['remainingSchematicWorkStarted', 'pr274MergeConditionMet', 'procurementApproved', 'newNativePairs', 'ordersOrSellerContactOrConnectedUploads']) {
+    assert.equal(component[key], key === 'newNativePairs' ? 0 : false, key);
+  }
+  assert.equal(component.labelIntakeIndependentlyAuditedPerBoard, false);
+  assert.equal(component.localValidation.previousHdlEvidenceManifestSha256, 'aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7');
+  assert.equal(component.localValidation.currentHdlEvidenceManifestSha256, createHash('sha256').update(read('tools/pi-hdl/generated/manifest.json')).digest('hex'));
+  assert.equal(component.independentRetrievalTimestamp, null);
+  assert.equal(queue.currentOwnerSequence.sourcingBeforeSchematics.pr274MergeConditionMet, false);
 });

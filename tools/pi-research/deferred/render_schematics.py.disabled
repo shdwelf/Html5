@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Read-only, bounded review renderer for the two pinned Blueberry EAGLE sources.
+
+This is NOT EAGLE/KiCad, an ERC/DRC engine, a circuit repair, or native CAD
+conversion. The original ZIP is never written. Every instantiated symbol, its
+supported graphic primitives, and every explicit pinref/net are accounted for.
+Descriptions and XML names are escaped, never interpreted as HTML or actions.
+"""
+import argparse
+import collections
+import csv
+import hashlib
+import html
+import io
+import json
+import math
+from pathlib import Path
+import re
+import sys
+import zipfile
+
+from audit_eagle import library_index, library_key, xml_bytes
+
+ROOT = Path(__file__).resolve().parents[2]
+SOURCE = Path("docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip")
+OUT = Path("docs/catalogues/pi-schematic-review")
+EXPECTED_ZIP = "a97afef211151f533c5356a01423f1ae8f788fb4b663e389d3de69db6e4125eb"
+LAYERS = {"2": (4, 433, 913, 1011), "4": (6, 471, 1063, 1155)}
+GRAPHICS = {"wire", "rectangle", "circle", "polygon", "text", "pin", "description"}
+ESC = lambda value: html.escape(str(value), quote=True)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def json_bytes(value):
+    return (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def number(value):
+    value = float(value)
+    if not math.isfinite(value) or abs(value) > 100000:
+        raise ValueError("invalid/out-of-bounds schematic coordinate")
+    return value
+
+
+def fmt(value):
+    return f"{value:.5f}".rstrip("0").rstrip(".") if abs(value) > 0.000001 else "0"
+
+
+def rotation(value="R0"):
+    match = re.fullmatch(r"(S?)(M?)R(0|90|180|270)", value)
+    if not match:
+        raise ValueError("unsupported rotation: " + value)
+    angle = int(match[3])
+    c, s = round(math.cos(math.radians(angle))), round(math.sin(math.radians(angle)))
+    mirror = -1 if match[2] else 1
+    return (mirror * c, mirror * s, -s, c)
+
+
+def point(x, y, rot="R0", tx=0, ty=0):
+    a, b, c, d = rotation(rot)
+    return (a*x + c*y + tx, b*x + d*y + ty)
+
+
+def arc_path(x1, y1, x2, y2, curve):
+    """EAGLE positive curve = counterclockwise in its upward-positive plane."""
+    if not curve:
+        return f"M {fmt(x1)} {fmt(y1)} L {fmt(x2)} {fmt(y2)}"
+    if not -360 < curve < 360 or (x1 == x2 and y1 == y2):
+        raise ValueError("unsupported degenerate arc")
+    radius = math.hypot(x2-x1, y2-y1) / (2 * abs(math.sin(math.radians(curve)/2)))
+    return (f"M {fmt(x1)} {fmt(y1)} A {fmt(radius)} {fmt(radius)} 0 "
+            f"{int(abs(curve)>180)} {int(curve>0)} {fmt(x2)} {fmt(y2)}")
+
+
+class Sheet:
+    def __init__(self, sch, layer, sheet, index):
+        self.sch, self.layer, self.sheet, self.index = sch, layer, sheet, index
+        self.libraries = library_index(sch.findall("./libraries/library"))
+        self.parts = {x.get("name"): x for x in sch.findall("./parts/part")}
+        self.points, self.fragments, self.rows = [], [], []
+        self.counts = collections.Counter()
+        self.assignments = {}
+        for net in sheet.findall("./nets/net"):
+            for ref in net.findall("./segment/pinref"):
+                key = tuple(ref.get(k) for k in ("part", "gate", "pin"))
+                if key in self.assignments:
+                    raise ValueError("duplicate explicit pinref")
+                self.assignments[key] = net.get("name")
+        self.visited = set()
+
+    def xy(self, node, suffix=""):
+        return number(node.get("x"+suffix, "0")), number(node.get("y"+suffix, "0"))
+
+    def remember(self, x, y, transform):
+        p = point(x, y, *transform)
+        self.points.append(p)
+        return p
+
+    def text(self, content, x, y, size, rot="R0", cls="label", align="left"):
+        # Cancel the page's y flip for readable glyphs. Text remains upright,
+        # rather than mirroring a pin name along with a mirrored symbol body.
+        angle = int(re.search(r"R(\d+)$", rot)[1])
+        if angle in (180, 270):
+            angle -= 180
+        anchor = "middle" if "center" in align else "end" if "right" in align else "start"
+        lines = str(content).splitlines() or [""]
+        spans = "".join(f'<tspan x="0" dy="{fmt(size*1.25) if i else "0"}">{ESC(line)}</tspan>' for i, line in enumerate(lines))
+        return (f'<text class="{cls}" transform="translate({fmt(x)} {fmt(y)}) scale(1 -1) rotate({-angle})" '
+                f'font-size="{fmt(size)}" text-anchor="{anchor}">{spans}</text>')
+
+    def primitive(self, node, transform=("R0", 0, 0), names=None):
+        tag = node.tag
+        if tag not in GRAPHICS:
+            raise ValueError("unsupported symbol primitive: " + tag)
+        self.counts["graphic_" + tag] += 1
+        if tag == "description":
+            return ""  # Inert notices are separately retained byte-for-byte.
+        names = names or {}
+        if tag == "text":
+            content = node.text or ""
+            if content in (">NAME", ">VALUE"):
+                content = names.get(content, content)
+            elif content.startswith(">"):
+                content = names.get(content, content)
+            x, y = self.remember(*self.xy(node), transform)
+            return self.text(content, x, y, number(node.get("size", "1.27")), node.get("rot", "R0"), "symbol-text", node.get("align", "left"))
+        rot, tx, ty = transform
+        a, b, c, d = rotation(rot)
+        matrix = f'matrix({a} {b} {c} {d} {fmt(tx)} {fmt(ty)})'
+        width = max(number(node.get("width", "0.127")), 0.08)
+        body = ""
+        if tag == "wire":
+            x1, y1 = self.xy(node, "1"); x2, y2 = self.xy(node, "2")
+            self.remember(x1, y1, transform); self.remember(x2, y2, transform)
+            curve = number(node.get("curve", "0"))
+            # Conservative full-circle bounds also cover curved symbol wires.
+            if curve:
+                r = math.hypot(x2-x1, y2-y1)/(2*abs(math.sin(math.radians(curve)/2)))
+                self.remember(x1-2*r, y1-2*r, transform); self.remember(x1+2*r, y1+2*r, transform)
+            body = f'<path d="{arc_path(x1,y1,x2,y2,curve)}" fill="none" stroke-width="{fmt(width)}"/>'
+        elif tag == "rectangle":
+            x1, y1 = self.xy(node, "1"); x2, y2 = self.xy(node, "2")
+            if node.get("rot", "R0") != "R0":
+                raise ValueError("rotated rectangle needs explicit review")
+            self.remember(x1,y1,transform); self.remember(x2,y2,transform)
+            body = f'<rect x="{fmt(min(x1,x2))}" y="{fmt(min(y1,y2))}" width="{fmt(abs(x2-x1))}" height="{fmt(abs(y2-y1))}" fill="currentColor" stroke="none"/>'
+        elif tag == "circle":
+            x,y = self.xy(node); r = number(node.get("radius"))
+            self.remember(x-r,y-r,transform); self.remember(x+r,y+r,transform)
+            body = f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="{fmt(r)}" fill="none" stroke-width="{fmt(width)}"/>'
+        elif tag == "polygon":
+            vertices = list(node)
+            if not vertices or any(v.tag != "vertex" for v in vertices):
+                raise ValueError("unsupported polygon contents")
+            parts = []
+            for i, v in enumerate(vertices):
+                x,y = self.xy(v); nx,ny = self.xy(vertices[(i+1)%len(vertices)])
+                self.remember(x,y,transform)
+                path = arc_path(x,y,nx,ny,number(v.get("curve", "0")))
+                parts.append(path if i == 0 else path[path.index(" L ")+1:] if " L " in path else "A " + path.split(" A ")[1])
+            body = f'<path d="{ESC(" ".join(parts)+" Z")}" fill="currentColor" stroke-width="{fmt(width)}"/>'
+        elif tag == "pin":
+            x,y = self.xy(node)
+            length = {"point":0,"short":2.54,"middle":5.08,"long":7.62}.get(node.get("length", "long"))
+            if length is None:
+                raise ValueError("unsupported pin length")
+            ex,ey = point(length,0,node.get("rot", "R0"),x,y)
+            self.remember(x,y,transform); self.remember(ex,ey,transform)
+            body = f'<path class="pin-wire" d="M {fmt(x)} {fmt(y)} L {fmt(ex)} {fmt(ey)}" stroke-width="0.12"/>'
+            function = node.get("function", "none")
+            if function not in ("none", "dot", "clk", "dotclk"):
+                raise ValueError("unsupported pin function")
+            if "dot" in function:
+                body += f'<circle cx="{fmt(ex)}" cy="{fmt(ey)}" r="0.45" fill="white" stroke-width="0.12"/>'
+            if "clk" in function:
+                body += f'<path d="M {fmt(ex)} {fmt(ey-0.65)} l 0.9 0.65 -0.9 0.65" fill="none" stroke-width="0.12"/>'
+            visible = node.get("visible", "both")
+            if visible not in ("off", "pad", "pin", "both"):
+                raise ValueError("unsupported pin visibility")
+            px,py = point(ex,ey,rot,tx,ty)
+            label = self.text(node.get("name"),px+0.7,py+0.45,1.05,cls="pin-name") if visible in ("pin","both") else ""
+            pad = names.get("pads", {}).get(node.get("name"), "")
+            if pad and visible in ("pad", "both"):
+                sx,sy=point((x+ex)/2,(y+ey)/2,rot,tx,ty)
+                label += self.text(pad,sx+0.3,sy+0.4,0.85,cls="pad-name")
+            return f'<g transform="{matrix}">{body}</g>' + label
+        return f'<g transform="{matrix}">{body}</g>'
+
+    def instance(self, inst):
+        self.counts["instances"] += 1
+        part = self.parts[inst.get("part")]
+        lib = self.libraries[library_key(part)]
+        ds = next(d for d in lib.findall("./devicesets/deviceset") if d.get("name") == part.get("deviceset"))
+        gate = next(g for g in ds.findall("./gates/gate") if g.get("name") == inst.get("gate"))
+        symbol = next(s for s in lib.findall("./symbols/symbol") if s.get("name") == gate.get("symbol"))
+        device = next(d for d in ds.findall("./devices/device") if d.get("name", "") == part.get("device", ""))
+        pads = {c.get("pin"):c.get("pad", "") for c in device.findall("./connects/connect") if c.get("gate") == gate.get("name")}
+        x,y=self.xy(inst); transform=(inst.get("rot","R0"),x,y)
+        names = {">NAME":part.get("name"), ">VALUE":part.get("value",ds.get("name")), "pads":pads}
+        smashed = {a.get("name"):a for a in inst.findall("./attribute")}
+        shape=[]
+        for node in symbol:
+            if node.tag == "text" and (node.text or "").lstrip(">") in smashed:
+                continue
+            shape.append(self.primitive(node,transform,names))
+            if node.tag != "pin":
+                continue
+            pin=node.get("name"); key=(part.get("name"),gate.get("name"),pin)
+            px,py=point(*self.xy(node),*transform)
+            net=self.assignments.get(key, "")
+            if key in self.assignments:
+                self.visited.add(key)
+            self.rows.append({"design":self.layer+"-layer", "sheet":self.index, "part":key[0], "gate":key[1], "pin":pin,
+                              "pad":pads.get(pin,""), "direction":node.get("direction","io"), "net":net,
+                              "assignment":"explicit-pinref" if key in self.assignments else "no-explicit-pinref-not-NC-approval",
+                              "x_mm":fmt(px),"y_mm":fmt(py)})
+        for name, attr in smashed.items():
+            if attr.get("display","value") == "off":
+                continue
+            ax,ay=self.xy(attr); self.points.append((ax,ay))
+            shape.append(self.text(names.get(">"+name,attr.get("value",name)),ax,ay,number(attr.get("size","1.27")),attr.get("rot","R0"),"symbol-text",attr.get("align","left")))
+        title=ESC(f"{part.get('name')} / {gate.get('name')} — {part.get('value',ds.get('name'))}")
+        self.fragments.append(f'<g class="symbol" data-part="{ESC(part.get("name"))}" data-gate="{ESC(gate.get("name"))}"><title>{title}</title>'+"".join(shape)+"</g>")
+
+    def render(self):
+        for node in self.sheet.findall("./plain/*"):
+            self.fragments.append(self.primitive(node))
+        for inst in self.sheet.findall("./instances/instance"):
+            self.instance(inst)
+        if self.sheet.findall("./busses/bus"):
+            raise ValueError("bus rendering not yet supported; never silently omit")
+        for net in self.sheet.findall("./nets/net"):
+            lines=[];name=net.get("name")
+            for segment in net.findall("./segment"):
+                for node in segment:
+                    self.counts["net_"+node.tag] += 1
+                    if node.tag == "wire":
+                        lines.append(self.primitive(node))
+                    elif node.tag in ("junction","label"):
+                        x,y=self.xy(node);self.points.append((x,y))
+                        if node.tag == "junction":
+                            lines.append(f'<circle cx="{fmt(x)}" cy="{fmt(y)}" r="0.38"/>')
+                        else:
+                            lines.append(self.text(name,x,y,number(node.get("size","1.27")),node.get("rot","R0"),"net-label"))
+                    elif node.tag != "pinref":
+                        raise ValueError("unsupported net primitive: "+node.tag)
+            self.fragments.append(f'<g class="net" data-net="{ESC(name)}"><title>{ESC(name)}</title>'+"".join(lines)+"</g>")
+        if self.visited != set(self.assignments):
+            raise ValueError("not every explicit source pinref was resolved to a rendered symbol pin")
+        xs,ys=zip(*self.points);x0,x1=min(xs)-8,max(xs)+35;y0,y1=min(ys)-12,max(ys)+14
+        desc=html.unescape(re.sub("<[^>]+>","",self.sheet.findtext("description", "")))
+        heading=f"Blueberry {self.layer}-layer — sheet {self.index}: {desc}"
+        body="".join(self.fragments)
+        svg=(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{fmt(x0)} {fmt(-y1)} {fmt(x1-x0)} {fmt(y1-y0)}" role="img" aria-labelledby="title desc">'
+             f'<title id="title">{ESC(heading)}</title><desc id="desc">Read-only source-derived EAGLE view; not a CAD application export, ERC, DRC, repaired circuit or manufacturing approval. Hover symbols and nets for identities. Original files and embedded notices remain in the linked native ZIP.</desc>'
+             '<style>svg{background:white;color:#1b4075;font-family:monospace}g{stroke:currentColor}text{stroke:none;fill:currentColor}.net{color:#08723d}.net:hover{color:#c32620;stroke-width:.3}.symbol-text{fill:#174986}.pin-name,.pad-name{fill:#374151}.net-label{fill:#08723d}</style>'
+             f'<g transform="scale(1 -1)">{body}</g>'
+             f'<text x="{fmt(x0+2)}" y="{fmt(-y1+3)}" font-size="2.2" fill="#8a2020">SOURCE REVIEW ONLY — NOT ERC/DRC OR FABRICATION APPROVAL</text></svg>\n')
+        return svg.encode(), self.rows, dict(self.counts), heading
+
+
+def build(root=ROOT):
+    root=Path(root);raw=(root/SOURCE).read_bytes()
+    if digest(raw)!=EXPECTED_ZIP:
+        raise ValueError("native ZIP differs from immutable source identity")
+    outputs={};sources=[];all_rows=[];sheets=[]
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        infos=z.infolist()
+        if len(infos)!=22 or sum(i.file_size for i in infos)>32*1024*1024 or len({i.filename for i in infos})!=len(infos):
+            raise ValueError("unexpected native ZIP bounds/identities")
+        for layer,expected in LAYERS.items():
+            member=f"upstream/Hardware/{layer}-Layer-Version/Blueberry Pi.sch"
+            data=z.read(member);sch=xml_bytes(data).find("./drawing/schematic")
+            ss=sch.findall("./sheets/sheet")
+            totals=collections.Counter()
+            for i,s in enumerate(ss,1):
+                svg,rows,counts,title=Sheet(sch,layer,s,i).render()
+                name=f"blueberry-{layer}-layer-sheet-{i}.svg";outputs[name]=svg
+                sheets.append({"path":name,"title":title,"counts":counts})
+                all_rows.extend(rows);totals.update(counts)
+            actual=(len(ss),totals["instances"],totals["net_pinref"],totals["net_wire"])
+            if actual!=expected:
+                raise ValueError(f"source coverage drift for {layer}-layer: {actual} != {expected}")
+            sources.append({"member":member,"sha256":digest(data),"coverage":dict(totals)})
+    stream=io.StringIO(newline="");writer=csv.DictWriter(stream,fieldnames=list(all_rows[0]),lineterminator="\n")
+    writer.writeheader();writer.writerows(all_rows)
+    outputs["instantiated-pin-net-index.csv"]=stream.getvalue().encode()
+    options="".join(f'<option value="{ESC(s["path"])}">{ESC(s["title"])}</option>' for s in sheets)
+    links="".join(f'<li><a href="{ESC(s["path"])}">{ESC(s["title"])}</a> — {s["counts"]["instances"]} instances; {s["counts"]["net_pinref"]} explicit pin references.</li>' for s in sheets)
+    outputs["index.html"]=(f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; object-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>Blueberry native schematic review</title><style>body{{font:16px system-ui;margin:1rem;line-height:1.5;color:#182a40}}main{{max-width:95rem;margin:auto}}.warning{{padding:1rem;background:#fff1dc;border-left:5px solid #9e3500}}select{{max-width:100%;padding:.65rem}}object{{display:block;width:100%;height:75vh;border:1px solid #8999aa;background:white}}a{{color:#1757a0}}li{{margin:.5rem 0}}@media print{{object{{height:90vh}}details,select{{display:none}}}}</style></head><body><main><h1>Blueberry schematic sheets</h1>
+<p class="warning"><strong>Source review, not completed hardware.</strong> Two authentic native EAGLE pairs are retained; the other 354 catalogue entries still lack delivered native pairs. These ten source-derived views are not native CAD application exports, ERC/DRC, redesigned circuits or fabrication approval. The four-layer author labels the board UNTESTED.</p>
+<p>Original source: <a href="../pi-research/blueberry-native-eagle-and-boms.zip">unchanged EAGLE sources, BOMs, licences and embedded notices</a>. <a href="instantiated-pin-net-index.csv">Download every instantiated pin and explicit net assignment</a>. <a href="manifest.json">Byte identities and coverage</a>.</p>
+<p><strong>Unresolved circuit findings:</strong> four-layer U2/U3/U4 OE pins are grounded, so TI's startup/high-impedance recommendation needs electrical review. ADV7611 RESET pad 56 is on ADV7611_3V3; the required minimum 5 ms active-low power-up reset is not demonstrated. Neither issue is silently repaired here.</p>
+<label for="sheet">View a full schematic sheet: </label><select id="sheet">{options}</select><p>Use the separate SVG links for full-resolution browser zoom or printing. Nets highlight on hover; symbol tooltips preserve part/gate/value. Text positions/pin adornments are a review rendering, not pixel-identical EAGLE typography. No-explicit-pinref is not an intentional-NC approval.</p>
+<object id="drawing" type="image/svg+xml" data="{sheets[0]['path']}"><p>Use a sheet link below.</p></object><details><summary>All ten sheets and exact coverage</summary><ol>{links}</ol></details>
+<p>Upstream petit-miner/Blueberry-PI commit 8e5f529aa944d0ec7fb9a602106b28ec3f422d60. Original copyright, BSD-3-Clause and individual embedded-library terms/notices remain applicable; no blanket relicensing of schematic graphics. No imported script, ULP, URL or CAD action runs.</p></main><script>document.getElementById('sheet').addEventListener('change', e=>{{document.getElementById('drawing').data=e.target.value;}});</script></body></html>\n''').encode()
+    outputs["README.md"]=("# Read-only Blueberry schematic views\n\nOpen `index.html` for ten source-derived SVG sheets and the complete instantiated-pin/net CSV. "
+        "The original native ZIP is unchanged. This renderer is **not EAGLE/KiCad/ERC/DRC or a complete-hardware claim**. "
+        "No-explicit-pinref is not intentional NC. Typography, pad label placement and pin adornments are approximate; "
+        "use the native source for engineering decisions. Unknown XML constructs fail instead of disappearing.\n\n"
+        "Run `python3 tools/pi-research/render_schematics.py --check` to verify all derived bytes and source identities. "
+        "The manifest separately binds the renderer, native ZIP, two schematic members and every output. "
+        "The 356-row scope and both shipping destinations are unchanged; 354 native pairs and all native-CAD/electrical/manufacturing signoffs remain open. "
+        "Original and embedded library licences/notices in the source ZIP apply to their respective graphic content; preserve them.\n").encode()
+    manifest={"schema":1,"scope":"read-only source-derived review, not native CAD import/open/ERC/DRC or fabrication approval",
+              "sourceZip":{"path":SOURCE.as_posix(),"sha256":digest(raw)},"renderer":{"path":"tools/pi-research/render_schematics.py","sha256":digest((root/"tools/pi-research/render_schematics.py").read_bytes())},
+              "schematicSources":sources,"sheets":sheets,"instantiatedPins":len(all_rows),"explicitPinReferences":sum(r["assignment"]=="explicit-pinref" for r in all_rows),
+              "nativePairsDelivered":2,"catalogueEntriesWithoutDeliveredNativePair":354,"nativeCadOpened":False,"ercRun":False,"drcRun":False,"manufacturingApproved":False,
+              "files":[{"path":p,"bytes":len(d),"sha256":digest(d)} for p,d in sorted(outputs.items())]}
+    outputs["manifest.json"]=json_bytes(manifest)
+    return outputs,manifest
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument("--check",action="store_true")
+    args=parser.parse_args();outputs,manifest=build()
+    dest=ROOT/OUT
+    if args.check:
+        for name,data in outputs.items():
+            if not (dest/name).is_file() or (dest/name).read_bytes()!=data:
+                raise ValueError("stale schematic review output: "+name)
+        if {p.name for p in dest.iterdir() if p.is_file()}!=set(outputs):
+            raise ValueError("unexpected schematic review output file")
+    else:
+        dest.mkdir(parents=True,exist_ok=True)
+        for name,data in outputs.items():(dest/name).write_bytes(data)
+    print(json.dumps({"mode":"check" if args.check else "build","sheets":len(manifest["sheets"]),"pins":manifest["instantiatedPins"],"explicitPinrefs":manifest["explicitPinReferences"],"outputs":len(outputs),"ercRun":False,"drcRun":False}))
+
+
+if __name__=="__main__":
+    try:main()
+    except (ValueError,KeyError,StopIteration) as error:
+        print("Schematic review failed: "+str(error),file=sys.stderr);sys.exit(2)

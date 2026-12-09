@@ -1,0 +1,12 @@
+{
+  "hostname": "mango-build",
+  "manage_etc_hosts": true,
+  "ssh_pwauth": false,
+  "disable_root": true,
+  "users": [{"name": "lab", "lock_passwd": true, "shell": "/bin/bash", "groups": ["sudo"], "sudo": ["ALL=(ALL) NOPASSWD:ALL"], "ssh_authorized_keys": ["__SSH_PUBLIC_KEY__"]}],
+  "package_update": true,
+  "package_upgrade": true,
+  "packages": ["ca-certificates", "git", "python3", "docker.io", "docker-compose-v2", "build-essential"],
+  "runcmd": [["systemctl", "enable", "--now", "docker"]],
+  "final_message": "Firmware build host provisioned; no SDK downloaded, firmware compiled or board boot tested. Docker administration is root-equivalent; use this dedicated VM only."
+}

@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "protocol": "openvpn",
+  "remote_host": "",
+  "remote_port": 1194,
+  "server_cert_name": "",
+  "routes": []
+}

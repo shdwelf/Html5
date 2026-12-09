@@ -24,12 +24,28 @@
       "sha256": "4f59dd10b46eaa9c14d0e76510f1c9187a7231bf04e47337596947edc72f0f92"
     },
     {
+      "path": "docs/catalogues/pi-component-evidence.json",
+      "sha256": "65438f44a6bf7ad896c37ca206e8913d8dd671c17592a9e16368786907c14ea8"
+    },
+    {
+      "path": "docs/catalogues/pi-component-notices/chameleon-CERN-OHL-S-2.0.txt",
+      "sha256": "253ad3f89603e728abfa60c36fbcaf8225cf55c1eab12725f19fb3d74d647f3a"
+    },
+    {
+      "path": "docs/catalogues/pi-component-notices/lizard-mirror-CERN-OHL-S-2.0.txt",
+      "sha256": "80b3c74490022dc3f5dc9b8c22aa6808744d2f84e3d8cae76a78702010a3139b"
+    },
+    {
+      "path": "docs/catalogues/pi-component-notices/tiny200-source-MIT-LICENSE.txt",
+      "sha256": "50c370555b8b85c6626dbc33482a72d76b8de7e56767721171bd9b5abfbea012"
+    },
+    {
       "path": "tools/pi-research/core.py",
-      "sha256": "bbe4d879415ffee061d6b4e7bd97fe6a2babcb2ed8349efc3058d3dd6ca90505"
+      "sha256": "5d88ce4dde33db52e94583c76810f1d0a159527f7e84506317acb787304fc3bb"
     },
     {
       "path": "tools/pi-research/build.py",
-      "sha256": "6488d113cdee27084af3d2a00d8d8eade56a564880dac1ca8a0a5d8cb5984551"
+      "sha256": "58192ca229bd8c8c1c309b7caab560cf50af4fa0e890a4133b3db90e754e01c4"
     },
     {
       "path": "tools/pi-research/audit_eagle.py",
@@ -46,6 +62,38 @@
     {
       "path": "tools/pi-research/requirements.txt",
       "sha256": "2c7757c45d6f1b1cbe331dc41923bace231e8bdfb01673f59f42f7d81a36fce4"
+    },
+    {
+      "path": "tools/pi-research/components.py",
+      "sha256": "5ade9d34d5221467f43d297c35adcce01611b002618dfb74a54cebe09f13dc30"
+    },
+    {
+      "path": "tools/pi-research/component_sources.py",
+      "sha256": "21d936130b02b4f7d02cde14da5f57af79fa7a44b313c8adb754f5b7852886d2"
+    },
+    {
+      "path": "tools/pi-research/component_documents.py",
+      "sha256": "c249876e948a5f1a24fcd617e1a0ca5f31bbe79541072328828abe089b1b3f44"
+    },
+    {
+      "path": "tools/pi-research/requirements-documents.txt",
+      "sha256": "0c025b25ec4de5c5831ff57d06b6d381ff760b42937d519d076f3a01accadf3c"
+    },
+    {
+      "path": "tests/test_pi_research.py",
+      "sha256": "f432ee5c5250e63249f5d3d464ca44c0421739815b4723315994329a923931f1"
+    },
+    {
+      "path": "tests/test_pi_components.py",
+      "sha256": "b0547a66a43bf923fa3155300f84c07757854523a53e511a69f8ac7f1e15d6e0"
+    },
+    {
+      "path": "tests/pi-research-policy.test.mjs",
+      "sha256": "1f893112f03e5fb463b3979c46f3e9fefaf67c755a83934537af6e61a5ef7103"
+    },
+    {
+      "path": ".github/workflows/pi-hardware-research.yml",
+      "sha256": "7c2915885ec5687ecb9b96e9e71a7543b675c47e1915fef08398057f29ca3951"
     }
   ],
   "files": [
@@ -120,9 +168,49 @@
       "sha256": "947028e874f5a1ded93fd242a5c740a6b4685b6c3cf3765229f5185805f47948"
     },
     {
+      "path": "component-bom-documents.csv",
+      "bytes": 3494,
+      "sha256": "a90ed4de34a13915de8a232a9dc215ab395c44d26815733cddcaa990dbd77ceb"
+    },
+    {
+      "path": "component-bom-lines.csv",
+      "bytes": 45955,
+      "sha256": "6fda59d35674ecfdc2fab3cec9ed5e24dc425a2174b3df91e9d05422bf54cf22"
+    },
+    {
+      "path": "component-coverage.csv",
+      "bytes": 320061,
+      "sha256": "ba02b036ffe9b1a65b0b090c2530cdaa92070503226d62c53d639a1335927730"
+    },
+    {
+      "path": "component-document-sources.csv",
+      "bytes": 85305,
+      "sha256": "b70a042efc5cec6720c67430d41d1b14bbe874ddee3eefa2d30312c4e46da266"
+    },
+    {
+      "path": "component-group-coverage.csv",
+      "bytes": 1082,
+      "sha256": "fe868ef32b95db871363c28c783b6024c4128ecdcac07edd867d2c378b83a2c3"
+    },
+    {
+      "path": "component-research-report.md",
+      "bytes": 29793,
+      "sha256": "b55674b3e7e40d9c4f654f6e8e6ac16aac347019622dc864cba7eff1827a5d56"
+    },
+    {
       "path": "component-source-leads.csv",
       "bytes": 5013,
       "sha256": "563942e647d9aede7e4bd4790fec80e35955247bd9a6dad18748fd662fe9fb27"
+    },
+    {
+      "path": "component-sourcing.csv",
+      "bytes": 3060,
+      "sha256": "5e99c0853fe261d15311937c894045bb20b0a9be13bff98c7f91de55162101a5"
+    },
+    {
+      "path": "component-technical-documents.csv",
+      "bytes": 13077,
+      "sha256": "23a3a7b6194fdb6cd35ddd0517c8d1132c8893435e2eb47d02ef003aa38fe4e2"
     },
     {
       "path": "design-external-sources.csv",
@@ -136,8 +224,8 @@
     },
     {
       "path": "design-source-matrix.csv",
-      "bytes": 109452,
-      "sha256": "7cddd97485a6bee8e73b34d88e3bad64fec7ceddf5261760a1d8ec2ba2b796fa"
+      "bytes": 132799,
+      "sha256": "ff8db9adc2ab0f682e534c63f59ca7205e021da05daa0885c3fe8cd6fa726e9f"
     },
     {
       "path": "destination-condition-coverage.csv",
@@ -176,23 +264,23 @@
     },
     {
       "path": "pi-hardware-comparison.csv",
-      "bytes": 191950,
-      "sha256": "db78f004740fd6c1a315a4aa3fc8e7492da4bb80bcf10068a1dcd1124d623c7d"
+      "bytes": 217268,
+      "sha256": "e2336c708ca19d322d49864fdacb4b7d71c52e1ce5425a47aeb41150ddd1dcd1"
     },
     {
       "path": "pi-hardware-comparison.xlsx",
-      "bytes": 756644,
-      "sha256": "eb7c68dff52b86f681d96549e076ae5f159a29846f7b33de39ff9ba9f92b9813"
+      "bytes": 911786,
+      "sha256": "770a93a6eab51bad25180fdf661bc925edda926d8ed1bf00054bcef46eb189b9"
     },
     {
       "path": "pi-hardware-research-report.md",
-      "bytes": 36625,
-      "sha256": "baf2a9bd4936e4adb6dc2dd6256fe50f405eee88993ff7214143621a430afcfd"
+      "bytes": 37629,
+      "sha256": "a815f18db6319f7b724ea4dcbba9c9a3775a70637463ca0e777c017cd4c814dc"
     },
     {
       "path": "research-backlog.csv",
-      "bytes": 364832,
-      "sha256": "78e8181e902a939aa85cc1677dcbbabf9355f6e9549f7b60954c75ee0901a354"
+      "bytes": 683699,
+      "sha256": "ea67a06e1e77071a89c95915bcb59de5a45353ad4c7e83787d6babf5c9d855b6"
     },
     {
       "path": "research-checks.csv",
@@ -226,8 +314,8 @@
     },
     {
       "path": "validation.json",
-      "bytes": 2274,
-      "sha256": "b37b9ae14535efe3e5895d5400c5765fb588fd65ee1f9cefc23ae94d69f8ee02"
+      "bytes": 3487,
+      "sha256": "c993aa4353422e0a28e30d530509d65dbb5d9213e59b2bd3ebb61ab7c974122a"
     }
   ]
 }

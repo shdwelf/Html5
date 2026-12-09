@@ -1,0 +1,17 @@
+# Real keys, provider profiles, SDKs and VM disks must stay local.
+/runtime/
+/artifacts/
+/sdk/
+/vm/output/
+*.key
+*.pem
+*.crt
+*.ovpn
+.env
+.env.*
+*.qcow2
+*.raw
+*.img
+*.iso
+*.vdi
+*.vmdk

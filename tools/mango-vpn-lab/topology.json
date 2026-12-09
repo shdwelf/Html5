@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "transport_subnet": "172.29.77.0/24",
+  "wireguard_subnet": "10.77.0.0/30",
+  "openvpn_subnet": "10.78.0.0/24",
+  "roles": {
+    "wg-server": {"protocol": "wireguard", "transport_ip": "172.29.77.10", "vpn_ip": "10.77.0.1", "interface": "wg0", "port": 51820},
+    "wg-client": {"protocol": "wireguard", "transport_ip": "172.29.77.11", "vpn_ip": "10.77.0.2", "interface": "wg0"},
+    "ovpn-server": {"protocol": "openvpn", "transport_ip": "172.29.77.12", "vpn_ip": "10.78.0.1", "interface": "tun0", "port": 1194},
+    "ovpn-client": {"protocol": "openvpn", "transport_ip": "172.29.77.13", "vpn_ip": null, "interface": "tun0"}
+  },
+  "probe_port": 8080,
+  "internet_gateway": false,
+  "ipv6_tunnel_tested": false
+}

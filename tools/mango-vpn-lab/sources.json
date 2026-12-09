@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "review_reference_date": "2026-11-17",
+  "retrieval_timestamp": null,
+  "scope": "Source/metadata evidence and build inputs, not compilation, latest-version, independent security or production acceptance.",
+  "openwrt": {
+    "repo": "openwrt/openwrt",
+    "tag": "v25.12.6",
+    "commit": "64900e756efa667774214f9c6b17c113222e01f7",
+    "root_tree": "9d93e066ab34343839d7da1db96511208ee2c724",
+    "target": "ramips/mt76x8",
+    "profile": "glinet_gl-mt300n-v2",
+    "image_limit_kib": 16064,
+    "feeds": {
+      "packages": "093d551675b1119a06ef224d419905e8d6b2af1a",
+      "luci": "75a306df84a020c57a631ef5b4c02ace56d93387",
+      "routing": "48c808034414a2112cf9d5261a20a320e8d0d170",
+      "telephony": "2618106d5846a4a542fdf5809f0d3ed228ce439b",
+      "video": "094bf58da6682f895255a35a84349a79dab4bf95"
+    },
+    "reviewed_files": [
+      {
+        "path": "target/linux/ramips/image/mt76x8.mk",
+        "git_blob": "a079a216a86a5c4160ac5498795df69ec0365797",
+        "bytes": 42648,
+        "sha256": "eed6a6a8057c52027c1d3f5a1479ca939634db1c37a0c9b5d45b10e122b3c636"
+      },
+      {
+        "path": "target/linux/ramips/dts/mt7628an_glinet_gl-mt300n-v2.dts",
+        "git_blob": "e46865631e834cdc1ae12ed802d1fb4759677184",
+        "bytes": 2596,
+        "sha256": "b7534a2d610c024c2aeda464068e713df6908c842656e0836a836bea4a0caf0b"
+      },
+      {
+        "path": "feeds.conf.default",
+        "git_blob": "5741d9c187db446b9250b412dc3555f6e14e62e2",
+        "bytes": 487,
+        "sha256": "037f68494e8cf059f7cb49dbce7e0f73a3da4db1e73b2b8b7477ff2d2676f40b"
+      }
+    ]
+  },
+  "tina": {
+    "target": "mangopi-mq-pro-d1",
+    "lunch": "d1-h_mq_pro-tina",
+    "kernel_line": "vendor Linux5.4 RISC-V64",
+    "full_sdk_candidate": {
+      "repo": "Percentnineteen/tina-linux_sdk",
+      "commit": "2c9de5670431a743bbcf2cc28c67fd5e2c38339a",
+      "root_tree": "67bbda1012859742b03635db79c4412985aef681",
+      "classification": "Community full-source SDK candidate; build framework, kernel, bootloader and package source directories observed, NOT a verified complete toolchain/dependency bundle or MQ Pro port.",
+      "mq_pro_target_present_in_reviewed_directory": false,
+      "legacy_openvpn_version": "2.3.10",
+      "blockers": [
+        "MQ Pro board port not present",
+        "Complete prebuilt/cross-toolchain and dependency availability not verified",
+        "Rights and actual host ABI not independently reviewed",
+        "Legacy HTTP/MD5 OpenVPN2.3.10 recipe refused",
+        "WireGuard backport and TUN kernel configuration need review/porting"
+      ]
+    },
+    "board_overlay": {
+      "repo": "sterling-teng/Tina_d1x_mangopi-sbc",
+      "commit": "c089cb169b9266c5dcde5aaf2f24f813df2c43fc",
+      "root_tree": "ae2793f35836d37a9eaff4f8e66319dce1dcca2a",
+      "is_complete_sdk": false,
+      "tun_enabled": false,
+      "reviewed_files": [
+        {
+          "path": "target/allwinner/d1-h-mq_pro/vendorsetup.sh",
+          "git_blob": "308da235a6c1841509134f1ae2bd24a592a64e62",
+          "bytes": 842,
+          "sha256": "52651b5306f63888bea1f9a1f3abfe44f638bde0c86bb8acf329572938f35a1e"
+        },
+        {
+          "path": "target/allwinner/d1-h-mq_pro/BoardConfig.mk",
+          "git_blob": "181eba3c4ea8f4b0621a90dfd873a3c3e374c96d",
+          "bytes": 820,
+          "sha256": "76b6365f65d6fa2bff73181691858b9bf9b895dd9295d57ac4b3537109a8c202"
+        },
+        {
+          "path": "device/config/chips/d1-h/configs/mq_pro/linux-5.4/config-5.4",
+          "git_blob": "c95fb62d8a2c0ebba6b6aaee9ce64c884ad85ac0",
+          "bytes": 115160,
+          "sha256": "349d55df9ad97366cd209d4a4edd323fe713bc212ba19cb65865630946a3e25f"
+        }
+      ]
+    },
+    "known_external_dependencies": {
+      "repo": "uncommon-ljl/Tina-Linux",
+      "commit": "a5d809f24e3bed7a9ffb502c7540c873f3a439ab",
+      "root_tree": "43ddcaec37f6683af887bfcd0441cba87a9640ac",
+      "readme_points_to": "HTTP-only dl.mangopi.cc prebuilt/download/toolchain archives and missing original mangopi-sbc submodule repositories; not downloaded, executed or trusted as complete SDK."
+    },
+    "hardware_leads": [
+      {
+        "repo": "schlang/MQ-Pro",
+        "commit": "d3396c35d9e15fe41a011246b752623133e3ebf3",
+        "root_tree": "8290c2c681880278099f013e25fd70b7390f8176",
+        "tree_entries": 156,
+        "evaluated_utc": "2026-12-09",
+        "result": "no board schematic or BOM present",
+        "detail": "1.Hardware/ contains only a 0-byte wait-to-update placeholder; remaining blobs are product images, D1 SoC-level Chinese documentation PDFs, Windows flashing tools and a firmware readme. SoC manuals are not board schematics; lead does not unblock MQ Pro schematics."
+      },
+      {
+        "repo": "boosterl/awesome-mango-pi-mq-pro",
+        "commit": "afbc80af19a7114295bdaf3418de6afdc34225ad",
+        "root_tree": "f5efd67bdda6135eb8f8e98006b8cc9c92996abf",
+        "tree_entries": 1,
+        "evaluated_utc": "2026-12-09",
+        "result": "single README link list",
+        "detail": "No hardware documents in tree; links not independently re-verified this tranche."
+      }
+    ]
+  },
+  "base_images": {
+    "debian": {
+      "image": "debian:trixie-slim@sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2",
+      "metadata_repo": "docker-library/repo-info",
+      "metadata_commit": "ad3361faec3b985234be90b39609f14a4b480934",
+      "metadata_path": "repos/debian/remote/trixie-slim.md",
+      "registry_pull_verified": false
+    },
+    "ubuntu": {
+      "image": "ubuntu:22.04@sha256:9abcaffc92a5279fff3a6a41635c0800ea33e528425fb389658806476e7defde",
+      "metadata_repo": "docker-library/repo-info",
+      "commit": "0ec0237bbe89ea673969c536bdcfca58f103516a",
+      "root": "e2fae239e14788edbafdc04553f720c61636b05c",
+      "date": "2026-11-16T01:55:05Z",
+      "blob": "cdc94e3323e7fc3caa5e76bded8f2df93e08e0b7",
+      "sha256": "f8da6c13c5e7b217ad1449adce4ebddf0d6e4e094758fefa9bbef83f3024381d",
+      "metadata_path": "repos/ubuntu/remote/jammy.md",
+      "registry_pull_verified": false
+    }
+  },
+  "native_wireguard_tools_source": {
+    "repo": "WireGuard/wireguard-tools",
+    "tag": "v1.0.20260223",
+    "commit": "49ce333da02056ae7b22ee2aeb6afe8aaed79b19",
+    "compiled_in_this_tranche": true,
+    "compiled_utc": "2026-12-09",
+    "compile_evidence": {
+      "compiler": "cc (Debian 12.2.0-14+deb12u1) 12.2.0",
+      "binary_version": "wireguard-tools v1.0.20260223 - https://git.zx2c4.com/wireguard-tools/",
+      "archive_bytes": 129191,
+      "archive_sha256": "2b901ba5c3957b7bb310e1c6b7ced1cc3fc9c8f6d58d59bcbdbeebd053232ef0",
+      "archive_members": 169,
+      "expanded_bytes": 518409,
+      "local_receipt": ".cache/mango-vpn-lab/native-wg/source-receipt.json (ignored local cache)",
+      "scope": "Native CLI key-generation tool build control only; not a tunnel, firmware, VM or peer test."
+    }
+  },
+  "no_private_keys_firmware_sdk_or_vm_disks_bundled": true,
+  "last_local_update_utc": "2026-12-09"
+}

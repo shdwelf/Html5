@@ -983,7 +983,9 @@ class RetainedDeliveryTests(unittest.TestCase):
         cls.manifest = json.loads((OUTPUT / "delivery-manifest.json").read_text())
 
     def test_every_output_and_input_hash_matches_retained_bytes(self):
-        self.assertEqual(len(self.manifest["files"]), 36)
+        # Eight new sourcing/BOM/document projections are real supplemental
+        # outputs, not extra native pairs, quotes or completed procurement BOMs.
+        self.assertEqual(len(self.manifest["files"]), 44)
         for f in self.manifest["files"]:
             data = (OUTPUT / f["path"]).read_bytes()
             self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (f["bytes"], f["sha256"]))
@@ -1038,7 +1040,7 @@ class RetainedDeliveryTests(unittest.TestCase):
             names = archive.namelist()
             self.assertFalse(any("vbaProject" in n or n.startswith("xl/externalLinks/") or "connections" in n for n in names))
             book = ET.fromstring(archive.read("xl/workbook.xml"))
-            self.assertEqual(len(book.findall("{*}sheets/{*}sheet")), 25)
+            self.assertEqual(len(book.findall("{*}sheets/{*}sheet")), 32)
             for name in names:
                 if name.startswith("xl/worksheets/") and name.endswith(".xml"):
                     sheet = ET.fromstring(archive.read(name))

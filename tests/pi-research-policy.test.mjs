@@ -9,7 +9,9 @@ const manifest = JSON.parse(read('docs/catalogues/pi-research/delivery-manifest.
 test('hardware price/design operational evidence and native CAD stay out of offline app corpora', () => {
   const assets = new Set(PUBLIC_CORPUS_EXCLUDED_ASSETS);
   const markdown = new Set(PUBLIC_CORPUS_EXCLUDED_SOURCES);
-  for (const name of ['pi-price-evidence.json', 'pi-design-evidence.json', 'pi-eagle-source-lock.json']) {
+  for (const name of ['pi-price-evidence.json', 'pi-design-evidence.json', 'pi-eagle-source-lock.json', 'pi-component-evidence.json',
+    'pi-component-notices/chameleon-CERN-OHL-S-2.0.txt', 'pi-component-notices/lizard-mirror-CERN-OHL-S-2.0.txt',
+    'pi-component-notices/tiny200-source-MIT-LICENSE.txt']) {
     assert.ok(assets.has(`docs/catalogues/${name}`), name);
   }
   for (const entry of [...manifest.files, { path: 'delivery-manifest.json' }]) {
@@ -48,11 +50,36 @@ test('hardware Copilot instructions bind the settled all-row scope without claim
 
 test('Copilot hardware guidance changes trigger read-only integrity CI without uploading sources', () => {
   const workflow = read('.github/workflows/pi-hardware-research.yml');
-  for (const path of ['.github/copilot-instructions.md', '.github/instructions/pi-hardware-research.instructions.md', '.github/prompts/complete-backlog.prompt.md', 'docs/backlog/queue.json', 'tests/pi-research-policy.test.mjs']) assert.ok(workflow.includes(path), path);
+  for (const path of ['.github/copilot-instructions.md', '.github/instructions/pi-hardware-research.instructions.md', '.github/prompts/complete-backlog.prompt.md', 'docs/backlog/queue.json', 'tests/pi-research-policy.test.mjs',
+    'tests/test_pi_components.py', 'docs/catalogues/pi-component-evidence.json', 'docs/catalogues/pi-component-notices/**']) assert.ok(workflow.includes(path), path);
   assert.ok(read('.github/workflows/backlog-app-restoration-review.yml').includes('.github/instructions/pi-hardware-research.instructions.md'));
   assert.match(workflow, /permissions:\s*\n\s+contents: read/u);
   assert.doesNotMatch(workflow, /pull_request_target|actions\/upload-artifact/u);
   assert.ok(workflow.includes('python tools/pi-research/build.py --check'));
   assert.ok(workflow.includes('python -W error::ResourceWarning tests/test_pi_research.py -v'));
+  assert.ok(workflow.includes('python -W error::ResourceWarning tests/test_pi_components.py -v'));
+  assert.ok(workflow.includes('--require-hashes -r tools/pi-research/requirements.txt -r tools/pi-research/requirements-documents.txt'));
   assert.ok(workflow.includes('node --test tests/pi-research-policy.test.mjs'));
+});
+
+
+test('all-entry sourcing-first coverage is real offline evidence, not an automatic completion or schematic phase', () => {
+  const queue = JSON.parse(read('docs/backlog/queue.json'));
+  const task = queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle');
+  const validation = JSON.parse(read('docs/catalogues/pi-research/validation.json'));
+  const evidence = JSON.parse(read('docs/catalogues/pi-component-evidence.json'));
+  assert.equal(queue.currentOwnerSequence.explicitEngineeringOrder[0], 'all-entry-chip-sourcing-whitepapers-and-boms');
+  assert.equal(queue.currentOwnerSequence.sourcingBeforeSchematics.complete, false);
+  assert.equal(evidence.scope.catalogue_entries, 356); assert.equal(evidence.scope.groups, 29);
+  assert.equal(evidence.scope.schematic_phase_started_by_this_tranche, false);
+  assert.equal(evidence.scope.merge_condition_met, false);
+  assert.equal(validation.component_research.open_entries, 356);
+  assert.equal(validation.sourcing_before_schematics_gate_met, false);
+  assert.equal(validation.component_sourcing_complete_for_all_entries, false);
+  assert.equal(validation.complete_procurement_boms_for_all_entries, false);
+  for (const path of ['component-coverage.csv', 'component-group-coverage.csv', 'component-bom-documents.csv',
+    'component-bom-lines.csv', 'component-technical-documents.csv', 'component-sourcing.csv',
+    'component-document-sources.csv', 'component-research-report.md']) assert.ok(manifest.files.some(f => f.path === path), path);
+  assert.equal(task.componentResearchCheckpoint.pr274MergeConditionMet, false);
+  assert.doesNotMatch(read('.github/workflows/pi-hardware-research.yml'), /component_sources\.py.*--fetch-missing|component_documents\.py.*--id/u);
 });

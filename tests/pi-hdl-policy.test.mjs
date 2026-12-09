@@ -8,12 +8,14 @@ const queue = JSON.parse(read('docs/backlog/queue.json'));
 const task = queue.tasks.find(t => t.id === 'pi-hardware-price-shipping-eagle');
 
 
-test('explicit owner order preserves schematic, VLSI/VHDL, NI, MATLAB, then actual GEE boot gates', () => {
+test('latest owner order puts all-entry sourcing/documents/BOMs before schematic, HDL, NI, MATLAB and real GEE gates', () => {
   assert.deepEqual(queue.currentOwnerSequence.explicitEngineeringOrder, [
-    'native-schematics', 'vlsi-vhdl', 'national-instruments', 'matlab', 'earthenterprise-bootable-qcow2-iso',
+    'all-entry-chip-sourcing-whitepapers-and-boms', 'native-schematics', 'vlsi-vhdl', 'national-instruments', 'matlab', 'earthenterprise-bootable-qcow2-iso',
   ]);
   assert.equal(queue.currentOwnerSequence.engineeringOrderOverridesDefaultAppOrSkuQueue, true);
-  assert.match(task.nextActions[0], /explicitEngineeringOrder/u);
+  assert.match(task.nextActions[0], /chip sourcing.*all356/u);
+  assert.equal(queue.currentOwnerSequence.sourcingBeforeSchematics.complete, false);
+  assert.equal(queue.currentOwnerSequence.sourcingBeforeSchematics.pr274MergeConditionMet, false);
   assert.match(read('docs/backlog/README.md'), /Latest owner engineering order/u);
   assert.equal(queue.releaseGate.wholeBacklogComplete, false);
 });

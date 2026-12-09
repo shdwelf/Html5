@@ -8,12 +8,35 @@ inflate progress. `queue.json` is the executable continuation, not a list of
 
 ## Latest owner engineering order — overrides default queues
 
-**Native schematics → bounded VLSI/VHDL → National Instruments → MATLAB →
-Earth Enterprise bootable QCOW2/ISO.** The older app/SKU defaults below are not
-permission to substitute a different workstream. The exact order is retained in
-`queue.json` → `currentOwnerSequence.explicitEngineeringOrder`.
+**Chip sourcing + whitepapers/technical documents + BOMs for all356 entries FIRST
+→ remaining hardware schematics → bounded VLSI/VHDL → National Instruments →
+MATLAB → Earth Enterprise bootable QCOW2/ISO.** This latest owner instruction
+supersedes the earlier schematic-first/app/SKU defaults. PR274 remains unmerged;
+CI does not satisfy the owner's schematic-before-merge condition. The exact order
+is in `queue.json` → `currentOwnerSequence.explicitEngineeringOrder`.
 
-The [new bounded HDL handoff](../../tools/pi-hdl/README.md) uses the two actual
+The [component sourcing report](../catalogues/pi-research/component-research-report.md)
+and [356-row prerequisites](../catalogues/pi-research/component-coverage.csv)
+retain actual chip-document/BOM findings and unresolved identity/MPN/population/
+quantity/rights/lifecycle/stock gaps. Family labels and parsed tables are **not
+complete procurement BOMs**. Datasheets, product briefs and module descriptions
+are distinct from actual whitepapers. Source/extraction caches stay ignored;
+original BOM notices are retained. All356 entries remain open. The interrupted
+schematic-renderer draft is preserved only as disabled, never-run/tested text.
+
+The new component projection adds **eight real outputs** (seven CSVs/report)
+and seven workbook sheets: **44 outputs /32 sheets**, not the historical36/25.
+Current supplemental evidence has **80 sources /58 byte-and-pin-verified files /
+29,998,675 bytes**,130 platform labels,25 typed technical references (two actual
+whitepaper references), three parsed tables/132 lines and five distributor
+observations. Only two tables/90 lines match catalogue rows; the42-line TINY200r3
+table remains unmatched. Broad index-derived labels are not independently
+audited per board. Quantity, revision, wildcard MPN, MOQ and encrypted/restricted
+source problems stay visible. These counts are not completed sourcing/BOMs.
+The `componentResearchCheckpoint` keeps the new build/validation separate from
+all historical price/HDL receipts and leaves PR274's merge gate false.
+
+The [historical bounded HDL handoff](../../tools/pi-hdl/README.md) uses the two actual
 retained Blueberry native schematic/board pairs and models only **18 U2/U3/U4
 digital-buffer lanes** on the four-layer design. The 356-entry /29-group catalogue
 and native-source bytes are unchanged. **125 manually sourced pin assignments**
@@ -24,7 +47,7 @@ No full-board conversion, NI device project, MATLAB result or physical chip is
 claimed. Grounded-OE power-up/contention and ADV7611 reset sequencing remain
 specific engineering findings, not circuit fixes.
 
-Fresh local checks: **37 offline HDL controls, four actual Yosys regression cases,
+Historical bounded HDL checkpoint: **37 offline HDL controls, four actual Yosys regression cases,
 two SAT contracts/two generic syntheses and 76 hardware-integrity cases pass**.
 The original real-tool test failure is retained: three `$scopeinfo` debug entries
 were mistaken for gates; they now remain in the raw netlist and are counted
@@ -55,7 +78,7 @@ The ready-to-run prompt is
 | Workstream | Next task | Required next result |
 | --- | --- | --- |
 | App restoration | `dependency-bound-utilities-portals` | A complete authorized utility with pinned dependencies, useful real runtime operations and independent/unit/Chromium evidence, or a precise retained blocker followed by the next unblocked source |
-| Hardware research/engineering | `pi-hardware-price-shipping-eagle` | New per-row condition/seller/price/shipping/source/BOM/component evidence and legitimate CAD work where sources/rights/toolchain permit; regenerate the full 356-row handoff without claiming gaps are done |
+| Hardware research/engineering | `pi-hardware-price-shipping-eagle` | Finish all356 chip/document/BOM source prerequisites first; preserve exact seller/condition/shipping gaps; only then legitimate CAD work where sources/rights/toolchain permit. Regenerate the full356-row handoff without claiming gaps are done |
 
 The settled hardware scope is **356 entries / 29 groups**, one unit per named
 entry, new versus used/refurbished/open-box, actual-seller consolidation and

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "review_reference_date": "2026-11-17",
+  "retrieval_timestamp": null,
+  "github_searches": [
+    "qemu in:name org:qemu",
+    "docker cli in:name org:docker",
+    "Tina D1 SDK",
+    "MQ Pro SDK",
+    "Tina linux sdk in:name,description"
+  ],
+  "entries": [
+    {
+      "id": "qemu",
+      "repo": "qemu/qemu",
+      "url": "https://github.com/qemu/qemu",
+      "commit": "6883fb508cb7a93e2e7b44c0582bfd9fc2196d4d",
+      "root_tree": "26ad55d2701bbdad6cd26264ebbb3ac5de040579",
+      "commit_date": "2026-11-17T21:09:47Z",
+      "role": "VM hypervisor/emulator; not an MQ Pro/MT7628/HackRF board model",
+      "selection": "Source reference at review-date cutoff, not a stable-release pin or installed binary",
+      "installed_or_built_here": false
+    },
+    {
+      "id": "moby",
+      "repo": "moby/moby",
+      "url": "https://github.com/moby/moby",
+      "commit": "65a5c54c169c8df624f171fbc45514cebdfd227d",
+      "root_tree": "6095564f881c7a454f6334dfe8db08b3afbf08fb",
+      "commit_date": "2026-11-17T21:05:17Z",
+      "role": "Docker Engine source, separate from CLI and Compose",
+      "selection": "Source reference at review-date cutoff, not a stable-release pin or installed binary",
+      "installed_or_built_here": false
+    },
+    {
+      "id": "cli",
+      "repo": "docker/cli",
+      "url": "https://github.com/docker/cli",
+      "commit": "8bbd43879c4387f00d6e6cf6db185b725c837472",
+      "root_tree": "14985c43a668b7add3f7d6344b77df460007cb65",
+      "commit_date": "2026-11-17T18:46:16Z",
+      "role": "Docker client; needs an Engine",
+      "selection": "Source reference at review-date cutoff, not a stable-release pin or installed binary",
+      "installed_or_built_here": false
+    },
+    {
+      "id": "compose",
+      "repo": "docker/compose",
+      "url": "https://github.com/docker/compose",
+      "commit": "aee88dcde588d9dc7d8d2902f97b6b5502fdb771",
+      "root_tree": "07980d9eaf215244eae6ba6cbd65e37e3ecc22f2",
+      "commit_date": "2026-11-17T12:48:57Z",
+      "role": "Compose plugin for the two explicit networking configurations",
+      "selection": "Source reference at review-date cutoff, not a stable-release pin or installed binary",
+      "installed_or_built_here": false
+    },
+    {
+      "id": "temurin-jdk",
+      "repo": "adoptium/temurin21-binaries",
+      "url": "https://github.com/adoptium/temurin21-binaries",
+      "role": "Existing full JDK21 for Ghidra; not required for VPN routing",
+      "existing_lock": "tools/sdr/research-pins.json#/java",
+      "version": "21.0.13+9",
+      "archive_sha256": "d7f5d5cf865a2902b70ff549b97586a7d3f234e016f041ab447ea740c7d66d1c",
+      "installed_or_built_here": false
+    },
+    {
+      "id": "ghidra",
+      "repo": "NationalSecurityAgency/ghidra",
+      "url": "https://github.com/NationalSecurityAgency/ghidra",
+      "role": "Existing static firmware analysis; not a VM/firmware compiler",
+      "existing_lock": "tools/sdr/research-pins.json#/ghidra",
+      "version": "12.1.4",
+      "installed_or_built_here": false
+    }
+  ],
+  "existing_sdr_qemu_pin_preserved": {
+    "tag": "v10.1.0",
+    "commit": "f8b2f64e2336a28bf0d50b6ef8a7d8c013e9bcf3",
+    "treeEntries": 11315,
+    "namedBoardPathMatches": [],
+    "scope": "Complete pinned source tree filenames plus ARM build/default-machine lists; not a proof about every future/custom QEMU."
+  },
+  "private_data_or_binaries_included": false,
+  "catalogue_updated_utc": "2026-12-09"
+}

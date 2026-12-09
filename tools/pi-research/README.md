@@ -10,6 +10,24 @@ boards. Main report and retained deliverables:
 - [`design-source-matrix.csv`](../../docs/catalogues/pi-research/design-source-matrix.csv)
 - [`blueberry-native-eagle-and-boms.zip`](../../docs/catalogues/pi-research/blueberry-native-eagle-and-boms.zip)
 
+## Current owner order: sourcing/documents/BOMs FIRST
+
+Finish **chip sourcing, actual whitepapers/technical documents and BOMs for all356
+entries /29 groups before further schematics**. PR274 stays unmerged until the
+owner's hardware-schematic condition is genuinely met. Then preserve bounded
+VLSI/VHDL → National Instruments → MATLAB → actual bootable GEE QCOW2/ISO.
+Earlier schematic/HDL tranches below are historical, not permission to skip this
+gate. `deferred/render_schematics.py.disabled` is an inert, never-run/tested draft,
+not an enabled renderer or a delivered schematic.
+
+New canonical supplement: [`pi-component-evidence.json`](../../docs/catalogues/pi-component-evidence.json).
+Its [component report](../../docs/catalogues/pi-research/component-research-report.md)
+and [356-row prerequisites](../../docs/catalogues/pi-research/component-coverage.csv)
+separate cited chip/platform labels, genuine typed documents, scalar BOM rows,
+quantity/MPN/population conflicts and primary distributor leads. **All356 remain
+open; no source table is a procurement-complete BOM.** Whitepapers are not
+invented by relabelling datasheets, briefs, module/IP descriptions or manuals.
+
 ## Canonical inputs
 
 1. `docs/catalogues/pi-hardware-catalogue.csv`: immutable 356-entry/29-group
@@ -22,6 +40,11 @@ boards. Main report and retained deliverables:
    component checks. File-presence/link discovery is distinct from content audit.
 4. `docs/catalogues/pi-eagle-source-lock.json`: exact lengths, Git blob identities
    and SHA256 of 11 public, unchanged Blueberry upstream files.
+5. `docs/catalogues/pi-carrier-evidence.json`: separate published-carrier and
+   per-entry/both-destination input gaps, not accepted shipment quotes.
+6. `docs/catalogues/pi-component-evidence.json` and `pi-component-notices/`:
+   partial all-entry component/document evidence, scalar BOM transcriptions and
+   exact retained project notices. Original chip PDFs/extracts are not bundled.
 
 Reference/review date is **2026-11-17**. A seller publication, dispatch estimate,
 server date or GitHub commit timestamp is not an inventory-observation timestamp.
@@ -60,6 +83,10 @@ python3 -m venv .cache/pi-research-venv
 .cache/pi-research-venv/bin/python tools/pi-research/build.py
 .cache/pi-research-venv/bin/python tools/pi-research/build.py --check
 python3 tests/test_pi_research.py -v
+# Optional parser/refusal controls (CI installs these hash-pinned requirements):
+.cache/pi-research-venv/bin/python -m pip install --require-hashes \
+  -r tools/pi-research/requirements-documents.txt
+.cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_components.py -v
 node --test tests/pi-research-policy.test.mjs
 ```
 
@@ -327,7 +354,7 @@ research establishes a factory, owned process IP, certifications, export
 eligibility or customers.
 
 
-## Current Pi4 / Pi5 / Zero condition and source tranche
+## Historical Pi4 / Pi5 / Zero condition and source tranche
 
 **PI0009–PI0013 /C0326–C0373** adds48 price source/check records:20 separate
 new/used/refurbished/open-box queries, five requested-method attempts,19 primary
@@ -412,7 +439,9 @@ corrected scoped source-ID assertion and complete rerun pass. No research or
 engineering gate was weakened to resolve it.
 
 All356 rows stay open: **zero validated freight/landed quotes, orderable BOMs,
-new native designs, ERC/DRC or manufacturing approvals**. Next bounded rows are
+new native designs, ERC/DRC or manufacturing approvals**. That historical
+price-follow-up suggestion (now subordinate to all356 chip/document/BOM sourcing)
+was to investigate
 **PI0014–PI0016 /Pi400, Pi500, Pi500+**, preserving keyboard/layout/RAM/kit identity,
 with separate condition queries and exact seller/stock/quantity-one evidence,
 then legitimate full-native-source/BOM/rights review. Existing Pi4/Pi5/Zero gaps
@@ -428,3 +457,87 @@ handoff assertion still applied the historical zero-added-offers expectation to
 the new tranche; it now explicitly targets the historical tranche by ID while a
 separate test asserts the new three-added/one-withdrawn delta. No acceptance gate
 was relaxed and no publication or full-suite/native receipt is inferred.
+
+
+## Component evidence build and optional document reads
+
+The source-prerequisite supplement is now integrated into the ordinary **offline**
+builder: seven new CSV projections and `component-research-report.md` expand the
+historical36-output/25-sheet handoff to **44 outputs /32 sheets**. The comparison,
+design matrix and per-entry backlog explicitly retain the sourcing-before-CAD
+status. Earlier price/HDL checkpoint counts and hashes remain historical receipts,
+not rewritten as fresh sourcing results. The current manifest locks the component
+ledger, exact notices, authored readers, requirements, controls and integrity CI.
+
+The58 acquired files total **29,998,675 bytes**. Each retained identity has an
+actual GitHub commit→root-tree→directory→path/blob/size check in addition to Git
+blob SHA1 and SHA256. The80 sources,130 platform labels and25 typed technical
+records (including two actual whitepaper references) are **partial evidence**;
+the original broad index-derived label intake is not independently audited for
+each board. Three parsed tables preserve132 lines; only two/90 lines are matched
+to catalogue rows. The42-line TINY200r3 table stays unmatched. All356 sourcing,
+full procurement BOM and schematic-prerequisite gates remain open.
+
+```sh
+# Explicit read-only network permission; never part of the normal offline build:
+python3 tools/pi-research/component_sources.py --fetch-missing
+# Optional fresh membership verification of already cached pinned files:
+python3 tools/pi-research/component_sources.py --verify-pins
+# Select individual public, pinned document IDs; do not execute their contents:
+python3 tools/pi-research/component_documents.py --id BOM-YUZUKI-CHAMELEON
+# PDF page selection is 1-based and bounded (not a complete technical review):
+python3 tools/pi-research/component_documents.py --id PAPER-BB-NS2009 --pages 5,18,19
+```
+
+These readers require ignored workspace output, reject unsafe paths, bound API
+payload/file/cumulative bytes, verify exact source membership before new blobs,
+and run no downloaded code/actions. The optional PDF environment uses pypdf6.1.1
+with a hash lock, strict parsing, page/text bounds and a tighter decompression
+limit. Workbook extraction preflights bounded ZIP/XML, refuses DTD/entities,
+macros, real formulas and external connections, and returns bounded finite scalar
+cells. Formula-looking literal strings remain inert; there is no Excel engine.
+Independent files continue after a refusal, but the CLI exits2 for any blocked
+file. No encrypted source is decrypted or silently replaced.
+
+The hardened reader was actually rerun on all three retained BOM source tables;
+all source scalar rows matched the canonical transcriptions exactly. The new
+AW9364 pages1/2/3/17 were read, but its Confidential footer and conditional notice
+are not public redistribution approval or proof of ART-Pi mainboard population.
+W25Q128 is a fifth acquired PDF with blocked extraction; previous encrypted/parser
+failures stay recorded. The ART-Pi metadata Rev.A/V1.5, wildcard/full chip text and
+LED-label conflicts are not silently repaired. These are documents, **not a new
+schematic execution or a completed ART-Pi BOM**.
+
+AiPi's S1XLS/S2ZIP official resource links remain unacquired: that host is outside
+the workspace outbound-host allowlist. Canonical GitHub organisation
+`Ai-Thinker-AIoT`, bounded trees and unsuccessful exact-BOM code searches are
+recorded, not substituted for the actual files. Firmware/AT guides and module
+specifications never become full-board BOMs. Continue authoritative access,
+revision/rights, all populated MPN/package/ratings/tolerance/DNP, lifecycle and
+quantity-one/MOQ/carrier research for **all356**, with both USVI lanes unknown until
+established. PR274 remains held; no green integrity test overrides this gate.
+
+
+### Current local validation checkpoint (not remote CI or engineering approval)
+
+The final component build passed **76 maintained hardware Python cases**, **38
+component/source/document Python cases** and **62 selected Node cases**, all with
+zero failures/skips. The24 hardware/handoff/HDL policy cases are a **subset** of
+those62, not another62-case result. The unchanged bounded HDL's37 offline source
+controls were rerun separately; no new actual GHDL/Yosys/NI/MATLAB/physical work
+was performed. The prior local missing-GHDL and remote CI receipts remain historical.
+
+The cold-source offline `build.py --check` matched all44 retained output contents,
+hashes and inputs /32-sheet workbook; all58 cached source files were rehashed
+without network access. A failed22-case first policy pass (18pass/fourfail) exposed
+stale historical-sheet/hash assertions and a lost concurrent corpus-exclusion
+edit. Historical receipts were preserved, a separate component checkpoint added,
+explicit exclusions restored and the changed HDL-policy input hash regenerated;
+no RTL/source/native bytes or procurement/engineering gates were changed to pass.
+Exact commands and current manifest links are in the queue's
+`componentResearchCheckpoint`, not substituted into older price/HDL receipts.
+
+Three exact source licence notices are retained, including TINY200's root MIT
+notice crediting2019Kendryte. That software/associated-documentation wording is
+not an independently authenticated original-author hardware grant. Per-file
+rights still require review; it is not a blanket licence for chip PDFs.

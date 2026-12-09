@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!lab.py
+!private_host.py
+!topology.json
+!sources.json
+!builders/
+!builders/**
+!config/
+!config/**
+# Allowlist only: never include .git, SDKs, VM disks, .env, keys or artifacts.

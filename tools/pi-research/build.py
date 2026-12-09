@@ -21,6 +21,8 @@ from audit_eagle import bounded_bytes, spreadsheet_safe
 from core import BASELINE_SHA256, load_inputs, project, web_url
 from package_sources import PACKAGE_NAME, package_sources, verify_data, checked_path
 from shipping import INPUT as CARRIER_INPUT, load_shipping, shipping_tables
+from components import (INPUT as COMPONENT_INPUT, NOTICES as COMPONENT_NOTICES,
+                        load_components, component_tables, attach_component_priority, report as component_report)
 
 ROOT = Path(__file__).resolve().parents[2]
 REPORT_NAME = "pi-hardware-research-report.md"
@@ -185,7 +187,7 @@ def readme_rows(x, ledger):
         {"section": "Carrier references and input gaps", "details": "Separate conditional published-postage/service/tax references; USPS retail Flat Rate14.65/25.80/36.10 is not a seller/SKU or USVI address quote.712 per-entry/destination gap rows retain unverified packing/origin/weight and blank charges. No category weights,61-quotable claim,250-row replacement or universal duty/excise assumption is adopted."},
         {"section": "Design matrix", "details": f"356 explicit dispositions;{c['rows_with_design_source_disposition']} have some source-discovery/review evidence. {c['native_eagle_pairs_delivered']} original native EAGLE pairs retained in the companion ZIP;{c['remaining_native_eagle_entries']} are not delivered. Documentation, PDFs, Allegro, mechanical STEP, pinouts and module footprints are not EAGLE board designs."},
         {"section": "Blueberry limitations", "details": "Static XML/library/explicit-net/source-BOM reconciliation only. No EAGLE opened/ERC/DRC/implicit supply/value/footprint/function approval. Four-layer author says UNTESTED. Source BOM is not a fully specified/orderable manufacturing BOM."},
-        {"section": "Component leads", "details": "Four early Blueberry component checks, NONE a fully procurable BOM. TI PW/PWR distributor stock 0; PWR alternate suffix not approved. BSS138TA exact ordering code and ADV7611 exact suffix/HDMI purchase eligibility unresolved."},
+        {"section": "Original component leads", "details": "Historical Blueberry component/pin checks remain separate from the new component supplement; none is a fully procurable BOM. TI PW/PWR stock0 observations are not refreshed. Alternate suffixes, BSS138TA exact ordering code and ADV7611 exact suffix/HDMI eligibility remain unresolved."},
         {"section": "Backlog", "details": "All 356 entries remain open for research and engineering; per-row concrete next actions. Source discovery and honest row accounting are not completion acceptance."},
         {"section": "Spreadsheet safety", "details": "No formulas/macros/external data connections. All imported strings remain literal text; CSV formula triggers are escaped. ZIP codes remain text with leading zeros. Unknown charges are empty cells. Links open only on a reader's explicit action."},
         {"section": "No transactions", "details": "No orders, payments, accounts, full recipient address/contact details, seller messages, forwarding booking or connected-app uploads/writes. Anonymous prior country/state/city/ZIP requests only."},
@@ -240,6 +242,16 @@ def report(x, ledger, source_package, carriers=None):
     return f"""# Pi hardware: price, USVI shipping and design-source research
 
 **Reference/review date: {ledger['reference_date']}. Status: incomplete research, complete row accounting.**
+
+**Current owner priority: finish chip sourcing + actual whitepapers/technical
+references + BOMs for all356 entries BEFORE further schematics.** See the
+[new component research report](component-research-report.md),
+[all356 sourcing prerequisites](component-coverage.csv), [BOM lines](component-bom-lines.csv),
+[typed technical documents](component-technical-documents.csv) and
+[primary component observations](component-sourcing.csv). Labels/tables/green CI
+are not procurement or engineering approval. PR274 remains held for the owner's
+hardware-schematic merge condition; after sourcing/schematics preserve bounded
+VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO.
 
 The original **356 entries / 29 groups** are all present in the comparison and
 backlog. This is **not 356 finished investigations, 356 buyable computers, 356 EAGLE
@@ -584,7 +596,11 @@ are source-file discovery; Archive metadata is a later fallback, not a license.
 
 ## Ordered remainder and acceptance
 
-The [356-row backlog](research-backlog.csv) preserves every make/model. For each:
+The [356-row backlog](research-backlog.csv) preserves every make/model. **First**
+resolve the [all356 chip/document/BOM prerequisites](component-coverage.csv).
+Family labels, mirrored/source BOM transcriptions and stock leads remain partial.
+No remaining schematic work starts, and no PR merge is authorized, by this build.
+The following older price/shipping/design tasks remain open under that priority:
 
 1. Run actual separate exact-model new and used/refurbished research, resolve
    identity/PCB revision and preserve query/failure evidence without grouped
@@ -671,9 +687,12 @@ def build(root, out, source_root, fetch_missing=False):
     rows, ledger, design = load_inputs(root)
     carrier_evidence = load_shipping(root, rows, ledger["reference_date"])
     carriers = shipping_tables(carrier_evidence, rows, ledger["destinations"])
+    component_evidence = load_components(root, rows)
     out.mkdir(parents=True, exist_ok=True)
     source_package = package_sources(root, source_root, out, fetch_missing)
     x = project(rows, ledger, design)
+    components = component_tables(component_evidence, rows, x["designs"])
+    attach_component_priority(x, components)
     verify_projection(rows, x)
     extra = extra_tables(x, ledger, design, source_package)
     tables = [
@@ -702,15 +721,35 @@ def build(root, out, source_root, fetch_missing=False):
         "blueberry-upstream-boms.csv": source_package["upstream_rows"], "research-backlog.csv": x["backlog"],
         "carrier-source-notes.csv": carriers["carrier_sources"], "carrier-reference-rates.csv": carriers["carrier_rates"],
         "shipping-input-gaps.csv": carriers["shipping_gaps"]}
+    component_exports = [
+        ("component-coverage.csv", "Component coverage356", "coverage"),
+        ("component-group-coverage.csv", "Component groups29", "groups"),
+        ("component-bom-documents.csv", "New BOM documents", "bom_documents"),
+        ("component-bom-lines.csv", "New BOM scalar lines", "bom_lines"),
+        ("component-technical-documents.csv", "Typed technical documents", "papers"),
+        ("component-sourcing.csv", "New chip sourcing leads", "sourcing"),
+        ("component-document-sources.csv", "Component document sources", "sources")]
+    for filename, title, key in component_exports:
+        outputs[filename] = components[key]
+        tables.append((title, components[key]))
+    tables[0][1].extend([
+        {"section": "CURRENT OWNER PRIORITY", "details": "Finish chip sourcing, actual whitepapers/technical documents and BOMs for ALL356 entries BEFORE further schematics; then bounded VLSI/VHDL, NI, MATLAB and real bootable GEE QCOW2/ISO. PR274 held for the owner schematic merge condition. All356 entries remain open."},
+        {"section": "New component evidence", "details": json.dumps(components["counts"], ensure_ascii=False)},
+        {"section": "Component document/BOM limits", "details": "Cited platform labels are not exact ordercodes/full chip BOMs. Datasheets, briefs, modules/IP and actual whitepapers are separate. Blocked PDF extraction and unmatched TINY200 table stay unresolved. Full source rights, per-reference MPN/package/ratings/DNP, lifecycle/stock/MOQ/carrier and both USVI lanes remain prerequisites."},
+        {"section": "BOM source notices", "details": "CERN-OHL-S-2.0 project notices and pinned source URLs are retained beside canonical component evidence. Root project licences do not relicense mirrored chip PDFs; restricted originals/extractions are not publicly bundled. No formula/macro/embedded action is executed."}])
     for name, records in outputs.items():
         write_csv(out / name, records)
     workbook(tables, out / WORKBOOK_NAME, ledger["reference_date"])
     (out / REPORT_NAME).write_text(report(x, ledger, source_package, carriers), encoding="utf-8")
+    (out / "component-research-report.md").write_text(component_report(components, component_evidence), encoding="utf-8")
     validation = {"schema": 1, "reference_date": ledger["reference_date"], "status": "offline-data-invariants-passed-NOT-completion-or-engineering-acceptance",
                   "counts": x["counts"], "checks": ["catalogue-SHA256-and356-unique-entries29-groups", "no-orphan-offers-checks-sources-or-design-records",
                   "explicit-condition-search-accounting", "independent-356-row-comparison-design-backlog-order", "all1424-destination-condition-combinations",
                   "one-entry-per-condition-currency-allocation", "no-unknown-charge-promoted-to-zero", "explicit-primary-merchandise-gates",
-                  "original-native-source-size-SHA256-Git-blob-verification", "two-limited-native-EAGLE-static-audits"],
+                  "original-native-source-size-SHA256-Git-blob-verification", "two-limited-native-EAGLE-static-audits",
+                  "all356-component-prerequisites-and29groups", "source-pin-and-document-type-scope-integrity",
+                  "lossless-scalar-BOM-rows-with-unfixed-conflicts", "no-bulk-or-reference-cost-promoted-to-quantity-one",
+                  "no-platform-table-or-link-promoted-to-completed-sourcing-or-schematics"],
                   "native_eagle_application_opened": False, "erc_run": False, "drc_run": False,
                   "manufacturing_approved": False, "complete_price_investigation": False,
                   "complete_designs_for_all_entries": False, "workbook_sheets": len(tables),
@@ -718,15 +757,24 @@ def build(root, out, source_root, fetch_missing=False):
                   "carrier_reference_sources": len(carriers["carrier_sources"]),
                   "conditional_carrier_references": len(carriers["carrier_rates"]),
                   "shipping_input_gap_rows": len(carriers["shipping_gaps"]),
-                  "measured_outer_shipping_packages": 0, "carrier_references_are_destination_quotes": False}
+                  "measured_outer_shipping_packages": 0, "carrier_references_are_destination_quotes": False,
+                  "component_research": components["counts"],
+                  "component_sourcing_complete_for_all_entries": False,
+                  "complete_procurement_boms_for_all_entries": False,
+                  "sourcing_before_schematics_gate_met": False}
     (out / "validation.json").write_text(json.dumps(validation, ensure_ascii=False, indent=2) + "\n")
-    files = list(outputs) + [WORKBOOK_NAME, REPORT_NAME, PACKAGE_NAME, "validation.json"]
+    files = list(outputs) + [WORKBOOK_NAME, REPORT_NAME, "component-research-report.md", PACKAGE_NAME, "validation.json"]
     files += [f"blueberry-audits/{layer}-layer/{filename}" for layer in ("2", "4")
               for filename in ("source-audit.json", "cad-elements-bom.csv", "upstream-bom-transcribed.csv", "embedded-library-notices.json")]
     inputs = ["docs/catalogues/pi-hardware-catalogue.csv", "docs/catalogues/pi-price-evidence.json",
-              "docs/catalogues/pi-design-evidence.json", "docs/catalogues/pi-eagle-source-lock.json", CARRIER_INPUT]
+              "docs/catalogues/pi-design-evidence.json", "docs/catalogues/pi-eagle-source-lock.json", CARRIER_INPUT,
+              COMPONENT_INPUT, *COMPONENT_NOTICES]
     tools = ["tools/pi-research/core.py", "tools/pi-research/build.py", "tools/pi-research/audit_eagle.py",
-             "tools/pi-research/package_sources.py", "tools/pi-research/shipping.py", "tools/pi-research/requirements.txt"]
+             "tools/pi-research/package_sources.py", "tools/pi-research/shipping.py", "tools/pi-research/requirements.txt",
+             "tools/pi-research/components.py", "tools/pi-research/component_sources.py",
+             "tools/pi-research/component_documents.py", "tools/pi-research/requirements-documents.txt",
+             "tests/test_pi_research.py", "tests/test_pi_components.py", "tests/pi-research-policy.test.mjs",
+             ".github/workflows/pi-hardware-research.yml"]
     manifest = {"schema": 1, "reference_date": ledger["reference_date"], "scope": "Public hardware research outputs only; hashes are integrity identities, not independent timestamps, sourcing or engineering approval.",
                 "inputs": [{"path": p, "sha256": hashlib.sha256((root / p).read_bytes()).hexdigest()} for p in inputs + tools],
                 "files": [{"path": p, "bytes": (out / p).stat().st_size, "sha256": hashlib.sha256((out / p).read_bytes()).hexdigest()} for p in sorted(files)]}
