@@ -750,6 +750,88 @@ addOp('binToB64','File / Binary to Base64','Data','Base64-encode raw bytes exact
 addOp('b64ToBin','Base64 to File / Binary','Data','Decode Base64 back to raw bytes. Pair with Save Output to write the original file.',[],
   function(t,a){return binStrFromBytes(bytesFromB64(t));});
 
+/* ============ TRANSFER ENCODINGS: uuencode / xxencode / quoted-printable ============
+   Historic email & Usenet encodings. uuencode/xxencode wrap binary in 6-bit groups;
+   quoted-printable escapes only the unsafe bytes of mostly-text data. */
+function uuLikeEncode(bytes,alpha){
+  // alpha: null => classic uuencode ((b+32)&63, '`' for zero); string => custom 64-char alphabet
+  const enc=b=>{const v=b&63;return alpha?alpha[v]:(v===0?'`':String.fromCharCode(v+32));};
+  const lines=[];
+  for(let i=0;i<bytes.length;i+=45){
+    const n=Math.min(45,bytes.length-i);
+    let line=alpha?alpha[n]:(n===32?'`':String.fromCharCode(n+32));
+    for(let j=0;j<n;j+=3){
+      const b0=bytes[i+j],b1=j+1<n?bytes[i+j+1]:0,b2=j+2<n?bytes[i+j+2]:0;
+      line+=enc(b0>>2)+enc(((b0&3)<<4)|(b1>>4))+enc(((b1&15)<<2)|(b2>>6))+enc(b2&63);
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+function uuLikeDecode(text,alpha){
+  const val=c=>{if(alpha){const k=alpha.indexOf(c);if(k<0)throw new Error('Bad character in encoded data.');return k;}return c==='`'||c===' '?0:(c.charCodeAt(0)-32)&63;};
+  const out=[];let started=false;
+  for(const raw of String(text).split(/\r?\n/)){
+    const line=raw.replace(/\s+$/,'');
+    if(!started){if(/^begin\s+\d{3}\s/m.test(line))started=true;continue;}
+    if(line==='end')break;
+    if(!line)continue;
+    const n=val(line[0]);const body=line.slice(1);const need=Math.ceil(n/3)*4;
+    if(body.length<need)throw new Error('Truncated encoded line.');
+    for(let j=0;j<need;j+=4){
+      const a=val(body[j]),b=val(body[j+1]),c=val(body[j+2]),d=val(body[j+3]);
+      out.push((a<<2)|(b>>4),((b&15)<<4)|(c>>2),((c&3)<<6)|d);
+    }
+    out.length-= (Math.ceil(n/3)*3 - n); // drop padding bytes of the final line
+  }
+  if(!started)throw new Error('No "begin" header found.');
+  return Uint8Array.from(out);
+}
+const XXALPHA='+-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+addOp('toUue','UUEncode','Data','Classic Unix uuencode: binary to 6-bit text with a begin 644 header. Safe for files loaded with Load File.',[
+  {key:'name',label:'Filename in header',type:'text',default:'data.bin'}
+],function(t,a){
+  const bytes=bytesFromBinStr(t);
+  const lines=uuLikeEncode(bytes,null);
+  return 'begin 644 '+(String(a.name||'data.bin').replace(/[^\x20-\x7e]/g,'_')||'data.bin')+'\n'+lines.join('\n')+'\n`\nend\n';
+});
+addOp('fromUue','UUDecode','Data','Decode a uuencoded document (begin/end block) back to raw bytes. Pair with Save Output.',[],
+  function(t,a){return binStrFromBytes(uuLikeDecode(t,null));});
+addOp('toXX','XXEncode','Data','XXEncode: uuencode with a URL/filename-safe alphabet (no spaces or backquotes).',[
+  {key:'name',label:'Filename in header',type:'text',default:'data.bin'}
+],function(t,a){
+  const bytes=bytesFromBinStr(t);
+  const lines=uuLikeEncode(bytes,XXALPHA);
+  return 'begin 644 '+(String(a.name||'data.bin').replace(/[^\x20-\x7e]/g,'_')||'data.bin')+'\n'+lines.join('\n')+'\n+\nend\n';
+});
+addOp('fromXX','XXDecode','Data','Decode an xxencoded document back to raw bytes.',[],
+  function(t,a){return binStrFromBytes(uuLikeDecode(t,XXALPHA));});
+addOp('toQP','Quoted-Printable Encode','Data','MIME quoted-printable: printable ASCII passes through, everything else becomes =XX. Soft line wraps at 76 columns.',[],
+  function(t,a){
+    const bytes=bytesFromBinStr(t);const lines=[];let line='';
+    const pushTok=tok=>{if(line.length+tok.length>75){lines.push(line+'=');line='';}line+=tok;};
+    for(let i=0;i<bytes.length;i++){
+      const b=bytes[i];
+      if(b===13&&bytes[i+1]===10){lines.push(line);line='';i++;continue;}
+      if(b===10){lines.push(line);line='';continue;}
+      if((b>=33&&b<=60)||(b>=62&&b<=126))pushTok(String.fromCharCode(b));
+      else if(b===32||b===9){pushTok('=XX'.replace('XX',b.toString(16).toUpperCase().padStart(2,'0')));} // trailing-ws safe
+      else pushTok('='+b.toString(16).toUpperCase().padStart(2,'0'));
+    }
+    if(line)lines.push(line);
+    return lines.join('\r\n');
+  });
+addOp('fromQP','Quoted-Printable Decode','Data','Decode MIME quoted-printable: =XX escapes and soft wraps back to raw bytes.',[],
+  function(t,a){
+    const s=String(t).replace(/=\r?\n/g,'');
+    const out=[];
+    for(let i=0;i<s.length;i++){
+      if(s[i]==='='&&i+2<s.length){out.push(parseInt(s.substr(i+1,2),16));i+=2;}
+      else out.push(s.charCodeAt(i)&255);
+    }
+    return binStrFromBytes(Uint8Array.from(out));
+  });
+
 /* ============ BASE62 + ENCRYPT-TO-LINK ============ */
 addOp('toB62','To Base62','Data','Encode bytes as Base62 (0-9 A-Z a-z). URL-safe with no padding or percent-escaping. Byte-exact, so it works on files loaded with Load File.',[],
   function(t,a){return b62FromBytes(bytesFromBinStr(t));});
@@ -883,6 +965,30 @@ addOp('xorBrute','XOR Brute Force','Crypto',
       if(score>best.score)best={score,key:k,out};
     }
     return 'Best key: 0x'+best.key.toString(16).padStart(2,'0')+' ('+best.key+')\nScore: '+best.score.toFixed(1)+'\n\nDecrypted:\n'+best.out;
+  });
+
+/* 5. EPUB Font Deobfuscation (IDPF / Adobe) — strip font obfuscation so a font-locked
+   EPUB can be read. Input = hex of the obfuscated font resource; Key = the package
+   unique-identifier (content.opf <dc:identifier>). IDPF method XORs the first 1024 bytes
+   with the repeating UTF-8 key; Adobe method XORs with the key's hex bytes. */
+addOp('epubFontDeobf','EPUB Font Deobfuscation','Ebook',
+  'Reverse IDPF/Adobe font obfuscation (font "mangling"): XOR the first 1024 bytes of the font with the EPUB package unique-identifier. Input/output are hex so binary font bytes survive. Use before DjVu conversion of a font-locked EPUB.',
+  [
+    {key:'key',label:'Unique ID (dc:identifier)',type:'text',default:''},
+    {key:'scheme',label:'Scheme',type:'select',default:'idpf',options:[['idpf','IDPF (UTF-8 key)'],['adobe','Adobe (hex key)']]},
+    {key:'outfmt',label:'Output fmt',type:'select',default:'hex',options:[['hex','Hex'],['text','Text']]}
+  ],
+  function(text,args){
+    let key=String(args.key||'').trim();if(!key)throw new Error('Set the package unique-identifier (dc:identifier) as the key.');
+    let keyBytes;
+    if(args.scheme==='adobe'){key=key.replace(/[^0-9a-fA-F]/g,'');if(key.length%2)key='0'+key;keyBytes=bytesFromHex(key);} // Adobe: unique-id as hex bytes (drop uuid hyphens/letters>f)
+    else keyBytes=utf8Encode(key);
+    if(!keyBytes.length)throw new Error('Key produced no bytes.');
+    const font=bytesFromHex(text);if(!font.length)throw new Error('Provide the obfuscated font as hex input.');
+    const n=Math.min(1024,font.length);
+    const out=new Uint8Array(font); // copy
+    for(let i=0;i<n;i++)out[i]=font[i]^keyBytes[i%keyBytes.length];
+    return args.outfmt==='hex'?hexFromBytes(out):utf8Decode(out);
   });
 
 /* ============ HASH PRIMITIVES ============ */
