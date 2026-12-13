@@ -12,6 +12,12 @@ This wiki is a guide to the `shdwelf/Html5` source repository, its research note
 - [Repository README](https://github.com/shdwelf/Html5/blob/main/README.md)
 - [Wiki workspace build guide](https://github.com/shdwelf/Html5/blob/main/tools/wiki-workspace/README.md)
 
+## Reference catalogs
+
+- [Free Services Catalog](Free-Services-Catalog) — free tiers and self-hostable options for cloud, email, hosting, shells, SSH tunnels, VPN, IRC, media, DNS, paste, monitoring, and a local AI lab; each row graded by durability.
+- [Search Engines Catalog](Search-Engines-Catalog) — metasearchers, proxies, the few genuine own-index crawlers, and archive/scholarly/code/ftp/gopher/gemini/usenet endpoints.
+- Both catalogs ship Base64 and uuencode copies under [`catalogs/`](https://github.com/shdwelf/Html5/tree/main/docs/github-wiki/catalogs) for transport; decode with the CyberChef kitchen.
+
 ## Research and evidence
 
 The Greeran Book separates official records, self-published claims, context, and private memory. The current open research queue is in [`docs/greeran-book-ideas-backlog.md`](https://github.com/shdwelf/Html5/blob/main/docs/greeran-book-ideas-backlog.md). The latest commencement-date pass did not find a contemporaneous 2001 date, so none was inferred or added to the timeline: [`greeran-commencement-research-2026-10-16.md`](https://github.com/shdwelf/Html5/blob/main/docs/greeran-commencement-research-2026-10-16.md).
