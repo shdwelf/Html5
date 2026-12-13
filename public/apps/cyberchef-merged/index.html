@@ -1132,6 +1132,50 @@ addOp('argon2','Argon2 (d / i / id)','Hash','Argon2 password hashing (RFC 9106, 
   const phc='$argon2'+a.variant+'$v=19$m='+memoryKiB+',t='+time+',p='+lanes+'$'+b64(saltBytes)+'$'+b64(tag);
   return 'PHC : '+phc+'\nhex : '+util.toHex(tag);
 });
+addOp('cockUnblock','COCKCHALLENGE Solver (cock.li unblock PoW)','Hash','Solve or verify a cock.li COCKCHALLENGE proof-of-work. Paste a COCKCHALLENGE code to mine a solution, or a COCKLI-UNBLOCK- code to verify it. Win condition: big-endian uint32 of Argon2 hash[0:4] < 2^32/difficulty. Era-correct defaults: Argon2i, 16-byte tag, salt zero-padded to 16. NOTE: real challenges use 262144 KiB memory — expect seconds per attempt in a desktop browser.',[
+  {key:'challenge',label:'Challenge code',type:'text',default:'COCKCHALLENGE:262144:1:SALTe2651f7b:4500'},
+  {key:'variant',label:'Argon2 variant',type:'select',default:'i',options:[['i','Argon2i (era-correct)'],['id','Argon2id (modern)']]},
+  {key:'prefix',label:'Code prefix (8 hex)',type:'text',default:'AAAE6268'},
+  {key:'start',label:'Start n',type:'number',default:'1'},
+  {key:'maxIter',label:'Max iterations',type:'number',default:'20000'}
+],function(t,a){
+  const inp=String(t||'').trim();
+  let ch=String(a.challenge||'').trim();
+  if(/^COCKCHALLENGE:/i.test(inp))ch=inp;
+  const parts=ch.split(':');
+  if(parts.length<5||parts[0]!=='COCKCHALLENGE')throw new Error('Bad challenge. Expected COCKCHALLENGE:<memoryKiB>:<time>:<salt>:<difficulty>.');
+  const memoryKiB=parseInt(parts[1],10), time=parseInt(parts[2],10);
+  const difficulty=parseInt(parts[4],10);
+  if(!(memoryKiB>=8&&memoryKiB<=1048576))throw new Error('Memory cost out of range.');
+  if(!(time>=1&&time<=10))throw new Error('Time cost out of range.');
+  if(!(difficulty>0&&difficulty<=4294967296))throw new Error('Difficulty out of range.');
+  let salt=parts[3];
+  while(salt.length<16)salt='0'+salt; // zfill(16)
+  const threshold=Math.pow(256,4-Math.log(difficulty)/Math.log(256)); // == 2^32/difficulty
+  const first4=tag=>((tag[0]*16777216+tag[1]*65536+tag[2]*256+tag[3])>>>0);
+  const tryCode=code=>{
+    const tag=argon2Raw(code,salt,{variant:a.variant,time:time,memoryKiB:memoryKiB,lanes:1,outlen:16});
+    return {ok:first4(tag)<threshold,first4:first4(tag),hex:util.toHex(tag)};
+  };
+  // Verify mode: input already looks like a solution code -> single hash check.
+  const candidate=/^COCKLI-UNBLOCK-[0-9A-Fa-f]{8}-\d+$/.test(inp)?inp:null;
+  if(candidate){
+    const r=tryCode(candidate);
+    return (r.ok?'PASS':'FAIL')+'  '+candidate+'\nfirst4 = '+r.first4+'  (need < '+threshold.toFixed(4)+')\nhash   = '+r.hex;
+  }
+  const prefix=String(a.prefix||'AAAE6268').toUpperCase().replace(/[^0-9A-F]/g,'').padStart(8,'0').slice(0,8);
+  let n=Math.max(1,parseInt(a.start,10)||1);
+  const maxIter=Math.max(1,parseInt(a.maxIter,10)||20000);
+  for(let i=0;i<maxIter;i++,n++){
+    const code='COCKLI-UNBLOCK-'+prefix+'-'+n;
+    const r=tryCode(code);
+    if(r.ok){
+      return 'SOLUTION FOUND\nYour unblock code is: '+code+'\nThis is the code you enter into the site to pass the challenge.\n\n'+
+        'Here\'s the hash you generated. It just looks cool.\n'+r.hex+'\n(first4 = '+r.first4+' < '+threshold.toFixed(4)+', attempts = '+i+')';
+    }
+  }
+  return 'No solution in '+maxIter+' attempts starting at n='+(a.start||1)+'. Expected ~'+difficulty+' attempts on average — raise Max iterations and BAKE again.';
+});
 addOp('crc32','CRC-32','Hash','Cyclic redundancy check (32-bit).',[],function(t,a){return crc32hex(t);});
 addOp('crc16','CRC-16 (CCITT)','Hash','16-bit CRC-CCITT.',[],function(t,a){return crc16ccitt(t);});
 addOp('adler32','Adler-32','Hash','Fletcher-style 32-bit checksum.',[],function(t,a){return adler32hex(t);});
@@ -3608,6 +3652,7 @@ const RECIPE_PACKS={
  'Keygen → Encrypt (AES)':[['keyRandom',{}],['aesGCM',{mode:'encrypt'}]],
  'Hash Collection':[['allhash',{}]],
  'Spotlight — Hash lab (BLAKE2 keyed · Argon2 PHC)':[['blake2',{variant:'b512'}],['blake2',{variant:'s256'}],['argon2',{variant:'id'}],['argon2',{variant:'d'}]],
+ 'COCKCHALLENGE — cock.li unblock PoW (Argon2i, 16-byte tag)':[['cockUnblock',{variant:'i'}]],
  'Boxentriq Puzzle & Code-Breaking Pack (Deferred Four — AMSCO · Morbit · Pollux · Nak-Nak)':[['amsco',{}],['morbit',{}],['pollux',{}],['naknak',{}]],
  'RFC 4493 / RFC 9285 — AES-CMAC & Base45 vectors':[['aesCmac',{infmt:'hex'}],['base45',{mode:'encode'}]],
  'FIPS 197 — AES Key Schedule & GF(2^8) Field Math':[['aesKeySched',{show:'rounds'}],['gf256',{op:'mul'}]],
