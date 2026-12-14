@@ -1132,6 +1132,40 @@ addOp('argon2','Argon2 (d / i / id)','Hash','Argon2 password hashing (RFC 9106, 
   const phc='$argon2'+a.variant+'$v=19$m='+memoryKiB+',t='+time+',p='+lanes+'$'+b64(saltBytes)+'$'+b64(tag);
   return 'PHC : '+phc+'\nhex : '+util.toHex(tag);
 });
+addOp('javaRandom','Java Random PRNG demo (insecure)','Hash','Reproduces the JDK java.util.Random 48-bit LCG (seed XOR 0x5DEECE66D, then state = state*0x5DEECE66D + 11 mod 2^48; nextBytes emits the low byte of each 32-bit step, matching Java). Educational / Nitramite Dummy.java-style demo of a deliberately INSECURE generator — NOT a cryptographic RNG. Forward mode derives N bytes from a 64-bit seed; reverse mode applies ONE inverse LCG step to a 48-bit state (the multiplier has an inverse mod 2^48). Cannot uniquely recover a supplied 64-bit seed, because init keeps only 48 bits.',[
+  {key:'mode',label:'Mode',type:'select',default:'forward',options:[['forward','Forward: seed → N random bytes'],['reverse','Reverse: one inverse LCG step on a 48-bit state']]},
+  {key:'seed',label:'Seed (int64, forward)',type:'text',default:'42'},
+  {key:'count',label:'Bytes to emit (forward)',type:'number',default:'16'},
+  {key:'state',label:'48-bit state (reverse, decimal)',type:'text',default:'25214903917'}
+],function(t,a){
+  const M=(1n<<48n), MULT=0x5DEECE66Dn, ADD=11n, MASK=M-1n;
+  const MULT_INV=(function(){let x=1n;for(let i=0;i<6;i++)x=x*(2n-MULT*x)&MASK;return x;})(); // Newton inverse of MULT mod 2^48 (odd)
+  function seedOf(s){ if(!/^-?\d+$/.test(String(s).trim()))throw new Error('Seed must be a base-10 integer.'); return ((BigInt(s.trim())^MULT)&MASK); }
+  function nextState(st){ return (st*MULT+ADD)&MASK; }
+  if(a.mode==='reverse'){
+    if(!/^\d+$/.test(String(a.state).trim()))throw new Error('State must be a non-negative base-10 integer.');
+    const st=BigInt(a.state.trim());
+    if(st<0n||st>=M)throw new Error('State must be in 0..2^48-1.');
+    const prev=((st-ADD)*MULT_INV)&MASK;
+    return ['───── JAVA RANDOM — ONE INVERSE LCG STEP ─────',
+      'current state : '+st.toString(),
+      'previous state: '+prev.toString(),
+      'check forward : '+(nextState(prev).toString())+' (must equal current)',
+      '','Note: reversing one internal step works because the multiplier is invertible mod 2^48.',
+      'It does NOT recover a 64-bit java.util.Random seed — init keeps only 48 bits.'].join('\n');
+  }
+  const n=parseInt(a.count,10);
+  if(!(n>=1&&n<=4096))throw new Error('Byte count must be 1..4096.');
+  let st=seedOf(a.seed);
+  const outBytes=[];
+  while(outBytes.length<n){ st=nextState(st); const v=Number(st>>16n)>>>0; outBytes.push(v&0xff,(v>>>8)&0xff,(v>>>16)&0xff,(v>>>24)&0xff); }
+  const bytes=Uint8Array.from(outBytes.slice(0,n));
+  return ['───── JAVA RANDOM (java.util.Random) nextBytes — INSECURE DEMO ─────',
+    'seed (int64)   : '+a.seed,
+    'internal state0: '+seedOf(a.seed).toString(),
+    'bytes ('+n+') hex : '+util.toHex(bytes),
+    '','Deliberately insecure LCG — never use for cryptography, tokens or keys.'].join('\n');
+});
 addOp('cockUnblock','COCKCHALLENGE Solver (cock.li unblock PoW)','Hash','Solve or verify a cock.li COCKCHALLENGE proof-of-work. Paste a COCKCHALLENGE code to mine a solution, or a COCKLI-UNBLOCK- code to verify it. Win condition: big-endian uint32 of Argon2 hash[0:4] < 2^32/difficulty. Era-correct defaults: Argon2i, 16-byte tag, salt zero-padded to 16. NOTE: real challenges use 262144 KiB memory — expect seconds per attempt in a desktop browser.',[
   {key:'challenge',label:'Challenge code',type:'text',default:'COCKCHALLENGE:262144:1:SALTe2651f7b:4500'},
   {key:'variant',label:'Argon2 variant',type:'select',default:'i',options:[['i','Argon2i (era-correct)'],['id','Argon2id (modern)']]},
