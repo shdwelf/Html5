@@ -15,6 +15,14 @@ Original 1.1 problems this fixes:
   * No rate/ETA reporting; dots only. We report it/s + ETA.
   * `random.randbytes` needs py3.9+, `import readline` is pointless headless.
 
+2.1 (2026-12-14): deep-dive source check (see docs/cockli-hashish-deepdive.md)
+  found the community-confirmed server semantics to be Argon2id, v19, p=1,
+  32-byte tag, salt bytes as-is (zfill(16) is a no-op for the site's usual
+  16-char salts) — verified byte-for-byte against CreationWong/Argon2PoW's
+  published vector. Added --hashlen and --salt-mode so all semantics are
+  reachable. The provided candidate COCKLI-UNBLOCK-AAAE6268-7491 passes under
+  Argon2id / 32-byte tag / zfill(16); our -4339 was mined under Argon2i/16.
+
 Challenge format:  COCKCHALLENGE:<memory_cost>:<time_cost>:<salt>:<difficulty>
 Solution format:   COCKLI-UNBLOCK-<8 UPPER HEX>-<n>
 Win condition:     BE32(argon2(pw)[0:4]) < 256 ** (4 - log256(difficulty))
@@ -24,7 +32,7 @@ Usage:
   python3 cockunblock.py COCKCHALLENGE:262144:1:SALTe2651f7b:4500
   python3 cockunblock.py COCKCHALLENGE:... --prefix AAAE6268 --workers 6
   python3 cockunblock.py COCKCHALLENGE:... --verify COCKLI-UNBLOCK-AAAE6268-7491
-  python3 cockunblock.py COCKCHALLENGE:... --type id        # argon2id instead
+  python3 cockunblock.py COCKCHALLENGE:... --type id --hashlen 32 --salt-mode asis
 """
 
 from argparse import ArgumentParser
@@ -43,13 +51,16 @@ PW_PREFIX = "COCKLI-UNBLOCK-"
 DIFFICULTY_MAX = 4294967296  # 256 ** 4
 
 
-def parse_challenge(challenge: str):
+def parse_challenge(challenge: str, salt_mode: str = "zfill"):
     parts = challenge.strip().split(":")
     if len(parts) < 5 or parts[0] != "COCKCHALLENGE":
         raise ValueError("not a COCKCHALLENGE code")
     memory_cost = int(parts[1])
     time_cost = int(parts[2])
-    salt = parts[3].encode("utf-8").zfill(16)  # zero-pad salt to 16 (v1.1 fix kept)
+    raw_salt = parts[3].encode("utf-8")
+    # zfill: zero-pad short salts to 16 (v1.1 fix kept); asis: bytes as-is,
+    # matching the community-confirmed reference semantics (CreationWong/Klez).
+    salt = raw_salt.zfill(16) if salt_mode == "zfill" else raw_salt
     difficulty = int(parts[4])
     if difficulty <= 0 or difficulty > DIFFICULTY_MAX:
         raise ValueError("difficulty out of range")
@@ -83,12 +94,13 @@ def check(pw: str, *, salt, memory_cost, time_cost, argon_type, hash_len=16):
 
 
 def worker(wid, prefix, n0, step, salt, memory_cost, time_cost, argon_type,
-           difficulty_raw, found, outq, progress):
+           hash_len, difficulty_raw, found, outq, progress):
     n = n0
     while not found.is_set():
         pw = f"{PW_PREFIX}{prefix}-{n}"
         first4, raw = check(pw, salt=salt, memory_cost=memory_cost,
-                            time_cost=time_cost, argon_type=argon_type)
+                            time_cost=time_cost, argon_type=argon_type,
+                            hash_len=hash_len)
         if first4 < difficulty_raw:
             outq.put((pw, first4, hexlify(raw).decode()))
             found.set()
@@ -106,23 +118,30 @@ def main():
                     help="parallel workers (each needs memory_cost RAM!)")
     ap.add_argument("--type", choices=["i", "id"], default="i",
                     help="argon2 variant: i = era-correct default, id = modern")
+    ap.add_argument("--hashlen", type=int, default=16,
+                    help="tag length in bytes (era default 16; confirmed server refs use 32)")
+    ap.add_argument("--salt-mode", choices=["zfill", "asis"], default="zfill",
+                    help="zfill = zero-pad short salts to 16 bytes (default); "
+                         "asis = salt bytes exactly as given (community-confirmed refs)")
     ap.add_argument("--start", type=int, default=1, help="first n to try")
     ap.add_argument("--verify", metavar="CODE",
                     help="just verify a candidate code, then exit")
     a = ap.parse_args()
 
-    memory_cost, time_cost, salt, difficulty = parse_challenge(a.challenge)
+    memory_cost, time_cost, salt, difficulty = parse_challenge(a.challenge, a.salt_mode)
     difficulty_raw = threshold_for(difficulty)
     argon_type = Type.I if a.type == "i" else Type.ID
 
     print(f"memory_cost={memory_cost}KiB time_cost={time_cost} salt={salt!r}")
     print(f"difficulty={difficulty}  target: BE32 < {difficulty_raw:.4f}")
-    print(f"variant=Argon2{ a.type } hash_len=16  expected iterations ~{difficulty}")
+    print(f"variant=Argon2{ a.type } hash_len={a.hashlen} salt_mode={a.salt_mode}"
+          f"  expected iterations ~{difficulty}")
 
     if a.verify:
         t0 = time()
         first4, raw = check(a.verify, salt=salt, memory_cost=memory_cost,
-                            time_cost=time_cost, argon_type=argon_type)
+                            time_cost=time_cost, argon_type=argon_type,
+                            hash_len=a.hashlen)
         ok = first4 < difficulty_raw
         print(f"verify {a.verify}\n  first4={first4} ({'PASS' if ok else 'fail'})"
               f"  hash={hexlify(raw).decode()}  ({time()-t0:.2f}s)")
@@ -133,8 +152,8 @@ def main():
     for wid in range(a.workers):
         p = Process(target=worker,
                     args=(wid, a.prefix.upper(), a.start + wid, a.workers, salt,
-                          memory_cost, time_cost, argon_type, difficulty_raw,
-                          found, outq, progress))
+                          memory_cost, time_cost, argon_type, a.hashlen,
+                          difficulty_raw, found, outq, progress))
         p.start()
         procs.append(p)
 
