@@ -115,6 +115,12 @@ Salt is 12 chars, which makes zfill(16) vs as-is observable here.
 |---|---|---|---|
 | `COCKLI-UNBLOCK-AAAE6268-4339` (we mined) | **PASS** (854653, hash `000d0a7d…`) | FAIL | FAIL |
 | `COCKLI-UNBLOCK-AAAE6268-7491` (provided) | FAIL | **PASS** (347266, hash `00054c82…`) | FAIL |
+| `COCKLI-UNBLOCK-AAAE6268-12325` (we mined) | FAIL | FAIL | **PASS** (200726, hash `00031016…`) |
+
+So we now hold a passing code for **all three** Argon2 semantics in play:
+`-4339` for Argon2i/16/zfill16, `-7491` for Argon2id/32/zfill16, `-12325`
+for Argon2id/32/asis. The `-12325` as-is solution took 12325 iterations
+(~2.74× the expected 4500) — a normal Poisson tail.
 
 Readings:
 
@@ -126,10 +132,11 @@ Readings:
 - Our `-4339` validates only under the older Argon2i/16 semantics inherited
   from the KohlCash/PasswordHasher lineage. If the live server is Argon2id/32
   (all current evidence), `-4339` is not accepted.
-- If the server treats the 12-char salt strictly as-is (no zero-pad), neither
-  known code passes; a separate mine for that semantics was run
-  (`--type id --hashlen 32 --salt-mode asis`) and its result is recorded in
-  the repo log/PR.
+- If the server treats the 12-char salt strictly as-is (no zero-pad), use the
+  `-12325` code we mined for exactly that semantics: `COCKLI-UNBLOCK-AAAE6268-12325`
+  (hash `00031016274b87062bc586541e3e78530b9d0185ae9e2260a33192bbd8736e35`,
+  first4 = 200726 < 954437). It does not pass under zfill(16), so it is a
+  strict-as-is-only solution.
 
 ## 6. Caveats
 
