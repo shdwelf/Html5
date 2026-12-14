@@ -165,8 +165,8 @@ Verify: `base64 -d kr0mecorp-deep-dive.md.b64 | cmp - kr0mecorp-deep-dive.md` an
 
 ## 9. Remaining work
 
-1. **`nederlander.jpg`** — the "little clue" image on `found.html` (the Dutch angle: "Nederlander" = Dutchman). Only 301/404 captures on challis (2018); the aone copy was never captured. The image content is unknown and is the single best unmined artifact.
-2. **The 1998-12-03 vs 1999-02-03 `found2.html` revision** — two digests (`V2QN…`, `LTBV…`); diff the two captures to see what DN changed in the window when +ORC was still answering mail.
+1. **`nederlander.jpg`** — the "little clue" image on `found.html` (the Dutch angle: "Nederlander" = Dutchman). **Located 2026-12-14**: 7 good captures on aone (2002-11-05 … 2005-06-24, all status 200, identical digest `5KSZ2QIHZZ7KZNFQ5DIJDNJEMQD7YEYN`, ~3.7 KB JPEG): <https://web.archive.org/web/20021105144542im_/http://www.home.aone.net.au/byzantium/found/nederlander.jpg>. Not yet mirrored into this repo (binary fetch blocked in the current sandbox); the challis copy remains 301/404-only.
+2. **The 1998-12-03 vs 1999-02-03 `found2.html` revision** — two digests (`V2QN…`, `LTBV…`). **Checked 2026-12-14**: the article text is identical; the 3-byte difference is page furniture (counter/date bytes), not an editorial change. No action needed.
 3. **The "two remaining gates"** +ORC promised to list. No such list has surfaced; the Searchlores-board mirror (ebmb.de) is the best place to keep digging, plus Fravia-archive mirrors.
 4. **`found3.html`** — treat as never-published unless a capture turns up elsewhere (challis/aone CDX exhausted; try the OoCities GeoCities scrape of any DN mirror and Common Crawl's oldest indexes).
 5. **`edison.zip` and `INDEX.htm` (BlakAdder page) on the LoLander site** — 410 by 2011; try the GeoCities torrent/scrape corpus (OoCities, geocities.ws, the Archive Team GeoCities grab).
