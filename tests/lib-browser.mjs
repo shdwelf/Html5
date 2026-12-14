@@ -77,6 +77,9 @@ export function serve(root = ROOT) {
 
 export async function withBrowser(deps, fn, { protocolTimeout } = {}) {
   const libDir = unpackLibs();
+  // Optional V8 heap boost for very large books (e.g. 50MB+ EPUBs rendered to
+  // thousands of canvas pages). Set HTML5_JS_FLAGS="--max-old-space-size=12288".
+  const extraArgs = (process.env.HTML5_JS_FLAGS || "").trim();
   const browser = await deps.puppeteer.launch({
     executablePath: await deps.chromium.executablePath(),
     headless: "new",
@@ -85,6 +88,7 @@ export async function withBrowser(deps, fn, { protocolTimeout } = {}) {
     args: [
       "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu-sandbox",
       "--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",
+      ...(extraArgs ? [`--js-flags=${extraArgs}`] : []),
     ],
   });
   try {
