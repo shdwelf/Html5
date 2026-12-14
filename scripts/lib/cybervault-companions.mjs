@@ -33,7 +33,7 @@ export function createCybervaultCompanionFiles() {
   files.set('companions/postcard-forge/source/build-book-templates.mjs', readFileSync(join(ROOT, 'scripts/build-book-templates.mjs')));
   return files;
 }
-export const isGeneratedCybervaultOutput = (path) => path === 'cybervault.xdc' || path.startsWith('public/apps/cybervault/companions/');
+export const isGeneratedCybervaultOutput = (path) => path === 'cybervault.xdc' || path === 'public/apps/cybervault/companions.json' || path.startsWith('public/apps/cybervault/companions/');
 export function companionReceipt(files) {
   return CYBERVAULT_COMPANIONS.map(({ id, slug, name, source }) => {
     const entries = [...files].filter(([path]) => path.startsWith('companions/' + slug + '/'));

@@ -7,7 +7,7 @@ import { JSDOM } from 'jsdom';
 import { entropyToMnemonic as independentMnemonic, validateMnemonic as independentValidate } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english.js';
 import { unzipSync } from '../vendor/fflate/index.mjs';
-import { CYBERVAULT_COMPANIONS, createCybervaultCompanionFiles } from '../scripts/lib/cybervault-companions.mjs';
+import { CYBERVAULT_COMPANIONS, createCybervaultCompanionFiles, isGeneratedCybervaultOutput } from '../scripts/lib/cybervault-companions.mjs';
 import { RESTORED_APPS, LEGACY_WALLET_ALIASES, buildBacklogApps, createBacklogBuild, restoreCybervault } from '../scripts/build-backlog-apps.mjs';
 import { buildCatalog, REVIEWED_PUBLIC_APP_SLUGS, verifyReviewedPublicApps } from '../scripts/build-html5-offline-launcher-assets.mjs';
 import { auditAppSources } from '../scripts/audit-app-source-inventory.mjs';
@@ -19,6 +19,13 @@ const vector = 'abandon abandon abandon abandon abandon abandon abandon abandon 
 const payload = { schema: 1, records: [{ mnemonic: vector }] };
 const passphrase = 'synthetic public test passphrase';
 const clone = (value) => structuredClone(value);
+
+test('Cybervault preparation includes its generated companion receipt', () => {
+  assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/companions.json'), true);
+  assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/companions/cyberchef/index.html'), true);
+  assert.equal(isGeneratedCybervaultOutput('cybervault.xdc'), true);
+  assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/README.md'), false);
+});
 
 test('four unique restorations have immutable original receipts and deterministic complete archives', () => {
   assert.equal(RESTORED_APPS.length, 4);
