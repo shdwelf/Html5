@@ -87,7 +87,7 @@ jobs:
       - name: Install system + node deps
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq imagemagick djvulibre-bin
+          sudo apt-get install -y -qq imagemagick djvulibre-bin ghostscript poppler-utils
           npm install --no-save --no-audit --no-fund puppeteer-core@25.18.1 @sparticuz/chromium@153.0.0
 
       - name: Stage serve modules
