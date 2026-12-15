@@ -38,8 +38,8 @@
       "sha256": "1a4d3bf30a5e4d97147951f63a25b6fae3ae30242856b1c4161b976f32b607c5"
     },
     "companions/cyberchef/index.html": {
-      "bytes": 1984453,
-      "sha256": "da049b4969580076c7fe53fb56fe42dc561b2d4d2ae15b10f551b9be9bc4d59b"
+      "bytes": 1996704,
+      "sha256": "b6a6d5436cddb77f6e1d98a37273f5c555cd038373435532a0225455bedb7624"
     },
     "companions/cyberchef/vendor/bwip-js.LICENSE": {
       "bytes": 1122,
@@ -2655,7 +2655,7 @@
     },
     "companions.json": {
       "bytes": 1943,
-      "sha256": "afef6922c297868dc4ffa86702b50b90497489463892bacd815d6d88689e3a30"
+      "sha256": "3d627679873453b1448eb92861054c0efd54fc79b8c05d1673e2a759c0f35ee1"
     },
     "manifest.toml": {
       "bytes": 345,

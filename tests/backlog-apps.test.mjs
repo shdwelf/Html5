@@ -22,6 +22,7 @@ const clone = (value) => structuredClone(value);
 
 test('Cybervault preparation includes its generated companion receipt', () => {
   assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/companions.json'), true);
+  assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/provenance.json'), true);
   assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/companions/cyberchef/index.html'), true);
   assert.equal(isGeneratedCybervaultOutput('cybervault.xdc'), true);
   assert.equal(isGeneratedCybervaultOutput('public/apps/cybervault/README.md'), false);
