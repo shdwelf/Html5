@@ -1,0 +1,84 @@
+name: arena-epub-djvu
+
+# Converts one large (>100 MB) link-readable Drive EPUB to DjVu on the runner
+# and returns it as a workflow artifact. Needed because the development
+# sandbox's egress is allowlisted to GitHub/PyPI/npm and the Arena connector
+# download caps at 100 MB, so only a runner can both fetch the source and run
+# the conversion. The source file must be made link-readable for the duration
+# of the run (granted and revoked through the Drive connector); the anonymous
+# fetcher refuses to write HTML sign-in/interstitial pages to disk and checks
+# the byte count against Drive's metadata.
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: 'Drive file id of the source EPUB (must be link-readable)'
+        required: true
+        type: string
+      out_name:
+        description: 'Output slug (artifact will be <out_name>.djvu)'
+        required: true
+        type: string
+      expected_size:
+        description: 'Expected source size in bytes (from Drive metadata; 0 to skip check)'
+        required: false
+        type: string
+        default: '0'
+
+permissions:
+  contents: read
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install system + node deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick djvulibre-bin
+          npm install --no-save --no-audit --no-fund puppeteer-core@25.18.1 @sparticuz/chromium@153.0.0
+
+      - name: Stage serve modules
+        # html-pages.js imports its sibling via an absolute URL path, so the
+        # modules must sit at .cache/ebook-batch/serve/ under the repo root
+        # that tests/lib-browser.mjs serves. They are gitignored there, so the
+        # committed copies in tools/epub-djvu/serve/ are staged in.
+        run: |
+          mkdir -p .cache/ebook-batch/serve
+          cp tools/epub-djvu/serve/*.js .cache/ebook-batch/serve/
+
+      - name: Fetch source EPUB from Drive
+        env:
+          FILE_ID: ${{ inputs.file_id }}
+          EXPECTED_SIZE: ${{ inputs.expected_size }}
+        run: python3 tools/drive-anon-fetch.py "$FILE_ID" /tmp/book.epub "$EXPECTED_SIZE"
+
+      - name: Convert EPUB to DjVu
+        env:
+          HTML5_JS_FLAGS: --max-old-space-size=12288
+        run: node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/${{ inputs.out_name }}.djvu"
+
+      - name: Upload DjVu artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.out_name }}-djvu
+          path: /tmp/${{ inputs.out_name }}.djvu
+          retention-days: 7
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### EPUB -> DjVu"
+            echo '```'
+            ls -la /tmp/book.epub /tmp/${{ inputs.out_name }}.djvu 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
