@@ -98,17 +98,24 @@ jobs:
           mkdir -p .cache/ebook-batch/serve
           cp tools/epub-djvu/serve/*.js .cache/ebook-batch/serve/
 
-      - name: Fetch source EPUB from Drive
+      - name: Fetch source from Drive
         run: |
           set -o pipefail
-          python3 tools/drive-anon-fetch.py "$FILE_ID" /tmp/book.epub "$EXPECTED_SIZE" 2>&1 | tee /tmp/convert.log
+          SRC=/tmp/book.epub
+          [ "${KIND:-epub}" = "pdf" ] && SRC=/tmp/book.pdf
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          python3 tools/drive-anon-fetch.py "$FILE_ID" "$SRC" "$EXPECTED_SIZE" 2>&1 | tee /tmp/convert.log
 
-      - name: Convert EPUB to DjVu
+      - name: Convert to DjVu
         env:
           HTML5_JS_FLAGS: --max-old-space-size=12288
         run: |
           set -o pipefail
-          node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
+          if [ "${KIND:-epub}" = "pdf" ]; then
+            node tools/pdf-to-djvu.mjs /tmp/book.pdf "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
+          else
+            node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
+          fi
 
       - name: Commit run log + DjVu payload
         # The sandbox cannot read Actions logs (results-receiver host) nor
