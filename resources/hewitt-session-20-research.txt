@@ -1,0 +1,92 @@
+HEWITT / EISELEIN RESEARCH NOTE — Session 20, 17 November 2026
+Repository: shdwelf/Html5, branch arena/74f27a74-html5
+Companion document: resources/session-20-eiselein-branch-hewitt-website.md
+
+SUBJECT
+  Maurice Frederick "Fred" Hewitt
+  b. 27 Mar 1913, d. 28 Feb 2007 (at home, Duarte CA; heart disease + two
+  strokes per SGV Tribune obituary published 3 Mar 2007)
+  ASN 19067302 — enlisted 4 Jan 1942, Los Angeles; Air Corps; Private, Army
+  of the United States; term = duration + 6 months; civilian occupation
+  carpenter; education 3 years high school (NARA AAD, reproduced on
+  AncientFaces bio 84888805).
+  Burial: Forest Lawn Memorial Park, Covina Hills; private graveside service
+  6 Mar 2007. (Plot: Section Honor, Map 4, Lot 508, Space 1 — session-17.)
+
+MILITARY WEBSITE STATUS
+  NOT LOCATED after five sessions of archive sweeps (16-20).
+  Hypothesis A: page sat behind an unguessed screen name on an
+  under-crawled host (AOL Hometown, EarthLink member space, MSN Groups).
+  Hypothesis B: family memory conflates Maurice with brother Melvin Samuel
+  "Sam" Hewitt (ASN 19179305, 301st BG, B-17G 42-31701, MACR 6353, POW
+  Stalag Luft IV) — Sam DOES have a ribbons page on 301bg.com
+  (Hewitt_Sam_H9305_301BG.cfm), portrait absent.
+  Maurice has NO POW record; the POW story is Sam's.
+
+EISELEIN BRANCH (confirmed from Legacy guestbooks + public records)
+  Linda Louise (Hewitt) Eiselein — daughter; b. Oct 1950.
+  James E. "Jim" Eiselein Jr. — son-in-law; b. 30 Jun 1945; storekeeper,
+    County of Riverside; email l7070@earthlink.net (EarthLink member page
+    already proven empty, session-16).
+  Kristen Marie Eiselein / Berryhill — granddaughter (daughter of Linda &
+    Jim per aggregator relative fields); m. Cory Berryhill.
+  Kelee L. Eiselein — granddaughter (SELF-DECLARED in Louise's guestbook,
+    9 Sep 2005: "I am proud to be her granddaughter"); now indexed on
+    LinkedIn as Chiropractic Assistant, Lighthouse Health & Wellness
+    (Lake Forest CA / North Bend OR). Professional listing only.
+  Samantha — next generation under Kristen's wing; exact relation unstated.
+  Household geography: Pasadena -> Stanton -> Anaheim -> Rancho Cucamonga /
+  Alta Loma -> North Bend OR. The Rancho Cucamonga house sold 28 Feb 2007 —
+  the day Maurice died.
+
+GUESTBOOK EVIDENCE (family voice, both Legacy pages re-fetched)
+  Louise (id=26395403, pub. 9-11 Sep 2005, 14 entries):
+    Kelee 9 Sep 2005 ("Grandma Wheezy"), Linda 13 Sep + 18 Dec 2005 +
+    8 Apr 2006 ("love, Linda and Jim"), Kristen/Berryhill 30 Oct 2005.
+  Maurice (id=25113187, pub. 3 Mar 2007, 8 entries):
+    Kristen 3 Mar 2007; Terry & Gary Milwood 13 Mar 2007 ("last words /
+    hikes / step where you stepped"); Linda 27 Mar 2007 ("love, Jim and
+    Linda"); Terry & Gary 27 Mar 2007 ("Happy 94th Birthday Daddy" — fixes
+    birth 27 Mar 1913); Kristen 27 Mar + 6 Apr + 26 Dec 2007; Linda 9 Apr
+    2007 (Louise's birthday).
+
+WAYBACK CDX CLOSURES THIS SESSION (all [])
+  angelfire.com/eiselein (session-16 HTTP-500 retried — formally closed)
+  freewebs.com/eiselein (session-16 HTTP-500 retried — formally closed)
+  angelfire.com/ca2/eiselein
+  eiselein.tripod.com
+  members.tripod.com/eiselein ; members.tripod.com/~eiselein
+  members.aol.com/eislein|mfhewitt|mhewitt|lindaEiselein
+  hometown.aol.com/eiselein
+  home.earthlink.net/~eislein
+  geocities.com/eislein|lindaeiselein|fredhewitt|mhewitt1913
+  freewebs.com/lindaeiselein
+  eiselein.org
+  geocities.com/Heartland/Bluffs/hewitt
+  Prior closures (session-16) not re-run: EarthLink ~eiselein/~jeiselein/
+  ~jimeiselein/~l7070, members.aol.com/eiselein, geocities.com/eiselein,
+  rootsweb ~eiselein/~greeran/~hewittcarey, geocities.com/careyhewitt,
+  Compuserve/Prodigy hewitt paths, KG6ZD callsign hosts.
+  eiselein.com re-confirmed unrelated (frameset redirect to eiselein.de).
+
+WREATHS ACROSS AMERICA "PAGE 20576" — RESOLVED AS MISLINK
+  waa pages/20576 = WY0005 Heart Mountain Composite Squadron / Riverside
+  Cemetery, Cody WY. No Hewitt content. Correct route: a Veteran Remember
+  page under Forest Lawn Covina Hills (WAA location CAFLCH); none exists yet.
+
+NAME COLLISIONS (fail fast)
+  Maurice Hewitt 1884-1971 French violinist (Buchenwald) — archive.org noise.
+  RAF F/Sgt Maurice Frederick Hewitt, FaG 14702273, d. 14 May 1943 El
+    Alamein — not the Duarte man.
+  Frederick Hewitt 1913-1976 (FamilySearch KZB1-VVX) — Maurice's brother.
+  Heath Martin Hewitt rootsweb page — Stonington CT line, ruled out.
+  groups.msn.com/HewittFamily (2003-04) — unrelated members.
+
+NEXT DOORS (in expected-yield order)
+  1. NPRC St. Louis OMPF for Maurice (19067302) — settles AAF unit/MOS.
+     Letter ready: session-18 Letter 2. Unanswered.
+  2. MACR 6353 (NARA/Fold3) — Sam's crew; likeliest source of a young
+     photo of EITHER brother. Letter ready: session-18 Letter 1.
+  3. WAA-CAFLCH Veteran Remember page for Maurice — family action.
+  4. Any recalled fragment of the lost site's screen name, title, or
+     guestbook provider (Bravenet/GuestWorld era) reopens the archive hunt.
