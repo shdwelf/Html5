@@ -8,8 +8,17 @@ name: arena-epub-djvu
 # of the run (granted and revoked through the Drive connector); the anonymous
 # fetcher refuses to write HTML sign-in/interstitial pages to disk and checks
 # the byte count against Drive's metadata.
+#
+# Triggers:
+#   - push of a job file `.arena-epub-jobs/<name>.env` (works on any branch;
+#     workflow_dispatch only lists workflows present on the default branch)
+#   - workflow_dispatch with the same three inputs once this file is on main.
 
 on:
+  push:
+    paths:
+      - '.arena-epub-jobs/*.env'
+      - '.github/workflows/arena-epub-djvu.yml'
   workflow_dispatch:
     inputs:
       file_id:
@@ -18,7 +27,7 @@ on:
         type: string
       out_name:
         description: 'Output slug (artifact will be <out_name>.djvu)'
-        required: true
+        required: false
         type: string
       expected_size:
         description: 'Expected source size in bytes (from Drive metadata; 0 to skip check)'
@@ -35,6 +44,31 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+
+      - name: Resolve job parameters
+        # Push trigger: parameters come from the newest committed job file.
+        # Dispatch trigger: from the inputs (or a job file as fallback).
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            JOB=$(ls -t .arena-epub-jobs/*.env | head -1)
+            echo "job file: $JOB"
+            set -a; . "$JOB"; set +a
+          else
+            FILE_ID="${{ inputs.file_id }}"
+            OUT_NAME="${{ inputs.out_name }}"
+            EXPECTED_SIZE="${{ inputs.expected_size }}"
+            if [ -z "$OUT_NAME" ]; then
+              JOB=$(ls -t .arena-epub-jobs/*.env | head -1)
+              echo "no out_name; job file: $JOB"
+              set -a; . "$JOB"; set +a
+            fi
+          fi
+          [ -n "${FILE_ID:-}" ] && [ -n "${OUT_NAME:-}" ] || { echo "::error::FILE_ID/OUT_NAME unresolved"; exit 1; }
+          echo "FILE_ID=$FILE_ID" >> "$GITHUB_ENV"
+          echo "OUT_NAME=$OUT_NAME" >> "$GITHUB_ENV"
+          echo "EXPECTED_SIZE=${EXPECTED_SIZE:-0}" >> "$GITHUB_ENV"
+          echo "resolved: FILE_ID=$FILE_ID OUT_NAME=$OUT_NAME EXPECTED_SIZE=${EXPECTED_SIZE:-0}"
 
       - uses: actions/setup-node@v4
         with:
@@ -56,21 +90,18 @@ jobs:
           cp tools/epub-djvu/serve/*.js .cache/ebook-batch/serve/
 
       - name: Fetch source EPUB from Drive
-        env:
-          FILE_ID: ${{ inputs.file_id }}
-          EXPECTED_SIZE: ${{ inputs.expected_size }}
         run: python3 tools/drive-anon-fetch.py "$FILE_ID" /tmp/book.epub "$EXPECTED_SIZE"
 
       - name: Convert EPUB to DjVu
         env:
           HTML5_JS_FLAGS: --max-old-space-size=12288
-        run: node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/${{ inputs.out_name }}.djvu"
+        run: node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/$OUT_NAME.djvu"
 
       - name: Upload DjVu artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.out_name }}-djvu
-          path: /tmp/${{ inputs.out_name }}.djvu
+          name: ${{ env.OUT_NAME }}-djvu
+          path: /tmp/${{ env.OUT_NAME }}.djvu
           retention-days: 7
 
       - name: Summary
@@ -79,6 +110,6 @@ jobs:
           {
             echo "### EPUB -> DjVu"
             echo '```'
-            ls -la /tmp/book.epub /tmp/${{ inputs.out_name }}.djvu 2>/dev/null || true
+            ls -la /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>/dev/null || true
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
