@@ -99,12 +99,16 @@ jobs:
           cp tools/epub-djvu/serve/*.js .cache/ebook-batch/serve/
 
       - name: Fetch source EPUB from Drive
-        run: python3 tools/drive-anon-fetch.py "$FILE_ID" /tmp/book.epub "$EXPECTED_SIZE" 2>&1 | tee /tmp/convert.log
+        run: |
+          set -o pipefail
+          python3 tools/drive-anon-fetch.py "$FILE_ID" /tmp/book.epub "$EXPECTED_SIZE" 2>&1 | tee /tmp/convert.log
 
       - name: Convert EPUB to DjVu
         env:
           HTML5_JS_FLAGS: --max-old-space-size=12288
-        run: node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
+        run: |
+          set -o pipefail
+          node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
 
       - name: Commit run log + DjVu payload
         # The sandbox cannot read Actions logs (results-receiver host) nor

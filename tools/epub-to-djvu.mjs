@@ -28,6 +28,17 @@ await mkdir(WORK, { recursive: true });
 
 const inputBytes = await readFile(EPUB);
 console.log(`INPUT ${basename(EPUB)} bytes=${inputBytes.length}`);
+// Large inputs: passing the file as a base64 evaluate argument multiplies it
+// through CDP/WebSocket frames (200 MB+ for a 150 MB book) and can kill the
+// connection. Serve it same-origin instead and let the page fetch() it in.
+const FETCH_MODE = inputBytes.length > 100 * 1024 * 1024 || process.env.EPUB_VIA_FETCH === '1';
+let serveDir = null;
+if (FETCH_MODE) {
+  serveDir = join(ROOT, '.cache', 'epub-in');
+  await mkdir(serveDir, { recursive: true });
+  await writeFile(join(serveDir, 'book.epub'), inputBytes);
+  console.log('FETCH_MODE: serving input via same-origin HTTP');
+}
 const deps = await browserDeps();
 if (!deps) throw new Error('no browser deps (npm i puppeteer-core @sparticuz/chromium)');
 const { server, port } = await serve(ROOT);
@@ -68,8 +79,15 @@ try {
     await p.goto(origin + '/public/apps/djvu-reader/index.html', { waitUntil: 'networkidle0' });
     await p.waitForSelector('#ebookFormats tr');
     await p.exposeFunction('__rasterReady', encodePage);
-    const meta = await p.evaluate(async ({ name, b64, prefix }) => {
-      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    const meta = await p.evaluate(async ({ name, b64, prefix, fetchUrl }) => {
+      let bytes;
+      if (fetchUrl) {
+        const resp = await fetch(fetchUrl);
+        if (!resp.ok) throw new Error('fetch ' + resp.status);
+        bytes = new Uint8Array(await resp.arrayBuffer());
+      } else {
+        bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      }
       const core = await import(prefix + '/core.js?v=' + Date.now());
       core.BOOK_LIMITS = Object.freeze({ ...core.BOOK_LIMITS, input: 256 * 1024 * 1024, text: 40_000_000, pages: 20000, expanded: 256 * 1024 * 1024 });
       const html = await import(prefix + '/html-pages.js?v=' + Date.now());
@@ -81,12 +99,12 @@ try {
       };
       const info = await html.readEpubAsHtmlPages(bytes, name, { onPage: async ({ rgba, idx }) => { await ship(rgba, 900, 1350, idx); } });
       return { total: info.count };
-    }, { name: basename(EPUB), b64: inputBytes.toString('base64'), prefix: SERVE_PREFIX });
+    }, { name: basename(EPUB), b64: FETCH_MODE ? '' : inputBytes.toString('base64'), prefix: SERVE_PREFIX, fetchUrl: FETCH_MODE ? '/.cache/epub-in/book.epub' : null });
     count = meta.total;
     console.log(`RENDER_DONE total=${count} encodeCalls=${n}`);
   }, { protocolTimeout: 14400000 });
 } catch (e) { console.log('ERROR', String(e && e.message || e)); process.exitCode = 2; }
-finally { await new Promise(r => server.close(r)); }
+finally { await new Promise(r => server.close(r)); if (serveDir) await unlink(join(serveDir, 'book.epub')).catch(() => {}); }
 
 if (count <= 0) { console.log('NO_PAGES'); process.exit(3); }
 
