@@ -77,7 +77,8 @@ jobs:
           echo "FILE_ID=$FILE_ID" >> "$GITHUB_ENV"
           echo "OUT_NAME=$OUT_NAME" >> "$GITHUB_ENV"
           echo "EXPECTED_SIZE=${EXPECTED_SIZE:-0}" >> "$GITHUB_ENV"
-          echo "resolved: FILE_ID=$FILE_ID OUT_NAME=$OUT_NAME EXPECTED_SIZE=${EXPECTED_SIZE:-0}"
+          echo "KIND=${KIND:-epub}" >> "$GITHUB_ENV"
+          echo "resolved: FILE_ID=$FILE_ID OUT_NAME=$OUT_NAME EXPECTED_SIZE=${EXPECTED_SIZE:-0} KIND=${KIND:-epub}"
 
       - uses: actions/setup-node@v4
         with:
