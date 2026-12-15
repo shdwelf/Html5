@@ -1,0 +1,45 @@
+OK /tmp/book.pdf 107384785 bytes sha256 61bab14c55d8f143429a4ac51df12ab47cb2050a17dce69b095ec1caa00f1d0c
+INPUT book.pdf bytes=107384785
+PAGES 800 (ghostscript render @ 150 dpi)
+[enc] page 20/800 c44 elapsed=19s
+[enc] page 40/800 c44 elapsed=36s
+[enc] page 60/800 c44 elapsed=53s
+[enc] page 80/800 c44 elapsed=71s
+[enc] page 100/800 c44 elapsed=88s
+[enc] page 120/800 c44 elapsed=105s
+[enc] page 140/800 c44 elapsed=122s
+[enc] page 160/800 c44 elapsed=139s
+[enc] page 180/800 c44 elapsed=156s
+[enc] page 200/800 c44 elapsed=173s
+[enc] page 220/800 c44 elapsed=190s
+[enc] page 240/800 c44 elapsed=207s
+[enc] page 260/800 c44 elapsed=225s
+[enc] page 280/800 c44 elapsed=242s
+[enc] page 300/800 c44 elapsed=259s
+[enc] page 320/800 c44 elapsed=276s
+[enc] page 340/800 c44 elapsed=293s
+[enc] page 360/800 c44 elapsed=311s
+[enc] page 380/800 c44 elapsed=328s
+[enc] page 400/800 c44 elapsed=345s
+[enc] page 420/800 c44 elapsed=362s
+[enc] page 440/800 c44 elapsed=379s
+[enc] page 460/800 c44 elapsed=397s
+[enc] page 480/800 c44 elapsed=414s
+[enc] page 500/800 c44 elapsed=431s
+[enc] page 520/800 c44 elapsed=449s
+[enc] page 540/800 c44 elapsed=466s
+[enc] page 560/800 c44 elapsed=484s
+[enc] page 580/800 c44 elapsed=502s
+[enc] page 600/800 c44 elapsed=520s
+[enc] page 620/800 c44 elapsed=538s
+[enc] page 640/800 c44 elapsed=556s
+[enc] page 660/800 c44 elapsed=575s
+[enc] page 680/800 c44 elapsed=593s
+[enc] page 700/800 c44 elapsed=611s
+[enc] page 720/800 c44 elapsed=629s
+[enc] page 740/800 c44 elapsed=647s
+[enc] page 760/800 c44 elapsed=665s
+[enc] page 780/800 c44 elapsed=683s
+[enc] page 800/800 c44 elapsed=701s
+RESULT pages=800 text=0 photo=800 outBytes=48437573 ratio=2.22x elapsed=702s
+OUT=/tmp/harris-sandiego-2022.djvu
