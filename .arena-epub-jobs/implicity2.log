@@ -1,0 +1,5 @@
+OK /tmp/book.epub 195636192 bytes sha256 ec7b987bc4b4b47860c138417ccc62c4c36ae0a3ea8867bc92d4703ac0623c57
+INPUT book.epub bytes=195636192
+FETCH_MODE: serving input via same-origin HTTP
+ERROR Missing ZIP central directory.
+NO_PAGES
