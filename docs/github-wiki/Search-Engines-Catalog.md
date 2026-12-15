@@ -2,23 +2,25 @@
 
 Field guide to search endpoints. **Type**: `own` = runs its own crawler/index, `metasearch` = aggregates other engines, `proxy` = repackages one upstream index, `archive`/`scholarly`/`code`/`ftp`/`gopher`/`gemini`/`usenet` = specialty corpora.
 
-> Only a handful of the entries run their own crawler. Everything else is a reseller — fine for privacy, useless when the upstream index drops a page.
+> **Own-crawler count — correction.** "1 of the 49 shown run their own crawler" is off by an order of magnitude: **14 of the 49 run their own general-web crawler** (13 live — Google, Bing, Yandex, Baidu, Seznam, Naver, Brave, Mojeek, Marginalia, Stract, Right Dao, Yep, Wiby — plus the dead Gigablast). DuckDuckGo runs DuckDuckBot on top of Bing, and Qwant abandoned its own index in 2020. The specialty corpora each index their own collection by definition. The "1" figure holds nowhere: it is **0** among the 22 metasearch/proxy resellers, not 1 among the 49. Everything that is not one of those 14 is a reseller — fine for privacy, useless when the upstream index drops a page.
+>
+> **Field test (kr0mecorp/+ORC hunt, Dec 2026):** for recovering dead 1990s small-web pages, the decisive endpoints were the **Wayback CDX API** (full capture enumeration + digests) and **archive.today**; live Google/Bing exact-phrase search was useless — the targets 404 and the engines had dropped them. Details in `kr0mecorp-deep-dive.md` §7.
 
 ## Metasearch & proxies
 
 | Name | Type | Index | URL | Status | Note |
 |---|---|---|---|---|---|
-| Dogpile | metasearch | aggregates Google, Bing, Yandex, DDG | https://www.dogpile.com/ | live | owned by System1, no own index |
+| Dogpile | metasearch | aggregates Google, Bing, Yandex, DDG | https://www.dogpile.com/ | live | the one from your list; owned by System1, no own index |
 | MetaGer | metasearch | aggregates, German nonprofit | https://metager.org/ | live | association-run, ad-free, strongest ethics of the metasearchers |
 | Startpage | proxy | Google | https://www.startpage.com/ | live | Google results, no Google logging |
 | DuckDuckGo | proxy | Bing + own crawler | https://duckduckgo.com/ | live | html.duckduckgo.com and lite. forms scrape cleanly; the html. endpoint 500s often |
 | Qwant | proxy | Bing (was own) | https://www.qwant.com/ | live | dropped its own index in 2020 |
 | Ecosia | proxy | Bing + Google | https://www.ecosia.org/ | live | tree-planting framing, resold index |
 | Whoogle | proxy | Google | https://whoogle.dcs0.hu/ | live | self-hostable Google proxy |
-| Presearch | metasearch | aggregates | https://presearch.com/ | live | token-incentivised |
+| Presearch | metasearch | aggregates | https://presearch.com/ | live | token-incentivised; likely the "pretershuman" in your list |
 | 4get | metasearch | aggregates | https://4get.ca/ | live | lightweight PHP proxy front-end |
 | LibreY | metasearch | aggregates | https://librey.org/ | live | SearXNG alternative, same idea |
-| SearXNG — baresearch.org | metasearch | aggregates 260+ | https://baresearch.org/ | live | US instance |
+| SearXNG — baresearch.org | metasearch | aggregates 260+ | https://baresearch.org/ | live | US; the instance on your list |
 | SearXNG — libresearch.space | metasearch | aggregates | https://libresearch.space/ | live | CA; returned useful results where others 500d |
 | SearXNG — search.utilibre.org | metasearch | aggregates, Bing-heavy | https://search.utilibre.org/ | live | 403s on format=json; plain HTML works |
 | SearXNG — searx.space | directory | lists instances | https://searx.space/ | live | 74 online instances indexed, uptime and TLS graded |
@@ -47,7 +49,7 @@ Field guide to search endpoints. **Type**: `own` = runs its own crawler/index, `
 
 | Name | Type | Index | URL | Status | Note |
 |---|---|---|---|---|---|
-| Wayback CDX API | archive | Internet Archive | https://web.archive.org/cdx/search/cdx?url= | live | returns JSON capture lists per URL |
+| Wayback CDX API | archive | Internet Archive | https://web.archive.org/cdx/search/cdx?url= | live | the tool used above — returns JSON capture lists per URL |
 | archive.today | archive | snapshot archive | https://archive.ph/ | live | on-demand captures, blocks crawlers aggressively |
 | Common Crawl index | archive | web corpus | https://index.commoncrawl.org/ | live | petabyte-scale crawl index, not a search UI |
 

@@ -15,7 +15,7 @@ This wiki is a guide to the `shdwelf/Html5` source repository, its research note
 ## Reference catalogs
 
 - [Free Services Catalog](Free-Services-Catalog) — free tiers and self-hostable options for cloud, email, hosting, shells, SSH tunnels, VPN, IRC, media, DNS, paste, monitoring, and a local AI lab; each row graded by durability.
-- [Search Engines Catalog](Search-Engines-Catalog) — metasearchers, proxies, the few genuine own-index crawlers, and archive/scholarly/code/ftp/gopher/gemini/usenet endpoints.
+- [Search Engines Catalog](Search-Engines-Catalog) — metasearchers, proxies, the 14 genuine own-index crawlers (13 live + Gigablast dead, not "1 of 49"), and archive/scholarly/code/ftp/gopher/gemini/usenet endpoints; with the kr0mecorp/+ORC field test (Wayback CDX decisive, live Google/Bing useless for dead small-web pages).
 - Both catalogs ship Base64 and uuencode copies under [`catalogs/`](https://github.com/shdwelf/Html5/tree/main/docs/github-wiki/catalogs) for transport; decode with the CyberChef kitchen.
 
 ## Research and evidence
