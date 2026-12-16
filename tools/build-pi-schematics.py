@@ -78,6 +78,8 @@ WALNUT_2B_PDF = SRC + "walnutpi/walnutpi-2/hardware/2B/schematic/walnutpi-2b-sch
 WALNUT_CM2_PDF = SRC + "walnutpi/walnutpi-2/hardware/CM2/cm2-io-board-schematic.pdf"
 
 # Orange Pi rows whose actual upstream .dts is in .cache/pi-catalogue/
+# (first 7 acquired with the catalogue; 7 more mirrored 2026-11-17 from
+# torvalds/linux tag v6.12 via the GitHub API — sha256 recorded in git log)
 ORANGE_ACQUIRED = {
     "Original (A20)": "sun7i-a20-orangepi.dts",
     "Mini": "sun7i-a20-orangepi-mini.dts",
@@ -86,10 +88,6 @@ ORANGE_ACQUIRED = {
     "Win": "sun50i-a64-orangepi-win.dts",
     "Zero Plus 2 H3": "sun8i-h3-orangepi-zero-plus2.dts",
     "Zero Plus 2 H5": "sun50i-h5-orangepi-zero-plus2.dts",
-}
-# Rows whose board name appears in the acquired upstream Linux v6.12 Allwinner
-# DTS names list (.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt).
-ORANGE_LISTED = {
     "Zero": "sun8i-h2-plus-orangepi-zero.dts",
     "R1": "sun8i-h2-plus-orangepi-r1.dts",
     "Lite": "sun8i-h3-orangepi-lite.dts",
@@ -98,6 +96,9 @@ ORANGE_LISTED = {
     "PC Plus": "sun8i-h3-orangepi-pc-plus.dts",
     "Plus 2E": "sun8i-h3-orangepi-plus2e.dts",
 }
+# Rows whose board name appears in the acquired upstream Linux v6.12 Allwinner
+# DTS names list (.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt).
+ORANGE_LISTED = {}
 BANANA_LISTED = {  # BPI-M2/M1/M1 Plus keep the stronger acquired-schematic class
     "BPI-M3": "sun8i-a83t-bananapi-m3.dts",
     "BPI-M2 Zero": "sun8i-h2-plus-bananapi-m2-zero.dts",

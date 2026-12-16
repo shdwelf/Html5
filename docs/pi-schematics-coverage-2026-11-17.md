@@ -23,8 +23,8 @@ evidence). The HTML is generated — edit the script.
 | `official-model-docs` | 17 | Other Pi-family rows (Pi 5, Zero 2 W, 400/500/500+, CM4S/CM5/Zero, IO boards, Pico family) backed by acquired official model-documentation adoc files — docs, not schematics |
 | `acquired-native-design` | 1 | **Radxa ROCK Pi N10**: PADS `.DSN`/`.pcb` V1.3 plus Altium `.SchDoc` ×6 + `.PcbDoc`/`.PrjPcb` — a full native design set in the cache |
 | `acquired-schematic` | 5 | **Banana Pi BPI-M1 / M1 Plus / M2** official schematic PDFs (BPI-SINOVOIP/BPI-Schematics); **WalnutPi 2B** reduced schematic PDF and **WalnutPi CM2 IO Board** (carrier) schematic PDF, mirrored from `github.com/walnutpi/walnutpi-2` via the GitHub API on 2026-11-17 — SHA-256 `ae6ee760…3b3afd` (24,865 B) and `c2c761ab…deeee` (675,767 B), both `%PDF-1.4`; CM2 module itself remains wiki-only |
-| `acquired-devicetree` | 7 | **Orange Pi** rows whose actual upstream Linux `.dts` is in `.cache/pi-catalogue/`: Original (A20), Mini, 2, Plus, Win, Zero Plus 2 H3, Zero Plus 2 H5 |
-| `kernel-devicetree-listed` | 20 | Board names in the acquired upstream Linux v6.12 Allwinner DTS names list: Orange Pi Zero/R1/Lite/One/PC/PC Plus/Plus 2E; Banana Pi M3/M2 Zero/M2 Plus/M2 Ultra/M2 Berry; FriendlyELEC NanoPi M1/M1 Plus/NEO/NEO Air/Duo2/R1 + ZeroPi; LeMaker Banana Pro |
+| `acquired-devicetree` | 14 | **Orange Pi** rows whose actual upstream Linux `.dts` is in `.cache/pi-catalogue/`: Original (A20), Mini, 2, Plus, Win, Zero Plus 2 H3/H5 (catalogue tranche) plus Zero, R1, Lite, One, PC, PC Plus, Plus 2E — mirrored 2026-11-17 from `torvalds/linux` tag **v6.12** via the GitHub API (blob SHAs recorded in git log) |
+| `kernel-devicetree-listed` | 13 | Board names in the acquired upstream Linux v6.12 Allwinner DTS names list with the file itself not yet mirrored: Banana Pi M3/M2 Zero/M2 Plus/M2 Ultra/M2 Berry; FriendlyELEC NanoPi M1/M1 Plus/NEO/NEO Air/Duo2/R1 + ZeroPi; LeMaker Banana Pro |
 | `acquired-bom` | 4 | **YuzukiPI-Chameleon** (BOM + H616/XR829/AXP313A datasheets), **YuzukiPI-Lizard** (BOM + 5 datasheets), and two cache extras with no catalogue row: **TINY200 r1 / r3** BOMs (kept visible, not silently merged) |
 | `acquired-datasheets` | 8 | **Blueberry-PI** 2-layer/4-layer (V3s etc.), **ART-Pi** (STM32H750 + components + dev manual), **PicoCalc** (AXP2101), **Luckfox Pico Pi A/A W/B/B W** (RV1103 + RV1106) |
 | `acquired-wiki` | 10 | **Sipeed** Lichee Zero/Nano/RV/RV Nano/ZeroPlus/4A + LonganPi 3H, **WalnutPi** 1B/ZeroW/CM1 maker-wiki hardware pages |
@@ -32,7 +32,20 @@ evidence). The HTML is generated — edit the script.
 | `none-recorded` | 270 | No design file recorded for these rows. **That is a finding, not a failure** — most are index-level catalogue entries whose makers never published schematics, or which were not yet checked |
 
 Total: 358 rows = 356 catalogue rows + 2 labelled cache extras.
-Tranche 2 promoted 27 rows out of `none-recorded` (297 → 270).
+Tranche 2 promoted 27 rows out of `none-recorded` (297 → 270); tranche 3 then
+moved 7 Orange Pi rows from `kernel-devicetree-listed` to `acquired-devicetree`
+by mirroring the actual files (listed 20 → 13, acquired 7 → 14).
+
+### Tranche 3 maker-org probes (2026-11-17, honest negatives)
+
+- **BPI-SINOVOIP/BPI-Schematics** tree re-enumerated: only M1, M1_Plus, M2 —
+  all already acquired. The repo carries no other boards.
+- **friendlyarm** (FriendlyELEC): org exists; its ~100 repos are Android HAL /
+  build repos (`android_hardware_amlogic_*`, …). **No board-schematic repo**
+  — FriendlyELEC publishes hardware documentation on its own wiki, not GitHub.
+- **orangepi-xuelong**: user and org both 404 on the GitHub API. Orange Pi
+  publishes hardware downloads on orangepi.org, which is outside sandbox
+  egress. No official GitHub hardware mirror found.
 
 ## Honest scope
 

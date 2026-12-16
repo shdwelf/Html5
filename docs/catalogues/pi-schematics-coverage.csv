@@ -123,20 +123,20 @@ PI0121,Banana Pi,BPI-OM7,embedded-appliance,none-recorded,,,primary-index,2026-1
 PI0122,Banana Pi,BPI-FSM1819D,embedded-controller,none-recorded,,,primary-index,2026-11-17
 PI0123,Banana Pi,BPI-VP10,embedded-controller,none-recorded,,,primary-index,2026-11-17
 PI0124,Banana Pi,BPI-JC10,embedded-controller,none-recorded,,,primary-index,2026-11-17
-PI0125,Orange Pi,Zero,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h2-plus-orangepi-zero.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0125,Orange Pi,Zero,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h2-plus-orangepi-zero.dts,.cache/pi-catalogue/sun8i-h2-plus-orangepi-zero.dts,primary-index,2026-11-17
 PI0126,Orange Pi,Zero LTS,sbc,none-recorded,,,primary-index,2026-11-17
 PI0127,Orange Pi,Zero Plus,sbc,none-recorded,,,primary-index,2026-11-17
 PI0128,Orange Pi,Zero 2,sbc,none-recorded,,,primary-index,2026-11-17
 PI0129,Orange Pi,Zero 2W,sbc,none-recorded,,,primary-index,2026-11-17
 PI0130,Orange Pi,Zero 3,sbc,none-recorded,,,primary-index,2026-11-17
-PI0131,Orange Pi,One,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-orangepi-one.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0131,Orange Pi,One,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h3-orangepi-one.dts,.cache/pi-catalogue/sun8i-h3-orangepi-one.dts,primary-index,2026-11-17
 PI0132,Orange Pi,One Plus,sbc,none-recorded,,,primary-index,2026-11-17
-PI0133,Orange Pi,Lite,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-orangepi-lite.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0133,Orange Pi,Lite,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h3-orangepi-lite.dts,.cache/pi-catalogue/sun8i-h3-orangepi-lite.dts,primary-index,2026-11-17
 PI0134,Orange Pi,Lite 2,sbc,none-recorded,,,primary-index,2026-11-17
-PI0135,Orange Pi,PC,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-orangepi-pc.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
-PI0136,Orange Pi,PC Plus,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-orangepi-pc-plus.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0135,Orange Pi,PC,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h3-orangepi-pc.dts,.cache/pi-catalogue/sun8i-h3-orangepi-pc.dts,primary-index,2026-11-17
+PI0136,Orange Pi,PC Plus,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h3-orangepi-pc-plus.dts,.cache/pi-catalogue/sun8i-h3-orangepi-pc-plus.dts,primary-index,2026-11-17
 PI0137,Orange Pi,PC 2,sbc,none-recorded,,,primary-index,2026-11-17
-PI0138,Orange Pi,Plus 2E,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-orangepi-plus2e.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0138,Orange Pi,Plus 2E,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h3-orangepi-plus2e.dts,.cache/pi-catalogue/sun8i-h3-orangepi-plus2e.dts,primary-index,2026-11-17
 PI0139,Orange Pi,Prime,sbc,none-recorded,,,primary-index,2026-11-17
 PI0140,Orange Pi,Win Plus,sbc,none-recorded,,,primary-index,2026-11-17
 PI0141,Orange Pi,2G-IoT,sbc,none-recorded,,,primary-index,2026-11-17
@@ -163,7 +163,7 @@ PI0161,Orange Pi,Plus 2,sbc,none-recorded,,,primary-kernel-source,2026-11-17
 PI0162,Orange Pi,Win,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun50i-a64-orangepi-win.dts,.cache/pi-catalogue/sun50i-a64-orangepi-win.dts,primary-kernel-source,2026-11-17
 PI0163,Orange Pi,Zero Plus 2 H3,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h3-orangepi-zero-plus2.dts,.cache/pi-catalogue/sun8i-h3-orangepi-zero-plus2.dts,primary-kernel-source,2026-11-17
 PI0164,Orange Pi,Zero Plus 2 H5,sbc,acquired-devicetree,upstream Linux device tree (acquired): sun50i-h5-orangepi-zero-plus2.dts,.cache/pi-catalogue/sun50i-h5-orangepi-zero-plus2.dts,primary-kernel-source,2026-11-17
-PI0165,Orange Pi,R1,network-computer,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h2-plus-orangepi-r1.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0165,Orange Pi,R1,network-computer,acquired-devicetree,upstream Linux device tree (acquired): sun8i-h2-plus-orangepi-r1.dts,.cache/pi-catalogue/sun8i-h2-plus-orangepi-r1.dts,primary-index,2026-11-17
 PI0166,Orange Pi,R1 Plus,network-computer,none-recorded,,,primary-index,2026-11-17
 PI0167,Orange Pi,R1 Plus LTS,network-computer,none-recorded,,,primary-index,2026-11-17
 PI0168,Orange Pi,800,keyboard-computer,none-recorded,,,primary-index,2026-11-17
