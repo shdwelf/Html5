@@ -7,6 +7,9 @@
 # delete the dispatch JSONs re-trigger the workflow but no-op (nothing added).
 name: djvu-convert
 
+permissions:
+  contents: write
+
 on:
   push:
     paths:
