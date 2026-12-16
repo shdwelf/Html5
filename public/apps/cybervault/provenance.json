@@ -39,7 +39,7 @@
     },
     "companions/cyberchef/index.html": {
       "bytes": 1996704,
-      "sha256": "b6a6d5436cddb77f6e1d98a37273f5c555cd038373435532a0225455bedb7624"
+      "sha256": "e91e691559861a0ad40e445891a4a97b91ccbb51770e5b5db2c7cc008553cdcb"
     },
     "companions/cyberchef/vendor/bwip-js.LICENSE": {
       "bytes": 1122,
@@ -1034,8 +1034,8 @@
       "sha256": "4e860106f3733b11f5b2bd5d0ec66f600967c3d9db2d3e438bf9e44b71915e02"
     },
     "companions/wikiinajar/docs.json": {
-      "bytes": 3604820,
-      "sha256": "c67544f6990decc1c2541dc31c0f2b71872eed19074784145abe27c1957a26e9"
+      "bytes": 3666572,
+      "sha256": "cfb45875714076f9afd837e124546d6726e6ab596c2dd8ae0d9d982f37d2a01b"
     },
     "companions/wikiinajar/field-atlas/README.md": {
       "bytes": 1687,
@@ -2655,7 +2655,7 @@
     },
     "companions.json": {
       "bytes": 1943,
-      "sha256": "3d627679873453b1448eb92861054c0efd54fc79b8c05d1673e2a759c0f35ee1"
+      "sha256": "46d33a01e574f881c3afdf6eb00c286a5440e82d46186c450b42e9b3b02ed557"
     },
     "manifest.toml": {
       "bytes": 345,

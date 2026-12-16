@@ -9,7 +9,7 @@
       "source": "public/apps/cyberchef",
       "files": 5,
       "bytes": 3340177,
-      "treeSha256": "475bf271328b28a80b1ffd84d0fbc8dcf5935844d55a057255f2118472997e97"
+      "treeSha256": "bf9c4f3ade9f5ace5ae1ccc3a913016c4c9adbe1e2f3a077d0031ed6249f5492"
     },
     {
       "id": "wikiInAJar",
@@ -17,8 +17,8 @@
       "name": "Wiki in a Jar",
       "source": "public/apps/wikiinajar",
       "files": 283,
-      "bytes": 21868903,
-      "treeSha256": "160f03c94be162f0b4e55905493e5938fe5a3daed055a4b719eb88a0b55f0dca"
+      "bytes": 21930655,
+      "treeSha256": "5873210e1080f240b5b2c13a8a036642d3a63e67c3c9183f3be64c79dd2f58b2"
     },
     {
       "id": "yubNub",
