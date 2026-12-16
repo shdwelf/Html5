@@ -33,6 +33,8 @@ ACQ_SCHEM = "acquired-schematic"
 ACQ_SCHEM_PTR = "acquired-schematic-pointer"
 ACQ_BOM = "acquired-bom"
 ACQ_DATA = "acquired-datasheets"
+ACQ_DTS = "acquired-devicetree"
+KERNEL_DTS = "kernel-devicetree-listed"
 ACQ_WIKI = "acquired-wiki"
 REVIEW = "review-metadata"
 NONE = "none-recorded"
@@ -68,6 +70,53 @@ WALNUT_WIKI = {"1B": "walnutpi_1/intro/hw-parameter.md", "ZeroW": "walnutpi_1/ge
                "CM1": "walnutpi_1/getting_start/cm1-peripherals.md", "CM2": "walnutpi_2/getting_start/cm2-peripherals.md"}
 LUCKFOX = {"Pi A", "Pi A W", "Pi B", "Pi B W"}
 
+# 2026-11-17 tranche 2: WalnutPi 2B reduced schematic + CM2 IO-board schematic
+# mirrored from github.com/walnutpi/walnutpi-2 (GitHub API, base64); SHA-256:
+# 2B  ae6ee760f7bf3a80b78fa2a870cc7417b79c68b888574722a9da5cfeda3b3afd (24,865 B)
+# CM2 c2c761abd9b7ab4beaabd816cf04c70b38480aba3d66ffbad927834f152deeee (675,767 B)
+WALNUT_2B_PDF = SRC + "walnutpi/walnutpi-2/hardware/2B/schematic/walnutpi-2b-sch-reduced.pdf"
+WALNUT_CM2_PDF = SRC + "walnutpi/walnutpi-2/hardware/CM2/cm2-io-board-schematic.pdf"
+
+# Orange Pi rows whose actual upstream .dts is in .cache/pi-catalogue/
+ORANGE_ACQUIRED = {
+    "Original (A20)": "sun7i-a20-orangepi.dts",
+    "Mini": "sun7i-a20-orangepi-mini.dts",
+    "2": "sun8i-h3-orangepi-2.dts",
+    "Plus": "sun8i-h3-orangepi-plus.dts",
+    "Win": "sun50i-a64-orangepi-win.dts",
+    "Zero Plus 2 H3": "sun8i-h3-orangepi-zero-plus2.dts",
+    "Zero Plus 2 H5": "sun50i-h5-orangepi-zero-plus2.dts",
+}
+# Rows whose board name appears in the acquired upstream Linux v6.12 Allwinner
+# DTS names list (.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt).
+ORANGE_LISTED = {
+    "Zero": "sun8i-h2-plus-orangepi-zero.dts",
+    "R1": "sun8i-h2-plus-orangepi-r1.dts",
+    "Lite": "sun8i-h3-orangepi-lite.dts",
+    "One": "sun8i-h3-orangepi-one.dts",
+    "PC": "sun8i-h3-orangepi-pc.dts",
+    "PC Plus": "sun8i-h3-orangepi-pc-plus.dts",
+    "Plus 2E": "sun8i-h3-orangepi-plus2e.dts",
+}
+BANANA_LISTED = {  # BPI-M2/M1/M1 Plus keep the stronger acquired-schematic class
+    "BPI-M3": "sun8i-a83t-bananapi-m3.dts",
+    "BPI-M2 Zero": "sun8i-h2-plus-bananapi-m2-zero.dts",
+    "BPI-M2 Plus": "sun8i-h3-bananapi-m2-plus.dts (+v1.2)",
+    "BPI-M2 Ultra": "sun8i-r40-bananapi-m2-ultra.dts",
+    "BPI-M2 Berry": "sun8i-v40-bananapi-m2-berry.dts",
+}
+NANOPI_LISTED = {
+    "NanoPi M1": "sun8i-h3-nanopi-m1.dts",
+    "NanoPi M1 Plus": "sun8i-h3-nanopi-m1-plus.dts",
+    "NanoPi NEO": "sun8i-h3-nanopi-neo.dts",
+    "NanoPi NEO Air": "sun8i-h3-nanopi-neo-air.dts",
+    "NanoPi Duo2": "sun8i-h3-nanopi-duo2.dts",
+    "NanoPi R1": "sun8i-h3-nanopi-r1.dts",
+    "ZeroPi": "sun8i-h3-zeropi.dts",
+}
+LEMAKER_LISTED = {"Banana Pro": "sun7i-a20-bananapro.dts"}
+DTS_LIST = ".cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt"
+
 
 def coverage_for(family, model):
     """Return (coverage, artifacts, refs) for one catalogue row."""
@@ -93,9 +142,13 @@ def coverage_for(family, model):
                 [SRC + "radxa/hw-design/rockpi_n10/", "github.com/radxa/hw-design"])
     if family == "WalnutPi":
         if model == "2B":
-            return (ACQ_SCHEM_PTR,
-                    ["schematic README pointer (PDF itself not yet mirrored)"],
-                    [SRC + "walnutpi/walnutpi-2/hardware/2B/schematic/README.txt"])
+            return (ACQ_SCHEM,
+                    ["reduced schematic PDF (mirrored, sha256 ae6ee760…3b3afd)"],
+                    [WALNUT_2B_PDF, "github.com/walnutpi/walnutpi-2"])
+        if model == "CM2":
+            return (ACQ_SCHEM,
+                    ["CM2 IO Board (carrier) schematic PDF (mirrored, sha256 c2c761ab…deeee); module itself wiki-only"],
+                    [WALNUT_CM2_PDF, "github.com/walnutpi/walnutpi-2"])
         if model in WALNUT_WIKI:
             return (ACQ_WIKI, ["maker wiki hardware pages (acquired)"],
                     [SRC + "walnutpi/walnutpi_wiki/docs/" + WALNUT_WIKI[model]])
@@ -126,6 +179,27 @@ def coverage_for(family, model):
     if family == "Sipeed Lichee / Longan" and model in SIPEED_WIKI:
         return (ACQ_WIKI, ["maker wiki hardware page (acquired)"],
                 [SRC + "sipeed/sipeed_wiki/docs/hardware/en/" + SIPEED_WIKI[model]])
+    if family == "Orange Pi":
+        if model in ORANGE_ACQUIRED:
+            return (ACQ_DTS,
+                    ["upstream Linux device tree (acquired): " + ORANGE_ACQUIRED[model]],
+                    [".cache/pi-catalogue/" + ORANGE_ACQUIRED[model]])
+        if model in ORANGE_LISTED:
+            return (KERNEL_DTS,
+                    ["board DTS name in acquired upstream Linux v6.12 list: " + ORANGE_LISTED[model]],
+                    [DTS_LIST])
+    if family == "Banana Pi" and model in BANANA_LISTED:
+        return (KERNEL_DTS,
+                ["board DTS name in acquired upstream Linux v6.12 list: " + BANANA_LISTED[model]],
+                [DTS_LIST])
+    if family == "FriendlyELEC NanoPi / ZeroPi" and model in NANOPI_LISTED:
+        return (KERNEL_DTS,
+                ["board DTS name in acquired upstream Linux v6.12 list: " + NANOPI_LISTED[model]],
+                [DTS_LIST])
+    if family == "LeMaker Banana" and model in LEMAKER_LISTED:
+        return (KERNEL_DTS,
+                ["board DTS name in acquired upstream Linux v6.12 list: " + LEMAKER_LISTED[model]],
+                [DTS_LIST])
     return (NONE, [], [])
 
 
@@ -195,8 +269,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   td{padding:5px 8px;border-bottom:1px solid #2a2115;vertical-align:top}
   tr.sel td{background:#2b2114}
   tbody tr:hover td{background:#251c10;cursor:pointer}
-  .cov-official-reduced,.cov-acquired-native-design,.cov-acquired-schematic{color:var(--ok)}
-  .cov-official-pointer,.cov-official-model-docs,.cov-acquired-bom,.cov-acquired-datasheets,.cov-acquired-schematic-pointer,.cov-acquired-wiki{color:var(--a)}
+  .cov-official-reduced,.cov-acquired-native-design,.cov-acquired-schematic,.cov-acquired-devicetree{color:var(--ok)}
+  .cov-official-pointer,.cov-official-model-docs,.cov-acquired-bom,.cov-acquired-datasheets,.cov-acquired-schematic-pointer,.cov-acquired-wiki,.cov-kernel-devicetree-listed{color:var(--a)}
   .cov-review-metadata{color:var(--b)} .cov-none-recorded{color:var(--dim)}
   #detail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px;font-size:12.5px;display:none}
   #detail h3{margin:0 0 6px;font-size:14px}
@@ -217,11 +291,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 This register answers the actual question: for every named board in the
 <a href="docs/pi-computers-catalogue.md">356-row Pi hardware catalogue</a>, what design
 documentation exists and where is it? <b>Classes:</b>
-<span style="color:var(--ok)">official-reduced / acquired-native-design / acquired-schematic</span> =
-real wiring diagrams (9 official Raspberry Pi reduced schematics on datasheets.raspberrypi.org;
-Radxa ROCK Pi N10 PADS+Altium set; Banana Pi M1/M1_Plus/M2 PDFs — all local or linked);
-<span style="color:var(--a)">acquired-bom / acquired-datasheets / acquired-wiki / official-pointer</span> =
-BOMs, datasheets, maker docs, or a pointer to the Compute Module schematic section;
+<span style="color:var(--ok)">official-reduced / acquired-native-design / acquired-schematic / acquired-devicetree</span> =
+real wiring diagrams or board-level device trees (9 official Raspberry Pi reduced schematics on
+datasheets.raspberrypi.org; Radxa ROCK Pi N10 PADS+Altium set; Banana Pi M1/M1_Plus/M2 PDFs;
+WalnutPi 2B reduced + CM2 IO-board schematic PDFs mirrored from the maker's GitHub;
+7 Orange Pi upstream .dts files);
+<span style="color:var(--a)">acquired-bom / acquired-datasheets / acquired-wiki / official-pointer / kernel-devicetree-listed</span> =
+BOMs, datasheets, maker docs, a pointer to the Compute Module schematic section, or a board name
+in the acquired upstream Linux v6.12 Allwinner DTS list;
 <span style="color:var(--b)">review-metadata</span> = review notes only;
 <span style="color:var(--dim)">none-recorded</span> = no design file recorded — that is a finding, not a failure.
 No live downloads: sandbox egress is limited to GitHub/npm/PyPI, so nothing new was fetched.

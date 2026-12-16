@@ -14,7 +14,7 @@ exists, and where?**
 (no network; inputs are the catalogue CSV plus curated rules grounded in local
 evidence). The HTML is generated — edit the script.
 
-## Coverage classes and counts (2026-11-17)
+## Coverage classes and counts (2026-11-17, tranche 2)
 
 | Class | Rows | What it means |
 | --- | --- | --- |
@@ -22,15 +22,17 @@ evidence). The HTML is generated — edit the script.
 | `official-pointer` | 4 | Compute Module 1/3/3+/4 — the same README points to a Compute Module schematics section; not individually verified here |
 | `official-model-docs` | 17 | Other Pi-family rows (Pi 5, Zero 2 W, 400/500/500+, CM4S/CM5/Zero, IO boards, Pico family) backed by acquired official model-documentation adoc files — docs, not schematics |
 | `acquired-native-design` | 1 | **Radxa ROCK Pi N10**: PADS `.DSN`/`.pcb` V1.3 plus Altium `.SchDoc` ×6 + `.PcbDoc`/`.PrjPcb` — a full native design set in the cache |
-| `acquired-schematic` | 3 | **Banana Pi BPI-M1 / M1 Plus / M2** official schematic PDFs (BPI-SINOVOIP/BPI-Schematics) |
-| `acquired-schematic-pointer` | 1 | **WalnutPi 2B**: schematic README pointer acquired; the PDF itself is not yet mirrored |
+| `acquired-schematic` | 5 | **Banana Pi BPI-M1 / M1 Plus / M2** official schematic PDFs (BPI-SINOVOIP/BPI-Schematics); **WalnutPi 2B** reduced schematic PDF and **WalnutPi CM2 IO Board** (carrier) schematic PDF, mirrored from `github.com/walnutpi/walnutpi-2` via the GitHub API on 2026-11-17 — SHA-256 `ae6ee760…3b3afd` (24,865 B) and `c2c761ab…deeee` (675,767 B), both `%PDF-1.4`; CM2 module itself remains wiki-only |
+| `acquired-devicetree` | 7 | **Orange Pi** rows whose actual upstream Linux `.dts` is in `.cache/pi-catalogue/`: Original (A20), Mini, 2, Plus, Win, Zero Plus 2 H3, Zero Plus 2 H5 |
+| `kernel-devicetree-listed` | 20 | Board names in the acquired upstream Linux v6.12 Allwinner DTS names list: Orange Pi Zero/R1/Lite/One/PC/PC Plus/Plus 2E; Banana Pi M3/M2 Zero/M2 Plus/M2 Ultra/M2 Berry; FriendlyELEC NanoPi M1/M1 Plus/NEO/NEO Air/Duo2/R1 + ZeroPi; LeMaker Banana Pro |
 | `acquired-bom` | 4 | **YuzukiPI-Chameleon** (BOM + H616/XR829/AXP313A datasheets), **YuzukiPI-Lizard** (BOM + 5 datasheets), and two cache extras with no catalogue row: **TINY200 r1 / r3** BOMs (kept visible, not silently merged) |
 | `acquired-datasheets` | 8 | **Blueberry-PI** 2-layer/4-layer (V3s etc.), **ART-Pi** (STM32H750 + components + dev manual), **PicoCalc** (AXP2101), **Luckfox Pico Pi A/A W/B/B W** (RV1103 + RV1106) |
-| `acquired-wiki` | 11 | **Sipeed** Lichee Zero/Nano/RV/RV Nano/ZeroPlus/4A + LonganPi 3H, **WalnutPi** 1B/ZeroW/CM1/CM2 maker-wiki hardware pages |
+| `acquired-wiki` | 10 | **Sipeed** Lichee Zero/Nano/RV/RV Nano/ZeroPlus/4A + LonganPi 3H, **WalnutPi** 1B/ZeroW/CM1 maker-wiki hardware pages |
 | `review-metadata` | 3 | ClockworkPi GameShell / DevTerm / uConsole — review JSONs only, no design files |
-| `none-recorded` | 297 | No design file recorded for these rows. **That is a finding, not a failure** — most are index-level catalogue entries whose makers never published schematics, or which were not yet checked |
+| `none-recorded` | 270 | No design file recorded for these rows. **That is a finding, not a failure** — most are index-level catalogue entries whose makers never published schematics, or which were not yet checked |
 
 Total: 358 rows = 356 catalogue rows + 2 labelled cache extras.
+Tranche 2 promoted 27 rows out of `none-recorded` (297 → 270).
 
 ## Honest scope
 
@@ -40,8 +42,13 @@ Total: 358 rows = 356 catalogue rows + 2 labelled cache extras.
   official Raspberry Pi datasheet links listed in the acquired README.
 - `official-reduced` links are the manufacturer's own **reduced** schematics —
   power/connector detail, intentionally not full board Gerbers.
+- `kernel-devicetree-listed` is name-level evidence: the board appears in an
+  acquired upstream kernel source list. It says the kernel project knows the
+  board; it is **not** a schematic, and the catalogue's own rule stands —
+  a device tree does not establish stock, support or driver completeness.
 - A `none-recorded` row does not prove a schematic does not exist; it means
-  none is recorded in this workspace. The natural next tranche is re-querying
-  the highest-value families (Orange Pi device trees are already acquired in
-  `.cache/pi-catalogue/`; maker schematic portals) against that class.
+  none is recorded in this workspace. The next natural tranche: mirror the
+  remaining upstream Orange Pi `.dts` files named in the list (5 more families
+  already identified), and probe maker GitHub orgs for the highest-value
+  `none-recorded` rows the way the WalnutPi PDFs were recovered.
 - No prices, stock or availability are asserted anywhere in the register.
