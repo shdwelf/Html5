@@ -17,6 +17,7 @@ app/data home (`public/apps/…`, `data/vincennes/djvu/`, `assets/sgv/`,
 | `google_drive/txt/` | World Almanac `.txt`, `vmail.eml.txt` |
 | `google_drive/eml/` | `v-mail-pack-all.eml`, `vmail.eml` (plus `vmail.eml.txt` in `txt/`). **Git bookkeeping:** these three were once tracked by mistake (commit f44a29b5) even though `google_drive/` is gitignored; they were **untracked 2026-12-16** (`git rm --cached`) so the index matches the drop-zone convention. Content unchanged on disk. |
 | `google_drive/patch/` | `cyberchef-sse-hash-lab.patch` (repo work artifact) |
+| `google_drive/gpub/` | Gempub conversions (2026-12-16): Asuka + World English Bible — see [epub-to-gpub-conversion-2026-12-16.md](epub-to-gpub-conversion-2026-12-16.md) |
 
 **Duplicates:** SHA-256 over every loose file — no exact duplicates, nothing
 deleted. The 96 DjVu copies under `apps/html5-offline-launcher/app/build/…`
