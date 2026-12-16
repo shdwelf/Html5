@@ -96,13 +96,13 @@ ORANGE_ACQUIRED = {
     "PC Plus": "sun8i-h3-orangepi-pc-plus.dts",
     "Plus 2E": "sun8i-h3-orangepi-plus2e.dts",
 }
-# Rows whose board name appears in the acquired upstream Linux v6.12 Allwinner
-# DTS names list (.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt).
+# Rows whose board DTS file is mirrored in .cache/pi-catalogue/ (tranche 3,
+# 2026-12-16, from torvalds/linux tag v6.12 via the GitHub API).
 ORANGE_LISTED = {}
 BANANA_LISTED = {  # BPI-M2/M1/M1 Plus keep the stronger acquired-schematic class
     "BPI-M3": "sun8i-a83t-bananapi-m3.dts",
     "BPI-M2 Zero": "sun8i-h2-plus-bananapi-m2-zero.dts",
-    "BPI-M2 Plus": "sun8i-h3-bananapi-m2-plus.dts (+v1.2)",
+    "BPI-M2 Plus": "sun8i-h3-bananapi-m2-plus.dts (+ sun8i-h3-bananapi-m2-plus-v1.2.dts)",
     "BPI-M2 Ultra": "sun8i-r40-bananapi-m2-ultra.dts",
     "BPI-M2 Berry": "sun8i-v40-bananapi-m2-berry.dts",
 }
@@ -190,17 +190,17 @@ def coverage_for(family, model):
                     ["board DTS name in acquired upstream Linux v6.12 list: " + ORANGE_LISTED[model]],
                     [DTS_LIST])
     if family == "Banana Pi" and model in BANANA_LISTED:
-        return (KERNEL_DTS,
-                ["board DTS name in acquired upstream Linux v6.12 list: " + BANANA_LISTED[model]],
-                [DTS_LIST])
+        return (ACQ_DTS,
+                ["upstream Linux device tree (acquired, mirrored 2026-12-16): " + BANANA_LISTED[model]],
+                [".cache/pi-catalogue/"])
     if family == "FriendlyELEC NanoPi / ZeroPi" and model in NANOPI_LISTED:
-        return (KERNEL_DTS,
-                ["board DTS name in acquired upstream Linux v6.12 list: " + NANOPI_LISTED[model]],
-                [DTS_LIST])
+        return (ACQ_DTS,
+                ["upstream Linux device tree (acquired, mirrored 2026-12-16): " + NANOPI_LISTED[model]],
+                [".cache/pi-catalogue/"])
     if family == "LeMaker Banana" and model in LEMAKER_LISTED:
-        return (KERNEL_DTS,
-                ["board DTS name in acquired upstream Linux v6.12 list: " + LEMAKER_LISTED[model]],
-                [DTS_LIST])
+        return (ACQ_DTS,
+                ["upstream Linux device tree (acquired, mirrored 2026-12-16): " + LEMAKER_LISTED[model]],
+                [".cache/pi-catalogue/"])
     return (NONE, [], [])
 
 
@@ -296,10 +296,9 @@ documentation exists and where is it? <b>Classes:</b>
 real wiring diagrams or board-level device trees (9 official Raspberry Pi reduced schematics on
 datasheets.raspberrypi.org; Radxa ROCK Pi N10 PADS+Altium set; Banana Pi M1/M1_Plus/M2 PDFs;
 WalnutPi 2B reduced + CM2 IO-board schematic PDFs mirrored from the maker's GitHub;
-7 Orange Pi upstream .dts files);
-<span style="color:var(--a)">acquired-bom / acquired-datasheets / acquired-wiki / official-pointer / kernel-devicetree-listed</span> =
-BOMs, datasheets, maker docs, a pointer to the Compute Module schematic section, or a board name
-in the acquired upstream Linux v6.12 Allwinner DTS list;
+27 upstream Allwinner .dts files — Orange Pi, Banana Pi, FriendlyELEC NanoPi/ZeroPi, LeMaker);
+<span style="color:var(--a)">acquired-bom / acquired-datasheets / acquired-wiki / official-pointer</span> =
+BOMs, datasheets, maker docs, or a pointer to the Compute Module schematic section;
 <span style="color:var(--b)">review-metadata</span> = review notes only;
 <span style="color:var(--dim)">none-recorded</span> = no design file recorded — that is a finding, not a failure.
 No live downloads: sandbox egress is limited to GitHub/npm/PyPI, so nothing new was fetched.

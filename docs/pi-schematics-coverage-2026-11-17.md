@@ -23,8 +23,8 @@ evidence). The HTML is generated — edit the script.
 | `official-model-docs` | 17 | Other Pi-family rows (Pi 5, Zero 2 W, 400/500/500+, CM4S/CM5/Zero, IO boards, Pico family) backed by acquired official model-documentation adoc files — docs, not schematics |
 | `acquired-native-design` | 1 | **Radxa ROCK Pi N10**: PADS `.DSN`/`.pcb` V1.3 plus Altium `.SchDoc` ×6 + `.PcbDoc`/`.PrjPcb` — a full native design set in the cache |
 | `acquired-schematic` | 5 | **Banana Pi BPI-M1 / M1 Plus / M2** official schematic PDFs (BPI-SINOVOIP/BPI-Schematics); **WalnutPi 2B** reduced schematic PDF and **WalnutPi CM2 IO Board** (carrier) schematic PDF, mirrored from `github.com/walnutpi/walnutpi-2` via the GitHub API on 2026-11-17 — SHA-256 `ae6ee760…3b3afd` (24,865 B) and `c2c761ab…deeee` (675,767 B), both `%PDF-1.4`; CM2 module itself remains wiki-only |
-| `acquired-devicetree` | 14 | **Orange Pi** rows whose actual upstream Linux `.dts` is in `.cache/pi-catalogue/`: Original (A20), Mini, 2, Plus, Win, Zero Plus 2 H3/H5 (catalogue tranche) plus Zero, R1, Lite, One, PC, PC Plus, Plus 2E — mirrored 2026-11-17 from `torvalds/linux` tag **v6.12** via the GitHub API (blob SHAs recorded in git log) |
-| `kernel-devicetree-listed` | 13 | Board names in the acquired upstream Linux v6.12 Allwinner DTS names list with the file itself not yet mirrored: Banana Pi M3/M2 Zero/M2 Plus/M2 Ultra/M2 Berry; FriendlyELEC NanoPi M1/M1 Plus/NEO/NEO Air/Duo2/R1 + ZeroPi; LeMaker Banana Pro |
+| `acquired-devicetree` | 27 | **Orange Pi** rows whose actual upstream Linux `.dts` is in `.cache/pi-catalogue/`: Original (A20), Mini, 2, Plus, Win, Zero Plus 2 H3/H5 (catalogue tranche) plus Zero, R1, Lite, One, PC, PC Plus, Plus 2E (mirrored 2026-11-17) — plus the tranche-4 upgrade (2026-12-16): **Banana Pi** M3, M2 Zero, M2 Plus (+v1.2), M2 Ultra, M2 Berry; **FriendlyELEC** NanoPi M1/M1 Plus/NEO/NEO Air/Duo2/R1 + ZeroPi; **LeMaker** Banana Pro — all mirrored from `torvalds/linux` tag **v6.12** via the GitHub API (blob SHAs recorded in git log) |
+| `kernel-devicetree-listed` | 0 | *Class emptied 2026-12-16*: the remaining 13 name-listed boards all had their actual `.dts` files mirrored, so every listed board is now `acquired-devicetree`. |
 | `acquired-bom` | 4 | **YuzukiPI-Chameleon** (BOM + H616/XR829/AXP313A datasheets), **YuzukiPI-Lizard** (BOM + 5 datasheets), and two cache extras with no catalogue row: **TINY200 r1 / r3** BOMs (kept visible, not silently merged) |
 | `acquired-datasheets` | 8 | **Blueberry-PI** 2-layer/4-layer (V3s etc.), **ART-Pi** (STM32H750 + components + dev manual), **PicoCalc** (AXP2101), **Luckfox Pico Pi A/A W/B/B W** (RV1103 + RV1106) |
 | `acquired-wiki` | 10 | **Sipeed** Lichee Zero/Nano/RV/RV Nano/ZeroPlus/4A + LonganPi 3H, **WalnutPi** 1B/ZeroW/CM1 maker-wiki hardware pages |
@@ -34,7 +34,31 @@ evidence). The HTML is generated — edit the script.
 Total: 358 rows = 356 catalogue rows + 2 labelled cache extras.
 Tranche 2 promoted 27 rows out of `none-recorded` (297 → 270); tranche 3 then
 moved 7 Orange Pi rows from `kernel-devicetree-listed` to `acquired-devicetree`
-by mirroring the actual files (listed 20 → 13, acquired 7 → 14).
+by mirroring the actual files (listed 20 → 13, acquired 7 → 14); tranche 4
+(2026-12-16) mirrored the remaining 13 listed `.dts` files and **emptied the
+`kernel-devicetree-listed` class entirely** (acquired-devicetree 14 → 27).
+
+### Tranche 4 (2026-12-16) — the 14 mirrored .dts files
+
+| File | git blob sha (12) | bytes |
+| --- | --- | --- |
+| sun8i-a83t-bananapi-m3.dts | 32e811fa23e2 | 9,735 |
+| sun8i-h2-plus-bananapi-m2-zero.dts | d3a7c9fa23e4 | 6,204 |
+| sun8i-h3-bananapi-m2-plus.dts | 195a75da13f1 | 2,167 |
+| sun8i-h3-bananapi-m2-plus-v1.2.dts | fc4a8c3d084d | 299 |
+| sun8i-r40-bananapi-m2-ultra.dts | cd2351acc32f | 7,555 |
+| sun8i-v40-bananapi-m2-berry.dts | 6575ef274453 | 7,169 |
+| sun8i-h3-nanopi-m1.dts | 69243dcb30a6 | 2,772 |
+| sun8i-h3-nanopi-m1-plus.dts | 59bd0746acf8 | 4,046 |
+| sun8i-h3-nanopi-neo.dts | df71fab3cf4e | 2,475 |
+| sun8i-h3-nanopi-neo-air.dts | 6d85370e04f1 | 3,996 |
+| sun8i-h3-nanopi-duo2.dts | 2b0566d4b386 | 3,609 |
+| sun8i-h3-nanopi-r1.dts | 870649760f70 | 3,463 |
+| sun8i-h3-zeropi.dts | 7d3e7323b661 | 2,808 |
+| sun7i-a20-bananapro.dts | e22f0e8bb17a | 4,855 |
+
+(13 catalogue rows upgraded; 14 files because BPI-M2 Plus has two upstream
+revisions, base and v1.2.)
 
 ### Tranche 3 maker-org probes (2026-11-17, honest negatives)
 
@@ -55,13 +79,15 @@ by mirroring the actual files (listed 20 → 13, acquired 7 → 14).
   official Raspberry Pi datasheet links listed in the acquired README.
 - `official-reduced` links are the manufacturer's own **reduced** schematics —
   power/connector detail, intentionally not full board Gerbers.
-- `kernel-devicetree-listed` is name-level evidence: the board appears in an
-  acquired upstream kernel source list. It says the kernel project knows the
-  board; it is **not** a schematic, and the catalogue's own rule stands —
-  a device tree does not establish stock, support or driver completeness.
+- `kernel-devicetree-listed` was name-level evidence and has now been
+  **eliminated as a class** (2026-12-16): every board whose name appeared in
+  the acquired upstream Linux v6.12 Allwinner DTS names list has had its
+  actual `.dts` mirrored into `.cache/pi-catalogue/`. A device tree is still
+  not a schematic, and the catalogue's own rule stands — it does not establish
+  stock, support or driver completeness.
 - A `none-recorded` row does not prove a schematic does not exist; it means
-  none is recorded in this workspace. The next natural tranche: mirror the
-  remaining upstream Orange Pi `.dts` files named in the list (5 more families
-  already identified), and probe maker GitHub orgs for the highest-value
-  `none-recorded` rows the way the WalnutPi PDFs were recovered.
+  none is recorded in this workspace. With the Allwinner .dts set exhausted,
+  the next natural tranche is to probe maker GitHub orgs for the
+  highest-value `none-recorded` rows the way the WalnutPi PDFs were
+  recovered.
 - No prices, stock or availability are asserted anywhere in the register.

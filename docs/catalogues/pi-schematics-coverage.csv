@@ -35,15 +35,15 @@ PI0033,Banana Pi,BPI-M2,sbc,acquired-schematic,schematic PDF,.cache/pi-component
 PI0034,Banana Pi,BPI-M1,sbc,acquired-schematic,schematic PDF,.cache/pi-components/sources/BPI-SINOVOIP/BPI-Schematics/M1/M1-Schematic.pdf; github.com/BPI-SINOVOIP/BPI-Schematics,primary-index,2026-11-17
 PI0035,Banana Pi,BPI-M1 Plus,sbc,acquired-schematic,schematic PDF,.cache/pi-components/sources/BPI-SINOVOIP/BPI-Schematics/M1_Plus/M1_Plus-Schematic.pdf; github.com/BPI-SINOVOIP/BPI-Schematics,primary-index,2026-11-17
 PI0036,Banana Pi,BPI-M1 Super,sbc,none-recorded,,,primary-index,2026-11-17
-PI0037,Banana Pi,BPI-M2 Plus,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-bananapi-m2-plus.dts (+v1.2),.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
-PI0038,Banana Pi,BPI-M2 Zero,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h2-plus-bananapi-m2-zero.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
-PI0039,Banana Pi,BPI-M2 Ultra,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-r40-bananapi-m2-ultra.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
-PI0040,Banana Pi,BPI-M2 Berry,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-v40-bananapi-m2-berry.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0037,Banana Pi,BPI-M2 Plus,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-bananapi-m2-plus.dts (+ sun8i-h3-bananapi-m2-plus-v1.2.dts)",.cache/pi-catalogue/,primary-index,2026-11-17
+PI0038,Banana Pi,BPI-M2 Zero,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h2-plus-bananapi-m2-zero.dts",.cache/pi-catalogue/,primary-index,2026-11-17
+PI0039,Banana Pi,BPI-M2 Ultra,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-r40-bananapi-m2-ultra.dts",.cache/pi-catalogue/,primary-index,2026-11-17
+PI0040,Banana Pi,BPI-M2 Berry,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-v40-bananapi-m2-berry.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0041,Banana Pi,BPI-M2 Magic,sbc,none-recorded,,,primary-index,2026-11-17
 PI0042,Banana Pi,BPI-M2 Pro,sbc,none-recorded,,,primary-index,2026-11-17
 PI0043,Banana Pi,BPI-M2S,sbc,none-recorded,,,primary-index,2026-11-17
 PI0044,Banana Pi,BPI-M2C,sbc,none-recorded,,,primary-index,2026-11-17
-PI0045,Banana Pi,BPI-M3,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-a83t-bananapi-m3.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0045,Banana Pi,BPI-M3,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-a83t-bananapi-m3.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0046,Banana Pi,BPI-M4,sbc,none-recorded,,,primary-index,2026-11-17
 PI0047,Banana Pi,BPI-M4 Berry,sbc,none-recorded,,,primary-index,2026-11-17
 PI0048,Banana Pi,BPI-M4 Zero,sbc,none-recorded,,,primary-index,2026-11-17
@@ -198,11 +198,11 @@ PI0196,FriendlyELEC NanoPi / ZeroPi,NanoPi Fire3,sbc,none-recorded,,,primary-ind
 PI0197,FriendlyELEC NanoPi / ZeroPi,NanoPi S2,sbc,none-recorded,,,primary-index,2026-11-17
 PI0198,FriendlyELEC NanoPi / ZeroPi,NanoPi A64,sbc,none-recorded,,,primary-index,2026-11-17
 PI0199,FriendlyELEC NanoPi / ZeroPi,NanoPi Duo,sbc,none-recorded,,,primary-index,2026-11-17
-PI0200,FriendlyELEC NanoPi / ZeroPi,NanoPi Duo2,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-nanopi-duo2.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0200,FriendlyELEC NanoPi / ZeroPi,NanoPi Duo2,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-nanopi-duo2.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0201,FriendlyELEC NanoPi / ZeroPi,NanoPi K1 Plus,sbc,none-recorded,,,primary-index,2026-11-17
 PI0202,FriendlyELEC NanoPi / ZeroPi,NanoPi K2,sbc,none-recorded,,,primary-index,2026-11-17
-PI0203,FriendlyELEC NanoPi / ZeroPi,NanoPi M1,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-nanopi-m1.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
-PI0204,FriendlyELEC NanoPi / ZeroPi,NanoPi M1 Plus,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-nanopi-m1-plus.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0203,FriendlyELEC NanoPi / ZeroPi,NanoPi M1,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-nanopi-m1.dts",.cache/pi-catalogue/,primary-index,2026-11-17
+PI0204,FriendlyELEC NanoPi / ZeroPi,NanoPi M1 Plus,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-nanopi-m1-plus.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0205,FriendlyELEC NanoPi / ZeroPi,NanoPi M2,sbc,none-recorded,,,primary-index,2026-11-17
 PI0206,FriendlyELEC NanoPi / ZeroPi,NanoPi M2A,sbc,none-recorded,,,primary-index,2026-11-17
 PI0207,FriendlyELEC NanoPi / ZeroPi,NanoPi M3,sbc,none-recorded,,,primary-index,2026-11-17
@@ -212,19 +212,19 @@ PI0210,FriendlyELEC NanoPi / ZeroPi,NanoPi M4B,sbc,none-recorded,,,primary-index
 PI0211,FriendlyELEC NanoPi / ZeroPi,NanoPi M5,sbc,none-recorded,,,primary-index,2026-11-17
 PI0212,FriendlyELEC NanoPi / ZeroPi,NanoPi M6,sbc,none-recorded,,,primary-index,2026-11-17
 PI0213,FriendlyELEC NanoPi / ZeroPi,NanoPi M6V2,sbc,none-recorded,,,primary-index,2026-11-17
-PI0214,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-nanopi-neo.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0214,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-nanopi-neo.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0215,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO2,sbc,none-recorded,,,primary-index,2026-11-17
 PI0216,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO2 Black,sbc,none-recorded,,,primary-index,2026-11-17
 PI0217,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO3,sbc,none-recorded,,,primary-index,2026-11-17
 PI0218,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO3 Plus,sbc,none-recorded,,,primary-index,2026-11-17
 PI0219,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO4,sbc,none-recorded,,,primary-index,2026-11-17
-PI0220,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Air,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-nanopi-neo-air.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0220,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Air,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-nanopi-neo-air.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0221,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Plus2,sbc,none-recorded,,,primary-index,2026-11-17
 PI0222,FriendlyELEC NanoPi / ZeroPi,NanoPi Zero2,sbc,none-recorded,,,primary-index,2026-11-17
-PI0223,FriendlyELEC NanoPi / ZeroPi,ZeroPi,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-zeropi.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0223,FriendlyELEC NanoPi / ZeroPi,ZeroPi,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-zeropi.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0224,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Core,som,none-recorded,,,primary-index,2026-11-17
 PI0225,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Core2,som,none-recorded,,,primary-index,2026-11-17
-PI0226,FriendlyELEC NanoPi / ZeroPi,NanoPi R1,network-computer,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun8i-h3-nanopi-r1.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-index,2026-11-17
+PI0226,FriendlyELEC NanoPi / ZeroPi,NanoPi R1,network-computer,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun8i-h3-nanopi-r1.dts",.cache/pi-catalogue/,primary-index,2026-11-17
 PI0227,FriendlyELEC NanoPi / ZeroPi,NanoPi R1S-H3,network-computer,none-recorded,,,primary-index,2026-11-17
 PI0228,FriendlyELEC NanoPi / ZeroPi,NanoPi R1S-H5,network-computer,none-recorded,,,primary-index,2026-11-17
 PI0229,FriendlyELEC NanoPi / ZeroPi,NanoPi R2S,network-computer,none-recorded,,,primary-index,2026-11-17
@@ -342,7 +342,7 @@ PI0340,Atomic Pi,Atomic Pi,sbc,none-recorded,,,primary-product,2026-11-17
 PI0341,Purple Pi,R1 / IDO-SBC2D06,network-computer,none-recorded,,,primary-product,2026-11-17
 PI0342,Purple Pi,OH,sbc,none-recorded,,,secondary-hands-on,2026-11-17
 PI0343,Purple Pi,OH Pro,sbc,none-recorded,,,secondary-hands-on,2026-11-17
-PI0344,LeMaker Banana,Banana Pro,sbc,kernel-devicetree-listed,board DTS name in acquired upstream Linux v6.12 list: sun7i-a20-bananapro.dts,.cache/pi-catalogue/linux-v6.12-allwinner-dts-names.txt,primary-project,2026-11-17
+PI0344,LeMaker Banana,Banana Pro,sbc,acquired-devicetree,"upstream Linux device tree (acquired, mirrored 2026-12-16): sun7i-a20-bananapro.dts",.cache/pi-catalogue/,primary-project,2026-11-17
 PI0345,Lemon Pi,Lemon Pi,sbc,none-recorded,,,secondary-historical,2026-11-17
 PI0346,Roseapple Pi,Roseapple Pi,sbc,none-recorded,,,secondary-historical,2026-11-17
 PI0347,ART-Pi,ART-Pi,microcontroller,acquired-datasheets,"STM32H750 datasheet; component PDFs AW9364, W25Q128; dev manual (zh, acquired)",.cache/pi-components/sources/RT-Thread-Studio/sdk-bsp-stm32h750-realthread-artpi/; .cache/pi-components/sources/ART-Pi/website/docs/development/,primary-project,2026-11-17
