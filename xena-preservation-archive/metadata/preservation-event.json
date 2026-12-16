@@ -1,0 +1,51 @@
+{
+  "preservationEvent": {
+    "eventType": "normalization",
+    "eventDateTime": "2026-12-15T00:00:00Z",
+    "eventDetail": "Assembled the kr0mecorp / +ORC / byzantium recovery artifacts into a Xena-inspired preservation package. Source objects were copied byte-identically; no content was transformed, decrypted, or re-encoded. Transport encodings (base64, uuencode) were regenerated and round-trip verified before inclusion.",
+    "eventOutcome": "success",
+    "linkingAgent": "arena-agent (shdwelf/Html5)",
+    "scopeNote": "Xena-inspired in the limited house sense used elsewhere in this repository (see docs/fna102b-xena-preservation.md): retains source objects and records a preservation event. It is NOT processed by Xena (National Archives of Australia) and is not a native .xena object."
+  },
+  "sourceObjects": [
+    {
+      "file": "data/original/kr0mecorp-deep-dive.md",
+      "role": "primary analysis",
+      "description": "Provenance walkthrough of the kr0mecorp hidden.html riddle (Tripod 1998, open) and +ORC's 1996 heraldic riddle, documenting the 2026-12-14 recovery of Basilisk's four-part found series from Wayback captures on two Australian mirrors (home.aone.net.au/byzantium and challis). All 1997-2003 quotations are verbatim from live Wayback captures with capture timestamps and SHA-1 digests."
+    },
+    {
+      "file": "data/original/kr0mecorp-deep-dive.md.b64",
+      "role": "transport encoding",
+      "description": "Base64 (76-column) transport copy of the deep-dive, byte-exact; decode with base64 -d."
+    },
+    {
+      "file": "data/original/kr0mecorp-deep-dive.md.uue",
+      "role": "transport encoding",
+      "description": "Classic uuencode (mode 644) transport copy, byte-exact; decode with any uudecode."
+    },
+    {
+      "file": "data/original/fna102b-xena-preservation.md",
+      "role": "house pattern reference",
+      "description": "The established Xena-inspired BagIt preservation pattern this package follows (source-object retention + documented renditions + preservation event)."
+    },
+    {
+      "file": "data/original/search-engines-catalog.md",
+      "role": "methodology reference",
+      "description": "Search-endpoint field guide; records which endpoints actually recover dead 1990s small-web pages (Wayback CDX decisive; live Google/Bing useless)."
+    }
+  ],
+  "recoveryTargets": {
+    "kr0mecorp-hidden.html": {
+      "status": "open, unverifiable",
+      "note": "Target host died with the Monolith redirect service December 1998; no candidate answer can be checked against the original gate."
+    },
+    "orc-found-series": {
+      "status": "recovered 2026-12-14",
+      "note": "found.html, found1.html, found2.html, found4.html recovered from Wayback captures; found3.html treated as never-published. nederlander.jpg located on aone (digest 5KSZ2QIHZZ7KZNFQ5DIJDNJEMQD7YEYN) but not yet mirrored."
+    }
+  },
+  "exclusions": [
+    "nederlander.jpg binary not mirrored (sandbox binary fetch blocked); location and digest recorded in kr0mecorp-deep-dive.md section 9.",
+    "No garbled/encrypted member was decrypted; no DRM removed."
+  ]
+}

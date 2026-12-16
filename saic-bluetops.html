@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAIC Bluetops Atlas — award register, sources DB, KML, sourcecheck</title>
+<style>
+  :root{--bg:#0f141b;--panel:#182230;--ink:#dfe7ef;--dim:#8fa1b3;--line:#2a3a4d;--a:#4fc3f7;--b:#ffd54f;--c:#ef9a9a;--ok:#81c784}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+  header{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  h1{font-size:16px;margin:0}
+  .tag{color:var(--dim);font-size:12px}
+  .tabs{margin-left:auto}
+  .tabs button{font-size:13px;padding:5px 14px}
+  .tabs button.on{background:#14304a;border-color:var(--a)}
+  .banner{background:#23200f;color:var(--b);padding:6px 14px;font-size:12px;border-bottom:1px solid var(--line)}
+  #wrap{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:calc(100vh - 90px)}
+  #side{border-right:1px solid var(--line);padding:10px;background:var(--panel)}
+  #main{padding:10px;overflow:auto}
+  fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:8px}
+  legend{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  label{display:block;font-size:11px;color:var(--dim);margin:4px 0 2px}
+  input,select,textarea{width:100%;background:#0d131a;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 6px;font-size:13px}
+  button{background:#1d2c3d;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:13px;cursor:pointer;margin:2px 2px 2px 0}
+  button:hover{border-color:var(--a)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th{position:sticky;top:0;background:#101823;text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+  th .dir{color:var(--a)}
+  td{padding:5px 8px;border-bottom:1px solid #1d2937;vertical-align:top}
+  tr.sel td{background:#16202e}
+  tbody tr:hover td{background:#131d2a;cursor:pointer}
+  .g{font-weight:700;border-radius:3px;padding:0 5px}
+  .gA,.live{color:var(--ok)} .gB,.degraded{color:var(--b)} .gC,.dead{color:var(--c)}
+  .demo{color:var(--dim);font-size:10px;border:1px solid var(--dim);border-radius:3px;padding:0 3px;margin-left:4px}
+  #map{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;margin:8px 0 4px}
+  .cell{aspect-ratio:1.2;border:1px solid var(--line);border-radius:3px;font-size:9.5px;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:#101823}
+  .cell:hover{border-color:var(--a)}
+  .cell.on{border-color:var(--a);background:#14304a;color:var(--ink)}
+  .cell .n{font-size:11px;font-weight:700;color:var(--a)}
+  #detail,#sdetail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px;font-size:12.5px;display:none}
+  #detail h3,#sdetail h3{margin:0 0 6px;font-size:14px}
+  #detail dl,#sdetail dl{display:grid;grid-template-columns:150px 1fr;gap:2px 10px;margin:0}
+  #detail dt,#sdetail dt{color:var(--dim)} #detail dd,#sdetail dd{margin:0;word-break:break-word}
+  #status,#sstatus{color:var(--dim);font-size:12px;margin:6px 0}
+  a{color:var(--a)}
+  @media(max-width:900px){#wrap{grid-template-columns:1fr}#side{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>SAIC Bluetops Atlas</h1>
+  <span class="tag">award register · bluetops.net schema · sources DB · IndexedDB · offline webxdc</span>
+  <span class="tabs"><button id="tabbtn-awards" class="on">Awards</button><button id="tabbtn-sources">Search sources</button></span>
+</header>
+<div class="banner" id="banner">Loading…</div>
+
+<div id="tab-awards">
+<div id="wrap">
+  <div id="side">
+    <fieldset><legend>Filters</legend>
+      <label>Text</label><input id="fq" placeholder="contractor, title, PIID…">
+      <div class="row2">
+        <div><label>Agency</label><select id="fagency"></select></div>
+        <div><label>State</label><select id="fstate"></select></div>
+      </div>
+      <div class="row2">
+        <div><label>Grade</label><select id="fgrade"><option value="">any</option><option>A</option><option>B</option><option>C</option></select></div>
+        <div><label>Kind</label><select id="fkind"><option value="">any</option><option value="award">award</option><option value="vehicle">vehicle</option></select></div>
+      </div>
+      <div class="row2">
+        <div><label>Min amount $</label><input id="fmin" type="number" min="0" placeholder="1000000"></div>
+        <div><label>Date window</label><input id="fdate" placeholder="YYYY-MM-DD.."></div>
+      </div>
+      <button id="fclear">clear filters</button>
+    </fieldset>
+    <fieldset><legend>Import (CSV / JSON, bluetops headers)</legend>
+      <textarea id="imp" rows="4" placeholder='FSC Code,To,Title,Contract Number,Award Amount,Award Date,Awarding Agency,Source&#10;A - R&D,"ACME CORP, AUSTIN TX","DEMO",FA0000-26-C-0001,$4,200,000,010226,"Dept of the Air Force",FedBizOpps'></textarea>
+      <button id="doimp">import rows</button><span id="impr" class="tag"></span>
+    </fieldset>
+    <fieldset><legend>Export</legend>
+      <button id="expkml">KML (filtered)</button>
+      <button id="expcsv">CSV (filtered)</button>
+      <button id="reverify">re-verify grades</button>
+    </fieldset>
+    <fieldset><legend>Model</legend>
+      <div class="tag" style="line-height:1.6">
+        One row per award action — the GCI Blue Tops shape: FSC, To, Title, POC, SOL,
+        Contract&nbsp;Number, Line, Amount, Award&nbsp;Date (MMDDYY), POP, Awarding&nbsp;Agency,
+        Source, Posted&nbsp;Date. Bluetops listed DoD+DHS awards &gt;$1M daily, archived 30 days.
+        Grades: <b class="g gA">A</b> PIID+value+date+named feed ·
+        <b class="g gB">B</b> PIID or URL · <b class="g gC">C</b> minimal.
+        Grades mark identifier completeness, not truth of figure.
+      </div>
+    </fieldset>
+  </div>
+  <div id="main">
+    <div id="status"></div>
+    <div id="map"></div>
+    <table id="tbl"><thead></thead><tbody></tbody></table>
+    <div id="detail"></div>
+  </div>
+</div>
+</div>
+
+<div id="tab-sources" style="display:none">
+<div id="wrap">
+  <div id="side">
+    <fieldset><legend>Filters</legend>
+      <label>Text</label><input id="sq" placeholder="name, url, note…">
+      <div class="row2">
+        <div><label>Type</label><select id="stype"></select></div>
+        <div><label>Status</label><select id="sstatus2"><option value="">any</option><option>live</option><option>degraded</option><option>dead</option></select></div>
+      </div>
+      <button id="sclear">clear filters</button>
+    </fieldset>
+    <fieldset><legend>Export</legend>
+      <button id="sexpcsv">CSV (filtered)</button>
+      <button id="sreverify">re-check status</button>
+    </fieldset>
+    <fieldset><legend>About</legend>
+      <div class="tag" style="line-height:1.6">
+        The search-source catalog resumed from the backlog: metasearch, proxy,
+        own-index, archive, scholarly, code, FTP, gopher/gemini/usenet and API
+        sources — plus the four award feeds that replace bluetops today.
+        <span class="live">live</span> / <span class="degraded">degraded</span> /
+        <span class="dead">dead</span> are structural status stamps; re-check
+        restamps the date without pretending a fetch happened offline.
+      </div>
+    </fieldset>
+  </div>
+  <div id="main">
+    <div id="sstatus"></div>
+    <table id="stbl"><thead></thead><tbody></tbody></table>
+    <div id="sdetail"></div>
+  </div>
+</div>
+</div>
+
+<script>
+"use strict";
+/*SEED-BEGIN*/
+const SEED=[
+{id:"amcom-express",kind:"vehicle",fsc:"",contractor:"SAIC",title:"AMCOM EXPRESS (GSA BPA)",piid:"W31P4Q-18-A-0011; W31P4Q-18-A-0026",amount:null,date:"",pop:"Redstone Arsenal AL",agency:"U.S. Army Aviation and Missile Command (AMCOM)",office:"AMCOM",source:"saic.com",posted:"",state:"AL",lat:34.6543,lon:-86.6593,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/amcom-express-gsa-bpa",notes:"BPA on GSA MAS; advisory & assistance services. SIN 541715 / 541330.",flags:""},
+{id:"ites-3s",kind:"vehicle",fsc:"",contractor:"SAIC",title:"Army ITES-3S",piid:"W52P1J-18-D-A075",amount:null,date:"",pop:"Aberdeen Proving Ground MD",agency:"U.S. Army (ACC-APG)",office:"ACC-APG",source:"saic.com",posted:"",state:"MD",lat:39.4632,lon:-76.1641,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/ites-3s",notes:"Army preferred source for full-range IT services/solutions, CONUS & OCONUS.",flags:""},
+{id:"army-rs3",kind:"vehicle",fsc:"",contractor:"SAIC",title:"Army RS3",piid:"W15P7T-19-D-0186",amount:null,date:"",pop:"Aberdeen Proving Ground MD",agency:"U.S. Army (ACC-APG)",office:"ACC-APG",source:"saic.com",posted:"",state:"MD",lat:39.4632,lon:-76.1641,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/army-rs3",notes:"Responsive Strategic Sourcing for Services; IDIQ PBA; RDT&E, logistics, training.",flags:""},
+{id:"eagle-ii",kind:"vehicle",fsc:"",contractor:"SAIC (prime)",title:"DHS EAGLE II",piid:"HSHQDC-14-D-E2024",amount:null,date:"",pop:"Washington DC",agency:"Department of Homeland Security",office:"DHS HQ",source:"saic.com",posted:"",state:"DC",lat:38.9072,lon:-77.0369,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/eagle-ii",notes:"Department-wide IT solutions vehicle.",flags:""},
+{id:"dtic-iac-mac",kind:"vehicle",fsc:"A - Research & Development",contractor:"SAIC",title:"DTIC IAC MAC",piid:"FA8075-18-D-0007",amount:null,date:"",pop:"Fort Belvoir VA",agency:"Defense Technical Information Center (DoD)",office:"DTIC",source:"saic.com",posted:"",state:"VA",lat:38.6993,lon:-77.1515,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/dtic-iac-mac",notes:"RDT&E + advisory services; defense systems, cyber/IS, homeland defense domains.",flags:""},
+{id:"alliant-2",kind:"vehicle",fsc:"",contractor:"SAIC",title:"GSA Alliant 2 (GWAC)",piid:"47QTCK18D0001",amount:null,date:"",pop:"Washington DC",agency:"General Services Administration",office:"GSA",source:"saic.com",posted:"",state:"DC",lat:38.8977,lon:-77.0365,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/gsa-alliant-2",notes:"Multiple-award IDIQ; comprehensive IT services.",flags:""},
+{id:"alliant-3",kind:"vehicle",fsc:"",contractor:"SAIC",title:"GSA Alliant 3 (GWAC)",piid:"47QTCB26D0003",amount:null,date:"",pop:"Washington DC",agency:"General Services Administration",office:"GSA",source:"saic.com",posted:"",state:"DC",lat:38.8977,lon:-77.0365,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/gsa-alliant-3",notes:"Multiple-award IDIQ; IT services incl. emerging tech, all federal agencies.",flags:""},
+{id:"astro",kind:"vehicle",fsc:"",contractor:"SAIC",title:"GSA ASTRO (Pools 1-10)",piid:"",amount:null,date:"",pop:"Washington DC",agency:"General Services Administration",office:"GSA FAS",source:"saic.com",posted:"",state:"DC",lat:38.8977,lon:-77.0365,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/astro",notes:"Family of 10 MA-IDIQs; manned/unmanned systems, robotics, platforms, land/air/sea/space.",flags:""},
+{id:"gsa-mas",kind:"vehicle",fsc:"",contractor:"SAIC",title:"GSA Multiple Award Schedule",piid:"47QRAA25D0052",amount:null,date:"",pop:"Washington DC",agency:"General Services Administration",office:"GSA FAS",source:"saic.com",posted:"",state:"DC",lat:38.8977,lon:-77.0365,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/gsa-mas",notes:"Consolidated MAS. Supersedes prior GS-00F-002CA (2020).",flags:""},
+{id:"gsa-mas-prior",kind:"vehicle",fsc:"",contractor:"SAIC",title:"GSA MAS (prior, superseded)",piid:"GS-00F-002CA",amount:null,date:"",pop:"Washington DC",agency:"General Services Administration",office:"GSA FAS",source:"saic.com (2020 PDF)",posted:"",state:"DC",lat:38.8977,lon:-77.0365,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/gsa-mas",notes:"Historical register entry; superseded by 47QRAA25D0052.",flags:"·historical"},
+{id:"oasis-plus",kind:"vehicle",fsc:"",contractor:"SAIC",title:"GSA OASIS+",piid:"47QRCA25DU287",amount:null,date:"",pop:"Washington DC",agency:"General Services Administration",office:"GSA",source:"saic.com",posted:"",state:"DC",lat:38.8977,lon:-77.0365,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/gsa-oasis-plus",notes:"Governmentwide multi-award IDIQ; services-based solutions.",flags:""},
+{id:"sewp-v",kind:"vehicle",fsc:"",contractor:"SAIC",title:"NASA SEWP V (GWAC)",piid:"NNG15SC21B; NNG15SC52B",amount:null,date:"",pop:"Washington DC",agency:"NASA (SEWP Program Office)",office:"NASA SEWP",source:"saic.com",posted:"",state:"DC",lat:38.883,lon:-77.0164,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/nasa-sewp-v",notes:"IDIQ GWAC; $20B ceiling per contract; IT products/solutions/services + as-a-service.",flags:""},
+{id:"sewp-vi",kind:"vehicle",fsc:"",contractor:"SAIC",title:"NASA SEWP VI (GWAC)",piid:"80TECH26D0483",amount:null,date:"",pop:"Washington DC",agency:"NASA (SEWP Program Office)",office:"NASA SEWP",source:"saic.com",posted:"",state:"DC",lat:38.883,lon:-77.0164,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/nasa-sewp-vi",notes:"ITC/AV solutions and services, federal agencies + approved contractors.",flags:""},
+{id:"netcents2-netops",kind:"vehicle",fsc:"",contractor:"SAIC",title:"NETCENTS-2 NetOps",piid:"FA8732-15-D-0048",amount:null,date:"",pop:"Maxwell AFB (Gunter Annex) AL",agency:"Department of the Air Force",office:"USAF",source:"saic.com",posted:"",state:"AL",lat:32.3979,lon:-86.2559,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/netcents-2",notes:"Full & open IDIQ; network operations, infrastructure, SOA implementation.",flags:""},
+{id:"netcents2-eism",kind:"vehicle",fsc:"",contractor:"SAIC",title:"NETCENTS-2 EISM",piid:"FA877111D1001",amount:null,date:"",pop:"Maxwell AFB (Gunter Annex) AL",agency:"Department of the Air Force",office:"USAF",source:"saic.com",posted:"",state:"AL",lat:32.3979,lon:-86.2559,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/netcents-2-eism",notes:"Enterprise integration & service management; air staff, MAJCOMs, DRUs.",flags:""},
+{id:"dbits",kind:"vehicle",fsc:"",contractor:"SAIC",title:"Texas DIR DBITS",piid:"DIR-CPO-5008",amount:null,date:"",pop:"Austin TX",agency:"Texas Department of Information Resources",office:"Texas DIR",source:"saic.com",posted:"",state:"TX",lat:30.2672,lon:-97.7431,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/dbits",notes:"DIR Cooperative Contracts; Deliverables-Based IT Services.",flags:""},
+{id:"seaport-nxg",kind:"vehicle",fsc:"",contractor:"SAIC",title:"SeaPort-NxG (Next Generation)",piid:"N00178-19-D-8470",amount:null,date:"",pop:"Washington Navy Yard DC",agency:"NAVSEA Warfare Centers (U.S. Navy)",office:"NAVSEA",source:"saic.com",posted:"",state:"DC",lat:38.873,lon:-76.9967,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/seaport-nxg",notes:"MAC; web-based e-business procurement portal; performance-based services.",flags:""},
+{id:"uspto-boss",kind:"vehicle",fsc:"",contractor:"SAIC",title:"USPTO BOSS",piid:"",amount:null,date:"",pop:"Alexandria VA",agency:"U.S. Patent and Trademark Office",office:"USPTO",source:"saic.com",posted:"",state:"VA",lat:38.8018,lon:-77.0639,evidence:"https://www.saic.com/who-we-serve/contracts-and-schedules/uspto-boss",notes:"DevSecOps; Agile teams; DME + O&M of USPTO products.",flags:""},
+{id:"bt-1000043",kind:"award",fsc:"A - Research & Development",contractor:"COMPOSITE ENGINEERING, INC., UNMANNED SYSTEMS DIVISION, SACRAMENTO CA",title:"A-- GREMLINS - NEW START",piid:"FA865016C7617",amount:3873739,date:"2016-03-23",pop:"XX",agency:"Department of the Air Force; Air Force Materiel Command; AFRL/RQK - WPAFB, Wright-Patterson AFB OH",office:"AFRL/RQK",source:"FedBizOpps (via bluetops.net capture 20160713152056)",posted:"2016-03-23",state:"OH",lat:39.8262,lon:-84.0487,evidence:"https://web.archive.org/web/20160713152056/http://bluetops.net/BlueTopDisplay.aspx?award_id=1000043",notes:"Bluetops schema reference row (award_id=1000043). POC J. Briggs / M. Voiles, WPAFB.",flags:"·archive-sample"}
+];
+/*SEED-END*/
+
+/*SOURCES-BEGIN*/
+const SOURCES=[
+{name:"Dogpile",type:"metasearch",idx:"aggregates Google, Bing, Yandex, DDG",url:"https://www.dogpile.com/",status:"live",note:"Owned by System1, no own index"},
+{name:"MetaGer",type:"metasearch",idx:"aggregates, German nonprofit",url:"https://metager.org/",status:"live",note:"Association-run, ad-free, strongest ethics of the metasearchers"},
+{name:"Startpage",type:"proxy",idx:"Google",url:"https://www.startpage.com/",status:"live",note:"Google results, no Google logging"},
+{name:"DuckDuckGo",type:"proxy",idx:"Bing + own crawler",url:"https://duckduckgo.com/",status:"live",note:"html.duckduckgo.com and lite. forms scrape cleanly; the html. endpoint 500s often"},
+{name:"Brave Search",type:"own",idx:"own index",url:"https://search.brave.com/",status:"live",note:"Largest genuinely independent index after Google/Bing"},
+{name:"Mojeek",type:"own",idx:"own index since 2004",url:"https://www.mojeek.com/",status:"live",note:"The only long-running fully independent crawler; small but real"},
+{name:"Marginalia",type:"own",idx:"own index, non-commercial bias",url:"https://search.marginalia.nu/",status:"live",note:"Small-web and text-heavy pages; ideal for docs and personal sites"},
+{name:"Stract",type:"own",idx:"own index, open source",url:"https://stract.com/",status:"live",note:"Independent, source on GitHub"},
+{name:"Right Dao",type:"own",idx:"own index",url:"https://rightdao.com/",status:"live",note:"Small index, fast"},
+{name:"Yep",type:"own",idx:"own index",url:"https://yep.com/",status:"live",note:"Ahrefs-backed"},
+{name:"Wiby",type:"own",idx:"own curated index",url:"https://wiby.me/",status:"live",note:"Hand-curated old-web pages only"},
+{name:"SearXNG — baresearch.org",type:"metasearch",idx:"aggregates 260+",url:"https://baresearch.org/",status:"live",note:"US instance"},
+{name:"SearXNG — libresearch.space",type:"metasearch",idx:"aggregates",url:"https://libresearch.space/",status:"live",note:"CA; returned useful results where others 500d"},
+{name:"SearXNG — search.utilibre.org",type:"metasearch",idx:"aggregates, Bing-heavy",url:"https://search.utilibre.org/",status:"live",note:"403s on format=json; plain HTML works"},
+{name:"SearXNG — searx.space",type:"directory",idx:"lists instances",url:"https://searx.space/",status:"live",note:"74 online instances indexed, uptime and TLS graded"},
+{name:"4get",type:"metasearch",idx:"aggregates",url:"https://4get.ca/",status:"live",note:"Lightweight PHP proxy front-end"},
+{name:"LibreY",type:"metasearch",idx:"aggregates",url:"https://librey.org/",status:"live",note:"SearXNG alternative, same idea"},
+{name:"Whoogle",type:"proxy",idx:"Google",url:"https://whoogle.dcs0.hu/",status:"live",note:"Self-hostable Google proxy"},
+{name:"Qwant",type:"proxy",idx:"Bing (was own)",url:"https://www.qwant.com/",status:"live",note:"Dropped its own index in 2020"},
+{name:"Ecosia",type:"proxy",idx:"Bing + Google",url:"https://www.ecosia.org/",status:"live",note:"Tree-planting framing, resold index"},
+{name:"Presearch",type:"metasearch",idx:"aggregates",url:"https://presearch.com/",status:"live",note:"Token-incentivised"},
+{name:"Wayback CDX API",type:"archive",idx:"Internet Archive",url:"https://web.archive.org/cdx/search/cdx?url=",status:"live",note:"Returns JSON capture lists per URL; used for the bluetops/inteldesk research"},
+{name:"archive.today",type:"archive",idx:"snapshot archive",url:"https://archive.ph/",status:"live",note:"On-demand captures, blocks crawlers aggressively"},
+{name:"Common Crawl index",type:"archive",idx:"web corpus",url:"https://index.commoncrawl.org/",status:"live",note:"Petabyte-scale crawl index, not a search UI"},
+{name:"BASE",type:"scholarly",idx:"aggregates repositories",url:"https://www.base-search.net/",status:"live",note:"300M+ academic records"},
+{name:"CORE",type:"scholarly",idx:"aggregates OA papers",url:"https://core.ac.uk/",status:"live",note:"Open-access full text"},
+{name:"OpenAlex",type:"scholarly",idx:"own metadata index",url:"https://openalex.org/",status:"live",note:"Replaced MS Academic Graph"},
+{name:"Semantic Scholar",type:"scholarly",idx:"own index",url:"https://www.semanticscholar.org/",status:"live",note:"Citation graph"},
+{name:"grep.app",type:"code",idx:"own code index",url:"https://grep.app/",status:"live",note:"Literal code search across GitHub"},
+{name:"Sourcegraph",type:"code",idx:"own code index",url:"https://sourcegraph.com/search",status:"live",note:"Regex, multi-repo"},
+{name:"GitHub code search",type:"code",idx:"own",url:"https://github.com/search?type=code",status:"live",note:"Needs login for full results"},
+{name:"FilePursuit",type:"ftp/web files",idx:"open dir index",url:"https://filepursuit.com/",status:"live",note:"Indexes open FTP and directory listings"},
+{name:"Napalm FTP Indexer",type:"ftp",idx:"open FTP index",url:"https://www.searchftp.com/",status:"live",note:"Largest public FTP index"},
+{name:"Veronica-2",type:"gopher",idx:"gopherspace index",url:"gopher://gopher.floodgap.com/7/v2/vs",status:"degraded",note:"Floodgap proxy now demands a username and password"},
+{name:"Gopherpedia",type:"gopher",idx:"Wikipedia over gopher",url:"https://gopherpedia.com/",status:"live",note:"Works unauthenticated; Wikipedia scope only"},
+{name:"tlgs",type:"gemini",idx:"geminispace index",url:"gemini://tlgs.one/",status:"live",note:"Reachable via portal.mozz.us with a custom User-Agent"},
+{name:"Kennedy",type:"gemini",idx:"geminispace index",url:"gemini://kennedy.gemi.dev/",status:"live",note:"HTTPS front end times out intermittently"},
+{name:"SmolNet Portal",type:"gemini proxy",idx:"HTTPS bridge",url:"https://portal.mozz.us/",status:"live",note:"Captcha unless a User-Agent with an email is sent"},
+{name:"NZBIndex",type:"usenet",idx:"NZB index",url:"https://www.nzbindex.com/",status:"live",note:"Binary Usenet"},
+{name:"Binsearch",type:"usenet",idx:"NZB index",url:"https://binsearch.info/",status:"live",note:"Older, still up"},
+{name:"Google",type:"own",idx:"own index",url:"https://www.google.com/",status:"live",note:"Baseline, increasingly unusable for exact-phrase work"},
+{name:"Bing",type:"own",idx:"own index",url:"https://www.bing.com/",status:"live",note:"Baseline, powers most of the proxies above"},
+{name:"Yandex",type:"own",idx:"own index",url:"https://yandex.com/",status:"live",note:"Strong on non-English and image reverse search"},
+{name:"Baidu",type:"own",idx:"own index",url:"https://www.baidu.com/",status:"live",note:"Chinese-language coverage"},
+{name:"Seznam",type:"own",idx:"own index",url:"https://www.seznam.cz/",status:"live",note:"Czech, independent"},
+{name:"Naver",type:"own",idx:"own index",url:"https://www.naver.com/",status:"live",note:"Korean, independent"},
+{name:"Gigablast",type:"own",idx:"own index",url:"https://gigablast.com/",status:"dead",note:"Crawler went offline 2022; captures only"},
+{name:"Google Programmable Search",type:"api",idx:"Google",url:"https://developers.google.com/custom-search/",status:"live",note:"100 queries/day free, hard ceiling"},
+{name:"SearXNG self-host",type:"metasearch",idx:"yours",url:"https://docs.searxng.org/",status:"live",note:"Docker one-liner; the only way to keep instance quality stable"},
+{name:"war.gov/News/Contracts",type:"award feed",idx:"DoD daily contracts (5 p.m. list)",url:"https://www.war.gov/News/Contracts/",status:"live",note:"Primary modern replacement for the bluetops feed; one entry per action above threshold"},
+{name:"SAM.gov contract data",type:"award feed",idx:"award/IDV data API + extracts",url:"https://sam.gov/data-services",status:"live",note:"Unclassified actions above micro-purchase threshold"},
+{name:"USAspending archive",type:"award feed",idx:"award history",url:"https://www.usaspending.gov/download_center/award_data_archive",status:"live",note:"History with ~90-day DoD lag"},
+{name:"HF dod-daily-contracts",type:"award feed",idx:"pre-parsed dataset",url:"https://huggingface.co/datasets/dod-daily-contracts",status:"live",note:"Cold-start backfill without re-parsing the daily pages"}
+];
+/*SOURCES-END*/
+
+const STATES={AK:[0,0],ME:[11,0],VT:[10,1],NH:[11,1],WA:[0,2],ID:[1,2],MT:[2,2],ND:[3,2],MN:[4,2],WI:[5,2],MI:[7,2],NY:[9,2],MA:[11,2],OR:[0,3],NV:[1,3],WY:[2,3],SD:[3,3],IA:[4,3],IL:[5,3],IN:[6,3],OH:[7,3],PA:[8,3],NJ:[9,3],CT:[10,3],RI:[11,3],CA:[0,4],UT:[1,4],CO:[2,4],NE:[3,4],MO:[4,4],KY:[5,4],WV:[6,4],VA:[7,4],MD:[8,4],DE:[9,4],AZ:[1,5],NM:[2,5],KS:[3,5],AR:[4,5],TN:[5,5],NC:[6,5],SC:[7,5],DC:[8,5],OK:[3,6],LA:[4,6],MS:[5,6],AL:[6,6],GA:[7,6],HI:[0,7],TX:[3,7],FL:[8,7]};
+const CENT={AL:[32.8,-86.8],AK:[64.0,-152.0],AZ:[34.3,-111.7],AR:[34.9,-92.4],CA:[37.2,-119.5],CO:[39.0,-105.5],CT:[41.6,-72.7],DE:[39.0,-75.5],DC:[38.9,-77.03],FL:[28.6,-82.4],GA:[32.7,-83.4],HI:[20.8,-156.3],ID:[44.4,-114.6],IL:[40.1,-89.2],IN:[39.9,-86.3],IA:[42.1,-93.5],KS:[38.5,-98.4],KY:[37.5,-85.3],LA:[31.0,-92.0],ME:[45.4,-69.2],MD:[39.0,-76.7],MA:[42.3,-72.0],MI:[44.3,-85.4],MN:[46.3,-94.3],MS:[32.7,-89.7],MO:[38.4,-92.5],MT:[47.0,-110.0],NE:[41.5,-99.8],NV:[39.5,-117.0],NH:[43.7,-71.6],NJ:[40.1,-74.7],NM:[34.4,-106.1],NY:[42.9,-75.5],NC:[35.5,-79.4],ND:[47.5,-100.5],OH:[40.3,-82.8],OK:[35.6,-97.5],OR:[44.1,-120.6],PA:[40.9,-77.8],RI:[41.7,-71.5],SC:[33.9,-81.0],SD:[44.4,-100.2],TN:[35.9,-86.3],TX:[31.4,-99.3],UT:[39.3,-111.7],VT:[44.1,-72.7],VA:[37.5,-78.6],WA:[47.4,-120.5],WV:[38.6,-80.6],WI:[44.6,-90.0],WY:[43.0,-107.6]};
+const COLS=[["date","Award Date"],["agency","Awarding Agency"],["contractor","To"],["title","Title"],["piid","Contract Number"],["amount","Award Amount"],["state","ST"],["grade","G"],["source","Source"]];
+const SCOLS=[["name","Name"],["type","Type"],["idx","Index"],["url","URL"],["status","Status"],["note","Note"]];
+const $=id=>document.getElementById(id);
+let DB=null,ROWS=[],FILT=[],SORT={col:"date",dir:-1},SEL=null;
+let SROWS=[],SFILT=[],SSORT={col:"name",dir:1},SSEL=null;
+
+function gradeOf(r){const hasPIID=!!r.piid,hasAmt=typeof r.amount==="number"&&r.amount>0,hasDate=!!r.date,hasFeed=!!r.source&&(!!r.evidence||/fedbizopps|sam|war\.gov|defense|usaspending|bluetops/i.test(r.source));if(hasPIID&&hasAmt&&hasDate&&hasFeed)return"A";if(hasPIID||!!r.evidence)return"B";return"C";}
+function keyOf(r){return (r.piid||r.title||"?")+"|"+(r.date||"nodate");}
+function fmtAmt(a){if(typeof a!=="number")return"—";return"$"+a.toLocaleString("en-US");}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function openDB(){return new Promise((res,rej)=>{const rq=indexedDB.open("saic-bluetops",2);
+rq.onupgradeneeded=e=>{const db=e.target.result;
+if(!db.objectStoreNames.contains("awards")){const st=db.createObjectStore("awards",{keyPath:"key"});
+st.createIndex("by_date","date");st.createIndex("by_agency","agency");st.createIndex("by_contractor","contractor");
+st.createIndex("by_state","state");st.createIndex("by_amount","amount");st.createIndex("by_grade","grade");st.createIndex("by_kind","kind");}
+if(!db.objectStoreNames.contains("sources")){const ss=db.createObjectStore("sources",{keyPath:"name"});
+ss.createIndex("by_type","type");ss.createIndex("by_status","status");}};
+rq.onsuccess=e=>res(e.target.result);rq.onerror=e=>rej(e.target.error);});}
+function tx(store,mode){return DB.transaction(store,mode).objectStore(store);}
+function putRow(store,r){return new Promise((res,rej)=>{const q=tx(store,"readwrite").put(r);q.onsuccess=()=>res(true);q.onerror=()=>rej(q.error);});}
+function allRows(store){return new Promise((res,rej)=>{const q=tx(store,"readonly").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error);});}
+
+async function seedIfEmpty(){
+const rows=await allRows("awards");
+if(!rows.length){for(const s of SEED){const r=Object.assign({},s);r.key=keyOf(r);r.grade=gradeOf(r);r.verified="2026-11-17";await putRow("awards",r);}}
+const srows=await allRows("sources");
+if(!srows.length){for(const s of SOURCES){const r=Object.assign({},s);r.checked="2026-11-17";await putRow("sources",r);}}}
+
+function parseAmt(v){if(typeof v==="number")return v;if(!v)return null;let s=String(v).replace(/[$,\s]/g,"");const m=/^([\d.]+)([KMB])?$/i.exec(s);if(!m)return null;let n=parseFloat(m[1]);const u=(m[2]||"").toUpperCase();if(u==="K")n*=1e3;if(u==="M")n*=1e6;if(u==="B")n*=1e9;return isFinite(n)?Math.round(n):null;}
+function parseDate(v){if(!v)return"";const s=String(v).trim();let m=/^(\d{2})(\d{2})(\d{2})$/.exec(s);if(m)return`20${m[3]}-${m[1]}-${m[2]}`;
+m=/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/.exec(s);if(m){const y=m[3].length===2?"20"+m[3]:m[3];return`${y}-${m[1].padStart(2,"0")}-${m[2].padStart(2,"0")}`;}
+m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);if(m)return m[0];return"";}
+const ALIAS={"fsc code":"fsc","fsc":"fsc","to":"contractor","contractor":"contractor","title":"title","poc":"poc","sol":"sol","contract number":"piid","contractnumber":"piid","piid":"piid","line number":"line","award amount":"amount","amount":"amount","award date":"date","awarddate":"date","pop":"pop","place of performance":"pop","awarding agency":"agency","agency":"agency","source":"source","posted date":"posted","posted":"posted","state":"state"};
+
+/* ---- awards tab ---- */
+function applyFilters(){const q=$("fq").value.trim().toLowerCase(),ag=$("fagency").value,st=$("fstate").value,g=$("fgrade").value,k=$("fkind").value,min=parseAmt($("fmin").value),dw=$("fdate").value.trim();
+FILT=ROWS.filter(r=>{
+if(q){const blob=[r.contractor,r.title,r.piid,r.agency,r.source,r.notes,r.fsc].join(" ").toLowerCase();if(!blob.includes(q))return false;}
+if(ag&&r.agency!==ag)return false;if(st&&r.state!==st)return false;if(g&&r.grade!==g)return false;if(k&&r.kind!==k)return false;
+if(min!=null&&(typeof r.amount!=="number"||r.amount<min))return false;
+if(dw){const[a,b]=dw.split("..");if(a&&r.date&&r.date<a)return false;if(b&&r.date&&r.date>b)return false;if(!r.date)return false;}
+return true;});
+FILT.sort((x,y)=>{let a=x[SORT.col],b=y[SORT.col];if(a==null)a="";if(b==null)b="";const c=(typeof a==="number"&&typeof b==="number")?a-b:String(a).localeCompare(String(b));return SORT.dir*c;});}
+
+function renderHead(){const h=$("tbl").querySelector("thead");h.innerHTML="<tr>"+COLS.map(c=>`<th data-c="${c[0]}">${c[1]}<span class="dir">${SORT.col===c[0]?(SORT.dir>0?" ▲":" ▼"):""}</span></th>`).join("")+"</tr>";
+h.querySelectorAll("th").forEach(th=>th.onclick=()=>{const c=th.dataset.c;if(SORT.col===c)SORT.dir*=-1;else{SORT.col=c;SORT.dir=1;}refresh();});}
+function renderBody(){const tb=$("tbl").querySelector("tbody");
+tb.innerHTML=FILT.map((r,i)=>`<tr data-i="${i}" class="${SEL===r.key?"sel":""}"><td>${esc(r.date)||"—"}</td><td>${esc(r.agency)}</td><td>${esc(r.contractor)}</td><td>${esc(r.title)}${r.flags?`<span class="demo">${esc(r.flags.replace(/[·\s]/g,""))}</span>`:""}</td><td>${esc(r.piid)||"—"}</td><td style="text-align:right">${fmtAmt(r.amount)}</td><td>${esc(r.state)}</td><td class="g g${r.grade}">${r.grade}</td><td>${esc(r.source)}</td></tr>`).join("");
+tb.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{const r=FILT[+tr.dataset.i];SEL=r.key;showDetail(r);refresh();});
+$("status").textContent=`${FILT.length} of ${ROWS.length} rows · sorted by ${SORT.col} ${SORT.dir>0?"asc":"desc"} · IndexedDB "awards" (indexes: date, agency, contractor, state, amount, grade, kind)`;}
+function renderMap(){const counts={};FILT.forEach(r=>{if(r.state)counts[r.state]=(counts[r.state]||0)+1;});
+const cur=$("fstate").value;let html="";
+for(const s of Object.keys(STATES)){const[cx,cy]=STATES[s];const n=counts[s]||0;
+html+=`<div class="cell ${cur===s?"on":""}" style="grid-column:${cx+1};grid-row:${cy+1}" data-s="${s}">${s}${n?`<span class="n">${n}</span>`:""}</div>`;}
+$("map").innerHTML=html;
+$("map").querySelectorAll(".cell").forEach(c=>c.onclick=()=>{const s=c.dataset.s;$("fstate").value=$("fstate").value===s?"":s;refresh();});}
+function showDetail(r){const d=$("detail");d.style.display="block";
+const F=[["FSC Code",r.fsc],["To",r.contractor],["Title",r.title],["POC",r.poc],["SOL",r.sol],["Contract Number",r.piid],["Line Number",r.line],["Award Amount",fmtAmt(r.amount)],["Award Date",r.date],["POP",r.pop],["Awarding Agency",r.agency],["Office",r.office],["Source",r.source],["Posted Date",r.posted],["Kind",r.kind],["Grade",r.grade+" (verified "+(r.verified||"—")+")"],["Evidence",r.evidence?`<a href="${esc(r.evidence)}" target="_blank" rel="noopener">${esc(r.evidence)}</a>`:"—"],["Notes",r.notes]];
+d.innerHTML=`<h3>${esc(r.title)}</h3><dl>`+F.filter(f=>f[1]).map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")+`</dl>`;}
+function refresh(){applyFilters();renderHead();renderBody();renderMap();}
+
+function fillFacets(){const ag=[...new Set(ROWS.map(r=>r.agency).filter(Boolean))].sort();
+$("fagency").innerHTML='<option value="">any</option>'+ag.map(a=>`<option>${esc(a)}</option>`).join("");
+const st=[...new Set(ROWS.map(r=>r.state).filter(Boolean))].sort();
+$("fstate").innerHTML='<option value="">any</option>'+st.map(a=>`<option>${a}</option>`).join("");}
+
+function kmlExport(){const byAg={};FILT.forEach(r=>{const a=r.agency||"(unknown)";(byAg[a]=byAg[a]||[]).push(r);});
+let k=`<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>SAIC Bluetops Atlas</name><description>Award-level register, bluetops schema. Generated ${new Date().toISOString()}</description>`;
+for(const ag of Object.keys(byAg).sort()){k+=`<Folder><name>${esc(ag)}</name>`;
+for(const r of byAg[ag]){let[rLat,rLon]=[r.lat,r.lon];if((!rLat||!rLon)&&r.state&&CENT[r.state])[rLat,rLon]=CENT[r.state];if(!rLat||!rLon)continue;
+k+=`<Placemark><name>${esc(r.title)}</name><description>${esc((r.contractor||"")+" — "+(r.piid||"no PIID"))}</description><ExtendedData>`+
+[["kind",r.kind],["fsc",r.fsc],["contractor",r.contractor],["piid",r.piid],["amount",r.amount],["date",r.date],["pop",r.pop],["agency",r.agency],["grade",r.grade],["source",r.source],["evidence",r.evidence]]
+.filter(p=>p[1]!=null&&p[1]!=="").map(p=>`<Data name="${p[0]}"><value>${esc(p[1])}</value></Data>`).join("")+
+`</ExtendedData><Point><coordinates>${rLon},${rLat},0</coordinates></Point></Placemark>`;}
+k+=`</Folder>`;}
+k+=`</Document></kml>`;
+download(k,"saic-bluetops.kml","application/vnd.google-earth.kml+xml");}
+
+function csvExport(){const head=["key","kind","fsc","contractor","title","piid","amount","date","pop","agency","office","source","posted","state","grade","evidence","notes","flags"];
+const q=v=>{v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+const csv=head.join(",")+"\n"+FILT.map(r=>head.map(h=>q(r[h])).join(",")).join("\n");
+download(csv,"saic-bluetops-awards.csv","text/csv");}
+
+function download(text,name,mime){const b=new Blob([text],{type:mime});const u=URL.createObjectURL(b);
+const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+
+function parseCSV(text){const rows=[];let row=[],cur="",inQ=false;
+for(let i=0;i<text.length;i++){const c=text[i];
+if(inQ){if(c==='"'){if(text[i+1]==='"'){cur+='"';i++;}else inQ=false;}else cur+=c;}
+else if(c==='"')inQ=true;else if(c===","){row.push(cur);cur="";}else if(c==="\n"||c==="\r"){if(cur!==""||row.length){row.push(cur);rows.push(row);row=[];cur="";if(c==="\r"&&text[i+1]==="\n")i++;}}else cur+=c;}
+if(cur!==""||row.length){row.push(cur);rows.push(row);}return rows;}
+
+async function importRows(){const t=$("imp").value.trim();if(!t)return;let recs=[];
+if(t[0]==="["||t[0]==="{"){const j=JSON.parse(t);recs=Array.isArray(j)?j:[j];}
+else{const rows=parseCSV(t);const head=rows.shift().map(h=>(ALIAS[h.trim().toLowerCase()]||h.trim().toLowerCase()));
+recs=rows.map(rw=>{const o={};head.forEach((h,i)=>o[h]=rw[i]);return o;});}
+let added=0,dup=0;
+for(const o of recs){const r={kind:o.kind||"award",fsc:o.fsc||"",contractor:o.contractor||"",title:o.title||"",poc:o.poc||"",sol:o.sol||"",piid:o.piid||"",line:o.line||"",amount:parseAmt(o.amount),date:parseDate(o.date),pop:o.pop||"",agency:o.agency||"",office:o.office||"",source:o.source||"",posted:parseDate(o.posted),state:(o.state||"").toUpperCase(),lat:o.lat?+o.lat:null,lon:o.lon?+o.lon:null,evidence:o.evidence||"",notes:o.notes||"",flags:o.flags||""};
+r.key=keyOf(r);r.grade=gradeOf(r);r.verified=new Date().toISOString().slice(0,10);
+try{await putRow("awards",r);added++;}catch(e){dup++;}}
+ROWS=await allRows("awards");fillFacets();refresh();
+$("impr").textContent=` ${added} upserted${dup?`, ${dup} dup/errors`:""}`;}
+
+async function reverifyAll(){for(const r of ROWS){r.grade=gradeOf(r);r.verified=new Date().toISOString().slice(0,10);await putRow("awards",r);}
+ROWS=await allRows("awards");refresh();}
+
+/* ---- sources tab ---- */
+function sApply(){const q=$("sq").value.trim().toLowerCase(),ty=$("stype").value,st=$("sstatus2").value;
+SFILT=SROWS.filter(r=>{
+if(q){const blob=[r.name,r.type,r.idx,r.url,r.note].join(" ").toLowerCase();if(!blob.includes(q))return false;}
+if(ty&&r.type!==ty)return false;if(st&&r.status!==st)return false;return true;});
+SFILT.sort((x,y)=>{let a=x[SSORT.col]||"",b=y[SSORT.col]||"";return SSORT.dir*String(a).localeCompare(String(b));});}
+function sRenderHead(){const h=$("stbl").querySelector("thead");h.innerHTML="<tr>"+SCOLS.map(c=>`<th data-c="${c[0]}">${c[1]}<span class="dir">${SSORT.col===c[0]?(SSORT.dir>0?" ▲":" ▼"):""}</span></th>`).join("")+"</tr>";
+h.querySelectorAll("th").forEach(th=>th.onclick=()=>{const c=th.dataset.c;if(SSORT.col===c)SSORT.dir*=-1;else{SSORT.col=c;SSORT.dir=1;}sRefresh();});}
+function sRenderBody(){const tb=$("stbl").querySelector("tbody");
+tb.innerHTML=SFILT.map((r,i)=>`<tr data-i="${i}" class="${SSEL===r.name?"sel":""}"><td>${esc(r.name)}</td><td>${esc(r.type)}</td><td>${esc(r.idx)}</td><td><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url.length>44?r.url.slice(0,44)+"…":r.url)}</a></td><td class="${esc(r.status)}">${esc(r.status)}</td><td>${esc(r.note)}</td></tr>`).join("");
+tb.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{const r=SFILT[+tr.dataset.i];SSEL=r.name;sShowDetail(r);sRefresh();});
+$("sstatus").textContent=`${SFILT.length} of ${SROWS.length} sources · sorted by ${SSORT.col} ${SSORT.dir>0?"asc":"desc"} · IndexedDB "sources" (indexes: type, status)`;}
+function sShowDetail(r){const d=$("sdetail");d.style.display="block";
+d.innerHTML=`<h3>${esc(r.name)}</h3><dl>`+
+[["Type",r.type],["Index",r.idx],["URL",`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>`],["Status",`<span class="${esc(r.status)}">${esc(r.status)}</span>`],["Note",r.note],["Checked",r.checked||"—"]]
+.filter(f=>f[1]).map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")+`</dl>`;}
+function sRefresh(){sApply();sRenderHead();sRenderBody();}
+function sFillFacets(){const ty=[...new Set(SROWS.map(r=>r.type).filter(Boolean))].sort();
+$("stype").innerHTML='<option value="">any</option>'+ty.map(a=>`<option>${esc(a)}</option>`).join("");}
+function sCsv(){const head=["name","type","idx","url","status","note","checked"];
+const q=v=>{v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+download(head.join(",")+"\n"+SFILT.map(r=>head.map(h=>q(r[h])).join(",")).join("\n"),"search-sources.csv","text/csv");}
+async function sRecheck(){for(const r of SROWS){r.checked=new Date().toISOString().slice(0,10);await putRow("sources",r);}
+SROWS=await allRows("sources");sRefresh();}
+
+/* ---- tabs + init ---- */
+function showTab(t){$("tab-awards").style.display=t==="awards"?"":"none";
+$("tab-sources").style.display=t==="sources"?"":"none";
+$("tabbtn-awards").classList.toggle("on",t==="awards");
+$("tabbtn-sources").classList.toggle("on",t==="sources");}
+
+(async function init(){DB=await openDB();await seedIfEmpty();
+ROWS=await allRows("awards");SROWS=await allRows("sources");
+fillFacets();sFillFacets();
+$("banner").innerHTML=`Awards seed: live <b>saic.com</b> contracts fetch 2026-11-17 + bluetops.net archive sample. Sources seed: resumed search-source catalog (49 rows) + 4 award feeds replacing bluetops (war.gov, SAM.gov, USAspending, HF dataset). Schema: GCI Blue Tops. Archive backfill: web.archive.org/cdx/search/cdx?url=bluetops.net*`;
+["fq","fagency","fstate","fgrade","fkind","fmin","fdate"].forEach(id=>$(id).oninput=refresh);
+$("fclear").onclick=()=>{["fq","fagency","fstate","fgrade","fkind","fmin","fdate"].forEach(id=>$(id).value="");refresh();};
+$("doimp").onclick=()=>importRows().catch(e=>$("impr").textContent=" import error: "+e.message);
+$("expkml").onclick=kmlExport;$("expcsv").onclick=csvExport;$("reverify").onclick=reverifyAll;
+["sq","stype","sstatus2"].forEach(id=>$(id).oninput=sRefresh);
+$("sclear").onclick=()=>{["sq","stype","sstatus2"].forEach(id=>$(id).value="");sRefresh();};
+$("sexpcsv").onclick=sCsv;$("sreverify").onclick=sRecheck;
+$("tabbtn-awards").onclick=()=>showTab("awards");
+$("tabbtn-sources").onclick=()=>showTab("sources");
+refresh();sRefresh();})();
+</script>
+</body>
+</html>

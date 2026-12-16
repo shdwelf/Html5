@@ -8,7 +8,7 @@ export const CIPHER_VARIANTS=Object.freeze([
  {file:'apps/Cipher-Machines-and-Cryptology-Suite-2026-07-29 (2).html',bytes:821294,sha256:'f5c9c6a13710f6be2f23ebe21ef8be5bd8f5b0f04ac7cafc2cdfcd2f7eecc0ec'},
  {file:'apps/Cipher-Machines-and-Cryptology-Suite-2026-07-30 (1).html',bytes:915042,sha256:'4d66e693a9f55f04d538d89b6e707b48e896503013bfddbb3d0073693f08de4b'},
  {file:'apps/Cipher-Machines-and-Cryptology-Suite-2026-07-31.html',bytes:922150,sha256:'68c9beca85112d4729476fc2af776fb5fe502b980c3e4d535ae867fb492a6322'},
- {file:'apps/Cipher-Machines-and-Cryptology-Suite-2026-08-02 (1).html',bytes:1140678,sha256:'0d6c529cb30e0349d514fa8f011cfe82a8d6272c7173ea108ca1dc4de7068f49'}
+ {file:'apps/Cipher-Machines-and-Cryptology-Suite-2026-08-02 (1).html',bytes:1146082,sha256:'67f45e420aca91c0744f29bf7b9fef50fe166119dc4c6019aee2b83b162d0623'}
 ]);
 export const CIPHER_SOURCE=CIPHER_VARIANTS.at(-1);
 export const CIPHER_TABS=Object.freeze(['enigma','lorenz','sigabafialka','adfgvx','secom','godelvic','gronsfeldgodel','norkator','literarystandards','lecturehall','kl7','m209','bc52','chaocipher','cryptobox','kitchen','museum','rasterschluessel','secretsplit','coldwarsignals','telegraph','strangeloop','cipherbrain','manual','numbers','lab','missions','codebooks','vault']);

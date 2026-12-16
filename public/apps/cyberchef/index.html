@@ -114,7 +114,7 @@
 
 <header>
   <button id="btn-hamburger" title="Toggle operations panel">☰</button><div class="brand">Cyber<span>Chef</span></div>
-  <div class="sub">HTML5 · 526 recipes · safe-source encoding / cipher labs · Ghidra static preflight · offline virus encyclopedia</div>
+  <div class="sub">HTML5 · 535 recipes · safe-source encoding / cipher labs · Ghidra static preflight · offline virus encyclopedia</div>
   <div class="spacer"></div>
   <button class="btn" id="btn-clear">Clear Recipe</button>
   <button class="btn" id="btn-load-examples">Load Examples</button>
@@ -750,6 +750,88 @@ addOp('binToB64','File / Binary to Base64','Data','Base64-encode raw bytes exact
 addOp('b64ToBin','Base64 to File / Binary','Data','Decode Base64 back to raw bytes. Pair with Save Output to write the original file.',[],
   function(t,a){return binStrFromBytes(bytesFromB64(t));});
 
+/* ============ TRANSFER ENCODINGS: uuencode / xxencode / quoted-printable ============
+   Historic email & Usenet encodings. uuencode/xxencode wrap binary in 6-bit groups;
+   quoted-printable escapes only the unsafe bytes of mostly-text data. */
+function uuLikeEncode(bytes,alpha){
+  // alpha: null => classic uuencode ((b+32)&63, '`' for zero); string => custom 64-char alphabet
+  const enc=b=>{const v=b&63;return alpha?alpha[v]:(v===0?'`':String.fromCharCode(v+32));};
+  const lines=[];
+  for(let i=0;i<bytes.length;i+=45){
+    const n=Math.min(45,bytes.length-i);
+    let line=alpha?alpha[n]:(n===32?'`':String.fromCharCode(n+32));
+    for(let j=0;j<n;j+=3){
+      const b0=bytes[i+j],b1=j+1<n?bytes[i+j+1]:0,b2=j+2<n?bytes[i+j+2]:0;
+      line+=enc(b0>>2)+enc(((b0&3)<<4)|(b1>>4))+enc(((b1&15)<<2)|(b2>>6))+enc(b2&63);
+    }
+    lines.push(line);
+  }
+  return lines;
+}
+function uuLikeDecode(text,alpha){
+  const val=c=>{if(alpha){const k=alpha.indexOf(c);if(k<0)throw new Error('Bad character in encoded data.');return k;}return c==='`'||c===' '?0:(c.charCodeAt(0)-32)&63;};
+  const out=[];let started=false;
+  for(const raw of String(text).split(/\r?\n/)){
+    const line=raw.replace(/\s+$/,'');
+    if(!started){if(/^begin\s+\d{3}\s/m.test(line))started=true;continue;}
+    if(line==='end')break;
+    if(!line)continue;
+    const n=val(line[0]);const body=line.slice(1);const need=Math.ceil(n/3)*4;
+    if(body.length<need)throw new Error('Truncated encoded line.');
+    for(let j=0;j<need;j+=4){
+      const a=val(body[j]),b=val(body[j+1]),c=val(body[j+2]),d=val(body[j+3]);
+      out.push((a<<2)|(b>>4),((b&15)<<4)|(c>>2),((c&3)<<6)|d);
+    }
+    out.length-= (Math.ceil(n/3)*3 - n); // drop padding bytes of the final line
+  }
+  if(!started)throw new Error('No "begin" header found.');
+  return Uint8Array.from(out);
+}
+const XXALPHA='+-0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+addOp('toUue','UUEncode','Data','Classic Unix uuencode: binary to 6-bit text with a begin 644 header. Safe for files loaded with Load File.',[
+  {key:'name',label:'Filename in header',type:'text',default:'data.bin'}
+],function(t,a){
+  const bytes=bytesFromBinStr(t);
+  const lines=uuLikeEncode(bytes,null);
+  return 'begin 644 '+(String(a.name||'data.bin').replace(/[^\x20-\x7e]/g,'_')||'data.bin')+'\n'+lines.join('\n')+'\n`\nend\n';
+});
+addOp('fromUue','UUDecode','Data','Decode a uuencoded document (begin/end block) back to raw bytes. Pair with Save Output.',[],
+  function(t,a){return binStrFromBytes(uuLikeDecode(t,null));});
+addOp('toXX','XXEncode','Data','XXEncode: uuencode with a URL/filename-safe alphabet (no spaces or backquotes).',[
+  {key:'name',label:'Filename in header',type:'text',default:'data.bin'}
+],function(t,a){
+  const bytes=bytesFromBinStr(t);
+  const lines=uuLikeEncode(bytes,XXALPHA);
+  return 'begin 644 '+(String(a.name||'data.bin').replace(/[^\x20-\x7e]/g,'_')||'data.bin')+'\n'+lines.join('\n')+'\n+\nend\n';
+});
+addOp('fromXX','XXDecode','Data','Decode an xxencoded document back to raw bytes.',[],
+  function(t,a){return binStrFromBytes(uuLikeDecode(t,XXALPHA));});
+addOp('toQP','Quoted-Printable Encode','Data','MIME quoted-printable: printable ASCII passes through, everything else becomes =XX. Soft line wraps at 76 columns.',[],
+  function(t,a){
+    const bytes=bytesFromBinStr(t);const lines=[];let line='';
+    const pushTok=tok=>{if(line.length+tok.length>75){lines.push(line+'=');line='';}line+=tok;};
+    for(let i=0;i<bytes.length;i++){
+      const b=bytes[i];
+      if(b===13&&bytes[i+1]===10){lines.push(line);line='';i++;continue;}
+      if(b===10){lines.push(line);line='';continue;}
+      if((b>=33&&b<=60)||(b>=62&&b<=126))pushTok(String.fromCharCode(b));
+      else if(b===32||b===9){pushTok('=XX'.replace('XX',b.toString(16).toUpperCase().padStart(2,'0')));} // trailing-ws safe
+      else pushTok('='+b.toString(16).toUpperCase().padStart(2,'0'));
+    }
+    if(line)lines.push(line);
+    return lines.join('\r\n');
+  });
+addOp('fromQP','Quoted-Printable Decode','Data','Decode MIME quoted-printable: =XX escapes and soft wraps back to raw bytes.',[],
+  function(t,a){
+    const s=String(t).replace(/=\r?\n/g,'');
+    const out=[];
+    for(let i=0;i<s.length;i++){
+      if(s[i]==='='&&i+2<s.length){out.push(parseInt(s.substr(i+1,2),16));i+=2;}
+      else out.push(s.charCodeAt(i)&255);
+    }
+    return binStrFromBytes(Uint8Array.from(out));
+  });
+
 /* ============ BASE62 + ENCRYPT-TO-LINK ============ */
 addOp('toB62','To Base62','Data','Encode bytes as Base62 (0-9 A-Z a-z). URL-safe with no padding or percent-escaping. Byte-exact, so it works on files loaded with Load File.',[],
   function(t,a){return b62FromBytes(bytesFromBinStr(t));});
@@ -883,6 +965,30 @@ addOp('xorBrute','XOR Brute Force','Crypto',
       if(score>best.score)best={score,key:k,out};
     }
     return 'Best key: 0x'+best.key.toString(16).padStart(2,'0')+' ('+best.key+')\nScore: '+best.score.toFixed(1)+'\n\nDecrypted:\n'+best.out;
+  });
+
+/* 5. EPUB Font Deobfuscation (IDPF / Adobe) — strip font obfuscation so a font-locked
+   EPUB can be read. Input = hex of the obfuscated font resource; Key = the package
+   unique-identifier (content.opf <dc:identifier>). IDPF method XORs the first 1024 bytes
+   with the repeating UTF-8 key; Adobe method XORs with the key's hex bytes. */
+addOp('epubFontDeobf','EPUB Font Deobfuscation','Ebook',
+  'Reverse IDPF/Adobe font obfuscation (font "mangling"): XOR the first 1024 bytes of the font with the EPUB package unique-identifier. Input/output are hex so binary font bytes survive. Use before DjVu conversion of a font-locked EPUB.',
+  [
+    {key:'key',label:'Unique ID (dc:identifier)',type:'text',default:''},
+    {key:'scheme',label:'Scheme',type:'select',default:'idpf',options:[['idpf','IDPF (UTF-8 key)'],['adobe','Adobe (hex key)']]},
+    {key:'outfmt',label:'Output fmt',type:'select',default:'hex',options:[['hex','Hex'],['text','Text']]}
+  ],
+  function(text,args){
+    let key=String(args.key||'').trim();if(!key)throw new Error('Set the package unique-identifier (dc:identifier) as the key.');
+    let keyBytes;
+    if(args.scheme==='adobe'){key=key.replace(/[^0-9a-fA-F]/g,'');if(key.length%2)key='0'+key;keyBytes=bytesFromHex(key);} // Adobe: unique-id as hex bytes (drop uuid hyphens/letters>f)
+    else keyBytes=utf8Encode(key);
+    if(!keyBytes.length)throw new Error('Key produced no bytes.');
+    const font=bytesFromHex(text);if(!font.length)throw new Error('Provide the obfuscated font as hex input.');
+    const n=Math.min(1024,font.length);
+    const out=new Uint8Array(font); // copy
+    for(let i=0;i<n;i++)out[i]=font[i]^keyBytes[i%keyBytes.length];
+    return args.outfmt==='hex'?hexFromBytes(out):utf8Decode(out);
   });
 
 /* ============ HASH PRIMITIVES ============ */
@@ -1025,6 +1131,84 @@ addOp('argon2','Argon2 (d / i / id)','Hash','Argon2 password hashing (RFC 9106, 
   const b64=function(bytes){let s='';for(const b of bytes)s+=String.fromCharCode(b);return btoa(s).replace(/=+$/,'');};
   const phc='$argon2'+a.variant+'$v=19$m='+memoryKiB+',t='+time+',p='+lanes+'$'+b64(saltBytes)+'$'+b64(tag);
   return 'PHC : '+phc+'\nhex : '+util.toHex(tag);
+});
+addOp('javaRandom','Java Random PRNG demo (insecure)','Hash','Reproduces the JDK java.util.Random 48-bit LCG (seed XOR 0x5DEECE66D, then state = state*0x5DEECE66D + 11 mod 2^48; nextBytes emits the low byte of each 32-bit step, matching Java). Educational / Nitramite Dummy.java-style demo of a deliberately INSECURE generator — NOT a cryptographic RNG. Forward mode derives N bytes from a 64-bit seed; reverse mode applies ONE inverse LCG step to a 48-bit state (the multiplier has an inverse mod 2^48). Cannot uniquely recover a supplied 64-bit seed, because init keeps only 48 bits.',[
+  {key:'mode',label:'Mode',type:'select',default:'forward',options:[['forward','Forward: seed → N random bytes'],['reverse','Reverse: one inverse LCG step on a 48-bit state']]},
+  {key:'seed',label:'Seed (int64, forward)',type:'text',default:'42'},
+  {key:'count',label:'Bytes to emit (forward)',type:'number',default:'16'},
+  {key:'state',label:'48-bit state (reverse, decimal)',type:'text',default:'25214903917'}
+],function(t,a){
+  const M=(1n<<48n), MULT=0x5DEECE66Dn, ADD=11n, MASK=M-1n;
+  const MULT_INV=(function(){let x=1n;for(let i=0;i<6;i++)x=x*(2n-MULT*x)&MASK;return x;})(); // Newton inverse of MULT mod 2^48 (odd)
+  function seedOf(s){ if(!/^-?\d+$/.test(String(s).trim()))throw new Error('Seed must be a base-10 integer.'); return ((BigInt(s.trim())^MULT)&MASK); }
+  function nextState(st){ return (st*MULT+ADD)&MASK; }
+  if(a.mode==='reverse'){
+    if(!/^\d+$/.test(String(a.state).trim()))throw new Error('State must be a non-negative base-10 integer.');
+    const st=BigInt(a.state.trim());
+    if(st<0n||st>=M)throw new Error('State must be in 0..2^48-1.');
+    const prev=((st-ADD)*MULT_INV)&MASK;
+    return ['───── JAVA RANDOM — ONE INVERSE LCG STEP ─────',
+      'current state : '+st.toString(),
+      'previous state: '+prev.toString(),
+      'check forward : '+(nextState(prev).toString())+' (must equal current)',
+      '','Note: reversing one internal step works because the multiplier is invertible mod 2^48.',
+      'It does NOT recover a 64-bit java.util.Random seed — init keeps only 48 bits.'].join('\n');
+  }
+  const n=parseInt(a.count,10);
+  if(!(n>=1&&n<=4096))throw new Error('Byte count must be 1..4096.');
+  let st=seedOf(a.seed);
+  const outBytes=[];
+  while(outBytes.length<n){ st=nextState(st); const v=Number(st>>16n)>>>0; outBytes.push(v&0xff,(v>>>8)&0xff,(v>>>16)&0xff,(v>>>24)&0xff); }
+  const bytes=Uint8Array.from(outBytes.slice(0,n));
+  return ['───── JAVA RANDOM (java.util.Random) nextBytes — INSECURE DEMO ─────',
+    'seed (int64)   : '+a.seed,
+    'internal state0: '+seedOf(a.seed).toString(),
+    'bytes ('+n+') hex : '+util.toHex(bytes),
+    '','Deliberately insecure LCG — never use for cryptography, tokens or keys.'].join('\n');
+});
+addOp('cockUnblock','COCKCHALLENGE Solver (cock.li unblock PoW)','Hash','Solve or verify a cock.li COCKCHALLENGE proof-of-work. Paste a COCKCHALLENGE code to mine a solution, or a COCKLI-UNBLOCK- code to verify it. Win condition: big-endian uint32 of Argon2 hash[0:4] < 2^32/difficulty. Era-correct defaults: Argon2i, 16-byte tag, salt zero-padded to 16. NOTE: real challenges use 262144 KiB memory — expect seconds per attempt in a desktop browser.',[
+  {key:'challenge',label:'Challenge code',type:'text',default:'COCKCHALLENGE:262144:1:SALTe2651f7b:4500'},
+  {key:'variant',label:'Argon2 variant',type:'select',default:'i',options:[['i','Argon2i (era-correct)'],['id','Argon2id (modern)']]},
+  {key:'prefix',label:'Code prefix (8 hex)',type:'text',default:'AAAE6268'},
+  {key:'start',label:'Start n',type:'number',default:'1'},
+  {key:'maxIter',label:'Max iterations',type:'number',default:'20000'}
+],function(t,a){
+  const inp=String(t||'').trim();
+  let ch=String(a.challenge||'').trim();
+  if(/^COCKCHALLENGE:/i.test(inp))ch=inp;
+  const parts=ch.split(':');
+  if(parts.length<5||parts[0]!=='COCKCHALLENGE')throw new Error('Bad challenge. Expected COCKCHALLENGE:<memoryKiB>:<time>:<salt>:<difficulty>.');
+  const memoryKiB=parseInt(parts[1],10), time=parseInt(parts[2],10);
+  const difficulty=parseInt(parts[4],10);
+  if(!(memoryKiB>=8&&memoryKiB<=1048576))throw new Error('Memory cost out of range.');
+  if(!(time>=1&&time<=10))throw new Error('Time cost out of range.');
+  if(!(difficulty>0&&difficulty<=4294967296))throw new Error('Difficulty out of range.');
+  let salt=parts[3];
+  while(salt.length<16)salt='0'+salt; // zfill(16)
+  const threshold=Math.pow(256,4-Math.log(difficulty)/Math.log(256)); // == 2^32/difficulty
+  const first4=tag=>((tag[0]*16777216+tag[1]*65536+tag[2]*256+tag[3])>>>0);
+  const tryCode=code=>{
+    const tag=argon2Raw(code,salt,{variant:a.variant,time:time,memoryKiB:memoryKiB,lanes:1,outlen:16});
+    return {ok:first4(tag)<threshold,first4:first4(tag),hex:util.toHex(tag)};
+  };
+  // Verify mode: input already looks like a solution code -> single hash check.
+  const candidate=/^COCKLI-UNBLOCK-[0-9A-Fa-f]{8}-\d+$/.test(inp)?inp:null;
+  if(candidate){
+    const r=tryCode(candidate);
+    return (r.ok?'PASS':'FAIL')+'  '+candidate+'\nfirst4 = '+r.first4+'  (need < '+threshold.toFixed(4)+')\nhash   = '+r.hex;
+  }
+  const prefix=String(a.prefix||'AAAE6268').toUpperCase().replace(/[^0-9A-F]/g,'').padStart(8,'0').slice(0,8);
+  let n=Math.max(1,parseInt(a.start,10)||1);
+  const maxIter=Math.max(1,parseInt(a.maxIter,10)||20000);
+  for(let i=0;i<maxIter;i++,n++){
+    const code='COCKLI-UNBLOCK-'+prefix+'-'+n;
+    const r=tryCode(code);
+    if(r.ok){
+      return 'SOLUTION FOUND\nYour unblock code is: '+code+'\nThis is the code you enter into the site to pass the challenge.\n\n'+
+        'Here\'s the hash you generated. It just looks cool.\n'+r.hex+'\n(first4 = '+r.first4+' < '+threshold.toFixed(4)+', attempts = '+i+')';
+    }
+  }
+  return 'No solution in '+maxIter+' attempts starting at n='+(a.start||1)+'. Expected ~'+difficulty+' attempts on average — raise Max iterations and BAKE again.';
 });
 addOp('crc32','CRC-32','Hash','Cyclic redundancy check (32-bit).',[],function(t,a){return crc32hex(t);});
 addOp('crc16','CRC-16 (CCITT)','Hash','16-bit CRC-CCITT.',[],function(t,a){return crc16ccitt(t);});
@@ -3502,6 +3686,7 @@ const RECIPE_PACKS={
  'Keygen → Encrypt (AES)':[['keyRandom',{}],['aesGCM',{mode:'encrypt'}]],
  'Hash Collection':[['allhash',{}]],
  'Spotlight — Hash lab (BLAKE2 keyed · Argon2 PHC)':[['blake2',{variant:'b512'}],['blake2',{variant:'s256'}],['argon2',{variant:'id'}],['argon2',{variant:'d'}]],
+ 'COCKCHALLENGE — cock.li unblock PoW (Argon2i, 16-byte tag)':[['cockUnblock',{variant:'i'}]],
  'Boxentriq Puzzle & Code-Breaking Pack (Deferred Four — AMSCO · Morbit · Pollux · Nak-Nak)':[['amsco',{}],['morbit',{}],['pollux',{}],['naknak',{}]],
  'RFC 4493 / RFC 9285 — AES-CMAC & Base45 vectors':[['aesCmac',{infmt:'hex'}],['base45',{mode:'encode'}]],
  'FIPS 197 — AES Key Schedule & GF(2^8) Field Math':[['aesKeySched',{show:'rounds'}],['gf256',{op:'mul'}]],

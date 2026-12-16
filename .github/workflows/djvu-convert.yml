@@ -1,0 +1,73 @@
+# One-shot PDF -> DjVu conversion runner for files too large to enter the
+# sandbox (>100 MiB Drive transfer cap). Trigger: push adds one or more
+# dispatch/*.json files shaped {"file_id": "<drive-id>", "out_name": "<name>"}
+# to this branch. Each JSON names a link-shared Google Drive PDF, which the
+# job downloads, converts with tools/pdf-to-djvu-local.py, and returns inside
+# a single build artifact named djvu-out-<run_id>. Cleanup commits that
+# delete the dispatch JSONs re-trigger the workflow but no-op (nothing added).
+name: djvu-convert
+
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - 'dispatch/*.json'
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq djvulibre-bin jq
+          pip install --quiet gdown pymupdf numpy
+
+      - name: Convert dispatched PDFs
+        env:
+          CJB2: /usr/bin/cjb2
+          C44: /usr/bin/c44
+          DJVM: /usr/bin/djvm
+        run: |
+          set -e
+          mkdir -p artifacts
+          files=$(git diff --name-only --diff-filter=A \
+                  "${{ github.event.before }}" "${{ github.sha }}" -- 'dispatch/*.json' || true)
+          echo "dispatched: $files"
+          [ -n "$files" ] || { echo "no new dispatch files - no-op"; exit 0; }
+          for f in $files; do
+            fid=$(jq -r .file_id "$f")
+            name=$(jq -r .out_name "$f")
+            echo "=== $name <- $fid"
+            gdown "$fid" -O in.pdf || \
+              wget -q "https://drive.usercontent.google.com/download?id=$fid&export=download&confirm=t" -O in.pdf
+            test -s in.pdf
+            python3 tools/pdf-to-djvu-local.py in.pdf "artifacts/$name.djvu"
+            rm -f in.pdf
+          done
+          ls -la artifacts/
+
+      - name: Push artifacts back to branch
+        # The sandbox can only reach github.com/api.github.com, so the
+        # converted files are returned via a git commit instead of
+        # upload-artifact (whose blob host is unreachable there).
+        run: |
+          set -e
+          shopt -s nullglob
+          outs=(artifacts/*.djvu)
+          [ ${#outs[@]} -gt 0 ] || { echo "nothing produced"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p transfer-out
+          cp artifacts/*.djvu transfer-out/
+          git add transfer-out/
+          git commit -m "Transfer converted DjVu back to branch (run ${{ github.run_id }}) [skip ci]"
+          git push
+

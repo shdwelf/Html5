@@ -1,0 +1,41 @@
+path,ts,code,mime,bytes,url,note,checked
+/,2010-12-30T06:22:05Z,301,text/html,639,https://web.archive.org/web/20101230062205id_/http://inteldesk.net/,Root redirects to /index.htm,2026-11-17
+/index.htm,2014-10-09T07:04:14Z,200,text/html,2323,https://web.archive.org/web/20141009070414id_/http://inteldesk.net/index.htm,Homepage: hosting plans $3.50 / $6.50 / $9.50 per month; page title 'COMPANY NAME' — unconfigured template,2026-11-17
+/aboutus.htm,2014-10-06T07:54:33Z,200,text/html,2723,https://web.archive.org/web/20141006075433id_/http://inteldesk.net/aboutus.htm,"Same template; 'Your Company Name', resellers link",2026-11-17
+/contactus.htm,2014-10-09T05:34:59Z,200,text/html,2479,https://web.archive.org/web/20141009053459id_/http://inteldesk.net/contactus.htm,Contact page,2026-11-17
+/faq.htm,2014-10-06T01:48:21Z,200,text/html,5717,https://web.archive.org/web/20141006014821id_/http://inteldesk.net/faq.htm,"cPanel hosting FAQ: Red Hat 7.3/9.0, PHP 4.3.3/4.3.4, no shell, Horde/NeoMail/SquirrelMail webmail, adult sites allowed",2026-11-17
+/cpanel,2009-02-28T13:35:35Z,200,text/html,1826,https://web.archive.org/web/20090228133535id_/http://inteldesk.net:80/cpanel,cPanel login,2026-11-17
+/open-source-web-development/,2009-04-21T08:16:02Z,200,text/html,8129,https://web.archive.org/web/20090421081602id_/http://inteldesk.net:80/open-source-web-development/,"Drupal-era section, earliest content capture",2026-11-17
+/cgi-sys/suspendedpage.cgi,2017-09-28T10:26:28Z,200,text/html,4355,https://web.archive.org/web/20170928102628id_/http://inteldesk.net/cgi-sys/suspendedpage.cgi,cPanel 'Account Suspended' — service defunct by 2017,2026-11-17
+/favicon.ico,2010-12-30T06:22:27Z,404,text/html,679,https://web.archive.org/web/20101230062227id_/http://inteldesk.net/favicon.ico,Never existed,2026-11-17
+/open-source-web-development/(ww/)sites/default/files,2019-03-02T11:41:25Z,404,text/html,4051,https://web.archive.org/web/20190302114125id_/http://inteldesk.net:80/open-source-web-development/(ww/)sites/default/files,Latest capture; already 404,2026-11-17
+/images/basicplan.jpg,2014-05-19T06:21:00Z,200,image/jpeg,4202,https://web.archive.org/web/20140519062100id_/http://inteldesk.net/images/basicplan.jpg,Basic plan banner ($3.50/mo),2026-11-17
+/images/standardplan.jpg,2014-05-19T04:48:37Z,200,image/jpeg,6213,https://web.archive.org/web/20140519044837id_/http://inteldesk.net/images/standardplan.jpg,Standard plan banner ($6.50/mo),2026-11-17
+/images/advancedplan.jpg,2014-05-19T05:20:15Z,200,image/jpeg,6365,https://web.archive.org/web/20140519052015id_/http://inteldesk.net/images/advancedplan.jpg,Advanced plan banner ($9.50/mo),2026-11-17
+/images/companylogo.jpg,2014-05-19T04:20:16Z,200,image/jpeg,4591,https://web.archive.org/web/20140519042016id_/http://inteldesk.net/images/companylogo.jpg,Generic template logo,2026-11-17
+/images/login.jpg,2014-05-19T05:12:12Z,200,image/jpeg,2190,https://web.archive.org/web/20140519051212id_/http://inteldesk.net/images/login.jpg,cPanel login button,2026-11-17
+/images/loginhere.jpg,2014-05-19T05:35:31Z,200,image/jpeg,3385,https://web.archive.org/web/20140519053531id_/http://inteldesk.net/images/loginhere.jpg,'Login here' chrome,2026-11-17
+/images/bg.jpg,2014-05-25T06:28:29Z,200,image/jpeg,13524,https://web.archive.org/web/20140525062829id_/http://inteldesk.net/images/bg.jpg,Template background,2026-11-17
+/images/button.jpg,2015-09-14T01:37:49Z,200,image/jpeg,2221,https://web.archive.org/web/20150914013749id_/http://inteldesk.net/images/button.jpg,Button chrome,2026-11-17
+/images/separator.jpg,2015-09-14T01:23:28Z,200,image/jpeg,1290,https://web.archive.org/web/20150914012328id_/http://inteldesk.net/images/separator.jpg,Separator chrome,2026-11-17
+/images/1.jpg,2015-09-14T01:03:34Z,200,image/jpeg,3434,https://web.archive.org/web/20150914010334id_/http://inteldesk.net/images/1.jpg,Template chrome 1,2026-11-17
+/images/2.jpg,2015-09-13T19:23:27Z,200,image/jpeg,1796,https://web.archive.org/web/20150913192327id_/http://inteldesk.net/images/2.jpg,Template chrome 2,2026-11-17
+/images/3.jpg,2015-09-13T22:42:52Z,200,image/jpeg,29478,https://web.archive.org/web/20150913224252id_/http://inteldesk.net/images/3.jpg,Template chrome 3 (largest image),2026-11-17
+/images/4.jpg,2015-09-13T20:50:09Z,200,image/jpeg,1432,https://web.archive.org/web/20150913205009id_/http://inteldesk.net/images/4.jpg,Template chrome 4,2026-11-17
+/images/5.jpg,2015-09-13T18:54:20Z,200,image/jpeg,1372,https://web.archive.org/web/20150913185420id_/http://inteldesk.net/images/5.jpg,Template chrome 5,2026-11-17
+/images/6.jpg,2015-09-14T02:56:51Z,200,image/jpeg,1299,https://web.archive.org/web/20150914025651id_/http://inteldesk.net/images/6.jpg,Template chrome 6,2026-11-17
+/images/7.jpg,2015-09-14T00:12:19Z,200,image/jpeg,1300,https://web.archive.org/web/20150914001219id_/http://inteldesk.net/images/7.jpg,Template chrome 7,2026-11-17
+/images/8.jpg,2015-09-13T23:48:25Z,200,image/jpeg,3572,https://web.archive.org/web/20150913234825id_/http://inteldesk.net/images/8.jpg,Template chrome 8,2026-11-17
+/images/9.jpg,2015-09-14T00:57:47Z,200,image/jpeg,1446,https://web.archive.org/web/20150914005747id_/http://inteldesk.net/images/9.jpg,Template chrome 9,2026-11-17
+/images/10.jpg,2015-09-13T22:35:03Z,200,image/jpeg,2236,https://web.archive.org/web/20150913223503id_/http://inteldesk.net/images/10.jpg,Template chrome 10,2026-11-17
+/images/12.jpg,2015-09-14T01:11:08Z,200,image/jpeg,3035,https://web.archive.org/web/20150914011108id_/http://inteldesk.net/images/12.jpg,Template chrome 12 (no 11.jpg captured),2026-11-17
+/images/arrow.jpg,2014-05-19T03:53:43Z,200,image/jpeg,1510,https://web.archive.org/web/20140519035343id_/http://inteldesk.net/images/arrow.jpg,Arrow chrome,2026-11-17
+/images/c1.gif,2014-05-19T06:13:14Z,200,image/gif,609,https://web.archive.org/web/20140519061314id_/http://inteldesk.net/images/c1.gif,Corner gif,2026-11-17
+/images/m1.gif,2014-05-19T04:24:14Z,200,image/gif,588,https://web.archive.org/web/20140519042414id_/http://inteldesk.net/images/m1.gif,Menu gif 1,2026-11-17
+/images/m2.gif,2014-05-19T05:28:31Z,200,image/gif,586,https://web.archive.org/web/20140519052831id_/http://inteldesk.net/images/m2.gif,Menu gif 2,2026-11-17
+/images/m3.gif,2014-05-19T06:21:50Z,200,image/gif,573,https://web.archive.org/web/20140519062150id_/http://inteldesk.net/images/m3.gif,Menu gif 3,2026-11-17
+/images/m4.gif,2014-05-19T05:57:47Z,200,image/gif,577,https://web.archive.org/web/20140519055747id_/http://inteldesk.net/images/m4.gif,Menu gif 4,2026-11-17
+/images/transparent.gif,2014-05-19T06:12:34Z,200,image/gif,562,https://web.archive.org/web/20140519061234id_/http://inteldesk.net/images/transparent.gif,Spacer,2026-11-17
+/img-sys/bg.jpg,2016-11-13T18:08:54Z,200,image/jpeg,1001,https://web.archive.org/web/20161113180854id_/http://inteldesk.net/img-sys/bg.jpg,cPanel system image,2026-11-17
+/img-sys/contentbox.jpg,2016-11-13T12:07:02Z,200,image/jpeg,3348,https://web.archive.org/web/20161113120702id_/http://inteldesk.net/img-sys/contentbox.jpg,cPanel system image,2026-11-17
+/img-sys/headerbg.jpg,2016-11-13T14:05:35Z,200,image/jpeg,7616,https://web.archive.org/web/20161113140535id_/http://inteldesk.net/img-sys/headerbg.jpg,cPanel system image,2026-11-17

@@ -1,0 +1,10 @@
+OK /tmp/book.epub 150094197 bytes sha256 b1457ac7568a0799a5be1f633e05a9c1d4583d827176dd654f5486a381b66dd1
+INPUT book.epub bytes=150094197
+FETCH_MODE: serving input via same-origin HTTP
+[enc] page 50 (idx=49) c44 elapsed=25s
+[enc] page 100 (idx=99) c44 elapsed=46s
+[enc] page 150 (idx=149) cjb2 elapsed=67s
+[enc] page 200 (idx=199) cjb2 elapsed=89s
+RENDER_DONE total=204 encodeCalls=204
+RESULT pages=204 text=127 photo=77 outBytes=4534502 ratio=33.10x elapsed=91s
+OUT=/tmp/compendium-magical-beasts.djvu

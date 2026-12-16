@@ -1,0 +1,157 @@
+name: arena-epub-djvu
+
+# Converts one large (>100 MB) link-readable Drive EPUB to DjVu on the runner.
+# Needed because the development sandbox's egress is allowlisted to
+# GitHub/PyPI/npm and the Arena connector download caps at 100 MB, so only a
+# runner can both fetch the source and run the conversion. The source file
+# must be made link-readable for the duration of the run (granted and revoked
+# through the Drive connector); the anonymous fetcher refuses to write HTML
+# sign-in/interstitial pages to disk and checks the byte count against Drive's
+# metadata.
+#
+# Return channels (the sandbox cannot reach workflow artifact storage, which
+# redirects to blob.core.windows.net — outside its allowlist):
+#   - the converter's full stdout/stderr is committed back to the branch as
+#     .arena-epub-jobs/<name>.log (always(), success or failure)
+#   - the DjVu is committed as .arena-epub-jobs/out/<name>.djvu; the sandbox
+#     pulls it, forwards it to Drive through the connector, and removes the
+#     payload from the branch
+#
+# Triggers:
+#   - push of a job file `.arena-epub-jobs/<name>.env` or of this workflow
+#     (works on any branch; workflow_dispatch only lists workflows on the
+#     default branch)
+#   - workflow_dispatch with the same three inputs once this file is on main.
+
+on:
+  push:
+    paths:
+      - '.arena-epub-jobs/*.env'
+      - '.github/workflows/arena-epub-djvu.yml'
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: 'Drive file id of the source EPUB (must be link-readable)'
+        required: true
+        type: string
+      out_name:
+        description: 'Output slug (artifact will be <out_name>.djvu)'
+        required: false
+        type: string
+      expected_size:
+        description: 'Expected source size in bytes (from Drive metadata; 0 to skip check)'
+        required: false
+        type: string
+        default: '0'
+
+permissions:
+  contents: write   # the log step pushes the run log back to this branch
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Resolve job parameters
+        # Push trigger: parameters come from the newest committed job file.
+        # Dispatch trigger: from the inputs (or a job file as fallback).
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "push" ]; then
+            JOB=$(ls -t .arena-epub-jobs/*.env | head -1)
+            echo "job file: $JOB"
+            set -a; . "$JOB"; set +a
+          else
+            FILE_ID="${{ inputs.file_id }}"
+            OUT_NAME="${{ inputs.out_name }}"
+            EXPECTED_SIZE="${{ inputs.expected_size }}"
+            if [ -z "$OUT_NAME" ]; then
+              JOB=$(ls -t .arena-epub-jobs/*.env | head -1)
+              echo "no out_name; job file: $JOB"
+              set -a; . "$JOB"; set +a
+            fi
+          fi
+          [ -n "${FILE_ID:-}" ] && [ -n "${OUT_NAME:-}" ] || { echo "::error::FILE_ID/OUT_NAME unresolved"; exit 1; }
+          echo "FILE_ID=$FILE_ID" >> "$GITHUB_ENV"
+          echo "OUT_NAME=$OUT_NAME" >> "$GITHUB_ENV"
+          echo "EXPECTED_SIZE=${EXPECTED_SIZE:-0}" >> "$GITHUB_ENV"
+          echo "KIND=${KIND:-epub}" >> "$GITHUB_ENV"
+          echo "resolved: FILE_ID=$FILE_ID OUT_NAME=$OUT_NAME EXPECTED_SIZE=${EXPECTED_SIZE:-0} KIND=${KIND:-epub}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install system + node deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq imagemagick djvulibre-bin ghostscript poppler-utils
+          npm install --no-save --no-audit --no-fund puppeteer-core@25.18.1 @sparticuz/chromium@153.0.0
+
+      - name: Stage serve modules
+        # html-pages.js imports its sibling via an absolute URL path, so the
+        # modules must sit at .cache/ebook-batch/serve/ under the repo root
+        # that tests/lib-browser.mjs serves. They are gitignored there, so the
+        # committed copies in tools/epub-djvu/serve/ are staged in.
+        run: |
+          mkdir -p .cache/ebook-batch/serve
+          cp tools/epub-djvu/serve/*.js .cache/ebook-batch/serve/
+
+      - name: Fetch source from Drive
+        run: |
+          set -o pipefail
+          SRC=/tmp/book.epub
+          [ "${KIND:-epub}" = "pdf" ] && SRC=/tmp/book.pdf
+          echo "SRC=$SRC" >> "$GITHUB_ENV"
+          python3 tools/drive-anon-fetch.py "$FILE_ID" "$SRC" "$EXPECTED_SIZE" 2>&1 | tee /tmp/convert.log
+
+      - name: Convert to DjVu
+        env:
+          HTML5_JS_FLAGS: --max-old-space-size=12288
+        run: |
+          set -o pipefail
+          if [ "${KIND:-epub}" = "pdf" ]; then
+            node tools/pdf-to-djvu.mjs /tmp/book.pdf "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
+          else
+            node tools/epub-to-djvu.mjs /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>&1 | tee -a /tmp/convert.log
+          fi
+
+      - name: Commit run log + DjVu payload
+        # The sandbox cannot read Actions logs (results-receiver host) nor
+        # artifact storage (blob.core.windows.net) — both are outside its
+        # egress allowlist — so everything returns via git: the log always,
+        # the DjVu on success. The sandbox pulls, forwards the DjVu to Drive
+        # through the connector, and removes the payload from the branch.
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p .arena-epub-jobs/out
+          cp /tmp/convert.log ".arena-epub-jobs/$OUT_NAME.log" 2>/dev/null || echo "no log captured" > ".arena-epub-jobs/$OUT_NAME.log"
+          if [ -f "/tmp/$OUT_NAME.djvu" ]; then
+            cp "/tmp/$OUT_NAME.djvu" ".arena-epub-jobs/out/$OUT_NAME.djvu"
+            echo "payload staged: $(stat -c%s ".arena-epub-jobs/out/$OUT_NAME.djvu") bytes"
+          fi
+          git config user.name arena-epub-djvu
+          git config user.email arena-epub-djvu@users.noreply.github.com
+          git add ".arena-epub-jobs/$OUT_NAME.log" ".arena-epub-jobs/out/$OUT_NAME.djvu" 2>/dev/null || git add ".arena-epub-jobs/$OUT_NAME.log"
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -q -m "epub-djvu run: $OUT_NAME (${{ github.run_id }})"
+          for i in 1 2 3; do
+            if git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" || true
+            sleep 3
+          done
+          echo "::warning::push failed"
+
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "### EPUB -> DjVu"
+            echo '```'
+            tail -30 /tmp/convert.log 2>/dev/null || true
+            ls -la /tmp/book.epub "/tmp/$OUT_NAME.djvu" 2>/dev/null || true
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

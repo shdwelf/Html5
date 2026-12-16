@@ -401,3 +401,37 @@ physical-card and faithful transport/persistence validation; legacy appletviewer
 execution; messenger/device sync;
 actual MediaWiki instance import; live Tiddlyhost API behavior; GitLab/Archive
 recovery; AOT/WASM performance and storage benchmarks; public-facing security review.
+
+## 11. Resume verification, 2026-11-17 (branch arena/74f27a74-html5)
+
+The suite was rebuilt and re-validated after the backlog resume; nothing above is
+weakened by this addendum. Results from this session:
+
+- Recovered JDK reassembled from `.relay/jdk/jdk21.tar.gz.part-00..02`; SHA-256
+  matches `.relay/jdk/jdk21.sha256` exactly, extracted to `/tmp/jdk21/jdk-21.0.12.1+1`,
+  `java -version` reports **Temurin 21.0.12.1+1-LTS**. The build auto-detects no JDK
+  here, so `JAVA_HOME`/`PATH` must point at the extracted toolchain (or a system JDK).
+- `npm run build:wiki-workspace` on the current tree: **13,258 pages; 544 exclusions;
+  4,673 unique blobs (544,029,404 source bytes)**; all three edition JARs at
+  388,081,886–388,081,894 bytes each; snapshot digest
+  `a7a8c06eae0b1be321296698adebebd227867505746b37e1adc255bbe4a200ad`.
+  The disk ran out twice on this 21 GB sandbox: the build needs ~4.5 GB free beyond
+  `node_modules` and `.cache` (1.1 GB classes + 1.6 GB dist + ~1 GB more during the
+  JAR integration fixture rebuild); pruned stale `dist/`/`build/` and four
+  superseded `.cache` workshops to unblock.
+- `npm run test:wiki-workspace`: **23/23 Node tests + 2/2 Workbench↔WebCrypto
+  interop pass**. `npm run test:wiki-javacard` (needs `javac` on PATH): **28/28**
+  checks, same explicit non-validations (no CAP, vendor SDK, physical cards,
+  fragmented transport, Le enforcement, EEPROM rollback).
+- `npm run test:wiki-server` (fixture build + `WIKI_JAR_INTEGRATION=1`): **pass** —
+  real ACME HTTP, safe vault routes, atomic revisions, restart persistence, all
+  three edition landings.
+- Live smoke of the rebuilt `wiki.in.a.jar` on `--bind 0.0.0.0:3004`: `/` → 302 →
+  `/wiki/index.html` 200 (97,867 bytes), served by TJWS `SimpleAcceptor`.
+- MediaWiki: `validate-mediawiki.py` with `lxml` from a `--target` directory
+  (system pip is PEP 668-managed): **export-0.11 schema validation passed** on
+  `dist/wiki/mediawiki.xml` (189,328,914 bytes).
+
+Still pending, unchanged: historical More Wiki 0.9.9 source recovery, headless
+Ghidra run, CAP/hardware tests, live webxdc messenger sync, actual MediaWiki
+server import, GitLab/Archive recovery (all blocked by sandbox egress or hardware).
