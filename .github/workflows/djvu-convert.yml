@@ -1,0 +1,52 @@
+# One-shot PDF -> DjVu conversion runner for files too large to enter the
+# sandbox (>100 MiB Drive transfer cap). The PDF is fetched from a
+# link-shared Google Drive file, converted with tools/pdf-to-djvu-local.py,
+# and returned as a build artifact. Dispatch manually:
+#   gh workflow run djvu-convert.yml --ref <branch> \
+#     -f file_id=<drive-id> -f out_name=<artifact-name>
+name: djvu-convert
+
+on:
+  workflow_dispatch:
+    inputs:
+      file_id:
+        description: "Google Drive file id of the source PDF (must be link-shared)"
+        required: true
+      out_name:
+        description: "Artifact name for the converted DjVu"
+        required: true
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq djvulibre-bin
+          pip install --quiet gdown pymupdf numpy
+
+      - name: Download source PDF from Drive
+        run: |
+          set -e
+          gdown "${{ inputs.file_id }}" -O in.pdf || \
+            wget -q "https://drive.usercontent.google.com/download?id=${{ inputs.file_id }}&export=download&confirm=t" -O in.pdf
+          test -s in.pdf
+          ls -la in.pdf
+
+      - name: Convert to DjVu
+        env:
+          CJB2: /usr/bin/cjb2
+          C44: /usr/bin/c44
+          DJVM: /usr/bin/djvm
+        run: python3 tools/pdf-to-djvu-local.py in.pdf out.djvu
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ inputs.out_name }}
+          path: out.djvu
+          retention-days: 1
