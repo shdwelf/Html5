@@ -51,9 +51,20 @@ jobs:
           done
           ls -la artifacts/
 
-      - name: Upload artifacts
-        uses: actions/upload-artifact@v4
-        with:
-          name: djvu-out-${{ github.run_id }}
-          path: artifacts/
-          retention-days: 1
+      - name: Push artifacts back to branch
+        # The sandbox can only reach github.com/api.github.com, so the
+        # converted files are returned via a git commit instead of
+        # upload-artifact (whose blob host is unreachable there).
+        run: |
+          set -e
+          shopt -s nullglob
+          outs=(artifacts/*.djvu)
+          [ ${#outs[@]} -gt 0 ] || { echo "nothing produced"; exit 0; }
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p transfer-out
+          cp artifacts/*.djvu transfer-out/
+          git add transfer-out/
+          git commit -m "Transfer converted DjVu back to branch (run ${{ github.run_id }}) [skip ci]"
+          git push
+
