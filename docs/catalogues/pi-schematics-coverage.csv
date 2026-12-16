@@ -1,0 +1,359 @@
+id,family,model,cat,cov,arts,refs,srcev,checked
+PI0001,Raspberry Pi,Pi 1 Model A,sbc,none-recorded,,,primary-document,2026-11-17
+PI0002,Raspberry Pi,Pi 1 Model B,sbc,none-recorded,,,primary-document,2026-11-17
+PI0003,Raspberry Pi,Pi 1 Model A+,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi/raspberry-pi-a-plus-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0004,Raspberry Pi,Pi 1 Model B+,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi/raspberry-pi-b-plus-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0005,Raspberry Pi,Pi 2 Model B,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi2/raspberry-pi-2-b-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0006,Raspberry Pi,Pi 3 Model A+,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi3/raspberry-pi-3-a-plus-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0007,Raspberry Pi,Pi 3 Model B,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi3/raspberry-pi-3-b-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0008,Raspberry Pi,Pi 3 Model B+,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi3/raspberry-pi-3-b-plus-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0009,Raspberry Pi,Pi 4 Model B,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpi4/raspberry-pi-4-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0010,Raspberry Pi,Pi 5,sbc,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-document,2026-11-17
+PI0011,Raspberry Pi,Pi Zero,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpizero/raspberry-pi-zero-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0012,Raspberry Pi,Pi Zero W,sbc,official-reduced,reduced schematic PDF (datasheets.raspberrypi.org),https://datasheets.raspberrypi.org/rpizero/raspberry-pi-zero-w-reduced-schematics.pdf; .cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0013,Raspberry Pi,Pi Zero 2 W,sbc,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-document,2026-11-17
+PI0014,Raspberry Pi,Pi 400,keyboard-computer,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0015,Raspberry Pi,Pi 500,keyboard-computer,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0016,Raspberry Pi,Pi 500+,keyboard-computer,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0017,Raspberry Pi,Compute Module 1,som,official-pointer,"Compute Module schematics section (pointer, not individually verified)",.cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0018,Raspberry Pi,Compute Module 3+,som,official-pointer,"Compute Module schematics section (pointer, not individually verified)",.cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0019,Raspberry Pi,Compute Module 4,som,official-pointer,"Compute Module schematics section (pointer, not individually verified)",.cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0020,Raspberry Pi,Compute Module 4S,som,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-document,2026-11-17
+PI0021,Raspberry Pi,Compute Module 5,som,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-document,2026-11-17
+PI0022,Raspberry Pi,Compute Module 3,som,official-pointer,"Compute Module schematics section (pointer, not individually verified)",.cache/pi-research-followup/historical-hardware_raspberrypi_schematics_README.md,primary-document,2026-11-17
+PI0023,Raspberry Pi,Compute Module Zero,som,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0024,Raspberry Pi,Compute Module IO Board,carrier,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0025,Raspberry Pi,Compute Module 4 IO Board,carrier,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0026,Raspberry Pi,Compute Module 5 IO Board,carrier,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-index,2026-11-17
+PI0027,Raspberry Pi,Pico,microcontroller,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-product,2026-11-17
+PI0028,Raspberry Pi,Pico H,microcontroller,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-product,2026-11-17
+PI0029,Raspberry Pi,Pico W,microcontroller,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-product,2026-11-17
+PI0030,Raspberry Pi,Pico WH,microcontroller,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-product,2026-11-17
+PI0031,Raspberry Pi,Pico 2,microcontroller,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-product,2026-11-17
+PI0032,Raspberry Pi,Pico 2 W,microcontroller,official-model-docs,"official model documentation (adoc, acquired)",.cache/pi-components/sources/raspberrypi/documentation/,primary-product,2026-11-17
+PI0033,Banana Pi,BPI-M2,sbc,acquired-schematic,schematic PDF,.cache/pi-components/sources/BPI-SINOVOIP/BPI-Schematics/M2/M2-Schematic.pdf; github.com/BPI-SINOVOIP/BPI-Schematics,primary-project,2026-11-17
+PI0034,Banana Pi,BPI-M1,sbc,acquired-schematic,schematic PDF,.cache/pi-components/sources/BPI-SINOVOIP/BPI-Schematics/M1/M1-Schematic.pdf; github.com/BPI-SINOVOIP/BPI-Schematics,primary-index,2026-11-17
+PI0035,Banana Pi,BPI-M1 Plus,sbc,acquired-schematic,schematic PDF,.cache/pi-components/sources/BPI-SINOVOIP/BPI-Schematics/M1_Plus/M1_Plus-Schematic.pdf; github.com/BPI-SINOVOIP/BPI-Schematics,primary-index,2026-11-17
+PI0036,Banana Pi,BPI-M1 Super,sbc,none-recorded,,,primary-index,2026-11-17
+PI0037,Banana Pi,BPI-M2 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0038,Banana Pi,BPI-M2 Zero,sbc,none-recorded,,,primary-index,2026-11-17
+PI0039,Banana Pi,BPI-M2 Ultra,sbc,none-recorded,,,primary-index,2026-11-17
+PI0040,Banana Pi,BPI-M2 Berry,sbc,none-recorded,,,primary-index,2026-11-17
+PI0041,Banana Pi,BPI-M2 Magic,sbc,none-recorded,,,primary-index,2026-11-17
+PI0042,Banana Pi,BPI-M2 Pro,sbc,none-recorded,,,primary-index,2026-11-17
+PI0043,Banana Pi,BPI-M2S,sbc,none-recorded,,,primary-index,2026-11-17
+PI0044,Banana Pi,BPI-M2C,sbc,none-recorded,,,primary-index,2026-11-17
+PI0045,Banana Pi,BPI-M3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0046,Banana Pi,BPI-M4,sbc,none-recorded,,,primary-index,2026-11-17
+PI0047,Banana Pi,BPI-M4 Berry,sbc,none-recorded,,,primary-index,2026-11-17
+PI0048,Banana Pi,BPI-M4 Zero,sbc,none-recorded,,,primary-index,2026-11-17
+PI0049,Banana Pi,BPI-M4 Super,sbc,none-recorded,,,primary-index,2026-11-17
+PI0050,Banana Pi,BPI-M5,sbc,none-recorded,,,primary-index,2026-11-17
+PI0051,Banana Pi,BPI-M5 Pro,sbc,none-recorded,,,primary-index,2026-11-17
+PI0052,Banana Pi,BPI-M6,sbc,none-recorded,,,primary-index,2026-11-17
+PI0053,Banana Pi,BPI-M7,sbc,none-recorded,,,primary-index,2026-11-17
+PI0054,Banana Pi,BPI-M7S,sbc,none-recorded,,,primary-index,2026-11-17
+PI0055,Banana Pi,BPI-M8,sbc,none-recorded,,,primary-index,2026-11-17
+PI0056,Banana Pi,BPI-M64,sbc,none-recorded,,,primary-index,2026-11-17
+PI0057,Banana Pi,BPI-P2 Zero,sbc,none-recorded,,,primary-index,2026-11-17
+PI0058,Banana Pi,BPI-P2 Pro,sbc,none-recorded,,,primary-index,2026-11-17
+PI0059,Banana Pi,BPI-Forge1,sbc,none-recorded,,,primary-index,2026-11-17
+PI0060,Banana Pi,BPI-F2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0061,Banana Pi,BPI-F2P,sbc,none-recorded,,,primary-index,2026-11-17
+PI0062,Banana Pi,BPI-F2S,sbc,none-recorded,,,primary-index,2026-11-17
+PI0063,Banana Pi,BPI-F3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0064,Banana Pi,BPI-F4,sbc,none-recorded,,,primary-index,2026-11-17
+PI0065,Banana Pi,BPI-F5,sbc,none-recorded,,,primary-index,2026-11-17
+PI0066,Banana Pi,BPI-CanMV-K230D Zero,sbc,none-recorded,,,primary-index,2026-11-17
+PI0067,Banana Pi,BPI-R1,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0068,Banana Pi,BPI-R2,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0069,Banana Pi,BPI-R2 Mini,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0070,Banana Pi,BPI-R2 Pro,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0071,Banana Pi,BPI-R3,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0072,Banana Pi,BPI-R3 Mini,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0073,Banana Pi,BPI-R4,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0074,Banana Pi,BPI-R4 Pro,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0075,Banana Pi,BPI-R4 Lite,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0076,Banana Pi,BPI-R4 Mini,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0077,Banana Pi,BPI-R64,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0078,Banana Pi,BPI-RV2 Gateway,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0079,Banana Pi,BPI-W2,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0080,Banana Pi,BPI-W3,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0081,Banana Pi,BPI-RT2,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0082,Banana Pi,BPI-WiFi5 Router,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0083,Banana Pi,BPI-WiFi6 Router,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0084,Banana Pi,BPI-WiFi6 Mini,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0085,Banana Pi,BPI-MNF,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0086,Banana Pi,OpenWrt One,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0087,Banana Pi,BPI-CM2,som,none-recorded,,,primary-index,2026-11-17
+PI0088,Banana Pi,BPI-CM4,som,none-recorded,,,primary-index,2026-11-17
+PI0089,Banana Pi,BPI-CM5,som,none-recorded,,,primary-index,2026-11-17
+PI0090,Banana Pi,BPI-CM5 Pro,som,none-recorded,,,primary-index,2026-11-17
+PI0091,Banana Pi,BPI-CM6,som,none-recorded,,,primary-index,2026-11-17
+PI0092,Banana Pi,BPI-CM7,som,none-recorded,,,primary-index,2026-11-17
+PI0093,Banana Pi,BPI-CM7s,som,none-recorded,,,primary-index,2026-11-17
+PI0094,Banana Pi,BPI-AIM7,som,none-recorded,,,primary-index,2026-11-17
+PI0095,Banana Pi,BPI-LM7 Core Board,som,none-recorded,,,primary-index,2026-11-17
+PI0096,Banana Pi,BPI-RK3588 Core Board,som,none-recorded,,,primary-index,2026-11-17
+PI0097,Banana Pi,BPI-AI2H,som,none-recorded,,,primary-index,2026-11-17
+PI0098,Banana Pi,BPI-AI2N,som,none-recorded,,,primary-index,2026-11-17
+PI0099,Banana Pi,BPI-SM9,som,none-recorded,,,primary-index,2026-11-17
+PI0100,Banana Pi,BPI-SM10,som,none-recorded,,,primary-index,2026-11-17
+PI0101,Banana Pi,BPI-S64 Core,som,none-recorded,,,primary-index,2026-11-17
+PI0102,Banana Pi,BPI-CM4IO,carrier,none-recorded,,,primary-index,2026-11-17
+PI0103,Banana Pi,BPI-CM7IO,carrier,none-recorded,,,primary-index,2026-11-17
+PI0104,Banana Pi,BPI-AI2N-Carrier,carrier,none-recorded,,,primary-index,2026-11-17
+PI0105,Banana Pi,K3 Pico-ITX,development-platform,none-recorded,,,primary-index,2026-11-17
+PI0106,Banana Pi,BPI-Secure-Pi,embedded-controller,none-recorded,,,primary-index,2026-11-17
+PI0107,Banana Pi,BPI-Pico-RP2040,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0108,Banana Pi,BPI-PicoW-S3,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0109,Banana Pi,BPI-Leaf-S3,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0110,Banana Pi,BPI-Centi-S3,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0111,Banana Pi,BPI-Bit,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0112,Banana Pi,BPI-Bit-S2,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0113,Banana Pi,BPI-AI,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0114,Banana Pi,BPI-6202,industrial-computer,none-recorded,,,primary-index,2026-11-17
+PI0115,Banana Pi,BPI-6204,industrial-computer,none-recorded,,,primary-index,2026-11-17
+PI0116,Banana Pi,BPI-5202,industrial-computer,none-recorded,,,primary-index,2026-11-17
+PI0117,Banana Pi,BPI-3A5000,industrial-computer,none-recorded,,,primary-index,2026-11-17
+PI0118,Banana Pi,BPI-2K3000,industrial-computer,none-recorded,,,primary-index,2026-11-17
+PI0119,Banana Pi,BPI-3A6000,industrial-computer,none-recorded,,,primary-index,2026-11-17
+PI0120,Banana Pi,BPI-KVM,embedded-appliance,none-recorded,,,primary-index,2026-11-17
+PI0121,Banana Pi,BPI-OM7,embedded-appliance,none-recorded,,,primary-index,2026-11-17
+PI0122,Banana Pi,BPI-FSM1819D,embedded-controller,none-recorded,,,primary-index,2026-11-17
+PI0123,Banana Pi,BPI-VP10,embedded-controller,none-recorded,,,primary-index,2026-11-17
+PI0124,Banana Pi,BPI-JC10,embedded-controller,none-recorded,,,primary-index,2026-11-17
+PI0125,Orange Pi,Zero,sbc,none-recorded,,,primary-index,2026-11-17
+PI0126,Orange Pi,Zero LTS,sbc,none-recorded,,,primary-index,2026-11-17
+PI0127,Orange Pi,Zero Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0128,Orange Pi,Zero 2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0129,Orange Pi,Zero 2W,sbc,none-recorded,,,primary-index,2026-11-17
+PI0130,Orange Pi,Zero 3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0131,Orange Pi,One,sbc,none-recorded,,,primary-index,2026-11-17
+PI0132,Orange Pi,One Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0133,Orange Pi,Lite,sbc,none-recorded,,,primary-index,2026-11-17
+PI0134,Orange Pi,Lite 2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0135,Orange Pi,PC,sbc,none-recorded,,,primary-index,2026-11-17
+PI0136,Orange Pi,PC Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0137,Orange Pi,PC 2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0138,Orange Pi,Plus 2E,sbc,none-recorded,,,primary-index,2026-11-17
+PI0139,Orange Pi,Prime,sbc,none-recorded,,,primary-index,2026-11-17
+PI0140,Orange Pi,Win Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0141,Orange Pi,2G-IoT,sbc,none-recorded,,,primary-index,2026-11-17
+PI0142,Orange Pi,3G-IoT-A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0143,Orange Pi,3G-IoT-B,sbc,none-recorded,,,primary-index,2026-11-17
+PI0144,Orange Pi,4G-IoT,sbc,none-recorded,,,primary-index,2026-11-17
+PI0145,Orange Pi,i96,sbc,none-recorded,,,primary-index,2026-11-17
+PI0146,Orange Pi,3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0147,Orange Pi,3 LTS,sbc,none-recorded,,,primary-index,2026-11-17
+PI0148,Orange Pi,4,sbc,none-recorded,,,primary-index,2026-11-17
+PI0149,Orange Pi,4 LTS,sbc,none-recorded,,,primary-index,2026-11-17
+PI0150,Orange Pi,4B,sbc,none-recorded,,,primary-index,2026-11-17
+PI0151,Orange Pi,4A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0152,Orange Pi,RK3399,sbc,none-recorded,,,primary-index,2026-11-17
+PI0153,Orange Pi,5,sbc,none-recorded,,,primary-index,2026-11-17
+PI0154,Orange Pi,5 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0155,Orange Pi,5 Ultra,sbc,none-recorded,,,primary-index,2026-11-17
+PI0156,Orange Pi,RV2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0157,Orange Pi,Original (A20),sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0158,Orange Pi,Mini,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0159,Orange Pi,2,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0160,Orange Pi,Plus,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0161,Orange Pi,Plus 2,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0162,Orange Pi,Win,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0163,Orange Pi,Zero Plus 2 H3,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0164,Orange Pi,Zero Plus 2 H5,sbc,none-recorded,,,primary-kernel-source,2026-11-17
+PI0165,Orange Pi,R1,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0166,Orange Pi,R1 Plus,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0167,Orange Pi,R1 Plus LTS,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0168,Orange Pi,800,keyboard-computer,none-recorded,,,primary-index,2026-11-17
+PI0169,Orange Pi,CM4,som,none-recorded,,,primary-index,2026-11-17
+PI0170,Orange Pi,3B,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0171,Orange Pi,3 Plus,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0172,Orange Pi,4 Pro,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0173,Orange Pi,4 Ultra,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0174,Orange Pi,5B,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0175,Orange Pi,5 Pro,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0176,Orange Pi,5 Max,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0177,Orange Pi,6,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0178,Orange Pi,6 Plus,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0179,Orange Pi,Zero 3W,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0180,Orange Pi,Zero 4,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0181,Orange Pi,RV,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0182,Orange Pi,O1,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0183,Orange Pi,AIFLY,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0184,Orange Pi,AI Station,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0185,Orange Pi,AIpro (8/12T),index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0186,Orange Pi,AIpro (20T),index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0187,Orange Pi,R2S,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0188,Orange Pi,R6,index-lead,none-recorded,,,primary-directory,2026-11-17
+PI0189,Orange Pi,CM5,som,none-recorded,,,primary-directory,2026-11-17
+PI0190,Orange Pi,CM5 Board,carrier,none-recorded,,,primary-directory,2026-11-17
+PI0191,Orange Pi,CM5 Tablet Board,carrier,none-recorded,,,primary-directory,2026-11-17
+PI0192,FriendlyELEC NanoPi / ZeroPi,NanoPi,sbc,none-recorded,,,primary-index,2026-11-17
+PI0193,FriendlyELEC NanoPi / ZeroPi,NanoPi 2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0194,FriendlyELEC NanoPi / ZeroPi,NanoPi 2 Fire,sbc,none-recorded,,,primary-index,2026-11-17
+PI0195,FriendlyELEC NanoPi / ZeroPi,NanoPi Fire2A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0196,FriendlyELEC NanoPi / ZeroPi,NanoPi Fire3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0197,FriendlyELEC NanoPi / ZeroPi,NanoPi S2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0198,FriendlyELEC NanoPi / ZeroPi,NanoPi A64,sbc,none-recorded,,,primary-index,2026-11-17
+PI0199,FriendlyELEC NanoPi / ZeroPi,NanoPi Duo,sbc,none-recorded,,,primary-index,2026-11-17
+PI0200,FriendlyELEC NanoPi / ZeroPi,NanoPi Duo2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0201,FriendlyELEC NanoPi / ZeroPi,NanoPi K1 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0202,FriendlyELEC NanoPi / ZeroPi,NanoPi K2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0203,FriendlyELEC NanoPi / ZeroPi,NanoPi M1,sbc,none-recorded,,,primary-index,2026-11-17
+PI0204,FriendlyELEC NanoPi / ZeroPi,NanoPi M1 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0205,FriendlyELEC NanoPi / ZeroPi,NanoPi M2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0206,FriendlyELEC NanoPi / ZeroPi,NanoPi M2A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0207,FriendlyELEC NanoPi / ZeroPi,NanoPi M3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0208,FriendlyELEC NanoPi / ZeroPi,NanoPi M4,sbc,none-recorded,,,primary-index,2026-11-17
+PI0209,FriendlyELEC NanoPi / ZeroPi,NanoPi M4V2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0210,FriendlyELEC NanoPi / ZeroPi,NanoPi M4B,sbc,none-recorded,,,primary-index,2026-11-17
+PI0211,FriendlyELEC NanoPi / ZeroPi,NanoPi M5,sbc,none-recorded,,,primary-index,2026-11-17
+PI0212,FriendlyELEC NanoPi / ZeroPi,NanoPi M6,sbc,none-recorded,,,primary-index,2026-11-17
+PI0213,FriendlyELEC NanoPi / ZeroPi,NanoPi M6V2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0214,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO,sbc,none-recorded,,,primary-index,2026-11-17
+PI0215,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0216,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO2 Black,sbc,none-recorded,,,primary-index,2026-11-17
+PI0217,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0218,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO3 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0219,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO4,sbc,none-recorded,,,primary-index,2026-11-17
+PI0220,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Air,sbc,none-recorded,,,primary-index,2026-11-17
+PI0221,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Plus2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0222,FriendlyELEC NanoPi / ZeroPi,NanoPi Zero2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0223,FriendlyELEC NanoPi / ZeroPi,ZeroPi,sbc,none-recorded,,,primary-index,2026-11-17
+PI0224,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Core,som,none-recorded,,,primary-index,2026-11-17
+PI0225,FriendlyELEC NanoPi / ZeroPi,NanoPi NEO Core2,som,none-recorded,,,primary-index,2026-11-17
+PI0226,FriendlyELEC NanoPi / ZeroPi,NanoPi R1,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0227,FriendlyELEC NanoPi / ZeroPi,NanoPi R1S-H3,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0228,FriendlyELEC NanoPi / ZeroPi,NanoPi R1S-H5,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0229,FriendlyELEC NanoPi / ZeroPi,NanoPi R2S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0230,FriendlyELEC NanoPi / ZeroPi,NanoPi R2C,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0231,FriendlyELEC NanoPi / ZeroPi,NanoPi R2C Plus,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0232,FriendlyELEC NanoPi / ZeroPi,NanoPi R2S Plus,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0233,FriendlyELEC NanoPi / ZeroPi,NanoPi R3S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0234,FriendlyELEC NanoPi / ZeroPi,NanoPi R4S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0235,FriendlyELEC NanoPi / ZeroPi,NanoPi R4SE,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0236,FriendlyELEC NanoPi / ZeroPi,NanoPi R5S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0237,FriendlyELEC NanoPi / ZeroPi,NanoPi R5C,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0238,FriendlyELEC NanoPi / ZeroPi,NanoPi R6S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0239,FriendlyELEC NanoPi / ZeroPi,NanoPi R6C,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0240,FriendlyELEC NanoPi / ZeroPi,NanoPi R76S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0241,FriendlyELEC NanoPi / ZeroPi,NanoPi R28S,network-computer,none-recorded,,,primary-index,2026-11-17
+PI0242,FriendlyELEC NanoPi / ZeroPi,NanoPC-T1,sbc,none-recorded,,,primary-index,2026-11-17
+PI0243,FriendlyELEC NanoPi / ZeroPi,NanoPC-T2,sbc,none-recorded,,,primary-index,2026-11-17
+PI0244,FriendlyELEC NanoPi / ZeroPi,NanoPC-T3,sbc,none-recorded,,,primary-index,2026-11-17
+PI0245,FriendlyELEC NanoPi / ZeroPi,NanoPC-T3 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0246,FriendlyELEC NanoPi / ZeroPi,NanoPC-T4,sbc,none-recorded,,,primary-index,2026-11-17
+PI0247,FriendlyELEC NanoPi / ZeroPi,NanoPC-T6,sbc,none-recorded,,,primary-index,2026-11-17
+PI0248,FriendlyELEC NanoPi / ZeroPi,NanoPC-T6 Plus,sbc,none-recorded,,,primary-index,2026-11-17
+PI0249,Radxa ROCK / ROCK Pi,ROCK 3A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0250,Radxa ROCK / ROCK Pi,ROCK 3B,sbc,none-recorded,,,primary-index,2026-11-17
+PI0251,Radxa ROCK / ROCK Pi,ROCK 3C,sbc,none-recorded,,,primary-index,2026-11-17
+PI0252,Radxa ROCK / ROCK Pi,ROCK 4A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0253,Radxa ROCK / ROCK Pi,ROCK 4B,sbc,none-recorded,,,primary-index,2026-11-17
+PI0254,Radxa ROCK / ROCK Pi,ROCK 4A+,sbc,none-recorded,,,primary-index,2026-11-17
+PI0255,Radxa ROCK / ROCK Pi,ROCK 4B+,sbc,none-recorded,,,primary-index,2026-11-17
+PI0256,Radxa ROCK / ROCK Pi,ROCK 4C+,sbc,none-recorded,,,primary-index,2026-11-17
+PI0257,Radxa ROCK / ROCK Pi,ROCK 4 SE,sbc,none-recorded,,,primary-index,2026-11-17
+PI0258,Radxa ROCK / ROCK Pi,ROCK 4D,sbc,none-recorded,,,primary-index,2026-11-17
+PI0259,Radxa ROCK / ROCK Pi,ROCK 4C,sbc,none-recorded,,,primary-index,2026-11-17
+PI0260,Radxa ROCK / ROCK Pi,ROCK 5A,sbc,none-recorded,,,primary-index,2026-11-17
+PI0261,Radxa ROCK / ROCK Pi,ROCK 5B,sbc,none-recorded,,,primary-index,2026-11-17
+PI0262,Radxa ROCK / ROCK Pi,ROCK 5B+,sbc,none-recorded,,,primary-index,2026-11-17
+PI0263,Radxa ROCK / ROCK Pi,ROCK 5C,sbc,none-recorded,,,primary-index,2026-11-17
+PI0264,Radxa ROCK / ROCK Pi,ROCK 5C Lite,sbc,none-recorded,,,primary-index,2026-11-17
+PI0265,Radxa ROCK / ROCK Pi,ROCK 5T,sbc,none-recorded,,,primary-index,2026-11-17
+PI0266,Radxa ROCK / ROCK Pi,ROCK 5T Industrial,sbc,none-recorded,,,primary-index,2026-11-17
+PI0267,Radxa ROCK / ROCK Pi,ROCK 5 ITX,sbc,none-recorded,,,primary-index,2026-11-17
+PI0268,Radxa ROCK / ROCK Pi,ROCK Pi S,sbc,none-recorded,,,primary-product,2026-11-17
+PI0269,Radxa ROCK / ROCK Pi,ROCK Pi S0,sbc,none-recorded,,,primary-product,2026-11-17
+PI0270,Radxa ROCK / ROCK Pi,ROCK Pi N10,sbc,acquired-native-design,PADS .DSN/.pcb (V1.3); Altium .SchDoc ×6 + .PcbDoc/.PrjPcb (V1.3),.cache/pi-components/sources/radxa/hw-design/rockpi_n10/; github.com/radxa/hw-design,primary-product,2026-11-17
+PI0271,Radxa ROCK / ROCK Pi,ROCK Pi E,network-computer,none-recorded,,,primary-product,2026-11-17
+PI0272,Radxa ROCK / ROCK Pi,ROCK Pi X Model A,sbc,none-recorded,,,primary-product,2026-11-17
+PI0273,Radxa ROCK / ROCK Pi,ROCK Pi X Model B,sbc,none-recorded,,,primary-product,2026-11-17
+PI0274,Sipeed Lichee / Longan,LicheePi Zero,sbc,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/lichee/Zero/Zero.md,primary-index,2026-11-17
+PI0275,Sipeed Lichee / Longan,LicheePi Nano,sbc,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/lichee/Nano/Nano.md,primary-index,2026-11-17
+PI0276,Sipeed Lichee / Longan,LicheeRV Nano,sbc,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/lichee/RV_Nano/1_intro.md,primary-index,2026-11-17
+PI0277,Sipeed Lichee / Longan,LonganPi 3H,sbc,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/longan/h618/lpi3h/1_intro.md,primary-index,2026-11-17
+PI0278,Sipeed Lichee / Longan,LicheeRV,som,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/lichee/RV/RV.md,primary-index,2026-11-17
+PI0279,Sipeed Lichee / Longan,LicheePi 4A,som-carrier-kit,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/lichee/th1520/lpi4a/1_intro.md,primary-product,2026-11-17
+PI0280,Sipeed Lichee / Longan,LicheePi Zero Plus,sbc,acquired-wiki,maker wiki hardware page (acquired),.cache/pi-components/sources/sipeed/sipeed_wiki/docs/hardware/en/lichee/ZeroPlus/ZeroPlus.md,primary-index,2026-11-17
+PI0281,MangoPi,MQ Pro,sbc,none-recorded,,,primary-product,2026-11-17
+PI0282,MangoPi,MQ / Nezha MQ,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0283,MangoPi,MQ Dual,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0284,MangoPi,MQ-R,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0285,MangoPi,MQ Quad,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0286,MangoPi,R3,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0287,MangoPi,mCore-H616,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0288,MangoPi,mCore-R818,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0289,MangoPi,CyberPad,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0290,MangoPi,IOBoard,unresolved-lead,none-recorded,,,indexed-lead,2026-11-17
+PI0291,Cool Pi,CP4B,sbc,none-recorded,,,primary-product,2026-11-17
+PI0292,Cool Pi,CP1B,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0293,Cool Pi,CP2B,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0294,Cool Pi,CP2B-P,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0295,Cool Pi,CP3B,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0296,Cool Pi,CP3B-P,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0297,Cool Pi,CP3B-HMI10,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0298,Cool Pi,GenBook,index-lead,none-recorded,,,primary-index,2026-11-17
+PI0299,Cool Pi,CM3,som,none-recorded,,,primary-index,2026-11-17
+PI0300,Cool Pi,CM5,som,none-recorded,,,primary-index,2026-11-17
+PI0301,Cool Pi,CM5-EVB,development-platform,none-recorded,,,primary-index,2026-11-17
+PI0302,Cool Pi,CM5-LZ,development-platform,none-recorded,,,primary-index,2026-11-17
+PI0303,Cool Pi,CM5-NOTEBOOK,development-platform,none-recorded,,,primary-index,2026-11-17
+PI0304,Cool Pi,CM5-AI,development-platform,none-recorded,,,primary-index,2026-11-17
+PI0305,Cool Pi,CM3-AI,development-platform,none-recorded,,,primary-index,2026-11-17
+PI0306,WalnutPi,1B,sbc,acquired-wiki,maker wiki hardware pages (acquired),.cache/pi-components/sources/walnutpi/walnutpi_wiki/docs/walnutpi_1/intro/hw-parameter.md,primary-project,2026-11-17
+PI0307,WalnutPi,ZeroW,sbc,acquired-wiki,maker wiki hardware pages (acquired),.cache/pi-components/sources/walnutpi/walnutpi_wiki/docs/walnutpi_1/getting_start/zerow-peripherals.md,primary-project,2026-11-17
+PI0308,WalnutPi,CM1,som,acquired-wiki,maker wiki hardware pages (acquired),.cache/pi-components/sources/walnutpi/walnutpi_wiki/docs/walnutpi_1/getting_start/cm1-peripherals.md,primary-project,2026-11-17
+PI0309,WalnutPi,2B,sbc,acquired-schematic-pointer,schematic README pointer (PDF itself not yet mirrored),.cache/pi-components/sources/walnutpi/walnutpi-2/hardware/2B/schematic/README.txt,primary-project,2026-11-17
+PI0310,WalnutPi,CM2,som,acquired-wiki,maker wiki hardware pages (acquired),.cache/pi-components/sources/walnutpi/walnutpi_wiki/docs/walnutpi_2/getting_start/cm2-peripherals.md,primary-project,2026-11-17
+PI0311,CherryPi,PC V7,sbc,none-recorded,,,primary-index,2026-11-17
+PI0312,CherryPi,V3S,sbc,none-recorded,,,primary-index,2026-11-17
+PI0313,CherryPi,H6,sbc,none-recorded,,,primary-index,2026-11-17
+PI0314,Blueberry-PI,2-layer design,diy-sbc,acquired-datasheets,"IC datasheets: Allwinner V3s, EA3036, NS2009, PT4101, RTL8723BS; connector HR911105A",.cache/pi-components/sources/petit-miner/Blueberry-PI/Hardware/; github.com/petit-miner/Blueberry-PI,primary-project,2026-11-17
+PI0315,Blueberry-PI,4-layer design,diy-sbc,acquired-datasheets,"IC datasheets: Allwinner V3s, EA3036, NS2009, PT4101, RTL8723BS; connector HR911105A",.cache/pi-components/sources/petit-miner/Blueberry-PI/Hardware/; github.com/petit-miner/Blueberry-PI,primary-project,2026-11-17
+PI0316,DongshanPi / YuzukiPi,DongshanPI-D1s,embedded-linux-board,none-recorded,,,primary-index,2026-11-17
+PI0317,DongshanPi / YuzukiPi,DongshanPI-Nezha,embedded-linux-board,none-recorded,,,primary-index,2026-11-17
+PI0318,DongshanPi / YuzukiPi,DongshanPI-One,embedded-linux-board,none-recorded,,,primary-index,2026-11-17
+PI0319,DongshanPi / YuzukiPi,DongshanPI-Seven,embedded-linux-board,none-recorded,,,primary-index,2026-11-17
+PI0320,DongshanPi / YuzukiPi,DongshanPI-PicoW,embedded-linux-board,none-recorded,,,primary-index,2026-11-17
+PI0321,DongshanPi / YuzukiPi,YuzukiPI-Lizard,embedded-linux-board,acquired-bom,"BOM.xlsx; datasheets: V851S, CH343, E907, EA3059, AW8010AFCR",.cache/pi-components/sources/rafaellupo/Yuzukilizard/Hardware/; github.com/rafaellupo/Yuzukilizard,primary-index,2026-11-17
+PI0322,DongshanPi / YuzukiPi,YuzukiPI-Chameleon,embedded-linux-board,acquired-bom,"BOM.xlsx + PickAndPlace; datasheets: H616, XR829, AXP313A",.cache/pi-components/sources/YuzukiHD/YuzukiChameleon/Hardware/; github.com/YuzukiHD/YuzukiChameleon,primary-index,2026-11-17
+PI0323,Durian Pi,HYY-P1,sbc,none-recorded,,,primary-project,2026-11-17
+PI0324,Durian Pi,HYY-D1,sbc,none-recorded,,,primary-project,2026-11-17
+PI0325,Durian Pi,HYY-D2,unresolved-lead,none-recorded,,,conflicting-primary-name,2026-11-17
+PI0326,9Tripod Pico Pi,Pico PC RK3588S,sbc,none-recorded,,,primary-product,2026-11-17
+PI0327,Luckfox Pico Pi,Pi A,embedded-linux-board,acquired-datasheets,Rockchip RV1103 + RV1106 datasheets,.cache/pi-components/sources/LuckfoxTECH/Luckfox-Pico-docs/Docs/datasheets/,primary-product,2026-11-17
+PI0328,Luckfox Pico Pi,Pi A W,embedded-linux-board,acquired-datasheets,Rockchip RV1103 + RV1106 datasheets,.cache/pi-components/sources/LuckfoxTECH/Luckfox-Pico-docs/Docs/datasheets/,primary-product,2026-11-17
+PI0329,Luckfox Pico Pi,Pi B,embedded-linux-board,acquired-datasheets,Rockchip RV1103 + RV1106 datasheets,.cache/pi-components/sources/LuckfoxTECH/Luckfox-Pico-docs/Docs/datasheets/,primary-product,2026-11-17
+PI0330,Luckfox Pico Pi,Pi B W,embedded-linux-board,acquired-datasheets,Rockchip RV1103 + RV1106 datasheets,.cache/pi-components/sources/LuckfoxTECH/Luckfox-Pico-docs/Docs/datasheets/,primary-product,2026-11-17
+PI0331,TechNexion PICO-PI,PICO-PI-IMX6,som-carrier-kit,none-recorded,,,primary-product,2026-11-17
+PI0332,TechNexion PICO-PI,PICO-PI-IMX7,som-carrier-kit,none-recorded,,,primary-product,2026-11-17
+PI0333,TechNexion PICO-PI,PICO-PI-IMX8M,som-carrier-kit,none-recorded,,,primary-product,2026-11-17
+PI0334,TechNexion PICO-PI,PICO-PI-IMX8M-MINI,som-carrier-kit,none-recorded,,,primary-product,2026-11-17
+PI0335,RUBIK Pi,RUBIK Pi 3,sbc,none-recorded,,,primary-product,2026-11-17
+PI0336,Sakura Pi,RK3308B,embedded-linux-board,none-recorded,,,primary-product,2026-11-17
+PI0337,Sakura Pi,Elara 1,microcontroller-fpga,none-recorded,,,primary-product,2026-11-17
+PI0338,SpacemiT MUSE Pi,MUSE Pi,sbc,none-recorded,,,indexed-primary-article,2026-11-17
+PI0339,SpacemiT MUSE Pi,MUSE Pi Pro,sbc,none-recorded,,,indexed-primary-article,2026-11-17
+PI0340,Atomic Pi,Atomic Pi,sbc,none-recorded,,,primary-product,2026-11-17
+PI0341,Purple Pi,R1 / IDO-SBC2D06,network-computer,none-recorded,,,primary-product,2026-11-17
+PI0342,Purple Pi,OH,sbc,none-recorded,,,secondary-hands-on,2026-11-17
+PI0343,Purple Pi,OH Pro,sbc,none-recorded,,,secondary-hands-on,2026-11-17
+PI0344,LeMaker Banana,Banana Pro,sbc,none-recorded,,,primary-project,2026-11-17
+PI0345,Lemon Pi,Lemon Pi,sbc,none-recorded,,,secondary-historical,2026-11-17
+PI0346,Roseapple Pi,Roseapple Pi,sbc,none-recorded,,,secondary-historical,2026-11-17
+PI0347,ART-Pi,ART-Pi,microcontroller,acquired-datasheets,"STM32H750 datasheet; component PDFs AW9364, W25Q128; dev manual (zh, acquired)",.cache/pi-components/sources/RT-Thread-Studio/sdk-bsp-stm32h750-realthread-artpi/; .cache/pi-components/sources/ART-Pi/website/docs/development/,primary-project,2026-11-17
+PI0348,AiPi,AiPi-Eyes-S1,microcontroller,none-recorded,,,primary-product,2026-11-17
+PI0349,AiPi,AiPi-Eyes-S2,microcontroller,none-recorded,,,primary-product,2026-11-17
+PI0350,BearPi,BearPi-IoT GD32F303,microcontroller,none-recorded,,,primary-index,2026-11-17
+PI0351,ClockworkPi,GameShell,handheld-computer,review-metadata,source review JSON only (no design files),.cache/pi-hardware-sources/clockworkpi--GameShell-review.json,primary-product,2026-11-17
+PI0352,ClockworkPi,DevTerm,modular-handheld,review-metadata,source review JSON only (no design files),.cache/pi-hardware-sources/clockworkpi--DevTerm-review.json,primary-product,2026-11-17
+PI0353,ClockworkPi,uConsole,modular-handheld,review-metadata,source review JSON only (no design files),.cache/pi-hardware-sources/clockworkpi--uConsole-review.json,primary-product,2026-11-17
+PI0354,ClockworkPi,PicoCalc,microcontroller-handheld,acquired-datasheets,AXP2101 PMIC datasheet,.cache/pi-components/sources/clockworkpi/PicoCalc/,primary-product,2026-11-17
+PI0355,Blackberry Pi,Zhou Xu Blackberry Pi,diy-handheld,none-recorded,,,primary-project,2026-11-17
+PI0356,Blackberry Pi,Taylor Hay BlackberryPi Handheld,diy-handheld,none-recorded,,,primary-project,2026-11-17
+PX001,HandsomeYingyan (cache extra),TINY200 r1,embedded-linux-board,acquired-bom,Tiny200-BOM.xlsx (r1),.cache/pi-components/sources/HandsomeYingyan/TINY200/r1/; github.com/HandsomeYingyan/TINY200,primary-project,2026-11-17
+PX002,HandsomeYingyan (cache extra),TINY200 r3,embedded-linux-board,acquired-bom,Tiny200r3-BOM.xlsx (r3),.cache/pi-components/sources/HandsomeYingyan/TINY200/r3/; github.com/HandsomeYingyan/TINY200,primary-project,2026-11-17
