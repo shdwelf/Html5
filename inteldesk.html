@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inteldesk.net — archive evidence register</title>
+<style>
+  :root{--bg:#0f141b;--panel:#182230;--ink:#dfe7ef;--dim:#8fa1b3;--line:#2a3a4d;--a:#4fc3f7;--b:#ffd54f;--c:#ef9a9a;--ok:#81c784}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,sans-serif}
+  header{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  h1{font-size:16px;margin:0}
+  .tag{color:var(--dim);font-size:12px}
+  .banner{background:#12240f;color:var(--ok);padding:8px 14px;font-size:12.5px;border-bottom:1px solid var(--line);line-height:1.5}
+  #wrap{display:grid;grid-template-columns:300px 1fr;min-height:calc(100vh - 110px)}
+  #side{border-right:1px solid var(--line);padding:10px;background:var(--panel)}
+  #main{padding:10px;overflow:auto}
+  fieldset{border:1px solid var(--line);border-radius:6px;margin:0 0 10px;padding:8px}
+  legend{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+  label{display:block;font-size:11px;color:var(--dim);margin:4px 0 2px}
+  input,select{width:100%;background:#0d131a;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 6px;font-size:13px}
+  button{background:#1d2c3d;color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:13px;cursor:pointer;margin:2px 2px 2px 0}
+  button:hover{border-color:var(--a)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  table{border-collapse:collapse;width:100%;font-size:12.5px}
+  th{position:sticky;top:0;background:#101823;text-align:left;padding:6px 8px;border-bottom:2px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+  th .dir{color:var(--a)}
+  td{padding:5px 8px;border-bottom:1px solid #1d2937;vertical-align:top}
+  tr.sel td{background:#16202e}
+  tbody tr:hover td{background:#131d2a;cursor:pointer}
+  .c200{color:var(--ok)} .c301{color:var(--b)} .c404{color:var(--c)}
+  #detail{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:8px;font-size:12.5px;display:none}
+  #detail h3{margin:0 0 6px;font-size:14px}
+  #detail dl{display:grid;grid-template-columns:130px 1fr;gap:2px 10px;margin:0}
+  #detail dt{color:var(--dim)} #detail dd{margin:0;word-break:break-all}
+  #status{color:var(--dim);font-size:12px;margin:6px 0}
+  a{color:var(--a)}
+  @media(max-width:900px){#wrap{grid-template-columns:1fr}#side{border-right:0;border-bottom:1px solid var(--line)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>inteldesk.net — archive evidence register</h1>
+  <span class="tag">web.archive.org CDX inventory · IndexedDB · offline webxdc</span>
+</header>
+<div class="banner">
+<b>Verdict:</b> inteldesk.net was a small budget <b>cPanel web host</b> (plans $3.50–$9.50/month,
+resellers, Red Hat 7.3/9.0, PHP 4.3.x, Horde/NeoMail/SquirrelMail webmail) — <b>not</b> an
+intelligence/contract-award site. Page title is literally "COMPANY NAME" (an unconfigured hosting
+template). Captures span 2009-02-28 → 2019-03-02; the 2017-09-28 capture of
+<code>cgi-sys/suspendedpage.cgi</code> is the cPanel <b>Account Suspended</b> page, i.e. the service
+was defunct by then. Every row below links its archived capture as evidence.
+</div>
+<div id="wrap">
+  <div id="side">
+    <fieldset><legend>Filters</legend>
+      <label>Text</label><input id="q" placeholder="path, note…">
+      <div class="row2">
+        <div><label>Mime</label><select id="fmime"><option value="">any</option><option>text/html</option><option>image/jpeg</option><option>image/gif</option></select></div>
+        <div><label>HTTP</label><select id="fcode"><option value="">any</option><option>200</option><option>301</option><option>404</option></select></div>
+      </div>
+      <button id="fclear">clear</button>
+    </fieldset>
+    <fieldset><legend>Export</legend>
+      <button id="expcsv">CSV (filtered)</button>
+      <button id="recheck">re-stamp checked date</button>
+    </fieldset>
+    <fieldset><legend>Method</legend>
+      <div class="tag" style="line-height:1.6">
+        Inventory from <code>web.archive.org/cdx/search/cdx?url=inteldesk.net*&collapse=urlkey</code>
+        (fetched 2026-11-17 via the reader, not a scraper). Capture URLs use the
+        <code>id_</code> suffix for raw bytes. Grades: none needed — every row carries
+        its own capture link as primary evidence.
+      </div>
+    </fieldset>
+  </div>
+  <div id="main">
+    <div id="status"></div>
+    <table id="tbl"><thead></thead><tbody></tbody></table>
+    <div id="detail"></div>
+  </div>
+</div>
+<script>
+"use strict";
+/*CAPTURES-BEGIN*/
+const CAPTURES=[
+{path:"/",ts:"2010-12-30T06:22:05Z",code:301,mime:"text/html",bytes:639,url:"https://web.archive.org/web/20101230062205id_/http://inteldesk.net/",note:"Root redirects to /index.htm"},
+{path:"/index.htm",ts:"2014-10-09T07:04:14Z",code:200,mime:"text/html",bytes:2323,url:"https://web.archive.org/web/20141009070414id_/http://inteldesk.net/index.htm",note:"Homepage: hosting plans $3.50 / $6.50 / $9.50 per month; page title 'COMPANY NAME' — unconfigured template"},
+{path:"/aboutus.htm",ts:"2014-10-06T07:54:33Z",code:200,mime:"text/html",bytes:2723,url:"https://web.archive.org/web/20141006075433id_/http://inteldesk.net/aboutus.htm",note:"Same template; 'Your Company Name', resellers link"},
+{path:"/contactus.htm",ts:"2014-10-09T05:34:59Z",code:200,mime:"text/html",bytes:2479,url:"https://web.archive.org/web/20141009053459id_/http://inteldesk.net/contactus.htm",note:"Contact page"},
+{path:"/faq.htm",ts:"2014-10-06T01:48:21Z",code:200,mime:"text/html",bytes:5717,url:"https://web.archive.org/web/20141006014821id_/http://inteldesk.net/faq.htm",note:"cPanel hosting FAQ: Red Hat 7.3/9.0, PHP 4.3.3/4.3.4, no shell, Horde/NeoMail/SquirrelMail webmail, adult sites allowed"},
+{path:"/cpanel",ts:"2009-02-28T13:35:35Z",code:200,mime:"text/html",bytes:1826,url:"https://web.archive.org/web/20090228133535id_/http://inteldesk.net:80/cpanel",note:"cPanel login"},
+{path:"/open-source-web-development/",ts:"2009-04-21T08:16:02Z",code:200,mime:"text/html",bytes:8129,url:"https://web.archive.org/web/20090421081602id_/http://inteldesk.net:80/open-source-web-development/",note:"Drupal-era section, earliest content capture"},
+{path:"/cgi-sys/suspendedpage.cgi",ts:"2017-09-28T10:26:28Z",code:200,mime:"text/html",bytes:4355,url:"https://web.archive.org/web/20170928102628id_/http://inteldesk.net/cgi-sys/suspendedpage.cgi",note:"cPanel 'Account Suspended' — service defunct by 2017"},
+{path:"/favicon.ico",ts:"2010-12-30T06:22:27Z",code:404,mime:"text/html",bytes:679,url:"https://web.archive.org/web/20101230062227id_/http://inteldesk.net/favicon.ico",note:"Never existed"},
+{path:"/open-source-web-development/(ww/)sites/default/files",ts:"2019-03-02T11:41:25Z",code:404,mime:"text/html",bytes:4051,url:"https://web.archive.org/web/20190302114125id_/http://inteldesk.net:80/open-source-web-development/(ww/)sites/default/files",note:"Latest capture; already 404"},
+{path:"/images/basicplan.jpg",ts:"2014-05-19T06:21:00Z",code:200,mime:"image/jpeg",bytes:4202,url:"https://web.archive.org/web/20140519062100id_/http://inteldesk.net/images/basicplan.jpg",note:"Basic plan banner ($3.50/mo)"},
+{path:"/images/standardplan.jpg",ts:"2014-05-19T04:48:37Z",code:200,mime:"image/jpeg",bytes:6213,url:"https://web.archive.org/web/20140519044837id_/http://inteldesk.net/images/standardplan.jpg",note:"Standard plan banner ($6.50/mo)"},
+{path:"/images/advancedplan.jpg",ts:"2014-05-19T05:20:15Z",code:200,mime:"image/jpeg",bytes:6365,url:"https://web.archive.org/web/20140519052015id_/http://inteldesk.net/images/advancedplan.jpg",note:"Advanced plan banner ($9.50/mo)"},
+{path:"/images/companylogo.jpg",ts:"2014-05-19T04:20:16Z",code:200,mime:"image/jpeg",bytes:4591,url:"https://web.archive.org/web/20140519042016id_/http://inteldesk.net/images/companylogo.jpg",note:"Generic template logo"},
+{path:"/images/login.jpg",ts:"2014-05-19T05:12:12Z",code:200,mime:"image/jpeg",bytes:2190,url:"https://web.archive.org/web/20140519051212id_/http://inteldesk.net/images/login.jpg",note:"cPanel login button"},
+{path:"/images/loginhere.jpg",ts:"2014-05-19T05:35:31Z",code:200,mime:"image/jpeg",bytes:3385,url:"https://web.archive.org/web/20140519053531id_/http://inteldesk.net/images/loginhere.jpg",note:"'Login here' chrome"},
+{path:"/images/bg.jpg",ts:"2014-05-25T06:28:29Z",code:200,mime:"image/jpeg",bytes:13524,url:"https://web.archive.org/web/20140525062829id_/http://inteldesk.net/images/bg.jpg",note:"Template background"},
+{path:"/images/button.jpg",ts:"2015-09-14T01:37:49Z",code:200,mime:"image/jpeg",bytes:2221,url:"https://web.archive.org/web/20150914013749id_/http://inteldesk.net/images/button.jpg",note:"Button chrome"},
+{path:"/images/separator.jpg",ts:"2015-09-14T01:23:28Z",code:200,mime:"image/jpeg",bytes:1290,url:"https://web.archive.org/web/20150914012328id_/http://inteldesk.net/images/separator.jpg",note:"Separator chrome"},
+{path:"/images/1.jpg",ts:"2015-09-14T01:03:34Z",code:200,mime:"image/jpeg",bytes:3434,url:"https://web.archive.org/web/20150914010334id_/http://inteldesk.net/images/1.jpg",note:"Template chrome 1"},
+{path:"/images/2.jpg",ts:"2015-09-13T19:23:27Z",code:200,mime:"image/jpeg",bytes:1796,url:"https://web.archive.org/web/20150913192327id_/http://inteldesk.net/images/2.jpg",note:"Template chrome 2"},
+{path:"/images/3.jpg",ts:"2015-09-13T22:42:52Z",code:200,mime:"image/jpeg",bytes:29478,url:"https://web.archive.org/web/20150913224252id_/http://inteldesk.net/images/3.jpg",note:"Template chrome 3 (largest image)"},
+{path:"/images/4.jpg",ts:"2015-09-13T20:50:09Z",code:200,mime:"image/jpeg",bytes:1432,url:"https://web.archive.org/web/20150913205009id_/http://inteldesk.net/images/4.jpg",note:"Template chrome 4"},
+{path:"/images/5.jpg",ts:"2015-09-13T18:54:20Z",code:200,mime:"image/jpeg",bytes:1372,url:"https://web.archive.org/web/20150913185420id_/http://inteldesk.net/images/5.jpg",note:"Template chrome 5"},
+{path:"/images/6.jpg",ts:"2015-09-14T02:56:51Z",code:200,mime:"image/jpeg",bytes:1299,url:"https://web.archive.org/web/20150914025651id_/http://inteldesk.net/images/6.jpg",note:"Template chrome 6"},
+{path:"/images/7.jpg",ts:"2015-09-14T00:12:19Z",code:200,mime:"image/jpeg",bytes:1300,url:"https://web.archive.org/web/20150914001219id_/http://inteldesk.net/images/7.jpg",note:"Template chrome 7"},
+{path:"/images/8.jpg",ts:"2015-09-13T23:48:25Z",code:200,mime:"image/jpeg",bytes:3572,url:"https://web.archive.org/web/20150913234825id_/http://inteldesk.net/images/8.jpg",note:"Template chrome 8"},
+{path:"/images/9.jpg",ts:"2015-09-14T00:57:47Z",code:200,mime:"image/jpeg",bytes:1446,url:"https://web.archive.org/web/20150914005747id_/http://inteldesk.net/images/9.jpg",note:"Template chrome 9"},
+{path:"/images/10.jpg",ts:"2015-09-13T22:35:03Z",code:200,mime:"image/jpeg",bytes:2236,url:"https://web.archive.org/web/20150913223503id_/http://inteldesk.net/images/10.jpg",note:"Template chrome 10"},
+{path:"/images/12.jpg",ts:"2015-09-14T01:11:08Z",code:200,mime:"image/jpeg",bytes:3035,url:"https://web.archive.org/web/20150914011108id_/http://inteldesk.net/images/12.jpg",note:"Template chrome 12 (no 11.jpg captured)"},
+{path:"/images/arrow.jpg",ts:"2014-05-19T03:53:43Z",code:200,mime:"image/jpeg",bytes:1510,url:"https://web.archive.org/web/20140519035343id_/http://inteldesk.net/images/arrow.jpg",note:"Arrow chrome"},
+{path:"/images/c1.gif",ts:"2014-05-19T06:13:14Z",code:200,mime:"image/gif",bytes:609,url:"https://web.archive.org/web/20140519061314id_/http://inteldesk.net/images/c1.gif",note:"Corner gif"},
+{path:"/images/m1.gif",ts:"2014-05-19T04:24:14Z",code:200,mime:"image/gif",bytes:588,url:"https://web.archive.org/web/20140519042414id_/http://inteldesk.net/images/m1.gif",note:"Menu gif 1"},
+{path:"/images/m2.gif",ts:"2014-05-19T05:28:31Z",code:200,mime:"image/gif",bytes:586,url:"https://web.archive.org/web/20140519052831id_/http://inteldesk.net/images/m2.gif",note:"Menu gif 2"},
+{path:"/images/m3.gif",ts:"2014-05-19T06:21:50Z",code:200,mime:"image/gif",bytes:573,url:"https://web.archive.org/web/20140519062150id_/http://inteldesk.net/images/m3.gif",note:"Menu gif 3"},
+{path:"/images/m4.gif",ts:"2014-05-19T05:57:47Z",code:200,mime:"image/gif",bytes:577,url:"https://web.archive.org/web/20140519055747id_/http://inteldesk.net/images/m4.gif",note:"Menu gif 4"},
+{path:"/images/transparent.gif",ts:"2014-05-19T06:12:34Z",code:200,mime:"image/gif",bytes:562,url:"https://web.archive.org/web/20140519061234id_/http://inteldesk.net/images/transparent.gif",note:"Spacer"},
+{path:"/img-sys/bg.jpg",ts:"2016-11-13T18:08:54Z",code:200,mime:"image/jpeg",bytes:1001,url:"https://web.archive.org/web/20161113180854id_/http://inteldesk.net/img-sys/bg.jpg",note:"cPanel system image"},
+{path:"/img-sys/contentbox.jpg",ts:"2016-11-13T12:07:02Z",code:200,mime:"image/jpeg",bytes:3348,url:"https://web.archive.org/web/20161113120702id_/http://inteldesk.net/img-sys/contentbox.jpg",note:"cPanel system image"},
+{path:"/img-sys/headerbg.jpg",ts:"2016-11-13T14:05:35Z",code:200,mime:"image/jpeg",bytes:7616,url:"https://web.archive.org/web/20161113140535id_/http://inteldesk.net/img-sys/headerbg.jpg",note:"cPanel system image"}
+];
+/*CAPTURES-END*/
+
+const COLS=[["path","Path"],["ts","Captured"],["code","HTTP"],["mime","Mime"],["bytes","Bytes"],["note","Note"]];
+const $=id=>document.getElementById(id);
+let DB=null,ROWS=[],FILT=[],SORT={col:"ts",dir:1},SEL=null;
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+function openDB(){return new Promise((res,rej)=>{const rq=indexedDB.open("inteldesk-archive",1);
+rq.onupgradeneeded=e=>{const db=e.target.result;const st=db.createObjectStore("captures",{keyPath:"path"});
+st.createIndex("by_ts","ts");st.createIndex("by_code","code");st.createIndex("by_mime","mime");};
+rq.onsuccess=e=>res(e.target.result);rq.onerror=e=>rej(e.target.error);});}
+function tx(mode){return DB.transaction("captures",mode).objectStore("captures");}
+function putRow(r){return new Promise((res,rej)=>{const q=tx("readwrite").put(r);q.onsuccess=()=>res(true);q.onerror=()=>rej(q.error);});}
+function allRows(){return new Promise((res,rej)=>{const q=tx("readonly").getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error);});}
+
+async function seedIfEmpty(){const rows=await allRows();if(rows.length)return;
+for(const s of CAPTURES){const r=Object.assign({},s);r.checked="2026-11-17";await putRow(r);}}
+
+function applyFilters(){const q=$("q").value.trim().toLowerCase(),m=$("fmime").value,c=$("fcode").value;
+FILT=ROWS.filter(r=>{
+if(q){const blob=[r.path,r.note].join(" ").toLowerCase();if(!blob.includes(q))return false;}
+if(m&&r.mime!==m)return false;if(c&&String(r.code)!==c)return false;return true;});
+FILT.sort((x,y)=>{let a=x[SORT.col],b=y[SORT.col];if(a==null)a="";if(b==null)b="";
+const cmp=(typeof a==="number"&&typeof b==="number")?a-b:String(a).localeCompare(String(b));return SORT.dir*cmp;});}
+
+function renderHead(){const h=$("tbl").querySelector("thead");
+h.innerHTML="<tr>"+COLS.map(c=>`<th data-c="${c[0]}">${c[1]}<span class="dir">${SORT.col===c[0]?(SORT.dir>0?" ▲":" ▼"):""}</span></th>`).join("")+"</tr>";
+h.querySelectorAll("th").forEach(th=>th.onclick=()=>{const c=th.dataset.c;if(SORT.col===c)SORT.dir*=-1;else{SORT.col=c;SORT.dir=1;}refresh();});}
+function renderBody(){const tb=$("tbl").querySelector("tbody");
+tb.innerHTML=FILT.map((r,i)=>`<tr data-i="${i}" class="${SEL===r.path?"sel":""}"><td>${esc(r.path)}</td><td>${esc(r.ts.slice(0,10))}</td><td class="c${r.code}">${r.code}</td><td>${esc(r.mime)}</td><td style="text-align:right">${r.bytes.toLocaleString("en-US")}</td><td>${esc(r.note)}</td></tr>`).join("");
+tb.querySelectorAll("tr").forEach(tr=>tr.onclick=()=>{const r=FILT[+tr.dataset.i];SEL=r.path;showDetail(r);refresh();});
+$("status").textContent=`${FILT.length} of ${ROWS.length} captures · sorted by ${SORT.col} ${SORT.dir>0?"asc":"desc"} · IndexedDB "captures" (indexes: ts, code, mime)`;}
+function showDetail(r){const d=$("detail");d.style.display="block";
+d.innerHTML=`<h3>${esc(r.path)}</h3><dl>`+
+[["Captured",r.ts],["HTTP",r.code],["Mime",r.mime],["Bytes",r.bytes.toLocaleString("en-US")],["Capture",`<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a>`],["Note",r.note],["Checked",r.checked||"—"]]
+.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")+`</dl>`;}
+function refresh(){applyFilters();renderHead();renderBody();}
+
+function download(text,name,mime){const b=new Blob([text],{type:mime});const u=URL.createObjectURL(b);
+const a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),4000);}
+function csvExport(){const head=["path","ts","code","mime","bytes","url","note","checked"];
+const q=v=>{v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;};
+download(head.join(",")+"\n"+FILT.map(r=>head.map(h=>q(r[h])).join(",")).join("\n"),"inteldesk-captures.csv","text/csv");}
+async function recheck(){for(const r of ROWS){r.checked=new Date().toISOString().slice(0,10);await putRow(r);}
+ROWS=await allRows();refresh();}
+
+(async function init(){DB=await openDB();await seedIfEmpty();ROWS=await allRows();
+["q","fmime","fcode"].forEach(id=>$(id).oninput=refresh);
+$("fclear").onclick=()=>{["q","fmime","fcode"].forEach(id=>$(id).value="");refresh();};
+$("expcsv").onclick=csvExport;$("recheck").onclick=recheck;
+refresh();})();
+</script>
+</body>
+</html>

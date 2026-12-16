@@ -1,0 +1,54 @@
+name,type,idx,url,status,note,checked
+Dogpile,metasearch,"aggregates Google, Bing, Yandex, DDG",https://www.dogpile.com/,live,"Owned by System1, no own index",2026-11-17
+MetaGer,metasearch,"aggregates, German nonprofit",https://metager.org/,live,"Association-run, ad-free, strongest ethics of the metasearchers",2026-11-17
+Startpage,proxy,Google,https://www.startpage.com/,live,"Google results, no Google logging",2026-11-17
+DuckDuckGo,proxy,Bing + own crawler,https://duckduckgo.com/,live,html.duckduckgo.com and lite. forms scrape cleanly; the html. endpoint 500s often,2026-11-17
+Brave Search,own,own index,https://search.brave.com/,live,Largest genuinely independent index after Google/Bing,2026-11-17
+Mojeek,own,own index since 2004,https://www.mojeek.com/,live,The only long-running fully independent crawler; small but real,2026-11-17
+Marginalia,own,"own index, non-commercial bias",https://search.marginalia.nu/,live,Small-web and text-heavy pages; ideal for docs and personal sites,2026-11-17
+Stract,own,"own index, open source",https://stract.com/,live,"Independent, source on GitHub",2026-11-17
+Right Dao,own,own index,https://rightdao.com/,live,"Small index, fast",2026-11-17
+Yep,own,own index,https://yep.com/,live,Ahrefs-backed,2026-11-17
+Wiby,own,own curated index,https://wiby.me/,live,Hand-curated old-web pages only,2026-11-17
+SearXNG — baresearch.org,metasearch,aggregates 260+,https://baresearch.org/,live,US instance,2026-11-17
+SearXNG — libresearch.space,metasearch,aggregates,https://libresearch.space/,live,CA; returned useful results where others 500d,2026-11-17
+SearXNG — search.utilibre.org,metasearch,"aggregates, Bing-heavy",https://search.utilibre.org/,live,403s on format=json; plain HTML works,2026-11-17
+SearXNG — searx.space,directory,lists instances,https://searx.space/,live,"74 online instances indexed, uptime and TLS graded",2026-11-17
+4get,metasearch,aggregates,https://4get.ca/,live,Lightweight PHP proxy front-end,2026-11-17
+LibreY,metasearch,aggregates,https://librey.org/,live,"SearXNG alternative, same idea",2026-11-17
+Whoogle,proxy,Google,https://whoogle.dcs0.hu/,live,Self-hostable Google proxy,2026-11-17
+Qwant,proxy,Bing (was own),https://www.qwant.com/,live,Dropped its own index in 2020,2026-11-17
+Ecosia,proxy,Bing + Google,https://www.ecosia.org/,live,"Tree-planting framing, resold index",2026-11-17
+Presearch,metasearch,aggregates,https://presearch.com/,live,Token-incentivised,2026-11-17
+Wayback CDX API,archive,Internet Archive,https://web.archive.org/cdx/search/cdx?url=,live,Returns JSON capture lists per URL; used for the bluetops/inteldesk research,2026-11-17
+archive.today,archive,snapshot archive,https://archive.ph/,live,"On-demand captures, blocks crawlers aggressively",2026-11-17
+Common Crawl index,archive,web corpus,https://index.commoncrawl.org/,live,"Petabyte-scale crawl index, not a search UI",2026-11-17
+BASE,scholarly,aggregates repositories,https://www.base-search.net/,live,300M+ academic records,2026-11-17
+CORE,scholarly,aggregates OA papers,https://core.ac.uk/,live,Open-access full text,2026-11-17
+OpenAlex,scholarly,own metadata index,https://openalex.org/,live,Replaced MS Academic Graph,2026-11-17
+Semantic Scholar,scholarly,own index,https://www.semanticscholar.org/,live,Citation graph,2026-11-17
+grep.app,code,own code index,https://grep.app/,live,Literal code search across GitHub,2026-11-17
+Sourcegraph,code,own code index,https://sourcegraph.com/search,live,"Regex, multi-repo",2026-11-17
+GitHub code search,code,own,https://github.com/search?type=code,live,Needs login for full results,2026-11-17
+FilePursuit,ftp/web files,open dir index,https://filepursuit.com/,live,Indexes open FTP and directory listings,2026-11-17
+Napalm FTP Indexer,ftp,open FTP index,https://www.searchftp.com/,live,Largest public FTP index,2026-11-17
+Veronica-2,gopher,gopherspace index,gopher://gopher.floodgap.com/7/v2/vs,degraded,Floodgap proxy now demands a username and password,2026-11-17
+Gopherpedia,gopher,Wikipedia over gopher,https://gopherpedia.com/,live,Works unauthenticated; Wikipedia scope only,2026-11-17
+tlgs,gemini,geminispace index,gemini://tlgs.one/,live,Reachable via portal.mozz.us with a custom User-Agent,2026-11-17
+Kennedy,gemini,geminispace index,gemini://kennedy.gemi.dev/,live,HTTPS front end times out intermittently,2026-11-17
+SmolNet Portal,gemini proxy,HTTPS bridge,https://portal.mozz.us/,live,Captcha unless a User-Agent with an email is sent,2026-11-17
+NZBIndex,usenet,NZB index,https://www.nzbindex.com/,live,Binary Usenet,2026-11-17
+Binsearch,usenet,NZB index,https://binsearch.info/,live,"Older, still up",2026-11-17
+Google,own,own index,https://www.google.com/,live,"Baseline, increasingly unusable for exact-phrase work",2026-11-17
+Bing,own,own index,https://www.bing.com/,live,"Baseline, powers most of the proxies above",2026-11-17
+Yandex,own,own index,https://yandex.com/,live,Strong on non-English and image reverse search,2026-11-17
+Baidu,own,own index,https://www.baidu.com/,live,Chinese-language coverage,2026-11-17
+Seznam,own,own index,https://www.seznam.cz/,live,"Czech, independent",2026-11-17
+Naver,own,own index,https://www.naver.com/,live,"Korean, independent",2026-11-17
+Gigablast,own,own index,https://gigablast.com/,dead,Crawler went offline 2022; captures only,2026-11-17
+Google Programmable Search,api,Google,https://developers.google.com/custom-search/,live,"100 queries/day free, hard ceiling",2026-11-17
+SearXNG self-host,metasearch,yours,https://docs.searxng.org/,live,Docker one-liner; the only way to keep instance quality stable,2026-11-17
+war.gov/News/Contracts,award feed,DoD daily contracts (5 p.m. list),https://www.war.gov/News/Contracts/,live,Primary modern replacement for the bluetops feed; one entry per action above threshold,2026-11-17
+SAM.gov contract data,award feed,award/IDV data API + extracts,https://sam.gov/data-services,live,Unclassified actions above micro-purchase threshold,2026-11-17
+USAspending archive,award feed,award history,https://www.usaspending.gov/download_center/award_data_archive,live,History with ~90-day DoD lag,2026-11-17
+HF dod-daily-contracts,award feed,pre-parsed dataset,https://huggingface.co/datasets/dod-daily-contracts,live,Cold-start backfill without re-parsing the daily pages,2026-11-17

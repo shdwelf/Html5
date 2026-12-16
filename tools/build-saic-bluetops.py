@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 HTML = ROOT / "saic-bluetops.html"
 KML = ROOT / "saic-bluetops.kml"
 CSV_OUT = ROOT / "saic-bluetops-awards.csv"
+SOURCES_CSV = ROOT / "saic-bluetops-sources.csv"
 XDC = ROOT / "saic-bluetops.xdc"
 
 CENT = {  # state centroids, kept in sync with the app's CENT table
@@ -33,16 +34,19 @@ CENT = {  # state centroids, kept in sync with the app's CENT table
     "WV": (38.6, -80.6), "WI": (44.6, -90.0), "WY": (43.0, -107.6),
 }
 
-def load_seed():
+def load_block(marker, name):
     text = HTML.read_text(encoding="utf-8")
-    m = re.search(r"/\*SEED-BEGIN\*/\s*const SEED=(\[.*?\]);\s*/\*SEED-END\*/", text, re.S)
+    m = re.search(r"/\*" + marker + r"\*/\s*const \w+=(\[.*?\]);\s*/\*" + marker.replace("-BEGIN", "-END") + r"\*/", text, re.S)
     if not m:
-        sys.exit("SEED markers not found in " + str(HTML))
-    # SEED is a JS literal (unquoted keys) — evaluate via node for fidelity
+        sys.exit(marker + " not found in " + str(HTML))
+    # block is a JS literal (unquoted keys) — evaluate via node for fidelity
     import subprocess
-    js = "const SEED=" + m.group(1) + ";console.log(JSON.stringify(SEED));"
+    js = "const X=" + m.group(1) + ";console.log(JSON.stringify(X));"
     out = subprocess.run(["node", "-e", js], check=True, capture_output=True, text=True)
     return json.loads(out.stdout)
+
+def load_seed():
+    return load_block("SEED-BEGIN", "SEED")
 
 def grade_of(r):
     has_piid = bool(r.get("piid"))
@@ -107,17 +111,29 @@ def build_csv(rows):
 
 def main():
     rows = load_seed()
+    sources = load_block("SOURCES-BEGIN", "SOURCES")
     KML.write_text(build_kml(rows), encoding="utf-8")
     CSV_OUT.write_text(build_csv(rows), encoding="utf-8")
+    import io
+    buf = io.StringIO()
+    w = csv.writer(buf)
+    w.writerow(["name", "type", "idx", "url", "status", "note", "checked"])
+    for s in sources:
+        s = dict(s)
+        s.setdefault("checked", "2026-11-17")
+        w.writerow([s.get(c, "") for c in ["name", "type", "idx", "url", "status", "note", "checked"]])
+    SOURCES_CSV.write_text(buf.getvalue(), encoding="utf-8")
     manifest = ('name = "SAIC Bluetops Atlas"\n'
                 'source_code_url = "https://github.com/shdwelf/Html5"\n')
     with zipfile.ZipFile(XDC, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("manifest.toml", manifest)
         z.write(HTML, "index.html")
         z.write(CSV_OUT, "awards.csv")
+        z.write(SOURCES_CSV, "sources.csv")
     print(f"rows={len(rows)} gradesA={sum(1 for r in rows if grade_of(r)=='A')} "
-          f"B={sum(1 for r in rows if grade_of(r)=='B')} C={sum(1 for r in rows if grade_of(r)=='C')}")
-    print(f"wrote {KML.name}, {CSV_OUT.name}, {XDC.name} ({XDC.stat().st_size} bytes)")
+          f"B={sum(1 for r in rows if grade_of(r)=='B')} C={sum(1 for r in rows if grade_of(r)=='C')} "
+          f"sources={len(sources)}")
+    print(f"wrote {KML.name}, {CSV_OUT.name}, {SOURCES_CSV.name}, {XDC.name} ({XDC.stat().st_size} bytes)")
 
 if __name__ == "__main__":
     main()
