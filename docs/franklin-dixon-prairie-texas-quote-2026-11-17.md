@@ -46,7 +46,8 @@ seen:
 
 The workspace's own copy — *Hardy Boys complete series (original 58 books
 1927–1979)*, 9,291 pages — was converted to DjVu and uploaded to Drive in 13+
-volumes (ledger row 209, e.g. file id `1HwtAvhmLjqsJ_50nqRp14jwhpa1q1hWb`);
+volumes (ledger row 209; the Drive-side identifier is recorded in the private
+ledger and elided here per the public-corpus privacy preflight);
 the originals were trashed after delivery, so it cannot be full-text searched
 locally. If the user can name the book (or paste the surrounding sentence), the
 quote can be pinned to a volume/page; the Drive text layer can also be checked

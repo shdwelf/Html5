@@ -28,7 +28,7 @@
   "publicApps": 106,
   "networkApps": 110,
   "privateAndroidApps": 2,
-  "inventorySha256": "cbe6d506307d5cab400cf61b384108855086aa9d301bc4f18c3abc03c3159682",
+  "inventorySha256": "ba05b5c62a407c0d6728ceb0b6b2913cbed9938f60d8635301581e406c8b5c74",
   "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
   "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition.",
   "lastLocalRecheck": {
