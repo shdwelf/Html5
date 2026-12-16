@@ -1,20 +1,16 @@
 # One-shot PDF -> DjVu conversion runner for files too large to enter the
-# sandbox (>100 MiB Drive transfer cap). The PDF is fetched from a
-# link-shared Google Drive file, converted with tools/pdf-to-djvu-local.py,
-# and returned as a build artifact. Dispatch manually:
-#   gh workflow run djvu-convert.yml --ref <branch> \
-#     -f file_id=<drive-id> -f out_name=<artifact-name>
+# sandbox (>100 MiB Drive transfer cap). Trigger: push adds one or more
+# dispatch/*.json files shaped {"file_id": "<drive-id>", "out_name": "<name>"}
+# to this branch. Each JSON names a link-shared Google Drive PDF, which the
+# job downloads, converts with tools/pdf-to-djvu-local.py, and returns inside
+# a single build artifact named djvu-out-<run_id>. Cleanup commits that
+# delete the dispatch JSONs re-trigger the workflow but no-op (nothing added).
 name: djvu-convert
 
 on:
-  workflow_dispatch:
-    inputs:
-      file_id:
-        description: "Google Drive file id of the source PDF (must be link-shared)"
-        required: true
-      out_name:
-        description: "Artifact name for the converted DjVu"
-        required: true
+  push:
+    paths:
+      - 'dispatch/*.json'
 
 jobs:
   convert:
@@ -22,31 +18,42 @@ jobs:
     timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Install toolchain
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq djvulibre-bin
+          sudo apt-get install -y -qq djvulibre-bin jq
           pip install --quiet gdown pymupdf numpy
 
-      - name: Download source PDF from Drive
-        run: |
-          set -e
-          gdown "${{ inputs.file_id }}" -O in.pdf || \
-            wget -q "https://drive.usercontent.google.com/download?id=${{ inputs.file_id }}&export=download&confirm=t" -O in.pdf
-          test -s in.pdf
-          ls -la in.pdf
-
-      - name: Convert to DjVu
+      - name: Convert dispatched PDFs
         env:
           CJB2: /usr/bin/cjb2
           C44: /usr/bin/c44
           DJVM: /usr/bin/djvm
-        run: python3 tools/pdf-to-djvu-local.py in.pdf out.djvu
+        run: |
+          set -e
+          mkdir -p artifacts
+          files=$(git diff --name-only --diff-filter=A \
+                  "${{ github.event.before }}" "${{ github.sha }}" -- 'dispatch/*.json' || true)
+          echo "dispatched: $files"
+          [ -n "$files" ] || { echo "no new dispatch files - no-op"; exit 0; }
+          for f in $files; do
+            fid=$(jq -r .file_id "$f")
+            name=$(jq -r .out_name "$f")
+            echo "=== $name <- $fid"
+            gdown "$fid" -O in.pdf || \
+              wget -q "https://drive.usercontent.google.com/download?id=$fid&export=download&confirm=t" -O in.pdf
+            test -s in.pdf
+            python3 tools/pdf-to-djvu-local.py in.pdf "artifacts/$name.djvu"
+            rm -f in.pdf
+          done
+          ls -la artifacts/
 
-      - name: Upload artifact
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ inputs.out_name }}
-          path: out.djvu
+          name: djvu-out-${{ github.run_id }}
+          path: artifacts/
           retention-days: 1
