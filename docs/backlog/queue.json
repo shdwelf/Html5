@@ -270,7 +270,13 @@
     "tools/utility-restoration/zip-viewer.mjs",
     "tools/utility-restoration/zip-viewer-runtime.mjs",
     "tests/zip-viewer-restoration.test.mjs",
-    "tests/zip-viewer-restoration-browser.mjs"
+    "tests/zip-viewer-restoration-browser.mjs",
+    "apps/kryptos_vrml.html",
+    "tools/utility-restoration/kryptos.mjs",
+    "tools/utility-restoration/kryptos-runtime.mjs",
+    "tools/utility-restoration/kryptos-data.mjs",
+    "tests/kryptos-restoration.test.mjs",
+    "tests/kryptos-restoration-browser.mjs"
    ],
    "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
    "acceptance": [
@@ -397,9 +403,9 @@
      "resolvedDefect": "German die option made the select 343px wide in a 320px viewport. Bound the real control with max-width:100%; unchanged no-horizontal-overflow assertion passes."
     }
    },
-   "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer, the complete retained ACME local adaptation and the ZIP audit & repair viewer are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows; ZIP viewer preserves its complete audit/structure/preview/export shell with the shared bounded worker parser and inert runtime, zero npm runtime dependencies, hash-pinned CSP and explicit refusals for corrupt/traversal archives. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open.",
+   "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer, the complete retained ACME local adaptation, the ZIP audit & repair viewer and the Kryptos reference scene are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows; ZIP viewer preserves its complete audit/structure/preview/export shell with the shared bounded worker parser; Kryptos preserves its complete 11-sculpture scene/database/simulator with an explicit-start reviewed renderer and 2D fallback. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open.",
    "nextActions": [
-    "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine, complete retained ACME and ZIP viewer local adaptations, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
+    "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine, complete retained ACME, ZIP viewer and Kryptos local adaptations, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
     "Follow currentOwnerSequence: continue one complete authorized utility at a time from the 204-file ignored inventory, then perform concrete per-model hardware research under pi-hardware-price-shipping-eagle before the outstanding independent reviews/approvals. Keep unknown quotes/native/proprietary/rights blockers explicit.",
     "Do not count local implementation or registry source identity/full notices as a public catalogue/source-rights, vulnerability or full native-source audit. Accounting remains 196 artifacts /177 pending reviews.",
     "Wallet/ENS/Banano variants and all rights/security/public/native/device/language approvals remain separate. No invented services, quotes/CAD or self-certified independent authority."
@@ -1622,6 +1628,58 @@
      "command": "node tests/zip-viewer-restoration-browser.mjs",
      "cases": 7,
      "note": "Authored mandatory actual-Chromium suite (boot-inert, parse/filter, inert preview, audit/diagnostics/binary-id, repaired export download, corrupt/traversal refusal, stop/clear/sidebar/visibility teardown); sandbox Chromium does not launch locally, so it executes in CI.",
+     "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
+    }
+   },
+   "fourthCandidate": {
+    "source": "apps/kryptos_vrml.html",
+    "bytes": 64441,
+    "sha256": "f2b0b06689000a94b0588b80127712aca34f205bf44275008c1b01036dff9e6e",
+    "state": "implemented-locally-release-blocked",
+    "publicReleaseApproved": false,
+    "scope": "Complete retained Kryptos reference scene: full head/CSS/HUD/loading/info-panel shell, verbatim 11-sculpture database (descriptions/plaintext/ciphertext/clues, exact 97-char K4, Kryptos custom alphabet), retained WebGL shaders/geometry/camera/auto-rotate, 2D overlay (labels, floating ciphertext ring, particles), minimap, HUD tabs/navigation and cipher simulator (Vigenere/Caesar/transposition/Playfair). Original active runtime contains a LATENT syntax error (unescaped apostrophe in single-quoted \"Ge'ez\" string) so it NEVER boots; it is never executed or re-emitted. Reviewed runtime rebuilds rendering with explicit START/STOP, hidden-tab/context-loss stop, honest 2D-canvas fallback when WebGL is unavailable, neutralized inline handlers/blocking alert/external research link, and inert reviewed simulator. One minimal data-transcription repair escapes the Ge'ez apostrophe so the retained bytes parse; no factual content changed. Zero npm runtime deps, hash-only script CSP, no storage/network/persistence. Curated informational reference only: NOT a CIA/NSA-affiliated app, cryptographic authority, WebXR guarantee, or confirmation of any K4/K5 plaintext.",
+    "initialStaticFindings": {
+     "inlineScriptBytes": 35517,
+     "latentSyntaxError": "unescaped apostrophe in single-quoted Ge'ez string (original never boots)",
+     "externalLinks": 1,
+     "inlineHandlers": [
+      "onclick",
+      "onchange",
+      "oninput"
+     ],
+     "blockingAlertOnNoWebgl": true,
+     "autoStartRender": true,
+     "fullSourceReviewed": false
+    },
+    "nextActions": [
+     "Reverify the complete immutable source, deterministic build/check, exact authored-source pins, zero-dependency provenance, verbatim 11-entry database and all unit + mandatory actual Chromium controls (idle boot, explicit WebGL start/stop, 2D fallback, 11-tab rebuild, simulator, HUD/keyboard, hidden-tab teardown).",
+     "Keep the informational-only stance: no CIA/NSA affiliation, cryptographic authority, K4/K5 plaintext/method confirmation, WebXR guarantee or public catalog entry. Preserve original bytes hash-pinned and never executed.",
+     "Follow owner order to the next unblocked utility and the outstanding rights/security/native/public reviews/approvals; tests do not supply those authorities."
+    ],
+    "staticReview": null,
+    "implementedLocally": true,
+    "executedLocallyByRepositoryAgent": true,
+    "publicCatalogAdded": false,
+    "localizedDependency": {
+     "npmRuntimeDependencies": 0,
+     "renderer": "browser-native raw WebGL + 2D canvas fallback (repository-authored)",
+     "originalCdnByteEqualityClaimed": false
+    }
+   },
+   "kryptosCheckpointRegression": {
+    "state": "passed-local-working-tree-only",
+    "branch": "arena/74f27a74-html5",
+    "scope": "Kryptos reference scene local restoration only: immutable source pins, deterministic build/check, verbatim 11-entry database, latent-syntax-error finding, explicit-start WebGL/2D-fallback renderer, inert simulator and zero-dependency provenance. Node run executed here; actual Chromium controls are authored and run in CI. Not original/private execution, CIA/NSA affiliation, cryptographic authority or whole-repository/native/rights/security acceptance.",
+    "node": {
+     "command": "node --test tests/kryptos-restoration.test.mjs",
+     "cases": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "chromium": {
+     "command": "node tests/kryptos-restoration-browser.mjs",
+     "cases": 7,
+     "note": "Authored mandatory actual-Chromium suite (idle boot, explicit WebGL start/stop frame lifecycle, 2D fallback rendering, 11-tab rebuild, simulator, HUD/keyboard, hidden-tab teardown); sandbox Chromium does not launch locally, so it executes in CI.",
      "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
     }
    }
