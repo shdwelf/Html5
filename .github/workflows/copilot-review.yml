@@ -1,0 +1,52 @@
+name: Copilot review request
+
+# Requests a GitHub Copilot code review on every newly opened (or newly
+# ready) pull request. Copilot review requires the account's Copilot plan to
+# cover this repository; when it does not, the job logs a notice and exits
+# successfully — it never blocks a PR. Uses the workflow's own GITHUB_TOKEN
+# (pull-requests: write only), no repository secrets.
+#
+# Auto-merge ("autopilot") is intentionally NOT queued here: the repository
+# toggle Settings → General → Pull Requests → "Allow auto-merge" is off and
+# can only be flipped by a human admin, and merge calls in this repository's
+# automation are deliberately manual. Once a human enables the toggle, GitHub
+# queues auto-merge from the PR page when branch protections are satisfied.
+
+on:
+  pull_request:
+    types: [opened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'PR number to (re)request Copilot review on'
+        required: true
+        type: number
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: copilot-review-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+jobs:
+  request-copilot-review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request Copilot reviewer, notice when the plan does not cover it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/requested_reviewers" \
+               -f 'reviewers[]=copilot-pull-request-reviewer[bot]' > /tmp/copilot-request.json 2>/tmp/copilot-request.err; then
+            echo "Copilot review requested on PR #${PR_NUMBER}."
+          elif gh api "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/requested_reviewers" \
+               -f 'reviewers[]=copilot' > /tmp/copilot-request.json 2>/tmp/copilot-request.err; then
+            echo "Copilot review requested on PR #${PR_NUMBER} (user-style login)."
+          else
+            cat /tmp/copilot-request.err
+            echo "::notice title=Copilot review unavailable::This account/plan does not offer the Copilot reviewer for ${GITHUB_REPOSITORY}; request it from the PR page after enabling Copilot code review, or review manually. Nothing is blocked."
+          fi
