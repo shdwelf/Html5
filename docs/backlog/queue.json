@@ -276,7 +276,12 @@
     "tools/utility-restoration/kryptos-runtime.mjs",
     "tools/utility-restoration/kryptos-data.mjs",
     "tests/kryptos-restoration.test.mjs",
-    "tests/kryptos-restoration-browser.mjs"
+    "tests/kryptos-restoration-browser.mjs",
+    "apps/vincennes-command-viewer.html",
+    "tools/utility-restoration/vincennes.mjs",
+    "tools/utility-restoration/vincennes-runtime.mjs",
+    "tests/vincennes-restoration.test.mjs",
+    "tests/vincennes-restoration-browser.mjs"
    ],
    "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
    "acceptance": [
@@ -1680,6 +1685,57 @@
      "command": "node tests/kryptos-restoration-browser.mjs",
      "cases": 7,
      "note": "Authored mandatory actual-Chromium suite (idle boot, explicit WebGL start/stop frame lifecycle, 2D fallback rendering, 11-tab rebuild, simulator, HUD/keyboard, hidden-tab teardown); sandbox Chromium does not launch locally, so it executes in CI.",
+     "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
+    }
+   },
+   "fifthCandidate": {
+    "source": "apps/vincennes-command-viewer.html",
+    "bytes": 18133,
+    "sha256": "7c5a9f3cf78c9a47c724ed87a69c6b6aebfe59f40b254244dd87b646b75d5b02",
+    "state": "implemented-locally-release-blocked",
+    "publicReleaseApproved": false,
+    "scope": "Complete retained Nimitz Graybook vector plot: full head/CSS/shell/controls/canvas and both verbatim extract datasets (Formosa/Leyte Vol 5 + Savo/NHHC, 12 fixes) retained. Unlike prior candidates the original runtime parses clean (no latent syntax error) and has zero external scripts/handlers/storage/network, so it is retained as the reviewed inert renderer rather than fully replaced. The original auto-render on load is gated to explicit REPLOT; CLEAR/STOP and hidden-tab wipe the canvas. The pasted-log textarea is bounded (64 KiB / 512 fixes) and parsed as inert data only (pipe-delimited or JSON array), never fetched, stored or evaluated. Theater selector (formosa=7, savo=5, all=12), vector scale, ASCII table toggle, hover fix readout, dashed tracks, course/speed vectors and legend all remain. Zero npm runtime deps, hash-pinned script CSP, no storage/network/persistence. Educational reconstruction from cited extract positions: NOT a complete official track chart, navigation product or historical-authority endorsement.",
+    "initialStaticFindings": {
+     "inlineScriptBytes": null,
+     "externalResourceLinks": 0,
+     "fetchXhrImport": 0,
+     "inlineHandlers": 0,
+     "storage": 0,
+     "scripts": 1,
+     "styles": 1,
+     "latentSyntaxError": false,
+     "autoStartRender": true,
+     "fullSourceReviewed": true
+    },
+    "nextActions": [
+     "Reverify the complete immutable source, deterministic build/check, exact authored-source pins, zero-dependency provenance, verbatim 12-fix datasets and all unit + mandatory actual Chromium controls (idle boot, explicit REPLOT render, theater counts, CLEAR/STOP wipe, ASCII toggle/disclaimer, bounded parser refusal, hidden-tab teardown, zero network/storage).",
+     "Keep the educational-reconstruction stance: not a complete official track chart, navigation product or historical-authority endorsement; no public catalog entry. Preserve original bytes hash-pinned and never auto-executed on load.",
+     "Follow owner order to the next unblocked utility and the outstanding rights/security/native/public reviews/approvals; tests do not supply those authorities."
+    ],
+    "staticReview": null,
+    "implementedLocally": true,
+    "executedLocallyByRepositoryAgent": true,
+    "publicCatalogAdded": false,
+    "localizedDependency": {
+     "npmRuntimeDependencies": 0,
+     "renderer": "browser-native 2D canvas (repository-authored reviewed runtime)",
+     "originalCdnByteEqualityClaimed": false
+    }
+   },
+   "vincennesCheckpointRegression": {
+    "state": "passed-local-working-tree-only",
+    "branch": "arena/74f27a74-html5",
+    "scope": "Vincennes/Nimitz Graybook vector plot local restoration only: immutable source pins, deterministic build/check, verbatim 12-fix datasets, clean-parse finding (no latent syntax error), explicit-REPLOT renderer, bounded inert log parser and zero-dependency provenance. Node run executed here; actual Chromium controls are authored and run in CI. Not original/private execution, an official track chart, navigation product, historical-authority endorsement or whole-repository/native/rights/security acceptance.",
+    "node": {
+     "command": "node --test tests/vincennes-restoration.test.mjs",
+     "cases": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "chromium": {
+     "command": "node tests/vincennes-restoration-browser.mjs",
+     "cases": 7,
+     "note": "Authored mandatory actual-Chromium suite (idle boot, explicit REPLOT real-pixel render, CLEAR/STOP wipe to uniform background, theater counts 7/5, ASCII toggle/disclaimer, oversized-log refusal, zero network/storage, hidden-tab teardown); sandbox Chromium does not launch locally, so it executes in CI.",
      "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
     }
    }
