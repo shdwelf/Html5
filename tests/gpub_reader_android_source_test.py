@@ -118,6 +118,7 @@ class WorkflowControls(unittest.TestCase):
         self.assertIn("gpub-assets", self.yml)
 
     def test_runs_all_control_suites(self):
+        self.assertIn("npm ci --ignore-scripts", self.yml)
         self.assertIn("tests/gpub-reader.test.mjs", self.yml)
         self.assertIn("tests/gpub-reader-ui.test.mjs", self.yml)
         self.assertIn("epub2gpub_test.py", self.yml)
