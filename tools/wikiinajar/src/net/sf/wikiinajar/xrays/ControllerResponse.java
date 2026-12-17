@@ -63,8 +63,9 @@ public class ControllerResponse {
 		mimeTypeByExtension.put(".png", "image/png");
 		mimeTypeByExtension.put(".bmp", "image/bmp");
 		mimeTypeByExtension.put(".webp", "image/webp");
-		mimeTypeByExtension.put(".avif", "image/avif");
-		mimeTypeByExtension.put(".djvu", "image/vnd.djvu");
+        mimeTypeByExtension.put(".avif", "image/avif");
+        mimeTypeByExtension.put(".svg", "image/svg+xml");
+        mimeTypeByExtension.put(".djvu", "image/vnd.djvu");
 		mimeTypeByExtension.put(".djv", "image/vnd.djvu");
 		mimeTypeByExtension.put(".js", "text/javascript");
 		mimeTypeByExtension.put(".mjs", "text/javascript");

@@ -86,8 +86,8 @@ public class ImageController {
         return "png".equals(extension) || "jpg".equals(extension)
                 || "jpeg".equals(extension) || "gif".equals(extension)
                 || "webp".equals(extension) || "bmp".equals(extension)
-                || "avif".equals(extension) || "djvu".equals(extension)
-                || "djv".equals(extension);
+                || "avif".equals(extension) || "svg".equals(extension)
+                || "djvu".equals(extension) || "djv".equals(extension);
     }
 
     private static ControllerResponse notFound(Request request) {

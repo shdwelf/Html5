@@ -1,14 +1,22 @@
 == Images and DjVu ==
 
-Wiki image files live in the installation's `public/docs/image` directory. Supported raster formats include PNG, JPEG, GIF, WebP, BMP, and AVIF.
+Wiki image files live in the installation's `public/docs/image` directory. Supported raster formats include PNG, JPEG, GIF, WebP, BMP, and AVIF. SVG vector images are also supported; they are embedded with an `<img>` tag, which renders the drawing without running any script inside the file.
 
 Bundled raster image:
 
 [[image:demo.png|Bundled example icon]]
 
+Bundled SVG vector image (authored in-repo, CC0):
+
+[[image:vector-demo.svg|Vector demo of layered hills and sun]]
+
 Example syntax for a raster image:
 
 <pre><nowiki>[[image:demo.png|Bundled example icon]]</nowiki></pre>
+
+Example syntax for an SVG vector image:
+
+<pre><nowiki>[[image:vector-demo.svg|Vector demo of layered hills and sun]]</nowiki></pre>
 
 The `img:` namespace is an alias, and names may include safe relative subdirectories:
 

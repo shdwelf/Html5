@@ -79,8 +79,10 @@ def main():
                 time.sleep(.05)
         assert result['status'] == 200, result
         assert b'data-djvu-src=' in body and b'/image/show/demo.png' in body, 'Rendered image/DjVu markup missing'
+        assert b'/image/show/vector-demo.svg' in body, 'Rendered SVG markup missing'
         for url, mime in [
             ('/image/show/demo.png', 'image/png'),
+            ('/image/show/vector-demo.svg', 'image/svg+xml'),
             ('/image/show/djvu-smoke.djvu', 'image/vnd.djvu'),
             ('/public/skins/default/wikiinajar-djvu-viewer.js', 'javascript'),
             ('/public/skins/default/djvu-rs/scalar/djvu_rs_bg.wasm', 'application/wasm')

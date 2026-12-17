@@ -13,6 +13,23 @@ public final class ImageSupportSmokeTest {
         String imageAlias = new WikiLink("image:diagram.webp|Diagram", "wiki").toHtml();
         contains(imageAlias, "src=\"/image/show/diagram.webp\"");
 
+        // SVG is embeddable via <img> (script-inert image context), never inlined.
+        String svg = new WikiLink("img:icons/logo.svg|Logo", "wiki").toHtml();
+        contains(svg, "src=\"/image/show/icons/logo.svg\"");
+        contains(svg, "class=\"wiki-image\"");
+        contains(svg, "<img");
+        contains(svg, "alt=\"Logo\"");
+
+        String svgAlias = new WikiLink("image:vector.SVG|Vector drawing", "wiki").toHtml();
+        contains(svgAlias, "src=\"/image/show/vector.SVG\"");
+        contains(svgAlias, "<img");
+
+        // An SVG whose filename/alt carry markup is escaped and never inlined as elements.
+        String hostileSvg = new WikiLink("img:ok.svg|\"><script>alert(1)</script>", "wiki").toHtml();
+        contains(hostileSvg, "&lt;script&gt;");
+        excludes(hostileSvg, "<script>");
+        contains(hostileSvg, "<img");
+
         String djvu = new WikiLink("djvu:manual.djvu|Read the manual", "wiki").toHtml();
         contains(djvu, "class=\"wiki-djvu-embed\"");
         contains(djvu, "data-djvu-src=\"/image/show/manual.djvu\"");
@@ -41,6 +58,8 @@ public final class ImageSupportSmokeTest {
         equals("text/javascript", ControllerResponse.getMimeType("viewer.JS"));
         equals("application/wasm", ControllerResponse.getMimeType("engine.WASM"));
         equals("image/png", ControllerResponse.getMimeType("photo.PNG"));
+        equals("image/svg+xml", ControllerResponse.getMimeType("icon.SVG"));
+        equals("image/svg+xml", ControllerResponse.getMimeType("icon.svg"));
         equals("image/vnd.djvu", ControllerResponse.getMimeType("book.DjVu"));
 
         System.out.println("Wiki-in-a-Jar image/DjVu smoke tests passed.");

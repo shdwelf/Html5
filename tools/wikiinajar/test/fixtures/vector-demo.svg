@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Authored in-repo for the Wiki-in-a-Jar image/SVG support demo.
+     Released under CC0-1.0 (public domain dedication). No external assets,
+     no scripts, no external references: safe to embed via <img>. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="0 0 240 160" role="img" aria-label="Vector demo: layered hills and sun">
+  <title>Vector demonstration graphic</title>
+  <desc>Three layered hills under a sun, drawn with SVG shapes and a gradient.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aee3f5"/>
+      <stop offset="1" stop-color="#e8f7ff"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="1" stop-color="#ffd166"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="240" height="160" fill="url(#sky)"/>
+  <circle cx="180" cy="42" r="22" fill="url(#sun)"/>
+  <path d="M0 120 Q 60 70 120 112 T 240 108 V160 H0 Z" fill="#90be6d"/>
+  <path d="M0 138 Q 70 96 150 128 T 240 132 V160 H0 Z" fill="#43aa8b"/>
+  <path d="M0 152 Q 90 120 180 148 T 240 150 V160 H0 Z" fill="#277da1"/>
+</svg>
