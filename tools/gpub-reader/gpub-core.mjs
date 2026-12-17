@@ -17,12 +17,13 @@
 
 export const GPUB_LIMITS = Object.freeze({
   zipBytes: 32 * 1024 * 1024,      // whole .gpub container
-  entries: 512,                    // ZIP member count
+  entries: 8192,                   // ZIP member count (large omnibus editions have thousands of tiny chapters)
   fileBytes: 8 * 1024 * 1024,      // any single member
   expandedBytes: 64 * 1024 * 1024, // sum of inflated members
   ratio: 200,                      // anti zip-bomb expansion ratio
   textChars: 2 * 1024 * 1024,      // any single gemtext/metadata document
-  tocEntries: 2048
+  tocEntries: 8192,
+  images: 4096                     // image members exposed for inline rendering
 });
 
 function fail(message) { throw new Error('gpub: ' + message); }
@@ -170,11 +171,14 @@ function escapeHtml(value) {
 
 /**
  * Render a parsed gemtext document to a safe HTML fragment. `linkHref` maps a
- * raw gemtext target to an internal href (or null to render a non-link).
- * Everything is escaped; only inert <p>/<h*>/<li>/<blockquote>/<pre>/<a> are
- * produced. No inline event handlers, scripts, or external URLs are emitted.
+ * raw gemtext target to an internal href (or null to render a non-link);
+ * `imageSrc` maps a link target to a caller-provided image URL (e.g. a blob:
+ * URL for an archive member) for inline <figure><img> rendering. Everything
+ * is escaped; only inert <p>/<h*>/<li>/<blockquote>/<pre>/<a>/<figure>/<img>
+ * are produced. No inline event handlers, scripts, or external URLs are
+ * emitted; image URLs come only from the caller's map, never from the book.
  */
-export function renderGemtext(text, { linkHref = () => null } = {}) {
+export function renderGemtext(text, { linkHref = () => null, imageSrc = () => null } = {}) {
   const lines = Array.isArray(text) ? text : parseGemtext(text);
   let html = '';
   let inPre = false, inList = false;
@@ -191,8 +195,14 @@ export function renderGemtext(text, { linkHref = () => null } = {}) {
       case 'h3': html += '<h3>' + escapeHtml(line.text) + '</h3>'; break;
       case 'quote': html += '<blockquote>' + escapeHtml(line.text) + '</blockquote>'; break;
       case 'link': {
-        const href = linkHref(line.target, line);
+        const src = imageSrc(line.target, line);
         const label = escapeHtml(line.label);
+        if (src) {
+          html += '<figure class="gmi-image"><img src="' + escapeHtml(src) + '" alt="' + label + '" loading="lazy">' +
+            (line.label && line.label !== line.target ? '<figcaption>' + label + '</figcaption>' : '') + '</figure>';
+          break;
+        }
+        const href = linkHref(line.target, line);
         html += '<p class="gmi-link">' + (href ? '<a href="' + escapeHtml(href) + '">' + label + '</a>' : '<span class="gmi-ext">' + label + '</span>') + '</p>';
         break;
       }
@@ -234,10 +244,15 @@ export async function parseGpub(bytes, limits = GPUB_LIMITS) {
   const toc = parseIndex(indexText, limits);
 
   const chapters = [];
+  const images = [];
   for (const [name, body] of files) {
-    if (!name.toLowerCase().endsWith('.gmi') || name === indexPath) continue;
-    chapters.push({ name, text: decoder.decode(body) });
+    if (name.toLowerCase().endsWith('.gmi') && name !== indexPath) {
+      chapters.push({ name, text: decoder.decode(body) });
+    } else if (/\.(jpe?g|png|gif|webp|svg|avif)$/i.test(name)) {
+      images.push({ name, bytes: body });
+    }
   }
+  if (images.length > limits.images) fail('image count bound');
   chapters.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
 
   let cover = null;
@@ -248,7 +263,8 @@ export async function parseGpub(bytes, limits = GPUB_LIMITS) {
   }
 
   return {
-    metadata, indexPath, indexText, toc, chapters, cover,
+    metadata, indexPath, indexText, toc, chapters, images, cover,
+    files: [...files.keys()],
     title: metadata.title || 'Untitled gpub',
     author: metadata.author || '',
     language: metadata.language || '',

@@ -24,13 +24,22 @@ Upstream conversion rules mirrored (src/html2gem.nim, src/epub2gpub.nim):
 
 Gempub spec: https://codeberg.org/oppenlab/gempub (application/gpub+zip).
 
-Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--list]
+Opt-in extension (off by default, upstream behavior unchanged):
+  --images   copy images referenced by spine documents into the archive under
+             book/images/ and emit gemtext "=> ..." links at the position they
+             appear, so photo/image books (whose pages are pictures, not
+             paragraphs) survive conversion. The cover image stays the cover
+             and is not duplicated. Members above the reader's 8 MiB bound and
+             non-image targets are skipped with a stderr note.
+
+Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--images] [--list]
 No third-party dependencies (stdlib only).
 """
 import html.parser
 import os
 import re
 import sys
+import urllib.parse
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -44,8 +53,11 @@ NS = {
 class GemConverter(html.parser.HTMLParser):
     """Mirror of html2gem.nim: walks one XHTML spine document."""
 
-    def __init__(self):
+    IMG_MARK = "\x00IMG\x00"
+
+    def __init__(self, collect_images=False):
         super().__init__(convert_charrefs=True)
+        self.collect_images = collect_images
         self.title = ""
         self.blocks = []          # list of finished gemtext lines
         self._stack = []          # open block tags
@@ -71,6 +83,14 @@ class GemConverter(html.parser.HTMLParser):
             self._buf.append(" ")
         elif tag == "a" and "epub-type-noteref" in (a.get("class") or ""):
             self._noteref_depth += 1
+        elif self.collect_images and tag == "img" and a.get("src"):
+            self.blocks.append(self.IMG_MARK + a["src"].strip())
+            self.blocks.append("")
+        elif self.collect_images and tag == "image":  # svg <image href/xlink:href>
+            src = a.get("href") or a.get("xlink:href")
+            if src:
+                self.blocks.append(self.IMG_MARK + src.strip())
+                self.blocks.append("")
 
     def handle_startendtag(self, tag, attrs):
         # XHTML self-closing forms (<br/>, <hr/>, <a .../>)
@@ -174,7 +194,7 @@ def read_package(zf):
     return meta, spine, cover_path
 
 
-def convert(src, out=None):
+def convert(src, out=None, images=False):
     if not zipfile.is_zipfile(src):
         raise SystemExit(f"error: {src} is not a zip/epub")
     zf = zipfile.ZipFile(src)
@@ -182,24 +202,85 @@ def convert(src, out=None):
     if not meta["title"]:
         meta["title"] = os.path.splitext(os.path.basename(src))[0]
 
+    image_exts = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".avif")
+    arc_images = {}   # book/images/<name> -> bytes (insertion order, deterministic)
+    arc_source = {}   # book/images/<name> -> epub member path
+    n_dropped = 0
+
+    def add_image(epub_path):
+        """Register one epub image member; return its archive name or None."""
+        nonlocal n_dropped
+        ext = os.path.splitext(epub_path)[1].lower()
+        if ext not in image_exts:
+            return None
+        if cover_path and epub_path == cover_path:
+            return None
+        for name, source in arc_source.items():
+            if source == epub_path:
+                return name
+        try:
+            data = zf.read(epub_path)
+        except KeyError:
+            return None
+        if len(data) > 8 * 1024 * 1024:
+            print(f"note: skipped {epub_path} (exceeds the 8 MiB reader member bound)",
+                  file=sys.stderr)
+            n_dropped += 1
+            return None
+        if len(arc_images) >= 4096:
+            print(f"note: skipped {epub_path} (image count bound)", file=sys.stderr)
+            n_dropped += 1
+            return None
+        stem = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(epub_path)) or "image"
+        name = f"book/images/{stem}"
+        n = 2
+        while name in arc_source:
+            root, extn = os.path.splitext(f"book/images/{stem}")
+            name = f"{root}-{n}{extn}"
+            n += 1
+        arc_images[name] = data
+        arc_source[name] = epub_path
+        return name
+
     chapters = []  # (filename, title, gemini)
+    used_names = {"index.gmi"}  # reserved: the archive table of contents
     index_lines = []
     for _idref, path in spine:
         try:
             raw = zf.read(path).decode("utf-8", errors="replace")
         except KeyError:
             continue
-        conv = GemConverter()
+        conv = GemConverter(collect_images=images)
         conv.feed(raw)
         title, gemini = conv.result()
         stem = os.path.splitext(os.path.basename(path))[0] or "chapter"
         if not title:
             title = stem
+        if images and GemConverter.IMG_MARK in gemini:
+            # Rewrite image markers to gemtext links, copying members into the archive.
+            base = os.path.dirname(path)
+            out_lines = []
+            for line in gemini.split("\n"):
+                if line.startswith(GemConverter.IMG_MARK):
+                    target = urllib.parse.unquote(line[len(GemConverter.IMG_MARK):])
+                    member = os.path.normpath(
+                        os.path.join(base, target)).replace("\\", "/")
+                    name = add_image(member)
+                    if name:
+                        out_lines.append(f"=> {name} {title}")
+                else:
+                    out_lines.append(line)
+            gemini = "\n".join(out_lines).strip() + "\n"
         if gemini == "\n":  # empty section header (upstream rule)
             index_lines.append(f"### {title}")
             index_lines.append("")
             continue
         chapterfile = f"{stem}.gmi"
+        n = 2
+        while chapterfile in used_names:  # dedupe colliding/ reserved stems
+            chapterfile = f"{stem}-{n}.gmi"
+            n += 1
+        used_names.add(chapterfile)
         chapters.append((chapterfile, title, gemini))
         index_lines.append(f"=> {chapterfile} {title}")
         index_lines.append("")
@@ -235,7 +316,9 @@ def convert(src, out=None):
         z.writestr("book/index.gmi", "\n".join(index_lines).strip() + "\n")
         for chapterfile, _title, gemini in chapters:
             z.writestr(f"book/{chapterfile}", gemini)
-    return out, len(spine), len(chapters)
+        for arcname, data in arc_images.items():
+            z.writestr(arcname, data)
+    return out, len(spine), len(chapters), len(arc_images)
 
 
 def main(argv):
@@ -244,6 +327,7 @@ def main(argv):
         return 2
     src = argv[1]
     out = None
+    images = "--images" in argv
     if "--out" in argv:
         i = argv.index("--out")
         out = argv[i + 1]
@@ -253,9 +337,9 @@ def main(argv):
         print(f"title={meta['title']!r} author={meta['author']!r} "
               f"lang={meta['language']!r} spine={len(spine)} cover={cover}")
         return 0
-    out, nspine, nchap = convert(src, out)
+    out, nspine, nchap, nimg = convert(src, out, images=images)
     size = os.path.getsize(out)
-    print(f"RESULT out={out} spine={nspine} chapters={nchap} bytes={size}")
+    print(f"RESULT out={out} spine={nspine} chapters={nchap} images={nimg} bytes={size}")
     return 0
 
 

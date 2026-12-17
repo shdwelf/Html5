@@ -1,0 +1,91 @@
+name: gpub reader — offline Android APK
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - 'apps/gpub-reader-android/**'
+      - 'tools/gpub-reader/**'
+      - 'tools/epub2gpub.py'
+      - 'tests/gpub-reader*.mjs'
+      - 'tests/epub2gpub_test.py'
+      - 'tests/gpub_reader_android_source_test.py'
+      - '.github/workflows/gpub-reader-apk.yml'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'apps/gpub-reader-android/**'
+      - 'tools/gpub-reader/**'
+      - 'tools/epub2gpub.py'
+      - 'tests/gpub-reader*.mjs'
+      - 'tests/epub2gpub_test.py'
+      - 'tests/gpub_reader_android_source_test.py'
+      - '.github/workflows/gpub-reader-apk.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gpub-reader-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    if: github.repository == 'shdwelf/Html5' && github.ref == 'refs/heads/arena/74f27a74-html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      APK_CAP_BYTES: '104857600' # repo-wide 100 MB APK ceiling
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        with:
+          gradle-version: '8.7'
+      - name: Reader core, converter and Android source controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --test tests/gpub-reader.test.mjs tests/gpub-reader-ui.test.mjs
+          python3 -m unittest discover -s tests -p epub2gpub_test.py -v
+          python3 -m unittest discover -s tests -p gpub_reader_android_source_test.py -v
+      - name: Generate the self-contained offline reader asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          node tools/gpub-reader/build-gpub-reader.mjs
+          dest=apps/gpub-reader-android/app/build/generated/gpub-assets
+          mkdir -p "$dest"
+          cp build/gpub-reader/gpub-reader.html "$dest/gpub-reader.html"
+          sha256sum "$dest/gpub-reader.html" | tee "$dest/gpub-reader.html.sha256"
+      - name: Install Android build requirements
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Assemble APK and enforce Android lint
+        working-directory: apps/gpub-reader-android
+        run: gradle assembleDebug lintDebug --no-daemon --stacktrace
+      - name: Enforce the 100 MB APK cap and record provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=$(ls apps/gpub-reader-android/app/build/outputs/apk/debug/*.apk)
+          size=$(stat -c %s "$apk")
+          echo "APK: $apk ($size bytes)"
+          test "$size" -le "$APK_CAP_BYTES"
+          sha256sum "$apk" | tee build/gpub-reader-android-apk.sha256
+      - name: Upload the review APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: gpub-reader-debug-apk
+          path: |
+            apps/gpub-reader-android/app/build/outputs/apk/debug/*.apk
+            build/gpub-reader-android-apk.sha256
+          retention-days: 30

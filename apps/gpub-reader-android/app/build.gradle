@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The self-contained, offline reader page is produced by
+// tools/gpub-reader/build-gpub-reader.mjs (see the gpub-reader-apk workflow)
+// and staged into app/build/generated/gpub-assets/gpub-reader.html.
+
+android {
+    namespace 'org.arena.gpubreader'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.arena.gpubreader'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug {
+            // Debug builds are signed for sideloading and review.
+        }
+        release {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += layout.buildDirectory.dir('generated/gpub-assets')
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

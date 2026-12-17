@@ -119,3 +119,49 @@ describe('gpub-core', () => {
     await assert.rejects(() => parseGpub(zip), /CRC-32 mismatch/);
   });
 });
+
+describe('gpub-core v2: images, large books, reading order inputs', () => {
+  it('accepts archives beyond the old 512-entry bound (large omnibus editions)', async () => {
+    const entries = [{ name: 'metadata.txt', text: 'title: Big\nindex: book/index.gmi\n', deflate: false }];
+    let indexText = '# Big\n';
+    for (let i = 0; i < 1300; i++) {
+      const name = 'book/ch' + String(i).padStart(4, '0') + '.gmi';
+      entries.push({ name, text: '# Chapter ' + i + '\nBody ' + i + '\n' });
+      indexText += '=> ch' + String(i).padStart(4, '0') + '.gmi Chapter ' + i + '\n';
+    }
+    entries.push({ name: 'book/index.gmi', text: indexText });
+    const book = await parseGpub(buildZip(entries));
+    assert.equal(book.chapters.length, 1300);
+    assert.equal(book.toc.filter(t => t.kind === 'link').length, 1300);
+  });
+
+  it('exposes image members and files list for inline rendering', async () => {
+    const zip = buildZip([
+      { name: 'metadata.txt', text: 'title: Pics\nindex: book/index.gmi\ncover: cover_image.jpg\n', deflate: false },
+      { name: 'book/index.gmi', text: '# Pics\n=> book/pages.gmi Pages\n' },
+      { name: 'book/pages.gmi', text: '# Pages\n=> book/images/p1.jpg Photo one\n' },
+      { name: 'cover_image.jpg', text: '\xff\xd8cover-bytes', deflate: false },
+      { name: 'book/images/p1.jpg', text: '\xff\xd8photo-bytes', deflate: false }
+    ]);
+    const book = await parseGpub(zip);
+    assert.equal(book.images.length, 2, 'cover + inline image are image members');
+    assert.ok(book.files.includes('book/images/p1.jpg'));
+    assert.deepEqual(book.cover.bytes.length, 15); // UTF-8: \xff \xd8 expand to 2 bytes each
+  });
+
+  it('renders image links as inert <figure><img> only via caller-provided URLs', () => {
+    const html = renderGemtext('=> book/images/p1.jpg "Photo <one>', {
+      imageSrc: t => (t === 'book/images/p1.jpg' ? 'blob:safe-url' : null),
+      linkHref: () => null
+    });
+    assert.match(html, /<figure class="gmi-image"><img src="blob:safe-url"/);
+    assert.match(html, /alt="&quot;Photo &lt;one&gt;"/, 'alt text escaped');
+    assert.ok(!/<script/.test(html));
+    // A book-provided URL is never passed through: unknown target stays inert.
+    const inert = renderGemtext('=> https://evil.example/x.jpg Click', {
+      imageSrc: () => null, linkHref: () => null
+    });
+    assert.match(inert, /gmi-ext/);
+    assert.ok(!/<img/.test(inert));
+  });
+});

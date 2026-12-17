@@ -13,21 +13,42 @@ function installGpubReader() {
   };
   for (const [k, n] of Object.entries(ui)) if (!n) throw Error('gpub reader: missing control ' + k);
 
-  const state = { book: null, order: [], index: -1, coverUrl: null };
+  const state = { book: null, order: [], index: -1, coverUrl: null, imageUrls: new Map(), fileSet: new Set() };
 
   function setStatus(msg, isError) {
     ui.status.textContent = msg;
     ui.status.style.color = isError ? 'var(--err)' : 'var(--dim)';
   }
 
-  function chapterHref(target) {
+  // Resolve a gemtext target against the archive: relative to the index file's
+  // directory per the Gempub layout, with archive-root and book/ fallbacks.
+  function resolveMember(target) {
     if (!state.book) return null;
-    let t = String(target || '');
-    // Resolve relative to the book/ directory and strip fragments/queries.
-    t = t.split('#')[0].split('?')[0];
-    if (!/\.gmi$/i.test(t)) return null;
-    if (!t.startsWith('book/')) t = 'book/' + t.replace(/^\.?\//, '');
+    let t = String(target || '').split('#')[0].split('?')[0];
+    if (!t || t.includes('..') || t.includes('\\')) return null;
+    const base = (state.book.indexPath || '').replace(/[^/]*$/, '');
+    const candidates = t.startsWith('/')
+      ? [t.replace(/^\/+/, '')]
+      : [base + t, t, 'book/' + t.replace(/^\.?\//, '')];
+    for (const c of candidates) if (state.fileSet.has(c)) return c;
+    return null;
+  }
+
+  function chapterHref(target) {
+    const t = resolveMember(target);
+    if (!t || !/\.gmi$/i.test(t)) return null;
     return state.book.chapters.some(c => c.name === t) ? '#c=' + encodeURIComponent(t) : null;
+  }
+
+  function imageSrc(target) {
+    const t = resolveMember(target);
+    return (t && state.imageUrls.get(t)) || null;
+  }
+
+  function releaseMedia() {
+    if (state.coverUrl) { URL.revokeObjectURL(state.coverUrl); state.coverUrl = null; }
+    for (const url of state.imageUrls.values()) URL.revokeObjectURL(url);
+    state.imageUrls.clear();
   }
 
   function showCover() {
@@ -41,6 +62,12 @@ function installGpubReader() {
       ui.cover.hidden = false;
     } else {
       ui.cover.hidden = true;
+    }
+  }
+
+  function bindImages() {
+    for (const img of state.book.images || []) {
+      state.imageUrls.set(img.name, URL.createObjectURL(new Blob([img.bytes], { type: guessImage(img.name) })));
     }
   }
 
@@ -87,18 +114,17 @@ function installGpubReader() {
   function renderIndex() {
     state.index = -1;
     const b = state.book;
-    ui.view.innerHTML = '<h1></h1>' + renderGemtext(b.indexText, { linkHref: chapterHref });
+    ui.view.innerHTML = '<h1></h1>' + renderGemtext(b.indexText, { linkHref: chapterHref, imageSrc });
     ui.view.querySelector('h1').textContent = b.title;
     updateNav();
   }
 
   function renderChapter(name) {
     const b = state.book;
-    const idx = b.chapters.findIndex(c => c.name === name);
-    if (idx < 0) { setStatus('Chapter not found: ' + name, true); return; }
-    state.index = idx;
-    const ch = b.chapters[idx];
-    ui.view.innerHTML = renderGemtext(ch.text, { linkHref: chapterHref });
+    const ch = b.chapters.find(c => c.name === name);
+    if (!ch) { setStatus('Chapter not found: ' + name, true); return; }
+    state.index = state.order.indexOf(name);
+    ui.view.innerHTML = renderGemtext(ch.text, { linkHref: chapterHref, imageSrc });
     updateNav();
     ui.view.scrollTop = 0;
     try { window.scrollTo(0, 0); } catch (_) { /* non-browser hosts */ }
@@ -107,15 +133,14 @@ function installGpubReader() {
   function updateNav() {
     const b = state.book; if (!b) return;
     ui.prev.disabled = state.index <= 0;
-    ui.next.disabled = state.index < 0 || state.index >= b.chapters.length - 1;
+    ui.next.disabled = state.index < 0 || state.index >= state.order.length - 1;
     ui.prev.textContent = state.index > 0 ? '← ' + labelFor(state.index - 1) : '← Prev';
-    ui.next.textContent = state.index >= 0 && state.index < b.chapters.length - 1 ? labelFor(state.index + 1) + ' →' : 'Next →';
-    ui.topLink.textContent = state.index >= 0 ? b.chapters[state.index].name : (b.indexPath + ' (index)');
+    ui.next.textContent = state.index >= 0 && state.index < state.order.length - 1 ? labelFor(state.index + 1) + ' →' : 'Next →';
+    ui.topLink.textContent = state.index >= 0 ? state.order[state.index] : (b.indexPath + ' (index)');
   }
   function labelFor(i) {
-    const t = state.book.toc.filter(e => e.kind === 'link').map(e => e.label);
     const linkEntries = state.book.toc.filter(e => e.kind === 'link');
-    const name = state.book.chapters[i] && state.book.chapters[i].name;
+    const name = state.order[i];
     const found = linkEntries.find(e => chapterHref(e.target) === '#c=' + encodeURIComponent(name));
     return (found && found.label) || (name ? name.replace(/^book\//, '').replace(/\.gmi$/i, '') : '');
   }
@@ -127,8 +152,22 @@ function installGpubReader() {
       const buf = await file.arrayBuffer();
       if (buf.byteLength > 32 * 1024 * 1024) throw Error('file exceeds the 32 MiB bound');
       const book = await parseGpub(new Uint8Array(buf));
+      releaseMedia();
       state.book = book;
-      state.order = book.toc.filter(e => e.kind === 'link').map(e => chapterHref(e.target)).filter(Boolean);
+      state.fileSet = new Set(book.files || []);
+      bindImages();
+      // Reading order follows the index links (Gempub: order = index order);
+      // chapters not referenced from the index are appended afterwards.
+      const seen = new Set();
+      state.order = [];
+      for (const e of book.toc) {
+        if (e.kind !== 'link') continue;
+        const name = resolveMember(e.target);
+        if (name && /\.gmi$/i.test(name) && !seen.has(name) && book.chapters.some(c => c.name === name)) {
+          seen.add(name); state.order.push(name);
+        }
+      }
+      for (const c of book.chapters) if (!seen.has(c.name)) state.order.push(c.name);
       renderMeta(); renderToc(); showCover(); renderIndex();
       ui.picker.hidden = true; ui.reader.hidden = false;
       document.title = book.title + ' — gpub reader';
@@ -149,8 +188,8 @@ function installGpubReader() {
 
   ui.openBtn.addEventListener('click', () => ui.file.click());
   ui.file.addEventListener('change', () => openFile(ui.file.files[0]));
-  ui.prev.addEventListener('click', () => { if (state.index > 0) renderChapter(state.book.chapters[state.index - 1].name); });
-  ui.next.addEventListener('click', () => { if (state.index >= 0 && state.index < state.book.chapters.length - 1) renderChapter(state.book.chapters[state.index + 1].name); });
+  ui.prev.addEventListener('click', () => { if (state.index > 0) renderChapter(state.order[state.index - 1]); });
+  ui.next.addEventListener('click', () => { if (state.index >= 0 && state.index < state.order.length - 1) renderChapter(state.order[state.index + 1]); });
   window.addEventListener('hashchange', route);
 
   // Drag & drop.

@@ -13,9 +13,15 @@ ebooks — the Gemini-protocol ebook format (a ZIP of gemtext `.gmi` files with 
   cover image (if present), and a table of contents built from the index
   gemtext.
 - Renders chapters (gemtext → escaped, inert HTML) with prev/next buttons,
-  TOC links, keyboard arrows, and `#c=<chapter>` hash routing.
-- External (non-chapter) gemtext links are rendered as inert text, never as
-  live hyperlinks.
+  TOC links, keyboard arrows, and `#c=<chapter>` hash routing. **Reading order
+  follows the index link order** (per the Gempub layout), with unlisted
+  chapters appended.
+- **Images render inline**: gemtext links to image members (jpg/png/gif/webp/
+  svg/avif) become `<figure><img>` served from caller-created blob URLs, so
+  photo books (converted with `epub2gpub.py --images`) are fully readable.
+- External (non-archive) gemtext links are rendered as inert text, never as
+  live hyperlinks. Archive layouts resolve links relative to the index file
+  (both `book/` and root-style layouts work).
 
 ## Safety posture
 
@@ -36,10 +42,17 @@ node --test tests/gpub-reader.test.mjs tests/gpub-reader-ui.test.mjs
 
 `gpub-core.mjs` is environment-agnostic (Node ≥18 and browsers), so the parser
 is unit-tested in Node; `gpub-reader-ui.test.mjs` drives the built page in
-jsdom. The build is deterministic across timezones.
+jsdom. The build is deterministic across timezones. Bounds: 32 MiB container,
+8192 members (omnibus editions have thousands of tiny chapters), 8 MiB per
+member, 64 MiB expanded, 200× ratio, 4096 images.
 
-Produced reader verified against real converter output (`world-english-bible.gpub`,
-68 chapters; the Asuka photo book with its cover image).
+An offline **Android APK shell** wrapping this page lives in
+`apps/gpub-reader-android/` (CI-built; zero permissions).
+
+Produced reader verified against real converter output: a 32-book library
+including the World English Bible (68 chapters), the Hardy Boys 58-book
+omnibus (1,268 chapters), the Agatha Christie complete collection (2,078
+chapters), and three Japanese photo books with 32–89 inline images each.
 
 ## Files
 
