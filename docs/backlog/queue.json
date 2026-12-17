@@ -265,7 +265,12 @@
     "tools/utility-restoration/notices/feather-MIT.txt",
     "tools/utility-restoration/notices/acorn-AUTHORS.txt",
     "tests/acme-restoration.test.mjs",
-    "tests/acme-restoration-browser.mjs"
+    "tests/acme-restoration-browser.mjs",
+    "apps/zip_offline_viewer.html",
+    "tools/utility-restoration/zip-viewer.mjs",
+    "tools/utility-restoration/zip-viewer-runtime.mjs",
+    "tests/zip-viewer-restoration.test.mjs",
+    "tests/zip-viewer-restoration-browser.mjs"
    ],
    "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
    "acceptance": [
@@ -392,10 +397,10 @@
      "resolvedDefect": "German die option made the select 343px wide in a 320px viewport. Bound the real control with max-width:100%; unchanged no-horizontal-overflow assertion passes."
     }
    },
-   "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer and the complete retained ACME local adaptation are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows and full shell/data with adopted exact legitimate dependencies/notices; authored operations/files/buffers/notes, honest illustrations and explicit security/network/native refusals have real unit/Chromium evidence. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open. Owner order proceeds next to the separate hardware research workstream, then independent reviews/approvals.",
+   "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer, the complete retained ACME local adaptation and the ZIP audit & repair viewer are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows; ZIP viewer preserves its complete audit/structure/preview/export shell with the shared bounded worker parser and inert runtime, zero npm runtime dependencies, hash-pinned CSP and explicit refusals for corrupt/traversal archives. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open.",
    "nextActions": [
-    "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine and complete retained ACME local adaptation, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
-    "Follow currentOwnerSequence: complete the ACME local checkpoint, then perform concrete per-model hardware research under pi-hardware-price-shipping-eagle before the outstanding independent reviews/approvals. Keep unknown quotes/native/proprietary/rights blockers explicit.",
+    "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine, complete retained ACME and ZIP viewer local adaptations, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
+    "Follow currentOwnerSequence: continue one complete authorized utility at a time from the 204-file ignored inventory, then perform concrete per-model hardware research under pi-hardware-price-shipping-eagle before the outstanding independent reviews/approvals. Keep unknown quotes/native/proprietary/rights blockers explicit.",
     "Do not count local implementation or registry source identity/full notices as a public catalogue/source-rights, vulnerability or full native-source audit. Accounting remains 196 artifacts /177 pending reviews.",
     "Wallet/ENS/Banano variants and all rights/security/public/native/device/language approvals remain separate. No invented services, quotes/CAD or self-certified independent authority."
    ],
@@ -601,11 +606,11 @@
       "factorYieldEvery": 2048,
       "parentWorkerDeadlineMs": 4000,
       "countdownMaxSeconds": 86400,
-      "dateYears": "0001\u20139999"
+      "dateYears": "0001–9999"
      },
      "runtimeThirdPartyDependencies": [],
      "hostOnlyBuilder": "Existing esbuild 0.28.2 under the exact Quine source/license lock; browser fixture inputs are exactly three authored files. No original React/DOM/Scheduler/icon/CSS library ran.",
-     "independentControls": "19,703 exhaustive nonnegative rational inputs plus negative variants; prime sieve/products 1\u2013999; Zeller/leap/epoch/date controls and timezone subprocesses. Separate CPython fractions oracle on 1,200 deterministic large signed rationals found zero mismatches, not extra test cases.",
+     "independentControls": "19,703 exhaustive nonnegative rational inputs plus negative variants; prime sieve/products 1–999; Zeller/leap/epoch/date controls and timezone subprocesses. Separate CPython fractions oracle on 1,200 deterministic large signed rationals found zero mismatches, not extra test cases.",
      "pythonOracleReceipt": ".cache/acme-core/python-fractions-receipt.json",
      "actualBrowserScope": "Five original internal computational/client/worker fixture workflows, not suite UI: actual workers/operations, completed HTML download/exact readback/offline reboot with leading/trailing Unicode whitespace, actual fixed four-second termination of original synthetic infinite worker, cancel/stale/disposal and URL cleanup. Zero unexpected requests/CSP/errors/storage accesses.",
      "retainedInitialUnitReceipt": ".cache/acme-core/unit-initial.tap",
@@ -1571,6 +1576,54 @@
      "log": ".cache/pi-research-followup/logs/final-regression/node-post-metadata.tap",
      "scope": "Repeated after final queue/history/handoff-count metadata edits; utility runtime and hardware canonical inputs unchanged from the completed combined run."
     }
+   },
+   "thirdCandidate": {
+    "source": "apps/zip_offline_viewer.html",
+    "bytes": 48697,
+    "sha256": "a6217a1d5aa5cc6295835fd67b7f7c6ef0489e71ded8c4b3950439699b0afb2c",
+    "state": "implemented-locally-release-blocked",
+    "publicReleaseApproved": false,
+    "scope": "Complete retained header/sidebar/dropzone/toolbar/viewer/footer shell and original CSS. All original tools remain: multi-file sidebar/filter, offline diagnostics, project structure detection, linked preview, repaired standalone export, HTML5 audit, per-file binary identification, collapsible sidebar and live byte counter. Original best-effort main-thread ZIP decoder, adler-wrap inflate (fake empty adler), active srcdoc previews and mutable counters are replaced by the shared data-only quine-core worker parser (8s hard deadline, exact bounds, CRC/path/structure verification) and an inert reviewed runtime: previews rebuild DOM with scripts/handlers/forms/javascript: URLs stripped, exports inline verified internal assets as data URLs, zero storage/network/npm runtime dependencies. Original bytes never executed or changed. Not hostile-archive containment, an independent security audit, source-rights approval or public/native acceptance.",
+    "initialStaticFindings": {
+     "inlineScriptBytes": 39480,
+     "externalResourceLinks": 0,
+     "fakeAdlerWrapInflate": true,
+     "noCrcVerification": true,
+     "activeSrcdocPreviews": true,
+     "fullSourceReviewed": false
+    },
+    "nextActions": [
+     "Reverify the complete immutable source, deterministic build/check, exact authored-source pins, zero-dependency provenance and all unit + mandatory actual Chromium controls (boot-inert, parse/filter, inert preview, audit/diagnostics/binary-id, repaired export download, corrupt/traversal refusal, stop/clear/sidebar/visibility teardown).",
+     "Keep the archive-data-only stance: no invented live services, no hostile-containment claim, no public catalog entry. Preserve original bytes hash-pinned; do not substitute a launcher shell or inflate counts.",
+     "Follow owner order to the next unblocked utility and the outstanding rights/security/native/public reviews/approvals; tests do not supply those authorities."
+    ],
+    "staticReview": null,
+    "implementedLocally": true,
+    "executedLocallyByRepositoryAgent": true,
+    "publicCatalogAdded": false,
+    "localizedDependency": {
+     "npmRuntimeDependencies": 0,
+     "sharedParser": "tools/utility-restoration/quine-core.mjs (repository-authored)",
+     "inflate": "browser native raw-DEFLATE DecompressionStream",
+     "originalCdnByteEqualityClaimed": false
+    }
+   },
+   "zipViewerCheckpointRegression": {
+    "state": "passed-local-working-tree-only",
+    "branch": "arena/74f27a74-html5",
+    "scope": "ZIP audit & repair viewer local restoration only: immutable source pins, deterministic build/check, shared bounded parser refusal matrix, zero-dependency provenance and complete-shell retention. Node run executed here; actual Chromium controls are authored and run in CI (backlog-app-restoration-review) with real Chromium. Not original/private execution, whole-repository/native/rights/security acceptance.",
+    "node": {
+     "command": "node --test tests/zip-viewer-restoration.test.mjs",
+     "cases": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "chromium": {
+     "command": "node tests/zip-viewer-restoration-browser.mjs",
+     "cases": 7,
+     "note": "Authored mandatory actual-Chromium suite (boot-inert, parse/filter, inert preview, audit/diagnostics/binary-id, repaired export download, corrupt/traversal refusal, stop/clear/sidebar/visibility teardown); sandbox Chromium does not launch locally, so it executes in CI.",
+     "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
+    }
    }
   },
   {
@@ -1679,7 +1732,7 @@
     "Confirm current lifecycle, traceable quantity-one stock, MOQ/carrier/packaging and exact condition/variant. New component leads do not enter board-price subtotals or change existing price/carrier observations. Both KingshillVI00850 and FrederikstedVI00840 charges remain unknown without separate exact evidence.",
     "Preserve reference labels and publisher/commit/retrieval/dispatch chronology independently. Read the trusted current session date; do not hardcode a date from a prior handoff, infer retrieval time from a host clock or replay one-shot cache writers.",
     "Regenerate deterministic all356 coverage, BOM-line/document/source tables, workbook/report/backlog; run offline build/check plus component, original hardware and corpus-policy controls. Preserve exact original catalogue/sourceZIP and all historical price/design/carrier observations.",
-    "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL \u2192 National Instruments \u2192 MATLAB \u2192 actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
+    "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL → National Instruments → MATLAB → actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
    ],
    "acceptance": [
     "All356 entry chip-sourcing/whitepaper-and-technical-document/full-BOM prerequisites must be genuinely resolved before further schematic work. Family/platform labels and source BOM transcriptions without revision, full MPN/package/ratings/population, rights and lifecycle/stock/MOQ/carrier review do not satisfy this gate.",
@@ -2934,7 +2987,7 @@
      "Resolve Chameleon memory/quantity/AXP identity and Lizard mirror quantity/MPN/alias/author-revision conflicts. TINY200r3 remains unmatched.",
      "Complete per-populated-reference manufacturer/full MPN/package/ratings/tolerance/DNP, real typed documents and lifecycle/authorized quantity-one stock/MOQ/carrier research. Keep Confidential/encrypted/proprietary/unavailable sources explicit.",
      "Both Kingshill00850 and Frederiksted00840 seller/basket charges remain unknown, not zero; no contact/recipient/transaction authorization inferred.",
-     "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL \u2192 NI \u2192 MATLAB \u2192 actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
+     "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
     ]
    }
   }
