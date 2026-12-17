@@ -1,0 +1,121 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import zlib from 'node:zlib';
+import { crc32, parseGpub, parseMetadata, parseGemtext, renderGemtext, parseIndex, GPUB_LIMITS } from '../tools/gpub-reader/gpub-core.mjs';
+
+/** Minimal ZIP writer for fixtures (stored + deflate). */
+function buildZip(entries) {
+  const enc = new TextEncoder();
+  const localParts = [], centralParts = [];
+  let offset = 0;
+  for (const { name, text, deflate = true } of entries) {
+    const nameB = enc.encode(name);
+    const body = enc.encode(text);
+    const crc = crc32(body);
+    const compressed = deflate ? zlib.deflateRawSync(body) : body;
+    const method = deflate ? 8 : 0;
+    const lh = Buffer.alloc(30);
+    lh.writeUInt32LE(0x04034b50, 0); lh.writeUInt16LE(20, 4); lh.writeUInt16LE(0, 6);
+    lh.writeUInt16LE(method, 8); lh.writeUInt16LE(0, 10); lh.writeUInt16LE(0, 12);
+    lh.writeUInt32LE(crc, 14); lh.writeUInt32LE(compressed.length, 18); lh.writeUInt32LE(body.length, 22);
+    lh.writeUInt16LE(nameB.length, 26); lh.writeUInt16LE(0, 28);
+    localParts.push(lh, Buffer.from(nameB), compressed);
+    const ch = Buffer.alloc(46);
+    ch.writeUInt32LE(0x02014b50, 0); ch.writeUInt16LE(20, 4); ch.writeUInt16LE(20, 6);
+    ch.writeUInt16LE(0, 8); ch.writeUInt16LE(method, 10); ch.writeUInt16LE(0, 12); ch.writeUInt16LE(0, 14);
+    ch.writeUInt32LE(crc, 16); ch.writeUInt32LE(compressed.length, 20); ch.writeUInt32LE(body.length, 24);
+    ch.writeUInt16LE(nameB.length, 28); ch.writeUInt16LE(0, 30); ch.writeUInt16LE(0, 32);
+    ch.writeUInt16LE(0, 34); ch.writeUInt16LE(0, 36); ch.writeUInt32LE(0, 38); ch.writeUInt32LE(offset, 42);
+    centralParts.push(ch, Buffer.from(nameB));
+    offset += 30 + nameB.length + compressed.length;
+  }
+  const central = Buffer.concat(centralParts);
+  const eocd = Buffer.alloc(22);
+  eocd.writeUInt32LE(0x06054b50, 0); eocd.writeUInt16LE(entries.length, 8); eocd.writeUInt16LE(entries.length, 10);
+  eocd.writeUInt32LE(central.length, 12); eocd.writeUInt32LE(offset, 16); eocd.writeUInt16LE(0, 20);
+  return Buffer.concat([...localParts, central, eocd]);
+}
+
+function sampleGpub() {
+  return buildZip([
+    { name: 'metadata.txt', text: 'title: Test Book\nauthor: A. Writer\nlanguage: en\ngpubVersion: 1.0.0\nindex: book/index.gmi\ncharset: UTF-8\n', deflate: false },
+    { name: 'book/index.gmi', text: '# Test Book\n## Part One\n=> book/ch1.gmi Chapter One\n=> book/ch2.gmi Chapter Two\n### Appendix\n' },
+    { name: 'book/ch1.gmi', text: '# Chapter One\nHello *world*.\n> a quote\n* item one\n```\npre <not-a-tag>\n```\n' },
+    { name: 'book/ch2.gmi', text: '# Chapter Two\nSecond chapter with a <script>alert(1)</script> attempt.\n' }
+  ]);
+}
+
+describe('gpub-core', () => {
+  it('parses metadata.txt key/value pairs', () => {
+    const m = parseMetadata('title: T\nauthor: A\ngpubVersion: 1.0.0\n# comment\n');
+    assert.equal(m.title, 'T');
+    assert.equal(m.author, 'A');
+    assert.equal(m.gpubversion, '1.0.0');
+  });
+
+  it('parses a full .gpub: metadata, TOC, sorted chapters', async () => {
+    const book = await parseGpub(sampleGpub());
+    assert.equal(book.title, 'Test Book');
+    assert.equal(book.author, 'A. Writer');
+    assert.equal(book.language, 'en');
+    assert.equal(book.indexPath, 'book/index.gmi');
+    const links = book.toc.filter(t => t.kind === 'link');
+    assert.equal(links.length, 2);
+    assert.equal(links[0].target, 'book/ch1.gmi');
+    assert.equal(links[0].label, 'Chapter One');
+    assert.ok(book.toc.some(t => t.kind === 'header' && t.text === 'Appendix'));
+    assert.deepEqual(book.chapters.map(c => c.name), ['book/ch1.gmi', 'book/ch2.gmi']);
+  });
+
+  it('parses gemtext line types and preformatted blocks', () => {
+    const lines = parseGemtext('# H\n## H2\n### H3\n> q\n* i\n=> t label\nplain\n```\ncode\n```\n');
+    const types = lines.map(l => l.type);
+    // trailing newline produces a final empty 'p' line; the renderer skips empty paragraphs.
+    assert.deepEqual(types, ['h1', 'h2', 'h3', 'quote', 'li', 'link', 'p', 'pre-toggle', 'pre', 'pre-toggle', 'p']);
+    assert.equal(lines[5].target, 't');
+    assert.equal(lines[5].label, 'label');
+  });
+
+  it('renders safe HTML and escapes markup/script in content', () => {
+    const html = renderGemtext('# Title\nHello <b>bold</b> <script>x</script>\n=> book/ch1.gmi Go\n', { linkHref: t => '#c:' + t });
+    assert.match(html, /<h1>Title<\/h1>/);
+    assert.match(html, /&lt;script&gt;/);
+    assert.ok(!html.includes('<script>'), 'no live script emitted');
+    assert.ok(!html.includes('<b>bold</b>'), 'markup is escaped');
+    assert.match(html, /href="#c:book\/ch1.gmi"/);
+    assert.ok(!/on\w+=/.test(html), 'no inline event handlers');
+  });
+
+  it('renders links with a null href as non-link spans (external targets stay inert)', () => {
+    const html = renderGemtext('=> https://example.invalid/x External\n', { linkHref: () => null });
+    assert.ok(!html.includes('<a href'), 'external target not turned into a link');
+    assert.match(html, /gmi-ext/);
+  });
+
+  it('rejects an archive missing metadata.txt', async () => {
+    const bad = buildZip([{ name: 'book/index.gmi', text: '# x\n' }]);
+    await assert.rejects(() => parseGpub(bad), /metadata\.txt/);
+  });
+
+  it('rejects an archive whose index path is absent', async () => {
+    const bad = buildZip([
+      { name: 'metadata.txt', text: 'title: T\nindex: book/index.gmi\n', deflate: false }
+    ]);
+    await assert.rejects(() => parseGpub(bad), /index not found/);
+  });
+
+  it('rejects a non-ZIP input', async () => {
+    await assert.rejects(() => parseGpub(new TextEncoder().encode('not a zip at all, definitely')), /ZIP|too small|end-of-central/);
+  });
+
+  it('enforces bounds and CRC integrity', async () => {
+    // Corrupt a CRC: build a valid zip, then flip a central-directory CRC byte.
+    const zip = sampleGpub();
+    // Find a central dir CRC field and corrupt it.
+    const sig = Buffer.from([0x50, 0x4b, 0x01, 0x02]);
+    const idx = zip.indexOf(sig);
+    assert.ok(idx > 0);
+    zip[idx + 16] ^= 0xff; // corrupt CRC low byte
+    await assert.rejects(() => parseGpub(zip), /CRC-32 mismatch/);
+  });
+});

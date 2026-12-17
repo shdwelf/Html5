@@ -1,0 +1,257 @@
+/**
+ * gpub-core — a small, bounded, data-only Gempub (gpub) ebook reader core.
+ *
+ * A .gpub is a ZIP archive (application/gpub+zip) laid out per the Gempub spec
+ * (https://codeberg.org/oppenlab/gempub):
+ *   metadata.txt   — root, "key: value" lines (title, author, language,
+ *                    gpubVersion, cover, index, charset, license, version)
+ *   book/index.gmi — the index/table of contents in gemtext
+ *   book/*.gmi     — chapter files in gemtext
+ *   <cover>        — optional cover image named by metadata "cover"
+ *
+ * This module runs in Node (>=18) and in the browser: it uses only the global
+ * DecompressionStream, Blob, and TextDecoder/TextEncoder. It never touches the
+ * network, storage, or the DOM, and it never executes any file content — every
+ * byte is treated as inert data. All reads are bounded and CRC-verified.
+ */
+
+export const GPUB_LIMITS = Object.freeze({
+  zipBytes: 32 * 1024 * 1024,      // whole .gpub container
+  entries: 512,                    // ZIP member count
+  fileBytes: 8 * 1024 * 1024,      // any single member
+  expandedBytes: 64 * 1024 * 1024, // sum of inflated members
+  ratio: 200,                      // anti zip-bomb expansion ratio
+  textChars: 2 * 1024 * 1024,      // any single gemtext/metadata document
+  tocEntries: 2048
+});
+
+function fail(message) { throw new Error('gpub: ' + message); }
+
+/* ─── CRC-32 (PNG/ZIP polynomial) ─── */
+const CRC_TABLE = (() => {
+  const table = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    table[n] = c >>> 0;
+  }
+  return table;
+})();
+
+export function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (let i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+  return (crc ^ 0xffffffff) >>> 0;
+}
+
+async function inflateRaw(compressed, size) {
+  if (typeof DecompressionStream !== 'function') fail('this environment needs native raw-DEFLATE DecompressionStream');
+  const reader = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+  const out = new Uint8Array(size);
+  let position = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (position + value.length > size) fail('member inflated beyond its declared size');
+    out.set(value, position); position += value.length;
+  }
+  if (position !== size) fail('member inflated size mismatch');
+  return out;
+}
+
+/**
+ * Parse a bounded ZIP into a name -> Uint8Array map. Supports stored (0) and
+ * DEFLATE (8) members only; rejects encryption, ZIP64, and multi-disk archives.
+ */
+export async function parseZip(bytes, limits = GPUB_LIMITS) {
+  const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  if (data.length > limits.zipBytes) fail('container exceeds the 32 MiB bound');
+  if (data.length < 22) fail('not a ZIP archive (too small)');
+  const u16 = p => data[p] | (data[p + 1] << 8);
+  const u32 = p => (data[p] | (data[p + 1] << 8) | (data[p + 2] << 16) | (data[p + 3] << 24)) >>> 0;
+
+  // Locate the End Of Central Directory record by scanning back for its signature.
+  let eocd = -1;
+  const minEocd = Math.max(0, data.length - 22 - 0xffff);
+  for (let p = data.length - 22; p >= minEocd; p--) {
+    if (u32(p) === 0x06054b50) { eocd = p; break; }
+  }
+  if (eocd < 0) fail('ZIP end-of-central-directory not found');
+  const count = u16(eocd + 10);
+  const centralSize = u32(eocd + 12);
+  const centralOffset = u32(eocd + 16);
+  if (!count || count > limits.entries) fail('entry count bound');
+  if (count === 0xffff || centralSize === 0xffffffff || centralOffset === 0xffffffff) fail('ZIP64 not supported');
+  if (centralOffset < 0 || centralOffset + centralSize > eocd) fail('central directory out of range');
+
+  const decoder = new TextDecoder('utf-8', { fatal: false });
+  const files = new Map();
+  let total = 0;
+  let p = centralOffset;
+  for (let i = 0; i < count; i++) {
+    if (u32(p) !== 0x02014b50) fail('central directory signature mismatch');
+    const flags = u16(p + 8), method = u16(p + 10);
+    const crc = u32(p + 16), compressedSize = u32(p + 20), size = u32(p + 24);
+    const nl = u16(p + 28), el = u16(p + 30), cl = u16(p + 32);
+    const local = u32(p + 42);
+    const name = decoder.decode(data.subarray(p + 46, p + 46 + nl));
+    const advance = 46 + nl + el + cl;
+    if (!(flags & 0x1) && (method === 0 || method === 8) && name.endsWith('/')) { p += advance; continue; } // directory entry
+    if (flags & 0x1) fail('encrypted members are not supported');
+    if (method !== 0 && method !== 8) fail('unsupported compression method ' + method);
+    if (size > limits.fileBytes) fail('member exceeds the 8 MiB bound');
+    if ((total += size) > limits.expandedBytes) fail('archive exceeds the 64 MiB expanded bound');
+    if (size > Math.max(1, compressedSize) * limits.ratio) fail('suspicious expansion ratio (zip bomb guard)');
+    if (!name || name.includes('..') || name.startsWith('/') || name.includes('\\')) fail('unsafe member path: ' + name);
+
+    // Read the local header to find the data offset, then the member bytes.
+    if (u32(local) !== 0x04034b50) fail('local header signature mismatch for ' + name);
+    const lnl = u16(local + 26), lel = u16(local + 28);
+    const dataStart = local + 30 + lnl + lel;
+    if (dataStart + compressedSize > centralOffset) fail('member data out of range for ' + name);
+    const compressed = data.subarray(dataStart, dataStart + compressedSize);
+    const body = method === 0 ? compressed.slice() : await inflateRaw(compressed, size);
+    if (crc32(body) !== crc) fail('CRC-32 mismatch: ' + name);
+    files.set(name, body);
+    p += advance;
+  }
+  return files;
+}
+
+/* ─── metadata.txt ─── */
+export function parseMetadata(text, limits = GPUB_LIMITS) {
+  if (text.length > limits.textChars) fail('metadata exceeds the text bound');
+  const meta = {};
+  for (const rawLine of text.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith('#')) continue;
+    const colon = line.indexOf(':');
+    if (colon <= 0) continue;
+    const key = line.slice(0, colon).trim().toLowerCase();
+    const value = line.slice(colon + 1).trim();
+    if (key && !(key in meta)) meta[key] = value;
+  }
+  return meta;
+}
+
+/* ─── gemtext parsing ─── */
+/**
+ * Parse gemtext into a flat list of typed lines. Link targets are kept raw
+ * (never resolved to a URL here); rendering escapes everything.
+ */
+export function parseGemtext(text, limits = GPUB_LIMITS) {
+  if (text.length > limits.textChars) fail('document exceeds the text bound');
+  const lines = [];
+  let pre = false;
+  for (const raw of text.split(/\r?\n/)) {
+    if (raw.startsWith('```')) { pre = !pre; lines.push({ type: 'pre-toggle', alt: raw.slice(3).trim() }); continue; }
+    if (pre) { lines.push({ type: 'pre', text: raw }); continue; }
+    if (raw.startsWith('=>')) {
+      const rest = raw.slice(2).trim();
+      const sp = rest.search(/\s/);
+      const target = sp < 0 ? rest : rest.slice(0, sp).trim();
+      const label = sp < 0 ? target : rest.slice(sp + 1).trim();
+      lines.push({ type: 'link', target, label: label || target });
+    } else if (raw.startsWith('###')) lines.push({ type: 'h3', text: raw.slice(3).trim() });
+    else if (raw.startsWith('##')) lines.push({ type: 'h2', text: raw.slice(2).trim() });
+    else if (raw.startsWith('#')) lines.push({ type: 'h1', text: raw.slice(1).trim() });
+    else if (raw.startsWith('*')) lines.push({ type: 'li', text: raw.slice(1).trim() });
+    else if (raw.startsWith('>')) lines.push({ type: 'quote', text: raw.slice(1).trim() });
+    else lines.push({ type: 'p', text: raw });
+  }
+  return lines;
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+/**
+ * Render a parsed gemtext document to a safe HTML fragment. `linkHref` maps a
+ * raw gemtext target to an internal href (or null to render a non-link).
+ * Everything is escaped; only inert <p>/<h*>/<li>/<blockquote>/<pre>/<a> are
+ * produced. No inline event handlers, scripts, or external URLs are emitted.
+ */
+export function renderGemtext(text, { linkHref = () => null } = {}) {
+  const lines = Array.isArray(text) ? text : parseGemtext(text);
+  let html = '';
+  let inPre = false, inList = false;
+  const closeList = () => { if (inList) { html += '</ul>'; inList = false; } };
+  const closePre = () => { if (inPre) { html += '</pre>'; inPre = false; } };
+  for (const line of lines) {
+    if (line.type === 'pre-toggle') { closeList(); if (inPre) closePre(); else { html += '<pre>'; inPre = true; } continue; }
+    if (inPre && line.type === 'pre') { html += escapeHtml(line.text) + '\n'; continue; }
+    if (line.type === 'li') { closePre(); if (!inList) { html += '<ul>'; inList = true; } html += '<li>' + escapeHtml(line.text) + '</li>'; continue; }
+    closePre(); closeList();
+    switch (line.type) {
+      case 'h1': html += '<h1>' + escapeHtml(line.text) + '</h1>'; break;
+      case 'h2': html += '<h2>' + escapeHtml(line.text) + '</h2>'; break;
+      case 'h3': html += '<h3>' + escapeHtml(line.text) + '</h3>'; break;
+      case 'quote': html += '<blockquote>' + escapeHtml(line.text) + '</blockquote>'; break;
+      case 'link': {
+        const href = linkHref(line.target, line);
+        const label = escapeHtml(line.label);
+        html += '<p class="gmi-link">' + (href ? '<a href="' + escapeHtml(href) + '">' + label + '</a>' : '<span class="gmi-ext">' + label + '</span>') + '</p>';
+        break;
+      }
+      default:
+        if (line.text.trim()) html += '<p>' + escapeHtml(line.text) + '</p>';
+    }
+  }
+  closePre(); closeList();
+  return html;
+}
+
+/** Build the table of contents from the index gemtext. */
+export function parseIndex(text, limits = GPUB_LIMITS) {
+  const lines = parseGemtext(text, limits);
+  const toc = [];
+  for (const line of lines) {
+    if (toc.length >= limits.tocEntries) break;
+    if (line.type === 'link') toc.push({ kind: 'link', target: line.target, label: line.label });
+    else if (line.type === 'h1' || line.type === 'h2' || line.type === 'h3') toc.push({ kind: 'header', level: line.type, text: line.text });
+  }
+  return toc;
+}
+
+/**
+ * Parse a whole .gpub into a navigable book object. All member content stays
+ * inert; the cover (if any) is returned as raw bytes for the caller to wrap in
+ * an object/data URL.
+ */
+export async function parseGpub(bytes, limits = GPUB_LIMITS) {
+  const files = await parseZip(bytes, limits);
+  const metaEntry = files.get('metadata.txt');
+  if (!metaEntry) fail('metadata.txt not found at archive root');
+  const decoder = new TextDecoder('utf-8', { fatal: false });
+  const metadata = parseMetadata(decoder.decode(metaEntry), limits);
+  const indexPath = (metadata.index || 'book/index.gmi').replace(/^\/+/, '');
+  const indexEntry = files.get(indexPath);
+  if (!indexEntry) fail('index not found: ' + indexPath);
+  const indexText = decoder.decode(indexEntry);
+  const toc = parseIndex(indexText, limits);
+
+  const chapters = [];
+  for (const [name, body] of files) {
+    if (!name.toLowerCase().endsWith('.gmi') || name === indexPath) continue;
+    chapters.push({ name, text: decoder.decode(body) });
+  }
+  chapters.sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+
+  let cover = null;
+  if (metadata.cover) {
+    const coverName = metadata.cover.replace(/^\/+/, '');
+    const coverBytes = files.get(coverName);
+    if (coverBytes) cover = { name: coverName, bytes: coverBytes };
+  }
+
+  return {
+    metadata, indexPath, indexText, toc, chapters, cover,
+    title: metadata.title || 'Untitled gpub',
+    author: metadata.author || '',
+    language: metadata.language || '',
+    version: metadata.gpubversion || metadata.version || ''
+  };
+}
