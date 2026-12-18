@@ -47,10 +47,10 @@ public final class Epub2GpubConverter {
     private static final String DC_NS = "http://purl.org/dc/elements/1.1/";
     private static final long MAX_EPUB_BYTES = 128L * 1024L * 1024L;
     private static final long MAX_EXPANDED_BYTES = 256L * 1024L * 1024L;
-    private static final long MAX_ENTRY_BYTES = 16L * 1024L * 1024L;
+    private static final int MAX_ENTRY_BYTES = 16 * 1024 * 1024;
     private static final long MAX_ARCHIVE_ENTRY_BYTES = 64L * 1024L * 1024L;
     private static final long MAX_OUTPUT_BYTES = 32L * 1024L * 1024L;
-    private static final long MAX_GPUB_MEMBER_BYTES = 8L * 1024L * 1024L;
+    private static final int MAX_GPUB_MEMBER_BYTES = 8 * 1024 * 1024;
     private static final int MAX_ENTRIES = 8192;
     private static final int MAX_METADATA_BYTES = 1024 * 1024;
 
