@@ -212,6 +212,8 @@ public final class XenaDecoder {
     public static String sanitizeName(String name) {
         if (name == null) return "decoded.bin";
         String value = name.trim();
+        int separator = Math.max(value.lastIndexOf('/'), value.lastIndexOf('\\'));
+        if (separator >= 0) value = value.substring(separator + 1);
         value = value.replaceAll("[\\p{Cntrl}\\\\/]+", "_").replaceAll("^\\.+$", "");
         value = value.replaceAll("[^A-Za-z0-9._ -]", "_").trim();
         if (value.isEmpty() || value.equals(".") || value.equals("..")) return "decoded.bin";
