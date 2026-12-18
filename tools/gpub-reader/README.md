@@ -46,8 +46,12 @@ jsdom. The build is deterministic across timezones. Bounds: 32 MiB container,
 8192 members (omnibus editions have thousands of tiny chapters), 8 MiB per
 member, 64 MiB expanded, 200× ratio, 4096 images.
 
-An offline **Android APK shell** wrapping this page lives in
-`apps/gpub-reader-android/` (CI-built; zero permissions).
+An offline **Android APK** wrapping this page lives in
+`apps/gpub-reader-android/` (CI-built; zero permissions). It also includes a
+native EPUB → Gempub converter: root `metadata.txt` in an EPUB is optional, an
+external sidecar may override it, and OPF metadata is the fallback. The output
+Gempub always contains `metadata.txt`; conversion and export are explicit and
+local to the device unless the user chooses a cloud-backed provider.
 
 Produced reader verified against real converter output: a 32-book library
 including the World English Bible (68 chapters), the Hardy Boys 58-book

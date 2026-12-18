@@ -71,6 +71,22 @@ jobs:
           set -euo pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Native EPUB-to-Gempub converter tests
+        working-directory: apps/gpub-reader-android
+        shell: bash
+        run: |
+          set +e
+          gradle testDebugUnitTest --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gpub-converter-tests.log"
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            details=$({
+              grep -n -A 8 -B 2 -E 'What went wrong:|Execution failed for task|There were failing tests|Tests? completed|FAILED|Caused by:|ComparisonFailure|AssertionError|error:' "$RUNNER_TEMP/gpub-converter-tests.log" | tail -n 55
+              echo '--- build tail ---'
+              tail -n 18 "$RUNNER_TEMP/gpub-converter-tests.log"
+            } | tr '\n' ' ' | cut -c1-6000)
+            echo "::error title=Native EPUB converter tests failed::$details"
+            exit "$result"
+          fi
       - name: Assemble APK and enforce Android lint
         working-directory: apps/gpub-reader-android
         run: gradle assembleDebug lintDebug --no-daemon --stacktrace

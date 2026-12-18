@@ -19,7 +19,7 @@ PNG = bytes([0x89, 0x50, 0x4E, 0x47]) + b"png-bytes"
 JPG = bytes([0xFF, 0xD8, 0xFF]) + b"jpg-bytes"
 
 
-def make_epub(path, spine_docs, cover=False, images=()):
+def make_epub(path, spine_docs, cover=False, images=(), metadata_txt=None):
     """Build a minimal epub. spine_docs: [(name, xhtml)] under OEBPS/."""
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr("META-INF/container.xml", """<?xml version="1.0"?>
@@ -50,6 +50,8 @@ def make_epub(path, spine_docs, cover=False, images=()):
             z.writestr(f"OEBPS/{name}", body)
         if cover:
             z.writestr("OEBPS/cover.jpg", JPG)
+        if metadata_txt is not None:
+            z.writestr("metadata.txt", metadata_txt)
         for arc, data in images:
             z.writestr(f"OEBPS/{arc}", data)
 
@@ -60,6 +62,57 @@ def doc(title, body):
 
 
 class ConvertTests(unittest.TestCase):
+    def test_metadata_parser_strips_utf8_bom(self):
+        self.assertEqual(
+            E2G.parse_metadata_text("\ufefftitle: BOM title\nauthor: Writer\n"),
+            {"title": "BOM title", "author": "Writer"},
+        )
+
+    def test_embedded_metadata_txt_overrides_opf(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "book.epub")
+            out = os.path.join(td, "book.gpub")
+            make_epub(src, [("ch.xhtml", doc("OPF title", "<p>Text.</p>"))],
+                      metadata_txt="title: Supplied title\nauthor: A. Sidecar\nlanguage: fr\nlicense: CC BY\npublisher: Local Press\n")
+            E2G.convert(src, out)
+            with zipfile.ZipFile(out) as z:
+                metadata = E2G.parse_metadata_text(z.read("metadata.txt").decode("utf-8"))
+                self.assertEqual(metadata["title"], "Supplied title")
+                self.assertEqual(metadata["author"], "A. Sidecar")
+                self.assertEqual(metadata["language"], "fr")
+                self.assertEqual(metadata["license"], "CC BY")
+                self.assertEqual(metadata["publisher"], "Local Press")
+                self.assertEqual(metadata["index"], "book/index.gmi")
+
+    def test_missing_embedded_metadata_uses_opf_and_still_writes_required_file(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "book.epub")
+            out = os.path.join(td, "book.gpub")
+            make_epub(src, [("ch.xhtml", doc("OPF title", "<p>Text.</p>"))])
+            E2G.convert(src, out)
+            with zipfile.ZipFile(out) as z:
+                self.assertIn("metadata.txt", z.namelist())
+                metadata = E2G.parse_metadata_text(z.read("metadata.txt").decode("utf-8"))
+                self.assertEqual(metadata["title"], "Test Book")
+                self.assertEqual(metadata["author"], "A. Writer")
+                self.assertEqual(metadata["language"], "en")
+
+    def test_external_sidecar_overrides_embedded_metadata_txt(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "book.epub")
+            sidecar = os.path.join(td, "metadata.txt")
+            out = os.path.join(td, "book.gpub")
+            make_epub(src, [("ch.xhtml", doc("OPF title", "<p>Text.</p>"))],
+                      metadata_txt="title: Embedded title\nauthor: Embedded author\n")
+            with open(sidecar, "w", encoding="utf-8") as f:
+                f.write("title: Sidecar title\nauthor: Sidecar author\nsubject: Offline\n")
+            E2G.convert(src, out, metadata=sidecar)
+            with zipfile.ZipFile(out) as z:
+                metadata = E2G.parse_metadata_text(z.read("metadata.txt").decode("utf-8"))
+                self.assertEqual(metadata["title"], "Sidecar title")
+                self.assertEqual(metadata["author"], "Sidecar author")
+                self.assertEqual(metadata["subject"], "Offline")
+
     def test_default_mode_drops_images_like_upstream(self):
         with tempfile.TemporaryDirectory() as td:
             src = os.path.join(td, "b.epub")

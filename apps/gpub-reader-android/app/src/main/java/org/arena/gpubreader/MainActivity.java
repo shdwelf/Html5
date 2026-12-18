@@ -10,6 +10,9 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.view.Gravity;
+import android.widget.Button;
+import android.widget.LinearLayout;
 
 /**
  * Offline WebView shell for the self-contained gpub (Gempub) reader page.
@@ -35,7 +38,18 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        setContentView(webView);
+        LinearLayout shell = new LinearLayout(this);
+        shell.setOrientation(LinearLayout.VERTICAL);
+        Button converter = new Button(this);
+        converter.setText("Convert EPUB to .gpub");
+        converter.setAllCaps(false);
+        converter.setGravity(Gravity.CENTER);
+        converter.setOnClickListener(v -> startActivity(new Intent(this, EpubConvertActivity.class)));
+        shell.addView(converter, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        shell.addView(webView, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(shell);
 
         WebSettings settings = webView.getSettings();
         // The reader is a script application; JavaScript stays inside the

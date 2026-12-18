@@ -5,14 +5,12 @@ on:
     branches: ['arena/74f27a74-html5']
     paths:
       - 'apps/xena-decoder-android/**'
-      - 'docs/xena/sneakers-grasp/MANIFEST.json'
-      - 'docs/xena/sneakers-grasp/exe/SNEAKERS.EXE_Binary.xena'
+      - 'tests/xena_decoder_android_source_test.py'
       - '.github/workflows/xena-decoder-apk.yml'
   pull_request:
     paths:
       - 'apps/xena-decoder-android/**'
-      - 'docs/xena/sneakers-grasp/MANIFEST.json'
-      - 'docs/xena/sneakers-grasp/exe/SNEAKERS.EXE_Binary.xena'
+      - 'tests/xena_decoder_android_source_test.py'
       - '.github/workflows/xena-decoder-apk.yml'
   workflow_dispatch:
 
@@ -41,13 +39,15 @@ jobs:
       - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
         with:
           gradle-version: '8.7'
+      - name: Enforce Xena-only input and permission controls
+        run: python3 -m unittest discover -s tests -p xena_decoder_android_source_test.py -v
       - name: Install Android SDK platform and build tools
         shell: bash
         run: |
           set -euo pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
-      - name: Unit tests — Xena unwrap and pinned GRASP reconstruction
+      - name: Unit tests — Xena .xena unwrapping
         working-directory: apps/xena-decoder-android
         shell: bash
         run: |

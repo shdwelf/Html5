@@ -32,7 +32,9 @@ Opt-in extension (off by default, upstream behavior unchanged):
              and is not duplicated. Members above the reader's 8 MiB bound and
              non-image targets are skipped with a stderr note.
 
-Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--images] [--list]
+Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--metadata metadata.txt] [--images] [--list]
+Input metadata may be embedded as root metadata.txt or supplied as a sidecar;
+without either, OPF metadata is used. Output always contains required metadata.txt.
 No third-party dependencies (stdlib only).
 """
 import html.parser
@@ -194,11 +196,65 @@ def read_package(zf):
     return meta, spine, cover_path
 
 
-def convert(src, out=None, images=False):
+def parse_metadata_text(text):
+    """Parse Gempub's simple key: value metadata format (case-insensitive keys)."""
+    if len(text) > 1024 * 1024:
+        raise ValueError("metadata.txt exceeds the 1 MiB limit")
+    fields = {}
+    for raw in text.lstrip("\ufeff").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        key = key.strip().lower()
+        value = value.strip()
+        if key and value:
+            fields[key] = value
+    return fields
+
+
+def read_metadata_overrides(zf, metadata_path=None):
+    """Embedded root metadata is optional; a selected sidecar overlays it."""
+    overrides = {}
+    embedded = None
+    try:
+        entry = zf.getinfo("metadata.txt")
+        if entry.file_size > 1024 * 1024:
+            raise ValueError("embedded metadata.txt exceeds the 1 MiB limit")
+        embedded = zf.read(entry)
+    except KeyError:
+        pass
+    if embedded is not None:
+        try:
+            overrides.update(parse_metadata_text(embedded.decode("utf-8-sig")))
+        except UnicodeDecodeError as exc:
+            raise ValueError("embedded metadata.txt must be UTF-8") from exc
+    if metadata_path:
+        with open(metadata_path, "rb") as stream:
+            raw = stream.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            raise ValueError("sidecar metadata.txt exceeds the 1 MiB limit")
+        try:
+            overrides.update(parse_metadata_text(raw.decode("utf-8-sig")))
+        except UnicodeDecodeError as exc:
+            raise ValueError("sidecar metadata.txt must be UTF-8") from exc
+    return overrides
+
+
+def apply_metadata_overrides(meta, overrides):
+    for key in ("title", "author", "language", "license", "version"):
+        if overrides.get(key):
+            meta[key] = overrides[key]
+    return meta
+
+
+def convert(src, out=None, images=False, metadata=None):
     if not zipfile.is_zipfile(src):
         raise SystemExit(f"error: {src} is not a zip/epub")
     zf = zipfile.ZipFile(src)
     meta, spine, cover_path = read_package(zf)
+    overrides = read_metadata_overrides(zf, metadata)
+    apply_metadata_overrides(meta, overrides)
     if not meta["title"]:
         meta["title"] = os.path.splitext(os.path.basename(src))[0]
 
@@ -312,6 +368,10 @@ def convert(src, out=None, images=False):
             md.append(f"license: {meta['license']}")
         if meta["version"]:
             md.append(f"version: {meta['version']}")
+        generated = {"title", "gpubversion", "cover", "index", "author", "language", "charset", "license", "version"}
+        for key, value in overrides.items():
+            if key not in generated:
+                md.append(f"{key}: {value}")
         z.writestr("metadata.txt", "\n".join(md) + "\n")
         z.writestr("book/index.gmi", "\n".join(index_lines).strip() + "\n")
         for chapterfile, _title, gemini in chapters:
@@ -328,16 +388,25 @@ def main(argv):
     src = argv[1]
     out = None
     images = "--images" in argv
+    metadata = None
     if "--out" in argv:
         i = argv.index("--out")
+        if i + 1 >= len(argv):
+            raise SystemExit("error: --out requires a filename")
         out = argv[i + 1]
+    if "--metadata" in argv:
+        i = argv.index("--metadata")
+        if i + 1 >= len(argv):
+            raise SystemExit("error: --metadata requires a sidecar path")
+        metadata = argv[i + 1]
     if "--list" in argv:
         zf = zipfile.ZipFile(src)
         meta, spine, cover = read_package(zf)
+        apply_metadata_overrides(meta, read_metadata_overrides(zf, metadata))
         print(f"title={meta['title']!r} author={meta['author']!r} "
               f"lang={meta['language']!r} spine={len(spine)} cover={cover}")
         return 0
-    out, nspine, nchap, nimg = convert(src, out, images=images)
+    out, nspine, nchap, nimg = convert(src, out, images=images, metadata=metadata)
     size = os.path.getsize(out)
     print(f"RESULT out={out} spine={nspine} chapters={nchap} images={nimg} bytes={size}")
     return 0

@@ -33,8 +33,10 @@ class ManifestControls(unittest.TestCase):
         self.assertIn('android:usesCleartextTraffic="false"', self.manifest)
         self.assertNotIn("INTERNET", self.manifest)
 
-    def test_single_offline_activity(self):
-        self.assertEqual(self.manifest.count("<activity"), 1)
+    def test_only_reader_and_private_converter_activities(self):
+        self.assertEqual(self.manifest.count("<activity"), 2)
+        self.assertIn('android:name=".EpubConvertActivity"', self.manifest)
+        self.assertIn('android:exported="false"', self.manifest)
         self.assertIn("android.intent.action.MAIN", self.manifest)
         self.assertIn("android.intent.category.LAUNCHER", self.manifest)
         # No content providers, services, or broadcast receivers.
@@ -89,8 +91,8 @@ class BuildControls(unittest.TestCase):
 
     def test_application_id_and_version(self):
         self.assertIn("applicationId 'org.arena.gpubreader'", self.gradle)
-        self.assertIn("versionCode 1", self.gradle)
-        self.assertIn("versionName '1.0.0'", self.gradle)
+        self.assertIn("versionCode 2", self.gradle)
+        self.assertIn("versionName '1.1.0'", self.gradle)
 
     def test_generated_asset_is_wired(self):
         self.assertIn("generated/gpub-assets", self.gradle)
@@ -123,6 +125,7 @@ class WorkflowControls(unittest.TestCase):
         self.assertIn("tests/gpub-reader-ui.test.mjs", self.yml)
         self.assertIn("epub2gpub_test.py", self.yml)
         self.assertIn("gpub_reader_android_source_test.py", self.yml)
+        self.assertIn("testDebugUnitTest", self.yml)
 
     def test_enforces_lint_and_apk_cap(self):
         self.assertIn("lintDebug", self.yml)
