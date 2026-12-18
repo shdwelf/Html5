@@ -1,0 +1,75 @@
+name: Xena Decoder Android APK
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - 'apps/xena-decoder-android/**'
+      - 'docs/xena/sneakers-grasp/MANIFEST.json'
+      - 'docs/xena/sneakers-grasp/exe/SNEAKERS.EXE_Binary.xena'
+      - '.github/workflows/xena-decoder-apk.yml'
+  pull_request:
+    paths:
+      - 'apps/xena-decoder-android/**'
+      - 'docs/xena/sneakers-grasp/MANIFEST.json'
+      - 'docs/xena/sneakers-grasp/exe/SNEAKERS.EXE_Binary.xena'
+      - '.github/workflows/xena-decoder-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: xena-decoder-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    if: github.repository == 'shdwelf/Html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      APK_CAP_BYTES: '100000000'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        with:
+          gradle-version: '8.7'
+      - name: Install Android SDK platform and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Unit tests — Xena unwrap and pinned GRASP reconstruction
+        working-directory: apps/xena-decoder-android
+        run: gradle testDebugUnitTest --no-daemon --stacktrace
+      - name: Assemble and lint the offline APK
+        working-directory: apps/xena-decoder-android
+        run: gradle assembleDebug lintDebug --no-daemon --stacktrace
+      - name: Enforce APK size and write SHA-256 receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=apps/xena-decoder-android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          size=$(stat -c %s "$apk")
+          echo "APK: $apk ($size bytes)"
+          test "$size" -le "$APK_CAP_BYTES"
+          mkdir -p build
+          cp "$apk" build/xena.apk
+          sha256sum build/xena.apk | tee build/xena-decoder-apk.sha256
+      - name: Upload review APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: xena-decoder-debug-apk
+          path: |
+            build/xena.apk
+            build/xena-decoder-apk.sha256
+          retention-days: 30

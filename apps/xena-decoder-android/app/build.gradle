@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+}
+
+def repoRoot = rootProject.projectDir.parentFile.parentFile
+def generatedAssets = layout.buildDirectory.dir('generated/xena-assets')
+
+android {
+    namespace 'org.arena.xenadecoder'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.arena.xenadecoder'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug { }
+        release {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    sourceSets.main.assets.srcDir(generatedAssets)
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    testOptions {
+        unitTests.all {
+            systemProperty 'repoRoot', repoRoot.absolutePath
+        }
+    }
+}
+
+tasks.register('stageXenaReferenceManifest', Copy) {
+    from new File(repoRoot, 'docs/xena/sneakers-grasp/MANIFEST.json')
+    into generatedAssets
+    rename { 'sneakers-grasp-reference.json' }
+    inputs.file(new File(repoRoot, 'docs/xena/sneakers-grasp/MANIFEST.json'))
+    outputs.file(generatedAssets.map { it.file('sneakers-grasp-reference.json') })
+}
+
+tasks.named('preBuild').configure { dependsOn tasks.named('stageXenaReferenceManifest') }
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}
