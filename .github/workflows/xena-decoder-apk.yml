@@ -49,7 +49,17 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
       - name: Unit tests — Xena unwrap and pinned GRASP reconstruction
         working-directory: apps/xena-decoder-android
-        run: gradle testDebugUnitTest --no-daemon --stacktrace
+        shell: bash
+        run: |
+          set +e
+          gradle testDebugUnitTest --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/xena-tests.log"
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            details=$(tail -n 12 "$RUNNER_TEMP/xena-tests.log" | tr '\n' ' ' | cut -c1-3500)
+            echo "::error title=Xena unit tests failed::$details"
+            printf '### Xena unit-test failure\n\n```text\n%s\n```\n' "$(tail -n 60 "$RUNNER_TEMP/xena-tests.log")" >> "$GITHUB_STEP_SUMMARY"
+            exit "$result"
+          fi
       - name: Assemble and lint the offline APK
         working-directory: apps/xena-decoder-android
         run: gradle assembleDebug lintDebug --no-daemon --stacktrace
