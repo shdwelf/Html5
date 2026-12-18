@@ -3,7 +3,8 @@
 Batch conversion of the EPUB collection on Google Drive to Gempub (`.gpub`),
 plus the reader-side and converter-side changes the batch exposed. 32 `.gpub`
 files, all validated against the reader's own parser (`parseGpub`), uploaded
-to the Drive **`gpub`** folder (id `1CkzSkLlj5h1UbhuIJTLhXBlTcLpMbhws`).
+to the owner's Drive **`gpub`** folder (folder link/ID withheld in the public
+copy, per the private-cloud-identifier policy).
 Original EPUB bytes were never modified; they stay in Drive and in the
 git-ignored `google_drive/epub/` staging area.
 
@@ -57,7 +58,7 @@ All books parse cleanly. Notables:
 
 | What | Where |
 | --- | --- |
-| Converted library (Drive) | folder `gpub` — https://drive.google.com/drive/folders/1CkzSkLlj5h1UbhuIJTLhXBlTcLpMbhws |
+| Converted library (Drive) | folder `gpub` (owner's Drive; link withheld in the public copy) |
 | Local staging (git-ignored) | `google_drive/epub/` (sources), `google_drive/gpub/` (outputs) |
 | Reader (single HTML file) | `build/gpub-reader/gpub-reader.html` via `node tools/gpub-reader/build-gpub-reader.mjs` |
 | Android APK | `apps/gpub-reader-android/` + workflow `gpub-reader-apk.yml` (debug APK as CI artifact) |

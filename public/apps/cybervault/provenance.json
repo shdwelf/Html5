@@ -1034,8 +1034,8 @@
       "sha256": "4e860106f3733b11f5b2bd5d0ec66f600967c3d9db2d3e438bf9e44b71915e02"
     },
     "companions/wikiinajar/docs.json": {
-      "bytes": 3671618,
-      "sha256": "b90397df3f32019cebef8a280afa2c6c1f9d0e8d3a0e3a362a061464902ec4ea"
+      "bytes": 3721034,
+      "sha256": "5956161ab91013e4d3c6d9dc6170f736d816d3984cf4afc7051cf35086f22f9b"
     },
     "companions/wikiinajar/field-atlas/README.md": {
       "bytes": 1687,
@@ -2655,7 +2655,7 @@
     },
     "companions.json": {
       "bytes": 1943,
-      "sha256": "855fd36ea26da65377cbed6684b766f468a7d475481da81e80d0c98fc3502c00"
+      "sha256": "8d6dfeb15896e8080c2c30ec87825dda8d8882caf03e82903cd3247b959f20a1"
     },
     "manifest.toml": {
       "bytes": 345,
