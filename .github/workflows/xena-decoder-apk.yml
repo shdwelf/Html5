@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
-      - name: Unit tests — Xena .xena unwrapping
+      - name: Unit tests — Xena wrappers and ZIP bundles
         working-directory: apps/xena-decoder-android
         shell: bash
         run: |

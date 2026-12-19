@@ -31,14 +31,32 @@ class XenaOnlyControls(unittest.TestCase):
         tests = read(APP / "app/src/test/java/org/arena/xenadecoder/XenaDecoderTest.java")
         self.assertIn("decodesRealXenaWrapperFromDriveArchive", tests)
 
-    def test_new_version_keeps_xena_only_input_policy(self):
+    def test_new_version_accepts_wrappers_and_zip_bundles_but_not_raw_inputs(self):
         gradle = read(APP / "app/build.gradle")
-        self.assertIn("versionCode 3", gradle)
-        self.assertIn("versionName '1.2.0'", gradle)
+        self.assertIn("versionCode 4", gradle)
+        self.assertIn("versionName '1.3.0'", gradle)
         source = read(APP / "app/src/main/java/org/arena/xenadecoder/MainActivity.java")
         self.assertIn('endsWith(".xena")', source)
-        self.assertIn("Choose an individual .xena wrapper", source)
-        self.assertNotIn("application/zip", source)
+        self.assertIn('endsWith(".zip")', source)
+        self.assertIn("application/zip", source)
+        self.assertNotIn("EXTRA_LOCAL_ONLY", source)
+        self.assertIn("XenaZipBundle.listXenaEntries", source)
+        self.assertIn("XenaZipBundle.copyXenaEntry", source)
+        self.assertIn("Raw .GL and .EXE inputs are not accepted", source)
+        self.assertNotIn("ACTION_RUN", source)
+
+    def test_bundle_reader_is_bounded_and_supports_only_store_deflate(self):
+        bundle = read(APP / "app/src/main/java/org/arena/xenadecoder/XenaZipBundle.java")
+        self.assertIn("MAX_ARCHIVE_BYTES", bundle)
+        self.assertIn("MAX_MEMBER_BYTES", bundle)
+        self.assertIn("MAX_TOTAL_EXPANDED_BYTES", bundle)
+        self.assertIn("MAX_ENTRY_COUNT", bundle)
+        self.assertIn("ZipEntry.STORED", bundle)
+        self.assertIn("ZipEntry.DEFLATED", bundle)
+        self.assertIn("validateName", bundle)
+        tests = read(APP / "app/src/test/java/org/arena/xenadecoder/XenaZipBundleTest.java")
+        self.assertIn("listsOnlyXenaMembersAcrossStoreAndDeflate", tests)
+        self.assertIn("rejectsRawFileSelectionAndUnsafePaths", tests)
 
     def test_no_permissions_or_network(self):
         manifest = read(APP / "app/src/main/AndroidManifest.xml")

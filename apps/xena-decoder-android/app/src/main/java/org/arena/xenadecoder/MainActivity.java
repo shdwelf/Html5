@@ -1,6 +1,7 @@
 package org.arena.xenadecoder;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
@@ -8,9 +9,15 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.ViewGroup;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -19,6 +26,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -26,6 +35,7 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
     private static final int REQUEST_OPEN_XENA = 41;
     private static final int REQUEST_SAVE = 42;
+    private static final int MAX_PICKER_ROWS = 2048;
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -57,13 +67,13 @@ public final class MainActivity extends Activity {
         page.addView(title, matchWrap());
 
         TextView intro = new TextView(this);
-        intro.setText("Unwrap a Xena .xena binary-object file to recover its original bytes. This app accepts .xena files only; it does not accept .GL or .EXE files and never executes file contents.");
+        intro.setText("Unwrap a Xena .xena binary-object file, or browse a ZIP bundle and select a .xena member. Raw .GL and .EXE inputs are not accepted, and recovered files are never executed.");
         intro.setTextSize(16);
         intro.setTextColor(0xff34435b);
         intro.setPadding(0, dp(10), 0, dp(14));
         page.addView(intro, matchWrap());
 
-        openButton = button("Open a .xena file");
+        openButton = button("Open .xena file or ZIP bundle");
         openButton.setOnClickListener(v -> chooseInput());
         page.addView(openButton, matchWrap());
 
@@ -73,7 +83,7 @@ public final class MainActivity extends Activity {
         page.addView(saveButton, matchWrap());
 
         status = new TextView(this);
-        status.setText("Ready. Choose a .xena file from the system picker.");
+        status.setText("Ready. Choose a .xena wrapper or ZIP bundle from the system picker.");
         status.setTextSize(14);
         status.setTextColor(0xff202b3c);
         status.setTextIsSelectable(true);
@@ -81,7 +91,7 @@ public final class MainActivity extends Activity {
         page.addView(status, matchWrap());
 
         TextView note = new TextView(this);
-        note.setText("Privacy and safety: no Android permissions, no network access, and no broad storage access. Input and output are opened only after you choose them in the system file picker and are staged temporarily in app cache. A cloud-backed provider may sync a selected file. Xena Base64 is packaging, not encryption or authentication.");
+        note.setText("Privacy and safety: no Android permissions, no network access, and no broad storage access. Input and output are opened only after you choose them in the system file picker. ZIP members are streamed to temporary app cache, never extracted to shared storage. Store (0) and Deflate (8) are supported; encrypted ZIP, other methods, ACE archives, and raw .GL/.EXE inputs are not. Xena Base64 is packaging, not encryption or authentication.");
         note.setTextSize(13);
         note.setTextColor(0xff59677b);
         page.addView(note, matchWrap());
@@ -111,8 +121,7 @@ public final class MainActivity extends Activity {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("*/*");
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/xena", "application/xml", "text/xml", "application/octet-stream"});
-        intent.putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+        intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"application/xena", "application/xml", "text/xml", "application/zip", "application/x-zip-compressed", "application/octet-stream"});
         startActivityForResult(intent, REQUEST_OPEN_XENA);
     }
 
@@ -135,9 +144,13 @@ public final class MainActivity extends Activity {
     }
 
     private void decodeFile(Uri uri) {
-        String sourceName = queryDisplayName(uri);
-        if (!sourceName.toLowerCase(java.util.Locale.ROOT).endsWith(".xena")) {
-            setStatus("Choose an individual .xena wrapper. ZIP bundles must be opened separately and a .xena member selected; raw .GL and .EXE inputs are not accepted.");
+        String sourceName = queryDisplayName(uri).toLowerCase(java.util.Locale.ROOT);
+        if (sourceName.endsWith(".zip")) {
+            browseBundle(uri);
+            return;
+        }
+        if (!sourceName.endsWith(".xena")) {
+            setStatus("Choose an individual .xena wrapper or a ZIP bundle containing .xena wrappers. Raw .GL and .EXE inputs are not accepted.");
             return;
         }
         setBusy(true, "Reading the selected .xena file…");
@@ -153,23 +166,123 @@ public final class MainActivity extends Activity {
                         result = XenaDecoder.decode(input, out);
                     }
                 }
-                File finalOutput = output;
-                String finalName = result.outputName;
-                main.post(() -> {
-                    clearDecodedFile();
-                    decodedFile = finalOutput;
-                    decodedName = finalName;
-                    saveButton.setEnabled(true);
-                    status.setText("Xena binary-object decoded.\nName: " + result.outputName +
-                            "\nBytes: " + result.byteCount + "\nSHA-256: " + result.sha256 +
-                            "\n\nUse Save decoded bytes to choose where to write the result.");
-                    setBusy(false, null);
-                });
+                publishDecoded(output, result, null);
             } catch (Exception e) {
                 if (output != null) output.delete();
                 String error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
                 main.post(() -> setBusy(false, "Could not decode this .xena file: " + error));
             }
+        });
+    }
+
+    private void browseBundle(Uri uri) {
+        setBusy(true, "Checking ZIP bundle and indexing .xena wrappers…");
+        worker.execute(() -> {
+            try {
+                List<XenaZipBundle.Entry> entries;
+                try (InputStream raw = getContentResolver().openInputStream(uri)) {
+                    if (raw == null) throw new java.io.IOException("The selected ZIP bundle could not be opened");
+                    entries = XenaZipBundle.listXenaEntries(new BufferedInputStream(raw, 32 * 1024));
+                }
+                main.post(() -> {
+                    setBusy(false, null);
+                    showBundlePicker(uri, entries);
+                });
+            } catch (Exception e) {
+                String error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                main.post(() -> setBusy(false, "Could not inspect this ZIP bundle: " + error));
+            }
+        });
+    }
+
+    private void showBundlePicker(Uri uri, List<XenaZipBundle.Entry> entries) {
+        if (entries.isEmpty()) {
+            setStatus("This ZIP contains no .xena wrappers. Raw .GL and .EXE entries are not accepted as Xena inputs.");
+            return;
+        }
+        if (entries.size() > MAX_PICKER_ROWS) {
+            setStatus("This ZIP contains too many Xena wrappers to show safely.");
+            return;
+        }
+
+        LinearLayout content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setPadding(dp(12), dp(4), dp(12), dp(4));
+        TextView hint = new TextView(this);
+        hint.setText("Found " + entries.size() + " .xena wrappers. Search, then select one to decode. ZIP folders and other file types are not opened.");
+        hint.setPadding(0, 0, 0, dp(8));
+        content.addView(hint, matchWrap());
+
+        EditText search = new EditText(this);
+        search.setSingleLine(true);
+        search.setHint("Filter by member name");
+        content.addView(search, matchWrap());
+
+        ArrayAdapter<XenaZipBundle.Entry> adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, new ArrayList<>(entries));
+        ListView list = new ListView(this);
+        list.setAdapter(adapter);
+        content.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(420)));
+        search.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { adapter.getFilter().filter(s); }
+            @Override public void afterTextChanged(Editable s) { }
+        });
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle("Choose a .xena member")
+                .setView(content)
+                .setNegativeButton("Cancel", (d, which) -> { })
+                .create();
+        list.setOnItemClickListener((parent, view, position, id) -> {
+            XenaZipBundle.Entry selected = adapter.getItem(position);
+            dialog.dismiss();
+            if (selected != null) decodeBundleMember(uri, selected.name);
+        });
+        dialog.show();
+    }
+
+    private void decodeBundleMember(Uri uri, String memberName) {
+        setBusy(true, "Reading ZIP member " + memberName + "…");
+        worker.execute(() -> {
+            File stagedWrapper = null;
+            File output = null;
+            try {
+                stagedWrapper = File.createTempFile("xena-member-", ".xena", getCacheDir());
+                try (InputStream raw = getContentResolver().openInputStream(uri)) {
+                    if (raw == null) throw new java.io.IOException("The selected ZIP bundle could not be reopened");
+                    try (InputStream input = new BufferedInputStream(raw, 32 * 1024);
+                         OutputStream wrapperOut = new FileOutputStream(stagedWrapper)) {
+                        XenaZipBundle.copyXenaEntry(input, memberName, wrapperOut);
+                    }
+                }
+                output = File.createTempFile("xena-decoded-", ".bin", getCacheDir());
+                XenaDecoder.Result result;
+                try (InputStream input = new BufferedInputStream(new java.io.FileInputStream(stagedWrapper), 32 * 1024);
+                     OutputStream out = new FileOutputStream(output)) {
+                    result = XenaDecoder.decode(input, out);
+                }
+                publishDecoded(output, result, memberName);
+            } catch (Exception e) {
+                if (output != null) output.delete();
+                String error = e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
+                main.post(() -> setBusy(false, "Could not decode ZIP member " + memberName + ": " + error));
+            } finally {
+                if (stagedWrapper != null) stagedWrapper.delete();
+            }
+        });
+    }
+
+    private void publishDecoded(File output, XenaDecoder.Result result, String archiveMember) {
+        String memberLine = archiveMember == null ? "" : "\nZIP member: " + archiveMember;
+        main.post(() -> {
+            clearDecodedFile();
+            decodedFile = output;
+            decodedName = result.outputName;
+            saveButton.setEnabled(true);
+            status.setText("Xena binary-object decoded." + memberLine + "\nName: " + result.outputName +
+                    "\nBytes: " + result.byteCount + "\nSHA-256: " + result.sha256 +
+                    "\n\nUse Save decoded bytes to choose where to write the result.");
+            setBusy(false, null);
         });
     }
 

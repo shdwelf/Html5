@@ -11,6 +11,10 @@ The ZIP contains these two entries—not a floppy image:
 | `SNEAKERS.EXE` | 2,219,117 B | `d5738c9a4050d69ca205a03229dad1616d681fbc9312859be3e629f4b3905961` | Original DOS MZ program, directly launched by the exact-source Webxdc. |
 | `SNEAK.EXE` | 1,074,631 B | `4710858f7be6461a6d3a267cbc2dec8ca2594e70d28695298ecfb682d99f33bb` | LHA SFX 2.12S companion; its embedded LHA member is named `SNEAKERS.EXE`. LHA compression is not encryption. |
 
+### Xena-wrapped Drive preservation copy
+
+A separate Drive backup has now been audited without running any member. The outer `sneakers-press-kit-xena.zip` contains **228 ZIP entries**: 227 `.xena` wrappers and `MANIFEST.json`. Every ZIP entry uses method **8 (Deflate)**, none is ZIP-encrypted, and the ZIP CRC scan passes. The 227 wrappers contain the original promotional ZIP, the two executable payloads above, and 224 GRASP library resources. All wrapper hashes match the manifest and the repository copy at `docs/xena/sneakers-grasp/` byte-for-byte. The full payload name/size/SHA-256 and wrapper-path index is in the [complete Xena backup catalog](Sneakers-Xena-Backup-Catalog.md); the Drive link and ID are intentionally not copied into this repository.
+
 The separate Archive.org file `sneakers.img` is **not** a member of this ZIP. The exact-source deliverable [`sneakers-press-kit-exact.xdc`](https://github.com/shdwelf/Html5/blob/main/sneakers-press-kit-exact.xdc) keeps the raw ZIP unchanged at `original/Sneakers_Promotional_Diskette.zip`; its runnable js-dos bundle's two executable members are compared byte-for-byte with the ZIP entries. This is distinct from [`sneakers-press-kit.xdc`](https://github.com/shdwelf/Html5/blob/main/sneakers-press-kit.xdc), the earlier 4,221-byte repository reconstruction.
 
 ## What the Ghidra work did—and did not—find
