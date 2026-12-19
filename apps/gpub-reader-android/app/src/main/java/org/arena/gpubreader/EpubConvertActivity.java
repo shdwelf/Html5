@@ -46,6 +46,8 @@ public final class EpubConvertActivity extends Activity {
     private EditText metadataEditor;
     private RadioGroup compressionOptions;
     private RadioButton deflateOption;
+    private RadioButton storedOption;
+    private RadioButton lzmaOption;
     private TextView status;
     private File epubFile;
     private File metadataFile;
@@ -135,11 +137,15 @@ public final class EpubConvertActivity extends Activity {
         deflateOption = new RadioButton(this);
         deflateOption.setId(View.generateViewId());
         deflateOption.setText("Deflate — smaller output (default)");
-        RadioButton storedOption = new RadioButton(this);
+        storedOption = new RadioButton(this);
         storedOption.setId(View.generateViewId());
-        storedOption.setText("Store — no compression, wider ZIP compatibility");
+        storedOption.setText("Store — no compression, widest ZIP compatibility");
+        lzmaOption = new RadioButton(this);
+        lzmaOption.setId(View.generateViewId());
+        lzmaOption.setText("LZMA — high compression, requires a compatible reader");
         compressionOptions.addView(deflateOption, matchWrap());
         compressionOptions.addView(storedOption, matchWrap());
+        compressionOptions.addView(lzmaOption, matchWrap());
         compressionOptions.check(deflateOption.getId());
         page.addView(compressionOptions, matchWrap());
 
@@ -271,7 +277,9 @@ public final class EpubConvertActivity extends Activity {
         String editorText = metadataEditor.getText().toString();
         int compression = deflateOption.isChecked()
                 ? Epub2GpubConverter.COMPRESSION_DEFLATED
-                : Epub2GpubConverter.COMPRESSION_STORED;
+                : storedOption.isChecked()
+                    ? Epub2GpubConverter.COMPRESSION_STORED
+                    : Epub2GpubConverter.COMPRESSION_LZMA;
         setBusy(true, "Converting EPUB on-device…");
         worker.execute(() -> {
             try {

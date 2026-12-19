@@ -109,11 +109,22 @@ class ConvertTests(unittest.TestCase):
                 self.assertIn("book/index.gmi", z.namelist())
                 self.assertIn("Portable output.", z.read("book/ch.gmi").decode())
 
+    def test_lzma_zip_compression_is_selectable_and_readable(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "book.epub")
+            out = os.path.join(td, "lzma.gpub")
+            make_epub(src, [("ch.xhtml", doc("Book", "<p>LZMA output.</p>"))])
+            E2G.convert(src, out, compression="lzma")
+            with zipfile.ZipFile(out) as z:
+                self.assertEqual({item.compress_type for item in z.infolist()}, {zipfile.ZIP_LZMA})
+                self.assertIn("metadata.txt", z.namelist())
+                self.assertIn("LZMA output.", z.read("book/ch.gmi").decode())
+
     def test_invalid_output_compression_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             src = os.path.join(td, "book.epub")
             make_epub(src, [("ch.xhtml", doc("Book", "<p>Text.</p>"))])
-            with self.assertRaisesRegex(ValueError, "deflate.*store"):
+            with self.assertRaisesRegex(ValueError, "deflate.*store.*lzma"):
                 E2G.convert(src, compression="bzip2")
 
     def test_external_sidecar_overrides_embedded_metadata_txt(self):

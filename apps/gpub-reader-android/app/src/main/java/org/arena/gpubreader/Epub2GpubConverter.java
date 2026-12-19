@@ -55,6 +55,7 @@ public final class Epub2GpubConverter {
     private static final int MAX_METADATA_BYTES = 1024 * 1024;
     public static final int COMPRESSION_STORED = ZipEntry.STORED;
     public static final int COMPRESSION_DEFLATED = ZipEntry.DEFLATED;
+    public static final int COMPRESSION_LZMA = 14; // ZIP method 14 (LZMA SDK framing)
 
     private Epub2GpubConverter() { }
 
@@ -104,8 +105,9 @@ public final class Epub2GpubConverter {
     /** Same conversion with optional Gempub metadata.txt editor text and ZIP method. */
     public static Result convert(File epub, File sidecarMetadata, String editorText,
                                  int compressionMethod, File output) throws IOException {
-        if (compressionMethod != COMPRESSION_STORED && compressionMethod != COMPRESSION_DEFLATED)
-            throw new IOException("Gempub output supports ZIP Store or Deflate compression");
+        if (compressionMethod != COMPRESSION_STORED && compressionMethod != COMPRESSION_DEFLATED
+                && compressionMethod != COMPRESSION_LZMA)
+            throw new IOException("Gempub output supports ZIP Store, Deflate, or LZMA compression");
         if (epub == null || !epub.isFile() || epub.length() < 22 || epub.length() > MAX_EPUB_BYTES)
             throw new IOException("EPUB must be a readable ZIP file no larger than 128 MiB");
         if (sidecarMetadata != null && (!sidecarMetadata.isFile() || sidecarMetadata.length() > MAX_METADATA_BYTES))
@@ -438,27 +440,36 @@ public final class Epub2GpubConverter {
                                   byte[] coverBytes, int compressionMethod) throws IOException {
         if (output.getParentFile() != null && !output.getParentFile().exists() && !output.getParentFile().mkdirs())
             throw new IOException("Could not create output directory");
-        try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(output))) {
-            List<String> lines = new ArrayList<>();
-            lines.add("title: " + safeMetadataValue(meta.get("title")));
-            lines.add("gpubVersion: 1.0.0");
-            if (coverName != null) lines.add("cover: " + coverName);
-            lines.add("index: book/index.gmi");
-            appendMeta(lines, "author", meta.get("author"));
-            appendMeta(lines, "language", meta.get("language"));
-            lines.add("charset: UTF-8");
-            appendMeta(lines, "license", meta.get("license"));
-            appendMeta(lines, "version", meta.get("version"));
-            Set<String> reserved = new HashSet<>();
-            Collections.addAll(reserved, "title", "gpubversion", "cover", "index", "author", "language", "charset", "license", "version");
-            for (Map.Entry<String, String> entry : overrides.entrySet()) {
-                if (!reserved.contains(entry.getKey())) appendMeta(lines, entry.getKey(), entry.getValue());
+        List<String> lines = new ArrayList<>();
+        lines.add("title: " + safeMetadataValue(meta.get("title")));
+        lines.add("gpubVersion: 1.0.0");
+        if (coverName != null) lines.add("cover: " + coverName);
+        lines.add("index: book/index.gmi");
+        appendMeta(lines, "author", meta.get("author"));
+        appendMeta(lines, "language", meta.get("language"));
+        lines.add("charset: UTF-8");
+        appendMeta(lines, "license", meta.get("license"));
+        appendMeta(lines, "version", meta.get("version"));
+        Set<String> reserved = new HashSet<>();
+        Collections.addAll(reserved, "title", "gpubversion", "cover", "index", "author", "language", "charset", "license", "version");
+        for (Map.Entry<String, String> entry : overrides.entrySet()) {
+            if (!reserved.contains(entry.getKey())) appendMeta(lines, entry.getKey(), entry.getValue());
+        }
+
+        LinkedHashMap<String, byte[]> members = new LinkedHashMap<>();
+        members.put("metadata.txt", (join(lines) + "\n").getBytes(StandardCharsets.UTF_8));
+        members.put("book/index.gmi", indexText.getBytes(StandardCharsets.UTF_8));
+        for (Chapter chapter : chapters)
+            members.put("book/" + chapter.name, chapter.text.getBytes(StandardCharsets.UTF_8));
+        if (coverName != null && coverBytes != null) members.put(coverName, coverBytes);
+
+        if (compressionMethod == COMPRESSION_LZMA) {
+            LzmaZipWriter.write(output, members);
+        } else {
+            try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(output))) {
+                for (Map.Entry<String, byte[]> member : members.entrySet())
+                    put(zip, member.getKey(), member.getValue(), compressionMethod);
             }
-            put(zip, "metadata.txt", (join(lines) + "\n").getBytes(StandardCharsets.UTF_8), compressionMethod);
-            put(zip, "book/index.gmi", indexText.getBytes(StandardCharsets.UTF_8), compressionMethod);
-            for (Chapter chapter : chapters)
-                put(zip, "book/" + chapter.name, chapter.text.getBytes(StandardCharsets.UTF_8), compressionMethod);
-            if (coverName != null && coverBytes != null) put(zip, coverName, coverBytes, compressionMethod);
         }
     }
 

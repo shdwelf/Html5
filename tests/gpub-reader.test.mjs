@@ -1,16 +1,20 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
-import { crc32, parseGpub, parseMetadata, parseGemtext, renderGemtext, parseIndex, GPUB_LIMITS } from '../tools/gpub-reader/gpub-core.mjs';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import { crc32, parseGpub, parseGpubBundle, parseGpubInput, parseMetadata, parseGemtext, renderGemtext, parseIndex, GPUB_LIMITS } from '../tools/gpub-reader/gpub-core.mjs';
+
+vm.runInThisContext(readFileSync(new URL('../tools/gpub-reader/vendor/lzma-d.js', import.meta.url), 'utf8'));
 
 /** Minimal ZIP writer for fixtures (stored + deflate). */
 function buildZip(entries) {
   const enc = new TextEncoder();
   const localParts = [], centralParts = [];
   let offset = 0;
-  for (const { name, text, deflate = true } of entries) {
+  for (const { name, text, bytes, deflate = true } of entries) {
     const nameB = enc.encode(name);
-    const body = enc.encode(text);
+    const body = bytes ? new Uint8Array(bytes) : enc.encode(text);
     const crc = crc32(body);
     const compressed = deflate ? zlib.deflateRawSync(body) : body;
     const method = deflate ? 8 : 0;
@@ -90,6 +94,62 @@ describe('gpub-core', () => {
     const html = renderGemtext('=> https://example.invalid/x External\n', { linkHref: () => null });
     assert.ok(!html.includes('<a href'), 'external target not turned into a link');
     assert.match(html, /gmi-ext/);
+  });
+
+  it('parses a ZIP bundle containing independently valid Gempub books', async () => {
+    const first = buildZip([
+      { name: 'metadata.txt', text: 'title: First Book\nindex: book/index.gmi\n', deflate: false },
+      { name: 'book/index.gmi', text: '# First\n' }
+    ]);
+    const second = buildZip([
+      { name: 'metadata.txt', text: 'title: Second Book\nindex: book/index.gmi\n', deflate: false },
+      { name: 'book/index.gmi', text: '# Second\n' }
+    ]);
+    const bundle = buildZip([
+      { name: 'books/first.gpub', bytes: first },
+      { name: 'books/second.gpub', bytes: second }
+    ]);
+    const books = await parseGpubBundle(bundle);
+    assert.deepEqual(books.map(item => item.name), ['books/first.gpub', 'books/second.gpub']);
+    assert.deepEqual(books.map(item => item.book.title), ['First Book', 'Second Book']);
+    assert.ok(books.every(item => item.book.uncompressedBytes > 0));
+    const inspected = await parseGpubInput(bundle);
+    assert.equal(inspected.kind, 'bundle');
+    assert.deepEqual(inspected.books.map(item => item.book.title), ['First Book', 'Second Book']);
+    const single = await parseGpubInput(first);
+    assert.equal(single.kind, 'book');
+    assert.equal(single.book.title, 'First Book');
+  });
+
+  it('reads ZIP method 14 LZMA Gempub members with CRC verification', async () => {
+    const fixture = new Uint8Array(readFileSync(new URL('./fixtures/minimal-lzma.gpub', import.meta.url)));
+    const book = await parseGpub(fixture);
+    assert.equal(book.title, 'LZMA Fixture');
+    assert.equal(book.author, 'Codec Test');
+    assert.equal(book.chapters.length, 1);
+    assert.match(book.chapters[0].text, /ZIP-LZMA works/);
+    const bundle = buildZip([{ name: 'nested/book.gpub', bytes: fixture }]);
+    const nested = await parseGpubInput(bundle);
+    assert.equal(nested.kind, 'bundle');
+    assert.equal(nested.books[0].book.title, 'LZMA Fixture');
+  });
+
+  it('rejects LZMA properties that exceed decoder and dictionary bounds', async () => {
+    const fixture = new Uint8Array(readFileSync(new URL('./fixtures/minimal-lzma.gpub', import.meta.url)));
+    const nameLength = fixture[26] | (fixture[27] << 8);
+    const extraLength = fixture[28] | (fixture[29] << 8);
+    const compressedStart = 30 + nameLength + extraLength;
+    const invalidProperties = fixture.slice();
+    invalidProperties[compressedStart + 4] = 255;
+    await assert.rejects(() => parseGpub(invalidProperties), /invalid ZIP-LZMA properties/);
+    const oversizedDictionary = fixture.slice();
+    oversizedDictionary.fill(0xff, compressedStart + 5, compressedStart + 9);
+    await assert.rejects(() => parseGpub(oversizedDictionary), /dictionary exceeds the 16 MiB bound/);
+  });
+
+  it('returns no books for an ordinary ZIP without nested .gpub files', async () => {
+    const ordinaryZip = buildZip([{ name: 'notes.txt', text: 'not a Gempub book' }]);
+    assert.deepEqual(await parseGpubBundle(ordinaryZip), []);
   });
 
   it('rejects an archive missing metadata.txt', async () => {

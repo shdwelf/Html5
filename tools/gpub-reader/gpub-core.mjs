@@ -9,11 +9,14 @@
  *   book/*.gmi     — chapter files in gemtext
  *   <cover>        — optional cover image named by metadata "cover"
  *
- * This module runs in Node (>=18) and in the browser: it uses only the global
- * DecompressionStream, Blob, and TextDecoder/TextEncoder. It never touches the
+ * This module runs in Node (>=18) and in the browser: it uses global
+ * DecompressionStream, Blob, TextDecoder/TextEncoder, and the bundled LZMA
+ * decoder when reading method 14. It never touches the
  * network, storage, or the DOM, and it never executes any file content — every
  * byte is treated as inert data. All reads are bounded and CRC-verified.
  */
+
+const MAX_LZMA_DICTIONARY_BYTES = 16 * 1024 * 1024;
 
 export const GPUB_LIMITS = Object.freeze({
   zipBytes: 32 * 1024 * 1024,      // whole .gpub container
@@ -23,7 +26,9 @@ export const GPUB_LIMITS = Object.freeze({
   ratio: 200,                      // anti zip-bomb expansion ratio
   textChars: 2 * 1024 * 1024,      // any single gemtext/metadata document
   tocEntries: 8192,
-  images: 4096                     // image members exposed for inline rendering
+  images: 4096,                    // image members exposed for inline rendering
+  bundleBooks: 64,                 // nested .gpub files in a user-selected ZIP bundle
+  bundleExpandedBytes: 128 * 1024 * 1024 // total expanded content across a ZIP bundle
 });
 
 function fail(message) { throw new Error('gpub: ' + message); }
@@ -60,9 +65,44 @@ async function inflateRaw(compressed, size) {
   return out;
 }
 
+/** Inflate ZIP method 14 (LZMA SDK 9.4 framing) using the bundled decoder. */
+async function inflateLzma(compressed, size) {
+  if (compressed.length < 9) fail('truncated ZIP-LZMA member header');
+  if (compressed[0] !== 9) fail('unsupported ZIP-LZMA encoder version');
+  const propertyBytes = compressed[2] | (compressed[3] << 8);
+  if (propertyBytes !== 5 || 4 + propertyBytes > compressed.length) fail('invalid ZIP-LZMA properties header');
+  const props = compressed.subarray(4, 9);
+  if (props[0] > 224) fail('invalid ZIP-LZMA properties');
+  const dictionaryBytes = (props[1] + props[2] * 256 + props[3] * 65536 + props[4] * 16777216);
+  if (dictionaryBytes > MAX_LZMA_DICTIONARY_BYTES) fail('ZIP-LZMA dictionary exceeds the 16 MiB bound');
+  const root = typeof globalThis !== 'undefined' ? globalThis : (typeof window !== 'undefined' ? window : {});
+  const lzma = root.LZMA;
+  if (!lzma || typeof lzma.decompress !== 'function') fail('bundled ZIP-LZMA decoder is unavailable');
+
+  // LZMA-JS consumes the standard 13-byte .lzma-alone header. ZIP method 14
+  // carries the same five properties after a four-byte version/size prefix;
+  // inject the declared ZIP uncompressed size and retain the raw LZMA stream.
+  const stream = new Uint8Array(13 + compressed.length - 9);
+  stream.set(props, 0);
+  for (let i = 0; i < 8; i++) stream[5 + i] = i < 4 ? (size >>> (i * 8)) & 0xff : 0;
+  stream.set(compressed.subarray(9), 13);
+  let decoded;
+  try {
+    decoded = await new Promise((resolve, reject) => {
+      lzma.decompress(stream, (value, error) => error ? reject(error) : resolve(value));
+    });
+  } catch (_) {
+    fail('invalid ZIP-LZMA compressed data');
+  }
+  const out = decoded instanceof Uint8Array ? decoded : new Uint8Array(decoded || []);
+  if (out.length !== size) fail('ZIP-LZMA inflated size mismatch');
+  return out;
+}
+
 /**
- * Parse a bounded ZIP into a name -> Uint8Array map. Supports stored (0) and
- * DEFLATE (8) members only; rejects encryption, ZIP64, and multi-disk archives.
+ * Parse a bounded ZIP into a name -> Uint8Array map. Supports Store (0),
+ * DEFLATE (8), and ZIP-LZMA (14); rejects encryption, ZIP64, and multi-disk
+ * archives.
  */
 export async function parseZip(bytes, limits = GPUB_LIMITS) {
   const data = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
@@ -97,9 +137,9 @@ export async function parseZip(bytes, limits = GPUB_LIMITS) {
     const local = u32(p + 42);
     const name = decoder.decode(data.subarray(p + 46, p + 46 + nl));
     const advance = 46 + nl + el + cl;
-    if (!(flags & 0x1) && (method === 0 || method === 8) && name.endsWith('/')) { p += advance; continue; } // directory entry
+    if (!(flags & 0x1) && (method === 0 || method === 8 || method === 14) && name.endsWith('/')) { p += advance; continue; } // directory entry
     if (flags & 0x1) fail('encrypted members are not supported');
-    if (method !== 0 && method !== 8) fail('unsupported compression method ' + method);
+    if (method !== 0 && method !== 8 && method !== 14) fail('unsupported compression method ' + method);
     if (size > limits.fileBytes) fail('member exceeds the 8 MiB bound');
     if ((total += size) > limits.expandedBytes) fail('archive exceeds the 64 MiB expanded bound');
     if (size > Math.max(1, compressedSize) * limits.ratio) fail('suspicious expansion ratio (zip bomb guard)');
@@ -111,7 +151,9 @@ export async function parseZip(bytes, limits = GPUB_LIMITS) {
     const dataStart = local + 30 + lnl + lel;
     if (dataStart + compressedSize > centralOffset) fail('member data out of range for ' + name);
     const compressed = data.subarray(dataStart, dataStart + compressedSize);
-    const body = method === 0 ? compressed.slice() : await inflateRaw(compressed, size);
+    const body = method === 0 ? compressed.slice()
+      : method === 8 ? await inflateRaw(compressed, size)
+        : await inflateLzma(compressed, size);
     if (crc32(body) !== crc) fail('CRC-32 mismatch: ' + name);
     files.set(name, body);
     p += advance;
@@ -231,8 +273,10 @@ export function parseIndex(text, limits = GPUB_LIMITS) {
  * inert; the cover (if any) is returned as raw bytes for the caller to wrap in
  * an object/data URL.
  */
-export async function parseGpub(bytes, limits = GPUB_LIMITS) {
-  const files = await parseZip(bytes, limits);
+function parseGpubFiles(files, limits) {
+  for (const body of files.values()) {
+    if (body.length > limits.fileBytes) fail('member exceeds the 8 MiB bound');
+  }
   const metaEntry = files.get('metadata.txt');
   if (!metaEntry) fail('metadata.txt not found at archive root');
   const decoder = new TextDecoder('utf-8', { fatal: false });
@@ -265,9 +309,63 @@ export async function parseGpub(bytes, limits = GPUB_LIMITS) {
   return {
     metadata, indexPath, indexText, toc, chapters, images, cover,
     files: [...files.keys()],
+    uncompressedBytes: [...files.values()].reduce((sum, body) => sum + body.length, 0),
     title: metadata.title || 'Untitled gpub',
     author: metadata.author || '',
     language: metadata.language || '',
     version: metadata.gpubversion || metadata.version || ''
   };
+}
+
+function parseBundleOuter(bytes, limits) {
+  // A nested .gpub is itself a ZIP container and can be larger than the
+  // per-member limit imposed on files inside an individual Gempub book.
+  return parseZip(bytes, { ...limits, fileBytes: limits.zipBytes });
+}
+
+function nestedGpubMembers(members, limits) {
+  const nested = [...members.entries()]
+    .filter(([name]) => name.toLowerCase().endsWith('.gpub'))
+    .sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+  if (nested.length > limits.bundleBooks) fail('ZIP bundle contains too many .gpub books');
+  return nested;
+}
+
+async function parseNestedGpubMembers(nested, limits) {
+  const books = [];
+  let expanded = 0;
+  for (const [name, body] of nested) {
+    const book = await parseGpub(body, limits);
+    expanded += book.uncompressedBytes;
+    if (expanded > limits.bundleExpandedBytes) fail('ZIP bundle books exceed the total expanded-size bound');
+    books.push({ name, book });
+  }
+  return books;
+}
+
+/** Parse a single .gpub container. */
+export async function parseGpub(bytes, limits = GPUB_LIMITS) {
+  return parseGpubFiles(await parseZip(bytes, limits), limits);
+}
+
+/**
+ * Inspect any ZIP input by content: a root metadata.txt identifies a single
+ * Gempub; otherwise nested .gpub members identify a bundle.
+ */
+export async function parseGpubInput(bytes, limits = GPUB_LIMITS) {
+  const members = await parseBundleOuter(bytes, limits);
+  if (members.has('metadata.txt')) return { kind: 'book', book: parseGpubFiles(members, limits) };
+  const nested = nestedGpubMembers(members, limits);
+  if (nested.length) return { kind: 'bundle', books: await parseNestedGpubMembers(nested, limits) };
+  return { kind: 'book', book: parseGpubFiles(members, limits) };
+}
+
+/**
+ * Parse a ZIP bundle containing one or more complete .gpub ZIP archives.
+ * This is for user-selected collections such as xena-files.zip: each nested
+ * book is still independently validated with the same Gempub ZIP limits.
+ */
+export async function parseGpubBundle(bytes, limits = GPUB_LIMITS) {
+  const members = await parseBundleOuter(bytes, limits);
+  return parseNestedGpubMembers(nestedGpubMembers(members, limits), limits);
 }

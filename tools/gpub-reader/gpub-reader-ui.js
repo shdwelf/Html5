@@ -1,7 +1,7 @@
 /* gpub-reader UI runtime. Inlined into gpub-reader.html after gpub-core.mjs
  * (exports stripped). Browser-only: uses document, FileReader, URL. No network,
  * no storage, no inline handlers; all book content stays inert and escaped. */
-/* global parseGpub, renderGemtext, parseIndex */
+/* global parseGpubInput, renderGemtext, parseIndex */
 function installGpubReader() {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -9,7 +9,7 @@ function installGpubReader() {
     drop: $('drop'), file: $('file'), openBtn: $('openBtn'), status: $('status'),
     meta: $('meta'), toc: $('toc'), view: $('view'), cover: $('cover'),
     coverImg: $('coverImg'), prev: $('prev'), next: $('next'), topLink: $('topLink'),
-    reader: $('reader'), picker: $('picker')
+    reader: $('reader'), picker: $('picker'), bundlePicker: $('bundlePicker'), bundleList: $('bundleList')
   };
   for (const [k, n] of Object.entries(ui)) if (!n) throw Error('gpub reader: missing control ' + k);
 
@@ -145,33 +145,57 @@ function installGpubReader() {
     return (found && found.label) || (name ? name.replace(/^book\//, '').replace(/\.gmi$/i, '') : '');
   }
 
+  function openBook(book, sourceLabel) {
+    releaseMedia();
+    state.book = book;
+    state.fileSet = new Set(book.files || []);
+    bindImages();
+    // Reading order follows the index links (Gempub: order = index order);
+    // chapters not referenced from the index are appended afterwards.
+    const seen = new Set();
+    state.order = [];
+    for (const e of book.toc) {
+      if (e.kind !== 'link') continue;
+      const name = resolveMember(e.target);
+      if (name && /\.gmi$/i.test(name) && !seen.has(name) && book.chapters.some(c => c.name === name)) {
+        seen.add(name); state.order.push(name);
+      }
+    }
+    for (const c of book.chapters) if (!seen.has(c.name)) state.order.push(c.name);
+    renderMeta(); renderToc(); showCover(); renderIndex();
+    ui.bundlePicker.hidden = true;
+    ui.picker.hidden = true; ui.reader.hidden = false;
+    document.title = book.title + ' — gpub reader';
+    setStatus('Opened "' + book.title + '" — ' + book.chapters.length + ' chapters' + (sourceLabel ? ' · ' + sourceLabel : '') + '.');
+  }
+
+  function showBundlePicker(books) {
+    ui.bundleList.replaceChildren();
+    for (const item of books) {
+      const li = document.createElement('li');
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'bundle-book';
+      button.textContent = item.book.title + (item.book.author ? ' — ' + item.book.author : '') + ' (' + item.name + ')';
+      button.addEventListener('click', () => openBook(item.book, item.name));
+      li.append(button);
+      ui.bundleList.append(li);
+    }
+    ui.bundlePicker.hidden = false;
+    ui.picker.hidden = false;
+    ui.reader.hidden = true;
+    setStatus('Found ' + books.length + ' Gempub books. Choose one to read.');
+  }
+
   async function openFile(file) {
     if (!file) return;
     setStatus('Reading ' + file.name + ' …');
     try {
       const buf = await file.arrayBuffer();
       if (buf.byteLength > 32 * 1024 * 1024) throw Error('file exceeds the 32 MiB bound');
-      const book = await parseGpub(new Uint8Array(buf));
-      releaseMedia();
-      state.book = book;
-      state.fileSet = new Set(book.files || []);
-      bindImages();
-      // Reading order follows the index links (Gempub: order = index order);
-      // chapters not referenced from the index are appended afterwards.
-      const seen = new Set();
-      state.order = [];
-      for (const e of book.toc) {
-        if (e.kind !== 'link') continue;
-        const name = resolveMember(e.target);
-        if (name && /\.gmi$/i.test(name) && !seen.has(name) && book.chapters.some(c => c.name === name)) {
-          seen.add(name); state.order.push(name);
-        }
-      }
-      for (const c of book.chapters) if (!seen.has(c.name)) state.order.push(c.name);
-      renderMeta(); renderToc(); showCover(); renderIndex();
-      ui.picker.hidden = true; ui.reader.hidden = false;
-      document.title = book.title + ' — gpub reader';
-      setStatus('Opened "' + book.title + '" — ' + book.chapters.length + ' chapters.');
+      const input = await parseGpubInput(new Uint8Array(buf));
+      if (input.kind === 'bundle') { showBundlePicker(input.books); return; }
+      openBook(input.book, file.name);
     } catch (e) {
       setStatus('Could not open: ' + (e && e.message ? e.message : String(e)), true);
     }
@@ -203,5 +227,5 @@ function installGpubReader() {
     if (e.key === 'ArrowRight' && !ui.next.disabled) ui.next.click();
   });
 
-  setStatus('Choose a .gpub file to read offline. Nothing is uploaded or stored.');
+  setStatus('Choose a .gpub file or ZIP bundle to read offline. Nothing is uploaded or stored.');
 }

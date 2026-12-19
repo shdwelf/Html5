@@ -32,7 +32,7 @@ Opt-in extension (off by default, upstream behavior unchanged):
              and is not duplicated. Members above the reader's 8 MiB bound and
              non-image targets are skipped with a stderr note.
 
-Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--metadata metadata.txt] [--compression deflate|store] [--images] [--list]
+Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--metadata metadata.txt] [--compression deflate|store|lzma] [--images] [--list]
 Input metadata may be embedded as root metadata.txt or supplied as a sidecar;
 without either, OPF metadata is used. Output always contains required metadata.txt.
 No third-party dependencies (stdlib only).
@@ -249,9 +249,13 @@ def apply_metadata_overrides(meta, overrides):
 
 
 def convert(src, out=None, images=False, metadata=None, compression="deflate"):
-    compression_methods = {"deflate": zipfile.ZIP_DEFLATED, "store": zipfile.ZIP_STORED}
+    compression_methods = {
+        "deflate": zipfile.ZIP_DEFLATED,
+        "store": zipfile.ZIP_STORED,
+        "lzma": zipfile.ZIP_LZMA,
+    }
     if compression not in compression_methods:
-        raise ValueError("compression must be 'deflate' or 'store'")
+        raise ValueError("compression must be 'deflate', 'store', or 'lzma'")
     if not zipfile.is_zipfile(src):
         raise SystemExit(f"error: {src} is not a zip/epub")
     zf = zipfile.ZipFile(src)
@@ -406,10 +410,10 @@ def main(argv):
     if "--compression" in argv:
         i = argv.index("--compression")
         if i + 1 >= len(argv):
-            raise SystemExit("error: --compression requires 'deflate' or 'store'")
+            raise SystemExit("error: --compression requires 'deflate', 'store', or 'lzma'")
         compression = argv[i + 1].lower()
-        if compression not in ("deflate", "store"):
-            raise SystemExit("error: --compression must be 'deflate' or 'store'")
+        if compression not in ("deflate", "store", "lzma"):
+            raise SystemExit("error: --compression must be 'deflate', 'store', or 'lzma'")
     if "--list" in argv:
         zf = zipfile.ZipFile(src)
         meta, spine, cover = read_package(zf)

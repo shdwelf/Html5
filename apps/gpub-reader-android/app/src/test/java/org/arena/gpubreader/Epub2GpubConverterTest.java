@@ -4,10 +4,14 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
+import SevenZip.Compression.LZMA.Decoder;
+
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.zip.ZipEntry;
@@ -61,6 +65,19 @@ public class Epub2GpubConverterTest {
             for (java.util.Enumeration<? extends ZipEntry> entries = zip.entries(); entries.hasMoreElements(); )
                 assertEquals(ZipEntry.STORED, entries.nextElement().getMethod());
         }
+    }
+
+    @Test
+    public void writesLzmaMethod14AndRoundTripsMemberBytes() throws Exception {
+        File epub = createEpub(null);
+        File output = new File(temporary.getRoot(), "lzma.gpub");
+        Epub2GpubConverter.convert(epub, null, "", Epub2GpubConverter.COMPRESSION_LZMA, output);
+        try (ZipFile zip = new ZipFile(output)) {
+            assertEquals(14, zip.getEntry("metadata.txt").getMethod());
+            assertEquals(14, zip.getEntry("book/one.gmi").getMethod());
+        }
+        assertTrue(new String(readLzmaMember(output, "metadata.txt"), StandardCharsets.UTF_8).contains("gpubVersion: 1.0.0"));
+        assertTrue(new String(readLzmaMember(output, "book/one.gmi"), StandardCharsets.UTF_8).contains("Hello from EPUB."));
     }
 
     @Test
@@ -137,6 +154,59 @@ public class Epub2GpubConverterTest {
             while ((n = in.read(buffer)) >= 0) if (n > 0) out.write(buffer, 0, n);
             return new String(out.toByteArray(), StandardCharsets.UTF_8);
         }
+    }
+
+    private static byte[] readLzmaMember(File archiveFile, String wanted) throws Exception {
+        byte[] archive = Files.readAllBytes(archiveFile.toPath());
+        int eocd = -1;
+        for (int at = archive.length - 22; at >= Math.max(0, archive.length - 22 - 0xffff); at--) {
+            if (read32(archive, at) == 0x06054b50L) { eocd = at; break; }
+        }
+        assertTrue("EOCD missing", eocd >= 0);
+        int count = read16(archive, eocd + 10);
+        int central = (int) read32(archive, eocd + 16);
+        for (int i = 0, at = central; i < count; i++) {
+            assertEquals(0x02014b50L, read32(archive, at));
+            int method = read16(archive, at + 10);
+            long compressedSize = read32(archive, at + 20);
+            long size = read32(archive, at + 24);
+            int nameLength = read16(archive, at + 28);
+            int extraLength = read16(archive, at + 30);
+            int commentLength = read16(archive, at + 32);
+            String name = new String(archive, at + 46, nameLength, StandardCharsets.UTF_8);
+            int local = (int) read32(archive, at + 42);
+            if (name.equals(wanted)) {
+                assertEquals(14, method);
+                int data = local + 30 + read16(archive, local + 26) + read16(archive, local + 28);
+                assertTrue(compressedSize >= 9);
+                assertEquals(9, archive[data] & 0xff);
+                assertEquals(4, archive[data + 1] & 0xff);
+                assertEquals(5, read16(archive, data + 2));
+                byte[] properties = new byte[5];
+                System.arraycopy(archive, data + 4, properties, 0, properties.length);
+                Decoder decoder = new Decoder();
+                assertTrue("invalid LZMA properties", decoder.SetDecoderProperties(properties));
+                ByteArrayOutputStream decoded = new ByteArrayOutputStream((int) size);
+                ByteArrayInputStream payload = new ByteArrayInputStream(archive, data + 9, (int) compressedSize - 9);
+                assertTrue("could not decode LZMA payload", decoder.Code(payload, decoded, size));
+                assertEquals(size, decoded.size());
+                java.util.zip.CRC32 crc = new java.util.zip.CRC32();
+                crc.update(decoded.toByteArray());
+                assertEquals(read32(archive, at + 16), crc.getValue());
+                return decoded.toByteArray();
+            }
+            at += 46 + nameLength + extraLength + commentLength;
+        }
+        throw new AssertionError("Missing ZIP member " + wanted);
+    }
+
+    private static int read16(byte[] bytes, int at) {
+        return (bytes[at] & 0xff) | ((bytes[at + 1] & 0xff) << 8);
+    }
+
+    private static long read32(byte[] bytes, int at) {
+        return (bytes[at] & 0xffL) | ((bytes[at + 1] & 0xffL) << 8)
+                | ((bytes[at + 2] & 0xffL) << 16) | ((bytes[at + 3] & 0xffL) << 24);
     }
 
     private static Map<String, String> parseMetadata(String text) {

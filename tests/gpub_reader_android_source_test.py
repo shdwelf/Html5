@@ -76,6 +76,7 @@ class WebViewControls(unittest.TestCase):
         self.assertIn("ACTION_GET_CONTENT", self.java)
         self.assertIn("CATEGORY_OPENABLE", self.java)
         self.assertIn("EXTRA_LOCAL_ONLY", self.java)
+        self.assertIn('"application/zip"', self.java, "picker allows ZIP bundles as well as .gpub books")
         self.assertNotIn("READ_EXTERNAL_STORAGE", self.java)
         self.assertNotIn("MANAGE_EXTERNAL_STORAGE", self.java)
 
@@ -91,18 +92,21 @@ class BuildControls(unittest.TestCase):
 
     def test_application_id_and_version(self):
         self.assertIn("applicationId 'org.arena.gpubreader'", self.gradle)
-        self.assertIn("versionCode 3", self.gradle)
-        self.assertIn("versionName '1.2.0'", self.gradle)
+        self.assertIn("versionCode 4", self.gradle)
+        self.assertIn("versionName '1.3.0'", self.gradle)
 
-    def test_metadata_editor_and_standard_zip_compression_modes(self):
+    def test_metadata_editor_and_store_deflate_lzma_modes(self):
         converter = read(APP / "app/src/main/java/org/arena/gpubreader/EpubConvertActivity.java")
         engine = read(APP / "app/src/main/java/org/arena/gpubreader/Epub2GpubConverter.java")
         self.assertIn("metadataEditor", converter)
         self.assertIn("title, author, language, license, version", converter)
         self.assertIn("COMPRESSION_STORED", converter)
         self.assertIn("COMPRESSION_DEFLATED", converter)
+        self.assertIn("COMPRESSION_LZMA", converter)
         self.assertIn("ZipEntry.STORED", engine)
         self.assertIn("ZipEntry.DEFLATED", engine)
+        self.assertIn("LzmaZipWriter.write", engine)
+        self.assertIn("LZMA — high compression", converter)
         self.assertIn("CRC32", engine)
 
     def test_generated_asset_is_wired(self):

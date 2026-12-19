@@ -22,7 +22,8 @@ import android.widget.LinearLayout;
  * storage off. The single trusted asset (file:///android_asset/gpub-reader.html)
  * carries its own hash-pinned Content-Security-Policy. The only bridge to the
  * device is the Storage Access Framework file chooser, which hands the page a
- * user-picked .gpub file as read-only bytes; nothing is uploaded or persisted.
+ * user-picked .gpub book or ZIP bundle as read-only bytes; nothing is uploaded
+ * or persisted.
  */
 public class MainActivity extends Activity {
 

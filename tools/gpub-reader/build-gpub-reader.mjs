@@ -25,8 +25,9 @@ function stripExports(source) {
 
 export function buildGpubReader() {
   const core = stripExports(readFileSync(join(HERE, 'gpub-core.mjs'), 'utf8'));
+  const lzmaDecoder = readFileSync(join(HERE, 'vendor', 'lzma-d.js'), 'utf8');
   const ui = readFileSync(join(HERE, 'gpub-reader-ui.js'), 'utf8');
-  const script = `"use strict";\n${core}\n${ui}\ntry { installGpubReader(); } catch (e) { document.getElementById('status').textContent = 'Init failed: ' + (e && e.message || e); }\n`;
+  const script = `"use strict";\n${lzmaDecoder}\n${core}\n${ui}\ntry { installGpubReader(); } catch (e) { document.getElementById('status').textContent = 'Init failed: ' + (e && e.message || e); }\n`;
   if (/<\/script/iu.test(script)) throw Error('gpub reader: raw-text delimiter collision');
   parse(script, { ecmaVersion: 'latest', sourceType: 'script' });
   const csp = `default-src 'none'; script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'; font-src 'none'; worker-src 'none'; frame-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
@@ -50,6 +51,10 @@ a{color:var(--acc)}
 button{background:var(--acc);color:#04222f;border:0;border-radius:8px;padding:10px 18px;font-size:1rem;cursor:pointer;font-weight:600}
 button:disabled{opacity:.4;cursor:not-allowed}
 #status{margin-top:16px;font-size:.9rem;min-height:1.4em;overflow-wrap:anywhere}
+#bundlePicker{margin-top:18px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+#bundlePicker h2{font-size:1rem;margin:0 0 8px}
+#bundleList{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.bundle-book{width:100%;text-align:left;overflow-wrap:anywhere}
 #reader{display:grid;grid-template-columns:300px 1fr;gap:0;min-height:100vh}
 aside{background:var(--panel);border-right:1px solid var(--line);padding:18px;overflow-y:auto;max-height:100vh;position:sticky;top:0}
 #cover{margin-bottom:14px;text-align:center}
@@ -88,11 +93,15 @@ footer{padding:18px;text-align:center;color:var(--dim);font-size:.78rem;border-t
 <div id="picker">
   <div id="drop">
     <h1>gpub reader</h1>
-    <p>Offline <a href="https://codeberg.org/oppenlab/gempub" rel="noreferrer noopener">Gempub</a> (.gpub) ebook reader.<br>Everything stays on your device — no upload, no storage, no network.</p>
+    <p>Offline <a href="https://codeberg.org/oppenlab/gempub" rel="noreferrer noopener">Gempub</a> (.gpub) ebook reader. Open a book or a ZIP bundle containing Gempub books.<br>Everything stays on your device — no upload, no storage, no network.</p>
     <input type="file" id="file" accept=".gpub,application/gpub+zip,application/zip" hidden>
-    <button id="openBtn" type="button">Open a .gpub file</button>
-    <p style="margin-top:14px;font-size:.82rem">… or drag &amp; drop a .gpub anywhere on this page.</p>
+    <button id="openBtn" type="button">Open a .gpub or ZIP bundle</button>
+    <p style="margin-top:14px;font-size:.82rem">… or drag &amp; drop a .gpub or ZIP bundle anywhere on this page.</p>
   </div>
+  <section id="bundlePicker" hidden aria-labelledby="bundleHeading">
+    <h2 id="bundleHeading">Books in this ZIP</h2>
+    <ul id="bundleList"></ul>
+  </section>
   <div id="status" role="status"></div>
 </div>
 <div id="reader" hidden>
@@ -130,10 +139,11 @@ function main() {
     schema: 'gpub-reader/1', kind: 'authored-offline-reader', originalSource: null,
     authoredInputs: {
       'gpub-core.mjs': hash(readFileSync(join(HERE, 'gpub-core.mjs'))),
-      'gpub-reader-ui.js': hash(readFileSync(join(HERE, 'gpub-reader-ui.js')))
+      'gpub-reader-ui.js': hash(readFileSync(join(HERE, 'gpub-reader-ui.js'))),
+      'vendor/lzma-d.js': hash(readFileSync(join(HERE, 'vendor', 'lzma-d.js')))
     },
     output: { 'gpub-reader.html': { bytes: Buffer.byteLength(html), sha256: hash(html) } },
-    dependencies: [], network: false, storage: false,
+    dependencies: [{ name: 'LZMA-JS', version: '2.3.2', license: 'MIT', bundled: true }], network: false, storage: false,
     acceptance: { localReviewOnly: true, publicCatalogAdded: false, gempubProjectAffiliation: false }
   };
   writeFileSync(join(outDir, 'provenance.json'), JSON.stringify(provenance, null, 2) + '\n');

@@ -1,6 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import zlib from 'node:zlib';
+import { readFileSync } from 'node:fs';
 import { crc32 } from '../tools/gpub-reader/gpub-core.mjs';
 import { buildGpubReader } from '../tools/gpub-reader/build-gpub-reader.mjs';
 import { JSDOM } from 'jsdom';
@@ -9,9 +10,9 @@ function buildZip(entries) {
   const enc = new TextEncoder();
   const localParts = [], centralParts = [];
   let offset = 0;
-  for (const { name, text, deflate = true } of entries) {
+  for (const { name, text, bytes, deflate = true } of entries) {
     const nameB = enc.encode(name);
-    const body = enc.encode(text);
+    const body = bytes ? new Uint8Array(bytes) : enc.encode(text);
     const crc = crc32(body);
     const compressed = deflate ? zlib.deflateRawSync(body) : body;
     const method = deflate ? 8 : 0;
@@ -36,16 +37,16 @@ function buildZip(entries) {
   return Buffer.concat([...localParts, central, eocd]);
 }
 
-function sampleGpub() {
+function sampleGpub(title = 'Demo Book') {
   return buildZip([
-    { name: 'metadata.txt', text: 'title: Demo Book\nauthor: T. Author\nlanguage: en\ngpubVersion: 1.0.0\nindex: book/index.gmi\n', deflate: false },
-    { name: 'book/index.gmi', text: '# Demo Book\n=> book/one.gmi One\n=> book/two.gmi Two\n=> https://example.invalid/ext External (inert)\n' },
+    { name: 'metadata.txt', text: `title: ${title}\nauthor: T. Author\nlanguage: en\ngpubVersion: 1.0.0\nindex: book/index.gmi\n`, deflate: false },
+    { name: 'book/index.gmi', text: `# ${title}\n=> book/one.gmi One\n=> book/two.gmi Two\n=> https://example.invalid/ext External (inert)\n` },
     { name: 'book/one.gmi', text: '# One\nFirst <script>alert(1)</script> chapter.\n' },
     { name: 'book/two.gmi', text: '# Two\nSecond chapter.\n' }
   ]);
 }
 
-async function boot(gpubBytes) {
+async function boot(gpubBytes, fileName = 'demo.gpub') {
   const { html, csp } = buildGpubReader();
   assert.match(csp, /script-src 'sha256-/);
   assert.match(csp, /connect-src 'none'/);
@@ -53,7 +54,7 @@ async function boot(gpubBytes) {
   const win = dom.window;
   win.DecompressionStream = DecompressionStream; win.Blob = Blob; win.ReadableStream = ReadableStream;
   await new Promise(r => setTimeout(r, 30));
-  const file = new win.File([gpubBytes], 'demo.gpub', { type: 'application/gpub+zip' });
+  const file = new win.File([gpubBytes], fileName, { type: fileName.endsWith('.zip') ? 'application/zip' : 'application/gpub+zip' });
   const ev = new win.Event('drop', { bubbles: true, cancelable: true });
   ev.dataTransfer = { files: [file] };
   win.document.dispatchEvent(ev);
@@ -80,6 +81,33 @@ describe('gpub-reader built app (jsdom)', () => {
     assert.equal(links.length, 2, 'two internal chapter links; external index link stays inert');
     assert.match(doc.getElementById('meta').textContent, /T\. Author/);
     assert.match(doc.getElementById('view').textContent, /Demo Book/);
+  });
+
+  it('opens a ZIP-LZMA-compressed Gempub offline', async () => {
+    const fixture = new Uint8Array(readFileSync(new URL('./fixtures/minimal-lzma.gpub', import.meta.url)));
+    const { doc } = await boot(fixture, 'lzma.gpub');
+    assert.equal(doc.getElementById('reader').hidden, false);
+    assert.match(doc.getElementById('status').textContent, /LZMA Fixture/);
+    assert.match(doc.getElementById('view').textContent, /LZMA Fixture/);
+    doc.querySelector('#toc .toc-link').click();
+    await new Promise(r => setTimeout(r, 30));
+    assert.match(doc.getElementById('view').textContent, /ZIP-LZMA works/);
+  });
+
+  it('lists Gempub books found inside a ZIP bundle and opens the selected book', async () => {
+    const bundle = buildZip([
+      { name: 'asv.gpub', bytes: sampleGpub('American Standard Version') },
+      { name: 'kjv.gpub', bytes: sampleGpub('King James Version') }
+    ]);
+    const { doc } = await boot(bundle, 'collection.data');
+    assert.equal(doc.getElementById('bundlePicker').hidden, false);
+    assert.equal(doc.querySelectorAll('#bundleList button').length, 2);
+    assert.match(doc.getElementById('status').textContent, /Found 2 Gempub books/);
+    doc.querySelectorAll('#bundleList button')[1].click();
+    await new Promise(r => setTimeout(r, 30));
+    assert.equal(doc.getElementById('bundlePicker').hidden, true);
+    assert.equal(doc.getElementById('reader').hidden, false);
+    assert.match(doc.getElementById('meta').textContent, /King James Version/);
   });
 
   it('navigates chapters and escapes embedded markup (no live script)', async () => {
