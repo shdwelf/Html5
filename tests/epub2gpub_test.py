@@ -97,6 +97,25 @@ class ConvertTests(unittest.TestCase):
                 self.assertEqual(metadata["author"], "A. Writer")
                 self.assertEqual(metadata["language"], "en")
 
+    def test_store_compression_is_selectable_and_keeps_gempub_members(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "book.epub")
+            out = os.path.join(td, "stored.gpub")
+            make_epub(src, [("ch.xhtml", doc("Book", "<p>Portable output.</p>"))])
+            E2G.convert(src, out, compression="store")
+            with zipfile.ZipFile(out) as z:
+                self.assertEqual({item.compress_type for item in z.infolist()}, {zipfile.ZIP_STORED})
+                self.assertIn("metadata.txt", z.namelist())
+                self.assertIn("book/index.gmi", z.namelist())
+                self.assertIn("Portable output.", z.read("book/ch.gmi").decode())
+
+    def test_invalid_output_compression_is_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = os.path.join(td, "book.epub")
+            make_epub(src, [("ch.xhtml", doc("Book", "<p>Text.</p>"))])
+            with self.assertRaisesRegex(ValueError, "deflate.*store"):
+                E2G.convert(src, compression="bzip2")
+
     def test_external_sidecar_overrides_embedded_metadata_txt(self):
         with tempfile.TemporaryDirectory() as td:
             src = os.path.join(td, "book.epub")

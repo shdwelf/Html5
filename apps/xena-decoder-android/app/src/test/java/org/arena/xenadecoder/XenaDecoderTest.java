@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
@@ -26,6 +27,18 @@ public class XenaDecoderTest {
         assertEquals("hello.txt", result.outputName);
         assertEquals(11, result.byteCount);
         assertEquals("b94d27b9934d3e08a52e52d7da7dabfac484efe37a5380ee9088f7ace2efcde9", result.sha256);
+    }
+
+    @Test
+    public void decodesRealXenaWrapperFromDriveArchive() throws Exception {
+        try (java.io.InputStream input = getClass().getResourceAsStream("/org/arena/xenadecoder/drive-about.txt_Binary.xena")) {
+            assertNotNull("real Drive Xena wrapper fixture", input);
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            XenaDecoder.Result result = XenaDecoder.decode(input, output);
+            assertEquals("about.txt", result.outputName);
+            assertEquals(3532, result.byteCount);
+            assertEquals("e7c63644509a2f889920b4a4095a0102d419a6b8823afe8991ace85edb2fa495", result.sha256);
+        }
     }
 
     @Test

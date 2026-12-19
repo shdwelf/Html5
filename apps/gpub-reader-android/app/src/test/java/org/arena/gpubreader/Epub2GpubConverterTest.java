@@ -34,10 +34,32 @@ public class Epub2GpubConverterTest {
             assertEquals("A. Writer", meta.get("author"));
             assertEquals("en", meta.get("language"));
             assertEquals("book/index.gmi", meta.get("index"));
+            assertEquals(ZipEntry.DEFLATED, zip.getEntry("metadata.txt").getMethod());
             assertTrue(read(zip, "book/index.gmi").contains("=> one.gmi One"));
             String chapter = read(zip, "book/one.gmi");
             assertTrue(chapter.contains("Hello from EPUB."));
             assertTrue(chapter.contains("Goodbye & later — ©."));
+        }
+    }
+
+    @Test
+    public void editorCreatesMetadataWhenNoInputMetadataExistsAndCanStoreZipMembers() throws Exception {
+        File epub = createEpub(null);
+        File output = new File(temporary.getRoot(), "edited-stored.gpub");
+        Epub2GpubConverter.Result result = Epub2GpubConverter.convert(
+                epub, null, "title: Curated title\nauthor: Editor name\nsubject: Reader notes\n",
+                Epub2GpubConverter.COMPRESSION_STORED, output);
+        assertEquals("Curated title", result.title);
+        assertEquals("metadata editor over OPF metadata", result.metadataSource);
+        try (ZipFile zip = new ZipFile(output)) {
+            Map<String, String> meta = parseMetadata(read(zip, "metadata.txt"));
+            assertEquals("Curated title", meta.get("title"));
+            assertEquals("Editor name", meta.get("author"));
+            assertEquals("Reader notes", meta.get("subject"));
+            assertEquals("1.0.0", meta.get("gpubversion"));
+            assertEquals("book/index.gmi", meta.get("index"));
+            for (java.util.Enumeration<? extends ZipEntry> entries = zip.entries(); entries.hasMoreElements(); )
+                assertEquals(ZipEntry.STORED, entries.nextElement().getMethod());
         }
     }
 

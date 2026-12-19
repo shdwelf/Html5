@@ -53,6 +53,8 @@ public final class Epub2GpubConverter {
     private static final int MAX_GPUB_MEMBER_BYTES = 8 * 1024 * 1024;
     private static final int MAX_ENTRIES = 8192;
     private static final int MAX_METADATA_BYTES = 1024 * 1024;
+    public static final int COMPRESSION_STORED = ZipEntry.STORED;
+    public static final int COMPRESSION_DEFLATED = ZipEntry.DEFLATED;
 
     private Epub2GpubConverter() { }
 
@@ -96,6 +98,14 @@ public final class Epub2GpubConverter {
      * fall back to OPF metadata. The output always contains metadata.txt.
      */
     public static Result convert(File epub, File sidecarMetadata, File output) throws IOException {
+        return convert(epub, sidecarMetadata, "", COMPRESSION_DEFLATED, output);
+    }
+
+    /** Same conversion with optional Gempub metadata.txt editor text and ZIP method. */
+    public static Result convert(File epub, File sidecarMetadata, String editorText,
+                                 int compressionMethod, File output) throws IOException {
+        if (compressionMethod != COMPRESSION_STORED && compressionMethod != COMPRESSION_DEFLATED)
+            throw new IOException("Gempub output supports ZIP Store or Deflate compression");
         if (epub == null || !epub.isFile() || epub.length() < 22 || epub.length() > MAX_EPUB_BYTES)
             throw new IOException("EPUB must be a readable ZIP file no larger than 128 MiB");
         if (sidecarMetadata != null && (!sidecarMetadata.isFile() || sidecarMetadata.length() > MAX_METADATA_BYTES))
@@ -124,6 +134,11 @@ public final class Epub2GpubConverter {
             if (sidecarMetadata != null) {
                 overrides.putAll(parseMetadata(readFile(sidecarMetadata, MAX_METADATA_BYTES)));
                 metadataSource = embedded == null ? "sidecar metadata.txt" : "sidecar metadata.txt over embedded metadata.txt";
+            }
+            Map<String, String> editorOverrides = parseMetadataText(editorText == null ? "" : editorText);
+            if (!editorOverrides.isEmpty()) {
+                overrides.putAll(editorOverrides);
+                metadataSource = "metadata editor over " + metadataSource;
             }
             for (String key : new String[]{"title", "author", "language", "license", "version"}) {
                 String value = overrides.get(key);
@@ -189,7 +204,7 @@ public final class Epub2GpubConverter {
                     coverName = safeOutputBasename(basename(coverPath));
                 }
             }
-            writeGpub(output, metadata, overrides, chapters, indexText, coverName, coverBytes);
+            writeGpub(output, metadata, overrides, chapters, indexText, coverName, coverBytes, compressionMethod);
             if (output.length() > MAX_OUTPUT_BYTES) throw new IOException("Generated .gpub exceeds the reader's 32 MiB container limit");
             success = true;
             String suggested = filename(metadata.get("author"), metadata.get("title"));
@@ -399,7 +414,11 @@ public final class Epub2GpubConverter {
     }
 
     private static Map<String, String> parseMetadata(byte[] bytes) throws IOException {
-        String text = new String(bytes, StandardCharsets.UTF_8);
+        return parseMetadataText(new String(bytes, StandardCharsets.UTF_8));
+    }
+
+    private static Map<String, String> parseMetadataText(String text) throws IOException {
+        if (text.length() > MAX_METADATA_BYTES) throw new IOException("metadata.txt exceeds the 1 MiB limit");
         if (text.startsWith("\ufeff")) text = text.substring(1);
         Map<String, String> fields = new LinkedHashMap<>();
         for (String raw : text.split("\\r?\\n")) {
@@ -416,7 +435,7 @@ public final class Epub2GpubConverter {
 
     private static void writeGpub(File output, Map<String, String> meta, Map<String, String> overrides,
                                   List<Chapter> chapters, String indexText, String coverName,
-                                  byte[] coverBytes) throws IOException {
+                                  byte[] coverBytes, int compressionMethod) throws IOException {
         if (output.getParentFile() != null && !output.getParentFile().exists() && !output.getParentFile().mkdirs())
             throw new IOException("Could not create output directory");
         try (ZipOutputStream zip = new ZipOutputStream(new FileOutputStream(output))) {
@@ -435,16 +454,26 @@ public final class Epub2GpubConverter {
             for (Map.Entry<String, String> entry : overrides.entrySet()) {
                 if (!reserved.contains(entry.getKey())) appendMeta(lines, entry.getKey(), entry.getValue());
             }
-            put(zip, "metadata.txt", (join(lines) + "\n").getBytes(StandardCharsets.UTF_8));
-            put(zip, "book/index.gmi", indexText.getBytes(StandardCharsets.UTF_8));
-            for (Chapter chapter : chapters) put(zip, "book/" + chapter.name, chapter.text.getBytes(StandardCharsets.UTF_8));
-            if (coverName != null && coverBytes != null) put(zip, coverName, coverBytes);
+            put(zip, "metadata.txt", (join(lines) + "\n").getBytes(StandardCharsets.UTF_8), compressionMethod);
+            put(zip, "book/index.gmi", indexText.getBytes(StandardCharsets.UTF_8), compressionMethod);
+            for (Chapter chapter : chapters)
+                put(zip, "book/" + chapter.name, chapter.text.getBytes(StandardCharsets.UTF_8), compressionMethod);
+            if (coverName != null && coverBytes != null) put(zip, coverName, coverBytes, compressionMethod);
         }
     }
 
-    private static void put(ZipOutputStream zip, String path, byte[] bytes) throws IOException {
+    private static void put(ZipOutputStream zip, String path, byte[] bytes, int compressionMethod) throws IOException {
         if (bytes.length > MAX_GPUB_MEMBER_BYTES) throw new IOException("Converted Gempub member exceeds 8 MiB: " + path);
-        zip.putNextEntry(new ZipEntry(path));
+        ZipEntry entry = new ZipEntry(path);
+        entry.setMethod(compressionMethod);
+        if (compressionMethod == COMPRESSION_STORED) {
+            java.util.zip.CRC32 crc = new java.util.zip.CRC32();
+            crc.update(bytes);
+            entry.setSize(bytes.length);
+            entry.setCompressedSize(bytes.length);
+            entry.setCrc(crc.getValue());
+        }
+        zip.putNextEntry(entry);
         zip.write(bytes);
         zip.closeEntry();
     }

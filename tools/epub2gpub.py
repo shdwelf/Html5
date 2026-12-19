@@ -32,7 +32,7 @@ Opt-in extension (off by default, upstream behavior unchanged):
              and is not duplicated. Members above the reader's 8 MiB bound and
              non-image targets are skipped with a stderr note.
 
-Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--metadata metadata.txt] [--images] [--list]
+Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--metadata metadata.txt] [--compression deflate|store] [--images] [--list]
 Input metadata may be embedded as root metadata.txt or supplied as a sidecar;
 without either, OPF metadata is used. Output always contains required metadata.txt.
 No third-party dependencies (stdlib only).
@@ -248,7 +248,10 @@ def apply_metadata_overrides(meta, overrides):
     return meta
 
 
-def convert(src, out=None, images=False, metadata=None):
+def convert(src, out=None, images=False, metadata=None, compression="deflate"):
+    compression_methods = {"deflate": zipfile.ZIP_DEFLATED, "store": zipfile.ZIP_STORED}
+    if compression not in compression_methods:
+        raise ValueError("compression must be 'deflate' or 'store'")
     if not zipfile.is_zipfile(src):
         raise SystemExit(f"error: {src} is not a zip/epub")
     zf = zipfile.ZipFile(src)
@@ -346,7 +349,7 @@ def convert(src, out=None, images=False, metadata=None):
         title = re.sub(r"\s+", "_", meta["title"].lower()).strip("_")
         out = f"{author}_{title}.gpub" if author else f"{title}.gpub"
 
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(out, "w", compression_methods[compression]) as z:
         md = [f"title: {meta['title']}", "gpubVersion: 1.0.0"]
         cover_name = None
         if cover_path:
@@ -389,6 +392,7 @@ def main(argv):
     out = None
     images = "--images" in argv
     metadata = None
+    compression = "deflate"
     if "--out" in argv:
         i = argv.index("--out")
         if i + 1 >= len(argv):
@@ -399,6 +403,13 @@ def main(argv):
         if i + 1 >= len(argv):
             raise SystemExit("error: --metadata requires a sidecar path")
         metadata = argv[i + 1]
+    if "--compression" in argv:
+        i = argv.index("--compression")
+        if i + 1 >= len(argv):
+            raise SystemExit("error: --compression requires 'deflate' or 'store'")
+        compression = argv[i + 1].lower()
+        if compression not in ("deflate", "store"):
+            raise SystemExit("error: --compression must be 'deflate' or 'store'")
     if "--list" in argv:
         zf = zipfile.ZipFile(src)
         meta, spine, cover = read_package(zf)
@@ -406,7 +417,7 @@ def main(argv):
         print(f"title={meta['title']!r} author={meta['author']!r} "
               f"lang={meta['language']!r} spine={len(spine)} cover={cover}")
         return 0
-    out, nspine, nchap, nimg = convert(src, out, images=images, metadata=metadata)
+    out, nspine, nchap, nimg = convert(src, out, images=images, metadata=metadata, compression=compression)
     size = os.path.getsize(out)
     print(f"RESULT out={out} spine={nspine} chapters={nchap} images={nimg} bytes={size}")
     return 0

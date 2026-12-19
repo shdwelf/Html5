@@ -137,7 +137,7 @@ public final class MainActivity extends Activity {
     private void decodeFile(Uri uri) {
         String sourceName = queryDisplayName(uri);
         if (!sourceName.toLowerCase(java.util.Locale.ROOT).endsWith(".xena")) {
-            setStatus("Only .xena files are supported. .GL and .EXE inputs are intentionally not accepted.");
+            setStatus("Choose an individual .xena wrapper. ZIP bundles must be opened separately and a .xena member selected; raw .GL and .EXE inputs are not accepted.");
             return;
         }
         setBusy(true, "Reading the selected .xena file…");

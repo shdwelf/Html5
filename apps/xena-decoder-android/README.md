@@ -7,7 +7,9 @@ rejects `.GL`, `.EXE`, and other raw inputs.
 ## Use
 
 1. Install the CI-built `xena.apk` and open **Xena Decoder**.
-2. Choose a `.xena` file with the system picker.
+2. Choose an individual `.xena` wrapper with the system picker. ZIP bundles (for
+   example, a Drive archive containing many Xena wrappers) are not accepted as
+   decoder input; open the archive separately and select a `.xena` member.
 3. The app streams the Base64 payload into temporary app cache and shows the
    recovered name, byte count, and SHA-256.
 4. Tap **Save decoded bytes…** and select an export destination.

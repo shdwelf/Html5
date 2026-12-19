@@ -9,8 +9,13 @@ import android.os.Handler;
 import android.os.Looper;
 import android.provider.OpenableColumns;
 import android.view.Gravity;
+import android.view.View;
+import android.text.InputType;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -38,6 +43,9 @@ public final class EpubConvertActivity extends Activity {
     private Button clearMetadataButton;
     private Button convertButton;
     private Button saveButton;
+    private EditText metadataEditor;
+    private RadioGroup compressionOptions;
+    private RadioButton deflateOption;
     private TextView status;
     private File epubFile;
     private File metadataFile;
@@ -66,7 +74,7 @@ public final class EpubConvertActivity extends Activity {
         page.addView(title, matchWrap());
 
         TextView intro = new TextView(this);
-        intro.setText("Convert an EPUB to an offline .gpub book. If the EPUB contains a root metadata.txt, it is used as an optional metadata override. You can instead choose a separate metadata.txt; supplied sidecar values override embedded values. If neither is supplied, EPUB OPF metadata is used. The output .gpub always includes its required metadata.txt.");
+        intro.setText("Convert an EPUB to an offline .gpub book. Metadata priority is EPUB OPF, embedded root metadata.txt, selected sidecar, then the editor below. The output always includes the required Gempub metadata.txt.");
         intro.setTextSize(15);
         intro.setTextColor(0xff34435b);
         intro.setPadding(0, dp(8), 0, dp(12));
@@ -89,6 +97,51 @@ public final class EpubConvertActivity extends Activity {
             updateButtons();
         });
         page.addView(clearMetadataButton, matchWrap());
+
+        TextView metadataLabel = new TextView(this);
+        metadataLabel.setText("Metadata editor — Gempub metadata.txt format");
+        metadataLabel.setTextSize(16);
+        metadataLabel.setTextColor(0xff17233b);
+        metadataLabel.setTypeface(null, android.graphics.Typeface.BOLD);
+        metadataLabel.setPadding(0, dp(12), 0, dp(4));
+        page.addView(metadataLabel, matchWrap());
+
+        TextView metadataHelp = new TextView(this);
+        metadataHelp.setText("Optional one key: value per line. Use title, author, language, license, version, or extension keys. Blank fields fall back through sidecar, embedded metadata.txt, and OPF. The app generates gpubVersion, index, and charset fields itself.");
+        metadataHelp.setTextSize(13);
+        metadataHelp.setTextColor(0xff59677b);
+        page.addView(metadataHelp, matchWrap());
+
+        metadataEditor = new EditText(this);
+        metadataEditor.setGravity(Gravity.TOP | Gravity.START);
+        metadataEditor.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        metadataEditor.setMinLines(5);
+        metadataEditor.setMaxLines(10);
+        metadataEditor.setTextSize(14);
+        metadataEditor.setHint("title: My book\nauthor: Author name\nlanguage: en\nlicense: CC BY");
+        metadataEditor.setPadding(dp(10), dp(8), dp(10), dp(8));
+        page.addView(metadataEditor, matchWrap());
+
+        TextView compressionLabel = new TextView(this);
+        compressionLabel.setText("Output ZIP compression");
+        compressionLabel.setTextSize(16);
+        compressionLabel.setTextColor(0xff17233b);
+        compressionLabel.setTypeface(null, android.graphics.Typeface.BOLD);
+        compressionLabel.setPadding(0, dp(12), 0, dp(2));
+        page.addView(compressionLabel, matchWrap());
+
+        compressionOptions = new RadioGroup(this);
+        compressionOptions.setOrientation(RadioGroup.VERTICAL);
+        deflateOption = new RadioButton(this);
+        deflateOption.setId(View.generateViewId());
+        deflateOption.setText("Deflate — smaller output (default)");
+        RadioButton storedOption = new RadioButton(this);
+        storedOption.setId(View.generateViewId());
+        storedOption.setText("Store — no compression, wider ZIP compatibility");
+        compressionOptions.addView(deflateOption, matchWrap());
+        compressionOptions.addView(storedOption, matchWrap());
+        compressionOptions.check(deflateOption.getId());
+        page.addView(compressionOptions, matchWrap());
 
         convertButton = button("Convert to .gpub");
         convertButton.setEnabled(false);
@@ -213,10 +266,17 @@ public final class EpubConvertActivity extends Activity {
         try { outputFile = File.createTempFile("gpub-converted-", ".gpub", getCacheDir()); }
         catch (Exception e) { setStatus("Could not create temporary output file: " + e.getMessage()); return; }
         File destination = outputFile;
+        File epubSource = epubFile;
+        File sidecarSource = metadataFile;
+        String editorText = metadataEditor.getText().toString();
+        int compression = deflateOption.isChecked()
+                ? Epub2GpubConverter.COMPRESSION_DEFLATED
+                : Epub2GpubConverter.COMPRESSION_STORED;
         setBusy(true, "Converting EPUB on-device…");
         worker.execute(() -> {
             try {
-                Epub2GpubConverter.Result result = Epub2GpubConverter.convert(epubFile, metadataFile, destination);
+                Epub2GpubConverter.Result result = Epub2GpubConverter.convert(
+                        epubSource, sidecarSource, editorText, compression, destination);
                 main.post(() -> {
                     suggestedOutput = result.suggestedName;
                     status.setText("Conversion complete.\nTitle: " + result.title +
@@ -285,6 +345,9 @@ public final class EpubConvertActivity extends Activity {
         clearMetadataButton.setEnabled(!busy && metadataFile != null);
         convertButton.setEnabled(!busy && epubFile != null && epubFile.isFile());
         saveButton.setEnabled(!busy && outputFile != null && outputFile.isFile());
+        metadataEditor.setEnabled(!busy);
+        for (int i = 0; i < compressionOptions.getChildCount(); i++)
+            compressionOptions.getChildAt(i).setEnabled(!busy);
     }
 
     private void setBusy(boolean value, String message) {

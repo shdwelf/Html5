@@ -35,16 +35,22 @@ Tap **Convert EPUB to .gpub** above the reader, choose an `.epub`, then convert.
 The converter checks for a root `metadata.txt` inside the EPUB. You may also
 choose a separate `metadata.txt` sidecar; its fields override matching embedded
 fields. If neither is present, title, author, language, license, and version
-come from the EPUB OPF. The produced `.gpub` always includes its required
-`metadata.txt`, along with `book/index.gmi`, converted chapter gemtext, and an
-OPF cover when available and within the reader's member-size bound. The output
-can be saved to a local or cloud-backed destination using Android's save picker.
+come from the EPUB OPF. The metadata editor accepts Gempub `key: value` lines
+(title, author, language, license, version, and extension keys); editor values
+override the sidecar, embedded, and OPF values. This lets you author metadata
+when the source has no metadata file. The produced `.gpub` always includes its
+required `metadata.txt`, along with `book/index.gmi`, converted chapter gemtext,
+and an OPF cover when available and within the reader's member-size bound.
+Choose standard ZIP **Deflate** (smaller, default) or **Store** (uncompressed)
+output; the reader accepts both. The output can be saved to a local or
+cloud-backed destination using Android's save picker.
 
 The command-line converter supports the same metadata resolution:
 
 ```bash
 python3 tools/epub2gpub.py book.epub --out book.gpub
 python3 tools/epub2gpub.py book.epub --metadata metadata.txt --out book.gpub
+python3 tools/epub2gpub.py book.epub --compression store --out book-stored.gpub
 ```
 
 An embedded archive-root `metadata.txt` is discovered automatically. External
