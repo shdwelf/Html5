@@ -72,10 +72,8 @@ public class Epub2GpubConverterTest {
         File epub = createEpub(null);
         File output = new File(temporary.getRoot(), "lzma.gpub");
         Epub2GpubConverter.convert(epub, null, "", Epub2GpubConverter.COMPRESSION_LZMA, output);
-        try (ZipFile zip = new ZipFile(output)) {
-            assertEquals(14, zip.getEntry("metadata.txt").getMethod());
-            assertEquals(14, zip.getEntry("book/one.gmi").getMethod());
-        }
+        // java.util.zip.ZipFile intentionally does not implement method 14;
+        // our bounded parser below verifies the ZIP directory and raw LZMA body.
         assertTrue(new String(readLzmaMember(output, "metadata.txt"), StandardCharsets.UTF_8).contains("gpubVersion: 1.0.0"));
         assertTrue(new String(readLzmaMember(output, "book/one.gmi"), StandardCharsets.UTF_8).contains("Hello from EPUB."));
     }
