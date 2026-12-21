@@ -11,7 +11,7 @@ All data here are public-safe research. No private Drive document is included.
 
 ## Result of this bounded sourcing tranche
 
-- **87 specific files /72,864,229 bytes** acquired from pinned
+- **88 specific files /72,871,260 bytes** acquired from pinned
   GitHub blobs, verified by size/Git-blob/SHA256 **and exact commit→root-tree→
   directory→path/blob membership**. Git commit dates are publisher metadata, not
   acquisition receipts. PDFs stay in ignored caches.
@@ -20,7 +20,7 @@ All data here are public-safe research. No private Drive document is included.
   remain visible with a specific open prerequisite, not a fabricated processor.
   **The initial broad index-derived label intake is not independently audited
   per board**; even cited manufacturer labels require exact revision confirmation.
-- **40 technical-document records**, including **2 actual manufacturer whitepapers**.
+- **41 technical-document records**, including **2 actual manufacturer whitepapers**.
   Datasheets, product briefs, module specifications, IP-core descriptions and
   whitepapers are never conflated. An application-note section inside a datasheet
   is not a new standalone whitepaper.
@@ -420,3 +420,5 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
   - selected-content-reviewed
 - **DOC-RPI-RP2040-OVERVIEW** — https://github.com/raspberrypi/documentation/blob/4cd2a62e2eed2fc26f5637d6415419f581cd2f47/documentation/asciidoc/microcontrollers/microcontroller-chips/rp2040.adoc
   - Selected overview paragraphs naming RP2040/QFN-56 and the boards, and describing/linking the datasheet and Pico/Pico W design files. The linked PDF and CAD files were not acquired or reviewed.
+- **DOC-RPI-RP2350-OVERVIEW** — https://github.com/raspberrypi/documentation/blob/4cd2a62e2eed2fc26f5637d6415419f581cd2f47/documentation/asciidoc/microcontrollers/microcontroller-chips/rp2350.adoc
+  - Selected RP2350 variant/package table and statements naming the Pico 2 family. The linked datasheet, Minimal Viable Board and VGA Carrier design downloads were not acquired.

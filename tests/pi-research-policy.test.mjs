@@ -20,7 +20,7 @@ test('hardware price/design operational evidence and native CAD stay out of offl
   }
   assert.equal(assets.size, PUBLIC_CORPUS_EXCLUDED_ASSETS.length, 'asset exclusions unique');
   assert.equal(markdown.size, PUBLIC_CORPUS_EXCLUDED_SOURCES.length, 'Markdown exclusions unique');
-  assert.ok(markdown.has('docs/backlog-execution-round-97-2026-11-17.md'), 'operational hardware checkpoint stays private to repository');
+  for (const round of ['97','98']) assert.ok(markdown.has(`docs/backlog-execution-round-${round}-2026-11-17.md`), `round ${round} hardware checkpoint stays private to repository`);
   assert.ok(!markdown.has('docs/pi-computers-catalogue.md'), 'public-safe name register is not the operational research report');
 });
 

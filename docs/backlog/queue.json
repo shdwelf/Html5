@@ -2992,10 +2992,10 @@
      "open_entries": 356,
      "platform_label_rows": 131,
      "platform_labels_are_complete_chip_sourcing": false,
-     "byte_verified_source_files": 87,
-     "byte_verified_source_bytes": 72864229,
-     "sources": 109,
-     "technical_documents": 40,
+     "byte_verified_source_files": 88,
+     "byte_verified_source_bytes": 72871260,
+     "sources": 110,
+     "technical_documents": 41,
      "actual_whitepapers": 2,
      "blocked_pdf_text_extractions": 5,
      "parsed_bom_tables": 3,
@@ -3019,20 +3019,25 @@
     "newNativePairs": 0,
     "ordersOrSellerContactOrConnectedUploads": false,
     "sourceIntegrity": {
-     "filesWithActualCommitRootDirectoryPathMembershipCheck": 87,
+     "filesWithActualCommitRootDirectoryPathMembershipCheck": 88,
      "method": "GitHub-commit-root-and-directory-tree-membership",
      "alsoChecked": [
       "exact-byte-length",
       "Git-blob-SHA1",
       "SHA256"
      ],
-     "cachedFilesRehashedOfflineThisCheckpoint": 1,
-     "cachedBytesRehashed": 6488,
+     "cachedFilesRehashedOfflineThisCheckpoint": 0,
+     "cachedBytesRehashed": 0,
      "thirdPartyPdfOriginalsOrExcerptsPubliclyBundled": false,
      "sourceIntegrityIsManufacturerStockRightsOrElectricalApproval": false,
-     "totalBytesWithPinnedIdentity": 72864229,
-     "cumulativePreviouslyAndCurrentlyRehashedFiles": 87,
-     "cumulativePreviouslyAndCurrentlyRehashedBytes": 72864229
+     "totalBytesWithPinnedIdentity": 72871260,
+     "cumulativePreviouslyAndCurrentlyRehashedFiles": 88,
+     "cumulativePreviouslyAndCurrentlyRehashedBytes": 72871260,
+     "newFilesFetchedAndPinVerifiedThisTranche": 1,
+     "newBytesFetchedAndVerifiedThisTranche": 7031,
+     "latestTrancheVerificationMethod": "Maintained component_sources.acquire with fetch=True and verify_pins=True; exact commit/root/path membership, byte length, Git blob SHA-1 and SHA256.",
+     "priorRound97CachedFilesRehashedOffline": 1,
+     "priorRound97CachedBytesRehashed": 6488
     },
     "bomReextraction": {
      "boundedPublicSourceTables": 3,
@@ -3060,7 +3065,7 @@
      "hardwarePythonCases": 76,
      "hardwarePythonFailures": 0,
      "hardwarePythonSkips": 0,
-     "componentPythonCases": 39,
+     "componentPythonCases": 40,
      "componentPythonFailures": 0,
      "componentPythonSkips": 0,
      "unchangedHdlOfflineUnitCasesRerun": 37,
@@ -3071,7 +3076,7 @@
      "cleanNativeSourceDirectoryMaterializedFromRetainedZip": true,
      "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
      "previousBoundedHdlHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
-     "currentHardwareOutputManifestSha256": "72b3b182a3cbe7e3119442ad4bb79f34af231c653a307cad4423ec7c1fd36596",
+     "currentHardwareOutputManifestSha256": "844e2d18ea19d0a588bf2bae598778fcee89a1485dbfa2387edd3539eade6197",
      "previousHdlEvidenceManifestSha256": "aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7",
      "currentHdlEvidenceManifestSha256": "ef346e15d992bd73ac4a794f0acee820a9b79ae7c96a84098295dc2663e161cc",
      "hdlManifestChangeScope": "Only the control-input hash changed for sourcing-first handoff policy; all eight generated RTL/source maps remain byte-identical. No new HDL engineering or fresh GHDL/Yosys/vendor/physical acceptance claimed.",
@@ -3107,20 +3112,19 @@
      "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
     ],
     "latestTranche": {
-     "sourceId": "DOC-RPI-RP2040-OVERVIEW",
-     "paperId": "PAPER-RPI-RP2040-OVERVIEW",
+     "sourceId": "DOC-RPI-RP2350-OVERVIEW",
+     "paperId": "PAPER-RPI-RP2350-OVERVIEW",
      "catalogueRows": [
-      "PI0027",
-      "PI0028",
-      "PI0029",
-      "PI0030"
+      "PI0031",
+      "PI0032"
      ],
      "sourceCommit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
      "commitDate": "2026-03-06T17:52:49Z",
-     "blobBytes": 6488,
-     "gitBlobSha1": "9de509e1f21fcca7266a51a809ae13e2091ac853",
-     "sha256": "1c6b2481cc48e7801b3a926b4a56da932dc3b9f1ae73b94141791d523b3cad22",
-     "sourceScope": "Pinned official Raspberry Pi documentation overview; selected RP2040 identity/package and linked datasheet/Pico-Pico W design permission statements. Linked PDF and CAD not acquired.",
+     "rootTree": "87b2c9c9f72c90c548486688738165a153316ad6",
+     "blobBytes": 7031,
+     "gitBlobSha1": "2b0a71aa226be114614be4ce730e764842194c6e",
+     "sha256": "95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648",
+     "sourceScope": "Official Raspberry Pi RP2350 chip overview: RP2350 family variants and Pico 2/Pico 2 W naming; exact board chip variant, linked datasheet and KiCad files remain unverified/unacquired.",
      "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper",
      "newRowsClosed": 0,
      "completeChipSourcing": false,
@@ -3128,32 +3132,28 @@
      "schematicGateChanged": false,
      "commandsAndResults": [
       {
-       "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
-       "result": "passed; 196 sources; 106 public / 110 network / 2 private; output ignored"
+       "command": "component_sources.acquire([DOC-RPI-RP2350-OVERVIEW], fetch=True, verify_pins=True)",
+       "result": "passed; official GitHub blob fetched to ignored cache and exact commit/root/path, length, Git blob SHA-1 and SHA256 verified"
       },
       {
        "command": "node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs",
-       "result": "20 passed, 0 failed, 0 skipped; includes operational checkpoint/corpus-exclusion assertions"
+       "result": "20 passed, 0 failed, 0 skipped"
       },
       {
        "command": ".cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_components.py -v",
-       "result": "39 passed, 0 failed, 0 skipped"
+       "result": "40 passed, 0 failed, 0 skipped"
       },
       {
        "command": ".cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_research.py -v",
-       "result": "76 passed, 0 failed, 0 skipped (confirmed after policy test update)"
-      },
-      {
-       "command": "node --test tests/pi-research-policy.test.mjs",
-       "result": "4 passed, 0 failed, 0 skipped (covered in combined 20-case and 62-case runs)"
+       "result": "76 passed, 0 failed, 0 skipped"
       },
       {
        "command": ".cache/pi-research-venv/bin/python tools/pi-research/build.py --check",
-       "result": "passed; 44 output files match deterministic offline rebuild"
+       "result": "passed; all 44 output contents, retained hashes and manifest inputs match offline rebuild"
       },
       {
        "command": "git diff --check",
-       "result": "passed"
+       "result": "passed; node --check tools/wikiinajar/public-corpus-policy.mjs also passed"
       },
       {
        "command": "node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs tests/pi-hdl-policy.test.mjs",
@@ -3162,11 +3162,41 @@
      ],
      "remainingGates": [
       "all 356 entries remain open",
-      "linked datasheet and CAD not acquired",
-      "no current seller stock, MOQ, or USVI shipping quote added",
-      "no complete BOMs or schematic acceptance"
+      "exact Pico 2/Pico 2 W RP2350 orderable silicon variant not established",
+      "linked datasheet and design files not acquired",
+      "no complete BOM, current stock or USVI shipping evidence"
      ]
-    }
+    },
+    "sourceTrancheHistory": [
+     {
+      "sourceId": "DOC-RPI-RP2040-OVERVIEW",
+      "paperId": "PAPER-RPI-RP2040-OVERVIEW",
+      "catalogueRows": [
+       "PI0027",
+       "PI0028",
+       "PI0029",
+       "PI0030"
+      ],
+      "sourceCommit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+      "blobBytes": 6488,
+      "gitBlobSha1": "9de509e1f21fcca7266a51a809ae13e2091ac853",
+      "sha256": "1c6b2481cc48e7801b3a926b4a56da932dc3b9f1ae73b94141791d523b3cad22",
+      "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper"
+     },
+     {
+      "sourceId": "DOC-RPI-RP2350-OVERVIEW",
+      "paperId": "PAPER-RPI-RP2350-OVERVIEW",
+      "catalogueRows": [
+       "PI0031",
+       "PI0032"
+      ],
+      "sourceCommit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+      "blobBytes": 7031,
+      "gitBlobSha1": "2b0a71aa226be114614be4ce730e764842194c6e",
+      "sha256": "95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648",
+      "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper"
+     }
+    ]
    }
   }
  ],

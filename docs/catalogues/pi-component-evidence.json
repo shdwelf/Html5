@@ -3538,6 +3538,40 @@
     "commit_date_as_reported": "2026-03-06T17:52:49Z",
     "independent_retrieval_timestamp": null
    }
+  },
+  {
+   "id": "DOC-RPI-RP2350-OVERVIEW",
+   "kind": "github-blob",
+   "repository": "raspberrypi/documentation",
+   "commit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+   "tree_sha": "87b2c9c9f72c90c548486688738165a153316ad6",
+   "path": "documentation/asciidoc/microcontrollers/microcontroller-chips/rp2350.adoc",
+   "git_blob_sha1": "2b0a71aa226be114614be4ce730e764842194c6e",
+   "bytes": 7031,
+   "document_kind": "board-documentation",
+   "url": "https://github.com/raspberrypi/documentation/blob/4cd2a62e2eed2fc26f5637d6415419f581cd2f47/documentation/asciidoc/microcontrollers/microcontroller-chips/rp2350.adoc",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-11-17",
+   "review_date_basis": "reference-review-label",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "manufacturer-documentation",
+   "commit_date": "2026-03-06T17:52:49Z",
+   "pin_selection": "Pinned official RP2350 chip overview at the same fixed Raspberry Pi documentation commit as the separately recorded RP2040 page; this is a different file/blob.",
+   "review_scope": "Selected RP2350 variant/package table and statements naming the Pico 2 family. The linked datasheet, Minimal Viable Board and VGA Carrier design downloads were not acquired.",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+    "tree_sha": "87b2c9c9f72c90c548486688738165a153316ad6",
+    "path": "documentation/asciidoc/microcontrollers/microcontroller-chips/rp2350.adoc",
+    "git_blob_sha1": "2b0a71aa226be114614be4ce730e764842194c6e",
+    "bytes": 7031,
+    "commit_date_as_reported": "2026-03-06T17:52:49Z",
+    "independent_retrieval_timestamp": null
+   }
   }
  ],
  "board_platforms": [
@@ -3773,9 +3807,10 @@
    "primary_chip": "RP2350",
    "chip_manufacturer": "Raspberry Pi",
    "source_ids": [
-    "DOC-RPI-PICO"
+    "DOC-RPI-PICO",
+    "DOC-RPI-RP2350-OVERVIEW"
    ],
-   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed.",
+   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed. The separately pinned manufacturer RP2350 chip overview identifies Pico 2/Pico 2 W as RP2350-based and lists four chip package/flash variants, but does not identify which exact chip MPN is populated on either named board; linked datasheet/design downloads remain unacquired.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3786,9 +3821,10 @@
    "primary_chip": "RP2350",
    "chip_manufacturer": "Raspberry Pi",
    "source_ids": [
-    "DOC-RPI-PICO"
+    "DOC-RPI-PICO",
+    "DOC-RPI-RP2350-OVERVIEW"
    ],
-   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed.",
+   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed. The separately pinned manufacturer RP2350 chip overview identifies Pico 2/Pico 2 W as RP2350-based and lists four chip package/flash variants, but does not identify which exact chip MPN is populated on either named board; linked datasheet/design downloads remain unacquired.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7813,6 +7849,24 @@
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
    "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-RPI-RP2350-OVERVIEW",
+   "source_id": "DOC-RPI-RP2350-OVERVIEW",
+   "title": "RP2350 microcontroller overview in Raspberry Pi documentation",
+   "manufacturer_or_author": "Raspberry Pi Ltd.",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Pinned Raspberry Pi documentation commit 4cd2a62e2eed2fc26f5637d6415419f581cd2f47 (2026-03-06); no document revision label",
+   "catalogue_row_ids": [
+    "PI0031",
+    "PI0032"
+   ],
+   "review_scope": "Pinned 7,031-byte AsciiDoc verified by Git blob SHA-1, SHA-256 and commit/root/path membership. Reviewed selected chip-variant/package table and Pico 2 family identification. Linked RP-008373-DS datasheet and RP2350 Minimal Viable Board/VGA Carrier downloads were not acquired.",
+   "finding": "The manufacturer overview states that RP2350 powers Pico 2 and Pico 2 W (including header variants) and lists RP2350A, RP2350B, RP2354A and RP2354B with different QFN package sizes, GPIO counts and stacked-flash options. It does not identify the exact populated RP2350 orderable variant on Pico 2 or Pico 2 W, board revision, full BOM or current stock. The prose labels the linked datasheet “RP2050” while its link identifier is RP-008373-DS; the linked PDF was not acquired, so this apparent discrepancy is retained rather than resolved by inference. The page links separate Minimal Viable Board and VGA Carrier designs and includes an as-is warranty disclaimer, but no linked design file or license review was acquired.",
+   "rights_status": "Link-only citation. No datasheet or KiCad file bytes acquired. The as-is disclaimer is not treated as a design license; no Pico 2 board-design permission or broader rights are inferred.",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
   }
  ],
  "component_sourcing": [
@@ -8043,7 +8097,8 @@
   "BPI-M2 SoC evidence is an in-document A31s checklist reference, not a title-block main-chip label; BPI-M1+ schematic title block reads BPi-M1-PRO and its model mapping relies on the repository path plus the in-document M1/M1+ identification note.",
   "Sipeed official wiki hardware pages corroborate the 7 Lichee/Longan platform labels (V3s, F1C100s, SG2002, H618, D1, TH1520, S3); schematic PDFs themselves are served from dl.sipeed.com outside the configured allowlist and remain unacquired. Wiki pages are maker documentation, not chip-manufacturer authentication.",
   "Official Allwinner A20/A31s/A83T datasheets were acquired from the board maker's Allwinner-Official-Documents mirror (commit 39682f48c77c, 2015-06-09). The sibling A80 datasheet maps to no catalogue row and all four user manuals (34MB) were identified but not acquired: adding them would breach the policy source-byte bound (96 MiB). Datasheets are chip documents, not whitepapers, and none verifies any board's population.",
-  "The pinned Raspberry Pi RP2040 overview links the RP2040 datasheet and states design-file permission for Pico and Pico W. Neither linked PDF nor CAD files were acquired in this tranche; this chip overview does not establish full BOM, orderable MPN, current stock, or schematic prerequisites."
+  "The pinned Raspberry Pi RP2040 overview links the RP2040 datasheet and states design-file permission for Pico and Pico W. Neither linked PDF nor CAD files were acquired in this tranche; this chip overview does not establish full BOM, orderable MPN, current stock, or schematic prerequisites.",
+  "The pinned RP2350 overview (DOC-RPI-RP2350-OVERVIEW) supports only PI0031–PI0032 as RP2350-based Pico 2 family boards and lists multiple package/flash chip variants. It does not resolve the exact populated chip on either board. Its linked datasheet and separate design files remain unacquired; the page text says “RP2050” beside the link whose identifier is RP-008373-DS, and that discrepancy was not resolved from the inaccessible PDF."
  ],
  "scope": {
   "catalogue_entries": 356,
