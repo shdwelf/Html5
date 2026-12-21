@@ -3504,6 +3504,40 @@
    ],
    "pdf_page_count": 35,
    "extraction_sha256": "fa2f97cc1623d4b27ed9e6f1a69c931c3d4c9f560735626741c08c856ab3ed92"
+  },
+  {
+   "id": "DOC-RPI-RP2040-OVERVIEW",
+   "kind": "github-blob",
+   "repository": "raspberrypi/documentation",
+   "commit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+   "tree_sha": "87b2c9c9f72c90c548486688738165a153316ad6",
+   "path": "documentation/asciidoc/microcontrollers/microcontroller-chips/rp2040.adoc",
+   "git_blob_sha1": "9de509e1f21fcca7266a51a809ae13e2091ac853",
+   "bytes": 6488,
+   "document_kind": "board-documentation",
+   "url": "https://github.com/raspberrypi/documentation/blob/4cd2a62e2eed2fc26f5637d6415419f581cd2f47/documentation/asciidoc/microcontrollers/microcontroller-chips/rp2040.adoc",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "1c6b2481cc48e7801b3a926b4a56da932dc3b9f1ae73b94141791d523b3cad22",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-11-17",
+   "review_date_basis": "reference-review-label",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "manufacturer-documentation",
+   "commit_date": "2026-03-06T17:52:49Z",
+   "pin_selection": "Pinned before the 2026-11-17 reference date; selected RP2040 overview text only, not the linked datasheet or CAD downloads.",
+   "review_scope": "Selected overview paragraphs naming RP2040/QFN-56 and the boards, and describing/linking the datasheet and Pico/Pico W design files. The linked PDF and CAD files were not acquired or reviewed.",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+    "tree_sha": "87b2c9c9f72c90c548486688738165a153316ad6",
+    "path": "documentation/asciidoc/microcontrollers/microcontroller-chips/rp2040.adoc",
+    "git_blob_sha1": "9de509e1f21fcca7266a51a809ae13e2091ac853",
+    "bytes": 6488,
+    "commit_date_as_reported": "2026-03-06T17:52:49Z",
+    "independent_retrieval_timestamp": null
+   }
   }
  ],
  "board_platforms": [
@@ -3683,9 +3717,10 @@
    "primary_chip": "RP2040",
    "chip_manufacturer": "Raspberry Pi",
    "source_ids": [
-    "DOC-RPI-PICO"
+    "DOC-RPI-PICO",
+    "DOC-RPI-RP2040-OVERVIEW"
    ],
-   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed.",
+   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed. Pinned manufacturer chip overview confirms RP2040/QFN-56 and names the Pico family variants; full orderable chip MPN, exact PCB revision, assembly population, complete BOM and stock remain unverified.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3696,9 +3731,10 @@
    "primary_chip": "RP2040",
    "chip_manufacturer": "Raspberry Pi",
    "source_ids": [
-    "DOC-RPI-PICO"
+    "DOC-RPI-PICO",
+    "DOC-RPI-RP2040-OVERVIEW"
    ],
-   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed.",
+   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed. Pinned manufacturer chip overview confirms RP2040/QFN-56 and names the Pico family variants; full orderable chip MPN, exact PCB revision, assembly population, complete BOM and stock remain unverified.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3709,9 +3745,10 @@
    "primary_chip": "RP2040",
    "chip_manufacturer": "Raspberry Pi",
    "source_ids": [
-    "DOC-RPI-PICO"
+    "DOC-RPI-PICO",
+    "DOC-RPI-RP2040-OVERVIEW"
    ],
-   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed.",
+   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed. Pinned manufacturer chip overview confirms RP2040/QFN-56 and names the Pico family variants; full orderable chip MPN, exact PCB revision, assembly population, complete BOM and stock remain unverified.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3722,9 +3759,10 @@
    "primary_chip": "RP2040",
    "chip_manufacturer": "Raspberry Pi",
    "source_ids": [
-    "DOC-RPI-PICO"
+    "DOC-RPI-PICO",
+    "DOC-RPI-RP2040-OVERVIEW"
    ],
-   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed.",
+   "configuration_scope": "Header/wireless variants distinct. Pico page has conflicting generic wireless sentence versus detailed2.4GHz section; radio ordercode not inferred. No Allegro ZIP acquired or BOM parsed. Pinned manufacturer chip overview confirms RP2040/QFN-56 and names the Pico family variants; full orderable chip MPN, exact PCB revision, assembly population, complete BOM and stock remain unverified.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7755,6 +7793,26 @@
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
    "review_status": "selected-content-reviewed"
+  },
+  {
+   "id": "PAPER-RPI-RP2040-OVERVIEW",
+   "source_id": "DOC-RPI-RP2040-OVERVIEW",
+   "title": "RP2040 microcontroller overview in Raspberry Pi documentation",
+   "manufacturer_or_author": "Raspberry Pi Ltd.",
+   "document_kind": "board-documentation",
+   "revision_as_seen": "Pinned Raspberry Pi documentation commit 4cd2a62e2eed2fc26f5637d6415419f581cd2f47 (2026-03-06); no document revision label",
+   "catalogue_row_ids": [
+    "PI0027",
+    "PI0028",
+    "PI0029",
+    "PI0030"
+   ],
+   "review_scope": "Pinned 6,488-byte AsciiDoc verified by Git blob SHA-1, SHA-256 and commit/root/path membership. Selected overview text only; linked RP-008371-DS datasheet and design files were not acquired. No full electrical review.",
+   "finding": "The manufacturer overview identifies RP2040 as a 7 x 7 mm QFN-56 microcontroller and names Raspberry Pi Pico, Pico W, Pico H and Pico WH as RP2040-based. It links a separate RP2040 datasheet. It states that Pico and Pico W design files are openly available with permission to use, copy, modify and distribute those named designs. This overview is not the linked datasheet, an exact full orderable chip code, a board-revision-matched BOM, a current stock record, or the design files themselves.",
+   "rights_status": "Link-only citation; no linked PDF/CAD bytes copied or bundled. The page states permission for the named Pico/Pico W design files only; no legal review or broader rights inference.",
+   "document_and_board_revision_matched": false,
+   "complete_electrical_review": false,
+   "review_status": "selected-content-reviewed"
   }
  ],
  "component_sourcing": [
@@ -7984,7 +8042,8 @@
   "radxa/hw-design contains ROCK Pi N10 design files only among the25 catalogue Radxa boards; native Altium/PADS binaries are byte-verified but unparsed, so no schematic-phase/ERC/DRC/BOM credit is derived.",
   "BPI-M2 SoC evidence is an in-document A31s checklist reference, not a title-block main-chip label; BPI-M1+ schematic title block reads BPi-M1-PRO and its model mapping relies on the repository path plus the in-document M1/M1+ identification note.",
   "Sipeed official wiki hardware pages corroborate the 7 Lichee/Longan platform labels (V3s, F1C100s, SG2002, H618, D1, TH1520, S3); schematic PDFs themselves are served from dl.sipeed.com outside the configured allowlist and remain unacquired. Wiki pages are maker documentation, not chip-manufacturer authentication.",
-  "Official Allwinner A20/A31s/A83T datasheets were acquired from the board maker's Allwinner-Official-Documents mirror (commit 39682f48c77c, 2015-06-09). The sibling A80 datasheet maps to no catalogue row and all four user manuals (34MB) were identified but not acquired: adding them would breach the policy source-byte bound (96 MiB). Datasheets are chip documents, not whitepapers, and none verifies any board's population."
+  "Official Allwinner A20/A31s/A83T datasheets were acquired from the board maker's Allwinner-Official-Documents mirror (commit 39682f48c77c, 2015-06-09). The sibling A80 datasheet maps to no catalogue row and all four user manuals (34MB) were identified but not acquired: adding them would breach the policy source-byte bound (96 MiB). Datasheets are chip documents, not whitepapers, and none verifies any board's population.",
+  "The pinned Raspberry Pi RP2040 overview links the RP2040 datasheet and states design-file permission for Pico and Pico W. Neither linked PDF nor CAD files were acquired in this tranche; this chip overview does not establish full BOM, orderable MPN, current stock, or schematic prerequisites."
  ],
  "scope": {
   "catalogue_entries": 356,
