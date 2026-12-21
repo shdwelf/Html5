@@ -5259,14 +5259,14 @@
    "row_id": "PI0347",
    "family": "ART-Pi",
    "model": "ART-Pi",
-   "primary_chip": "STM32H750; metadata chip_name STM32H750XBHx / feature text STM32H750XBH6",
+   "primary_chip": "STM32H750; maker YAML chip_name STM32H750XBHx / feature text STM32H750XBH6 (TFBGA240; code fields decode consistently with selected datasheet page 332)",
    "chip_manufacturer": "STMicroelectronics",
    "source_ids": [
     "DOC-ARTPI-HARDWARE-METADATA",
     "DOC-ARTPI-README",
     "PAPER-ARTPI-STM32H750"
    ],
-   "configuration_scope": "Maker SDK board metadata only: Rev.A versus V1.5 hardware directory unresolved; AP6212 module and extension boards are separate from exact internal chips. No full procurement BOM/native hardware/rights/stock approval. LED metadata has duplicate/inconsistent labels; no inferred corrected reference list. Selected manufacturer datasheet page 332 explains partial order-code fields; Art-Pi metadata remains STM32H750XBHx and lacks a complete suffix/revision-specific package/population. A code/package discrepancy in the extracted ordering example is retained unresolved.",
+   "configuration_scope": "Maker SDK board metadata only: Rev.A versus V1.5 hardware directory unresolved; AP6212 module and extension boards are separate from exact internal chips. No full procurement BOM/native hardware/rights/stock approval. LED metadata has duplicate/inconsistent labels; no inferred corrected reference list. Maker feature text names STM32H750XBH6/TFBGA240, consistent with page-332 code fields, while chip_name remains wildcard STM32H750XBHx. The page’s generic printed example itself pairs X=240 balls with T=LQFP and is not treated as a verified SKU. Exact as-fitted device, board revision, packing and complete BOM remain unverified.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7387,8 +7387,8 @@
    "catalogue_row_ids": [
     "PI0347"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1, 2, 3, 332 (ordering-information code legend) and 335 (notice). Page 332 manually reviewed for code fields; not a complete electrical review, package-specific ordering table, or board-revision-matched BOM.",
-   "finding": "Page 332 describes the STM32H750 ordering-code fields and defines X as 240 balls, B as 128 Kbytes flash, H as TFBGA ECOPACK2, 6 as -40 to 85 °C and TR as tape-and-reel (not available for all packages). The printed example is “STM32H750XBT6TR”; the same page defines T as LQFP, while page 1 lists LQFP packages through 176 pins and TFBGA240+25. This is an apparent code/package tension in selected extracted text; it is preserved without inferring or repairing a part number. The board-maker ART-Pi metadata record cites STM32H750XBHx, but does not provide a complete orderable suffix, exact populated package/temperature option or board-revision-matched BOM. The datasheet is mirrored in the board-maker repository, not an independent traceable stock or lifecycle source.",
+   "review_scope": "Selected excerpts: PDF pages 1, 2, 3, 332 and 335. PDF page 332 text was reviewed and visually checked from a raster of the hash-verified cached PDF; the board-maker YAML feature text was reviewed. This does not constitute a complete electrical review, board-revision-matched BOM, or confirmation of as-fitted silicon.",
+   "finding": "Visual review of PDF page 332 confirms the ordering legend and its printed generic example “STM32 H 750 X B T 6 TR”. That example is internally inconsistent as a product code: the legend defines X as 240 balls and T as LQFP, so do not treat the example as a verified orderable SKU. Separately, the board-maker YAML feature text (English and Chinese) names STM32H750XBH6 and TFBGA240, while its chip_name field uses the wildcard STM32H750XBHx. The feature-text code is consistent with the page-332 fields: X = 240 balls, B = 128 Kbytes flash, H = TFBGA ECOPACK2, and 6 = -40 to 85 °C. The YAML therefore supplies a specific maker-reported device-code candidate; the datasheet says no packing suffix denotes tray or tube, but the YAML does not select packing. Neither source is a revision-matched populated-board BOM or current lifecycle/stock evidence. The datasheet copy is mirrored in the board-maker repository, not independently authenticated from STMicroelectronics.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
