@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#07130f">
+<title>Segment Rain · DOS fragment scanner</title>
+<style>
+:root{color-scheme:dark;--bg:#07100d;--panel:#0c1b15;--line:#1b3a2a;--green:#71f5a6;--muted:#8ba897;--amber:#ffd27c;--red:#ff8e86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#153b29 0,transparent 55%),var(--bg);color:#d9f3e2;font:14px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}
+main{max-width:1440px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;gap:18px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:16px}.eyebrow{color:var(--green);letter-spacing:.16em;font-size:11px}.top h1{font-size:clamp(24px,4vw,42px);line-height:1.05;margin:8px 0}.sub{color:var(--muted);max-width:800px}.status{color:var(--green);border:1px solid var(--line);padding:7px 10px;border-radius:3px;white-space:nowrap}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0}.controls label{display:flex;align-items:center;gap:7px;color:var(--muted)}input,select,button{background:#091710;border:1px solid #28513b;color:#d9f3e2;border-radius:3px;padding:9px;font:inherit}input[type=search]{min-width:min(340px,70vw)}button{cursor:pointer;color:var(--green)}button:hover,button.active{background:#143522;border-color:var(--green)}button:disabled{opacity:.45;cursor:wait}
+.layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:14px}.panel{background:linear-gradient(145deg,#0d1d15,#08130e);border:1px solid var(--line);border-radius:5px;min-width:0}.panel h2{font-size:13px;color:var(--green);letter-spacing:.12em;margin:0;padding:12px 14px;border-bottom:1px solid var(--line)}.panel-body{padding:12px 14px}.rain{height:490px;overflow:auto;scroll-behavior:smooth;background:#040b08;padding:12px}.segment{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(180px,.8fr);gap:10px;padding:5px 7px;border-bottom:1px solid #10251a;color:#8eb69b}.segment.active{background:#102b1c;box-shadow:inset 2px 0 var(--green);color:#d7ffe5}.segment.hit{background:#2b2a12;color:var(--amber)}.addr{color:#6fd89a}.hex{color:#9bbca6;word-spacing:3px}.asm{color:#d9f3e2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.asm .mn{color:#78d9ff}.meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;padding:8px 14px;border-top:1px solid var(--line)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:0;color:#b8d9c3}.log{height:180px;overflow:auto}.result{max-height:240px;overflow:auto}.hitrow{padding:5px 0;border-bottom:1px solid #183323}.hitrow button{padding:3px 6px;margin-right:6px}.muted{color:var(--muted)}.warning{color:var(--amber)}.good{color:var(--green)}.small{font-size:11px}.full{grid-column:1/-1}.pill{display:inline-block;padding:2px 6px;border:1px solid var(--line);color:var(--muted);margin-right:5px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.rain{height:390px}.segment{grid-template-columns:95px minmax(0,1fr)}.asm{grid-column:2}.top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body><main>
+<header class="top"><div><div class="eyebrow">STATIC REVERSE ENGINEERING / 8086 REAL MODE</div><h1>SEGMENT <span style="color:var(--green)">RAIN</span></h1><p class="sub">A falling, address-preserving scan window for the supplied 176-byte fragment. Search raw bytes and decoded instructions; optionally hand an address to the repository's Ghidra WebAssembly decompiler. Nothing is executed or uploaded.</p></div><div class="status" id="engineStatus">X86 DECODER · READY</div></header>
+<section class="controls">
+<label>Search <input id="query" type="search" placeholder="mnemonic, text, or hex bytes"></label>
+<label>Base <input id="base" value="0x1000" size="9"></label>
+<label>Segment <select id="chunk"><option>8</option><option>16</option><option>32</option></select> bytes</label>
+<label>Speed <select id="speed"><option value="1200">slow</option><option value="650" selected>normal</option><option value="250">fast</option></select></label>
+<button id="play" class="active">PAUSE SCAN</button><button id="step">NEXT SEGMENT</button><button id="rewind">RESTART</button>
+<label class="pill"><input id="showData" type="checkbox" checked> show data rows</label>
+<label class="pill"><input id="upload" type="file" accept=".bin,.com,.exe,.rom,.dat" style="max-width:180px"> load bytes</label>
+</section>
+<div class="layout">
+<section class="panel"><h2>FALLING DISASSEMBLY WINDOW <span class="muted" id="progress"></span></h2><div class="rain" id="rain" aria-live="polite"></div><div class="meta"><span id="range">—</span><span id="counts">—</span></div></section>
+<aside style="display:grid;gap:14px;align-content:start">
+<section class="panel"><h2>SEARCH RESULTS <span class="muted" id="hitCount"></span></h2><div class="panel-body result" id="hits"><span class="muted">Scanning…</span></div></section>
+<section class="panel"><h2>GHIDRA WASM DECOMPILER</h2><div class="panel-body"><div class="controls" style="margin:0 0 8px"><label>Function address <input id="func" value="0x1000" size="10"></label><button id="decompile">DECOMPILE</button></div><div id="ghidraState" class="small muted">Loads the existing local Ghidra WASM bundle only when requested.</div><pre id="cOut" style="margin-top:10px;max-height:300px;overflow:auto">No decompilation requested.</pre></div></section>
+<section class="panel"><h2>SCAN LOG</h2><div class="panel-body log"><pre id="log"></pre></div></section>
+</aside>
+<section class="panel full"><h2>TEXT-GRID TOKENS / KEY CHECK</h2><div class="panel-body"><p class="muted small">Text supplied separately from the machine-code bytes. These strings are searchable here, but are not silently appended to the executable byte stream.</p><pre id="textGrid"></pre></div></section>
+</div>
+<footer class="meta" style="margin-top:16px"><span>Uses js/x86dis.js and js/ghidra-wasm.js from this repository.</span><span>Static analysis only · no sample execution</span></footer>
+</main><script type="module" src="./js/segment-rain.js"></script></body></html>
