@@ -123,7 +123,6 @@ $("chunk").addEventListener("change",()=>{stop();decode();});
 $("base").addEventListener("change",()=>{try{decode();}catch(e){log(e.message);}});
 $("query").addEventListener("input",()=>{renderHits();renderWindow();});
 $("showData").addEventListener("change",renderWindow);
-$("hits").addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b){stop();cursor=Math.floor(Number(b.dataset.jump)/Number($("chunk").value));renderWindow();}});
 $("upload").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;bytes=new Uint8Array(await f.arrayBuffer());stop();decode();log("Loaded local file "+f.name+" ("+bytes.length+" bytes).");});
 $("decompile").addEventListener("click",async()=>{
   const btn=$("decompile");btn.disabled=true;$("ghidraState").textContent="Loading Ghidra WebAssembly and x86 real-mode specifications…";
