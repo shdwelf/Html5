@@ -479,7 +479,7 @@ test('new component checkpoint matches real all-entry projections without rewrit
   assert.equal(component.localValidation.hardwareGeneratedOutputs, manifest.files.length);
   assert.equal(component.localValidation.workbookSheets, validation.workbook_sheets);
   assert.equal(component.localValidation.hardwarePythonCases, 76);
-  assert.equal(component.localValidation.componentPythonCases, 40);
+  assert.equal(component.localValidation.componentPythonCases, 41);
   for (const key of ['remainingSchematicWorkStarted', 'pr274MergeConditionMet', 'procurementApproved', 'newNativePairs', 'ordersOrSellerContactOrConnectedUploads']) {
     assert.equal(component[key], key === 'newNativePairs' ? 0 : false, key);
   }

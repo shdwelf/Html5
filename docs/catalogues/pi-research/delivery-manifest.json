@@ -25,7 +25,7 @@
     },
     {
       "path": "docs/catalogues/pi-component-evidence.json",
-      "sha256": "588ee585f39521aab143818281dca8e5c5f69be6395687d921df856ca5894974"
+      "sha256": "ee546017dc133a9936f135795dd265b7dbebcc8c1857b454d090f7c0e9f15885"
     },
     {
       "path": "docs/catalogues/pi-component-notices/chameleon-CERN-OHL-S-2.0.txt",
@@ -85,11 +85,11 @@
     },
     {
       "path": "tests/test_pi_components.py",
-      "sha256": "d40409a987b8c5dca4bd7c1b29190caa672d34aa593813d70c8b6f811c2e9b13"
+      "sha256": "ba3d7b7e2366e3e1801a855ebdd288bf4e8a7d98350b32585c41ffa5f3e140a0"
     },
     {
       "path": "tests/pi-research-policy.test.mjs",
-      "sha256": "8b7ca4c08dd9b1cf946b1cd35552e82baa6bd1712a911b5ccd010aa0ffff7fc1"
+      "sha256": "13b413b30c59112978749c7c75e656ff8ca67f07efb1c047ece4e4d5fb61eb1f"
     },
     {
       "path": ".github/workflows/pi-hardware-research.yml",
@@ -179,13 +179,13 @@
     },
     {
       "path": "component-coverage.csv",
-      "bytes": 323006,
-      "sha256": "2f72d53ba7b3f39dec3494734bb3ad6406abc6d2febf0d44ee3bb1e292826408"
+      "bytes": 323830,
+      "sha256": "83fd03c7df791c46ea4e19baf1b28621bb77817fc9ac0003deec2c051c37a758"
     },
     {
       "path": "component-document-sources.csv",
-      "bytes": 118033,
-      "sha256": "20260888e4b09c00caa48e807e77fae2fedd439be1aa169bb6ca8c460d3d5728"
+      "bytes": 118036,
+      "sha256": "cf3a32c8f796f9e7b13dc9051e1815c310c000bd264aad6c850089aa8293825e"
     },
     {
       "path": "component-group-coverage.csv",
@@ -209,8 +209,8 @@
     },
     {
       "path": "component-technical-documents.csv",
-      "bytes": 25126,
-      "sha256": "13f1918166d54562c29458e072b0566c14c154bf3790e52f7357b222d526d98b"
+      "bytes": 25921,
+      "sha256": "5c55f2a37cc15aa70c575b044943aee1b34094b241996ec963ba3d569947c3a6"
     },
     {
       "path": "design-external-sources.csv",
@@ -269,8 +269,8 @@
     },
     {
       "path": "pi-hardware-comparison.xlsx",
-      "bytes": 926576,
-      "sha256": "65968454b8f62793e2248cadd1f0c00b1c04711fb631c3af7c57d075c96f414a"
+      "bytes": 927058,
+      "sha256": "1a06f5c51c417d8155cfdbf000af694a3f102360555d017b0bd8c0ea6bbee39a"
     },
     {
       "path": "pi-hardware-research-report.md",

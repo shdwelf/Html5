@@ -3065,7 +3065,7 @@
      "hardwarePythonCases": 76,
      "hardwarePythonFailures": 0,
      "hardwarePythonSkips": 0,
-     "componentPythonCases": 40,
+     "componentPythonCases": 41,
      "componentPythonFailures": 0,
      "componentPythonSkips": 0,
      "unchangedHdlOfflineUnitCasesRerun": 37,
@@ -3076,7 +3076,7 @@
      "cleanNativeSourceDirectoryMaterializedFromRetainedZip": true,
      "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
      "previousBoundedHdlHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
-     "currentHardwareOutputManifestSha256": "844e2d18ea19d0a588bf2bae598778fcee89a1485dbfa2387edd3539eade6197",
+     "currentHardwareOutputManifestSha256": "a1ff08a90b50121d93914cd984f392046c4046329d312671b1abb63f625c2783",
      "previousHdlEvidenceManifestSha256": "aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7",
      "currentHdlEvidenceManifestSha256": "ef346e15d992bd73ac4a794f0acee820a9b79ae7c96a84098295dc2663e161cc",
      "hdlManifestChangeScope": "Only the control-input hash changed for sourcing-first handoff policy; all eight generated RTL/source maps remain byte-identical. No new HDL engineering or fresh GHDL/Yosys/vendor/physical acceptance claimed.",
@@ -3112,40 +3112,46 @@
      "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
     ],
     "latestTranche": {
-     "sourceId": "DOC-RPI-RP2350-OVERVIEW",
-     "paperId": "PAPER-RPI-RP2350-OVERVIEW",
+     "sourceId": "PAPER-LUCKFOX-RV1106",
+     "paperId": "PAPER-LUCKFOX-RV1106",
      "catalogueRows": [
-      "PI0031",
-      "PI0032"
+      "PI0327",
+      "PI0328",
+      "PI0329",
+      "PI0330"
      ],
-     "sourceCommit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
-     "commitDate": "2026-03-06T17:52:49Z",
-     "rootTree": "87b2c9c9f72c90c548486688738165a153316ad6",
-     "blobBytes": 7031,
-     "gitBlobSha1": "2b0a71aa226be114614be4ce730e764842194c6e",
-     "sha256": "95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648",
-     "sourceScope": "Official Raspberry Pi RP2350 chip overview: RP2350 family variants and Pico 2/Pico 2 W naming; exact board chip variant, linked datasheet and KiCad files remain unverified/unacquired.",
-     "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper",
+     "sourceCommit": "fbf6a2bc22ebe02125205cfbae431e5e15267dcf",
+     "sourceCommitDate": "2026-10-20T11:49:36Z",
+     "sourceBytes": 2536052,
+     "sourceSha256": "7f864196abe85c056daab96908d77ca6b6e0e55482bb074c203164d84dab5fe0",
+     "reviewedPages": [
+      16
+     ],
+     "extractionSha256": "178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8",
+     "sourceScope": "Selected p16 order-information table of the previously pinned Luckfox-hosted Rockchip RV1106 datasheet; G2/G3 device packaging/features cross-checked against existing Pi A/AW and B/BW manufacturer page labels.",
+     "newSourceFiles": 0,
+     "newTechnicalDocuments": 0,
+     "newBomLines": 0,
      "newRowsClosed": 0,
      "completeChipSourcing": false,
      "completeProcurementBoms": false,
      "schematicGateChanged": false,
      "commandsAndResults": [
       {
-       "command": "component_sources.acquire([DOC-RPI-RP2350-OVERVIEW], fetch=True, verify_pins=True)",
-       "result": "passed; official GitHub blob fetched to ignored cache and exact commit/root/path, length, Git blob SHA-1 and SHA256 verified"
-      },
-      {
-       "command": "node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs",
-       "result": "20 passed, 0 failed, 0 skipped"
+       "command": ".cache/pi-research-venv/bin/python tools/pi-research/component_documents.py --id PAPER-LUCKFOX-RV1106 --pages 16",
+       "result": "selected page 16 extracted; no embedded actions executed; extraction SHA256 recorded"
       },
       {
        "command": ".cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_components.py -v",
-       "result": "40 passed, 0 failed, 0 skipped"
+       "result": "41 passed, 0 failed, 0 skipped"
       },
       {
        "command": ".cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_research.py -v",
        "result": "76 passed, 0 failed, 0 skipped"
+      },
+      {
+       "command": "node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs",
+       "result": "20 passed, 0 failed, 0 skipped"
       },
       {
        "command": ".cache/pi-research-venv/bin/python tools/pi-research/build.py --check",
@@ -3161,10 +3167,10 @@
       }
      ],
      "remainingGates": [
-      "all 356 entries remain open",
-      "exact Pico 2/Pico 2 W RP2350 orderable silicon variant not established",
-      "linked datasheet and design files not acquired",
-      "no complete BOM, current stock or USVI shipping evidence"
+      "no exact PCB revision or revision-matched assembly BOM",
+      "no eMMC/RF module complete population",
+      "no current retailer stock/MOQ/destination quotes",
+      "all 356 entries remain open"
      ]
     },
     "sourceTrancheHistory": [
@@ -3195,6 +3201,25 @@
       "gitBlobSha1": "2b0a71aa226be114614be4ce730e764842194c6e",
       "sha256": "95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648",
       "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper"
+     },
+     {
+      "sourceId": "PAPER-LUCKFOX-RV1106",
+      "paperId": "PAPER-LUCKFOX-RV1106",
+      "catalogueRows": [
+       "PI0327",
+       "PI0328",
+       "PI0329",
+       "PI0330"
+      ],
+      "sourceCommit": "fbf6a2bc22ebe02125205cfbae431e5e15267dcf",
+      "sourceSha256": "7f864196abe85c056daab96908d77ca6b6e0e55482bb074c203164d84dab5fe0",
+      "reviewedPages": [
+       16
+      ],
+      "extractionSha256": "178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8",
+      "newSourceFiles": 0,
+      "newTechnicalDocuments": 0,
+      "newBomLines": 0
      }
     ]
    }

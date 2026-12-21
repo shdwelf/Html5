@@ -582,10 +582,11 @@
     1,
     2,
     3,
+    16,
     31
    ],
    "pdf_page_count": 31,
-   "extraction_sha256": "c99b6b35a969ce9e8cd5eff091a6a1c9ff60fb936348c54b304b343dccfc4a6d",
+   "extraction_sha256": "178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "fbf6a2bc22ebe02125205cfbae431e5e15267dcf",
@@ -5204,9 +5205,10 @@
    "primary_chip": "RV1106G3",
    "chip_manufacturer": "Rockchip",
    "source_ids": [
-    "LUCKFOX-PI-PLATFORMS"
+    "LUCKFOX-PI-PLATFORMS",
+    "PAPER-LUCKFOX-RV1106"
    ],
-   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM.",
+   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM. Selected page 16 of the repository-mirrored Rockchip datasheet lists RV1106G3 as QFN128; 2Gb DDR3L, 8MP@15FPS per datasheet page 16; still not revision-matched or a complete BOM.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -5217,9 +5219,10 @@
    "primary_chip": "RV1106G3",
    "chip_manufacturer": "Rockchip",
    "source_ids": [
-    "LUCKFOX-PI-PLATFORMS"
+    "LUCKFOX-PI-PLATFORMS",
+    "PAPER-LUCKFOX-RV1106"
    ],
-   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM.",
+   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM. Selected page 16 of the repository-mirrored Rockchip datasheet lists RV1106G3 as QFN128; 2Gb DDR3L, 8MP@15FPS per datasheet page 16; still not revision-matched or a complete BOM.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -5230,9 +5233,10 @@
    "primary_chip": "RV1106G2",
    "chip_manufacturer": "Rockchip",
    "source_ids": [
-    "LUCKFOX-PI-PLATFORMS"
+    "LUCKFOX-PI-PLATFORMS",
+    "PAPER-LUCKFOX-RV1106"
    ],
-   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM.",
+   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM. Selected page 16 of the repository-mirrored Rockchip datasheet lists RV1106G2 as QFN128; 1Gb DDR3L, 5MP@30FPS per datasheet page 16; still not revision-matched or a complete BOM.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -5243,9 +5247,10 @@
    "primary_chip": "RV1106G2",
    "chip_manufacturer": "Rockchip",
    "source_ids": [
-    "LUCKFOX-PI-PLATFORMS"
+    "LUCKFOX-PI-PLATFORMS",
+    "PAPER-LUCKFOX-RV1106"
    ],
-   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM.",
+   "configuration_scope": "A/AW256MB versus B/BW128MB; W models have separate wireless population. No exact RF/eMMC/module ordercode or complete Pi variant BOM. Selected page 16 of the repository-mirrored Rockchip datasheet lists RV1106G2 as QFN128; 1Gb DDR3L, 5MP@30FPS per datasheet page 16; still not revision-matched or a complete BOM.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7363,8 +7368,8 @@
     "PI0329",
     "PI0330"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,31. Not complete electrical review.",
-   "finding": "Family datasheet includes G2/G3 thermal distinction. Initial review did not yet inspect the p16 ordering table; package/ordercode/population acceptance stays open.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3, 16 (order-information/package table), and 31. Page 16 manually reviewed for G2/G3 orderable device/package/features and packing-unit counts; not a complete electrical review or a board-revision-matched BOM.",
+   "finding": "Page 16 order information lists RV1106G2 and RV1106G3 as RoHS QFN128 devices, with 152 pcs per tray, 1,520 per inner box and 9,120 per outer box. It lists a separate RV1106 BGA313 device with 147 pcs per tray, 1,470 per inner box and “8.820 pcs per outer box” as printed. The features distinguish G2 as 1Gb DDR3L / 5 megapixel at 30 FPS and G3 as 2Gb DDR3L / 8 megapixel at 15 FPS. This supports the chip-variant distinction already reported by Luckfox for Pi A/A W (G3) and B/B W (G2), but packaging counts are not supplier stock, MOQ or a board-level BOM. The datasheet is mirrored in Luckfox documentation, not independently authenticated from Rockchip; exact PCB revision and revision-specific fitted population, eMMC, wireless module and complete assembly BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,

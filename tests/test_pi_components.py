@@ -426,6 +426,28 @@ class CanonicalComponentEvidence(unittest.TestCase):
         self.assertEqual(platforms['PI0044']['chip_manufacturer'],'Unisoc')
         self.assertIn('CM2',self.sources['DOC-WALNUTPI-CM1']['finding'])
 
+    def test_luckfox_rv1106_page16_ordering_table_does_not_become_current_stock_or_a_board_bom(self):
+        source=self.sources['PAPER-LUCKFOX-RV1106']
+        paper={p['id']:p for p in self.evidence['papers']}['PAPER-LUCKFOX-RV1106']
+        self.assertEqual(source['extracted_pdf_pages'],[1,2,3,16,31])
+        self.assertEqual(source['extraction_sha256'],'178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8')
+        self.assertEqual(paper['catalogue_row_ids'],['PI0327','PI0328','PI0329','PI0330'])
+        self.assertIn('RV1106G2 and RV1106G3 as RoHS QFN128',paper['finding'])
+        self.assertIn('1Gb DDR3L',paper['finding']);self.assertIn('2Gb DDR3L',paper['finding'])
+        self.assertIn('not supplier stock, MOQ or a board-level BOM',paper['finding'])
+        platforms={r['row_id']:r for r in self.evidence['board_platforms']}
+        for rid,variant in [('PI0327','RV1106G3'),('PI0328','RV1106G3'),('PI0329','RV1106G2'),('PI0330','RV1106G2')]:
+            with self.subTest(row=rid):
+                board=platforms[rid]
+                self.assertEqual(board['primary_chip'],variant)
+                self.assertIn('PAPER-LUCKFOX-RV1106',board['source_ids'])
+                self.assertFalse(board['exact_orderable_mpn_verified'])
+                self.assertFalse(board['complete_chip_sourcing'])
+        self.assertFalse(paper['document_and_board_revision_matched'])
+        self.assertFalse(paper['complete_electrical_review'])
+        self.assertEqual(self.tables['counts']['complete_procurement_boms'],0)
+        self.assertEqual(self.tables['counts']['schematic_prerequisites_met'],0)
+
     def test_artpi_metadata_and_unassigned_chip_documents_are_not_an_assembly_bom(self):
         platforms={r['row_id']:r for r in self.evidence['board_platforms']}
         art=platforms['PI0347'];self.assertEqual(art['chip_manufacturer'],'STMicroelectronics')
