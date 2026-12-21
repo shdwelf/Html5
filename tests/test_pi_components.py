@@ -452,6 +452,12 @@ class CanonicalComponentEvidence(unittest.TestCase):
         platforms={r['row_id']:r for r in self.evidence['board_platforms']}
         art=platforms['PI0347'];self.assertEqual(art['chip_manufacturer'],'STMicroelectronics')
         self.assertIn('STM32H750XBHx',art['primary_chip']);self.assertFalse(art['exact_orderable_mpn_verified'])
+        ordering=self.sources['PAPER-ARTPI-STM32H750']
+        self.assertEqual(ordering['extracted_pdf_pages'],[1,2,3,332,335])
+        paper=next(p for p in self.evidence['papers'] if p['id']=='PAPER-ARTPI-STM32H750')
+        self.assertIn('X as 240 balls',paper['finding'])
+        self.assertIn('code/package tension',paper['finding'])
+        self.assertFalse(paper['document_and_board_revision_matched'])
         metadata=self.sources['DOC-ARTPI-HARDWARE-METADATA']
         self.assertIn('Rev.A',metadata['finding']);self.assertIn('D1/D3',metadata['finding'])
         tree=self.sources['DOC-ARTPI-README']['resource_tree_observation']

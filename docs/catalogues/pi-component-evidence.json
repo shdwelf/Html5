@@ -625,10 +625,11 @@
     1,
     2,
     3,
+    332,
     335
    ],
    "pdf_page_count": 335,
-   "extraction_sha256": "21d32ff7d2b736ebd0364d69a76e4afe4891262882b933a0cb23f553d25e81f1",
+   "extraction_sha256": "6ba301e3a7156b8be3d81294cef9cb4a898d652bb37292734c54ca980353d319",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "d46b683271294eeb1a47973ec4e8a48d410a115c",
@@ -5262,9 +5263,10 @@
    "chip_manufacturer": "STMicroelectronics",
    "source_ids": [
     "DOC-ARTPI-HARDWARE-METADATA",
-    "DOC-ARTPI-README"
+    "DOC-ARTPI-README",
+    "PAPER-ARTPI-STM32H750"
    ],
-   "configuration_scope": "Maker SDK board metadata only: Rev.A versus V1.5 hardware directory unresolved; AP6212 module and extension boards are separate from exact internal chips. No full procurement BOM/native hardware/rights/stock approval. LED metadata has duplicate/inconsistent labels; no inferred corrected reference list.",
+   "configuration_scope": "Maker SDK board metadata only: Rev.A versus V1.5 hardware directory unresolved; AP6212 module and extension boards are separate from exact internal chips. No full procurement BOM/native hardware/rights/stock approval. LED metadata has duplicate/inconsistent labels; no inferred corrected reference list. Selected manufacturer datasheet page 332 explains partial order-code fields; Art-Pi metadata remains STM32H750XBHx and lacks a complete suffix/revision-specific package/population. A code/package discrepancy in the extracted ordering example is retained unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7385,8 +7387,8 @@
    "catalogue_row_ids": [
     "PI0347"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,335. Not complete electrical review.",
-   "finding": "335PDF pages versus printed334 pagination. Historical production-data headline is NOT current lifecycle. Family/package variants/ordering page not yet fully reviewed; generic family title not complete board BOM.",
+   "review_scope": "Selected extracted page excerpts only: 1, 2, 3, 332 (ordering-information code legend) and 335 (notice). Page 332 manually reviewed for code fields; not a complete electrical review, package-specific ordering table, or board-revision-matched BOM.",
+   "finding": "Page 332 describes the STM32H750 ordering-code fields and defines X as 240 balls, B as 128 Kbytes flash, H as TFBGA ECOPACK2, 6 as -40 to 85 °C and TR as tape-and-reel (not available for all packages). The printed example is “STM32H750XBT6TR”; the same page defines T as LQFP, while page 1 lists LQFP packages through 176 pins and TFBGA240+25. This is an apparent code/package tension in selected extracted text; it is preserved without inferring or repairing a part number. The board-maker ART-Pi metadata record cites STM32H750XBHx, but does not provide a complete orderable suffix, exact populated package/temperature option or board-revision-matched BOM. The datasheet is mirrored in the board-maker repository, not an independent traceable stock or lifecycle source.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
