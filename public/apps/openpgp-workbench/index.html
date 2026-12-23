@@ -56,6 +56,7 @@
           <button class="tab" id="keygen-tab" type="button" role="tab" aria-selected="false" aria-controls="keygen-panel" data-tab="keygen-panel" tabindex="-1">Create key</button>
           <button class="tab" id="keyring-tab" type="button" role="tab" aria-selected="false" aria-controls="keyring-panel" data-tab="keyring-panel" tabindex="-1">Public keyring</button>
           <button class="tab" id="recovery-tab" type="button" role="tab" aria-selected="false" aria-controls="recovery-panel" data-tab="recovery-panel" tabindex="-1">Recover passphrase</button>
+          <button class="tab" id="ssh-keyscan-tab" type="button" role="tab" aria-selected="false" aria-controls="ssh-keyscan-panel" data-tab="ssh-keyscan-panel" tabindex="-1">SSH fingerprints</button>
         </div>
 
         <section id="encrypt-panel" class="panel" role="tabpanel" aria-labelledby="encrypt-tab" data-panel="encrypt-panel">
@@ -389,6 +390,34 @@
               </div>
             </div>
           </form>
+        </section>
+
+        <section id="ssh-keyscan-panel" class="panel" role="tabpanel" aria-labelledby="ssh-keyscan-tab" data-panel="ssh-keyscan-panel" hidden>
+          <h3>SSH host-key fingerprints</h3>
+          <p class="panel-intro">Paste OpenSSH <code>ssh-keyscan</code> output, an OpenSSH <code>.pub</code> line, or a <code>known_hosts</code> key line. This local tool hashes the exact SSH public-key blob with SHA-256; it does not open network connections or import private keys.</p>
+          <div class="notice" role="note"><strong>Scanning is not authentication.</strong> A key returned by <code>ssh-keyscan</code> is unauthenticated and may be supplied by an attacker. Independently obtain the expected key/fingerprint from the host administrator or another trusted channel before using it as a PuTTY host-key pin. OpenPGP fingerprints and SSH fingerprints are different formats.</div>
+          <div class="field-heading">
+            <label for="ssh-keyscan-input">Public SSH key lines</label>
+            <span class="field-hint">Local only · up to 64 KiB / 128 lines · private keys are rejected</span>
+          </div>
+          <textarea id="ssh-keyscan-input" rows="8" maxlength="65536" autocomplete="off" autocapitalize="none" spellcheck="false" dir="ltr" placeholder="# example.org:22 SSH-2.0-OpenSSH_9.x&#10;example.org ssh-ed25519 AAAA… comment"></textarea>
+          <div class="field key-input-field">
+            <label for="ssh-keyscan-file">Optional local text input (.pub, ssh-keyscan output, or known_hosts)</label>
+            <input id="ssh-keyscan-file" type="file" accept=".pub,.txt,.known_hosts,text/plain">
+            <p id="ssh-keyscan-file-status" class="field-hint" role="status">No file selected. Content is read locally only; no upload or network scan.</p>
+          </div>
+          <div class="form-actions">
+            <button id="calculate-ssh-fingerprints" class="button button-primary" type="button">Calculate SHA-256 fingerprints</button>
+            <button id="clear-ssh-keyscan" class="button button-quiet" type="button">Clear</button>
+          </div>
+          <p id="ssh-keyscan-status" class="status-message" role="status" aria-live="polite">No key parsed yet. Paste or load public-key lines, then calculate.</p>
+          <div class="output-block">
+            <label for="ssh-keyscan-result">Parsed public keys and fingerprints</label>
+            <textarea id="ssh-keyscan-result" rows="8" readonly autocomplete="off" spellcheck="false" dir="ltr" placeholder="Host<TAB>key type<TAB>SHA256 fingerprint"></textarea>
+            <div class="output-actions">
+              <button class="button button-secondary" type="button" data-copy="ssh-keyscan-result" data-status="ssh-keyscan-status">Copy fingerprint report</button>
+            </div>
+          </div>
         </section>
       </section>
 

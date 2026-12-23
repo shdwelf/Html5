@@ -18,10 +18,7 @@ public final class SessionConfig {
         this.username = username == null ? "" : username.trim();
         if (!USER.matcher(this.username).matches())
             throw new IllegalArgumentException("Enter a username (1–64 ASCII letters, numbers, underscore, dot or hyphen; no leading hyphen).");
-        String number = port == null ? "" : port.trim();
-        if (!number.matches("[0-9]{1,5}")) throw new IllegalArgumentException("Port must be 1–65535.");
-        this.port = Integer.parseInt(number);
-        if (this.port < 1 || this.port > 65535) throw new IllegalArgumentException("Port must be 1–65535.");
+        this.port = parsePort(port);
         String fingerprint = pin == null ? "" : pin.trim();
         if (!PIN.matcher(fingerprint).matches()) throw new IllegalArgumentException("A complete SHA256: server host-key fingerprint is required. Obtain it from the administrator over a trusted channel.");
         byte[] decoded = Base64.getDecoder().decode(fingerprint.substring(7));
@@ -31,7 +28,15 @@ public final class SessionConfig {
         this.hostKey = canonical;
     }
 
-    private static String validateHost(String input) {
+    static int parsePort(String input) {
+        String number = input == null ? "" : input.trim();
+        if (!number.matches("[0-9]{1,5}")) throw new IllegalArgumentException("Port must be 1–65535.");
+        int value = Integer.parseInt(number);
+        if (value < 1 || value > 65535) throw new IllegalArgumentException("Port must be 1–65535.");
+        return value;
+    }
+
+    static String validateHost(String input) {
         String host = input;
         if (host.startsWith("[") && host.endsWith("]")) host = host.substring(1, host.length() - 1);
         if (host.isEmpty() || host.length() > 253) throw new IllegalArgumentException("Enter a hostname or IP address, without a URL or username.");

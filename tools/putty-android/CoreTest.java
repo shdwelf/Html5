@@ -25,6 +25,18 @@ public final class CoreTest {
         check(sdf.host.equals("tty.sdf.org") && sdf.port == 22 && sdf.hostKey.equals(PIN), "SDF parameters parsed without DNS or login");
         check(new SessionConfig("[2001:db8::1]", "65535", "_test-user.1", PIN + "=").host.equals("2001:db8::1"), "IPv6 and padded canonical SHA256 accepted");
         check(new SessionConfig("127.0.0.1", "00022", "new", PIN).port == 22, "Explicit local synthetic server parameters accepted");
+        String syntheticEd25519 = "AAAAC3NzaC1lZDI1NTE5AAAAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f";
+        String syntheticLine = "test.invalid ssh-ed25519 " + syntheticEd25519 + " synthetic fixture";
+        java.util.List<SshPublicKey.Key> parsed = SshPublicKey.parse("# scan metadata\n" + syntheticLine + "\n");
+        check(parsed.size() == 1 && parsed.get(0).host.equals("test.invalid") && parsed.get(0).algorithm.equals("ssh-ed25519"), "ssh-keyscan public line parsed without connecting");
+        check(parsed.get(0).fingerprint.equals("SHA256:ZkAslGjFiUHdGf/WUL8rQvkib4PTvQatUV0OUQSncCA"), "SHA-256 fingerprint uses the complete SSH public-key blob");
+        check(SshPublicKey.parse("ssh-ed25519 " + syntheticEd25519).get(0).host.isEmpty(), "OpenSSH .pub line accepted without host field");
+        check(SshPublicKey.parse("@revoked test.invalid ssh-ed25519 " + syntheticEd25519).get(0).host.equals("test.invalid"), "known_hosts marker does not replace its host label");
+        check(SshPublicKey.parse(syntheticLine + "\nother.invalid ssh-ed25519 " + syntheticEd25519).size() == 1, "Duplicate public-key fingerprints collapsed across lines");
+        for (String badKey : new String[]{"host ssh-ed25519 !!!!", "host ssh-rsa " + syntheticEd25519, "-----BEGIN OPENSSH PRIVATE KEY-----", "SHA256:" + "A".repeat(43), "x".repeat(SshPublicKey.MAX_INPUT_CHARS + 1)}) {
+            try { SshPublicKey.parse(badKey); throw new AssertionError("Accepted invalid SSH key fixture"); }
+            catch (IllegalArgumentException expected) { check(true, "Reject malformed, mismatched, private or oversized key input " + tests); }
+        }
         String[] args = sdf.arguments();
         check(Arrays.equals(args, new String[]{"-ssh","-2","-t","-noagent","-a","-x","-noshare","-P","22","-l","testuser","-hostkey",PIN,"tty.sdf.org"}), "Only SSH2, exact pin, disabled agent/X11/sharing and explicit destination flags");
         args[0] = "-telnet";

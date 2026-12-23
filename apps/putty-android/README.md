@@ -14,8 +14,15 @@ cryptography are not rewritten. The Windows/GTK PuTTY GUI is **not** ported.
   terminal escape sequences and bounds output to 32,768 UTF-16 code units.
   Use simple line-based commands, not full-screen editors, menus or tmux.
 - SSH2 with a **mandatory complete SHA-256 host-key fingerprint**, obtained over
-  an independently trusted channel. No wildcard accept, TOFU bypass, telnet or
-  HTTP fallback. Wrong keys must fail before a password prompt.
+  an independently trusted channel. The app accepts pasted OpenSSH `.pub`,
+  `known_hosts` or `ssh-keyscan` public-key lines, fingerprints the exact SSH
+  wire-format blob, and can copy a selected fingerprint into the pin field only
+  after an explicit warning/confirmation. A separate one-shot Android-native
+  Plink handshake probe reports an observed fingerprint without sending a
+  password or private key; it is not OpenSSH `ssh-keyscan`, and its result is
+  unauthenticated. Independently verify any candidate before using it as a pin.
+  No wildcard accept, TOFU bypass, telnet or HTTP fallback. Wrong pins must fail
+  before a password prompt.
 - Password / keyboard-interactive input goes through a PTY, **not argv, an
   environment variable, saved profile or app log**. The user must wait for the
   expected prompt and keep **Mask input** selected for secrets. The remote host
