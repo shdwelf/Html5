@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "status": "built-apk-with-synthetic-android-integration-controls",
-  "sourceCommit": "cf84be50547cd4507a2bc5b732af9f525b6d92be",
-  "buildRun": "https://github.com/shdwelf/Html5/actions/runs/45839948669",
+  "sourceCommit": "0c9c9ab43db9d9a7d42c354c23f893edf3443fdd",
+  "buildRun": "https://github.com/shdwelf/Html5/actions/runs/51336568464",
   "buildRunAttempt": "1",
   "applicationId": "org.html5.putty",
   "versionName": "0.1.0-putty0.85",
   "minSdk": 28,
   "targetSdk": 35,
   "apk": "unofficial-putty-0.85-review.apk",
-  "apkBytes": 792988,
-  "apkSha256": "644b8c16d1a1fdf8cf77f336434d310b5075bc10304d7b9a3e91b132a314a9cd",
-  "debugCertificateSha256": "a6251b98d1ca1b4020bd530e6fd1cf78f3478c43df3f030e02f76bc0776fb446",
+  "apkBytes": 805860,
+  "apkSha256": "ac89ac0678cd07ef6a0d1a405f8859dd5e930e6a55a64cfedc6d48c79dc3e761",
+  "debugCertificateSha256": "6fc03e2ba44e10ce432b1797a8690aa0d5f385da456622fad9c3729de55d8305",
   "signing": "Disposable runner debug certificate; APK v2 verified; not a production identity",
   "androidDebuggable": false,
   "permissions": [
@@ -56,7 +56,7 @@
       "loadAlignmentAtLeast16KiB": true
     }
   ],
-  "coreControlsPassed": 96,
+  "coreControlsPassed": 106,
   "androidInstrumentedControlsPassed": 8,
   "androidTests": [
     "org.html5.putty.ActivitySafetyTest.backgroundAndRecreationDoNotRestoreInputOrOutput",
