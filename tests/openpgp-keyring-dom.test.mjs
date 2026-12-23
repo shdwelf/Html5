@@ -251,7 +251,7 @@ test("keyboard tabs remain accessible and insecure contexts cannot re-enable cry
     assert.equal(ui.get("capability-warning").hidden, false);
     for (const button of ui.window.document.querySelectorAll("[data-crypto-submit]")) assert.equal(button.disabled, true);
     ui.get("encrypt-tab").dispatchEvent(new ui.window.KeyboardEvent("keydown", { key: "End", bubbles: true }));
-    assert.equal(ui.get("recovery-tab").getAttribute("aria-selected"), "true"); assert.equal(ui.get("recovery-panel").hidden, false);
+    assert.equal(ui.get("ssh-keyscan-tab").getAttribute("aria-selected"), "true"); assert.equal(ui.get("ssh-keyscan-panel").hidden, false);
     ui.get("clear-all").click();
     for (const button of ui.window.document.querySelectorAll("[data-crypto-submit]")) assert.equal(button.disabled, true);
   } finally { ui.dom.window.close(); }
