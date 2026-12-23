@@ -7,11 +7,11 @@ Verified using v4 scheme (APK Signature Scheme v4): false
 Verified for SourceStamp: false
 Number of signers: 1
 Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 6fc03e2ba44e10ce432b1797a8690aa0d5f385da456622fad9c3729de55d8305
-Signer #1 certificate SHA-1 digest: 98c98c5cf774f5b3fb9a3cfaf891479120de90a6
-Signer #1 certificate MD5 digest: bd8119ec6d20f869b5b77001c7b8519b
+Signer #1 certificate SHA-256 digest: 14c9d8655badedb43de59415e561297c094abdea9e959be358e2dce6df95464d
+Signer #1 certificate SHA-1 digest: c162ae9abd70fec52e33c8e756ee2e9f0ffd20f3
+Signer #1 certificate MD5 digest: 90c441ec86a0c54b0dd99e0ea8433718
 Signer #1 key algorithm: RSA
 Signer #1 key size (bits): 2048
-Signer #1 public key SHA-256 digest: 8f28ceb69aa6dfa083a1375d106867bc77c6bf66d622bd592961eb075f20b174
-Signer #1 public key SHA-1 digest: 4c969f1b0587cbafcd825b07693d485e2ee6db2d
-Signer #1 public key MD5 digest: d8cfe555c017bcc596fd082e29d5166b
+Signer #1 public key SHA-256 digest: b72a1855ffdd7ba5cbd0a9be827eb0262507a519013d54cfcab8daa2baddee8c
+Signer #1 public key SHA-1 digest: b2329428bc4cb440433f555bb3617f77d5567761
+Signer #1 public key MD5 digest: df03b2790dcadc50d5a872d4bd79d8ec
