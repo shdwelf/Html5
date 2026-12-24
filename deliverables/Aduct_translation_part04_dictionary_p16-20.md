@@ -161,9 +161,9 @@ The priestly garments worn by a priest during prayer and liturgy. The term gener
 
 A Canaanite city between Lachish and Gath. Joshua destroyed it (Joshua 10:29–30). Before the army of Sennacherib was struck by the angel of the Lord, Sennacherib attacked Libnah (2 Kings 19:8). [Some words and the final reference are corrupted in the OCR.]
 
-## Page 19 — Not recoverable from OCR
+## Page 19 — Illustrations (visual transcription)
 
-The OCR for this page has very low confidence and consists mostly of fragments from a diagram or chart, with only scattered words. I have not attempted to reconstruct a translation from those fragments. This page needs visual transcription from the scan.
+The scan shows two numbered plates under the running head “Clothing”: an upper plate of six figures in historical garments and a lower plate of four sandals. The captions identify the figures and footwear by numbered examples, but several small Amharic words are too blurred for confident reading. The visible details are recorded in `deliverables/Aduct_visual_transcriptions_p19_p58_p125.md`; specific ethnic or period labels are deliberately left uncertain rather than guessed.
 
 ## Page 20
 
@@ -244,4 +244,4 @@ A wealthy city in Asia. It was known for black wool used for clothing and for a 
 
 ## Translation progress
 
-Pages 1–10 are in `deliverables/Aduct_translation_part01_front_matter.md`; pages 11–12 in `deliverables/Aduct_translation_part02_dictionary_p11-12.md`; and pages 13–15 in `deliverables/Aduct_translation_part03_dictionary_p13-15.md`. This installment covers pages 16–20, with page 19 explicitly left for visual transcription. Pages 21–287 remain. All installments are draft translations from OCR and require expert review.
+**Final status (2026-11-17):** Provisional English drafts cover printed pages 1–287 in parts 01–57. A structural and consistency pass checked page-range coverage, sequence, part headings and obvious duplicated or missing sections. Visual scan notes for p. 19 and transcriptions of the charts on pp. 58 and 125 are in `deliverables/Aduct_visual_transcriptions_p19_p58_p125.md`. The p. 19 illustration captions and the map appendix remain partly illegible/uncertain. The translation remains provisional and has not received independent, qualified Amharic-English review; all flagged names, measurements, historical claims and citations should be checked before publication.

@@ -88,4 +88,4 @@ The New Testament mentions nine members of this family:
 
 ## Translation progress
 
-Pages 1–10 are in `deliverables/Aduct_translation_part01_front_matter.md`. This installment translates pages 11–12. Pages 13–287 remain. Entries and reference citations should be checked against the page images and reviewed by a competent Amharic-English reader before publication.
+**Final status (2026-11-17):** Provisional English drafts cover printed pages 1–287 in parts 01–57. A structural and consistency pass checked page-range coverage, sequence, part headings and obvious duplicated or missing sections. Visual scan notes for p. 19 and transcriptions of the charts on pp. 58 and 125 are in `deliverables/Aduct_visual_transcriptions_p19_p58_p125.md`. The p. 19 illustration captions and the map appendix remain partly illegible/uncertain. The translation remains provisional and has not received independent, qualified Amharic-English review; all flagged names, measurements, historical claims and citations should be checked before publication.

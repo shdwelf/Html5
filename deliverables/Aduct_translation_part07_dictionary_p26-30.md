@@ -186,10 +186,4 @@ God commanded Israel to offer five kinds of sacrifices: burnt offerings, grain o
 
 ## Translation progress
 
-Pages 1–10: `deliverables/Aduct_translation_part01_front_matter.md`  
-Pages 11–12: `deliverables/Aduct_translation_part02_dictionary_p11-12.md`  
-Pages 13–15: `deliverables/Aduct_translation_part03_dictionary_p13-15.md`  
-Pages 16–20: `deliverables/Aduct_translation_part04_dictionary_p16-20.md`  
-Pages 21–22: `deliverables/Aduct_translation_part05_dictionary_p21-22.md`  
-Pages 23–25: `deliverables/Aduct_translation_part06_dictionary_p23-25.md`  
-This installment covers pages 26–30. Pages 31–287 remain. All installments are draft translations from OCR and require expert review.
+**Final status (2026-11-17):** Provisional English drafts cover printed pages 1–287 in parts 01–57. A structural and consistency pass checked page-range coverage, sequence, part headings and obvious duplicated or missing sections. Visual scan notes for p. 19 and transcriptions of the charts on pp. 58 and 125 are in `deliverables/Aduct_visual_transcriptions_p19_p58_p125.md`. The p. 19 illustration captions and the map appendix remain partly illegible/uncertain. The translation remains provisional and has not received independent, qualified Amharic-English review; all flagged names, measurements, historical claims and citations should be checked before publication.

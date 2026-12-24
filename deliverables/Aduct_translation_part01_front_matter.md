@@ -205,3 +205,7 @@ There are two systems for numbering the Psalms. This dictionary follows the numb
 ## Work remaining
 
 This is the first working installment, not a complete translation. The image-rights subject lists on pp. 5 and 7 and the alphabet chart on p. 10 need direct visual checking; the remaining dictionary entries on pp. 11–287 have not yet been translated. Biblical names, verse references, specialized terms and low-confidence OCR should receive review by a competent Amharic-English reader before publication.
+
+## Translation progress
+
+**Final status (2026-11-17):** Provisional English drafts cover printed pages 1–287 in parts 01–57. A structural and consistency pass checked page-range coverage, sequence, part headings and obvious duplicated or missing sections. Visual scan notes for p. 19 and transcriptions of the charts on pp. 58 and 125 are in `deliverables/Aduct_visual_transcriptions_p19_p58_p125.md`. The p. 19 illustration captions and the map appendix remain partly illegible/uncertain. The translation remains provisional and has not received independent, qualified Amharic-English review; all flagged names, measurements, historical claims and citations should be checked before publication.
