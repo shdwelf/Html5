@@ -265,7 +265,23 @@
     "tools/utility-restoration/notices/feather-MIT.txt",
     "tools/utility-restoration/notices/acorn-AUTHORS.txt",
     "tests/acme-restoration.test.mjs",
-    "tests/acme-restoration-browser.mjs"
+    "tests/acme-restoration-browser.mjs",
+    "apps/zip_offline_viewer.html",
+    "tools/utility-restoration/zip-viewer.mjs",
+    "tools/utility-restoration/zip-viewer-runtime.mjs",
+    "tests/zip-viewer-restoration.test.mjs",
+    "tests/zip-viewer-restoration-browser.mjs",
+    "apps/kryptos_vrml.html",
+    "tools/utility-restoration/kryptos.mjs",
+    "tools/utility-restoration/kryptos-runtime.mjs",
+    "tools/utility-restoration/kryptos-data.mjs",
+    "tests/kryptos-restoration.test.mjs",
+    "tests/kryptos-restoration-browser.mjs",
+    "apps/vincennes-command-viewer.html",
+    "tools/utility-restoration/vincennes.mjs",
+    "tools/utility-restoration/vincennes-runtime.mjs",
+    "tests/vincennes-restoration.test.mjs",
+    "tests/vincennes-restoration-browser.mjs"
    ],
    "work": "Use the ignored source inventory to take one complete authorized utility at a time; separate local functions, live-service dependencies and unbuilt entry shells.",
    "acceptance": [
@@ -392,10 +408,10 @@
      "resolvedDefect": "German die option made the select 343px wide in a 320px viewport. Bound the real control with max-width:100%; unchanged no-horizontal-overflow assertion passes."
     }
    },
-   "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer and the complete retained ACME local adaptation are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows and full shell/data with adopted exact legitimate dependencies/notices; authored operations/files/buffers/notes, honest illustrations and explicit security/network/native refusals have real unit/Chromium evidence. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open. Owner order proceeds next to the separate hardware research workstream, then independent reviews/approvals.",
+   "implementation": "Dice/8-Ball (offline en/de/es UI), Quine Viewer, the complete retained ACME local adaptation, the ZIP audit & repair viewer and the Kryptos reference scene are implemented for ignored local review, not new public apps. ACME preserves all 23 registry rows/17 routes/six manual-only rows; ZIP viewer preserves its complete audit/structure/preview/export shell with the shared bounded worker parser; Kryptos preserves its complete 11-sculpture scene/database/simulator with an explicit-start reviewed renderer and 2D fallback. Original bytes/variants remain unexecuted and unchanged. Other dependency utilities/portals, wallet/ENS/Banano work and all independent rights/security/public/full-native/device gates remain open.",
    "nextActions": [
-    "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine and complete retained ACME local adaptation, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
-    "Follow currentOwnerSequence: complete the ACME local checkpoint, then perform concrete per-model hardware research under pi-hardware-price-shipping-eagle before the outstanding independent reviews/approvals. Keep unknown quotes/native/proprietary/rights blockers explicit.",
+    "Preserve and reverify delivered Dice/8-Ball (offline en/de/es), Quine, complete retained ACME, ZIP viewer and Kryptos local adaptations, original bytes and scoped controls; do not reopen them as unimplemented, count demos/refusals/manuals as full ports or close the dependency task/library-wide translation.",
+    "Follow currentOwnerSequence: continue one complete authorized utility at a time from the 204-file ignored inventory, then perform concrete per-model hardware research under pi-hardware-price-shipping-eagle before the outstanding independent reviews/approvals. Keep unknown quotes/native/proprietary/rights blockers explicit.",
     "Do not count local implementation or registry source identity/full notices as a public catalogue/source-rights, vulnerability or full native-source audit. Accounting remains 196 artifacts /177 pending reviews.",
     "Wallet/ENS/Banano variants and all rights/security/public/native/device/language approvals remain separate. No invented services, quotes/CAD or self-certified independent authority."
    ],
@@ -601,11 +617,11 @@
       "factorYieldEvery": 2048,
       "parentWorkerDeadlineMs": 4000,
       "countdownMaxSeconds": 86400,
-      "dateYears": "0001\u20139999"
+      "dateYears": "0001–9999"
      },
      "runtimeThirdPartyDependencies": [],
      "hostOnlyBuilder": "Existing esbuild 0.28.2 under the exact Quine source/license lock; browser fixture inputs are exactly three authored files. No original React/DOM/Scheduler/icon/CSS library ran.",
-     "independentControls": "19,703 exhaustive nonnegative rational inputs plus negative variants; prime sieve/products 1\u2013999; Zeller/leap/epoch/date controls and timezone subprocesses. Separate CPython fractions oracle on 1,200 deterministic large signed rationals found zero mismatches, not extra test cases.",
+     "independentControls": "19,703 exhaustive nonnegative rational inputs plus negative variants; prime sieve/products 1–999; Zeller/leap/epoch/date controls and timezone subprocesses. Separate CPython fractions oracle on 1,200 deterministic large signed rationals found zero mismatches, not extra test cases.",
      "pythonOracleReceipt": ".cache/acme-core/python-fractions-receipt.json",
      "actualBrowserScope": "Five original internal computational/client/worker fixture workflows, not suite UI: actual workers/operations, completed HTML download/exact readback/offline reboot with leading/trailing Unicode whitespace, actual fixed four-second termination of original synthetic infinite worker, cancel/stale/disposal and URL cleanup. Zero unexpected requests/CSP/errors/storage accesses.",
      "retainedInitialUnitReceipt": ".cache/acme-core/unit-initial.tap",
@@ -1571,6 +1587,157 @@
      "log": ".cache/pi-research-followup/logs/final-regression/node-post-metadata.tap",
      "scope": "Repeated after final queue/history/handoff-count metadata edits; utility runtime and hardware canonical inputs unchanged from the completed combined run."
     }
+   },
+   "thirdCandidate": {
+    "source": "apps/zip_offline_viewer.html",
+    "bytes": 48697,
+    "sha256": "a6217a1d5aa5cc6295835fd67b7f7c6ef0489e71ded8c4b3950439699b0afb2c",
+    "state": "implemented-locally-release-blocked",
+    "publicReleaseApproved": false,
+    "scope": "Complete retained header/sidebar/dropzone/toolbar/viewer/footer shell and original CSS. All original tools remain: multi-file sidebar/filter, offline diagnostics, project structure detection, linked preview, repaired standalone export, HTML5 audit, per-file binary identification, collapsible sidebar and live byte counter. Original best-effort main-thread ZIP decoder, adler-wrap inflate (fake empty adler), active srcdoc previews and mutable counters are replaced by the shared data-only quine-core worker parser (8s hard deadline, exact bounds, CRC/path/structure verification) and an inert reviewed runtime: previews rebuild DOM with scripts/handlers/forms/javascript: URLs stripped, exports inline verified internal assets as data URLs, zero storage/network/npm runtime dependencies. Original bytes never executed or changed. Not hostile-archive containment, an independent security audit, source-rights approval or public/native acceptance.",
+    "initialStaticFindings": {
+     "inlineScriptBytes": 39480,
+     "externalResourceLinks": 0,
+     "fakeAdlerWrapInflate": true,
+     "noCrcVerification": true,
+     "activeSrcdocPreviews": true,
+     "fullSourceReviewed": false
+    },
+    "nextActions": [
+     "Reverify the complete immutable source, deterministic build/check, exact authored-source pins, zero-dependency provenance and all unit + mandatory actual Chromium controls (boot-inert, parse/filter, inert preview, audit/diagnostics/binary-id, repaired export download, corrupt/traversal refusal, stop/clear/sidebar/visibility teardown).",
+     "Keep the archive-data-only stance: no invented live services, no hostile-containment claim, no public catalog entry. Preserve original bytes hash-pinned; do not substitute a launcher shell or inflate counts.",
+     "Follow owner order to the next unblocked utility and the outstanding rights/security/native/public reviews/approvals; tests do not supply those authorities."
+    ],
+    "staticReview": null,
+    "implementedLocally": true,
+    "executedLocallyByRepositoryAgent": true,
+    "publicCatalogAdded": false,
+    "localizedDependency": {
+     "npmRuntimeDependencies": 0,
+     "sharedParser": "tools/utility-restoration/quine-core.mjs (repository-authored)",
+     "inflate": "browser native raw-DEFLATE DecompressionStream",
+     "originalCdnByteEqualityClaimed": false
+    }
+   },
+   "zipViewerCheckpointRegression": {
+    "state": "passed-local-working-tree-only",
+    "branch": "arena/74f27a74-html5",
+    "scope": "ZIP audit & repair viewer local restoration only: immutable source pins, deterministic build/check, shared bounded parser refusal matrix, zero-dependency provenance and complete-shell retention. Node run executed here; actual Chromium controls are authored and run in CI (backlog-app-restoration-review) with real Chromium. Not original/private execution, whole-repository/native/rights/security acceptance.",
+    "node": {
+     "command": "node --test tests/zip-viewer-restoration.test.mjs",
+     "cases": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "chromium": {
+     "command": "node tests/zip-viewer-restoration-browser.mjs",
+     "cases": 7,
+     "note": "Authored mandatory actual-Chromium suite (boot-inert, parse/filter, inert preview, audit/diagnostics/binary-id, repaired export download, corrupt/traversal refusal, stop/clear/sidebar/visibility teardown); sandbox Chromium does not launch locally, so it executes in CI.",
+     "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
+    }
+   },
+   "fourthCandidate": {
+    "source": "apps/kryptos_vrml.html",
+    "bytes": 64441,
+    "sha256": "f2b0b06689000a94b0588b80127712aca34f205bf44275008c1b01036dff9e6e",
+    "state": "implemented-locally-release-blocked",
+    "publicReleaseApproved": false,
+    "scope": "Complete retained Kryptos reference scene: full head/CSS/HUD/loading/info-panel shell, verbatim 11-sculpture database (descriptions/plaintext/ciphertext/clues, exact 97-char K4, Kryptos custom alphabet), retained WebGL shaders/geometry/camera/auto-rotate, 2D overlay (labels, floating ciphertext ring, particles), minimap, HUD tabs/navigation and cipher simulator (Vigenere/Caesar/transposition/Playfair). Original active runtime contains a LATENT syntax error (unescaped apostrophe in single-quoted \"Ge'ez\" string) so it NEVER boots; it is never executed or re-emitted. Reviewed runtime rebuilds rendering with explicit START/STOP, hidden-tab/context-loss stop, honest 2D-canvas fallback when WebGL is unavailable, neutralized inline handlers/blocking alert/external research link, and inert reviewed simulator. One minimal data-transcription repair escapes the Ge'ez apostrophe so the retained bytes parse; no factual content changed. Zero npm runtime deps, hash-only script CSP, no storage/network/persistence. Curated informational reference only: NOT a CIA/NSA-affiliated app, cryptographic authority, WebXR guarantee, or confirmation of any K4/K5 plaintext.",
+    "initialStaticFindings": {
+     "inlineScriptBytes": 35517,
+     "latentSyntaxError": "unescaped apostrophe in single-quoted Ge'ez string (original never boots)",
+     "externalLinks": 1,
+     "inlineHandlers": [
+      "onclick",
+      "onchange",
+      "oninput"
+     ],
+     "blockingAlertOnNoWebgl": true,
+     "autoStartRender": true,
+     "fullSourceReviewed": false
+    },
+    "nextActions": [
+     "Reverify the complete immutable source, deterministic build/check, exact authored-source pins, zero-dependency provenance, verbatim 11-entry database and all unit + mandatory actual Chromium controls (idle boot, explicit WebGL start/stop, 2D fallback, 11-tab rebuild, simulator, HUD/keyboard, hidden-tab teardown).",
+     "Keep the informational-only stance: no CIA/NSA affiliation, cryptographic authority, K4/K5 plaintext/method confirmation, WebXR guarantee or public catalog entry. Preserve original bytes hash-pinned and never executed.",
+     "Follow owner order to the next unblocked utility and the outstanding rights/security/native/public reviews/approvals; tests do not supply those authorities."
+    ],
+    "staticReview": null,
+    "implementedLocally": true,
+    "executedLocallyByRepositoryAgent": true,
+    "publicCatalogAdded": false,
+    "localizedDependency": {
+     "npmRuntimeDependencies": 0,
+     "renderer": "browser-native raw WebGL + 2D canvas fallback (repository-authored)",
+     "originalCdnByteEqualityClaimed": false
+    }
+   },
+   "kryptosCheckpointRegression": {
+    "state": "passed-local-working-tree-only",
+    "branch": "arena/74f27a74-html5",
+    "scope": "Kryptos reference scene local restoration only: immutable source pins, deterministic build/check, verbatim 11-entry database, latent-syntax-error finding, explicit-start WebGL/2D-fallback renderer, inert simulator and zero-dependency provenance. Node run executed here; actual Chromium controls are authored and run in CI. Not original/private execution, CIA/NSA affiliation, cryptographic authority or whole-repository/native/rights/security acceptance.",
+    "node": {
+     "command": "node --test tests/kryptos-restoration.test.mjs",
+     "cases": 7,
+     "failed": 0,
+     "skipped": 0
+    },
+    "chromium": {
+     "command": "node tests/kryptos-restoration-browser.mjs",
+     "cases": 7,
+     "note": "Authored mandatory actual-Chromium suite (idle boot, explicit WebGL start/stop frame lifecycle, 2D fallback rendering, 11-tab rebuild, simulator, HUD/keyboard, hidden-tab teardown); sandbox Chromium does not launch locally, so it executes in CI.",
+     "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
+    }
+   },
+   "fifthCandidate": {
+    "source": "apps/vincennes-command-viewer.html",
+    "bytes": 18133,
+    "sha256": "7c5a9f3cf78c9a47c724ed87a69c6b6aebfe59f40b254244dd87b646b75d5b02",
+    "state": "implemented-locally-release-blocked",
+    "publicReleaseApproved": false,
+    "scope": "Complete retained Nimitz Graybook vector plot: full head/CSS/shell/controls/canvas and both verbatim extract datasets (Formosa/Leyte Vol 5 + Savo/NHHC, 12 fixes) retained. Unlike prior candidates the original runtime parses clean (no latent syntax error) and has zero external scripts/handlers/storage/network, so it is retained as the reviewed inert renderer rather than fully replaced. The original auto-render on load is gated to explicit REPLOT; CLEAR/STOP and hidden-tab wipe the canvas. The pasted-log textarea is bounded (64 KiB / 512 fixes) and parsed as inert data only (pipe-delimited or JSON array), never fetched, stored or evaluated. Theater selector (formosa=7, savo=5, all=12), vector scale, ASCII table toggle, hover fix readout, dashed tracks, course/speed vectors and legend all remain. Zero npm runtime deps, hash-pinned script CSP, no storage/network/persistence. Educational reconstruction from cited extract positions: NOT a complete official track chart, navigation product or historical-authority endorsement.",
+    "initialStaticFindings": {
+     "inlineScriptBytes": null,
+     "externalResourceLinks": 0,
+     "fetchXhrImport": 0,
+     "inlineHandlers": 0,
+     "storage": 0,
+     "scripts": 1,
+     "styles": 1,
+     "latentSyntaxError": false,
+     "autoStartRender": true,
+     "fullSourceReviewed": true
+    },
+    "nextActions": [
+     "Reverify the complete immutable source, deterministic build/check, exact authored-source pins, zero-dependency provenance, verbatim 12-fix datasets and all unit + mandatory actual Chromium controls (idle boot, explicit REPLOT render, theater counts, CLEAR/STOP wipe, ASCII toggle/disclaimer, bounded parser refusal, hidden-tab teardown, zero network/storage).",
+     "Keep the educational-reconstruction stance: not a complete official track chart, navigation product or historical-authority endorsement; no public catalog entry. Preserve original bytes hash-pinned and never auto-executed on load.",
+     "Follow owner order to the next unblocked utility and the outstanding rights/security/native/public reviews/approvals; tests do not supply those authorities."
+    ],
+    "staticReview": null,
+    "implementedLocally": true,
+    "executedLocallyByRepositoryAgent": true,
+    "publicCatalogAdded": false,
+    "localizedDependency": {
+     "npmRuntimeDependencies": 0,
+     "renderer": "browser-native 2D canvas (repository-authored reviewed runtime)",
+     "originalCdnByteEqualityClaimed": false
+    }
+   },
+   "vincennesCheckpointRegression": {
+    "state": "passed-local-working-tree-only",
+    "branch": "arena/74f27a74-html5",
+    "scope": "Vincennes/Nimitz Graybook vector plot local restoration only: immutable source pins, deterministic build/check, verbatim 12-fix datasets, clean-parse finding (no latent syntax error), explicit-REPLOT renderer, bounded inert log parser and zero-dependency provenance. Node run executed here; actual Chromium controls are authored and run in CI. Not original/private execution, an official track chart, navigation product, historical-authority endorsement or whole-repository/native/rights/security acceptance.",
+    "node": {
+     "command": "node --test tests/vincennes-restoration.test.mjs",
+     "cases": 8,
+     "failed": 0,
+     "skipped": 0
+    },
+    "chromium": {
+     "command": "node tests/vincennes-restoration-browser.mjs",
+     "cases": 7,
+     "note": "Authored mandatory actual-Chromium suite (idle boot, explicit REPLOT real-pixel render, CLEAR/STOP wipe to uniform background, theater counts 7/5, ASCII toggle/disclaimer, oversized-log refusal, zero network/storage, hidden-tab teardown); sandbox Chromium does not launch locally, so it executes in CI.",
+     "wiredInto": ".github/workflows/backlog-app-restoration-review.yml"
+    }
    }
   },
   {
@@ -1679,7 +1846,7 @@
     "Confirm current lifecycle, traceable quantity-one stock, MOQ/carrier/packaging and exact condition/variant. New component leads do not enter board-price subtotals or change existing price/carrier observations. Both KingshillVI00850 and FrederikstedVI00840 charges remain unknown without separate exact evidence.",
     "Preserve reference labels and publisher/commit/retrieval/dispatch chronology independently. Read the trusted current session date; do not hardcode a date from a prior handoff, infer retrieval time from a host clock or replay one-shot cache writers.",
     "Regenerate deterministic all356 coverage, BOM-line/document/source tables, workbook/report/backlog; run offline build/check plus component, original hardware and corpus-policy controls. Preserve exact original catalogue/sourceZIP and all historical price/design/carrier observations.",
-    "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL \u2192 National Instruments \u2192 MATLAB \u2192 actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
+    "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL → National Instruments → MATLAB → actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
    ],
    "acceptance": [
     "All356 entry chip-sourcing/whitepaper-and-technical-document/full-BOM prerequisites must be genuinely resolved before further schematic work. Family/platform labels and source BOM transcriptions without revision, full MPN/package/ratings/population, rights and lifecycle/stock/MOQ/carrier review do not satisfy this gate.",
@@ -2825,10 +2992,10 @@
      "open_entries": 356,
      "platform_label_rows": 131,
      "platform_labels_are_complete_chip_sourcing": false,
-     "byte_verified_source_files": 86,
-     "byte_verified_source_bytes": 72857741,
-     "sources": 108,
-     "technical_documents": 39,
+     "byte_verified_source_files": 88,
+     "byte_verified_source_bytes": 72871260,
+     "sources": 110,
+     "technical_documents": 41,
      "actual_whitepapers": 2,
      "blocked_pdf_text_extractions": 5,
      "parsed_bom_tables": 3,
@@ -2852,17 +3019,25 @@
     "newNativePairs": 0,
     "ordersOrSellerContactOrConnectedUploads": false,
     "sourceIntegrity": {
-     "filesWithActualCommitRootDirectoryPathMembershipCheck": 86,
+     "filesWithActualCommitRootDirectoryPathMembershipCheck": 88,
      "method": "GitHub-commit-root-and-directory-tree-membership",
      "alsoChecked": [
       "exact-byte-length",
       "Git-blob-SHA1",
       "SHA256"
      ],
-     "cachedFilesRehashedOfflineThisCheckpoint": 86,
-     "cachedBytesRehashed": 72857741,
+     "cachedFilesRehashedOfflineThisCheckpoint": 0,
+     "cachedBytesRehashed": 0,
      "thirdPartyPdfOriginalsOrExcerptsPubliclyBundled": false,
-     "sourceIntegrityIsManufacturerStockRightsOrElectricalApproval": false
+     "sourceIntegrityIsManufacturerStockRightsOrElectricalApproval": false,
+     "totalBytesWithPinnedIdentity": 72871260,
+     "cumulativePreviouslyAndCurrentlyRehashedFiles": 88,
+     "cumulativePreviouslyAndCurrentlyRehashedBytes": 72871260,
+     "newFilesFetchedAndPinVerifiedThisTranche": 1,
+     "newBytesFetchedAndVerifiedThisTranche": 7031,
+     "latestTrancheVerificationMethod": "Maintained component_sources.acquire with fetch=True and verify_pins=True; exact commit/root/path membership, byte length, Git blob SHA-1 and SHA256.",
+     "priorRound97CachedFilesRehashedOffline": 1,
+     "priorRound97CachedBytesRehashed": 6488
     },
     "bomReextraction": {
      "boundedPublicSourceTables": 3,
@@ -2890,7 +3065,7 @@
      "hardwarePythonCases": 76,
      "hardwarePythonFailures": 0,
      "hardwarePythonSkips": 0,
-     "componentPythonCases": 38,
+     "componentPythonCases": 41,
      "componentPythonFailures": 0,
      "componentPythonSkips": 0,
      "unchangedHdlOfflineUnitCasesRerun": 37,
@@ -2901,7 +3076,7 @@
      "cleanNativeSourceDirectoryMaterializedFromRetainedZip": true,
      "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
      "previousBoundedHdlHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
-     "currentHardwareOutputManifestSha256": "9e0c87c983085da7676132a7a6a776c006ad5999671c0d91a8a777a5521e4d01",
+     "currentHardwareOutputManifestSha256": "a1ff08a90b50121d93914cd984f392046c4046329d312671b1abb63f625c2783",
      "previousHdlEvidenceManifestSha256": "aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7",
      "currentHdlEvidenceManifestSha256": "ef346e15d992bd73ac4a794f0acee820a9b79ae7c96a84098295dc2663e161cc",
      "hdlManifestChangeScope": "Only the control-input hash changed for sourcing-first handoff policy; all eight generated RTL/source maps remain byte-identical. No new HDL engineering or fresh GHDL/Yosys/vendor/physical acceptance claimed.",
@@ -2934,7 +3109,118 @@
      "Resolve Chameleon memory/quantity/AXP identity and Lizard mirror quantity/MPN/alias/author-revision conflicts. TINY200r3 remains unmatched.",
      "Complete per-populated-reference manufacturer/full MPN/package/ratings/tolerance/DNP, real typed documents and lifecycle/authorized quantity-one stock/MOQ/carrier research. Keep Confidential/encrypted/proprietary/unavailable sources explicit.",
      "Both Kingshill00850 and Frederiksted00840 seller/basket charges remain unknown, not zero; no contact/recipient/transaction authorization inferred.",
-     "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL \u2192 NI \u2192 MATLAB \u2192 actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
+     "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
+    ],
+    "latestTranche": {
+     "sourceId": "PAPER-LUCKFOX-RV1106",
+     "paperId": "PAPER-LUCKFOX-RV1106",
+     "catalogueRows": [
+      "PI0327",
+      "PI0328",
+      "PI0329",
+      "PI0330"
+     ],
+     "sourceCommit": "fbf6a2bc22ebe02125205cfbae431e5e15267dcf",
+     "sourceCommitDate": "2026-10-20T11:49:36Z",
+     "sourceBytes": 2536052,
+     "sourceSha256": "7f864196abe85c056daab96908d77ca6b6e0e55482bb074c203164d84dab5fe0",
+     "reviewedPages": [
+      16
+     ],
+     "extractionSha256": "178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8",
+     "sourceScope": "Selected p16 order-information table of the previously pinned Luckfox-hosted Rockchip RV1106 datasheet; G2/G3 device packaging/features cross-checked against existing Pi A/AW and B/BW manufacturer page labels.",
+     "newSourceFiles": 0,
+     "newTechnicalDocuments": 0,
+     "newBomLines": 0,
+     "newRowsClosed": 0,
+     "completeChipSourcing": false,
+     "completeProcurementBoms": false,
+     "schematicGateChanged": false,
+     "commandsAndResults": [
+      {
+       "command": ".cache/pi-research-venv/bin/python tools/pi-research/component_documents.py --id PAPER-LUCKFOX-RV1106 --pages 16",
+       "result": "selected page 16 extracted; no embedded actions executed; extraction SHA256 recorded"
+      },
+      {
+       "command": ".cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_components.py -v",
+       "result": "41 passed, 0 failed, 0 skipped"
+      },
+      {
+       "command": ".cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_research.py -v",
+       "result": "76 passed, 0 failed, 0 skipped"
+      },
+      {
+       "command": "node --test tests/backlog-handoff.test.mjs tests/pi-research-policy.test.mjs",
+       "result": "20 passed, 0 failed, 0 skipped"
+      },
+      {
+       "command": ".cache/pi-research-venv/bin/python tools/pi-research/build.py --check",
+       "result": "passed; all 44 output contents, retained hashes and manifest inputs match offline rebuild"
+      },
+      {
+       "command": "git diff --check",
+       "result": "passed; node --check tools/wikiinajar/public-corpus-policy.mjs also passed"
+      },
+      {
+       "command": "node --test tests/business-banking-policy.test.mjs tests/pi-research-policy.test.mjs tests/backlog-handoff.test.mjs tests/gusd-research-guide.test.mjs tests/wikiinajar.test.mjs tests/pi-hdl-policy.test.mjs",
+       "result": "62 passed, 0 failed, 0 skipped"
+      }
+     ],
+     "remainingGates": [
+      "no exact PCB revision or revision-matched assembly BOM",
+      "no eMMC/RF module complete population",
+      "no current retailer stock/MOQ/destination quotes",
+      "all 356 entries remain open"
+     ]
+    },
+    "sourceTrancheHistory": [
+     {
+      "sourceId": "DOC-RPI-RP2040-OVERVIEW",
+      "paperId": "PAPER-RPI-RP2040-OVERVIEW",
+      "catalogueRows": [
+       "PI0027",
+       "PI0028",
+       "PI0029",
+       "PI0030"
+      ],
+      "sourceCommit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+      "blobBytes": 6488,
+      "gitBlobSha1": "9de509e1f21fcca7266a51a809ae13e2091ac853",
+      "sha256": "1c6b2481cc48e7801b3a926b4a56da932dc3b9f1ae73b94141791d523b3cad22",
+      "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper"
+     },
+     {
+      "sourceId": "DOC-RPI-RP2350-OVERVIEW",
+      "paperId": "PAPER-RPI-RP2350-OVERVIEW",
+      "catalogueRows": [
+       "PI0031",
+       "PI0032"
+      ],
+      "sourceCommit": "4cd2a62e2eed2fc26f5637d6415419f581cd2f47",
+      "blobBytes": 7031,
+      "gitBlobSha1": "2b0a71aa226be114614be4ce730e764842194c6e",
+      "sha256": "95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648",
+      "addedTechnicalDocumentKind": "board-documentation-not-datasheet-or-whitepaper"
+     },
+     {
+      "sourceId": "PAPER-LUCKFOX-RV1106",
+      "paperId": "PAPER-LUCKFOX-RV1106",
+      "catalogueRows": [
+       "PI0327",
+       "PI0328",
+       "PI0329",
+       "PI0330"
+      ],
+      "sourceCommit": "fbf6a2bc22ebe02125205cfbae431e5e15267dcf",
+      "sourceSha256": "7f864196abe85c056daab96908d77ca6b6e0e55482bb074c203164d84dab5fe0",
+      "reviewedPages": [
+       16
+      ],
+      "extractionSha256": "178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8",
+      "newSourceFiles": 0,
+      "newTechnicalDocuments": 0,
+      "newBomLines": 0
+     }
     ]
    }
   }

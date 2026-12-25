@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple open-book glyph, drawn from the reader's accent palette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#161D27"
+        android:pathData="M0,0h48v48h-48z" />
+    <path
+        android:fillColor="#5EC1FF"
+        android:pathData="M8,10c5.33,-2 10.67,-2 16,0c5.33,-2 10.67,-2 16,0v28c-5.33,-2 -10.67,-2 -16,0c-5.33,-2 -10.67,-2 -16,0z" />
+    <path
+        android:fillColor="#161D27"
+        android:pathData="M10,13.5c4.22,-1.58 8.44,-1.58 12.66,0v21c-4.22,-1.58 -8.44,-1.58 -12.66,0z" />
+    <path
+        android:fillColor="#161D27"
+        android:pathData="M25.34,13.5c4.22,-1.58 8.44,-1.58 12.66,0v21c-4.22,-1.58 -8.44,-1.58 -12.66,0z" />
+    <path
+        android:fillColor="#5EC1FF"
+        android:pathData="M12,17h9v1.6h-9zM12,20.5h9v1.6h-9zM12,24h9v1.6h-9zM27,17h9v1.6h-9zM27,20.5h9v1.6h-9zM27,24h9v1.6h-9z" />
+</vector>

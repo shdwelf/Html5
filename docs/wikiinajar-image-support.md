@@ -29,15 +29,17 @@ The build script compiles source patches against the original 0.8 jar and
 repackages the full installation:
 
 1. `WikiLink` recognizes `img:`, `image:`, and `djvu:` namespaces. It produces
-   escaped local `<img>` markup for supported raster files and an accessible
-   DjVu figure with a persistent download link for `.djvu`/`.djv` files.
-2. `ImageController` serves only supported image/DjVu suffixes beneath
+   escaped local `<img>` markup for supported raster **and SVG** files and an
+   accessible DjVu figure with a persistent download link for `.djvu`/`.djv`
+   files. SVG is embedded only via `<img>`, never inlined into page markup.
+2. `ImageController` serves only supported image/SVG/DjVu suffixes beneath
    `public/docs/image`. Canonical-path checks reject `..`, traversal, and
    symlinks that resolve outside the image directory.
 3. The patched server registers `ImageController`. The static skin controller
    also checks canonical paths before opening resources.
 4. `ControllerResponse` supplies correct case-insensitive MIME types for the
-   supported raster formats, DjVu, JavaScript modules, WebAssembly, and JSON.
+   supported raster formats, SVG (`image/svg+xml`), DjVu, JavaScript modules,
+   WebAssembly, and JSON.
 5. The skin loads a vendored MIT-licensed `djvu-rs` 0.42.0 WebAssembly decoder.
    DjVu placeholders are activated lazily near the viewport, render one page
    at a time, and include previous/next controls. The download link remains
@@ -51,6 +53,7 @@ Wikitext examples:
 ```text
 [[image:diagram.png|Diagram alt text]]
 [[img:maps/toronto.webp|Map of Toronto]]
+[[image:vector-demo.svg|Vector drawing alt text]]
 [[djvu:reference.djvu|Read the reference]]
 ```
 
@@ -72,12 +75,14 @@ Java server smoke test.
 Validation completed:
 
 - The rebuilt jar boots under the recovered Temurin JDK. Java assertions cover
-  `img:`, `image:`, and `djvu:` markup, output escaping, traversal rejection,
-  unsupported suffixes, and case-insensitive MIME selection.
+  `img:`, `image:`, and `djvu:` markup, SVG embedding via `<img>`, output
+  escaping, traversal rejection, unsupported suffixes, and case-insensitive
+  MIME selection (including `image/svg+xml`).
 - The packaged demo server returned HTTP 200 for the demo article. The rendered
-  XML contained one raster `<img>` and one DjVu viewer figure; the code examples
-  stayed literal. PNG/DjVu/JavaScript/WebAssembly routes returned their expected
-  MIME types, and image/static-path traversal probes returned 404.
+  XML contained a raster `<img>`, an SVG `<img>`, and a DjVu viewer figure; the
+  code examples stayed literal. PNG/SVG/DjVu/JavaScript/WebAssembly routes
+  returned their expected MIME types (`/image/show/vector-demo.svg` →
+  `image/svg+xml`), and image/static-path traversal probes returned 404.
 - `node --test tests/wikiinajar-djvu.test.mjs` passed. Full `npm test` passed:
   34 Vitest files / 300 tests, plus 183 Node tests passed and 5 optional Node
   tests were skipped.
@@ -92,6 +97,13 @@ Validation completed:
 - The image endpoint does not accept remote URLs and does not add image-upload
   functionality. User-provided files must be copied into the local image
   directory.
+- SVG is embedded only through an `<img>` tag, which renders the drawing in the
+  browser's image context and does **not** execute scripts, run event handlers,
+  or follow script links contained in the file. SVG markup is never inlined
+  into a wiki page. This protection covers the embedded case: opening an SVG
+  URL directly in a top-level tab renders it as a standalone document, so only
+  trusted SVG files should be placed in the operator-controlled image
+  directory, and the local server must not be exposed to the public Internet.
 - Browser rendering requires modern JavaScript, WebAssembly, and Canvas. The
   original file can still be downloaded without the viewer.
 

@@ -61,6 +61,30 @@ try {
       assert.equal(await page.$eval("#download-private-key", (element) => element.disabled), true);
       assert.deepEqual(external, []);
     });
+    await test("real Chromium calculates an SSH host-key SHA-256 fingerprint from local ssh-keyscan text only", async () => {
+      await page.click("#ssh-keyscan-tab");
+      const key = "AAAAC3NzaC1lZDI1NTE5AAAAIAABAgMEBQYHCAkKCwwNDg8QERITFBUWFxgZGhscHR4f";
+      await field("ssh-keyscan-input", `# scan comment\nexample.invalid ssh-ed25519 ${key} fixture\n`);
+      await page.click("#calculate-ssh-fingerprints");
+      await page.waitForFunction(() => document.getElementById("ssh-keyscan-status").dataset.kind === "success");
+      assert.equal(await page.$eval("#ssh-keyscan-result", (element) => element.value), "example.invalid\tssh-ed25519\tSHA256:ZkAslGjFiUHdGf/WUL8rQvkib4PTvQatUV0OUQSncCA");
+      assert.deepEqual(external, [], "local fingerprinting performs no active scan or external request");
+      const fixturePath = join(directory, "synthetic-ssh-host.pub");
+      await writeFile(fixturePath, `example.invalid ssh-ed25519 ${key} fixture\n`);
+      await (await page.$("#ssh-keyscan-file")).uploadFile(fixturePath);
+      await page.waitForFunction(() => document.getElementById("ssh-keyscan-file-status").textContent.includes("loaded locally"));
+      assert.equal(await page.$eval("#ssh-keyscan-input", (element) => element.value), `example.invalid ssh-ed25519 ${key} fixture\n`);
+      await page.click("#calculate-ssh-fingerprints");
+      await page.waitForFunction(() => document.getElementById("ssh-keyscan-status").dataset.kind === "success");
+      assert.match(await page.$eval("#ssh-keyscan-result", (element) => element.value), /SHA256:ZkAslGjFiUHdGf\/WUL8rQvkib4PTvQatUV0OUQSncCA/);
+      await field("ssh-keyscan-input", "-----BEGIN OPENSSH PRIVATE KEY-----");
+      await page.click("#calculate-ssh-fingerprints");
+      await page.waitForFunction(() => document.getElementById("ssh-keyscan-status").dataset.kind === "error");
+      assert.equal(await page.$eval("#ssh-keyscan-result", (element) => element.value), "");
+      await page.click("#clear-ssh-keyscan");
+      assert.equal(await page.$eval("#ssh-keyscan-input", (element) => element.value), "");
+      assert.equal(await page.$eval("#ssh-keyscan-result", (element) => element.value), "");
+    });
     await test("real Chromium offers above-8192 sizes but refuses expensive generation without its separate opt-in", async () => {
       await page.click("#keygen-tab");
       assert.equal(await page.$eval("#key-rsa-bits", (element) => element.value), "3072");
@@ -257,7 +281,7 @@ try {
     await test("mobile tabs fit, real keyboard navigation works and no page/external-request errors occurred", async () => {
       await page.setViewport({ width: 360, height: 800 });
       await page.focus("#encrypt-tab"); await page.keyboard.press("End");
-      assert.equal(await page.$eval("#recovery-tab", (element) => element.getAttribute("aria-selected")), "true");
+      assert.equal(await page.$eval("#ssh-keyscan-tab", (element) => element.getAttribute("aria-selected")), "true");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.click("#keygen-tab");
       await page.screenshot({ path: join(directory, "workbench-mobile.png"), fullPage: true });

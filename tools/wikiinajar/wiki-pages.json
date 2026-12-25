@@ -1,69 +1,69 @@
 {
-  "syncedOn": "2026-11-07",
+  "syncedOn": "2026-12-18",
   "rule": "newest 9 dated notes in docs/",
   "pages": [
     {
-      "page": "24v-rj11-homeplug-greenphy-i2plctr-2-review-2026-11-07",
-      "source": "docs/24v-rj11-homeplug-greenphy-i2plctr-2-review-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 7589,
-      "sha256": "53c7021e76e7ffdcee32e4e0dbdecc832c99fbd381853098ed081ac999b86df1"
+      "page": "wikiinajar-original-documents-2026-12-18",
+      "source": "docs/wikiinajar-original-documents-2026-12-18.md",
+      "date": "2026-12-18",
+      "bytes": 4465,
+      "sha256": "2b76c5536c67346668265a842a40d79650a60722878443c106b56161758e519e"
     },
     {
-      "page": "ace-delta-history-crc-fix-2026-11-07",
-      "source": "docs/ace-delta-history-crc-fix-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 3919,
-      "sha256": "bddc6a0736b1dbfbf4521ef5df80a049704fa2dca0761187e7c56221cc9f1658"
+      "page": "gpub-library-conversion-2026-12-17",
+      "source": "docs/gpub-library-conversion-2026-12-17.md",
+      "date": "2026-12-17",
+      "bytes": 4684,
+      "sha256": "c4b8937d544e9dd38c8a28070236b306ad27390dc07194d55d8c07edb225945b"
     },
     {
-      "page": "age-pgpony-local-recipe-review-2026-11-07",
-      "source": "docs/age-pgpony-local-recipe-review-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 8151,
-      "sha256": "ca5a1e6ddf15c02cec6b8328669a23f63675fbcb200814c63b22050797b04234"
+      "page": "epub-to-gpub-conversion-2026-12-16",
+      "source": "docs/epub-to-gpub-conversion-2026-12-16.md",
+      "date": "2026-12-16",
+      "bytes": 4566,
+      "sha256": "8b2eed80beaaf114260e42bd72e7cb82e60ee7f5c8f2470ceaf67bc3e8bd5e3d"
     },
     {
-      "page": "backlog-execution-round-64-2026-11-07",
-      "source": "docs/backlog-execution-round-64-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 8367,
-      "sha256": "73f81e9fb4e72e4d23b361a3835ca6e67571233c5022a9364800bddf57521b07"
+      "page": "file-classification-and-image-status-2026-12-16",
+      "source": "docs/file-classification-and-image-status-2026-12-16.md",
+      "date": "2026-12-16",
+      "bytes": 5540,
+      "sha256": "ca82880b8937423cd1c13a1e7ad421211839fb978b1f9d7296302d10e51903c2"
     },
     {
-      "page": "backlog-execution-round-65-2026-11-07",
-      "source": "docs/backlog-execution-round-65-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 5686,
-      "sha256": "f06aa0487d2a1ef5fefd88260edc9b5052711f5f71e3455b0101eee11a448d2e"
+      "page": "2600-public-software-review-2026-11-17",
+      "source": "docs/2600-public-software-review-2026-11-17.md",
+      "date": "2026-11-17",
+      "bytes": 16012,
+      "sha256": "27e6c74e00c65f72bf686baee0fafba490c11dea7c25b9ed9fd6d249d49d2d01"
     },
     {
-      "page": "cyberchef-elgamal-multiplicative-demo-2026-11-07",
-      "source": "docs/cyberchef-elgamal-multiplicative-demo-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 3665,
-      "sha256": "31ed4c000b2aa3ed62a4ace3799ed07abd6c40381ca0b2fd4a8521245d7c8f09"
+      "page": "android-ssh-apk-size-comparison-2026-11-17",
+      "source": "docs/android-ssh-apk-size-comparison-2026-11-17.md",
+      "date": "2026-11-17",
+      "bytes": 10154,
+      "sha256": "9b08f01b1897d913ab9f8c24724bedcfdf6d4f9a55ada4b63aa46f26590ca29c"
     },
     {
-      "page": "openpgp-keyserver-working-list-2026-11-07",
-      "source": "docs/openpgp-keyserver-working-list-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 12131,
-      "sha256": "42f577461d7edd8604b9fe736aff8ec8c62cb8105681b6bf416d7073dd33fbcd"
+      "page": "android-vpn-i2p-kodachi-research-2026-11-17",
+      "source": "docs/android-vpn-i2p-kodachi-research-2026-11-17.md",
+      "date": "2026-11-17",
+      "bytes": 25278,
+      "sha256": "b82ae4758108ebf34cf1d7072166442980a73bb7d2fda62f3e59ebce5cdb7b65"
     },
     {
-      "page": "wideband-nmu-public-evidence-2026-11-07",
-      "source": "docs/wideband-nmu-public-evidence-2026-11-07.md",
-      "date": "2026-11-07",
-      "bytes": 7315,
-      "sha256": "a0051495a0c0ddb23825c3cc7086dce59cf38492b1da033b3e42ed083a3705c9"
+      "page": "armstrong-madison-cipher-review-2026-11-17",
+      "source": "docs/armstrong-madison-cipher-review-2026-11-17.md",
+      "date": "2026-11-17",
+      "bytes": 20838,
+      "sha256": "e08153bbf030ae5c8353fdc208f818c801d847fd84bb75ae4ba7189fdb634eb2"
     },
     {
-      "page": "algorithm-engineering-guidance-2026-11-05",
-      "source": "docs/algorithm-engineering-guidance-2026-11-05.md",
-      "date": "2026-11-05",
-      "bytes": 4145,
-      "sha256": "e0f91ea5a9fb19a96f08d69b96068b3982129f761667ce6ed98c8b3ab1e3da03"
+      "page": "backlog-execution-round-79-2026-11-17",
+      "source": "docs/backlog-execution-round-79-2026-11-17.md",
+      "date": "2026-11-17",
+      "bytes": 4120,
+      "sha256": "386bc50bbd5d72b1a3eac4af2a86be65198e74afc7033d45622d39868537274d"
     }
   ]
 }

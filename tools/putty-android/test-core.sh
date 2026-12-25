@@ -6,5 +6,6 @@ mkdir -p "$OUT"
 javac --release 17 -d "$OUT" \
     "$ROOT/apps/putty-android/app/src/main/java/org/html5/putty/SessionConfig.java" \
     "$ROOT/apps/putty-android/app/src/main/java/org/html5/putty/PlainTerminal.java" \
+    "$ROOT/apps/putty-android/app/src/main/java/org/html5/putty/SshPublicKey.java" \
     "$ROOT/tools/putty-android/CoreTest.java"
 java -cp "$OUT" org.html5.putty.CoreTest

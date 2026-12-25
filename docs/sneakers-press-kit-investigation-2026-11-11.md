@@ -64,7 +64,13 @@ As validated in `tests/sneakers-press-kit.test.mjs` and `tests/sneakers-press-ki
 
 ---
 
-## 4. Backlog Task Resolution
+## 4. Drive Xena backup audit (2026-11-17)
+
+The separate `sneakers-press-kit-xena.zip` backup was downloaded through the authorized Drive connector and inspected without extracting files to host paths or executing any member. The ZIP has 228 entries: 227 Xena binary-object wrappers plus `MANIFEST.json`. It uses ZIP method 8 (Deflate) throughout, carries no ZIP-encryption flags, and passes the archive CRC check. Every wrapper's SHA-256 agrees with the archive manifest and the tracked `docs/xena/sneakers-grasp/` copy. The 227 payloads are the original promotional ZIP, two DOS executables, and 224 GRASP resources. A public-safe full inventory is maintained at [`docs/github-wiki/Sneakers-Xena-Backup-Catalog.md`](github-wiki/Sneakers-Xena-Backup-Catalog.md); the private Drive link and ID are not recorded here.
+
+This audit does not imply support for arbitrary raw `.GL`/`.EXE` inputs or execution of those files. ZIP Deflate (method 8), ZIP encryption, ACE, and Luby Transform parity are separate format/security/recovery layers and must not be conflated.
+
+## 5. Backlog Task Resolution
 
 - **T2.2**: **Completed**. Internet Archive preservation provenance, physical sleeve artifact records, and retro gaming press coverage thoroughly documented.
 - **T2.3**: **Completed**. Webxdc package verified against `headline-harry.xdc` architectural layout, input focus handling confirmed, and automated test suite passes 7/7.

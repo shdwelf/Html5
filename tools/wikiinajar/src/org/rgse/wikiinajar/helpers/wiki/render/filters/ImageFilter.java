@@ -28,6 +28,19 @@ import java.util.Set;
  */
 public final class ImageFilter {
     private static final String IMAGE_ROUTE = "/image/show/";
+    /**
+     * Extensions embedded with an {@code <img>} tag. This set is named for its
+     * original raster-only contents, but it also carries {@code svg}: an SVG
+     * referenced through {@code <img src>} is rendered by the browser in its
+     * image context, which does NOT execute scripts, follow script links, or
+     * run event handlers inside the SVG. SVG is therefore embedded only via
+     * {@code <img>} here — never inlined into the page markup — so an attacker
+     * controlled SVG cannot inject active content into a wiki page. (Opening
+     * the image URL directly in a top-level tab is a separate, operator
+     * controlled concern: the image directory has no upload endpoint, so only
+     * trusted SVG files should be copied into it, and the local server must
+     * not be exposed to the public Internet.)
+     */
     private static final Set<String> RASTER_EXTENSIONS = new HashSet<String>();
 
     static {
@@ -38,12 +51,13 @@ public final class ImageFilter {
         RASTER_EXTENSIONS.add("webp");
         RASTER_EXTENSIONS.add("bmp");
         RASTER_EXTENSIONS.add("avif");
+        RASTER_EXTENSIONS.add("svg");
     }
 
     private ImageFilter() {
     }
 
-    /** Render a raster image, or a DjVu reader when the file is DjVu. */
+    /** Render an embeddable image (raster or SVG), or a DjVu reader when the file is DjVu. */
     public static String renderImage(String source, String altText) {
         return render(source, altText, false);
     }

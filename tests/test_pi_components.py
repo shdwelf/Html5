@@ -310,13 +310,66 @@ class CanonicalComponentEvidence(unittest.TestCase):
 
     def test_exact_independent_source_and_partial_coverage_totals(self):
         expected={'catalogue_entries':356,'groups':29,'open_entries':356,'platform_label_rows':131,
-                  'byte_verified_source_files':86,'byte_verified_source_bytes':72857741,'sources':108,
-                  'technical_documents':39,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
+                  'byte_verified_source_files':88,'byte_verified_source_bytes':72871260,'sources':110,
+                  'technical_documents':41,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
                   'parsed_bom_tables':3,'catalogue_matched_parsed_bom_tables':2,'unmatched_parsed_bom_tables':1,
                   'transcribed_bom_lines':132,'catalogue_matched_bom_lines':90,'quantity_count_conflict_rows':4,
                   'new_component_sourcing_leads':5,'complete_chip_sourcing':0,'complete_procurement_boms':0,
                   'schematic_prerequisites_met':0,'platform_labels_are_complete_chip_sourcing':False}
         self.assertEqual(self.tables['counts'],expected)
+
+    def test_rp2040_overview_is_scoped_to_the_four_pico_variants_and_not_promoted_to_a_datasheet_or_bom(self):
+        source=self.sources['DOC-RPI-RP2040-OVERVIEW']
+        paper={p['id']:p for p in self.evidence['papers']}['PAPER-RPI-RP2040-OVERVIEW']
+        self.assertEqual((source['commit'],source['bytes'],source['sha256']),
+                         ('4cd2a62e2eed2fc26f5637d6415419f581cd2f47',6488,
+                          '1c6b2481cc48e7801b3a926b4a56da932dc3b9f1ae73b94141791d523b3cad22'))
+        self.assertEqual(source['document_kind'],'board-documentation')
+        self.assertEqual(source['pin_verification']['method'],sources.PIN_METHOD)
+        self.assertEqual(paper['document_kind'],'board-documentation')
+        self.assertEqual(paper['catalogue_row_ids'],['PI0027','PI0028','PI0029','PI0030'])
+        self.assertFalse(paper['document_and_board_revision_matched'])
+        self.assertFalse(paper['complete_electrical_review'])
+        self.assertIn('not the linked datasheet',paper['finding'])
+        coverage={r['row_id']:r for r in self.tables['coverage']}
+        platforms={p['row_id']:p for p in self.evidence['board_platforms']}
+        for rid in paper['catalogue_row_ids']:
+            with self.subTest(row=rid):
+                self.assertIn('DOC-RPI-RP2040-OVERVIEW',platforms[rid]['source_ids'])
+                self.assertIn('PAPER-RPI-RP2040-OVERVIEW',coverage[rid]['technical_document_ids'])
+                self.assertFalse(coverage[rid]['chip_sourcing_complete'])
+                self.assertFalse(coverage[rid]['full_bom_procurement_complete'])
+                self.assertFalse(coverage[rid]['schematic_prerequisites_met'])
+        self.assertNotIn('PAPER-RPI-RP2040-OVERVIEW',
+                         {p['id'] for p in self.evidence['papers'] if p['document_kind']=='white-paper'})
+
+    def test_rp2350_overview_is_scoped_to_pico2_rows_and_preserves_unresolved_chip_variant(self):
+        source=self.sources['DOC-RPI-RP2350-OVERVIEW']
+        paper={p['id']:p for p in self.evidence['papers']}['PAPER-RPI-RP2350-OVERVIEW']
+        self.assertEqual((source['commit'],source['bytes'],source['sha256']),
+                         ('4cd2a62e2eed2fc26f5637d6415419f581cd2f47',7031,
+                          '95f82baea009fa517e60b370590d38c067215d8aba5a12033063090b6dee3648'))
+        self.assertEqual(source['document_kind'],'board-documentation')
+        self.assertEqual(source['pin_verification']['method'],sources.PIN_METHOD)
+        self.assertEqual(paper['document_kind'],'board-documentation')
+        self.assertEqual(paper['catalogue_row_ids'],['PI0031','PI0032'])
+        self.assertFalse(paper['document_and_board_revision_matched'])
+        self.assertFalse(paper['complete_electrical_review'])
+        self.assertIn('does not identify the exact populated RP2350 orderable variant',paper['finding'])
+        self.assertIn('RP2050',paper['finding'])
+        coverage={r['row_id']:r for r in self.tables['coverage']}
+        platforms={p['row_id']:p for p in self.evidence['board_platforms']}
+        for rid in paper['catalogue_row_ids']:
+            with self.subTest(row=rid):
+                self.assertIn('DOC-RPI-RP2350-OVERVIEW',platforms[rid]['source_ids'])
+                self.assertIn('PAPER-RPI-RP2350-OVERVIEW',coverage[rid]['technical_document_ids'])
+                self.assertFalse(coverage[rid]['chip_sourcing_complete'])
+                self.assertFalse(coverage[rid]['full_bom_procurement_complete'])
+                self.assertFalse(coverage[rid]['schematic_prerequisites_met'])
+        for rid in ['PI0027','PI0028','PI0029','PI0030']:
+            self.assertNotIn('DOC-RPI-RP2350-OVERVIEW',platforms[rid]['source_ids'])
+        self.assertNotIn('PAPER-RPI-RP2350-OVERVIEW',
+                         {p['id'] for p in self.evidence['papers'] if p['document_kind']=='white-paper'})
 
     def test_all356_order_and_all29_original_group_sizes_are_preserved(self):
         coverage=self.tables['coverage'];self.assertEqual([r['row_id'] for r in coverage],[f'PI{n:04d}' for n in range(1,357)])
@@ -373,10 +426,41 @@ class CanonicalComponentEvidence(unittest.TestCase):
         self.assertEqual(platforms['PI0044']['chip_manufacturer'],'Unisoc')
         self.assertIn('CM2',self.sources['DOC-WALNUTPI-CM1']['finding'])
 
+    def test_luckfox_rv1106_page16_ordering_table_does_not_become_current_stock_or_a_board_bom(self):
+        source=self.sources['PAPER-LUCKFOX-RV1106']
+        paper={p['id']:p for p in self.evidence['papers']}['PAPER-LUCKFOX-RV1106']
+        self.assertEqual(source['extracted_pdf_pages'],[1,2,3,16,31])
+        self.assertEqual(source['extraction_sha256'],'178acd4075025a39acfcc8d0abb41d7cc3936c99832d857e466eebab3c4804e8')
+        self.assertEqual(paper['catalogue_row_ids'],['PI0327','PI0328','PI0329','PI0330'])
+        self.assertIn('RV1106G2 and RV1106G3 as RoHS QFN128',paper['finding'])
+        self.assertIn('1Gb DDR3L',paper['finding']);self.assertIn('2Gb DDR3L',paper['finding'])
+        self.assertIn('not supplier stock, MOQ or a board-level BOM',paper['finding'])
+        platforms={r['row_id']:r for r in self.evidence['board_platforms']}
+        for rid,variant in [('PI0327','RV1106G3'),('PI0328','RV1106G3'),('PI0329','RV1106G2'),('PI0330','RV1106G2')]:
+            with self.subTest(row=rid):
+                board=platforms[rid]
+                self.assertEqual(board['primary_chip'],variant)
+                self.assertIn('PAPER-LUCKFOX-RV1106',board['source_ids'])
+                self.assertFalse(board['exact_orderable_mpn_verified'])
+                self.assertFalse(board['complete_chip_sourcing'])
+        self.assertFalse(paper['document_and_board_revision_matched'])
+        self.assertFalse(paper['complete_electrical_review'])
+        self.assertEqual(self.tables['counts']['complete_procurement_boms'],0)
+        self.assertEqual(self.tables['counts']['schematic_prerequisites_met'],0)
+
     def test_artpi_metadata_and_unassigned_chip_documents_are_not_an_assembly_bom(self):
         platforms={r['row_id']:r for r in self.evidence['board_platforms']}
         art=platforms['PI0347'];self.assertEqual(art['chip_manufacturer'],'STMicroelectronics')
-        self.assertIn('STM32H750XBHx',art['primary_chip']);self.assertFalse(art['exact_orderable_mpn_verified'])
+        self.assertIn('STM32H750XBHx',art['primary_chip']);self.assertIn('STM32H750XBH6',art['primary_chip'])
+        self.assertFalse(art['exact_orderable_mpn_verified'])
+        ordering=self.sources['PAPER-ARTPI-STM32H750']
+        self.assertEqual(ordering['extracted_pdf_pages'],[1,2,3,332,335])
+        paper=next(p for p in self.evidence['papers'] if p['id']=='PAPER-ARTPI-STM32H750')
+        self.assertIn('STM32H750XBH6',paper['finding'])
+        self.assertIn('X = 240 balls',paper['finding'])
+        self.assertIn('printed generic example',paper['finding'])
+        self.assertIn('visually checked',paper['review_scope'])
+        self.assertFalse(paper['document_and_board_revision_matched'])
         metadata=self.sources['DOC-ARTPI-HARDWARE-METADATA']
         self.assertIn('Rev.A',metadata['finding']);self.assertIn('D1/D3',metadata['finding'])
         tree=self.sources['DOC-ARTPI-README']['resource_tree_observation']

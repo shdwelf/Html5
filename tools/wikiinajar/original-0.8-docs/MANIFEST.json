@@ -1,0 +1,52 @@
+{
+  "source": "WikiInAJar-0.8-20081128-bin.zip (pristine 2008-11-28 release)",
+  "source_sha256": "4db47b0f712f50a7416ed1f0c65c06229d6820855cc18825e0ad3f9bd8a5bd47",
+  "note": "Original documents embedded in the abandonware's public/docs tree; extracted statically, nothing executed. GPL v2+ per About Wiki in a Jar.wiki; HTTP server component is NanoHTTPD (modified BSD).",
+  "files": [
+    {
+      "name": "vcard/Firstname Lastname.vcf",
+      "bytes": 501,
+      "sha256": "45803bfbb49fecc1dd55fd4ecf7cf3afa9e96c1d852828d1937e2354252da669"
+    },
+    {
+      "name": "wiki/About Wiki in a Jar.wiki",
+      "bytes": 1335,
+      "sha256": "a987467b8e04fac13dfe15200e0fbed4124df3899c448167175217712d378cf5"
+    },
+    {
+      "name": "wiki/How to upgrade Wiki in a jar.wiki",
+      "bytes": 962,
+      "sha256": "8f862d362ec6ae4334a7b7b88b4d77aa504b071018ad9dabc064f2d3761c6e81"
+    },
+    {
+      "name": "wiki/Main Page.wiki",
+      "bytes": 588,
+      "sha256": "eabbc8384b00df561547e7ca54b4bbc1230f69ceb476c0041605912fe38757e3"
+    },
+    {
+      "name": "wiki/Private Idea.wiki",
+      "bytes": 44,
+      "sha256": "003e625c0ce6a4016fc6d3f29ad634edbcf2bcaa1d7c8877a1e9617ae863fe53"
+    },
+    {
+      "name": "wiki/Tag Trees.wiki",
+      "bytes": 3719,
+      "sha256": "9037b13caee914bc2346cd55b3831bcb0064e09831b53f0557fbf7b7eaaba486"
+    },
+    {
+      "name": "wiki/Wiki Formatting Demo.wiki",
+      "bytes": 2530,
+      "sha256": "03dd3d5e19f90a83a8d6f8a01c8d8bf7f4256772418547dd23c28a3cc8820577"
+    },
+    {
+      "name": "wiki/Wiki Help.wiki",
+      "bytes": 3988,
+      "sha256": "7620aa11661c5c379b3d904b345a164534a56db7467aec831d115f435f29e585"
+    },
+    {
+      "name": "wiki/Work Related Idea.wiki",
+      "bytes": 44,
+      "sha256": "a490a2840a873b4605ea67b175a1b996b633dcbddf8105a378d029453a5cc24c"
+    }
+  ]
+}

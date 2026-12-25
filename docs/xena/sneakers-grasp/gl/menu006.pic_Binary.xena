@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xena><meta_data><meta_data_wrapper_name>Default Package Wrapper</meta_data_wrapper_name><normaliser_name>au.gov.naa.digipres.xena.kernel.normalise.BinaryToXenaBinaryNormaliser</normaliser_name><input_source_uri>grasp-gl:SNEAKERS.EXE!/menu006.pic</input_source_uri><html5_provenance><collection>Universal Pictures Sneakers computer press kit (1992), GRASPRT 4.00d</collection><method>static bytes only; nothing executed</method><generated_by>tools/xena_binary_archive.py</generated_by><container>SNEAKERS.EXE GRASP GL library @121997</container><gl_offset>1023257</gl_offset><gl_key_word>0xec70</gl_key_word><cipher>GRASPRT 4.00d byte permutation (xorshift31 seeded key*0x7cf7)</cipher></html5_provenance></meta_data><content><binary-object:binary-object xmlns:binary-object="http://preservation.naa.gov.au/binary-object/1.0" binary-object:description="The following data is a MIME-compliant (RFC 2045) PEM base64 (RFC 1421) representation of the original file contents.">
+NBJQABkAAAAAAAj/MAAAAAABAOAB0AcQEABWAwDXC8QO6QNLCsYNiQrWCxAOAGUF7QqsDHsCXg/U
+BncEvA+HB9QBbQjABnwCtgWvDrMF6AvAC28FswegB+wEECQAIw4iDs0NIw+3Bu0LsAJSA38CRQ9D
+D0EHmQldBGgJ5AQyAUkEggxVCz8ISgrEB8kOZw1ZAo8OzANLB5AHPgJECzwMbg5bC7EDXgYQBgDO
+DtMC6Q7MAjgGwgoqBzsDIwotC6QLSATRC8oElg7NDVUKdgNXCtMEKgI3DTYDTQGAAXEP1AhNAVYN
+xQ6HBccIYwxGDBAMAI0KrgjABFwONQtPBlQDwQo4BDYFYwSBDI8MlgOgAmIC2w1YA1sHsQNjDiIJ
+1wLaAecOnwiLBCEIJwi8BGgD4gMrBjkPagyBARAIADsLcw+CBlgNZQ2qAsgDYAqQDn4NuATcAz8G
+lgc8DjkHTAncCasBWwN/C68NsgPbBrcONAmcBp8IvQk/A80F8AVVA44FsA+MC6kEEAYAkA+MCLIO
+TQ2lCIoI7QHcBJADRgNDCuMDfg2PCXwIrQJOCZwF2ATTC4kCvA5oAcIP0QcuBSwOZAqsCL0PvA3Z
+CncDgwg2CnAIfwYQVgCrD0cF3QVACb4NrwGaBEMNNgPcBEcOug0QABYCAA==
+</binary-object:binary-object></content></xena>

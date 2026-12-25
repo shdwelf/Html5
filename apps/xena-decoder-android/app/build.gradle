@@ -1,0 +1,33 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'org.arena.xenadecoder'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'org.arena.xenadecoder'
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName '1.3.0'
+    }
+
+    buildTypes {
+        debug { }
+        release {
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

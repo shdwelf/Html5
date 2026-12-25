@@ -24,13 +24,24 @@ Upstream conversion rules mirrored (src/html2gem.nim, src/epub2gpub.nim):
 
 Gempub spec: https://codeberg.org/oppenlab/gempub (application/gpub+zip).
 
-Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--list]
+Opt-in extension (off by default, upstream behavior unchanged):
+  --images   copy images referenced by spine documents into the archive under
+             book/images/ and emit gemtext "=> ..." links at the position they
+             appear, so photo/image books (whose pages are pictures, not
+             paragraphs) survive conversion. The cover image stays the cover
+             and is not duplicated. Members above the reader's 8 MiB bound and
+             non-image targets are skipped with a stderr note.
+
+Usage: python3 tools/epub2gpub.py book.epub [--out NAME.gpub] [--metadata metadata.txt] [--compression deflate|store|lzma] [--images] [--list]
+Input metadata may be embedded as root metadata.txt or supplied as a sidecar;
+without either, OPF metadata is used. Output always contains required metadata.txt.
 No third-party dependencies (stdlib only).
 """
 import html.parser
 import os
 import re
 import sys
+import urllib.parse
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -44,8 +55,11 @@ NS = {
 class GemConverter(html.parser.HTMLParser):
     """Mirror of html2gem.nim: walks one XHTML spine document."""
 
-    def __init__(self):
+    IMG_MARK = "\x00IMG\x00"
+
+    def __init__(self, collect_images=False):
         super().__init__(convert_charrefs=True)
+        self.collect_images = collect_images
         self.title = ""
         self.blocks = []          # list of finished gemtext lines
         self._stack = []          # open block tags
@@ -71,6 +85,14 @@ class GemConverter(html.parser.HTMLParser):
             self._buf.append(" ")
         elif tag == "a" and "epub-type-noteref" in (a.get("class") or ""):
             self._noteref_depth += 1
+        elif self.collect_images and tag == "img" and a.get("src"):
+            self.blocks.append(self.IMG_MARK + a["src"].strip())
+            self.blocks.append("")
+        elif self.collect_images and tag == "image":  # svg <image href/xlink:href>
+            src = a.get("href") or a.get("xlink:href")
+            if src:
+                self.blocks.append(self.IMG_MARK + src.strip())
+                self.blocks.append("")
 
     def handle_startendtag(self, tag, attrs):
         # XHTML self-closing forms (<br/>, <hr/>, <a .../>)
@@ -174,32 +196,154 @@ def read_package(zf):
     return meta, spine, cover_path
 
 
-def convert(src, out=None):
+def parse_metadata_text(text):
+    """Parse Gempub's simple key: value metadata format (case-insensitive keys)."""
+    if len(text) > 1024 * 1024:
+        raise ValueError("metadata.txt exceeds the 1 MiB limit")
+    fields = {}
+    for raw in text.lstrip("\ufeff").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        key, value = line.split(":", 1)
+        key = key.strip().lower()
+        value = value.strip()
+        if key and value:
+            fields[key] = value
+    return fields
+
+
+def read_metadata_overrides(zf, metadata_path=None):
+    """Embedded root metadata is optional; a selected sidecar overlays it."""
+    overrides = {}
+    embedded = None
+    try:
+        entry = zf.getinfo("metadata.txt")
+        if entry.file_size > 1024 * 1024:
+            raise ValueError("embedded metadata.txt exceeds the 1 MiB limit")
+        embedded = zf.read(entry)
+    except KeyError:
+        pass
+    if embedded is not None:
+        try:
+            overrides.update(parse_metadata_text(embedded.decode("utf-8-sig")))
+        except UnicodeDecodeError as exc:
+            raise ValueError("embedded metadata.txt must be UTF-8") from exc
+    if metadata_path:
+        with open(metadata_path, "rb") as stream:
+            raw = stream.read(1024 * 1024 + 1)
+        if len(raw) > 1024 * 1024:
+            raise ValueError("sidecar metadata.txt exceeds the 1 MiB limit")
+        try:
+            overrides.update(parse_metadata_text(raw.decode("utf-8-sig")))
+        except UnicodeDecodeError as exc:
+            raise ValueError("sidecar metadata.txt must be UTF-8") from exc
+    return overrides
+
+
+def apply_metadata_overrides(meta, overrides):
+    for key in ("title", "author", "language", "license", "version"):
+        if overrides.get(key):
+            meta[key] = overrides[key]
+    return meta
+
+
+def convert(src, out=None, images=False, metadata=None, compression="deflate"):
+    compression_methods = {
+        "deflate": zipfile.ZIP_DEFLATED,
+        "store": zipfile.ZIP_STORED,
+        "lzma": zipfile.ZIP_LZMA,
+    }
+    if compression not in compression_methods:
+        raise ValueError("compression must be 'deflate', 'store', or 'lzma'")
     if not zipfile.is_zipfile(src):
         raise SystemExit(f"error: {src} is not a zip/epub")
     zf = zipfile.ZipFile(src)
     meta, spine, cover_path = read_package(zf)
+    overrides = read_metadata_overrides(zf, metadata)
+    apply_metadata_overrides(meta, overrides)
     if not meta["title"]:
         meta["title"] = os.path.splitext(os.path.basename(src))[0]
 
+    image_exts = (".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".avif")
+    arc_images = {}   # book/images/<name> -> bytes (insertion order, deterministic)
+    arc_source = {}   # book/images/<name> -> epub member path
+    n_dropped = 0
+
+    def add_image(epub_path):
+        """Register one epub image member; return its archive name or None."""
+        nonlocal n_dropped
+        ext = os.path.splitext(epub_path)[1].lower()
+        if ext not in image_exts:
+            return None
+        if cover_path and epub_path == cover_path:
+            return None
+        for name, source in arc_source.items():
+            if source == epub_path:
+                return name
+        try:
+            data = zf.read(epub_path)
+        except KeyError:
+            return None
+        if len(data) > 8 * 1024 * 1024:
+            print(f"note: skipped {epub_path} (exceeds the 8 MiB reader member bound)",
+                  file=sys.stderr)
+            n_dropped += 1
+            return None
+        if len(arc_images) >= 4096:
+            print(f"note: skipped {epub_path} (image count bound)", file=sys.stderr)
+            n_dropped += 1
+            return None
+        stem = re.sub(r"[^A-Za-z0-9._-]", "_", os.path.basename(epub_path)) or "image"
+        name = f"book/images/{stem}"
+        n = 2
+        while name in arc_source:
+            root, extn = os.path.splitext(f"book/images/{stem}")
+            name = f"{root}-{n}{extn}"
+            n += 1
+        arc_images[name] = data
+        arc_source[name] = epub_path
+        return name
+
     chapters = []  # (filename, title, gemini)
+    used_names = {"index.gmi"}  # reserved: the archive table of contents
     index_lines = []
     for _idref, path in spine:
         try:
             raw = zf.read(path).decode("utf-8", errors="replace")
         except KeyError:
             continue
-        conv = GemConverter()
+        conv = GemConverter(collect_images=images)
         conv.feed(raw)
         title, gemini = conv.result()
         stem = os.path.splitext(os.path.basename(path))[0] or "chapter"
         if not title:
             title = stem
+        if images and GemConverter.IMG_MARK in gemini:
+            # Rewrite image markers to gemtext links, copying members into the archive.
+            base = os.path.dirname(path)
+            out_lines = []
+            for line in gemini.split("\n"):
+                if line.startswith(GemConverter.IMG_MARK):
+                    target = urllib.parse.unquote(line[len(GemConverter.IMG_MARK):])
+                    member = os.path.normpath(
+                        os.path.join(base, target)).replace("\\", "/")
+                    name = add_image(member)
+                    if name:
+                        out_lines.append(f"=> {name} {title}")
+                else:
+                    out_lines.append(line)
+            gemini = "\n".join(out_lines).strip() + "\n"
         if gemini == "\n":  # empty section header (upstream rule)
             index_lines.append(f"### {title}")
             index_lines.append("")
             continue
         chapterfile = f"{stem}.gmi"
+        n = 2
+        while chapterfile in used_names:  # dedupe colliding/ reserved stems
+            chapterfile = f"{stem}-{n}.gmi"
+            n += 1
+        used_names.add(chapterfile)
         chapters.append((chapterfile, title, gemini))
         index_lines.append(f"=> {chapterfile} {title}")
         index_lines.append("")
@@ -209,7 +353,7 @@ def convert(src, out=None):
         title = re.sub(r"\s+", "_", meta["title"].lower()).strip("_")
         out = f"{author}_{title}.gpub" if author else f"{title}.gpub"
 
-    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(out, "w", compression_methods[compression]) as z:
         md = [f"title: {meta['title']}", "gpubVersion: 1.0.0"]
         cover_name = None
         if cover_path:
@@ -231,11 +375,17 @@ def convert(src, out=None):
             md.append(f"license: {meta['license']}")
         if meta["version"]:
             md.append(f"version: {meta['version']}")
+        generated = {"title", "gpubversion", "cover", "index", "author", "language", "charset", "license", "version"}
+        for key, value in overrides.items():
+            if key not in generated:
+                md.append(f"{key}: {value}")
         z.writestr("metadata.txt", "\n".join(md) + "\n")
         z.writestr("book/index.gmi", "\n".join(index_lines).strip() + "\n")
         for chapterfile, _title, gemini in chapters:
             z.writestr(f"book/{chapterfile}", gemini)
-    return out, len(spine), len(chapters)
+        for arcname, data in arc_images.items():
+            z.writestr(arcname, data)
+    return out, len(spine), len(chapters), len(arc_images)
 
 
 def main(argv):
@@ -244,18 +394,36 @@ def main(argv):
         return 2
     src = argv[1]
     out = None
+    images = "--images" in argv
+    metadata = None
+    compression = "deflate"
     if "--out" in argv:
         i = argv.index("--out")
+        if i + 1 >= len(argv):
+            raise SystemExit("error: --out requires a filename")
         out = argv[i + 1]
+    if "--metadata" in argv:
+        i = argv.index("--metadata")
+        if i + 1 >= len(argv):
+            raise SystemExit("error: --metadata requires a sidecar path")
+        metadata = argv[i + 1]
+    if "--compression" in argv:
+        i = argv.index("--compression")
+        if i + 1 >= len(argv):
+            raise SystemExit("error: --compression requires 'deflate', 'store', or 'lzma'")
+        compression = argv[i + 1].lower()
+        if compression not in ("deflate", "store", "lzma"):
+            raise SystemExit("error: --compression must be 'deflate', 'store', or 'lzma'")
     if "--list" in argv:
         zf = zipfile.ZipFile(src)
         meta, spine, cover = read_package(zf)
+        apply_metadata_overrides(meta, read_metadata_overrides(zf, metadata))
         print(f"title={meta['title']!r} author={meta['author']!r} "
               f"lang={meta['language']!r} spine={len(spine)} cover={cover}")
         return 0
-    out, nspine, nchap = convert(src, out)
+    out, nspine, nchap, nimg = convert(src, out, images=images, metadata=metadata, compression=compression)
     size = os.path.getsize(out)
-    print(f"RESULT out={out} spine={nspine} chapters={nchap} bytes={size}")
+    print(f"RESULT out={out} spine={nspine} chapters={nchap} images={nimg} bytes={size}")
     return 0
 
 

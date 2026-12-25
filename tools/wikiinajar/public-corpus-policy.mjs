@@ -165,6 +165,10 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/backlog-execution-round-85-2026-11-17.md",
   // Round 86 and native-v6 evidence are operational validation/handoff notes.
   "docs/backlog-execution-round-86-2026-11-17.md",
+  // Hardware sourcing checkpoints are operational evidence, not manual content.
+  "docs/backlog-execution-round-97-2026-11-17.md",
+  "docs/backlog-execution-round-98-2026-11-17.md",
+  "docs/backlog-execution-round-99-2026-11-17.md",
   "docs/openpgp-v6-native-interop-2026-11-17.md",
   // Recovery validation/source-selection notes, not public offline manual data.
   "docs/openpgp-wordlist-recovery-2026-11-17.md",

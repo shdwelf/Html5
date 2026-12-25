@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xena><meta_data><meta_data_wrapper_name>Default Package Wrapper</meta_data_wrapper_name><normaliser_name>au.gov.naa.digipres.xena.kernel.normalise.BinaryToXenaBinaryNormaliser</normaliser_name><input_source_uri>grasp-gl:SNEAKERS.EXE!/menu018.pic</input_source_uri><html5_provenance><collection>Universal Pictures Sneakers computer press kit (1992), GRASPRT 4.00d</collection><method>static bytes only; nothing executed</method><generated_by>tools/xena_binary_archive.py</generated_by><container>SNEAKERS.EXE GRASP GL library @121997</container><gl_offset>1030896</gl_offset><gl_key_word>0xec70</gl_key_word><cipher>GRASPRT 4.00d byte permutation (xorshift31 seeded key*0x7cf7)</cipher></html5_provenance></meta_data><content><binary-object:binary-object xmlns:binary-object="http://preservation.naa.gov.au/binary-object/1.0" binary-object:description="The following data is a MIME-compliant (RFC 2045) PEM base64 (RFC 1421) representation of the original file contents.">
+NBJQABkAAAAAAAj/MAAAAAABAMUC0AcQEL4AaAFSC1ULUA1DCEAFWgRNCFAFKgljCG8LMgciCHIC
+WwQjBlQKVgdEAmgLWgIQWABpCEYHcQZEDlAJYgh0CT4FMgkQPgBwCVAFaAonCFYBXAwtAnQFWgIv
+BTYFPAsyBiEJMQ5cBScEMQZVAlkPJwklATkNZghtDm0KXQJUDG0GaAYiBXsGSAFVDycBRQQQWAA0
+DFkDVQF2CEEGSwJXB0cCVA9+DywKVw5sBSEKIwQhDS0FcQFXD3kIRQJdBiYEPAUoB2wCPwdPAzcI
+KQxwAzQNKAEwClABUw0/BmwLEAQAJQhRDlkBfQx3CUYEIQ8kATgOdQFxA1MEcAFtBz4LawpQBiYK
+QQ13CFYMPwl1CjoMLQtGAkENQA4QGABuAncPdAVeBG8BKAY2B2YOfQx8DV0BSwFLC2oGEDQAVgUs
+A1YGMw90DzkGaAFEBDEBYg1ZAmILegxpCycOQQp0BjAMLQNcCE8PTAY4A1EEKgdABxAcAGsKew9C
+B0UELQpfBGcDWg1WByIJWwc9CkcBYAZNBmMHYQEhBxAsAGEBcww+B2YMQQp4BDAPKQY0BSECVQNq
+CkMJNgFzBUUGSglZD3gLKAY/BS8EZQshBF8DWwZ7AWcDUgsqATkHegddBlIDcARaAXIJEFwAVwl1
+DVcIZQ9KClIHKQg/Am4LPwwQNgBeB2gPZgFTDjMNYApiA2YBdAFGCi8PIQQoDC4PZQgpCDMDWA95
+CWQHYQ0rC2IHSQUyCmcOJgdpCCQEUApRDGQGQwJ2CVEBfQRlB1YOEKgAcQczD3AINgRTCXMCJg0o
+AWUMYA8pBnwGOQF4D1MKdwNkDl8GQARJCUkFNAciDVcGLQJpB0gIJgFTDFMBZAJABjQBTgMkBxC6
+AGIKXwdxAj0CYQ4mDVABKQkuCGQHNAtzCGkCIQ53DS4GKgFRAWILEAAEAQA=
+</binary-object:binary-object></content></xena>

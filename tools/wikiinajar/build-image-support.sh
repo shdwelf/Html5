@@ -88,6 +88,8 @@ for page in "$SCRIPT_DIR"/public/docs/wiki/*.wiki; do
 done
 cp "$APP_ROOT/public/skins/default/common/mag.png" \
   "$APP_ROOT/public/docs/image/demo.png"
+cp "$SCRIPT_DIR/test/fixtures/vector-demo.svg" \
+  "$APP_ROOT/public/docs/image/vector-demo.svg"
 cp "$SCRIPT_DIR/test/fixtures/boy.djvu" \
   "$APP_ROOT/public/docs/image/djvu-smoke.djvu"
 cp "$SCRIPT_DIR/test/fixtures/ATTRIBUTION.md" \

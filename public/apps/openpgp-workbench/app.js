@@ -6,6 +6,7 @@ import { mountKeybaseLookup } from "./keybase-ui.mjs";
 import { generateLargeRsaKey } from "./large-rsa.mjs";
 import { mountPrivateKeyRecovery } from "./recovery-ui.mjs";
 import { readPublicSnapshot, writePublicSnapshot, forgetPublicSnapshot } from "./public-storage.mjs";
+import { parseSshKeyscan } from "./ssh-keyscan.mjs";
 
 /** No globals holding key material; dependencies are injectable for race/UI tests. */
 export function mountWorkbench({ doc = globalThis.document, view = globalThis.window, textTools = textCrypto, keyTools = keyCrypto, largeKeyGenerator = generateLargeRsaKey, recoveryTools, keybaseLookup, messageDecryptor = decryptMessageInput } = {}) {
@@ -537,10 +538,67 @@ export function mountWorkbench({ doc = globalThis.document, view = globalThis.wi
     if (!value) { setStatus("encrypt-status", "There is no encrypted message to download yet.", "error"); return; }
     void download(value, button.dataset.filename, "application/pgp-encrypted;charset=utf-8", "encrypt-status", "Keep an independent backup of your encrypted research.");
   });
+  let sshKeyscanEpoch = 0;
+  function clearSshKeyscan(message = "SSH key input and fingerprints cleared from this tab.") {
+    sshKeyscanEpoch++;
+    byId("ssh-keyscan-input").value = "";
+    byId("ssh-keyscan-file").value = "";
+    byId("ssh-keyscan-file-status").textContent = "No file selected. Content is read locally only; no upload or network scan.";
+    byId("ssh-keyscan-result").value = "";
+    setStatus("ssh-keyscan-status", message);
+  }
+  byId("ssh-keyscan-input").addEventListener("input", () => {
+    sshKeyscanEpoch++;
+    byId("ssh-keyscan-result").value = "";
+    setStatus("ssh-keyscan-status", "Input changed. Calculate again to replace the previous result.");
+  });
+  byId("ssh-keyscan-file").addEventListener("change", async () => {
+    const epoch = ++sshKeyscanEpoch;
+    byId("ssh-keyscan-result").value = "";
+    const file = byId("ssh-keyscan-file").files?.[0];
+    if (!file) { byId("ssh-keyscan-file-status").textContent = "No file selected. Content is read locally only; no upload or network scan."; return; }
+    if (file.size < 1 || file.size > 65536) {
+      byId("ssh-keyscan-file-status").textContent = "File is empty or exceeds 64 KiB; it will not be read.";
+      return;
+    }
+    try {
+      const text = await file.text();
+      if (epoch !== sshKeyscanEpoch) return;
+      if (text.length > 65536) throw new Error("Text file exceeds 64 KiB.");
+      byId("ssh-keyscan-input").value = text;
+      byId("ssh-keyscan-file-status").textContent = `${file.size.toLocaleString()} bytes loaded locally. Nothing was uploaded or scanned.`;
+      setStatus("ssh-keyscan-status", "Input loaded. Calculate fingerprints to parse this public-key text.");
+    } catch (error) {
+      if (epoch === sshKeyscanEpoch) byId("ssh-keyscan-file-status").textContent = `Could not read file: ${friendlyError(error)}`;
+    }
+  });
+  byId("calculate-ssh-fingerprints").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled || !supported) { setStatus("ssh-keyscan-status", "Secure-context Web Crypto is required; no fingerprint was calculated.", "error"); return; }
+    const epoch = ++sshKeyscanEpoch;
+    const input = byId("ssh-keyscan-input").value;
+    byId("ssh-keyscan-result").value = "";
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    setStatus("ssh-keyscan-status", "Parsing public-key lines and calculating local SHA-256 fingerprints…");
+    try {
+      const keys = await parseSshKeyscan(input, { subtle: view.crypto?.subtle });
+      if (epoch !== sshKeyscanEpoch) return;
+      byId("ssh-keyscan-result").value = keys.map((key) => `${key.host || "(no host label)"}\t${key.algorithm}\t${key.fingerprint}`).join("\n");
+      setStatus("ssh-keyscan-status", `${keys.length} public key${keys.length === 1 ? "" : "s"} parsed locally. These fingerprints identify key bytes only; they do not authenticate the host.`, "success");
+    } catch (error) {
+      if (epoch === sshKeyscanEpoch) setStatus("ssh-keyscan-status", friendlyError(error), "error");
+    } finally {
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+    }
+  });
+  byId("clear-ssh-keyscan").addEventListener("click", () => clearSshKeyscan());
+
   // Isolated recovery never receives the public ring, download helper or storage.
   const recovery = mountPrivateKeyRecovery({ doc, view, supported, tools: recoveryTools });
   function clearAll({ forgetSaved = true } = {}) {
-    recovery.clear();
+    recovery.clear(); clearSshKeyscan();
     clearText("encrypt"); clearText("decrypt"); clearGenerated(); clearRing({ forgetSaved });
     for (const url of objectURLs) view.URL.revokeObjectURL(url);
     objectURLs.clear();
