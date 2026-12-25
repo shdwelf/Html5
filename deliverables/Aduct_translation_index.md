@@ -3,6 +3,16 @@
 **Source:** scanned 287-page Amharic Bible dictionary; OCR transcript at `Aduct_amharic_ocr.txt`.
 **Status:** Provisional OCR-based English draft. Coverage is complete through printed p. 287; it has not received independent, qualified Amharic-English review.
 
+## English edition files
+
+- [RTF](Aduct_Bible_Dictionary_English_Provisional.rtf)
+- [EPUB](Aduct_Bible_Dictionary_English_Provisional.epub)
+- [Gempub](Aduct_Bible_Dictionary_English_Provisional.gempub) / [GPUB](Aduct_Bible_Dictionary_English_Provisional.gpub) — identical archives using the two common extensions.
+- [DjVu](Aduct_Bible_Dictionary_English_Provisional.djvu) — fixed-layout edition, 479 pages after reflow and typesetting.
+- [Edition notes](Aduct_English_editions_README.md)
+
+These exports are generated from the Markdown parts below. The English remains provisional and is not publication-ready without qualified review.
+
 ## Translation parts
 
 - [Aduct_translation_part01_front_matter](Aduct_translation_part01_front_matter.md) — printed pp. 1–10
