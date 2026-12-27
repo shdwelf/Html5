@@ -1,10 +1,10 @@
 /** Explicit caller-owned file export. Never serializes the document/session. */
-export function download(
-  content: string,
+function downloadObjectUrl(
+  blob: Blob,
   filename: string,
-  type: string,
+  revokeDelayMs: number,
 ): void {
-  const url = URL.createObjectURL(new Blob([content], { type }));
+  const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
   anchor.download = filename;
@@ -15,6 +15,27 @@ export function download(
   } finally {
     anchor.remove();
     // A synchronous revoke can cancel real browser/WebView downloads.
-    window.setTimeout(() => URL.revokeObjectURL(url), 2000);
+    const delay = Number.isFinite(revokeDelayMs)
+      ? Math.min(5 * 60_000, Math.max(2000, revokeDelayMs))
+      : 2000;
+    window.setTimeout(() => URL.revokeObjectURL(url), delay);
   }
+}
+
+export function download(
+  content: string,
+  filename: string,
+  type: string,
+  revokeDelayMs = 2000,
+): void {
+  downloadObjectUrl(new Blob([content], { type }), filename, revokeDelayMs);
+}
+
+/** Explicit plaintext extraction for a locally decrypted attachment. */
+export function downloadBlob(
+  blob: Blob,
+  filename: string,
+  revokeDelayMs = 2000,
+): void {
+  downloadObjectUrl(blob, filename, revokeDelayMs);
 }

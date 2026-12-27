@@ -16,14 +16,14 @@ import {
 } from "../tests/lib-recovery-reference.mjs";
 import HaikuWallet from "../src/components/HaikuWallet";
 import { PipeProvider, usePipe } from "../src/pipe/PipeProvider";
-import { download } from "../src/lib/fileDownload";
+import { download, downloadBlob } from "../src/lib/fileDownload";
 import * as vault from "../src/lib/vaultfile";
 import * as wallet from "../src/lib/wallet";
 
 // Only the download boundary is captured here; actual files/browser boot are
 // mandatory in tests/recovery-wallet-browser.mjs. Cryptography is not mocked,
 // except the separately labelled deferred-result race controls below.
-vi.mock("../src/lib/fileDownload", () => ({ download: vi.fn() }));
+vi.mock("../src/lib/fileDownload", () => ({ download: vi.fn(), downloadBlob: vi.fn() }));
 const art = "PUBLIC-ART-ONLY",
   pass = fixture.gcm.password;
 const rows = fixture.payload;
@@ -238,6 +238,107 @@ describe("live typed Recovery component (not the archived default Gen2)", () => 
     expect(payload.schema).toBe("typed-recovery-vault/1");
     expect(payload.items[0].mnemonic).toBe(rows[0].mnemonic);
     expect(payload.items[0].address).toBe(rows[0].address);
+  });
+
+  it("exports a distinct v3 envelope plus LT sidecar and can import from the sidecar", async () => {
+    harness();
+    add();
+    passwords("short-pass-12");
+    fireEvent.click(screen.getByText("Export v3 + LT sidecar"));
+    await waitFor(() => expect(status()).toMatch(/at least 16 characters/u));
+    expect(download).not.toHaveBeenCalled();
+    passwords();
+    fireEvent.click(screen.getByText("Export v3 + LT sidecar"));
+    await waitFor(() => expect(download).toHaveBeenCalledTimes(2));
+    const [envelope, envelopeName] = vi.mocked(download).mock.calls[0];
+    const [sidecar, sidecarName] = vi.mocked(download).mock.calls[1];
+    expect(envelope).toMatch(/^haiku-vault-v3\./);
+    expect(envelopeName).toBe("haiku-vault-v3.haikuvault");
+    expect(sidecar).toMatch(/^haiku-vault-v3-parity\./);
+    expect(sidecarName).toBe("haiku-vault-v3.haikuvault-parity");
+    expect(vi.mocked(download).mock.calls[0][3]).toBe(60_000);
+    expect(vi.mocked(download).mock.calls[1][3]).toBe(60_000);
+
+    fireEvent.click(screen.getByText("Clear session & pipe queue"));
+    passwords();
+    upload(fakeFile(sidecar));
+    await waitFor(() => expect(records()).toHaveLength(1));
+    expect(status()).toMatch(/records imported/);
+  });
+
+  it("adds the original koto-style WAV as a playable memory-only attachment with honest synthetic provenance", async () => {
+    const NativeURL = globalThis.URL;
+    vi.stubGlobal("URL", class extends NativeURL {
+      static createObjectURL = vi.fn(() => "blob:koto-test");
+      static revokeObjectURL = vi.fn();
+    });
+    harness();
+    fireEvent.click(screen.getByRole("button", { name: "Add built-in koto-style demo" }));
+    await waitFor(() => expect(document.querySelectorAll("[data-recovery-audio]")).toHaveLength(1));
+    await waitFor(() => expect(document.querySelector("audio[data-recovery-audio-player]")).not.toBeNull());
+    expect(document.querySelector("[data-recovery-audio]")?.textContent).toContain("koto-style-vault-demo.wav");
+    expect(document.querySelector("[data-recovery-audio]")?.textContent).toContain("Original procedural synthesis");
+    expect(document.querySelector("[data-recovery-audio]")?.textContent).toContain("synthetic audio, no third-party recording");
+    const player = document.querySelector("audio[data-recovery-audio-player]") as HTMLAudioElement | null;
+    expect(player).not.toBeNull();
+    expect(player?.controls).toBe(true);
+    expect(player?.autoplay).toBe(false);
+    expect(player?.src).toContain("blob:koto-test");
+    expect(document.querySelector("[data-recovery-audio-play]")).not.toBeNull();
+    expect((document.querySelector('[data-recovery-export="v1"]') as HTMLButtonElement).disabled).toBe(true);
+    expect((document.querySelector('[data-recovery-export="v2"]') as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it("attaches local audio to v3 only, round-trips it through the parity import, and exposes explicit plaintext extraction", async () => {
+    harness();
+    input("Audio creator credit", "Torsodog");
+    input("Audio source URL", "https://commons.wikimedia.org/wiki/File:Koto_performance.ogg");
+    input("Audio license note", "CC BY 3.0");
+    const bytes = new Uint8Array(96);
+    bytes.set(new TextEncoder().encode("OggS"), 0);
+    bytes.set(new TextEncoder().encode("OpusHead"), 28);
+    bytes.set(new TextEncoder().encode("synthetic UI test bytes"), 48);
+    const file = new File([bytes], "koto-test.ogg", { type: "audio/ogg" });
+    fireEvent.change(screen.getByLabelText("Select local audio attachments"), {
+      target: { files: [file] },
+    });
+    await waitFor(() => expect(document.querySelectorAll("[data-recovery-audio]")).toHaveLength(1));
+    expect(status()).toMatch(/held in session memory/);
+    for (const version of ["txt", "v1", "v2"] as const)
+      expect((document.querySelector(`[data-recovery-export="${version}"]`) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByText("Export v3 + LT sidecar") as HTMLButtonElement).disabled).toBe(false);
+    passwords();
+    fireEvent.click(screen.getByText("Export v3 + LT sidecar"));
+    await waitFor(() => expect(download).toHaveBeenCalledTimes(2));
+    const envelope = vi.mocked(download).mock.calls[0][0];
+    const clearPayload = await vault.decryptVaultFileV3(envelope, pass) as {
+      schema: string;
+      items: unknown[];
+      audioAttachments: Array<{ name: string; creator?: string; sourceUrl?: string; license?: string; dataBase64: string }>;
+    };
+    expect(clearPayload.schema).toBe("typed-recovery-vault/2");
+    expect(clearPayload.items).toEqual([]);
+    expect(clearPayload.audioAttachments[0]).toMatchObject({
+      name: "koto-test.ogg",
+      creator: "Torsodog",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Koto_performance.ogg",
+      license: "CC BY 3.0",
+    });
+    expect(Buffer.from(clearPayload.audioAttachments[0].dataBase64, "base64")).toEqual(Buffer.from(bytes));
+    const parity = vi.mocked(download).mock.calls[1][0];
+
+    fireEvent.click(screen.getByText("Clear session & pipe queue"));
+    expect(document.querySelectorAll("[data-recovery-audio]")).toHaveLength(0);
+    passwords();
+    upload(fakeFile(parity));
+    await waitFor(() => expect(document.querySelectorAll("[data-recovery-audio]")).toHaveLength(1));
+    expect(records()).toHaveLength(0);
+    expect(status()).toMatch(/1 new audio attachments imported into memory/);
+    fireEvent.click(screen.getByText("Download plaintext"));
+    expect(downloadBlob).toHaveBeenCalledTimes(1);
+    const [extracted, filename] = vi.mocked(downloadBlob).mock.calls[0];
+    expect(filename).toBe("koto-test.ogg");
+    expect(await extracted.arrayBuffer()).toEqual(bytes.buffer);
   });
 
   for (const version of ["v1", "v2"] as const) {

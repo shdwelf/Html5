@@ -14,7 +14,7 @@ test('Android icon instrumentation keeps the exact staged network inventory and 
   const source = readFileSync(join(ROOT, 'apps/html5-offline-launcher/app/src/androidTest/java/org/arena/html5launcher/NetworkIconSmokeTest.java'), 'utf8');
   const expectation = source.match(/assertEquals\((\d+), apps\.length\(\)\);/u);
   assert.ok(expectation, 'do not remove the exact inventory assertion');
-  assert.equal(Number(expectation[1]), 110);
+  assert.equal(Number(expectation[1]), 112);
   assert.equal(Number(expectation[1]), buildCatalog('network').length);
   assert.match(source, /assertEquals\("app-sdr-workbench\.invalid", sdrHost\)/u);
   assert.match(source, /sdrPage\.getStatusCode\(\)/u);

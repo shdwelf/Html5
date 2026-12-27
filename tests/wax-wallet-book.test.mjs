@@ -31,6 +31,45 @@ function localLinkExists(href, base = ROOT) {
   assert.ok(existsSync(target), `local target exists: ${href}`);
 }
 
+test('the Greeran research log preserves the requested source-check sequence', () => {
+  const research = read('docs/greeran-book-research-chronology.md').toString('utf8');
+  const start = research.indexOf('### 2026-11-17 — ordered source pass (requested sequence)');
+  assert.notEqual(start, -1);
+  const end = research.indexOf('## Next research and implementation gates', start);
+  const ordered = research.slice(start, end);
+  const leads = [
+    '1. **James Clum', '2. **Google Books', '3. **Lulu',
+    '4. **Internet Archive — *Essence of Ninjutsu*',
+    '5. **Internet Archive — koto score', '6. **Project Gutenberg',
+    '7. **GitHub', '8. **Requested metasearch routes',
+  ];
+  const positions = leads.map((lead) => ordered.indexOf(lead));
+  assert.ok(positions.every((position) => position >= 0));
+  assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+});
+
+test('Chapter XVI keeps the newly supplied recollections explicitly attributed and unresolved', (t) => {
+  const dom = new JSDOM(book);
+  t.after(() => dom.window.close());
+  const section = dom.window.document.querySelector('#open-questions .memory-source');
+  assert.ok(section, 'the added source recollection remains inside the memory-tier chapter');
+  const text = section.textContent;
+  assert.match(section.parentElement.textContent, /Additional author-supplied recollection/u);
+  for (const phrase of [
+    'The summer before fall of 2001',
+    'island Vista apparently the year before',
+    'The avocado groves of the...',
+    'CES 2005 sands expo hall las Vegas above',
+    'Mrs. Vega my fifth grade teacher or Mrs.dial Janet dial',
+    'asked her if she wanted to have six.',
+    'Marty the secretary at the front desk',
+  ]) assert.ok(text.includes(phrase), `memory wording retained: ${phrase}`);
+  assert.ok(text.indexOf('The summer before fall of 2001') < text.indexOf('MD&M WEST'));
+  assert.ok(text.indexOf('MD&M WEST') < text.indexOf('Sellers elementary school Mr. Swan'));
+  assert.match(section.parentElement.textContent, /not independently verified/u);
+  assert.match(section.parentElement.textContent, /No fragment is completed and no ambiguity is resolved/u);
+});
+
 test('the original attachment is retained as exactly 283 bytes with its supplied hash', () => {
   const bytes = read(DIRECTORY + 'ypfaw.wam_transfers.csv');
   assert.equal(bytes.length, 283);
@@ -254,12 +293,15 @@ test('the inline edition and real ZIP Webxdc reproduce from source, including al
   const canonical = new JSDOM(book), inlined = new JSDOM(read('greeran-book-inlined.html').toString('utf8'));
   t.after(() => { canonical.window.close(); inlined.window.close(); });
   assert.equal(inlined.window.document.querySelector('#wax-wallet-file').outerHTML, canonical.window.document.querySelector('#wax-wallet-file').outerHTML);
+  const researchNotes = 'docs/greeran-book-research-chronology.md';
+  assert.equal(canonical.window.document.querySelector(`.book-map a[href="./${researchNotes}"]`)?.textContent.trim(), '↳ Chronological research notes (working log)');
+  localLinkExists(`./${researchNotes}`);
   const container = read('greeran-book.xdc');
   assert.equal(container.readUInt32LE(0), 0x04034b50, 'a real ZIP, not name+NUL+content');
   const entries = unzipSync(container);
   assert.match(Buffer.from(entries['manifest.toml']).toString(), /name = "The Greeran Book"/u);
   for (const path of ['index.html', 'greeran-book-inlined.html']) assert.ok(Buffer.from(entries[path]).equals(read('greeran-book-inlined.html')));
-  for (const path of ['greeran-book-bibliography.html', 'icon.png', 'LICENSE', ...json('evidence-manifest.json').files.map((entry) => entry.path), DIRECTORY + 'evidence-manifest.json', 'tools/audit-wax-wallet.mjs']) {
+  for (const path of ['greeran-book-bibliography.html', 'docs/greeran-book-research-chronology.md', 'icon.png', 'LICENSE', ...json('evidence-manifest.json').files.map((entry) => entry.path), DIRECTORY + 'evidence-manifest.json', 'tools/audit-wax-wallet.mjs']) {
     assert.ok(entries[path] && Buffer.from(entries[path]).equals(read(path)), path);
   }
   assert.equal(Object.keys(entries).some((path) => path.startsWith('/') || path.split('/').includes('..')), false);

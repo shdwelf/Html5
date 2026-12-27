@@ -44,10 +44,11 @@ const payload = {
   // The canonical bibliography links back to this name, so keep an exact alias.
   'greeran-book-inlined.html': Buffer.from(inlined),
   'greeran-book-bibliography.html': read('greeran-book-bibliography.html'),
+  'docs/greeran-book-research-chronology.md': read('docs/greeran-book-research-chronology.md'),
   'manifest.toml': Buffer.from('name = "The Greeran Book"\nsource_code_url = "https://github.com/shdwelf/Html5"\n'),
   'icon.png': read('icon.png'),
   'LICENSE': read('LICENSE'),
-  'PACKAGE-NOTES.txt': Buffer.from('The Greeran Book\n\nThis ZIP contains the inline book, bibliography, and retained WAX wallet report/evidence at their original relative paths. No browser-local draft-vault data, connected-app data, wallet keys or signing capability is exported.\n\nExternal sources and the older linked site exhibits/resources still require the full repository or an explicit online visit. They are not all embedded here. Source acquisition times, provider truth and a physical Webxdc host are not authenticated by this package.\n'),
+  'PACKAGE-NOTES.txt': Buffer.from('The Greeran Book\n\nThis ZIP contains the inline book, bibliography, chronological research notes, and retained WAX wallet report/evidence at their original relative paths. The notes are a working research log, not approved memoir prose. No browser-local draft-vault data, connected-app data, wallet keys or signing capability is exported.\n\nExternal sources and the older linked site exhibits/resources still require the full repository or an explicit online visit. They are not all embedded here. Source acquisition times, provider truth and a physical Webxdc host are not authenticated by this package.\n'),
 };
 for (const path of evidence) {
   if ((!path.startsWith('docs/') && path !== 'tools/audit-wax-wallet.mjs') || path.includes('..') || Object.hasOwn(payload, path)) {

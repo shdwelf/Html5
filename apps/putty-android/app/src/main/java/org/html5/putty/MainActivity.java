@@ -21,8 +21,13 @@ import android.widget.TextView;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.Inet6Address;
+import java.net.InetAddress;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -34,10 +39,17 @@ public final class MainActivity extends Activity {
     private EditText host, port, username, fingerprint, publicKeyInput, input;
     private CheckBox masked;
     private Button connect, scanHost, send;
+    private Button routeTrace, tcpLatency, stopDiagnostics;
     private TextView keyStatus;
-    private TextView display, status;
-    private ScrollView outputScroll;
+    private TextView display, status, diagnosticOutput;
+    private ScrollView outputScroll, diagnosticScroll;
     private PtySession session;
+    private AtomicBoolean diagnosticsCancelled;
+    private AtomicReference<Socket> diagnosticSocket;
+    private Thread diagnosticWorker;
+    private int diagnosticGeneration;
+    private boolean diagnosticsRunning;
+    private boolean hostKeyProbeActive;
     private boolean foreground, dirty;
     private volatile int generation;
     private final Runnable refresh = new Runnable() {
@@ -108,6 +120,21 @@ public final class MainActivity extends Activity {
         button(buttons, "Help", this::help);
         status = label("Not connected. No account has been validated.", 12);
         root.addView(status);
+        LinearLayout diagnosticButtons = new LinearLayout(this);
+        diagnosticButtons.setOrientation(LinearLayout.HORIZONTAL);
+        root.addView(diagnosticButtons);
+        routeTrace = button(diagnosticButtons, "Trace route", this::traceRoute);
+        tcpLatency = button(diagnosticButtons, "TCP latency", this::measureTcpLatency);
+        stopDiagnostics = button(diagnosticButtons, "Stop test", this::cancelDiagnostics);
+        stopDiagnostics.setEnabled(false);
+        diagnosticScroll = new ScrollView(this);
+        diagnosticOutput = label("On-device diagnostics are idle. Route trace uses the host; TCP latency also uses the port.", 11);
+        diagnosticOutput.setTypeface(Typeface.MONOSPACE);
+        diagnosticOutput.setPadding(dp(6), dp(4), dp(6), dp(4));
+        diagnosticOutput.setTextIsSelectable(true);
+        diagnosticScroll.addView(diagnosticOutput);
+        diagnosticScroll.setBackgroundColor(Color.rgb(28, 38, 48));
+        root.addView(diagnosticScroll, new LinearLayout.LayoutParams(-1, dp(76)));
         outputScroll = new ScrollView(this);
         display = label("", 13);
         display.setTypeface(Typeface.MONOSPACE);
@@ -206,6 +233,8 @@ public final class MainActivity extends Activity {
         final Runnable[] probeTimeout = new Runnable[1];
         keyStatus.setText("Probing " + targetHost + ":" + targetPort + " with one Plink SSH handshake. No password or private key is sent; result is untrusted.");
         scanHost.setEnabled(false); connect.setEnabled(false); send.setEnabled(false);
+        routeTrace.setEnabled(false); tcpLatency.setEnabled(false);
+        hostKeyProbeActive = true;
         final PtySession probe = new PtySession(executable, getFilesDir().getAbsolutePath(), args, new PtySession.Listener() {
             public void started() {
                 probeTimeout[0] = () -> { if (current(token) && session == probeHolder[0]) session.close(); };
@@ -216,7 +245,8 @@ public final class MainActivity extends Activity {
                 handler.post(() -> {
                     if (probeTimeout[0] != null) handler.removeCallbacks(probeTimeout[0]);
                     if (!current(token)) return;
-                    session = null; scanHost.setEnabled(true); connect.setEnabled(true); send.setEnabled(false);
+                    session = null; hostKeyProbeActive = false; scanHost.setEnabled(true); connect.setEnabled(true); send.setEnabled(false);
+                    routeTrace.setEnabled(true); tcpLatency.setEnabled(true);
                     if (failed) { keyStatus.setText("Plink probe could not start. No fingerprint was accepted."); return; }
                     String output;
                     synchronized (probeOutput) { output = probeOutput.snapshot(); }
@@ -246,8 +276,153 @@ public final class MainActivity extends Activity {
 
     private final PtySession[] probeHolder = new PtySession[1];
 
+    private static final class DiagnosticTarget {
+        final String host;
+        final int port;
+        DiagnosticTarget(String host, int port) { this.host = host; this.port = port; }
+    }
+
+    private DiagnosticTarget diagnosticTarget() {
+        return new DiagnosticTarget(SessionConfig.validateHost(host.getText().toString().trim()),
+                SessionConfig.parsePort(port.getText().toString()));
+    }
+
+    private boolean beginDiagnostics(String title) {
+        if (session != null || diagnosticsRunning || !foreground) return false;
+        diagnosticsRunning = true;
+        diagnosticGeneration++;
+        diagnosticsCancelled = new AtomicBoolean(false);
+        diagnosticSocket = new AtomicReference<>();
+        diagnosticOutput.setText(title + "\nHost field: " + host.getText().toString().trim()
+                + "\nRuns on this Android device; it does not use the SSH session or execute a shell command.\n");
+        status.setText("On-device test running. Traceroute uses one-byte UDP probes; latency sends no application data.");
+        connect.setEnabled(false);
+        scanHost.setEnabled(false);
+        routeTrace.setEnabled(false);
+        tcpLatency.setEnabled(false);
+        stopDiagnostics.setEnabled(true);
+        send.setEnabled(false);
+        return true;
+    }
+
+    private void traceRoute() {
+        final DiagnosticTarget target;
+        try { target = diagnosticTarget(); }
+        catch (IllegalArgumentException invalid) { diagnosticOutput.setText(invalid.getMessage()); return; }
+        if (!beginDiagnostics("UDP traceroute — up to 20 hops; one-byte UDP probe / hop; 900 ms timeout; uses UDP port 33434+hop, not the SSH port")) return;
+        final int token = diagnosticGeneration;
+        final AtomicBoolean cancelled = diagnosticsCancelled;
+        Thread worker = new Thread(() -> {
+            try {
+                long dnsStart = System.nanoTime();
+                InetAddress destination = NetworkBench.resolve(target.host, cancelled);
+                long dnsMillis = (System.nanoTime() - dnsStart + 500_000L) / 1_000_000L;
+                appendDiagnostic(token, "Resolved " + target.host + " to " + destination.getHostAddress()
+                        + " in " + dnsMillis + " ms. Intermediate routers may not answer ICMP.");
+                int scope = destination instanceof Inet6Address ? ((Inet6Address)destination).getScopeId() : 0;
+                for (int ttl = 1; ttl <= 20; ttl++) {
+                    if (cancelled.get()) throw new InterruptedException("Traceroute stopped");
+                    String[] reply = RouteProbe.probe(destination.getAddress(), scope, ttl, 900);
+                    if (reply == null || reply.length < 3) throw new IOException("Traceroute returned an invalid result");
+                    String statusText = reply[0];
+                    if ("timeout".equals(statusText)) {
+                        appendDiagnostic(token, twoDigits(ttl) + "  *  no ICMP response");
+                    } else if ("hop".equals(statusText) || "reached".equals(statusText) || "unreachable".equals(statusText)) {
+                        appendDiagnostic(token, twoDigits(ttl) + "  " + (reply[1].isEmpty() ? "unknown router" : reply[1])
+                                + "  " + reply[2] + " ms" + ("reached".equals(statusText) ? "  destination reached" : ""));
+                    } else {
+                        throw new IOException(reply[2].isEmpty() ? "UDP traceroute is unavailable on this network" : reply[2]);
+                    }
+                    if ("reached".equals(statusText) || "unreachable".equals(statusText)) break;
+                }
+                if (!cancelled.get()) appendDiagnostic(token, "Route trace complete. Asterisks mean no ICMP reply, not necessarily a broken route.");
+            } catch (InterruptedException stopped) {
+                Thread.currentThread().interrupt();
+            } catch (IOException | RuntimeException | LinkageError failure) {
+                if (!cancelled.get()) appendDiagnostic(token, "Traceroute stopped: " + diagnosticMessage(failure));
+            } finally { finishDiagnostics(token, cancelled.get()); }
+        }, "putty-route-trace");
+        worker.setDaemon(true);
+        diagnosticWorker = worker;
+        worker.start();
+    }
+
+    private static String twoDigits(int value) { return value < 10 ? "0" + value : Integer.toString(value); }
+
+    private void measureTcpLatency() {
+        final DiagnosticTarget target;
+        try { target = diagnosticTarget(); }
+        catch (IllegalArgumentException invalid) { diagnosticOutput.setText(invalid.getMessage()); return; }
+        if (!beginDiagnostics("DNS timing and 3 payload-free TCP handshakes — 5 s DNS / 1.5 s per connect limit")) return;
+        final int token = diagnosticGeneration;
+        final AtomicBoolean cancelled = diagnosticsCancelled;
+        final AtomicReference<Socket> activeSocket = diagnosticSocket;
+        Thread worker = new Thread(() -> {
+            try {
+                NetworkBench.run(target.host, target.port, cancelled, activeSocket,
+                        line -> appendDiagnostic(token, line));
+            } catch (InterruptedException stopped) {
+                Thread.currentThread().interrupt();
+            } catch (IOException | RuntimeException failure) {
+                if (!cancelled.get()) appendDiagnostic(token, "TCP latency test stopped: " + diagnosticMessage(failure));
+            } finally { finishDiagnostics(token, cancelled.get()); }
+        }, "putty-tcp-latency");
+        worker.setDaemon(true);
+        diagnosticWorker = worker;
+        worker.start();
+    }
+
+    private void appendDiagnostic(int token, String line) {
+        final String safeLine = line == null ? "" : line.substring(0, Math.min(line.length(), 1200));
+        handler.post(() -> {
+            if (!foreground || token != diagnosticGeneration || diagnosticOutput == null) return;
+            String current = diagnosticOutput.getText().toString();
+            String joined = current + safeLine + "\n";
+            if (joined.length() > 8000) joined = "[earlier output omitted]\n" + joined.substring(joined.length() - 7800);
+            diagnosticOutput.setText(joined);
+            diagnosticScroll.post(() -> diagnosticScroll.fullScroll(View.FOCUS_DOWN));
+        });
+    }
+
+    private void finishDiagnostics(int token, boolean cancelled) {
+        handler.post(() -> {
+            if (token != diagnosticGeneration) return;
+            diagnosticsRunning = false;
+            diagnosticsCancelled = null;
+            diagnosticSocket = null;
+            diagnosticWorker = null;
+            stopDiagnostics.setEnabled(false);
+            connect.setEnabled(session == null);
+            scanHost.setEnabled(session == null);
+            routeTrace.setEnabled(session == null);
+            tcpLatency.setEnabled(session == null);
+            send.setEnabled(session != null);
+            status.setText(session == null ? (cancelled ? "Network test stopped. SSH is disconnected." : "Network test finished. SSH remains disconnected.")
+                    : "SSH session active.");
+            if (cancelled) appendDiagnostic(token, "Test stopped.");
+        });
+    }
+
+    private void cancelDiagnostics() {
+        if (!diagnosticsRunning) return;
+        if (diagnosticsCancelled != null) diagnosticsCancelled.set(true);
+        if (diagnosticSocket != null) {
+            Socket socket = diagnosticSocket.getAndSet(null);
+            if (socket != null) try { socket.close(); } catch (IOException ignored) {}
+        }
+        if (diagnosticWorker != null) diagnosticWorker.interrupt();
+        stopDiagnostics.setEnabled(false);
+        status.setText("Stopping network test…");
+    }
+
+    private static String diagnosticMessage(Throwable failure) {
+        String message = failure.getMessage();
+        if (message == null || message.trim().isEmpty()) return failure.getClass().getSimpleName();
+        return message.replace('\n', ' ').replace('\r', ' ').substring(0, Math.min(message.length(), 240));
+    }
+
     private void confirmConnection() {
-        if (session != null || !foreground) return;
+        if (session != null || diagnosticsRunning || !foreground) return;
         final SessionConfig config;
         try { config = new SessionConfig(host.getText().toString(), port.getText().toString(),
                 username.getText().toString(), fingerprint.getText().toString()); }
@@ -270,6 +445,7 @@ public final class MainActivity extends Activity {
         final int token = ++generation;
         status.setText("Starting Plink. An SSH connection does not validate SDF membership.");
         connect.setEnabled(false);
+        scanHost.setEnabled(false); routeTrace.setEnabled(false); tcpLatency.setEnabled(false);
         session = new PtySession(getApplicationInfo().nativeLibraryDir + "/libplink.so", getFilesDir().getAbsolutePath(),
                 config.arguments(), new PtySession.Listener() {
             public void started() { handler.post(() -> { if (current(token)) send.setEnabled(true); }); }
@@ -279,7 +455,8 @@ public final class MainActivity extends Activity {
             public void ended(int code, boolean failed) {
                 handler.post(() -> {
                     if (!current(token)) return;
-                    session = null; connect.setEnabled(true); send.setEnabled(false); input.setText("");
+                    session = null; connect.setEnabled(true); scanHost.setEnabled(true);
+                    routeTrace.setEnabled(true); tcpLatency.setEnabled(true); send.setEnabled(false); input.setText("");
                     status.setText(failed ? "Plink could not start on this device. See Help." : "Plink exited (" + code + "). No account-validation claim is made.");
                 });
             }
@@ -303,14 +480,19 @@ public final class MainActivity extends Activity {
     }
 
     private void disconnect() {
-        boolean stoppedProbe = scanHost != null && !scanHost.isEnabled();
+        boolean stoppedProbe = hostKeyProbeActive;
+        hostKeyProbeActive = false;
+        boolean testStillStopping = diagnosticsRunning;
+        if (testStillStopping) cancelDiagnostics();
         ++generation;
         PtySession old = session; session = null;
         if (old != null) old.close();
         if (input != null) input.setText("");
         if (send != null) send.setEnabled(false);
-        if (connect != null) connect.setEnabled(true);
-        if (scanHost != null) scanHost.setEnabled(true);
+        if (connect != null) connect.setEnabled(!testStillStopping);
+        if (scanHost != null) scanHost.setEnabled(!testStillStopping);
+        if (routeTrace != null) routeTrace.setEnabled(!testStillStopping);
+        if (tcpLatency != null) tcpLatency.setEnabled(!testStillStopping);
         if (stoppedProbe && keyStatus != null) keyStatus.setText("Probe stopped. No observed key was trusted or accepted.");
         if (status != null) status.setText("Disconnected. No account has been validated by this app.");
     }
@@ -322,6 +504,7 @@ public final class MainActivity extends Activity {
         foreground = false;
         handler.removeCallbacksAndMessages(null);
         disconnect(); terminal.clear(); display.setText("");
+        if (diagnosticOutput != null) diagnosticOutput.setText("Diagnostics stopped; results cleared after leaving the foreground.");
         super.onStop();
     }
     @Override protected void onDestroy() { disconnect(); handler.removeCallbacksAndMessages(null); super.onDestroy(); }
@@ -336,6 +519,7 @@ public final class MainActivity extends Activity {
                 + "HOST KEYS\nPaste an OpenSSH public .pub, known_hosts or ssh-keyscan line to calculate its SHA-256 fingerprint from the SSH wire-format public blob. ‘Use as candidate pin’ only copies it to the required pin field after a warning; this does not verify its source. ‘Probe host key’ runs one Android-native Plink SSH handshake, does not authenticate, and reports only an unverified observation (not OpenSSH ssh-keyscan). Independently verify a fingerprint with the administrator or another trusted channel before pinning. No private client-auth key import. Agent and X11 forwarding and connection sharing are disabled. No HTTP/telnet fallback.\n\n"
                 + "SDF / FREESHELL\nThe supplied freeshell.org label linked to freewheel.org; these must not be treated as equivalent. SDF documents tty.sdf.org as an SSH endpoint (port 22), not an HTTP validation API. Signup is documented as ssh new@sdf.org. Use only your own authorized account. On your SDF shell, run validate for current membership instructions; this app does not execute it automatically, pay fees or validate membership. The public menu account is for vintage menus, not your own account.\n\n"
                 + "SDF's public join page distinguishes free USERS after validation, ARPA enhancements and MetaARPA sponsorship/validation. Basic validation cost and this user's account status are not verified here. Ask SDF membership support if unsure. No SDF host key is preloaded because none has been independently authenticated for this build.\n\n"
+                + "NETWORK DIAGNOSTICS\nTrace route runs from this Android device, not through Plink or the SSH host. It resolves the entered hostname, then sends at most 20 one-byte UDP probes with increasing hop limits to high UDP ports and reads ICMP errors through Android/Linux's unprivileged UDP error queue; it does not open raw sockets or need root. DNS lookup is limited to 5 seconds, each hop waits at most 900 ms, and missing ICMP replies are shown as timeouts. Routers, VPNs, carriers or Android networking can suppress/block replies. Results are only a partial IP path, not a complete physical/network topology.\nTCP latency times local DNS resolution (maximum 5 seconds) and up to three TCP handshakes to the entered host and port (1.5 seconds per connection). It sends no application data and reports the median and sample spread. This is latency, not throughput or a bandwidth test. Stop cancels the active TCP socket; a traceroute hop can take up to its 900 ms wait to stop. Diagnostic traffic can be visible to your DNS resolver, network operator and destination.\n\n"
                 + "PRIVACY\nPasswords are typed only after an expected prompt, with Mask input selected, and pass through a private PTY, never process arguments, saved profiles or app logs. Input is cleared after sending; output is bounded and memory-only. Going to the background disconnects and clears the view. Screenshots and Android backup are disabled. The remote host or keyboard can still observe typed data; Java/OS memory cannot be guaranteed wiped. Do not use for sensitive access without review.\n\n"
                 + "PRIMARY SOURCES\nhttps://www.chiark.greenend.org.uk/~sgtatham/putty/\nhttps://sdf.org/?join\nhttps://sdf.org/?signup\nhttps://sdf.org/?faq?BASICS?07\n\n";
         text += "PuTTY licence (included unchanged):\n" + asset("PUTTY-LICENCE.txt") + "\n\nBuild source verification:\n" + asset("putty-source.json");

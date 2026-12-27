@@ -5,6 +5,7 @@
  * File.text/module/WebCrypto boundaries exercise races without fake crypto.
  */
 import assert from "node:assert/strict";
+import { createDecipheriv, pbkdf2Sync } from "node:crypto";
 import { mkdir, mkdtemp, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -61,6 +62,24 @@ const second = await filename(
   referenceV1Encrypt([rows[1]], pass),
 );
 const rawV2 = await filename("independent-v2.haikuvault", fixture.gcm.v2Raw);
+function referenceV3Frame(blob) {
+  const prefix = "haiku-vault-v3.";
+  assert.ok(blob.startsWith(prefix));
+  const packed = Buffer.from(blob.slice(prefix.length), "base64");
+  const key = pbkdf2Sync(pass, packed.subarray(0, 16), 600_000, 32, "sha256");
+  const decipher = createDecipheriv("aes-256-gcm", key, packed.subarray(16, 28));
+  decipher.setAuthTag(packed.subarray(-16));
+  const frame = Buffer.concat([
+    decipher.update(packed.subarray(28, -16)),
+    decipher.final(),
+  ]);
+  assert.deepEqual(frame.subarray(0, 4), Buffer.from([0x48, 0x56, 0x33, 0x00]));
+  return {
+    codec: frame[4],
+    originalBytes: frame.readUInt32BE(5),
+    payload: frame.subarray(9),
+  };
+}
 const oversized = await filename(
   "oversized-recovery.txt",
   "x".repeat(2 * 1024 * 1024 + 1),
@@ -495,6 +514,84 @@ try {
       }
     });
 
+    await test("real browser audio attachment is validated locally, protected in v3 + parity, and extracted only on explicit download", async () => {
+      const ui = await boot(),
+        p = ui.page;
+      try {
+        const audio = Buffer.alloc(96);
+        audio.write("OggS", 0, "ascii");
+        audio.write("OpusHead", 28, "ascii");
+        audio.write("synthetic browser fixture", 48, "ascii");
+        const audioPath = await filename("synthetic-koto-test.ogg", audio);
+        await set(p, '[aria-label="Audio creator credit"]', "Synthetic test attribution");
+        await set(p, '[aria-label="Audio source URL"]', "https://example.org/synthetic-audio-fixture");
+        await set(p, '[aria-label="Audio license note"]', "Test-only synthetic bytes");
+        await (await p.$("[data-recovery-audio-import]")).uploadFile(audioPath);
+        await status(p, "validated and held in session memory");
+        assert.equal(await p.$eval('[data-recovery-export="v1"]', (node) => node.disabled), true);
+        assert.equal(await p.$eval('[data-recovery-export="v2"]', (node) => node.disabled), true);
+        await passwords(p);
+        const beforeV3 = new Set(await readdir(ui.directory));
+        await p.click('[data-recovery-export="v3"]');
+        const envelope = await saved(ui.directory, beforeV3, ".haikuvault");
+        const sidecar = await saved(ui.directory, beforeV3, ".haikuvault-parity");
+        assert.ok(envelope.text.startsWith("haiku-vault-v3."));
+        assert.ok(sidecar.text.startsWith("haiku-vault-v3-parity."));
+        await p.click("[data-recovery-clear]");
+        await passwords(p);
+        await upload(p, sidecar.path);
+        await status(p, "1 new audio attachments imported into memory");
+        const attached = await p.$eval('[data-recovery-audio]', (node) => node.textContent);
+        assert.match(attached, /Synthetic test attribution/u);
+        assert.match(attached, /Test-only synthetic bytes/u);
+        const plaintext = await download(
+          ui,
+          () => click(p, "Download plaintext"),
+          ".ogg",
+        );
+        assert.deepEqual(plaintext.bytes, audio, "Extracted bytes must match the exact source bytes");
+        assert.deepEqual(
+          await p.evaluate(() => window.__storage.filter((event) =>
+            event.method === "setItem" && /audio|attachment|vault/i.test(String(event.args[0]))
+          )),
+          [],
+          "Audio and attachment bytes never enter browser storage",
+        );
+      } finally {
+        await ui.close();
+      }
+    });
+
+    await test("built-in original koto-style demo is real playable WAV audio and never autoplays", async () => {
+      const ui = await boot(), p = ui.page;
+      try {
+        await p.click("[data-recovery-koto-sample]");
+        await status(p, "validated and held in session memory");
+        await p.waitForSelector("audio[data-recovery-audio-player]");
+        await p.waitForFunction(() => {
+          const player = document.querySelector("audio[data-recovery-audio-player]");
+          return player instanceof HTMLAudioElement && player.readyState >= 1 && Number.isFinite(player.duration) && player.duration > 8;
+        });
+        const beforePlay = await p.$eval("audio[data-recovery-audio-player]", audio => ({ duration: audio.duration, paused: audio.paused, controls: audio.controls, autoplay: audio.autoplay }));
+        assert.ok(beforePlay.duration > 8 && beforePlay.duration < 16);
+        assert.equal(beforePlay.paused, true, "user must explicitly start audio");
+        assert.equal(beforePlay.controls, true);
+        assert.equal(beforePlay.autoplay, false);
+        const metadata = await p.$eval("[data-recovery-audio]", node => node.textContent);
+        assert.match(metadata, /Original procedural synthesis/u);
+        assert.match(metadata, /synthetic audio, no third-party recording/u);
+        await p.click("[data-recovery-audio-play]");
+        await p.waitForFunction(() => {
+          const player = document.querySelector("audio[data-recovery-audio-player]");
+          return player instanceof HTMLAudioElement && !player.paused && player.currentTime > 0.12;
+        });
+        await p.$eval("audio[data-recovery-audio-player]", audio => audio.pause());
+        assert.deepEqual(ui.external, [], "built-in media is generated locally; no recording or remote fetch");
+      } finally {
+        await ui.close();
+      }
+    });
+
     await test("wrong/tampered/oversized/authenticated-invalid input cannot partially alter a live collection", async () => {
       const ui = await boot(),
         p = ui.page;
@@ -589,6 +686,41 @@ try {
         await upload(p, rawV2);
         await status(p, "2 new records imported");
         assert.equal(await count(p), 2);
+      } finally {
+        await ui.close();
+      }
+    });
+
+    await test("real v3 envelope and external LT sidecar decrypt independently and the sidecar imports after packet recovery", async () => {
+      const ui = await boot(),
+        p = ui.page;
+      try {
+        await add(p);
+        await passwords(p);
+        const before = new Set(await readdir(ui.directory));
+        await p.click('[data-recovery-export="v3"]');
+        const envelope = await saved(ui.directory, before, ".haikuvault");
+        const parity = await saved(ui.directory, before, ".haikuvault-parity");
+        const frame = referenceV3Frame(envelope.text);
+        assert.equal(frame.codec, 1);
+        const seven = await SevenZip({ print: () => {}, printErr: () => {} });
+        seven.FS.mkdir("/v3-review");
+        seven.FS.mkdir("/v3-review/out");
+        seven.FS.writeFile("/v3-review/vault.7z", frame.payload);
+        seven.callMain(["x", "-y", "-o/v3-review/out", "/v3-review/vault.7z"]);
+        const plain = Buffer.from(seven.FS.readFile("/v3-review/out/payload.json"));
+        assert.equal(plain.length, frame.originalBytes);
+        const decoded = JSON.parse(plain);
+        assert.equal(decoded.schema, "typed-recovery-vault/1");
+        assert.equal(decoded.items.length, 1);
+        assert.equal(decoded.items[0].mnemonic, rows[0].mnemonic);
+        assert.equal(decoded.items[0].address, referenceAddress(rows[0].mnemonic));
+        assert.ok(parity.text.startsWith("haiku-vault-v3-parity."));
+        await p.click("[data-recovery-clear]");
+        await passwords(p);
+        await upload(p, parity.path);
+        await status(p, "1 new records imported");
+        assert.equal(await count(p), 1);
       } finally {
         await ui.close();
       }

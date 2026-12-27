@@ -7,7 +7,7 @@ import { parse } from 'acorn';
 import { JSDOM } from 'jsdom';
 import { createQuineCore } from '../tools/utility-restoration/quine-core.mjs';
 import { createZipViewerBuild, readZipSource, ZIP_SOURCE, browserBody } from '../tools/utility-restoration/zip-viewer.mjs';
-import { installZipViewer } from '../tools/utility-restoration/zip-viewer-runtime.mjs';
+import { installZipViewer, workerMain } from '../tools/utility-restoration/zip-viewer-runtime.mjs';
 import { projectFrom, makeZip, pixel } from './lib-quine-fixtures.mjs';
 import { ROOT } from '../tools/utility-restoration/common.mjs';
 import { join } from 'node:path';
@@ -39,6 +39,8 @@ test('complete immutable source, deterministic local build, reviewed structure a
   assert.doesNotMatch(policy, /'unsafe-inline'[^;]*script/u, 'no inline script allowance');
   assert.doesNotMatch(script, /localStorage|sessionStorage/u, 'no storage routes');
   parse(script, { ecmaVersion: 'latest', sourceType: 'script' });
+  assert.match(script, /function workerMain\(/u, 'complete worker entry is bundled with the stand-alone page');
+  assert.doesNotMatch(script, /new Function\(/u, 'worker bootstrap does not depend on eval or unsafe-eval CSP');
   const provenance = JSON.parse(files.get('provenance.json'));
   assert.equal(provenance.outputs['index.html'].sha256, sha(files.get('index.html')));
   assert.equal(provenance.acceptance.publicCatalogAdded, false);
@@ -55,6 +57,8 @@ test('authored source pins and browser-body adapter fail closed on drift', () =>
   const drift = () => browserBody(() => {}, 'installZipViewer');
   assert.throws(drift, /drift/u);
   assert.ok(browserBody(installZipViewer, 'installZipViewer').startsWith('function installZipViewer('));
+  assert.ok(browserBody(workerMain, 'workerMain').startsWith('function workerMain('));
+  assert.equal(core.mime('assets/site.css'), 'text/css', 'stylesheet assets retain the right data-URL media type');
   const files = createZipViewerBuild();
   const provenance = JSON.parse(files.get('provenance.json'));
   for (const [name, digest] of Object.entries(provenance.authoredInputs))

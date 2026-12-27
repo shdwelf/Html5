@@ -1,0 +1,1122 @@
+; Character Dossier
+;
+video i
+global access 1
+load int5rtn
+@int5rtn
+global cur 1
+
+doss:
+	merge boxdrw
+	bsetup
+	pload black.pal,127	
+	set file 0
+	set space off
+	set esc off
+
+top:
+;SETUP SCREEN
+	pload dossback 1
+	cload botbar 1 1
+	psetbuf 1
+	putup 0 0 1
+	palette 1
+	if @access>1
+		if @file==0
+			databegin txt1b
+		endif
+		if @file==7
+			databegin txt1c
+		endif
+		if @file>0&&@file<7
+			databegin txt1a
+		endif
+		putline1 @ @ @ 
+	endif
+	psetbuf
+	pfade 0 1
+	pfree 1
+	cfree 1
+
+;SUBJECTS
+
+	databegin txt2
+	set fontcol 7
+	putline1 @ @ @ 
+
+	if (@file==2)||(@file==4)
+		databegin txt3a
+		putline1 @ @ @	
+	else
+		databegin txt3
+		putline1 @ @ @ 
+	endif
+
+	databegin txt4
+	putline1 @ @ @ 
+
+	databegin txt5
+	putline1 @ @ @ 
+
+;CHECK ACCESS
+	if @access==1||(@access==2&&@file==7)
+		databegin txt6
+		putline1 @ @ @ 
+		putline1 @ @ @ 
+	endif
+
+	if (@access>1&&@file<7)||(@access==3&&@file==7)
+		databegin txt8
+		putline1 @ @ @
+		putline1 @ @ @
+	endif
+
+	cgetbuf 120,296,30,639,180,1
+
+;JUMP TO APPROPRIATE FILE
+	
+	if @file==0
+		goto robert
+	endif	
+	if @file==1
+		goto sidney
+	endif	
+	if @file==2
+		goto dan
+	endif	
+	if @file==3
+		goto river
+	endif	
+	if @file==4
+		goto david
+	endif	
+	if @file==5
+		goto ben
+	endif	
+	if @file==6
+		goto mary
+	endif	
+	if @file==7
+		goto james
+	endif	
+
+ROBERT:
+	global fontcol 15
+	global bio 1 pic 0
+	cload rob1 1 1
+	cfade 18 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+
+	bsetup
+
+	Info BISHOP 6 8 rbio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload robert 1 1
+		cfade 18 24 126 1 15
+		cfree 1		
+	endif
+
+	goto chkkey
+
+F0:
+	if @bio==1
+		dobio 8 rbio2
+		global bio 2
+	else
+		dobio 8 rbio1
+		global bio 1
+	endif
+	goto chkkey
+
+G0:
+	if @bio==1
+		if @pic==0
+			picc robert
+			databegin bishop
+			putline1 390,320,@$@
+		endif
+		dobio 8 rbio2
+		global bio 2
+	else
+		dobio 8 rbio1
+		global bio 1
+	endif
+	goto chkkey
+
+SIDNEY:
+	global fontcol 15
+	global bio 1 pic 0
+	cload sid1 1 1
+	cfade 18 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+
+	bsetup
+
+	Info CREASE 1 5 cbio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload sidney 1 1
+		cfade 18 24 126 1 15
+		cfree 1		
+	endif
+	getkey key
+	goto chkkey
+
+F1:
+	if @bio==1
+		dobio 8 cbio2
+		global bio 2
+	else
+		dobio 5 cbio1
+		global bio 1
+	endif
+	goto chkkey
+G1:
+	if @bio==1
+		if @pic==0
+			picc sidney
+			databegin crease
+			putline1 390,320,@$@
+		endif
+		dobio 8 cbio2
+		global bio 2
+	else
+		dobio 5 cbio1
+		global bio 1
+	endif
+	goto chkkey
+
+DAN:
+	global fontcol 15
+	global bio 1 pic 0
+	cload dan1 1 1
+	putup 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+	
+	bsetup
+
+	Info ROSKOW 1 7 dbio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload dan 1 1
+		cfade 18 24 126 1 15
+		cfree 1
+	endif
+	goto chkkey
+
+F2:
+	if @bio==1
+		dobio 8 dbio2
+		global bio 2
+	else
+		dobio 7 dbio1
+		global bio 1
+	endif
+	goto chkkey
+G2:
+	if @bio==1
+		if @pic==0
+			picc dan
+			databegin roskow
+			putline1 390,320,@
+			putline1 390,300,@
+		endif
+		dobio 8 dbio2
+		global bio 2
+	else
+		dobio 7 dbio1
+		global bio 1
+	endif
+	goto chkkey
+
+RIVER:
+	global fontcol 15
+	global bio 1 pic 0
+	cload riv1 1 1
+	cfade 18 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+	
+	bsetup
+
+	Info ARBOGAST 2 5 abio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload river 1 1
+		cfade 18 24 126 1 15
+		cfree 1
+	endif
+	goto chkkey
+
+F3:
+	if @bio==1
+		dobio 7 abio2
+		global bio 2
+	else
+		dobio 5 abio1
+		global bio 1
+	endif
+	goto chkkey
+G3:
+	if @bio==1
+		if @pic==0
+			picc river
+			databegin arbogast
+			putline1 390,320,@$@
+		endif
+		dobio 7 abio2
+		global bio 2
+	else
+		dobio 5 abio1
+		global bio 1
+	endif
+	goto chkkey
+
+DAVID:
+	global fontcol 15
+	global bio 1 pic 0
+	cload dav1 1 1
+	cfade 18 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+	
+	bsetup
+
+	Info EMERGY 0 5 wbio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload david 1 1
+		cfade 18 24 126 1 15
+		cfree 1		
+	endif
+	goto chkkey
+F4:
+	if @bio==1
+		dobio 7 wbio2
+		global bio 2
+	else
+		dobio 5 wbio1
+		global bio 1
+	endif
+	goto chkkey
+G4:
+	if @bio==1
+		if @pic==0
+			picc david
+			databegin emergy
+			putline1 390,320,@
+			putline1 390,300,@
+		endif
+		dobio 7 wbio2
+		global bio 2
+	else
+		dobio 5 wbio1
+		global bio 1
+	endif
+	goto chkkey
+
+BEN:
+	global fontcol 15
+	global bio 1 pic 0
+	cload ben1 1 1
+	cfade 18 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+	
+	bsetup
+
+	Info COSMO 2 5 bbio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload ben 1 1
+		cfade 18 24 126 1 15
+		cfree 1		
+	endif
+	goto chkkey
+F5:
+	if @bio==1
+		dobio 5 bbio2
+		global bio 2
+	else
+		dobio 5 bbio1
+		global bio 1
+	endif
+	goto chkkey
+G5:
+	if @bio==1
+		if @pic==0
+			picc ben
+			databegin cosmo
+			putline1 390,320,@$@
+		endif
+		dobio 5 bbio2
+		global bio 2
+	else
+		dobio 5 bbio1
+		global bio 1
+	endif
+	goto chkkey
+
+MARY:
+	global fontcol 15
+	global bio 1 pic 0
+	cload mary1 1 1
+	cfade 18 24 126 1
+	cfree 1
+	if @access==1
+		botbar
+	endif
+	
+	bsetup
+
+	Info LIZ 3 6 lbio1
+
+	;status
+		putline 84 95 @
+
+	if @access>=2
+		cload mary 1 1
+		cfade 18 24 126 1 15
+		cfree 1		
+	endif
+	goto chkkey
+F6:
+	if @bio==1
+		dobio 5 lbio2
+		global bio 2
+	else
+		dobio 6 lbio1
+		global bio 1
+	endif
+	goto chkkey
+G6:
+	if @bio==1
+		if @pic==0
+			picc mary
+			databegin liz
+			putline1 390,320,@$@
+		endif
+		dobio 5 lbio2
+		global bio 2
+	else
+		dobio 6 lbio1
+		global bio 1
+	endif
+	goto chkkey
+
+JAMES:
+	global bio 1
+	cload jam1 1 1
+	putup 24 126 1
+	cfree 1
+
+	bsetup
+
+	if @access<3
+		Info ABBOTT 0 0 jbio1
+	else
+		Info ABBOTT3 0 3 jbio2
+	endif
+
+	;status
+	if @access==3
+		putline3 84 95 "CAMEO"
+	else
+		dataskip -1
+		putline 84 95 @
+	endif
+
+	if @access==3
+		cload james 1 1
+		cfade 18 24 126 1 15
+		cfree 1		
+	endif
+
+	if @access>1 chkkey
+
+	waitkey 200
+
+	mark 2
+		set fontcol 5
+		putline1 400,165,"CLASSIFIED"
+		mark 8
+			note (random(20,200)/10)*10,30,5
+		loop
+		set fontcol 15
+		putline1 400,165,"CLASSIFIED"
+		waitkey 10
+	loop
+	set fontcol 5
+	putline1 400,165,"CLASSIFIED"
+	mark 8
+		note (random(20,200)/10)*10,30,5
+	loop
+	waitkey 100
+	pload dossback
+	pfade 18,1
+	pfree 1
+	cgetbuf 120,0,0,639,122,1
+	getpw
+	msg msg1
+	color 4
+	text 260,145,"_"
+	global str ""
+	global help 0
+	waitkey 500 goop1
+gt1:	color 4
+	getstr 260,145,16,"str"
+	valid
+
+	if @help==0
+		noway
+	endif
+
+	getpw
+	msg msg2 
+	color 4
+	text 260,145,"_"
+	global str ""
+	global help 0
+	waitkey 500 goop2
+gt2:	color 4
+	getstr 260,145,16,"str"
+	valid
+
+	if @help==0
+		noway
+	endif
+
+	getpw
+
+; blink words here!
+
+	mark 4
+		global fontcol 4
+		putline1 281,63,"NECESSARY"
+		putline1 172,46,"MOTTO"
+		waitkey 20
+		global fontcol 15
+		putline1 281,63,"NECESSARY"
+		putline1 172,46,"MOTTO"
+		waitkey 10
+	loop			
+	global fontcol 4
+	putline1 281,63,"NECESSARY"
+	putline1 172,46,"MOTTO"
+
+	color 4
+	global str ""
+	getkey key
+	getstr 260,145,16,"str"
+
+	valid
+
+	if @help==0
+		noway
+	endif
+	color 15
+	rect 200,140,439,190
+	set fontcol 5
+	putline3 250,170,"Enter Password #2:"
+	color 4 
+	text 250,145,":"
+	set fontcol 15
+	msg msg3
+	waitkey 50 
+	color 4
+	ntext2 260,145,"NECESSARY MOTTO",10
+	global access 2
+	waitkey 100		
+	yesway
+	goto qt
+
+F7:
+	if @bio==1
+		dobio 7 jbio3
+		global bio 2
+	else
+		dobio 3 jbio2
+		global bio 1
+	endif
+	goto chkkey
+
+;-------------------------------------------------------------------------------
+
+msg:
+	databegin @1
+	local numlin @
+	putup 0,0,120
+	color 5
+	rect 120,20,519,20+(17*(@numlin+1))
+	local ty 20+(17*@numlin)-8
+	color 15
+	fstyle 8,1
+	mark @numlin
+		ntext 136,@ty,@ 1
+		local ty @ty-17
+	loop
+	fstyle 0
+	return
+
+valid:
+	if @str=="NECESSARY MOTTO"
+		global access 2
+		yesway
+		goto qt
+	endif
+	if @str=="STORY NOTES CAME"
+		global access 3
+		yesway
+		goto qt
+	endif
+	return
+
+getpw:
+	color 15
+	rect 200,140,439,190
+	set fontcol 5
+	putline3 250,170,"Enter Password #2:"
+	color 4
+	text 250,145,":"
+	set fontcol 15
+	return
+
+botbar:	cload botbar, 1 1
+	putup 0,0,1
+	databegin txt0
+	putline1 @ @ @
+	cfree 1
+	return
+
+picc:
+	cload @1 1 1
+	cfade 18 24 126 1 15
+	cfree 1		
+	global pic 1
+	cload botbar 1 1
+	putup 0,0,1
+	cfree 1
+	databegin txt1
+	putline1 @ @ @
+	return
+
+noway:
+	color 15
+	rect 200,140,439,190
+	set fontcol 5
+	putline3 255,170,"PASSWORD INCORRECT"
+	putline3 255,145,"ACCESS DENIED . . ."
+	waitkey 200
+	return
+
+yesway:
+	putup 0,0,120
+	cgetbuf 120,0,0,639,222,1
+	msg msg4
+	waitkey
+	color 15
+	putup 0,0,120
+	cfree 120
+	rect 200,140,439,190
+	set fontcol 5
+	putline3 255,170,"ACCESS GRANTED TO"
+	putline3 255,145,"SECURITY LEVEL #"$@access
+	mark 10
+		note @loop*20,30,5
+	loop
+	waitkey 200
+	return
+
+goop1:
+	color 15
+	fstyle 8,1
+	ntext 136,26,"(If you want a hint, press ENTER)",1
+	fstyle 0
+	waitkey
+	global help 1
+	goto gt1
+
+goop2:
+	color 15
+	fstyle 8,1
+	ntext 136,26,"(If you are still stuck, press ENTER again.)",1
+	fstyle 0
+	waitkey
+	global help 1
+	goto gt2
+
+Info:
+;codename
+	databegin @1
+	putline1 390,320,@
+	if @access>=2
+		if @file==2||@file==4
+			putline1 390 300 @
+		else
+			putline1 @textx @texty @
+		endif
+	endif
+;quote
+	if (@file==2)||(@file==4)
+		set ty 275
+	else
+		set ty 295
+	endif
+	if @access==1
+		dataskip 1
+	endif
+	putline 360 @ty @
+	if @2>=1
+		mark @2
+			set ty @ty-17
+			putline 300 @ty @
+		loop
+	endif
+;background
+
+bk:	databegin @4
+	set ty 165
+	putline 400 @ty @
+	if @3>0
+		mark @3
+			set ty @ty-17
+			putline 300 @ty @
+		loop
+	endif
+	done:
+return
+
+chkkey:
+	waitkey 1
+	ifkey left left
+	ifkey right right
+	ifkey space space
+	ifkey esc qt
+	goto chkkey
+left:
+	if @access==1 chkkey
+	if @file>0
+		set file @file-1
+	else
+		goto chkkey
+	endif
+	goto top
+
+space:
+	if @access==1&&@file<7 g$@file
+	if @file<7||@access==3 f$@file
+	goto chkkey
+
+right:
+	if @file<7&&(@pic==1||@access>1)
+		set file @file+1
+	else
+		goto chkkey		
+	endif
+	goto top
+
+qt:	pop qt
+	if @access==1 chkkey
+	when esc
+	pfree 1,-,126
+	cfree 1,-,127
+	ffree 1,-,127
+	link menu menu
+
+getstr:
+	text @1,@2,""
+gsdokey:
+	gscurs
+	getkey key
+	if asc(@key)>31&&asc(@key)<=asc("z")&&len(@str)<@3
+		if asc(@key)>=asc("a")
+			local key chr(asc(@key)-32)
+		endif
+		color 15
+		rect @textx,@texty,@textx+@fontxsize,@texty+@fontysize
+		color 4
+		text @key
+		set str @@4$@key
+		goto gsdokey
+	endif
+	if asc(@key)==13
+		goto gsnomo
+	endif
+	if asc(@key)==8&&len(@str)>0
+		local lw width(right(@str,1))
+		color 15
+		rect @textx-@lw,@texty,@textx+(@fontxsize*2),@texty+@fontysize
+		text @textx-@lw,@texty,""
+		color 4
+		set @4 left(@@4,len(@@4)-1)
+		goto gsdokey
+	endif
+	goto gsdokey
+gsnomo:
+	return
+gscurs:
+	local xsav @textx
+	text "_"
+	text @xsav,@texty,""
+	return
+
+dobio:
+	putup 0,0,120
+	local ty 165
+	databegin @2
+	putline 400 @ty @
+	if @1>0
+		mark @1
+			local ty @ty-17
+			putline 300 @ty @
+		loop
+	endif
+	return
+
+ntext:
+	text @1 @2 ""
+	mark len(@3)
+		if mid(@3,@loop,1)!=" "
+			noise 40,810,2
+		endif
+		text mid(@3,@loop,1),@4
+	loop
+	return
+
+ntext2:
+	text @1 @2 ""
+	mark len(@3)
+		if mid(@3,@loop,1)!=" "
+			noise 40,810,2
+		endif
+		local csav @color
+		color 15
+		rect @textx,@texty,@textx+16,@texty+17
+		color @csav
+		text mid(@3,@loop,1)$"_",@4
+		text @textx-width("_"),@texty,""
+	loop
+	return
+
+;-------------------------------------------------------------------------------
+
+txt0:
+16 2
+"Press SPACE BAR for additional background information."
+
+txt1:
+16 2
+"Press SPACE BAR to toggle background information or right arrow key for
+next file."
+
+txt1a:
+16,2,
+"Press right arrow for next file, left arrow for previous.  Press ESC to
+return to menu."
+
+txt1b:
+16,2,
+"Press right arrow for next file, ESC to return to menu."
+
+txt1c:
+16,2,
+"Press left arrow for previous file, ESC to return to menu."
+
+txt2:
+300 320 
+"CODE NAME:"
+
+txt3:
+300 295
+"QUOTE:"
+
+txt3a:
+300 275
+"QUOTE:"
+
+txt4:
+300 165
+"BACKGROUND:"
+
+txt5:
+24 95
+"STATUS:"
+
+txt6:
+24 60
+"FOR FURTHER INFORMATION,"
+24 40
+"SEE THE CAST AND CREW BIOGRAPHIES."
+
+txt8:
+24 60
+"PRESS SPACE BAR TO TOGGLE"
+24,40
+"BACKGROUND INFORMATION . . ."
+
+BISHOP:
+"Martin Bishop"
+"  (Robert Redford)"
+"\"Your communications lines are"
+"vulnerable, your fire exits ought to be"
+"monitored, and your rent-a-cops are just"
+"a tad undertrained . . . You'll be getting"
+"our full analysis and recommendations in"
+"just a few days, but first, who's got my"
+"check?\""
+RBIO1:
+"As a graduate student in the"
+"1960's, BISHOP (aka Martin Brice) was a"
+"computer prankster who once wired donations"
+"from the Republican Party to the Black"
+"Panthers. Although he faces indictments for"
+"computer felony (see File #6, codename COSMO),"
+"he has managed to remain underground and"
+"evade criminal authorities."
+"Until now."
+"AT LARGE."
+
+RBIO2:
+"In 'Sneakers', ROBERT REDFORD"
+"combines a talent for wry comedy ('The Sting')"
+"with a flair for political suspense films"
+"('Three Days of the Condor').  Winner of an"
+"Academy Award for Best Director in 1980 for"
+"'Ordinary People' which also received the"
+"Oscar for Best Picture.  Created classic"
+"performances in such films as 'Barefoot in the"
+"Park' and 'Butch Cassidy and the Sundance Kid'."
+
+CREASE:
+"Donald Crease"
+"  (Sidney Poitier)"
+"\"There isn't a government on this"
+"planet that wouldn't kill us for that thing.\""
+CBIO1:
+"A 22-year veteran of the CIA,"
+"Crease is known as a by-the-book man with"
+"a strong sense of personal honor: hence,"
+"terminated from the Company in 1987 for"
+"'personality conflict' (RELATED DOCUMENTS"
+"CLASSIFIED).  Doesn't talk about his past."
+"SECURITY CLEARANCE REVOKED."
+CBIO2:
+"SIDNEY POITIER made his motion"
+"picture debut in 1950's 'No Way Out,' emerged"
+"as a star in 'Blackboard Jungle.' Earned first"
+"Oscar nomination in 1958 for 'The Defiant Ones,'"
+"won Academy Award for Best Actor for 'Lilies"
+"of the Field.'  Other memorable roles include"
+"'A Raisin in the Sun,'  'A Patch of Blue,'  'In the"
+"Heat of the Night,' and  'Guess Who's Coming"
+"to Dinner?'"
+
+ROSKOW:
+"Darren Roskow (aka \"MOTHER\")"
+"(Dan Aykroyd)"
+"\"Uh, Bish, can we go back to the 'they"
+"might kill us' part?\""
+DBIO1:
+"An ex-hippie, MOTHER is a big kid"
+"who plays with expensive toys.  There isn't"
+"a gadget in the world that he doesn't own or"
+"operate.  Served 18 months at Dannemora for"
+"breaking & entering.  A self-styled conspiracy"
+"theorist on subjects ranging from fluoridated"
+"water to Elvis (RELATED DOCUMENTS RECENTLY"
+"SIEZED BY VICE-PRESIDENT'S OFFICE)."
+"RELEASED ON GOOD BEHAVIOR."
+DBIO2:
+"DAN AYKROYD brings to 'Sneakers'"
+"his trademark gift for razor-sharp"
+"characterization. A writer and original cast"
+"member of television's 'Saturday Night Live.'"
+"Nominated for an Academy Award for Best"
+"Supporting Actor for 'Driving Miss Daisy.'"
+"Starring roles include 'Trading Places',"
+"'Ghostbusters' & 'Ghostbusters II' (also co-"
+"writer) and 'My Girl.'"
+
+ARBOGAST:
+"Carl Arbogast"
+"  (River Phoenix)"
+"\"You know what I can't believe? We"
+"just pulled off the greatest sneak in history . . ."
+"and we can't tell anybody.\""
+ABIO1:
+"The youngest member of the"
+"Sneakers team, CARL once broke into his high"
+"school computer to change his grades . . . and"
+"gave himself a scholarship.  Extremely gifted;"
+"chances of positive re-education seem unlikely."
+"Needs to comb his hair."
+"DELINQUENT."  
+ABIO2:
+"Named Best Actor at this year's"
+"Venice Film Festival for his performance in"
+"'My Own Private Idaho,' RIVER PHOENIX has been"
+"acting professionally since the age of 10."
+"Feature film debut in Joe Dante's 'Explorers,'"
+"followed by noted performance in 'Stand By Me.'"
+"Academy Award nominated for Best Supporting"
+"Actor for 'Running on Empty.'"
+
+EMERGY:
+"Irwin Emery (aka WHISTLER)"
+"(David Strathairn)"
+"\"Don't look . . . listen.\""
+WBIO1:
+"Once busted on 62 counts of"
+"fraudently obtaining telephone service,"
+"Whistler's blindness has been compensated"
+"with perfect pitch and an uncanny sense of"
+"hearing. One of the Sneakers' best computer"
+"jockeys." 
+"RECKLESS DRIVER."
+WBIO2:
+"DAVID STRATHAIRN made his"
+"motion picture debut in John Sayles's 'Return"
+"of the Secaucus Seven.'  Other roles in"
+"Sayles films include 'Matewan',  'Eight Men"
+"Out,'  'Brother from Another Planet' and 'City"
+"of Hope.'  TV credits include 'Days and Nights"
+"of Molly Dodd' and the role of J. Robert"
+"Oppenheimer in 'Day One.'"
+
+COSMO:
+"Cosmo"
+"  (Ben Kingsley)"
+"\"We were going to change the world,"
+"Marty, remember?  Did you ever get around to"
+"actually doing it?  No?  Well, I think I can.\""
+BBIO1:
+"A prophet of the information"
+"age, COSMO should be considered brilliant but"
+"dangerous. Federal agency files released"
+"under Freedom of Information Act establish"
+"his activities and wherabouts until 1969." 
+"No further information available."
+"MISSING."
+BBIO2:
+"A respected veteran of the"
+"British stage, BEN KINGSLEY is perhaps best"
+"known for his Oscar-winning performance in"
+"the title role of 'Ghandi.'  Nominated for"
+"Best Supporting Actor for the role of Meyer"
+"Lansky in last year's 'Bugsy.'"
+
+LIZ:
+"Liz Ogilvy"
+"  (Mary McDonnell)"
+"\"I will not be dragged back into your"
+"world . . . I have a new group of gifted"
+"children now, and I like the fact that they're"
+"under 30.\""
+LBIO1:
+"A senior instructor at"
+"Hillsboro Academy, a private school for"
+"gifted children. Bishop's on-again, off-again"
+"girlfriend, whose keen intelligence makes" 
+"her an unwilling accomplice to Bishop's"
+"latest caper.  Advanced degrees in"
+"mathematics and music."
+"NO PRIOR ARREST RECORD."
+LBIO2:
+"Oscar nominated for her"
+"performance as Stands With a Fist in 1990 for"
+"the acclaimed 'Dances With Wolves,' MARY"
+"McDONNELL made her  New York stage debut in"
+"Sam Shepard's 'Buried Child.'  Film roles"
+"include 'Grand Canyon' & 'Matewan.'"
+
+ABBOTT:
+"Abbott"
+" "
+"\"What do you want Mr. Bishop?\""
+JBIO1:
+"CLASSIFIED"
+
+ABBOTT3:
+"Abbott"
+"  (James Earl Jones)"
+"\"What do you want Mr. Bishop?\""
+JBIO2:
+"A longtime veteran of the"
+"National Security Agency, ABBOTT takes a break" 
+"from his usual patriotic games for a surprise"
+"appearance at the end of SNEAKERS."
+JBIO3:
+"Winner of Tony Awards for"
+"'Fences' and 'The Great White Hope' (also"
+"Oscar nominee in the film version), first"
+"appeared on-screen in 1964's 'Dr."
+"Strangelove.'  Known as the voice of Darth"
+"Vader and CNN, Jones has starred in such films"
+"as 'The Hunt for Red October,' 'Patriot Games,'"
+"'Field of Dreams' and 'Gardens of Stone.'"
+
+msg1:
+5
+"I'll bet it's an anagram of the first password.  Try"
+"rearranging the letters in 'SETEC ASTRONOMY' to form"
+"a complete phrase.  Let's see . . MONTEREYS COAST . ."
+"No . . AMNESTY SCOOTER . . No . ."
+""
+
+msg2:
+3
+"In this business, it is NECESSARY to make diligence"
+"your MOTTO."
+""
+
+msg3:
+1
+"OK, but this is the last time I'll help you..."
+
+msg4:
+9
+"You are now cleared for full access to the Main Menu."
+"After you've finished the program, to re-start at"
+"this point, type NECESSARY MOTTO when you are asked"
+"to enter a password."
+" "
+"(If you'd like to see the program from the beginning,"
+"use the password SETEC ASTRONOMY)"
+" "
+"Press Enter to continue..."
+
+

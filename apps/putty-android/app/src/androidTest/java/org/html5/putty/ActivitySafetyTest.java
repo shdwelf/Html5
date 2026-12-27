@@ -39,6 +39,19 @@ public final class ActivitySafetyTest {
         }
     }
 
+    @Test public void networkDiagnosticsStartIdleAndRequireExplicitSelection() {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            scenario.onActivity(activity -> {
+                assertNull(field(activity, "diagnosticWorker"));
+                assertFalse((Boolean)field(activity, "diagnosticsRunning"));
+                assertTrue(ActivitySafetyTest.<Button>field(activity, "routeTrace").isEnabled());
+                assertTrue(ActivitySafetyTest.<Button>field(activity, "tcpLatency").isEnabled());
+                assertFalse(ActivitySafetyTest.<Button>field(activity, "stopDiagnostics").isEnabled());
+                assertTrue(ActivitySafetyTest.<TextView>field(activity, "diagnosticOutput").getText().toString().contains("idle"));
+            });
+        }
+    }
+
     @Test public void togglingMaskClearsExistingSecret() {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             scenario.onActivity(activity -> {
@@ -55,18 +68,21 @@ public final class ActivitySafetyTest {
             scenario.onActivity(activity -> {
                 ActivitySafetyTest.<EditText>field(activity, "input").setText("synthetic-unsent-secret");
                 ActivitySafetyTest.<TextView>field(activity, "display").setText("synthetic-transcript");
+                ActivitySafetyTest.<TextView>field(activity, "diagnosticOutput").setText("synthetic-route-output");
             });
             scenario.moveToState(Lifecycle.State.CREATED);
             scenario.moveToState(Lifecycle.State.RESUMED);
             scenario.onActivity(activity -> {
                 assertEquals("", ActivitySafetyTest.<EditText>field(activity, "input").getText().toString());
                 assertEquals("", ActivitySafetyTest.<TextView>field(activity, "display").getText().toString());
+                assertFalse(ActivitySafetyTest.<TextView>field(activity, "diagnosticOutput").getText().toString().contains("synthetic-route-output"));
                 assertNull(field(activity, "session"));
             });
             scenario.recreate();
             scenario.onActivity(activity -> {
                 assertEquals("", ActivitySafetyTest.<EditText>field(activity, "input").getText().toString());
                 assertEquals("", ActivitySafetyTest.<TextView>field(activity, "display").getText().toString());
+                assertFalse(ActivitySafetyTest.<TextView>field(activity, "diagnosticOutput").getText().toString().contains("synthetic-route-output"));
                 assertNull(field(activity, "session"));
             });
         }

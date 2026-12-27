@@ -68,7 +68,8 @@ describe("new tabs render", () => {
     );
     expect(screen.getByText(/Export v1 \.haikuvault/)).toBeTruthy();
     expect(screen.getByText(/Export v2 \.haikuvault/)).toBeTruthy();
+    expect(screen.getByText(/Export v3 \+ LT sidecar/)).toBeTruthy();
     expect(screen.getByText(/Standalone decryptor ⬇/)).toBeTruthy();
-    expect(screen.getByText(/Import \.haikuvault/)).toBeTruthy();
+    expect(screen.getByText(/Import v1\/v2\/v3 or v3 parity sidecar/)).toBeTruthy();
   });
 });

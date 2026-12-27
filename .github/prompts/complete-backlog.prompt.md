@@ -70,8 +70,8 @@ At the end, summarize:
   `tools/ctf-database/`. Keep all supplied records and inert text-only solutions;
   run both CTF test files. Its source-rights/provenance, public packaging and
   applicable native-release gates remain open. Do not count it as a public app.
-- Preserve catalog identities **106 public / 110 network / 2 private** and
-  independent **38+68** volumes until reviewed changes justify updates. Retain
+- Preserve catalog identities **107 public / 111 network / 2 private** and
+  independent **39+68** volumes after the reviewed Sneakers GRASP dossier promotion. Retain
   the **100,000,000-byte** source-APK cap, three independent smoke gates and
   **21 actual WebView cases (8+8+3+1+1), zero failures/skips, five zero exits**.
   Historical PR266 success is not acceptance of new edits.

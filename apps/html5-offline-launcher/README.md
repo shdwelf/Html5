@@ -34,18 +34,18 @@ remain unchanged.
 
 | Build/profile | Inventory | Android application ID | Network permission |
 |---|---:|---|---|
-| `public` / offline Volume 1 | 38 tools/reference | `org.arena.html5launcher` (existing ID) | None |
+| `public` / offline Volume 1 | 40 tools/reference | `org.arena.html5launcher` (existing ID) | None |
 | `volume2` / offline Volume 2 | 68 maps/geography | `org.arena.html5launcher.volume2` | None; no microphone/audio permissions |
-| `network` | 110 (full 106 + 4 network-only) | Existing network ID, unchanged | Explicit separate profile |
+| `network` | 112 (full 108 + 4 network-only) | Existing network ID, unchanged | Explicit separate profile |
 | `private` | Helios + Prime only | Existing private ID, unchanged | None |
 
-`config/html5-offline-volumes.json` partitions **exactly the canonical 106 once**, with stable hosts derived from the full inventory rather than volume position. These are independently installed APKs, never byte chunks. Their app data/storage are independent even when asset origins match. **No automatic data migration** occurs; export/import explicitly. The browser collection remains 106; network 110 and private 2 are not reduced. The existing microphone-origin allowlist is unchanged; Volume 2 has no microphone feature.
+`config/html5-offline-volumes.json` partitions **exactly the canonical 108 once**, with stable hosts derived from the full inventory rather than volume position. These are independently installed APKs, never byte chunks. Their app data/storage are independent even when asset origins match. **No automatic data migration** occurs; export/import explicitly. The browser collection remains 108; network 112 and private 2 are not reduced. The existing microphone-origin allowlist is unchanged; Volume 2 has no microphone feature.
 
 **Every compiled APK must be ≤100,000,000 bytes**, including network/private. Source/DEFLATE estimates and synthetic ZIP tests are not compiled-APK acceptance. `scripts/verify-html5-volume-apks.py` requires both compiled volumes and exact canonical source bytes/disjoint catalog identities; `scripts/test-html5-volume-coinstall.sh` adds real co-install acceptance. All-four permission/privacy/content/size gates and the original 21-case/five-zero-exit native checks remain release requirements. Current-head compilation/co-install acceptance must come from actual CI, not this README.
 
 The network APK stores **byte-identical large top-level PNG icons once**, with an internal `launcher/icon-aliases.json` table. The native client serves each icon at its original app URL with `image/png`; there are no redirects, shared web origins, storage migration, reduced inventories or changed application IDs. Entrypoints, runtimes, notices, corresponding source and the other three APK profiles are not deduplicated. The stager checks exact byte equality before removing a physical duplicate; an independent Python verifier reconstructs every canonical icon, and additional Android instrumentation requires original-URL streams and real PNG decoding. The original native phases/deadlines are unchanged. In the reviewed source tree this removes 78 duplicate physical icons / 10,194,288 raw bytes; only a compiled-APK measurement can establish compliance with the cap.
 
-- The current builder discovers **106** HTML entrypoints, including the supplied
+- The current builder discovers **108** HTML entrypoints, including the supplied
   Armstrong–Madison workbench and its source-checked offline dossier. The staging
   command reports measured file counts and uncompressed bytes for the current
   tree rather than relying on a stale size estimate. It excludes data-only
@@ -184,14 +184,14 @@ cd apps/html5-offline-launcher
 On Windows, use `gradlew.bat` instead of `./gradlew`. The first wrapper run
 fetches the pinned Gradle 8.7 distribution and validates its SHA-256 before use.
 
-The **public** profile packages all 106 approved local HTML entrypoints. The
+The **public** profile packages all 108 approved local HTML entrypoints. The
 **private Android** profile is a separate, reduced build with a fixed two-app
 allowlist (Helios Observatory and Prime Viewer), a distinct application ID, and
 no audio permissions. This Android allowlist is separate from the four-app
 private browser bundle. Both profiles omit network permission.
 
-The **network Android** profile keeps the same 106 public apps and adds
-RadarScope, News Globe, God’s Eye View and Signal Lab (110 catalog entries total), with a distinct
+The **network Android** profile keeps the same 108 public apps and adds
+RadarScope, News Globe, God’s Eye View and Signal Lab (112 catalog entries total), with a distinct
 application ID and the only `INTERNET` permission. Build/install this APK only
 when the user wants live network access; its network warning must be accepted
 at startup. Public and private flavor behavior remains offline. All APKs are
@@ -281,8 +281,8 @@ are not separately installable app volumes.
 This is a project source-APK budget, **not** a GitHub or Dropbox service limit.
 Encryption and service-generated artifact archives can add overhead; a transport
 that also caps encrypted files needs separate headroom/chunking. Separate
-artifacts avoid combining both source profiles in one 120 MB handoff. The network package retains all 106 approved public apps
-plus RadarScope, News Globe and God’s Eye View. The private APK is never published as plaintext.
+artifacts avoid combining both source profiles in one 120 MB handoff. The network package retains all 108 approved public apps
+plus RadarScope, News Globe, God’s Eye View and Signal Lab (112 catalog entries total). The private APK is never published as plaintext.
 A recipient dispatch disables **all plaintext APK uploads** and encrypts each of
 the three profiles separately. To back up **all three profiles**, manually
 dispatch `.github/workflows/html5-offline-launcher-build.yml` with both:

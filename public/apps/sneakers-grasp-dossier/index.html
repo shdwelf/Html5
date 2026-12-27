@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/xrxZ7lrCVbfHGIaQtSTgDfnBsuDtgPRtlQeb/l8KsE='; script-src-attr 'none'; style-src 'unsafe-inline'; img-src 'none'; font-src 'none'; connect-src 'none'; worker-src 'none'; frame-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="color-scheme" content="dark light"><title>Sneakers GRASP dossier · local port</title><style>:root{color-scheme:dark;--bg:#10141b;--panel:#191f29;--line:#354253;--gold:#e6bc66;--ink:#edf1f4;--muted:#adb9c4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#233040,var(--bg) 65%);color:var(--ink);font:16px/1.55 system-ui,sans-serif}.shell{max-width:1120px;margin:auto;padding:clamp(1rem,4vw,3rem)}header{margin-bottom:1.25rem}.eyebrow{color:var(--gold);font:700 .75rem/1.3 ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}h1,h2,h3{line-height:1.2}h1{font-size:clamp(2rem,6vw,3.75rem);margin:.2rem 0}.lede{max-width:72ch;color:var(--muted)}.notice{border:1px solid #776333;background:#282419;padding:1rem;border-radius:.7rem;margin:1rem 0 1.4rem}.controls{display:flex;flex-wrap:wrap;gap:.55rem}.controls button,.password button{background:#252f3b;color:var(--ink);border:1px solid var(--line);border-radius:.5rem;padding:.65rem .85rem;font:inherit;cursor:pointer}.controls button:hover,.password button:hover{border-color:var(--gold)}button:disabled{opacity:.45;cursor:not-allowed}.statusbar{display:flex;gap:1rem;flex-wrap:wrap;background:#0d1117;border:1px solid var(--line);border-radius:.55rem;padding:.65rem .85rem;margin:1rem 0;color:var(--gold);font: .9rem ui-monospace,monospace}.record,.password,.trace{background:rgba(25,31,41,.96);border:1px solid var(--line);border-radius:.8rem;padding:1.1rem;margin:1rem 0}.record-head{display:flex;justify-content:space-between;gap:1rem;align-items:start;border-bottom:1px solid var(--line);margin-bottom:1rem}.record-head h2{margin:.1rem 0 1rem}.record-head>p{color:var(--gold);text-align:right}.columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.columns section{min-width:0}.columns h3{font-size:1rem;color:var(--gold)}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10151d;border:1px solid #2b3643;border-radius:.5rem;padding:.75rem;min-height:3rem;color:#e5e9ec;font: .9rem/1.55 ui-monospace,monospace}.caption,.small,footer{color:var(--muted);font-size:.88rem}.password label{display:block;margin:.8rem 0 .3rem}.password-row{display:flex;gap:.5rem}.password input{flex:1;min-width:0;background:#0e131a;color:var(--ink);border:1px solid var(--line);border-radius:.45rem;padding:.65rem;font:inherit}.trace summary{cursor:pointer;color:var(--gold);font-weight:700}.trace ol{max-height:34rem;overflow:auto;font: .8rem/1.5 ui-monospace,monospace}.trace li{overflow-wrap:anywhere;margin:.25rem 0}footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:1.5rem}code{overflow-wrap:anywhere}@media(max-width:700px){.columns{grid-template-columns:1fr}.record-head{display:block}.record-head>p{text-align:left}.password-row{flex-direction:column}}</style></head><body><main class="shell"><header><p class="eyebrow">SNEAKERS · LOCAL SOURCE PORT</p><h1>Character dossier</h1><p class="lede">A runnable HTML5 interface for the recovered JavaScript control-flow/data port. All behavior stays in this page; nothing is uploaded or stored.</p></header><aside class="notice"><strong>Scope, not emulation:</strong> this page runs the authored JavaScript port and shows its extracted dossier text plus GRASP-named operation trace. It is <b>not</b> GRASPRT 4.00d: original graphics, palette, font metrics, keyboard timing, audio, runtime semantics, and parent menu programs are not reproduced or validated.</aside><section class="controls" aria-label="Dossier controls"><button id="start" type="button">Start / restart</button><button id="previous" type="button">← Previous</button><button id="space" type="button">SPACE · photo / biography</button><button id="next" type="button">Next →</button><button id="hint" type="button">Ask for hint</button><button id="menu" type="button">Return / reopen menu</button></section><section class="statusbar" aria-live="polite"><span id="mode">Not started</span><span id="access">Access 1</span><span id="prompt"></span></section><section class="record" aria-labelledby="record-title"><div class="record-head"><div><p class="eyebrow" id="record-index">SOURCE FILE</p><h2 id="record-title">Start the dossier</h2></div><p id="record-status"></p></div><div class="columns"><section><h3>Codename / quote data</h3><pre id="quote-data"></pre></section><section><h3>Background data</h3><pre id="background-data"></pre></section></div><div class="columns"><section><h3>Biography A</h3><pre id="bio-a"></pre></section><section><h3>Biography B</h3><pre id="bio-b"></pre></section></div><p class="caption" id="caption"></p></section><section id="password-panel" class="password" hidden><h2>Password prompt</h2><p id="password-message"></p><label for="password">Enter the source prompt response (up to 16 ASCII characters)</label><div class="password-row"><input id="password" maxlength="16" autocomplete="off" spellcheck="false"><button id="submit" type="button">Submit</button></div><p class="small">The source's successful phrases and unusual final-attempt fallback are preserved by the port. This is an educational reproduction of the script logic, not account authentication.</p></section><details class="trace"><summary>Source-operation trace <span id="trace-count">(0)</span></summary><p class="small">Operations are logged as labels and raw call arguments; no graphics or sound are generated. Random note values in this demonstration use a fixed test value.</p><ol id="trace-list"></ol></details><footer><p>Source: recovered <code>doss.txt</code>, 19,697 bytes, SHA-256 <code>ce4df1262920b15fa3b4e764ce7ef11c928e8052f66986bc8f559d5634f2e941</code>. The source was analyzed statically and is not executed.</p><p>Navigation: Left / Right; Space toggles the source's photo/biography route; Escape attempts return to the parent menu. Keyboard controls are optional; use the buttons at any time.</p></footer></main><script>const CHARACTERS=Object.freeze([{"file":0,"label":"ROBERT","data":"bishop","portrait":"rob1","unlockedPortrait":"robert","caption":"bishop","code":"BISHOP","quoteCount":6,"backgroundCount":8,"background":"rbio1","bioA":"rbio1","bioACount":8,"bioB":"rbio2","bioBCount":8,"status":"AT LARGE.","name":"Martin Bishop"},{"file":1,"label":"SIDNEY","data":"crease","portrait":"sid1","unlockedPortrait":"sidney","caption":"crease","code":"CREASE","quoteCount":1,"backgroundCount":5,"background":"cbio1","bioA":"cbio1","bioACount":5,"bioB":"cbio2","bioBCount":8,"status":"SECURITY CLEARANCE REVOKED.","name":"Donald Crease"},{"file":2,"label":"DAN","data":"roskow","portrait":"dan1","unlockedPortrait":"dan","caption":"roskow","code":"ROSKOW","quoteCount":1,"backgroundCount":7,"background":"dbio1","bioA":"dbio1","bioACount":7,"bioB":"dbio2","bioBCount":8,"status":"RELEASED ON GOOD BEHAVIOR.","name":"Darren Roskow"},{"file":3,"label":"RIVER","data":"arbogast","portrait":"riv1","unlockedPortrait":"river","caption":"arbogast","code":"ARBOGAST","quoteCount":2,"backgroundCount":5,"background":"abio1","bioA":"abio1","bioACount":5,"bioB":"abio2","bioBCount":7,"status":"DELINQUENT.","name":"Carl Arbogast"},{"file":4,"label":"DAVID","data":"emergy","portrait":"dav1","unlockedPortrait":"david","caption":"emergy","code":"EMERGY","quoteCount":0,"backgroundCount":5,"background":"wbio1","bioA":"wbio1","bioACount":5,"bioB":"wbio2","bioBCount":7,"status":"RECKLESS DRIVER.","name":"Irwin Emery"},{"file":5,"label":"BEN","data":"cosmo","portrait":"ben1","unlockedPortrait":"ben","caption":"cosmo","code":"COSMO","quoteCount":2,"backgroundCount":5,"background":"bbio1","bioA":"bbio1","bioACount":5,"bioB":"bbio2","bioBCount":5,"status":"MISSING.","name":"Cosmo"},{"file":6,"label":"MARY","data":"liz","portrait":"mary1","unlockedPortrait":"mary","caption":"liz","code":"LIZ","quoteCount":3,"backgroundCount":6,"background":"lbio1","bioA":"lbio1","bioACount":6,"bioB":"lbio2","bioBCount":5,"status":"NO PRIOR ARREST RECORD.","name":"Liz Ogilvy"},{"file":7,"label":"JAMES","data":"abbott","portrait":"jam1","unlockedPortrait":"james","caption":null,"code":"ABBOTT","quoteCount":0,"backgroundCount":0,"background":"jbio1","bioA":"jbio1","bioACount":0,"bioB":"jbio2","bioBCount":3,"status":"CLASSIFIED","name":"Abbott"}]);
+const DOSSIER_DATA=Object.freeze({"txt0":["Press SPACE BAR for additional background information."],"txt1":["Press SPACE BAR to toggle background information or right arrow key for\r\nnext file."],"txt1a":["Press right arrow for next file, left arrow for previous.  Press ESC to\r\nreturn to menu."],"txt1b":["Press right arrow for next file, ESC to return to menu."],"txt1c":["Press left arrow for previous file, ESC to return to menu."],"txt2":["CODE NAME:"],"txt3":["QUOTE:"],"txt3a":["QUOTE:"],"txt4":["BACKGROUND:"],"txt5":["STATUS:"],"txt6":["FOR FURTHER INFORMATION,","SEE THE CAST AND CREW BIOGRAPHIES."],"txt8":["PRESS SPACE BAR TO TOGGLE","BACKGROUND INFORMATION . . ."],"bishop":["Martin Bishop","  (Robert Redford)","\"Your communications lines are","vulnerable, your fire exits ought to be","monitored, and your rent-a-cops are just","a tad undertrained . . . You'll be getting","our full analysis and recommendations in","just a few days, but first, who's got my","check?\""],"rbio1":["As a graduate student in the","1960's, BISHOP (aka Martin Brice) was a","computer prankster who once wired donations","from the Republican Party to the Black","Panthers. Although he faces indictments for","computer felony (see File #6, codename COSMO),","he has managed to remain underground and","evade criminal authorities.","Until now.","AT LARGE."],"rbio2":["In 'Sneakers', ROBERT REDFORD","combines a talent for wry comedy ('The Sting')","with a flair for political suspense films","('Three Days of the Condor').  Winner of an","Academy Award for Best Director in 1980 for","'Ordinary People' which also received the","Oscar for Best Picture.  Created classic","performances in such films as 'Barefoot in the","Park' and 'Butch Cassidy and the Sundance Kid'."],"crease":["Donald Crease","  (Sidney Poitier)","\"There isn't a government on this","planet that wouldn't kill us for that thing.\""],"cbio1":["A 22-year veteran of the CIA,","Crease is known as a by-the-book man with","a strong sense of personal honor: hence,","terminated from the Company in 1987 for","'personality conflict' (RELATED DOCUMENTS","CLASSIFIED).  Doesn't talk about his past.","SECURITY CLEARANCE REVOKED."],"cbio2":["SIDNEY POITIER made his motion","picture debut in 1950's 'No Way Out,' emerged","as a star in 'Blackboard Jungle.' Earned first","Oscar nomination in 1958 for 'The Defiant Ones,'","won Academy Award for Best Actor for 'Lilies","of the Field.'  Other memorable roles include","'A Raisin in the Sun,'  'A Patch of Blue,'  'In the","Heat of the Night,' and  'Guess Who's Coming","to Dinner?'"],"roskow":["Darren Roskow (aka \"MOTHER\")","(Dan Aykroyd)","\"Uh, Bish, can we go back to the 'they","might kill us' part?\""],"dbio1":["An ex-hippie, MOTHER is a big kid","who plays with expensive toys.  There isn't","a gadget in the world that he doesn't own or","operate.  Served 18 months at Dannemora for","breaking & entering.  A self-styled conspiracy","theorist on subjects ranging from fluoridated","water to Elvis (RELATED DOCUMENTS RECENTLY","SIEZED BY VICE-PRESIDENT'S OFFICE).","RELEASED ON GOOD BEHAVIOR."],"dbio2":["DAN AYKROYD brings to 'Sneakers'","his trademark gift for razor-sharp","characterization. A writer and original cast","member of television's 'Saturday Night Live.'","Nominated for an Academy Award for Best","Supporting Actor for 'Driving Miss Daisy.'","Starring roles include 'Trading Places',","'Ghostbusters' & 'Ghostbusters II' (also co-","writer) and 'My Girl.'"],"arbogast":["Carl Arbogast","  (River Phoenix)","\"You know what I can't believe? We","just pulled off the greatest sneak in history . . .","and we can't tell anybody.\""],"abio1":["The youngest member of the","Sneakers team, CARL once broke into his high","school computer to change his grades . . . and","gave himself a scholarship.  Extremely gifted;","chances of positive re-education seem unlikely.","Needs to comb his hair.","DELINQUENT."],"abio2":["Named Best Actor at this year's","Venice Film Festival for his performance in","'My Own Private Idaho,' RIVER PHOENIX has been","acting professionally since the age of 10.","Feature film debut in Joe Dante's 'Explorers,'","followed by noted performance in 'Stand By Me.'","Academy Award nominated for Best Supporting","Actor for 'Running on Empty.'"],"emergy":["Irwin Emery (aka WHISTLER)","(David Strathairn)","\"Don't look . . . listen.\""],"wbio1":["Once busted on 62 counts of","fraudently obtaining telephone service,","Whistler's blindness has been compensated","with perfect pitch and an uncanny sense of","hearing. One of the Sneakers' best computer","jockeys.","RECKLESS DRIVER."],"wbio2":["DAVID STRATHAIRN made his","motion picture debut in John Sayles's 'Return","of the Secaucus Seven.'  Other roles in","Sayles films include 'Matewan',  'Eight Men","Out,'  'Brother from Another Planet' and 'City","of Hope.'  TV credits include 'Days and Nights","of Molly Dodd' and the role of J. Robert","Oppenheimer in 'Day One.'"],"cosmo":["Cosmo","  (Ben Kingsley)","\"We were going to change the world,","Marty, remember?  Did you ever get around to","actually doing it?  No?  Well, I think I can.\""],"bbio1":["A prophet of the information","age, COSMO should be considered brilliant but","dangerous. Federal agency files released","under Freedom of Information Act establish","his activities and wherabouts until 1969.","No further information available.","MISSING."],"bbio2":["A respected veteran of the","British stage, BEN KINGSLEY is perhaps best","known for his Oscar-winning performance in","the title role of 'Ghandi.'  Nominated for","Best Supporting Actor for the role of Meyer","Lansky in last year's 'Bugsy.'"],"liz":["Liz Ogilvy","  (Mary McDonnell)","\"I will not be dragged back into your","world . . . I have a new group of gifted","children now, and I like the fact that they're","under 30.\""],"lbio1":["A senior instructor at","Hillsboro Academy, a private school for","gifted children. Bishop's on-again, off-again","girlfriend, whose keen intelligence makes","her an unwilling accomplice to Bishop's","latest caper.  Advanced degrees in","mathematics and music.","NO PRIOR ARREST RECORD."],"lbio2":["Oscar nominated for her","performance as Stands With a Fist in 1990 for","the acclaimed 'Dances With Wolves,' MARY","McDONNELL made her  New York stage debut in","Sam Shepard's 'Buried Child.'  Film roles","include 'Grand Canyon' & 'Matewan.'"],"abbott":["Abbott"," ","\"What do you want Mr. Bishop?\""],"jbio1":["CLASSIFIED"],"abbott3":["Abbott","  (James Earl Jones)","\"What do you want Mr. Bishop?\""],"jbio2":["A longtime veteran of the","National Security Agency, ABBOTT takes a break","from his usual patriotic games for a surprise","appearance at the end of SNEAKERS."],"jbio3":["Winner of Tony Awards for","'Fences' and 'The Great White Hope' (also","Oscar nominee in the film version), first","appeared on-screen in 1964's 'Dr.","Strangelove.'  Known as the voice of Darth","Vader and CNN, Jones has starred in such films","as 'The Hunt for Red October,' 'Patriot Games,'","'Field of Dreams' and 'Gardens of Stone.'"],"msg1":["I'll bet it's an anagram of the first password.  Try","rearranging the letters in 'SETEC ASTRONOMY' to form","a complete phrase.  Let's see . . MONTEREYS COAST . .","No . . AMNESTY SCOOTER . . No . .",""],"msg2":["In this business, it is NECESSARY to make diligence","your MOTTO.",""],"msg3":["OK, but this is the last time I'll help you..."],"msg4":["You are now cleared for full access to the Main Menu.","After you've finished the program, to re-start at","this point, type NECESSARY MOTTO when you are asked","to enter a password."," ","(If you'd like to see the program from the beginning,","use the password SETEC ASTRONOMY)"," ","Press Enter to continue..."]});
+const byFile=new Map(CHARACTERS.map(row=>[row.file,row]));
+const ascii=value=>String(value).codePointAt(0);
+class GraspDossierPort {
+  constructor({ host = {}, random = Math.random } = {}) {
+    this.host = host;
+    this.random = random;
+    this.trace = [];
+    this.state = {
+      started: false,
+      access: 1,
+      file: 0,
+      bio: 1,
+      pic: 0,
+      help: 0,
+      password: '',
+      passwordRound: 0,
+      mode: 'new',
+      screen: null,
+    };
+  }
+
+  _op(name, ...args) {
+    const call = Object.freeze({ op: name, args });
+    this.trace.push(call);
+    this.host.execute?.(name, ...args);
+    return call;
+  }
+
+  _global(name, value) { this._op('global', name, value); }
+  _data(label) { this._op('databegin', label); }
+  _line(...args) { this._op('putline', ...args); }
+  _line1(...args) { this._op('putline1', ...args); }
+  _wait(...args) { this._op('waitkey', ...args); }
+
+  /** Initial `doss` entry and `top` screen. Globals follow the source defaults. */
+  start() {
+    if (!this.state.started) {
+      this.state.started = true;
+      this.state.access = 1;
+      this.state.file = 0;
+      this._op('video', 'i');
+      this._global('access', 1);
+      this._op('load', 'int5rtn');
+      this._op('call', '@int5rtn');
+      this._global('cur', 1);
+      this._op('merge', 'boxdrw');
+      this._op('bsetup');
+      this._op('pload', 'black.pal', 127);
+      this._op('set', 'file', 0);
+      this._op('set', 'space', 'off');
+      this._op('set', 'esc', 'off');
+    }
+    this._renderTop();
+    return this.snapshot();
+  }
+
+  /** Re-enter the dossier from its parent menu without resetting global access. */
+  enterFromMenu() {
+    if (!this.state.started) return this.start();
+    this.state.file = 0;
+    this.state.mode = 'dossier';
+    this._renderTop();
+    return this.snapshot();
+  }
+
+  snapshot() {
+    return Object.freeze({ ...this.state, screen: this.state.screen && { ...this.state.screen } });
+  }
+
+  _renderTop() {
+    const { file, access } = this.state;
+    this.state.mode = 'dossier';
+    this.state.bio = 1;
+    this.state.pic = 0;
+    this._op('label', 'top');
+    this._op('pload', 'dossback', 1);
+    this._op('cload', 'botbar', 1, 1);
+    this._op('psetbuf', 1);
+    this._op('putup', 0, 0, 1);
+    this._op('palette', 1);
+    if (access > 1) {
+      if (file === 0) this._printData('txt1b');
+      if (file === 7) this._printData('txt1c');
+      if (file > 0 && file < 7) this._printData('txt1a');
+    }
+    this._op('psetbuf');
+    this._op('pfade', 0, 1);
+    this._op('pfree', 1);
+    this._op('cfree', 1);
+
+    this._printData('txt2', 7);
+    this._printData(file === 2 || file === 4 ? 'txt3a' : 'txt3');
+    this._printData('txt4');
+    this._printData('txt5');
+    if (access === 1 || (access === 2 && file === 7)) {
+      this._printData('txt6');
+    }
+    if ((access > 1 && file < 7) || (access === 3 && file === 7)) {
+      this._printData('txt8');
+    }
+    this._op('cgetbuf', 120, 296, 30, 639, 180, 1);
+    const character = byFile.get(file);
+    if (!character) throw new RangeError(`GRASP file index ${file} has no character label`);
+    if (file === 7) this._renderJames(character);
+    else this._renderCharacter(character);
+  }
+
+  _printData(label, fontColor = undefined) {
+    this._data(label);
+    if (fontColor !== undefined) this._op('set', 'fontcol', fontColor);
+    this._line1('@', '@', '@');
+  }
+
+  _renderCharacter(character) {
+    this._global('fontcol', 15);
+    this._global('bio', 1);
+    this._global('pic', 0);
+    this._op('cload', character.portrait, 1, 1);
+    if (character.file === 2) this._op('putup', 24, 126, 1);
+    else this._op('cfade', 18, 24, 126, 1);
+    this._op('cfree', 1);
+    if (this.state.access === 1) this._botbar();
+    this._op('bsetup');
+    this._info(character);
+    this._line(84, 95, '@');
+    if (this.state.access >= 2) {
+      this._op('cload', character.unlockedPortrait, 1, 1);
+      this._op('cfade', 18, 24, 126, 1, 15);
+      this._op('cfree', 1);
+    }
+    this.state.screen = { view: 'character', file: character.file, name: character.name, code: character.code, access: this.state.access, bio: 1, pic: 0 };
+  }
+
+  _renderJames(character) {
+    this._global('bio', 1);
+    this._op('cload', character.portrait, 1, 1);
+    this._op('putup', 24, 126, 1);
+    this._op('cfree', 1);
+    this._op('bsetup');
+    if (this.state.access < 3) this._info({ ...character, code: 'ABBOTT', quoteCount: 0, backgroundCount: 0, background: 'jbio1' }, { codename: 'abbott', background: 'jbio1' });
+    else this._info({ ...character, code: 'ABBOTT3', quoteCount: 0, backgroundCount: 3, background: 'jbio2' }, { codename: 'abbott3', background: 'jbio2' });
+    if (this.state.access === 3) this._op('putline3', 84, 95, 'CAMEO');
+    else {
+      this._op('dataskip', -1);
+      this._line(84, 95, '@');
+    }
+    if (this.state.access === 3) {
+      this._op('cload', 'james', 1, 1);
+      this._op('cfade', 18, 24, 126, 1, 15);
+      this._op('cfree', 1);
+    }
+    this.state.screen = { view: 'character', file: 7, name: 'Abbott', code: this.state.access === 3 ? 'ABBOTT3' : 'ABBOTT', access: this.state.access, bio: 1, pic: 0 };
+    if (this.state.access > 1) {
+      this._op('call', 'chkkey');
+      return;
+    }
+    this._beginPasswordChallenge();
+  }
+
+  /** Translates `Info`; source-side counts and coordinates are retained verbatim. */
+  _info(character, { codename = character.data, background = character.background } = {}) {
+    this._data(codename);
+    this._line1(390, 320, '@');
+    if (this.state.access >= 2) {
+      if (character.file === 2 || character.file === 4) this._line1(390, 300, '@');
+      else this._line1('@textx', '@texty', '@');
+    }
+    let ty = character.file === 2 || character.file === 4 ? 275 : 295;
+    if (this.state.access === 1) this._op('dataskip', 1);
+    this._line(360, '@ty', '@');
+    if (character.quoteCount >= 1) {
+      this._op('mark', character.quoteCount);
+      this._op('set', 'ty', '@ty-17');
+      this._line(300, '@ty', '@');
+      this._op('loop');
+    }
+    this._data(background);
+    this._op('set', 'ty', 165);
+    this._line(400, '@ty', '@');
+    if (character.backgroundCount > 0) {
+      this._op('mark', character.backgroundCount);
+      this._op('set', 'ty', '@ty-17');
+      this._line(300, '@ty', '@');
+      this._op('loop');
+    }
+    this._op('label', 'done');
+    this._op('return');
+  }
+
+  _botbar() {
+    this._op('cload', 'botbar', 1, 1);
+    this._op('putup', 0, 0, 1);
+    this._data('txt0');
+    this._line1('@', '@', '@');
+    this._op('cfree', 1);
+  }
+
+  _picture(character) {
+    this._op('cload', character.unlockedPortrait, 1, 1);
+    this._op('cfade', 18, 24, 126, 1, 15);
+    this._op('cfree', 1);
+    this.state.pic = 1;
+    this._global('pic', 1);
+    this._op('cload', 'botbar', 1, 1);
+    this._op('putup', 0, 0, 1);
+    this._op('cfree', 1);
+    this._data('txt1');
+    this._line1('@', '@', '@');
+  }
+
+  _dobio(count, label) {
+    this._op('putup', 0, 0, 120);
+    this._op('local', 'ty', 165);
+    this._data(label);
+    this._line(400, '@ty', '@');
+    if (count > 0) {
+      this._op('mark', count);
+      this._op('local', 'ty', '@ty-17');
+      this._line(300, '@ty', '@');
+      this._op('loop');
+    }
+    this._op('return');
+  }
+
+  _toggleBio({ photoPath = false } = {}) {
+    const character = byFile.get(this.state.file);
+    if (this.state.file === 7) {
+      if (this.state.bio === 1) {
+        this._dobio(7, 'jbio3');
+        this.state.bio = 2;
+        this._global('bio', 2);
+      } else {
+        this._dobio(3, 'jbio2');
+        this.state.bio = 1;
+        this._global('bio', 1);
+      }
+      this.state.screen = { ...this.state.screen, bio: this.state.bio };
+      return;
+    }
+    const toSecond = this.state.bio === 1;
+    const label = toSecond ? character.bioB : character.bioA;
+    const count = toSecond ? character.bioBCount : character.bioACount;
+    if (photoPath && toSecond && this.state.pic === 0) {
+      this._picture(character);
+      this._data(character.caption);
+      if (character.file === 2 || character.file === 4) {
+        this._line1(390, 320, '@');
+        this._line1(390, 300, '@');
+      } else this._line1(390, 320, '@$@');
+    }
+    this._dobio(count, label);
+    this.state.bio = toSecond ? 2 : 1;
+    this._global('bio', this.state.bio);
+    this.state.screen = { ...this.state.screen, bio: this.state.bio, pic: this.state.pic };
+  }
+
+  _classifiedSounds() {
+    // Source: MARK 2 containing MARK 8 NOTE loops, then a second MARK 8.
+    // `random(20,200)` bounds are delegated; this does not model the PC speaker.
+    this._op('mark', 2);
+    for (let blink = 0; blink < 2; blink++) {
+      this._op('set', 'fontcol', 5);
+      this._line1(400, 165, '"CLASSIFIED"');
+      this._op('mark', 8);
+      for (let note = 0; note < 8; note++) this._randomNote();
+      this._op('loop');
+      this._op('set', 'fontcol', 15);
+      this._line1(400, 165, '"CLASSIFIED"');
+      this._wait(10);
+    }
+    this._op('loop');
+    this._op('set', 'fontcol', 5);
+    this._line1(400, 165, '"CLASSIFIED"');
+    this._op('mark', 8);
+    for (let note = 0; note < 8; note++) this._randomNote();
+    this._op('loop');
+  }
+
+  _randomNote() {
+    const raw = this.random(20, 200);
+    const frequency = (raw / 10) * 10;
+    this._op('note', frequency, 30, 5);
+    return frequency;
+  }
+
+  _beginPasswordChallenge() {
+    this.state.mode = 'password';
+    this._wait(200);
+    this._classifiedSounds();
+    this._wait(100);
+    this._op('pload', 'dossback');
+    this._op('pfade', 18, 1);
+    this._op('pfree', 1);
+    this._op('cgetbuf', 120, 0, 0, 639, 122, 1);
+    this._promptRound(1);
+  }
+
+  _promptRound(round) {
+    this.state.passwordRound = round;
+    this.state.password = '';
+    if (round === 1) {
+      this._op('call', 'getpw');
+      this._showMessage('msg1');
+      this._op('color', 4);
+      this._op('text', 260, 145, '"_"');
+      this._global('str', '""');
+      this._global('help', 0);
+      this.state.help = 0;
+      this._wait(500, 'goop1');
+      this._op('label', 'gt1');
+    } else if (round === 2) {
+      this._op('call', 'getpw');
+      this._showMessage('msg2');
+      this._op('color', 4);
+      this._op('text', 260, 145, '"_"');
+      this._global('str', '""');
+      this._global('help', 0);
+      this.state.help = 0;
+      this._wait(500, 'goop2');
+      this._op('label', 'gt2');
+    } else {
+      this._op('call', 'getpw');
+      this._op('mark', 4);
+      this._global('fontcol', 4);
+      this._line1(281, 63, '"NECESSARY"');
+      this._line1(172, 46, '"MOTTO"');
+      this._wait(20);
+      this._global('fontcol', 15);
+      this._line1(281, 63, '"NECESSARY"');
+      this._line1(172, 46, '"MOTTO"');
+      this._wait(10);
+      this._op('loop');
+      this._global('fontcol', 4);
+      this._line1(281, 63, '"NECESSARY"');
+      this._line1(172, 46, '"MOTTO"');
+      this._op('color', 4);
+      this._global('str', '""');
+      this._op('getkey', 'key');
+      this._op('getstr', 260, 145, 16, '"str"');
+    }
+    if (round < 3) {
+      this._op('color', 4);
+      this._op('getstr', 260, 145, 16, '"str"');
+    }
+    this.state.mode = 'password';
+    this.state.screen = { ...this.state.screen, view: 'password', round, help: this.state.help, prompt: 'Enter Password #2:' };
+  }
+
+  _showMessage(label) {
+    const lines = DOSSIER_DATA[label];
+    this._data(label);
+    this._op('local', 'numlin', '@');
+    this._op('putup', 0, 0, 120);
+    this._op('color', 5);
+    this._op('rect', 120, 20, 519, '20+(17*(@numlin+1))');
+    this._op('local', 'ty', '20+(17*@numlin)-8');
+    this._op('color', 15);
+    this._op('fstyle', 8, 1);
+    this._op('mark', lines?.length ?? 0);
+    for (const line of lines ?? []) {
+      this._op('ntext', 136, '@ty', JSON.stringify(line), 1);
+      this._op('local', 'ty', '@ty-17');
+    }
+    this._op('loop');
+    this._op('fstyle', 0);
+    this._op('return');
+  }
+
+  requestHint() {
+    if (this.state.mode !== 'password' || this.state.passwordRound > 2) return false;
+    const round = this.state.passwordRound;
+    this._op('color', 15);
+    this._op('fstyle', 8, 1);
+    this._op('ntext', 136, 26, JSON.stringify(round === 1
+      ? '(If you want a hint, press ENTER)'
+      : '(If you are still stuck, press ENTER again.)'), 1);
+    this._op('fstyle', 0);
+    this._wait();
+    this._global('help', 1);
+    this.state.help = 1;
+    this.state.screen = { ...this.state.screen, help: 1 };
+    return true;
+  }
+
+  /** Feed a key into the source `getstr` routine, or into `chkkey` navigation. */
+  onKey(key) {
+    const name = String(key).toUpperCase();
+    if (this.state.mode === 'password') {
+      this._op('gscurs');
+      this._op('getkey', 'key');
+      if (name === 'ENTER' || name === 'RETURN' || name === '13') return this.submitPassword(this.state.password);
+      if (name === 'BACKSPACE' || name === '8') {
+        if (this.state.password.length) {
+          this._op('local', 'lw', 'width(right(@str,1))');
+          this._op('color', 15);
+          this._op('rect', '@textx-@lw', '@texty', '@textx+(@fontxsize*2)', '@texty+@fontysize');
+          this._op('text', '@textx-@lw', '@texty', '""');
+          this._op('color', 4);
+          this._op('set', 'str', 'left(@str,len(@str)-1)');
+          this.state.password = this.state.password.slice(0, -1);
+        }
+        return this.state.password;
+      }
+      if (String(key).length === 1) {
+        const code = ascii(key);
+        if (code > 31 && code <= 122 && this.state.password.length < 16) {
+          const entered = code >= 97 ? String.fromCharCode(code - 32) : key;
+          this._op('color', 15);
+          this._op('rect', '@textx', '@texty', '@textx+@fontxsize', '@texty+@fontysize');
+          this._op('color', 4);
+          this._op('text', '@key');
+          this._op('set', 'str', `@@4$${entered}`);
+          this.state.password += entered;
+        }
+      }
+      return this.state.password;
+    }
+    if (this.state.mode !== 'dossier') return false;
+    if (name === 'LEFT' || name === 'ARROWLEFT') {
+      if (this.state.access === 1 || this.state.file === 0) return false;
+      this.state.file -= 1;
+      this._renderTop();
+      return true;
+    }
+    if (name === 'RIGHT' || name === 'ARROWRIGHT') {
+      if (this.state.file >= 7 || !(this.state.pic === 1 || this.state.access > 1)) return false;
+      this.state.file += 1;
+      this._renderTop();
+      return true;
+    }
+    if (name === 'SPACE' || name === ' ') {
+      if (this.state.access === 1 && this.state.file < 7) this._toggleBio({ photoPath: true });
+      else if (this.state.file < 7 || this.state.access === 3) this._toggleBio();
+      return true;
+    }
+    if (name === 'ESC' || name === 'ESCAPE') return this._quit();
+    return false;
+  }
+
+  /**
+   * Submit one exact source password attempt. Input is normalized as getstr
+   * does (ASCII lower-case to upper-case; no trimming; maximum 16 characters).
+   */
+  submitPassword(input) {
+    if (this.state.mode !== 'password') return false;
+    const normalized = [...String(input)].filter(ch => ascii(ch) > 31 && ascii(ch) <= 122).slice(0, 16)
+      .map(ch => ascii(ch) >= 97 ? String.fromCharCode(ascii(ch) - 32) : ch).join('');
+    this.state.password = normalized;
+    this._global('str', JSON.stringify(normalized));
+    this._op('call', 'valid');
+    if (normalized === 'STORY NOTES CAME') return this._grant(3);
+    if (normalized === 'NECESSARY MOTTO') return this._grant(2);
+
+    const round = this.state.passwordRound;
+    if (round < 3) {
+      if (this.state.help === 0) this._noway();
+      this._promptRound(round + 1);
+      return { accepted: false, nextRound: round + 1, access: this.state.access };
+    }
+    if (this.state.help === 0) this._noway();
+    // Faithful but surprising source behavior: after the third invalid entry,
+    // the script displays its final clue and unconditionally sets access = 2.
+    this._op('color', 15);
+    this._op('rect', 200, 140, 439, 190);
+    this._op('set', 'fontcol', 5);
+    this._op('putline3', 250, 170, '"Enter Password #2:"');
+    this._op('color', 4);
+    this._op('text', 250, 145, '":"');
+    this._op('set', 'fontcol', 15);
+    this._showMessage('msg3');
+    this._wait(50);
+    this._op('ntext2', 260, 145, '"NECESSARY MOTTO"', 10);
+    return this._grant(2);
+  }
+
+  _noway() {
+    this._op('color', 15);
+    this._op('rect', 200, 140, 439, 190);
+    this._op('putline3', 255, 170, '"PASSWORD INCORRECT"');
+    this._op('putline3', 255, 145, '"ACCESS DENIED . . ."');
+    this._wait(200);
+  }
+
+  _grant(level) {
+    this.state.access = level;
+    this._op('putup', 0, 0, 120);
+    this._op('cgetbuf', 120, 0, 0, 639, 222, 1);
+    this._showMessage('msg4');
+    this._wait();
+    this._op('color', 15);
+    this._op('putup', 0, 0, 120);
+    this._op('cfree', 120);
+    this._op('rect', 200, 140, 439, 190);
+    this._op('set', 'fontcol', 5);
+    this._op('putline3', 255, 170, '"ACCESS GRANTED TO"');
+    this._op('putline3', 255, 145, '"SECURITY LEVEL #"$@access');
+    this._op('mark', 10);
+    for (let loop = 1; loop <= 10; loop++) this._op('note', loop * 20, 30, 5);
+    this._op('loop');
+    this._wait(200);
+    this.state.mode = 'menu';
+    this.state.password = '';
+    this.state.passwordRound = 0;
+    this.state.help = 0;
+    this._returnToMenu();
+    return { accepted: true, access: level };
+  }
+
+  _returnToMenu() {
+    this._op('when', 'esc');
+    this._op('pfree', 1, '-', 126);
+    this._op('cfree', 1, '-', 127);
+    this._op('ffree', 1, '-', 127);
+    this._op('link', 'menu', 'menu');
+    this.state.screen = { view: 'menu', access: this.state.access };
+  }
+
+  _quit() {
+    if (this.state.access === 1) return false;
+    this._returnToMenu();
+    this.state.mode = 'menu';
+    return true;
+  }
+}
+(() => {
+  const $ = id => document.getElementById(id);
+  let port = new GraspDossierPort({ random: () => 73 });
+  let started = false;
+  const text = (id, value) => { $(id).textContent = value || ''; };
+  const lines = value => Array.isArray(value) ? value.join('\n') : '';
+  function update() {
+    const state = port.snapshot();
+    text('mode', started ? (state.mode === 'password' ? 'Password challenge' : state.mode === 'menu' ? 'Parent menu handoff' : 'Dossier') : 'Not started');
+    text('access', 'Access ' + state.access + ' · file ' + state.file + '/7');
+    const character = CHARACTERS.find(row => row.file === state.file);
+    const active = character && state.started;
+    text('record-index', active ? 'SOURCE FILE ' + (state.file + 1) + ' · ' + character.label : 'SOURCE FILE');
+    text('record-title', active ? character.name + ' · ' + character.code : 'Start the dossier');
+    text('record-status', active ? character.status : '');
+    text('quote-data', active ? lines(DOSSIER_DATA[character.data]) : '');
+    text('background-data', active ? lines(DOSSIER_DATA[character.background]) : '');
+    text('bio-a', active ? lines(DOSSIER_DATA[character.bioA]) : '');
+    text('bio-b', active ? lines(DOSSIER_DATA[character.bioB]) : '');
+    text('caption', active ? (character.caption ? 'Portrait/caption labels in source: ' + character.portrait + ' → ' + character.caption + ' → ' + character.unlockedPortrait : 'Portrait labels in source: ' + character.portrait + ' → ' + character.unlockedPortrait) + ' · selected bio ' + state.bio + ' · photo flag ' + state.pic : '');
+    $('password-panel').hidden = state.mode !== 'password';
+    text('prompt', state.mode === 'password' ? 'Enter Password #' + state.passwordRound : state.mode === 'menu' ? 'Access granted: ' + state.access : '');
+    text('password-message', state.passwordRound === 1 ? 'The first message gives the available phrase context.' : state.passwordRound === 2 ? 'Second attempt. The source has a separate hint action.' : 'Final attempt. The original source displays its final clue and fallback.');
+    $('previous').disabled = !started || state.mode !== 'dossier' || state.access === 1 || state.file === 0;
+    $('next').disabled = !started || state.mode !== 'dossier' || state.file >= 7 || (state.access === 1 && state.pic !== 1);
+    $('space').disabled = !started || state.mode !== 'dossier';
+    $('hint').disabled = state.mode !== 'password' || state.passwordRound > 2;
+    $('menu').disabled = !started || state.access === 1;
+    $('trace-count').textContent = '(' + port.trace.length + ')';
+    const list = $('trace-list');
+    list.replaceChildren(...port.trace.slice(-160).map(call => { const li = document.createElement('li'); li.textContent = call.op + '(' + call.args.map(value => typeof value === 'string' ? JSON.stringify(value) : String(value)).join(', ') + ')'; return li; }));
+  }
+  function start() { if (!started) { port.start(); started = true; } else if (port.state.mode === 'menu') port.enterFromMenu(); else { port = new GraspDossierPort({ random: () => 73 }); port.start(); } update(); }
+  $('start').addEventListener('click', start);
+  $('previous').addEventListener('click', () => { port.onKey('LEFT'); update(); });
+  $('next').addEventListener('click', () => { if (!port.onKey('RIGHT')) text('prompt', 'Source navigation is locked until the photo/SPACE action or higher access.'); update(); });
+  $('space').addEventListener('click', () => { port.onKey('SPACE'); update(); });
+  $('hint').addEventListener('click', () => { port.requestHint(); update(); });
+  $('menu').addEventListener('click', () => { if (port.state.mode === 'menu') port.enterFromMenu(); else port.onKey('ESC'); update(); });
+  $('submit').addEventListener('click', () => { const result = port.submitPassword($('password').value); $('password').value = ''; if (result && result.accepted) text('prompt', 'Access granted: ' + result.access); else if (result && result.nextRound) text('prompt', 'Password incorrect · next attempt ' + result.nextRound); update(); });
+  window.addEventListener('keydown', event => { if (event.target === $('password')) { if (event.key === 'Enter') { event.preventDefault(); $('submit').click(); } return; } const keys = { ArrowLeft: 'LEFT', ArrowRight: 'RIGHT', ' ': 'SPACE', Escape: 'ESC' }; if (keys[event.key]) { event.preventDefault(); if (!started && keys[event.key] === 'SPACE') return; port.onKey(keys[event.key]); update(); } });
+  update();
+})();</script></body></html>

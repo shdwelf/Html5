@@ -4,7 +4,12 @@
 terminal (**30 done + T9.3 declined**); later follow-ups, source reviews and
 owner/environment/security gates remain. Do not reopen/re-close old tasks to
 inflate progress. `queue.json` is the executable continuation, not a list of
-177 supposedly unique missing apps.
+177 supposedly unique missing apps. The current reviewed catalog after the owner-approved Sneakers dossier and Steven Greeran support resume promotions is **108 public / 112 network / 2 private**, split
+across the reviewed **40/68** offline volumes. Older receipts below retain their
+recorded counts from the dates they were produced. The read-only issue-to-owner
+reconciliation for Linear ENS-1–ENS-12 is in
+[`linear-owner-scope-map-2026-11-17.md`](../linear-owner-scope-map-2026-11-17.md);
+it does not replace this queue or imply external issue changes.
 
 ## Latest owner engineering order — overrides default queues
 
@@ -110,6 +115,20 @@ chat access, cloud task/branch, Autopilot setting or tool grant is claimed.
 A remote checkout cannot read uncommitted files; keep concurrent work reserved
 until a committed checkpoint/explicit hold release, never disable Assisted gates
 or manufacture a cloud branch merely to simulate progress.
+
+## Sneakers recovery-package reconciliation — 2026-11-17
+
+The supplied complete-recovery ZIP was checked against the existing Xena manifest
+and script wrappers; hashes match and the 29 scripts were only compared as data.
+Its 147 rendered graphics, 65 script-context `.CLP` palette assignments and
+source-driven storyboard add documentary/visual evidence, not a runtime-verified
+reproduction or a new implementation task. See
+[`backlog-execution-round-77-2026-11-17.md`](../backlog-execution-round-77-2026-11-17.md)
+and the refreshed [Sneakers archive/Ghidra wiki source](../github-wiki/Sneakers-Archive-and-Ghidra.md).
+No backlog item was marked done or reprioritized: the owner's all356 chip-source,
+technical-document and BOM prerequisite remains first; app restoration and
+hardware work stay separate. Recovered `.EXE`, `.GRP`, scripts and pipeline remain
+inert; the raw `.GL`/`.EXE` restriction is unchanged.
 
 ## Current retained-suite tranche — ACME local implementation, hardware next
 
@@ -250,8 +269,8 @@ open; the independent 356-row Pi research/design/BOM workstream is incomplete.
 - Re-audited the preserved source slice: **196 artifacts, 177 pending reviews**
   (54 general + 45 dependency + 27 security + 22 private + 29 placeholders).
   The older **193/173** accounting remains a historical snapshot, not current
-  inventory. Current catalogs are still **106 public / 110 network / 2 private**
-  with independent **38+68** offline volumes. The full mixed/private inventory
+  inventory. That earlier validation snapshot recorded **106 public / 110 network / 2 private**
+  and **38+68** offline volumes; the current 108/112/2 and 40/68 counts are recorded at the top of this handoff. The full mixed/private inventory
   stays ignored and is not copied into these instructions.
 - Implemented the actual **439-record CTF local runtime repair** under
   [`tools/ctf-database/`](../../tools/ctf-database/README.md): source hash pins,
@@ -724,3 +743,67 @@ handoff assertion still applied the historical zero-added-offers expectation to
 the new tranche; it now explicitly targets the historical tranche by ID while a
 separate test asserts the new three-added/one-withdrawn delta. No acceptance gate
 was relaxed and no publication or full-suite/native receipt is inferred.
+
+
+### Hardware research checkpoint — BearPi GD32F303 demo-source tranche
+
+**Task:** `pi-hardware-price-shipping-eagle`\
+**Branch/head at start:** `arena/74f27a74-html5` / `575add898917dc3a1a9aa3a6768d1ba55da6d171`\
+**Scope:** PI0350 (`BearPi-IoT GD32F303`), continuing the owner's all-356 chip/document/BOM-first order; app-restoration work remains a separate stream.
+
+Read-only GitHub API review pinned `BearPi/BearPi-IoT_GD_GD32F303` at commit
+`1febedaddf5d30cc31f7ea74866d830c42726450`, root tree
+`7fac0a2ac3f6f72b8388d420fdf228b5211470f2`, commit date as reported
+`2019-12-12T03:02:52Z`. Independently checked repository tree membership, Git blob
+SHA-1 and downloaded-byte SHA-256 for two files: the GCC demo linker script
+(`3715` bytes; blob `ee4b90e08bae8b4d810947c7d0867ff52fdbec24`; SHA-256
+`c78ef2630e18a59445cb059d1ca3be10cc7de45464b6e4f064a94323e3223f8a`) and its
+running-LED README (`1914` bytes; blob `b4ac6fe45bbae7d894247e1f2596a1bbb75cdbde`;
+SHA-256 `c2c2e8570346333ae4d34bfa5b1f162bb00cf86bdf50525c26a342027d9525a4`).
+The linker target is `GD32F303RGT6` and declares 512 KiB Flash / 64 KiB RAM; the
+README identifies the BearPi-IoT_GD32F303 board and PB0 LED. These are publisher
+demo-target and board-association evidence only, not proof of the exact fitted
+chip, package, revision or population. The repository does not supply an
+accepted full assembly BOM in this review, and no silicon-manufacturer primary
+source, current stock, lifecycle or procurement was established. No source code
+was executed and no CAD was opened.
+
+Added two pinned source records and the PI0350 candidate to
+`docs/catalogues/pi-component-evidence.json`; regenerated its 44 projections and
+manifest. The candidate remains explicitly incomplete: `exact_orderable_mpn_verified`
+and complete sourcing are false, no typed technical-document or BOM record was
+added, and PI0350 remains open. Current component roll-up: **356 entries / 29
+groups / all 356 open; 132 sourced platform labels; 112 component source records,
+90 byte-verified GitHub files / 72,876,889 bytes; 41 typed technical documents / 2
+actual whitepapers; 3 parsed BOM tables (2 matched, 1 unmatched); 0 complete chip
+sourcing / 0 complete procurement BOMs / 0 schematic prerequisites met**. These
+are evidence counts, not completion.
+
+**Checks:**
+
+- `.cache/pi-research-venv/bin/python tools/pi-research/build.py` — succeeded;
+  356 catalogue entries and 356 open backlog rows preserved.
+- `.cache/pi-research-venv/bin/python tools/pi-research/build.py --check` — passed;
+  all 44 output contents, retained hashes and manifest inputs match.
+- `.cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_components.py -v`
+  — **42 passed, 0 failed, 0 skipped**.
+- `.cache/pi-research-venv/bin/python -W error::ResourceWarning tests/test_pi_research.py -v`
+  — **76 passed, 0 failed, 0 skipped**.
+- `node --test tests/pi-research-policy.test.mjs` — **4 passed, 0 failed,
+  0 skipped**.
+- `git diff --check` — passed for tracked changes; the new untracked article was separately checked for trailing whitespace and link destinations.
+- GitHub workflow **51400034545** (`.github/workflows/putty-android.yml`) — **success** on input HEAD `575add898917dc3a1a9aa3a6768d1ba55da6d171`; all 15 build/test/delivery/cleanup steps passed, including Android 15 emulator tests, signature/licence checks and 16 KiB ELF alignment. It delivered the 805,860-byte review APK and receipt update in commit `4a73e6a366c594d3c10f3d798d2961e342e372ad`; the workspace fast-forwarded to that commit without touching the other dirty files. The workflow YAML itself needed no correction and is unchanged.
+- A first ambiguous CLI dispatch selected the separate `putty-android-review.yml` workflow instead; that unrelated review run failed at its delivered-APK verification step. No files were changed by it. The exact workflow ID for `putty-android.yml` was then dispatched and passed as recorded above.
+
+A broader pre-existing handoff/wiki test pass is not claimed: the checkout's
+uncommitted `docs/backlog/README.md` / inventory differs from stale hash constants
+in `tests/backlog-handoff.test.mjs`, and the locally modified
+`public/apps/wikiinajar/docs.json` has 373 records while
+`tests/wikiinajar.test.mjs` expects 375. Those failures were observed without
+changing those tests or those user-edited sources to force a pass.
+
+**Next tranche:** inspect PI0351 ClockworkPi GameShell's strongest available
+manufacturer/platform and revision-matched component evidence; distinguish an
+unavailable upstream source from a verified absence, preserve exact source pins,
+and do not proceed to further schematics before the all-356 sourcing/document/BOM
+gate is actually met.

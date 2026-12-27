@@ -1,0 +1,2 @@
+name = "FOUR CORNERS Calculator Port"
+description = "Offline browser rendering of the integer-only TI calculator port, driven by the C core transpiled to JavaScript."

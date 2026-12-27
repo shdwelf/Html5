@@ -27,8 +27,13 @@ describe('vincennes-viewer browser (CI-only)', { skip: !ok }, () => {
     const { browser, page } = await launch();
     await page.setContent(html(), { waitUntil: 'load' });
     assert.match(await page.textContent('#hint'), /Idle/);
-    const blank = await page.$eval('#cv', c => c.getContext('2d').getImageData(0, 0, 40, 40).data.some(v => v > 40));
-    assert.equal(blank, false, 'canvas blank before REPLOT');
+    const idleBackgroundOnly = await page.$eval('#cv', c => {
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      for (let i = 0; i < d.length; i += 4)
+        if (d[i] !== 13 || d[i + 1] !== 27 || d[i + 2] !== 42 || d[i + 3] !== 255) return false;
+      return true;
+    });
+    assert.equal(idleBackgroundOnly, true, 'canvas shows only its uniform idle background before REPLOT');
     await page.selectOption('#theater', 'all');
     await page.click('#apply');
     assert.match(await page.textContent('#count'), /12 fixes/);

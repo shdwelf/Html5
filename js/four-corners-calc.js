@@ -99,7 +99,7 @@ function buildScreenButtons() {
       CORE.fcorner_set_screen(s.id);
       CORE.fcorner_render();
       paint();
-      syncPanel();
+      syncPanel(true);
     });
     host.appendChild(b);
   }
@@ -320,7 +320,7 @@ function paint() {
     }
   }
   ctx.putImageData(img, 0, 0);
-  const cell = Math.max(2, Math.min(8, Math.floor(($(\"lcd\").clientWidth || w) / w)));
+  const cell = Math.max(2, Math.min(8, Math.floor(($("lcd").clientWidth || w) / w)));
   document.querySelector(".grid-overlay").style.setProperty("--cell", cell + "px");
 }
 

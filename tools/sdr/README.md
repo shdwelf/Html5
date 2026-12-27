@@ -10,7 +10,7 @@ npm run serve:sdr
 
 Open the port-4258 preview. The dedicated server binds `0.0.0.0`, accepts preview hosts for ordinary app assets, serves **only eight named public app files**, and has no directory listing or repository-file route. No upstream receiver is contacted at startup. No CDN, tracking, microphone permission, database, browser storage or cloud upload is used. Captures and passphrases are volatile; a browser/OS can still swap or retain memory.
 
-The original app is `apps/sdr-workbench/`; the exact generated static copy is `public/network-apps/sdr-workbench/`. It is in the **opt-in network catalog**, not the approved 38/68 offline Android volumes. This leaves the 106-app offline inventory and its size/permission gates unchanged. Static and Android copies have demo/local-file/capture features, **not an embedded backend**. They explicitly report that live input is unavailable.
+The original app is `apps/sdr-workbench/`; the exact generated static copy is `public/network-apps/sdr-workbench/`. It is in the **opt-in network catalog**, not the approved 40/68 offline Android volumes. The offline inventory now has 108 approved public apps; Signal Lab remains excluded from those volumes. Static and Android copies have demo/local-file/capture features, **not an embedded backend**. They explicitly report that live input is unavailable.
 
 ## Working features and hard limits
 

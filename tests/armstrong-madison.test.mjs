@@ -251,11 +251,11 @@ test('CI watches the archive and verifies the current source tree in both public
 
 test('the reviewed app is discoverable in public/network catalogs without relaxing the private profile', () => {
   const catalog = buildCatalog();
-  assert.equal(catalog.length, 106);
+  assert.equal(catalog.length, 108);
   const app = catalog.find((item) => item.slug === 'armstrong-madison');
   assert.ok(app); assert.equal(app.hasRemoteResources, false);
   const network = buildCatalog('network');
-  assert.equal(network.length, 110);
+  assert.equal(network.length, 112);
   assert.ok(network.some((item) => item.slug === 'sdr-workbench'));
   assert.ok(!catalog.some((item) => item.slug === 'sdr-workbench'), 'SDR stays out of the approved offline/public profile');
   assert.ok(catalog.some((item) => item.slug === 'haiku-workbench'));

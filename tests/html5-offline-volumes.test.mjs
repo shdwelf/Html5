@@ -7,11 +7,12 @@ import { browserCatalog } from '../scripts/build-html5-browser-catalog.mjs';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const manifest = JSON.parse(read('config/html5-offline-volumes.json'));
 
-test('approved offline volumes contain exactly 38 tools/reference and 68 maps, with no dropped or duplicate app', () => {
-  assert.deepEqual(OFFLINE_VOLUMES.map(v => v.slugs.length), [38, 68]);
+test('approved offline volumes contain exactly 40 tools/reference and 68 maps, with no dropped or duplicate app', () => {
+  assert.deepEqual(OFFLINE_VOLUMES.map(v => v.slugs.length), [40, 68]);
   assert.deepEqual(OFFLINE_VOLUMES.flatMap(v => v.slugs).sort(), [...REVIEWED_PUBLIC_APP_SLUGS].sort());
-  assert.equal(new Set(OFFLINE_VOLUMES.flatMap(v => v.slugs)).size, 106);
+  assert.equal(new Set(OFFLINE_VOLUMES.flatMap(v => v.slugs)).size, 108);
   assert.ok(OFFLINE_VOLUMES[0].slugs.includes('cybervault'));
+  assert.ok(OFFLINE_VOLUMES[0].slugs.includes('sneakers-grasp-dossier'));
   assert.ok(OFFLINE_VOLUMES[0].slugs.includes('headline-harry'));
   assert.ok(OFFLINE_VOLUMES[1].slugs.includes('country-viewer'));
   assert.ok(Object.isFrozen(OFFLINE_VOLUMES) && OFFLINE_VOLUMES.every(v => Object.isFrozen(v.slugs)));
@@ -36,8 +37,8 @@ test('each offline volume preserves canonical synthetic origins; complete browse
     assert.equal(catalog.apps.length, volume.slugs.length);
     for (const app of catalog.apps) assert.deepEqual(app, bySlug.get(app.slug));
   }
-  assert.equal(complete.length, 106); assert.equal(browserCatalog().apps.length, 106);
-  assert.equal(browserCatalog('network').apps.length, 110); assert.equal(buildCatalog('network').length, 110);
+  assert.equal(complete.length, 108); assert.equal(browserCatalog().apps.length, 108);
+  assert.equal(browserCatalog('network').apps.length, 112); assert.equal(buildCatalog('network').length, 112);
   assert.deepEqual(buildCatalog('private').map(app => app.slug).sort(), ['helios-observatory', 'prime-viewer']);
 });
 test('Gradle source profiles, IDs, labels, permissions and all-four export paths agree with the split', () => {

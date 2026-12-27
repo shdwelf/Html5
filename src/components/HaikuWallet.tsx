@@ -8,19 +8,36 @@ import {
 import {
   encryptVaultFile,
   encryptVaultFileV2,
+  encryptVaultFileV3,
+  VAULT_FILE_V3_MAGIC,
+  VAULT_FILE_V3_PARITY_MAGIC,
   downloadStandaloneDecryptor,
   requireVaultPassword,
 } from "../lib/vaultfile";
-import { download } from "../lib/fileDownload";
+import { download, downloadBlob } from "../lib/fileDownload";
 import {
   MAX_RECOVERY_FILE_BYTES,
   MAX_RECOVERY_ITEMS,
+  MAX_RECOVERY_V3_ENVELOPE_BYTES,
+  MAX_RECOVERY_V3_PARITY_TEXT_BYTES,
   mergeRecoveryItems,
   parseRecoveryPayload,
-  readRecoveryFile,
+  readRecoveryFileContents,
+  type RecoveryFileContents,
   recoveryPayload,
   recoveryPlainText,
 } from "../lib/recoveryVault";
+import { createKotoSampleWav } from "../lib/kotoSample";
+import {
+  type RecoveryAudioAttachment,
+  type RecoveryAudioProvenance,
+  MAX_RECOVERY_AUDIO_ATTACHMENTS,
+  MAX_RECOVERY_AUDIO_BYTES,
+  encodeRecoveryAudioFile,
+  mergeRecoveryAudioAttachments,
+  recoveryAudioBytes,
+  verifyRecoveryAudioAttachments,
+} from "../lib/recoveryAudio";
 import {
   decryptLegacyVault,
   readLegacyBrowserBackup,
@@ -54,6 +71,27 @@ function EnsoThumb({ ensoId }: Props) {
 export default function HaikuWallet({ ensoId }: Props) {
   const [items, setItems] = useState<HaikuWalletItem[]>([]),
     itemsRef = useRef<HaikuWalletItem[]>([]);
+  const [audioAttachments, setAudioAttachments] = useState<RecoveryAudioAttachment[]>([]),
+    audioAttachmentsRef = useRef<RecoveryAudioAttachment[]>([]);
+  const [audioPlaybackUrls, setAudioPlaybackUrls] = useState<Map<string, string>>(() => new Map());
+  useEffect(() => {
+    const urls = new Map<string, string>();
+    if (typeof URL.createObjectURL === "function") {
+      for (const attachment of audioAttachments) {
+        let bytes: Uint8Array | undefined;
+        try {
+          bytes = recoveryAudioBytes(attachment);
+          urls.set(attachment.id, URL.createObjectURL(new Blob([bytes.buffer as ArrayBuffer], { type: attachment.mediaType })));
+        } catch {
+          // Rendering remains safe if an imported media item cannot be previewed.
+        } finally {
+          bytes?.fill(0);
+        }
+      }
+    }
+    setAudioPlaybackUrls(urls);
+    return () => { for (const url of urls.values()) URL.revokeObjectURL?.(url); };
+  }, [audioAttachments]);
   const ensoIdRef = useRef(ensoId),
     previousEnso = useRef(ensoId);
   ensoIdRef.current = ensoId;
@@ -69,6 +107,9 @@ export default function HaikuWallet({ ensoId }: Props) {
   const [legacyConsent, setLegacyConsent] = useState(false),
     [plainConsent, setPlainConsent] = useState(false);
   const [mnemonicInput, setMnemonicInput] = useState("");
+  const [audioCreator, setAudioCreator] = useState(""),
+    [audioSourceUrl, setAudioSourceUrl] = useState(""),
+    [audioLicense, setAudioLicense] = useState("");
   const [count, setCount] = useState(1),
     [requireGrammar, setRequireGrammar] = useState(true),
     [grammarThreshold, setGrammarThreshold] = useState(70);
@@ -79,7 +120,8 @@ export default function HaikuWallet({ ensoId }: Props) {
     [vaultMsg, setVaultMsg] = useState<string | null>(null),
     [v2Busy, setV2Busy] = useState(false);
   const vaultFileInput = useRef<HTMLInputElement>(null),
-    legacyFileInput = useRef<HTMLInputElement>(null);
+    legacyFileInput = useRef<HTMLInputElement>(null),
+    audioFileInput = useRef<HTMLInputElement>(null);
   const { clearPipes } = usePipe();
 
   // One generation covers ALL async sources, not just changes to the Ensō ID.
@@ -104,11 +146,16 @@ export default function HaikuWallet({ ensoId }: Props) {
     itemsRef.current = next;
     setItems(next);
   }
+  function replaceAudioAttachments(next: RecoveryAudioAttachment[]): void {
+    audioAttachmentsRef.current = next;
+    setAudioAttachments(next);
+  }
   function clearSession(
     message = "Session and pipe queue cleared. Existing browser backups and downloads are unchanged.",
   ): void {
     invalidate();
     replace([]);
+    replaceAudioAttachments([]);
     setPassword("");
     setConfirmation("");
     setLegacyPassword("");
@@ -116,12 +163,16 @@ export default function HaikuWallet({ ensoId }: Props) {
     setLegacyConsent(false);
     setPlainConsent(false);
     setMnemonicInput("");
+    setAudioCreator("");
+    setAudioSourceUrl("");
+    setAudioLicense("");
     setImported(null);
     setProgress(0);
     setForged(0);
     clearPipes();
     if (vaultFileInput.current) vaultFileInput.current.value = "";
     if (legacyFileInput.current) legacyFileInput.current.value = "";
+    if (audioFileInput.current) audioFileInput.current.value = "";
     setVaultMsg(message);
   }
   useEffect(() => {
@@ -176,12 +227,17 @@ export default function HaikuWallet({ ensoId }: Props) {
     setImported("Explicit pipe delivery processed; no browser persistence.");
   });
 
-  function acceptIncoming(incoming: HaikuWalletItem[], legacy: boolean): void {
+  function acceptIncoming(incoming: RecoveryFileContents, legacy: boolean): void {
     const before = itemsRef.current,
-      next = mergeRecoveryItems(before, incoming);
+      beforeAudio = audioAttachmentsRef.current,
+      next = mergeRecoveryItems(before, incoming.items),
+      nextAudio = mergeRecoveryAudioAttachments(beforeAudio, incoming.audioAttachments);
+    // Validate both collections before mutating either one.
     replace(next);
+    replaceAudioAttachments(nextAudio);
+    const addedAudio = nextAudio.length - beforeAudio.length;
     setVaultMsg(
-      `${legacy ? "UNAUTHENTICATED legacy data validated" : "Authenticated file validated"}: ${next.length - before.length} new records imported into memory. ${legacy ? "Review it and explicitly export a new GCM file with an independent password." : "No browser backup was written."}`,
+      `${legacy ? "UNAUTHENTICATED legacy data validated" : "Authenticated file validated"}: ${next.length - before.length} new records imported; ${addedAudio} new audio attachments imported into memory. ${legacy ? "Review it and explicitly export a new GCM file with an independent password." : "No browser backup was written."}`,
     );
   }
   async function importFile(
@@ -200,13 +256,29 @@ export default function HaikuWallet({ ensoId }: Props) {
     try {
       if (legacy && !options.consent)
         throw new Error("Explicit legacy migration consent is required.");
-      if (file.size > MAX_RECOVERY_FILE_BYTES)
-        throw new Error("Recovery file exceeds the 2 MiB size limit.");
+      const prefix = await file
+        .slice(0, VAULT_FILE_V3_PARITY_MAGIC.length)
+        .text();
+      if (!alive(epoch) || artId !== ensoIdRef.current) return;
+      const maxFileBytes = legacy
+        ? MAX_RECOVERY_FILE_BYTES
+        : prefix.startsWith(VAULT_FILE_V3_PARITY_MAGIC)
+          ? MAX_RECOVERY_V3_PARITY_TEXT_BYTES
+          : prefix.startsWith(VAULT_FILE_V3_MAGIC)
+            ? MAX_RECOVERY_V3_ENVELOPE_BYTES
+            : MAX_RECOVERY_FILE_BYTES;
+      if (file.size > maxFileBytes)
+        throw new Error(
+          `Recovery file exceeds the ${Math.floor(maxFileBytes / (1024 * 1024))} MiB size limit.`,
+        );
       const source = await file.text();
       if (!alive(epoch) || artId !== ensoIdRef.current) return;
-      const incoming = legacy
-        ? parseRecoveryPayload(decryptLegacyVault(source, pass, options))
-        : await readRecoveryFile(source, pass);
+      const incoming: RecoveryFileContents = legacy
+        ? {
+            items: parseRecoveryPayload(decryptLegacyVault(source, pass, options)),
+            audioAttachments: [],
+          }
+        : await readRecoveryFileContents(source, pass);
       if (!alive(epoch) || artId !== ensoIdRef.current) return;
       acceptIncoming(incoming, legacy);
     } catch (error) {
@@ -225,13 +297,16 @@ export default function HaikuWallet({ ensoId }: Props) {
     invalidate();
     try {
       acceptIncoming(
-        parseRecoveryPayload(
-          decryptLegacyVault(
-            readLegacyBrowserBackup(source, legacyConsent),
-            legacyPassword,
-            { consent: legacyConsent, keyMode: legacyKeyMode },
+        {
+          items: parseRecoveryPayload(
+            decryptLegacyVault(
+              readLegacyBrowserBackup(source, legacyConsent),
+              legacyPassword,
+              { consent: legacyConsent, keyMode: legacyKeyMode },
+            ),
           ),
-        ),
+          audioAttachments: [],
+        },
         true,
       );
     } catch (error) {
@@ -241,29 +316,140 @@ export default function HaikuWallet({ ensoId }: Props) {
       );
     }
   }
-  function exportPassword(): string {
+  async function addAudioFiles(files: File[], overrideProvenance?: RecoveryAudioProvenance): Promise<void> {
+    const epoch = invalidate();
+    try {
+      if (!files.length) return;
+      if (files.length + audioAttachmentsRef.current.length > MAX_RECOVERY_AUDIO_ATTACHMENTS)
+        throw new Error(`The session is limited to ${MAX_RECOVERY_AUDIO_ATTACHMENTS} audio attachments.`);
+      const incomingBytes = files.reduce((sum, file) => sum + file.size, 0);
+      const currentBytes = audioAttachmentsRef.current.reduce((sum, file) => sum + file.sizeBytes, 0);
+      if (incomingBytes + currentBytes > MAX_RECOVERY_AUDIO_BYTES)
+        throw new Error("Audio attachment session limit is 4 MiB total.");
+      const provenance: RecoveryAudioProvenance = overrideProvenance ?? {
+        ...(audioCreator.trim() ? { creator: audioCreator.trim() } : {}),
+        ...(audioSourceUrl.trim() ? { sourceUrl: audioSourceUrl.trim() } : {}),
+        ...(audioLicense.trim() ? { license: audioLicense.trim() } : {}),
+      };
+      setV2Busy(true);
+      setVaultMsg("Reading audio files locally; contents are not uploaded or persisted…");
+      await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
+      if (!alive(epoch)) return;
+      const attachments = await Promise.all(
+        files.map((file) => encodeRecoveryAudioFile(file, provenance)),
+      );
+      if (!alive(epoch)) return;
+      const next = mergeRecoveryAudioAttachments(audioAttachmentsRef.current, attachments);
+      replaceAudioAttachments(next);
+      setVaultMsg(`${attachments.length} audio file(s) validated and held in session memory. Export them only with authenticated v3.`);
+    } catch (error) {
+      if (alive(epoch))
+        setVaultMsg("Audio attachment refused; session unchanged: " +
+          (error instanceof Error ? error.message : "invalid audio file"));
+    } finally {
+      if (alive(epoch)) setV2Busy(false);
+    }
+  }
+  function onAudioFiles(event: ChangeEvent<HTMLInputElement>): void {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = "";
+    void addAudioFiles(files);
+  }
+  function addKotoDemo(): void {
+    let source: Uint8Array | undefined, copy: Uint8Array | undefined;
+    try {
+      source = createKotoSampleWav();
+      copy = new Uint8Array(source.length);
+      copy.set(source);
+      const file = new File([copy.buffer as ArrayBuffer], "koto-style-vault-demo.wav", { type: "audio/wav" });
+      void addAudioFiles([file], {
+        creator: "Original procedural synthesis by the Html5 project",
+        license: "MIT (repository); synthetic audio, no third-party recording",
+      });
+    } catch (error) {
+      setVaultMsg("Could not create the local koto-style demo: " + (error instanceof Error ? error.message : "unavailable"));
+    } finally {
+      source?.fill(0);
+      copy?.fill(0);
+    }
+  }
+  function removeAudioAttachment(id: string): void {
+    invalidate();
+    replaceAudioAttachments(audioAttachmentsRef.current.filter((item) => item.id !== id));
+    setVaultMsg("Audio attachment removed from session memory.");
+  }
+  function playAudioAttachment(attachment: RecoveryAudioAttachment): void {
+    const player = document.getElementById(`recovery-audio-player-${attachment.id}`) as HTMLAudioElement | null;
+    if (!player) { setVaultMsg("Audio preview is unavailable in this browser."); return; }
+    void player.play().then(() => setVaultMsg("Playing local audio; nothing is uploaded or persisted.")).catch(() =>
+      setVaultMsg("This browser could not decode the attached audio format."),
+    );
+  }
+  function downloadAudioAttachment(attachment: RecoveryAudioAttachment): void {
+    invalidate();
+    let bytes: Uint8Array | undefined;
+    try {
+      bytes = recoveryAudioBytes(attachment);
+      const copy = bytes.slice();
+      try {
+        downloadBlob(new Blob([copy.buffer as ArrayBuffer], { type: attachment.mediaType }), attachment.name, 60_000);
+      } finally {
+        copy.fill(0);
+      }
+      setVaultMsg("Plaintext audio download requested. The saved copy is outside the encrypted vault.");
+    } catch (error) {
+      setVaultMsg("Audio extraction refused: " + (error instanceof Error ? error.message : "invalid attachment"));
+    } finally {
+      bytes?.fill(0);
+    }
+  }
+  function exportPassword(format: "txt" | "v1" | "v2" | "v3"): string {
     requireVaultPassword(password, true);
+    const minimumLength = format === "v3" ? 16 : 12;
     if (
-      password.length < 12 ||
+      password.length < minimumLength ||
       password === ensoId ||
       password !== confirmation
     )
       throw new Error(
-        "New exports require a matching independent password of at least 12 characters, not the public art ID.",
+        `New ${format} exports require a matching independent password of at least ${minimumLength} characters, not the public art ID.`,
       );
     return password;
   }
-  async function exportEncrypted(format: "txt" | "v1" | "v2"): Promise<void> {
+  async function exportEncrypted(format: "txt" | "v1" | "v2" | "v3"): Promise<void> {
     const epoch = invalidate();
     try {
-      const pass = exportPassword();
-      if (!itemsRef.current.length)
-        throw new Error("There are no records to export.");
-      const payload = recoveryPayload(itemsRef.current);
+      const pass = exportPassword(format);
+      const itemSnapshot = itemsRef.current,
+        audioSnapshot = audioAttachmentsRef.current;
+      if (!itemSnapshot.length && !audioSnapshot.length)
+        throw new Error("There are no records or audio attachments to export.");
+      if (audioSnapshot.length && format !== "v3")
+        throw new Error("Audio attachments are supported only by the v3 authenticated envelope and LT sidecar.");
       setV2Busy(true);
-      setVaultMsg("Encrypting the explicitly selected in-memory snapshot…");
+      setVaultMsg("Validating and encrypting the explicitly selected in-memory snapshot…");
       await new Promise<void>((resolve) => window.setTimeout(resolve, 0));
       if (!alive(epoch)) return;
+      if (audioSnapshot.length) await verifyRecoveryAudioAttachments(audioSnapshot);
+      if (!alive(epoch)) return;
+      const payload = recoveryPayload(itemSnapshot, audioSnapshot);
+      if (format === "v3") {
+        const bundle = await encryptVaultFileV3(payload, pass, {
+          compression: "auto",
+        });
+        if (!alive(epoch)) return;
+        download(bundle.envelope, "haiku-vault-v3.haikuvault", "text/plain", 60_000);
+        download(
+          bundle.paritySidecar,
+          "haiku-vault-v3.haikuvault-parity",
+          "text/plain",
+          60_000,
+        );
+        setVaultMsg(
+          "Authenticated v3 envelope and separate LT parity sidecar downloads requested. Keep both files together; verify both saved files. No browser backup was written.",
+        );
+        return;
+      }
       const text =
         format === "v2"
           ? await encryptVaultFileV2(payload, pass, { compression: "auto" })
@@ -292,6 +478,8 @@ export default function HaikuWallet({ ensoId }: Props) {
   function exportPlain(): void {
     invalidate();
     try {
+      if (audioAttachmentsRef.current.length)
+        throw new Error("Plaintext text export does not include audio attachments; use authenticated v3.");
       if (!plainConsent)
         throw new Error("Explicit plaintext export consent is required.");
       download(
@@ -579,9 +767,56 @@ export default function HaikuWallet({ ensoId }: Props) {
                 encryption password. Filtering BIP-39 phrases for poetry reduces
                 unpredictability; do not use these for real funds.
               </p>
+              <section className="space-y-2 rounded border border-violet-900/70 bg-violet-950/10 p-3" aria-label="Encrypted audio attachments">
+                <h3 className="text-sm font-semibold text-violet-200">Optional audio attachments — v3 only</h3>
+                <p className="text-xs text-zinc-300">
+                  Attachments are validated as WAV, MP3, FLAC, or audio Ogg (Vorbis/Opus), held in session memory only, and included only in the authenticated v3 envelope. Limit: 8 files and 4 MiB combined. Playback uses explicit local browser controls; nothing autoplays, uploads, or persists in browser storage. Download after decrypt is plaintext. v1/v2 and plaintext exports are disabled while attachments are present.
+                </p>
+                <label className="block text-xs">
+                  Creator / credit (optional)
+                  <input aria-label="Audio creator credit" value={audioCreator} maxLength={512} onChange={(event) => setAudioCreator(event.target.value)} className="mt-1 w-full rounded border border-zinc-700 bg-zinc-900 p-2" />
+                </label>
+                <label className="block text-xs">
+                  Source URL (optional; HTTPS only)
+                  <input aria-label="Audio source URL" type="url" value={audioSourceUrl} maxLength={2048} onChange={(event) => setAudioSourceUrl(event.target.value)} className="mt-1 w-full rounded border border-zinc-700 bg-zinc-900 p-2" />
+                </label>
+                <label className="block text-xs">
+                  License / rights note (optional)
+                  <input aria-label="Audio license note" value={audioLicense} maxLength={120} onChange={(event) => setAudioLicense(event.target.value)} className="mt-1 w-full rounded border border-zinc-700 bg-zinc-900 p-2" />
+                </label>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={() => audioFileInput.current?.click()} disabled={v2Busy || audioAttachments.length >= MAX_RECOVERY_AUDIO_ATTACHMENTS} className="rounded border border-violet-800 p-2 text-xs disabled:opacity-40">
+                    Add local audio file(s)
+                  </button>
+                  <button type="button" data-recovery-koto-sample onClick={addKotoDemo} disabled={v2Busy || audioAttachments.length >= MAX_RECOVERY_AUDIO_ATTACHMENTS} className="rounded border border-cyan-800 p-2 text-xs disabled:opacity-40">
+                    Add built-in koto-style demo
+                  </button>
+                </div>
+                <p className="text-xs text-zinc-400">Original procedural plucked-string synthesis, not an acoustic recording. Clicking adds a short WAV to this session only; it does not autoplay or go into book content.</p>
+                <input ref={audioFileInput} aria-label="Select local audio attachments" data-recovery-audio-import type="file" multiple accept=".wav,.mp3,.ogg,.oga,.flac,audio/wav,audio/mpeg,audio/ogg,audio/flac" className="hidden" onChange={onAudioFiles} />
+                {audioAttachments.length > 0 && (
+                  <ul className="space-y-2" aria-label="Attached audio files">
+                    {audioAttachments.map((attachment) => (
+                      <li key={attachment.id} data-recovery-audio={attachment.id} className="flex flex-wrap items-center justify-between gap-2 rounded border border-zinc-800 p-2 text-xs">
+                        <span className="min-w-0 break-all">
+                          <span className="font-medium">{attachment.name}</span> · {attachment.mediaType} · {Math.ceil(attachment.sizeBytes / 1024)} KiB
+                          {(attachment.creator || attachment.license) && <span className="block text-zinc-400">{[attachment.creator, attachment.license].filter(Boolean).join(" · ")}</span>}
+                          {attachment.sourceUrl && <span className="block break-all text-zinc-500">{attachment.sourceUrl}</span>}
+                          {audioPlaybackUrls.get(attachment.id) && <audio id={`recovery-audio-player-${attachment.id}`} controls preload="metadata" data-recovery-audio-player={attachment.id} aria-label={`Play ${attachment.name}`} src={audioPlaybackUrls.get(attachment.id)} className="mt-2 block w-full max-w-md">This browser cannot play this audio format.</audio>}
+                        </span>
+                        <span className="flex gap-2">
+                          {audioPlaybackUrls.get(attachment.id) && <button type="button" data-recovery-audio-play={attachment.id} onClick={() => playAudioAttachment(attachment)} className="rounded border border-cyan-800 p-1.5">Play</button>}
+                          <button type="button" onClick={() => downloadAudioAttachment(attachment)} className="rounded border border-zinc-700 p-1.5">Download plaintext</button>
+                          <button type="button" onClick={() => removeAudioAttachment(attachment.id)} className="rounded border border-rose-800 p-1.5 text-rose-300">Remove</button>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
               <label className="block text-xs">
-                Vault password (explicit for imports; new exports need 12+
-                characters)
+                Vault password (explicit for imports; v1/v2 exports need 12+
+                characters, v3 needs 16+)
                 <input
                   aria-label="Vault password"
                   type="password"
@@ -613,8 +848,14 @@ export default function HaikuWallet({ ensoId }: Props) {
               <p className="text-[11px] text-zinc-400">
                 New TXT and v1 files use the same interoperable
                 PBKDF2-SHA256/120,000 + AES-256-GCM envelope. v2 retains
-                authenticated framing and optional local 7z/LZMA2. No
-                format/library security certification is implied. Import
+                authenticated framing and optional local 7z/LZMA2. New v3
+                envelopes use PBKDF2-SHA256/600,000 + AES-256-GCM and require
+                at least 16 password characters. v3 is separately versioned,
+                with a separate systematic-LT sidecar over its encrypted text;
+                save both files.
+                Importing a parity sidecar reconstructs the envelope, checks its
+                SHA-256 binding, then still requires the v3 password/GCM tag.
+                No format/library security certification is implied. Import
                 validates the entire bounded collection and re-derives addresses
                 before changing this session.
               </p>
@@ -624,7 +865,7 @@ export default function HaikuWallet({ ensoId }: Props) {
                   onClick={() => {
                     void exportEncrypted("txt");
                   }}
-                  disabled={!items.length || v2Busy}
+                  disabled={!items.length || audioAttachments.length > 0 || v2Busy}
                   className="rounded border border-cyan-800 p-2 text-xs disabled:opacity-40"
                 >
                   Export GCM .txt
@@ -634,7 +875,7 @@ export default function HaikuWallet({ ensoId }: Props) {
                   onClick={() => {
                     void exportEncrypted("v1");
                   }}
-                  disabled={!items.length || v2Busy}
+                  disabled={!items.length || audioAttachments.length > 0 || v2Busy}
                   className="rounded border border-cyan-800 p-2 text-xs disabled:opacity-40"
                 >
                   Export v1 .haikuvault
@@ -644,10 +885,20 @@ export default function HaikuWallet({ ensoId }: Props) {
                   onClick={() => {
                     void exportEncrypted("v2");
                   }}
-                  disabled={!items.length || v2Busy}
+                  disabled={!items.length || audioAttachments.length > 0 || v2Busy}
                   className="rounded border border-emerald-800 p-2 text-xs disabled:opacity-40"
                 >
                   Export v2 .haikuvault
+                </button>
+                <button
+                  data-recovery-export="v3"
+                  onClick={() => {
+                    void exportEncrypted("v3");
+                  }}
+                  disabled={(!items.length && !audioAttachments.length) || v2Busy}
+                  className="rounded border border-violet-800 p-2 text-xs disabled:opacity-40"
+                >
+                  Export v3 + LT sidecar
                 </button>
                 <button
                   data-recovery-decryptor
@@ -661,14 +912,14 @@ export default function HaikuWallet({ ensoId }: Props) {
                   onClick={() => vaultFileInput.current?.click()}
                   className="rounded border border-zinc-700 p-2 text-xs"
                 >
-                  Import .haikuvault / GCM .txt
+                  Import v1/v2/v3 or v3 parity sidecar
                 </button>
                 <input
                   ref={vaultFileInput}
                   aria-label="Import authenticated vault"
                   data-recovery-import
                   type="file"
-                  accept=".haikuvault,.txt,text/plain"
+                  accept=".haikuvault,.haikuvault-parity,.txt,text/plain"
                   className="hidden"
                   onChange={onVaultFile}
                 />
@@ -695,7 +946,7 @@ export default function HaikuWallet({ ensoId }: Props) {
               <button
                 data-recovery-plaintext
                 onClick={exportPlain}
-                disabled={!items.length || !plainConsent || v2Busy}
+                disabled={!items.length || !plainConsent || audioAttachments.length > 0 || v2Busy}
                 className="rounded border border-amber-800 p-2 text-xs disabled:opacity-40"
               >
                 Export PLAINTEXT .txt
@@ -822,12 +1073,14 @@ export default function HaikuWallet({ ensoId }: Props) {
               </p>
             )}
             <p className="text-[11px] text-zinc-500">
-              At most 128 records / 2 MiB import. Passwords are not written to
-              cookies, Web Storage or IndexedDB. Clearing cannot erase files,
+              At most 128 records. v1/v2 imports remain limited to 2 MiB; v3
+              envelope and parity-sidecar imports are separately capped at 64
+              MiB and 128 MiB. Passwords are not written to cookies, Web Storage
+              or IndexedDB. Clearing cannot erase files,
               clipboard copies, old backups or guarantee JavaScript memory
-              zeroization. v1 and its decryptor work as standalone files. v2
-              needs separate same-origin local codec assets (HTTP(S)); raw file
-              contexts may block its module. See{" "}
+              zeroization. v1 and its decryptor work as standalone files. v2/v3
+              LZMA2 imports need same-origin local codec assets (HTTP(S)); raw
+              file contexts may block the module. See{" "}
               <a
                 className="underline"
                 href="./licenses/7z-wasm/THIRD_PARTY_NOTICES.md"

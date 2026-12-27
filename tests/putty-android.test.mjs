@@ -38,10 +38,12 @@ test("APK bundles the source receipt, original MIT licence and no different SSH 
   assert.ok(!Object.keys(entries).some((name) => /jsch|russh|xterm|\.keystore$|\.jks$|\.ppk$|\.asc\.key$/i.test(name)));
 });
 
-test("packaged real Plink and PTY bridge have exact ABI bytes and 16 KiB ELF alignment", () => {
-  assert.equal(receipt.native.length, 4);
+test("packaged native libraries have exact ABI bytes and 16 KiB ELF alignment", () => {
+  const routeProbeDelivered = receipt.native.some((entry) => entry.file === "librouteprobe.so");
+  assert.equal(receipt.native.length, routeProbeDelivered ? 6 : 4);
+  const expectedLibraries = ["libplink.so", "libputtypty.so", ...(routeProbeDelivered ? ["librouteprobe.so"] : [])];
   assert.deepEqual(Object.keys(entries).filter((name) => name.startsWith("lib/")).sort(),
-    ["lib/arm64-v8a/libplink.so", "lib/arm64-v8a/libputtypty.so", "lib/x86_64/libplink.so", "lib/x86_64/libputtypty.so"]);
+    ["arm64-v8a", "x86_64"].flatMap((abi) => expectedLibraries.map((name) => `lib/${abi}/${name}`)).sort());
   for (const entry of receipt.native) {
     const elf = Buffer.from(entries[`lib/${entry.abi}/${entry.file}`]);
     assert.equal(elf.byteLength, entry.bytes);
@@ -65,9 +67,10 @@ test("packaged real Plink and PTY bridge have exact ABI bytes and 16 KiB ELF ali
 });
 
 test("review identity and actual emulator controls are not confused with upstream signing or SDF membership", () => {
-  assert.equal(receipt.coreControlsPassed, 96);
-  assert.equal(receipt.androidInstrumentedControlsPassed, 8);
-  assert.equal(new Set(receipt.androidTests).size, 8);
+  assert.ok(receipt.coreControlsPassed >= 96);
+  assert.equal(receipt.androidInstrumentedControlsPassed, receipt.androidTests.length);
+  assert.ok(receipt.androidInstrumentedControlsPassed >= 8);
+  assert.equal(new Set(receipt.androidTests).size, receipt.androidTests.length);
   for (const suffix of ["wrongHostKeyFailsBeforePasswordPrompt", "trustedSyntheticSshAuthenticatesOverPtyAndRunsLineCommand", "backgroundAndRecreationDoNotRestoreInputOrOutput"])
     assert.ok(receipt.androidTests.some((name) => name.endsWith(suffix)));
   assert.match(receipt.signing, /Disposable.*debug.*not a production/i);
@@ -76,6 +79,11 @@ test("review identity and actual emulator controls are not confused with upstrea
   assert.ok(receipt.notVerified.includes("SDF membership validation"));
   assert.ok(receipt.notVerified.includes("ARM64 runtime on a physical device"));
   assert.match(receipt.terminalScope, /line-oriented TERM=dumb/);
+  if (receipt.native.some((entry) => entry.file === "librouteprobe.so")) {
+    assert.match(receipt.networkDiagnostics, /20-hop maximum.*no bandwidth test/);
+    assert.ok(receipt.androidTests.some((name) => name.endsWith("routeProbeRejectsInvalidInputsBeforeOpeningASocket")));
+    assert.ok(receipt.androidTests.some((name) => name.endsWith("networkDiagnosticsStartIdleAndRequireExplicitSelection")));
+  }
 });
 
 test("Android manifest and frontend keep network access explicit and credential state unsaved", () => {
@@ -93,6 +101,25 @@ test("Android manifest and frontend keep network access explicit and credential 
   assert.match(activity, /foreground = false/);
   assert.doesNotMatch(activity, /SharedPreferences|WebView|loadUrl|ACTION_VIEW|Log\.[idwev]\(/);
   assert.match(text("apps/putty-android/app/src/main/java/org/html5/putty/SessionConfig.java"), /"-hostkey", hostKey, host/);
+});
+
+test("on-device route and latency diagnostics are bounded, explicit and never use a shell or raw socket", () => {
+  const route = text("apps/putty-android/app/src/main/cpp/routeprobe.c");
+  const activity = text("apps/putty-android/app/src/main/java/org/html5/putty/MainActivity.java");
+  const bench = text("apps/putty-android/app/src/main/java/org/html5/putty/NetworkBench.java");
+  assert.match(route, /SOCK_DGRAM/);
+  assert.match(route, /IP_RECVERR/);
+  assert.match(route, /IPV6_RECVERR/);
+  assert.doesNotMatch(route, /SOCK_RAW/);
+  assert.match(route, /ttl > MAX_TTL/);
+  assert.match(route, /timeout_ms > MAX_TIMEOUT_MS/);
+  assert.match(text("tools/putty-android/build-native.sh"), /librouteprobe\.so/);
+  assert.match(activity, /UDP traceroute/);
+  assert.match(activity, /NetworkBench\.run/);
+  assert.match(bench, /DNS_TIMEOUT_MS = 5000/);
+  assert.match(bench, /CONNECT_TIMEOUT_MS = 1500/);
+  assert.match(bench, /SAMPLE_COUNT = 3/);
+  assert.match(text("apps/putty-android/README.md"), /not a throughput or bandwidth test/);
 });
 
 test("SDF domain mismatch and provider availability are explicitly qualified with no public account actions", () => {

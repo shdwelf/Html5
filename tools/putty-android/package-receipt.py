@@ -57,7 +57,7 @@ def main():
         licence = archive.read("assets/PUTTY-LICENCE.txt")
         assert licence == (BUILD / "source/putty-0.85/LICENCE").read_bytes()
         for abi, machine in [("arm64-v8a", "AArch64"), ("x86_64", "Advanced Micro Devices X86-64")]:
-            for name in ("libplink.so", "libputtypty.so"):
+            for name in ("libplink.so", "libputtypty.so", "librouteprobe.so"):
                 path = PROJECT / "app/src/main/jniLibs" / abi / name
                 content = archive.read(f"lib/{abi}/{name}")
                 assert content == path.read_bytes(), "Packaged native bytes changed"
@@ -87,6 +87,7 @@ def main():
                         "API 28–34 and 36 runtime coverage", "Full-screen VT terminal functionality (not implemented)",
                         "User-owned or public shell logins", "SDF membership validation", "Production signing/release hardening"],
         "terminalScope": "Foreground-only line-oriented TERM=dumb; no SFTP, key import, tunnels, saved profiles or agent forwarding",
+        "networkDiagnostics": "On-device UDP error-queue route trace (20-hop maximum) and DNS/TCP-handshake latency only; no bandwidth test",
         "publicAccountActions": "No public signup, credential submission, login, validation, payment or host-key scan performed"
     }
     (out / "build-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")

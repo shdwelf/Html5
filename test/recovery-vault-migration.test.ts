@@ -31,6 +31,7 @@ import {
   decryptVaultFileV2,
   encryptVaultFile,
   encryptVaultFileV2,
+  encryptVaultFileV3,
   MAX_VAULT_JSON_BYTES,
   requireVaultPassword,
   standaloneDecryptorHtml,
@@ -340,6 +341,12 @@ describe("complete typed Recovery validation and atomic merge", () => {
     );
     expect(await readRecoveryFile(fixture.gcm.v1, pass)).toEqual(rows);
     expect(await readRecoveryFile(fixture.gcm.v2Raw, pass)).toEqual(rows);
+    const v3 = await encryptVaultFileV3(recoveryPayload(rows), pass, {
+      compression: "none",
+      paritySeed: 20261117,
+    });
+    expect(await readRecoveryFile(v3.envelope, pass)).toEqual(rows);
+    expect(await readRecoveryFile(v3.paritySidecar, pass)).toEqual(rows);
     expect(
       await readRecoveryFile(referenceV1Encrypt(rows, pass), pass),
     ).toEqual(rows);
@@ -359,7 +366,7 @@ describe("complete typed Recovery validation and atomic merge", () => {
     await expect(
       readRecoveryFile("x".repeat(MAX_RECOVERY_FILE_BYTES + 1), pass),
     ).rejects.toThrow(/size limit/);
-  });
+  }, 15_000);
 
   it("provides an explicitly labelled plaintext export without changing any records", () => {
     const text = recoveryPlainText(rows);

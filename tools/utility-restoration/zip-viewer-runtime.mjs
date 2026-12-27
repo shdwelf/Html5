@@ -33,7 +33,7 @@ export function installZipViewer({ createZipViewerCore, limits, workerUrlFactory
 
   function makeWorkerUrl() {
     if (workerUrlFactory) return workerUrlFactory();
-    const source = '(' + workerMain.toString() + ')(' + JSON.stringify(createZipViewerCore.source) + ');';
+    const source = createZipViewerCore.source + '\n' + workerMain.toString() + '\nworkerMain();';
     const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
     state.urls.add(url);
     return url;
@@ -240,6 +240,7 @@ export function installZipViewer({ createZipViewerCore, limits, workerUrlFactory
 
   function download(name, textBytes, type = 'text/html') {
     const url = URL.createObjectURL(new Blob([textBytes], { type }));
+    state.urls.add(url);
     const a = document.createElement('a'); a.href = url; a.download = name;
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => { URL.revokeObjectURL(url); state.urls.delete(url); }, 4000);
@@ -422,9 +423,8 @@ export function installZipViewer({ createZipViewerCore, limits, workerUrlFactory
 }
 
 /** Data-only worker: exact bounded quine-core ZIP parser, no DOM/network/storage. */
-function workerMain(coreSource) {
-  const factory = new Function(coreSource + '\nreturn createQuineCore;');
-  const core = factory()();
+export function workerMain() {
+  const core = createQuineCore();
   onmessage = async event => {
     try {
       const bytes = new Uint8Array(event.data.bytes);

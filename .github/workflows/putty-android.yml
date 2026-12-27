@@ -50,7 +50,7 @@ jobs:
           python3 tools/putty-android/run-checked.py sdk "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
             'platforms;android-35' 'build-tools;35.0.0' "ndk;$ANDROID_NDK_VERSION"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$ANDROID_NDK_VERSION" >> "$GITHUB_ENV"
-      - name: Compile real PuTTY Plink and private PTY bridge for both ABIs
+      - name: Compile PuTTY Plink, private PTY bridge and bounded UDP route probe for both ABIs
         run: python3 tools/putty-android/run-checked.py native bash tools/putty-android/build-native.sh
       - name: Assemble APK and instrumentation; enforce Android lint
         working-directory: apps/putty-android

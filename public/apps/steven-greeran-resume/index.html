@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Steven Greeran's customer support and computer-repair operations resume.">
+  <meta name="theme-color" content="#152436">
+  <title>Steven Greeran · Support Resume</title>
+  <style>
+    :root{color-scheme:light;--ink:#172536;--muted:#526273;--line:#d9e0e7;--paper:#fff;--canvas:#eef2f5;--accent:#176b70;--accent-dark:#104b50;--tint:#edf6f5;--gold:#d29a43}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--canvas);color:var(--ink);font:16px/1.58 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent-dark);text-decoration-thickness:1px;text-underline-offset:3px}
+    a:hover{color:#09393d}
+    .skip{position:absolute;left:-10000px;top:1rem;padding:.7rem 1rem;background:#fff;z-index:3}.skip:focus{left:1rem}
+    .topbar{background:#152436;color:#fff;border-bottom:4px solid var(--gold)}
+    .topbar-inner{max-width:1060px;margin:auto;padding:1rem 1.4rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+    .wordmark{font-size:.77rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:#dce6ed}
+    .print{border:1px solid #8fa2b5;border-radius:999px;background:transparent;color:#fff;padding:.55rem .9rem;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+    .print:hover{background:#253c53}
+    main{max-width:1060px;margin:2rem auto;padding:0 1.2rem 3rem}
+    .hero{padding:2rem 2.1rem 1.7rem;background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 0 0;box-shadow:0 12px 34px #1b2c3a0d}
+    .eyebrow{margin:0 0 .45rem;color:var(--accent);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+    h1{margin:0;color:#152436;font-size:clamp(2.2rem,5vw,3.45rem);letter-spacing:-.045em;line-height:1.06}
+    .headline{margin:.65rem 0 1.15rem;color:var(--muted);font-size:1.12rem;font-weight:650}
+    .contacts{display:flex;flex-wrap:wrap;gap:.45rem .95rem;margin:0;padding:0;list-style:none;color:#405166;font-size:.9rem}
+    .contacts li{display:inline-flex;gap:.35rem;align-items:center}
+    .contacts a{font-weight:650}
+    .availability{display:inline-flex;align-items:center;gap:.5rem;margin:1.15rem 0 0;padding:.44rem .75rem;border-radius:999px;background:var(--tint);color:var(--accent-dark);font-size:.83rem;font-weight:720}
+    .availability::before{content:"";width:.48rem;height:.48rem;border-radius:50%;background:#3b9775}
+    .layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(245px,.85fr);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;background:var(--paper);overflow:hidden;box-shadow:0 12px 34px #1b2c3a0d}
+    .primary,.sidebar{padding:1.8rem 2.1rem 2.1rem}
+    .sidebar{background:#f8fafb;border-left:1px solid var(--line)}
+    section{margin:0 0 1.8rem}
+    section:last-child{margin-bottom:0}
+    h2{margin:0 0 .85rem;padding-bottom:.5rem;border-bottom:1px solid var(--line);font-size:1.02rem;line-height:1.3;letter-spacing:.07em;text-transform:uppercase;color:#22364b}
+    h3{margin:0;color:#172b3e;font-size:1.04rem;line-height:1.38}
+    p{margin:.4rem 0 .65rem}
+    .summary{font-size:1rem;color:#304254}
+    .skills{display:flex;flex-wrap:wrap;gap:.45rem;padding:0;margin:0;list-style:none}
+    .skills li{padding:.37rem .62rem;border:1px solid #d4e5e3;border-radius:7px;background:#f3f9f8;color:#25484b;font-size:.85rem;font-weight:640}
+    .role{position:relative;margin:0 0 1.35rem;padding-left:1rem;border-left:2px solid #d9e8e6}
+    .role:last-child{margin-bottom:0}
+    .role::before{content:"";position:absolute;left:-5px;top:.45rem;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+    .role-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem 1rem;flex-wrap:wrap}
+    .date{white-space:nowrap;color:var(--accent-dark);font-size:.82rem;font-weight:760}
+    .org{margin:.08rem 0 .5rem;color:var(--muted);font-size:.92rem;font-weight:620}
+    .role ul,.detail-list{margin:.35rem 0 0;padding-left:1.15rem}
+    .role li,.detail-list li{margin:.22rem 0;color:#334659}
+    .note{margin:.8rem 0 0;padding:.72rem .8rem;border-left:3px solid var(--gold);background:#fbf7ef;color:#5e4e36;font-size:.86rem}
+    .compact{margin:.45rem 0 0;color:#405166;font-size:.91rem}
+    .compact strong{color:#26384b}
+    .subrole{margin:.95rem 0 0;padding-top:.85rem;border-top:1px solid #e6ebef}
+    .subrole:first-of-type{margin-top:0;padding-top:0;border-top:0}
+    .subrole h3{font-size:.96rem}
+    .subrole .date{font-size:.78rem}
+    .small{font-size:.84rem;color:var(--muted)}
+    .foot{max-width:1060px;margin:-1.8rem auto 0;padding:0 1.2rem 2rem;text-align:center;color:#687887;font-size:.78rem}
+    @media(max-width:760px){main{margin:1rem auto;padding:0 .65rem 2rem}.hero{padding:1.55rem 1.25rem 1.3rem}.layout{grid-template-columns:1fr}.primary,.sidebar{padding:1.35rem 1.25rem 1.55rem}.sidebar{border-left:0;border-top:1px solid var(--line)}.role-head{align-items:flex-start}.date{white-space:normal}}
+    @media print{
+      @page{size:letter;margin:14mm}
+      :root{--canvas:#fff;--line:#cdd4da}
+      body{background:#fff;font-size:9.5pt;line-height:1.38;color:#111}
+      .topbar,.foot,.print,.skip{display:none!important}
+      main{max-width:none;margin:0;padding:0}
+      .hero,.layout{box-shadow:none;border-color:#bfc8cf;border-radius:0}
+      .hero{padding:0 0 10pt;border:0;border-bottom:1px solid #8a969f}
+      h1{font-size:27pt}.headline{margin:.25rem 0 .55rem;font-size:11pt}
+      .contacts{font-size:8.5pt;gap:3pt 9pt}.availability{margin-top:6pt;padding:2pt 6pt;font-size:8pt}
+      .layout{grid-template-columns:minmax(0,1.65fr) minmax(190px,.85fr);border:0}
+      .primary,.sidebar{padding:11pt 12pt 0 0}.sidebar{padding-left:12pt;padding-right:0;border-left:1px solid #cdd4da;border-top:0;background:#fff}
+      section{margin-bottom:11pt}h2{font-size:9pt;margin-bottom:6pt;padding-bottom:3pt}h3{font-size:9.2pt}
+      .role{margin-bottom:8pt;padding-left:7pt}.role li,.detail-list li{margin:1pt 0}.skills{gap:3pt}.skills li{padding:2pt 4pt;font-size:7.7pt}
+      .note{font-size:7.7pt;padding:5pt;margin-top:5pt}.small,.compact{font-size:8pt}
+      a{color:inherit;text-decoration:none}
+      .role,.subrole,section{break-inside:avoid}
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#resume">Skip to resume</a>
+  <div class="topbar"><div class="topbar-inner"><span class="wordmark">Professional profile · Public at owner's request</span><button class="print" type="button" onclick="window.print()">Print / Save as PDF</button></div></div>
+  <main id="resume">
+    <header class="hero">
+      <p class="eyebrow">Customer Support · Computer Repair · Service Operations</p>
+      <h1>Steven Greeran</h1>
+      <p class="headline">Customer-centered computer support and repair-bench operations</p>
+      <ul class="contacts" aria-label="Contact information">
+        <li>Fredriksted, Saint Croix, US Virgin Islands</li>
+        <li><a href="mailto:Greeransteven@googlemail.com">Greeransteven@googlemail.com</a></li>
+        <li><a href="tel:+17198961884">(719) 896-1884</a></li>
+        <li><a href="https://github.com/shdwelf" rel="noopener noreferrer">github.com/shdwelf</a></li>
+      </ul>
+      <p class="availability">Available for U.S. Eastern business hours · Atlantic Standard Time</p>
+    </header>
+
+    <div class="layout">
+      <div class="primary">
+        <section aria-labelledby="profile-title">
+          <h2 id="profile-title">Profile</h2>
+          <p class="summary">Support-focused operations professional with computer-shop management experience and hands-on ownership of the repair-bench workflow. Brings direct customer care together with repair scheduling, RMA and billing coordination, hardware/software setup, field work, and reliable day-to-day shop operations. Also experienced in print-production delivery, election-office service, and practical short-term labor.</p>
+        </section>
+
+        <section aria-labelledby="experience-title">
+          <h2 id="experience-title">Customer Support &amp; Operations Experience</h2>
+          <article class="role">
+            <div class="role-head"><h3>Clerk · Registrar of Voters</h3><span class="date">2018</span></div>
+            <p class="org">County of San Bernardino</p>
+            <ul>
+              <li>Identified and processed voters according to ballot type and political boundaries for the State Primary Election.</li>
+              <li>Prepared a 32-page election manual and a 116-slide presentation for election operations.</li>
+              <li>Received a Certificate of Appreciation from Registrar Michael J. Scarpello.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head"><h3>Production &amp; Delivery</h3><span class="date">Jul 2011 – Jan 2013</span></div>
+            <p class="org">San Gabriel Valley Examiner</p>
+            <ul>
+              <li>Collated and delivered the weekly newspaper from the in-house printing press; supported pressroom and office upkeep.</li>
+              <li>Maintained OSHA standards while working near heavy machinery; later promoted to gardener.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <div class="role-head"><h3>Computer Shop Manager</h3><span class="date">Jul – Dec 2004</span></div>
+            <p class="org">Channel Data Systems · Santa Barbara, California</p>
+            <ul>
+              <li>Owned repair-bench and shop workflow while serving a large customer base, including field-service work.</li>
+              <li>Opened and closed the store; scheduled repairs; coordinated customer RMAs and billing; kept the storefront stocked and the workspace organized.</li>
+              <li>Built and branded computers with OEM software and hardware; maintained mileage logs for field-service expenses.</li>
+              <li>Supported Intel Channel Partner Wi-Max laptops.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section aria-labelledby="short-term-title">
+          <h2 id="short-term-title">Additional Short-Term Work</h2>
+          <p class="small">Dates, formal job titles, and exact employer names were not provided for these assignments.</p>
+          <ul class="detail-list">
+            <li>Heavy-load lifting for a paper manufacturer.</li>
+            <li>Handling and bending sheets for a Japanese printing press.</li>
+            <li>Porter work at “the proxy apartments.”</li>
+            <li>Unloading deliveries for a lighting store.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="technical-title">
+          <h2 id="technical-title">Additional Technical Experience</h2>
+          <div class="subrole">
+            <div class="role-head"><h3>Student Programmer II</h3><span class="date">Jun – Sep 2005</span></div>
+            <p class="org">University of California Board of Regents · Davidson Library Special Collections</p>
+            <p class="compact">Prepared digital recordings of wax-cylinder audio for library indexing and search through the Z39.50 standard and Pegasus system.</p>
+          </div>
+          <div class="subrole">
+            <div class="role-head"><h3>Programmer</h3><span class="date">Dec 2004 – Feb 2005</span></div>
+            <p class="org">Novacoast · Santa Barbara, California</p>
+            <p class="compact">Created a preliminary framework for a proprietary programming language used in an office product.</p>
+          </div>
+          <div class="subrole">
+            <div class="role-head"><h3>Student Programmer · Alexandria Digital Library</h3><span class="date">Dates not specified</span></div>
+            <p class="org">University of California Board of Regents · Davidson Library Map &amp; Image Laboratory</p>
+            <p class="compact">Built interface programming and Perl utilities over several terabytes of historical aerial-photograph data; dates are not printed in the source resume.</p>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section aria-labelledby="skills-title">
+          <h2 id="skills-title">Practical Support Skills</h2>
+          <ul class="skills">
+            <li>Repair-bench workflow</li><li>Customer care</li><li>Repair scheduling</li>
+            <li>RMA coordination</li><li>Billing coordination</li><li>Computer builds</li>
+            <li>OEM hardware &amp; software</li><li>Field-service support</li>
+            <li>Store opening &amp; closing</li><li>Stock &amp; workspace upkeep</li>
+            <li>Print production &amp; delivery</li><li>Election procedures &amp; documentation</li>
+            <li>AutoCAD backup planning</li><li>Server specifications</li>
+            <li>JSP &amp; Perl utilities</li><li>Z39.50 library indexing</li>
+          </ul>
+          <p class="note">Support-first: clear customer communication, dependable follow-through, practical setup, and orderly service operations.</p>
+        </section>
+
+        <section aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <p class="compact"><strong>University of California, Santa Barbara</strong><br>Computer Science studies, College of Engineering · 2001–2004<br><span class="small">Attendance listed; no degree stated in the source record.</span></p>
+          <p class="compact"><strong>Glendora High School</strong><br>1997–2001 · GED diploma listed in the source resume.</p>
+          <p class="compact"><strong>Citrus Community College</strong><br>Summer coursework and transferred credits · 2001.</p>
+        </section>
+
+        <section aria-labelledby="cert-title">
+          <h2 id="cert-title">Additional Certifications</h2>
+          <ul class="detail-list">
+            <li>SSI Open Water Diver</li>
+            <li>Certified Pearl Specialist · Cultured Pearl Association of America / Pearls As One</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="community-title">
+          <h2 id="community-title">Community Service</h2>
+          <p class="compact"><strong>My Brother’s Table</strong> · Volunteer<br><a href="https://mbtvi.com" rel="noopener noreferrer">mbtvi.com</a></p>
+          <p class="compact"><strong>Paul and Jill’s</strong> · Volunteer<br><a href="https://paulandjills.com" rel="noopener noreferrer">paulandjills.com</a></p>
+          <p class="compact"><strong>Santa Barbara Food Bank</strong> · Volunteer · Apr–Jun 2005<br>Sorted, date-checked, and processed canned-food donations.</p>
+          <p class="compact"><strong>Santa Barbara Botanic Garden</strong> · Volunteer · Feb–Jun 2005<br>Repotted saplings into larger containers.</p>
+          <p class="compact"><strong>Dhammakaya International Meditation Center</strong> · Volunteer · 2006–2007<br>Event preparation and basic yoga instruction for lay visitors.</p>
+          <p class="compact"><strong>Arbor Glen Care Center &amp; Kindred Transitional Care</strong> · Volunteer<br>Assisted nursing staff and supported elderly residents during daily intake; service dates are not stated.</p>
+          <p class="compact"><strong>California Department of Transportation</strong> · Volunteer<br>Highway cleanup and occasional county-yard maintenance; service dates are not stated.</p>
+          <p class="compact"><strong>Public-event service</strong> · Volunteer<br>Renaissance Entertainment Productions fencing-equipment assistance; Friends of the Paramount Ranch race-event support; Masonic Child ID program at the Los Angeles County Fair (four years).</p>
+        </section>
+
+        <section aria-labelledby="projects-title">
+          <h2 id="projects-title">Current Technical Work</h2>
+          <p class="compact">Independent software and documentation projects, including small web tools and offline-first applications.</p>
+          <p class="compact"><a href="https://github.com/shdwelf" rel="noopener noreferrer">Project samples · github.com/shdwelf</a></p>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <p class="foot">Resume content formatted from the owner-provided details and the recorded chronology. Dates and titles are shown only where supplied; undated history is labeled.</p>
+</body>
+</html>

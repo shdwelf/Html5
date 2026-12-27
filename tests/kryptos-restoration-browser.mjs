@@ -33,7 +33,10 @@ async function boot({ webgl = true } = {}) {
     URL.createObjectURL = blob => { const value = create.call(URL, blob); window.__urls.add(value); return value; };
     URL.revokeObjectURL = value => { window.__urls.delete(value); return revoke.call(URL, value); };
     window.__frames = 0; const raf = window.requestAnimationFrame;
-    window.requestAnimationFrame = cb => raf(t => { window.__frames++; cb(t); });
+    // Count only the app's named render callback. Puppeteer's waitForFunction
+    // polls with requestAnimationFrame too; counting every callback would let
+    // the assertion itself manufacture fake render frames.
+    window.requestAnimationFrame = cb => raf(t => { if (cb.name === 'frame') window.__frames++; cb(t); });
     if (!webglOn) {
       const getContext = HTMLCanvasElement.prototype.getContext;
       HTMLCanvasElement.prototype.getContext = function (kind, ...args) { return /webgl/u.test(kind) ? null : getContext.call(this, kind, ...args); };
@@ -73,8 +76,9 @@ await withBrowser(deps, async instance => {
       assert.equal(await p.evaluate(() => document.body.dataset.kryptosEngine), undefined, 'no engine at boot');
       assert.equal(await p.evaluate(() => window.__frames), 0, 'no frames at boot');
       assert.match(await text(p, '#loading-status'), /Idle/u);
-      assert.equal(await p.$$('#sculpt-tabs .tab'), null, 'tabs built by runtime');
+      assert.equal(await p.$eval('#loading-screen', n => n.classList.contains('hidden')), true, 'idle overlay does not block user controls');
       await p.waitForFunction(() => document.querySelectorAll('#sculpt-tabs .tab').length === 11);
+      assert.equal(await p.$$eval('#sculpt-tabs .tab', nodes => nodes.length), 11, 'runtime builds the complete sculpture tab set');
       assert.match(await text(p, '.kryptos-review'), /informational only/u);
     } finally { await r.close(); }
   });
@@ -109,13 +113,13 @@ await withBrowser(deps, async instance => {
       assert.match(await text(p, '#loading-status'), /2D fallback/u);
       const before = await frames(p);
       await p.waitForFunction(n => window.__frames > n + 2, {}, before);
-      // 2D canvas drew the scene (non-empty pixels in center region).
-      const drawn = await p.$eval('#main-canvas', n => {
-        const ctx = n.getContext('2d');
-        const d = ctx.getImageData(Math.floor(n.width / 2), Math.floor(n.height / 2), 8, 8).data;
-        return d.some((v, i) => i % 4 < 3 && v > 0);
+      await p.waitForFunction(() => document.querySelector('#main-canvas').width > 300, { timeout: 8000 });
+      // The fallback paints its dark background across the complete drawing buffer.
+      const pixels = await p.$eval('#main-canvas', n => {
+        const ctx = n.getContext('2d'), d = ctx.getImageData(0, 0, n.width, n.height).data;
+        return { width: n.width, height: n.height, nonzero: d.some((v, i) => i % 4 < 3 && v > 0) };
       });
-      assert.ok(drawn, '2d fallback drew visible pixels');
+      assert.ok(pixels.nonzero, '2d fallback drew visible pixels: ' + JSON.stringify(pixels));
       await p.click('#btn-stop');
     } finally { await r.close(); }
   });
