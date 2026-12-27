@@ -70,7 +70,17 @@
       "url": "http://www.mapbooks4u.com/page/150909/",
       "chunksReviewed": [0, 1],
       "totalChunksReturned": 3,
-      "finding": "Seller describes Digital Edition as matching printed books page for page, address/POI search and custom maps, discontinued with XP-or-earlier limitations. Historical seller statements, not our installed compatibility/stock test or proof that a particular Archive disc is complete."
+      "finding": "Seller describes Digital Edition as matching printed books page for page, address/POI search and custom maps, discontinued with XP-or-earlier limitations. Direct fetch now returns a StoresOnline migration notice; historical seller statements are not our installed compatibility/stock test or proof that a particular Archive disc is complete."
+    },
+    {
+      "id": "TG-DE-2004-CD-LISTING",
+      "url": "https://web.archive.org/web/20260810041816id_/http://www.mapbooks4u.com/site/579673/product/956%20CD%20Only",
+      "archiveCapture": "2026-08-10T04:18:16Z",
+      "chunksReviewed": [1, 2],
+      "totalChunksReturned": 3,
+      "finding": "Archived retailer page identifies Sacramento & Solano Thomas Guide Digital Edition, 2004, item956 CD Only. It claims address lookup, saved locations, copy/paste of map views and printing, and local-CD-only/no-network operation. No installer, disc contents, map-layer inventory, vector export or included-license file was observed. Historical listing/metadata only; no purchase or payload download.",
+      "mediaPayloadDownloaded": false,
+      "executed": false
     },
     {
       "id": "TG-PAGE-GRID-EXPLANATION",
@@ -81,10 +91,11 @@
     },
     {
       "id": "TG-DE-RESTRICTIONS-EXCERPT",
-      "url": "http://www.mapbooks4u.com/site/579673/page/1422135",
-      "chunksReviewed": [1],
+      "url": "https://web.archive.org/web/20170502083332id_/http://www.mapbooks4u.com/site/579673/page/1422135",
+      "archiveCapture": "2017-05-02T08:33:32Z",
+      "chunksReviewed": [1, 2],
       "totalChunksReturned": 3,
-      "finding": "Seller reproduces limited licensee/not-for-resale duplication and retained copyright-notice restrictions, including a250-copy/impression limit and separate release for more. This is not the complete authenticated license for the located disc, a grant to this project, open-data permission or public online redistribution clearance.",
+      "finding": "Reseller page says it clarifies the Software License Agreement and reproduces language marked ©2004: retained copyright notice, use by licensee only/not for resale, up to250 copies/impressions of one map in30 days, separate release for more. This is an excerpt/reproduction, not authenticated complete terms for a particular disc, an open-data grant, or public-web redistribution permission.",
       "externalActionsNotTaken": "Page asks readers to shop or telephone licensing; no purchase, telephone call, message, account, form or license request was made."
     }
   ],

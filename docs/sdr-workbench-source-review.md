@@ -1,5 +1,11 @@
 # Signal Lab — source review, acceptance boundaries and remaining work
 
+**Catalog follow-up (2026-11-17):** after this report's original 106/110/38+68
+snapshot, the owner approved the Sneakers GRASP dossier for the public catalog
+and offline volume 1. Current counts are 108 public / 112 network / 2 private,
+with the 40/68 offline split. The historical SDR validation numbers below remain
+a record of the earlier snapshot, not the current inventory.
+
 ## Result and acceptance matrix
 
 The deliverable is a working HTML5 receive-only workbench, not merely a search report. Run `npm run serve:sdr` after the locked dependencies are installed; use the port-4258 live preview. Build and configuration instructions: [`tools/sdr/README.md`](../tools/sdr/README.md).

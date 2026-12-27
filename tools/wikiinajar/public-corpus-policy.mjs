@@ -239,6 +239,9 @@ export const PUBLIC_CORPUS_EXCLUDED_SOURCES = Object.freeze([
   "docs/wiki-samples-vault-drive-map-2026-10-16.md",
   "docs/zangi-public-source-review-2026-11-04.md",
   "docs/github-wiki/Sneakers-Archive-and-Ghidra.md",
+  // Private backup/recovery investigation material remains local-only.
+  "docs/github-wiki/Sneakers-Xena-Backup-Catalog.md",
+  "docs/sneakers-press-kit-investigation-2026-11-11.md",
   "docs/github-wiki/Wiki-Samples-and-Vault.md",
   "docs/zlibrary-apk-ghidra-research-2026-10-13.md",
   // Conservative address-shaped candidates from the manual privacy scan.

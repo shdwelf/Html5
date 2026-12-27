@@ -73,10 +73,14 @@ ID or a new envelope version, plus old/new-reader tests: neither the ZIP writer
 nor ACE's Huffman patch is silently substituted here. The repository's Luby
 Transform (LT) is **erasure recovery for transport**, not compression; placing
 LT packets inside this v2 frame would change its grammar and reader contract,
-so this change leaves LT outside Vault. A regression test separately applies
-existing LT packets to an **already encrypted** synthetic v2 file, drops 25%
-of packets, reconstructs the exact bytes and authenticates/decrypts the vault;
-that test is not a new Vault packet format or a general recovery guarantee.
+so v2 leaves LT outside the frame. The separately versioned v3 design and
+implementation are documented in
+[`haiku-vault-v3-lt-format-draft.md`](haiku-vault-v3-lt-format-draft.md); they
+leave v1/v2 framing untouched and place LT in an external sidecar. A regression
+test separately applies existing LT packets to an **already encrypted**
+synthetic v2 file, drops 25% of packets, reconstructs the exact bytes and
+authenticates/decrypts the vault; that test is not a v2 packet format or a
+general recovery guarantee.
 LZMA2 itself uses range coding, not a Huffman stage that can be toggled on by
 raising its effort level.
 

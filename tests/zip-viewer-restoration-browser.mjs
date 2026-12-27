@@ -115,11 +115,11 @@ await withBrowser(deps, async instance => {
       await p.type('#searchBox', 'pixel');
       assert.equal(await p.$$eval('#fileList .file-item', nodes => nodes.length), 1);
       await p.$eval('#searchBox', n => { n.value = ''; n.dispatchEvent(new Event('input', { bubbles: true })); });
-      await p.click('#fileList .file-item');
-      assert.match(await text(p, '#selectedPath'), /inert\.zip/u);
-      // Structure auto-shown after load.
+      // Structure auto-shown after load, before opening a file replaces the main pane.
       assert.match(await text(p, '#viewer'), /Project structure/u);
       assert.match(await text(p, '#viewer'), /Generic static\/web workspace/u);
+      await p.click('#fileList .file-item');
+      assert.match(await text(p, '#selectedPath'), /inert\.zip/u);
     } finally { await r.close(); }
   });
 
@@ -178,7 +178,6 @@ await withBrowser(deps, async instance => {
       const files = await readdir(r.directory);
       const saved = files.filter(f => f.endsWith('.html'));
       assert.equal(saved.length, 1, 'exactly one downloaded file: ' + files.join(','));
-      const content = await p.evaluate(async name => (await fetch('file://' + name).catch(() => null), null), '');
       // Read the download from disk via the test harness instead of fetch.
       const { readFile: rf } = await import('node:fs/promises');
       const textContent = await rf(join(r.directory, saved[0]), 'utf8');

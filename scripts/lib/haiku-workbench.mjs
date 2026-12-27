@@ -64,6 +64,30 @@ const styles = `
 [role=tab]:focus-visible,button:focus-visible{outline:2px solid #94d5ff;outline-offset:3px}
 @media(max-width:700px){.banano-grid{grid-template-columns:minmax(0,1fr)}nav.nav-strip{display:none}#suite-tool-picker-label{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem;font:13px system-ui}#suite-tool-picker{flex:1;min-width:0;padding:.7rem;border:1px solid #526581;border-radius:.4rem;background:#172336;color:#e9f1ff}.z-masthead .z-lede{display:none}.z-masthead h1{font-size:1.3rem!important}.shell{max-width:100%;min-width:0;padding-left:10px;padding-right:10px;padding-top:14px!important}#haiku-research-frame{height:1900px}.z-panel{min-width:0}main img{max-width:100%}main pre{overflow-wrap:anywhere}}
 `;
+const NOCTURNE_BLOOM_ARTWORK = `<g aria-label="Original Art Studio Nocturne Bloom illustration" transform="translate(468 382)">
+  <circle r="128" fill="#121626" fill-opacity="0.52" stroke="#b8a46e" stroke-opacity="0.52" stroke-width="2"/>
+  <circle r="112" fill="none" stroke="#c8d9c8" stroke-opacity="0.2" stroke-width="1"/>
+  <g stroke="#c7d6c7" stroke-width="2.4" stroke-linejoin="round">
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" fill="#263a55"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(45)" fill="#354766"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(90)" fill="#263a55"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(135)" fill="#354766"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(180)" fill="#263a55"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(225)" fill="#354766"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(270)" fill="#263a55"/>
+    <path d="M0 40 C-30 18 -40 -22 0 -112 C40 -22 30 18 0 40Z" transform="rotate(315)" fill="#354766"/>
+  </g>
+  <g fill="#344a39" stroke="#9ba982" stroke-width="2">
+    <path d="M0 48 C-54 17 -112 24 -132 66 C-77 86 -28 78 0 48Z" transform="rotate(-18)"/>
+    <path d="M0 48 C54 17 112 24 132 66 C77 86 28 78 0 48Z" transform="rotate(18)"/>
+  </g>
+  <g fill="#d6c17b" stroke="#f2dfaa" stroke-width="1.5">
+    <circle cx="0" cy="0" r="10"/>
+    <path d="M-2 -8Q-18 -30 -26 -44M2 -8Q18 -30 26 -44M-5 -5Q-34 -19 -46 -18M5 -5Q34 -19 46 -18" fill="none" stroke-width="3"/>
+    <circle cx="-26" cy="-44" r="3"/><circle cx="26" cy="-44" r="3"/>
+    <circle cx="-46" cy="-18" r="3"/><circle cx="46" cy="-18" r="3"/>
+  </g>
+</g>`;
 let cached;
 export function createWorkbenchFiles() {
   if (cached) return new Map(cached);
@@ -118,10 +142,41 @@ export function createWorkbenchFiles() {
     body = replaceOnce(body, 'h.jsxs("main",{className:"z-main",children:[', 'h.jsxs("main",{className:"z-main",children:[h.jsx(__ReviewedSharing,{}) ,');
     return body;
   });
+  code = repairSymbol(code, '_k', (body) => replaceOnce(
+    body,
+    'T=`${t.titlePrefix?.trim()||R.name} ${E[Math.floor(c()*E.length)]}`',
+    'T=t.titlePrefix?.trim()||`${R.name} ${E[Math.floor(c()*E.length)]}`',
+  ));
+  code = repairSymbol(code, 'vk', (body) => {
+    body = replaceOnce(
+      body,
+      'M=Gw(`“${n.flavor}”`,72);return`',
+      'M=Gw(`“${n.flavor}”`,72),presetArt=n.title==="Nocturne Bloom"?`' + NOCTURNE_BLOOM_ARTWORK + '`:"";return`',
+    );
+    return replaceOnce(
+      body,
+      '    ${g}\n    <rect x="${a}" y="${r}" width="${l}" height="${c}" fill="url(#artFade)"/>',
+      '    ${g}\n    ${presetArt}\n    <rect x="${a}" y="${r}" width="${l}" height="${c}" fill="url(#artFade)"/>',
+    );
+  });
+  code = repairSymbol(code, 'B0', (body) => replaceOnce(body,
+    'warning:"The source seed is treated as public art material. Never use a funded wallet mnemonic as a collectible seed.",',
+    'warning:"Original in-app artwork only; not an official or playable game card. No collectible or monetary value is assigned. The seed is public art material; never use a funded wallet mnemonic.",'));
   code = repairSymbol(code, 'Tk', (body) => replaceOnce(body, 'Q.useState(n)', 'Q.useState("public-art-study")'));
   code = repairSymbol(code, 'Sk', (body) => {
     body = replaceOnce(body, 'function Sk({seedPhrase:n}){', 'function Sk({seedPhrase:n}){const[__pngBusy,__setPngBusy]=Q.useState(false);');
     body = replaceOnce(body, 'Q.useState(n)', 'Q.useState("public-arcana-study")');
+    body = replaceOnce(body, 'children:"title prefix"', 'children:"card title"');
+    body = replaceOnce(body, 'placeholder:"Auto card title"', 'placeholder:"Auto Art Studio title"');
+    body = replaceOnce(body,
+      'h.jsx("button",{className:"z-btn px-3 py-1.5 text-[11px]",onClick:F,children:"random collectible seed"})',
+      'h.jsxs(h.Fragment,{children:[h.jsx("button",{className:"z-btn px-3 py-1.5 text-[11px]",onClick:F,children:"public artwork seed"}),h.jsx("button",{"data-art-studio-preset":"nocturne-bloom",className:"z-btn px-3 py-1.5 text-[11px]",onClick:()=>{t("nocturne-bloom-art-studio-v1");r("auto");c("auto");f("auto");g("off");v("auto");S(1);w(1);R("Nocturne Bloom");T("BLOOM");D("Original Nocturne Bloom artwork · independent in-app art, no assigned monetary value.")},children:"Nocturne Bloom study"})]})');
+    body = replaceOnce(body,
+      'children:"Original trading-card artifacts combining an Ensō illustration, deterministic game attributes, public seed signature and the selected coin\'s keyspace geometry. This is a local art mint, not a chain transaction, and the card never prints the source mnemonic."',
+      'children:"Original Art Studio fantasy cards. Nocturne Bloom is an original in-app geometric flower illustration, not an official or playable game card; no monetary value is assigned. Local artwork generation only; the source mnemonic is never printed."');
+    body = replaceOnce(body, 'children:"Arcana Keyworks · fantasy card mint"', 'children:"Arcana Keyworks · original fantasy card artwork"');
+    body = replaceOnce(body, 'children:G?"forging card set…":"✦ Forge / Mint Card Set"', 'children:G?"generating card art…":"✦ Generate Card Art Set"');
+    body = replaceOnce(body, 'D(`Forged ${V.length} deterministic card${V.length===1?"":"s"} · local mint only`)', 'D(`Generated ${V.length} original card-art item${V.length===1?"":"s"}`)');
     body = replaceOnce(body, 'onClick:()=>Cx(z.svg,`arcana-card-${z.id}.png`,1488),children:"PNG 2×"', 'disabled:G||__pngBusy,onClick:async()=>{if(__pngBusy||!z)return;__setPngBusy(true);D("Rendering PNG…");try{await Cx(z.svg,`arcana-card-${z.id}.png`,1488);D("PNG prepared for download. Confirm the browser or Android save prompt.")}catch(error){D("PNG export failed: "+error.message)}finally{__setPngBusy(false)}},children:__pngBusy?"Rendering PNG…":"PNG 2×"');
     return replaceOnce(body, 'children:"export card-set ZIP"})', 'children:"export card-set ZIP"}),h.jsx("button",{className:"z-btn px-3 py-1.5 text-[11px]",disabled:!z,onClick:async()=>{try{await co(`/vault/cards/arcana-card-${z.id}.svg`,z.svg,"image/svg+xml");await co(`/vault/cards/arcana-card-${z.id}.json`,JSON.stringify(B0(z),null,2),"application/json");D("Saved selected SVG + metadata to Files /vault/cards (plaintext). Source seed not stored.")}catch(error){D(error.message)}},children:"save selected card to Files"})');
   });
@@ -175,7 +230,7 @@ function __ReviewedPim(){return xt.isWebxdc()?h.jsx(H8,{}):h.jsx("section",{clas
   if (/cloudflareinsights\.com|fonts\.googleapis\.com/u.test(html)) throw new Error('Remote Gen2 resource survived.');
   const manifest = 'name = "Haiku Workbench — Gen2 Tabbed Suite"\ndescription = "Original integrated art, poetry, board game and Files tools, plus bounded mnemonic research and vector-tested Banano derivation. Not for funds."\nsource_code_url = "https://github.com/shdwelf/Html5"\n';
   const files = new Map([['index.html', html], ['research/index.html', research], ['webxdc.js', '/* A real Webxdc host injects its API. Browser preview intentionally does not fake one. */\n'], ['manifest.toml', manifest], ['README.md', read('apps/haiku-workbench/README.md')]]);
-  files.set('provenance.json', JSON.stringify({ schema: 1, source: WORKBENCH_SOURCE, sourceSha256: WORKBENCH_SHA256, identity: 'One integrated original suite, not separate per-tab apps', originalTabs: WORKBENCH_TABS.slice(0, 12), addedTabs: WORKBENCH_TABS.slice(12), repairs: ['Existing strict Poetry validator/generator fix', 'Bounded public-art forge (10000 total attempts per batch, yields between assets); no wallet entropy claim', 'No implicit propagation of workbench mnemonics into art; separate public art seeds', 'Working cross-tab card/poem saves; bounded prevalidated VFS imports and small text-file edits', 'Bounded CPU-backed PNG export preserves SVG aspect ratio and reports encoding failures', 'Browser preview does not simulate Webxdc APIs; explicit sharing consent', 'No external fonts/analytics or connections; same-origin nested Android exports retain existing native receipt checks'], newAdapterDependencies: { '@noble/curves': '2.4.0', '@noble/hashes': '2.4.0', composition: 'Custom Banano Ed25519-Blake2b derivation; not within an asserted independent audit or CMVP boundary' }, outputs: Object.fromEntries([...files].map(([name, value]) => [name, { bytes: Buffer.byteLength(value), sha256: hash(value) }])) }, null, 2) + '\n');
+  files.set('provenance.json', JSON.stringify({ schema: 1, source: WORKBENCH_SOURCE, sourceSha256: WORKBENCH_SHA256, identity: 'One integrated original suite, not separate per-tab apps', originalTabs: WORKBENCH_TABS.slice(0, 12), addedTabs: WORKBENCH_TABS.slice(12), repairs: ['Existing strict Poetry validator/generator fix', 'Bounded public-art forge (10000 total attempts per batch, yields between assets); no wallet entropy claim', 'No implicit propagation of workbench mnemonics into art; separate public art seeds', 'Working cross-tab card/poem saves; bounded prevalidated VFS imports and small text-file edits', 'Bounded CPU-backed PNG export preserves SVG aspect ratio and reports encoding failures', 'Art Studio Nocturne Bloom preset uses original in-app vector artwork and states that it is not a playable game card or assigned monetary value', 'Browser preview does not simulate Webxdc APIs; explicit sharing consent', 'No external fonts/analytics or connections; same-origin nested Android exports retain existing native receipt checks'], newAdapterDependencies: { '@noble/curves': '2.4.0', '@noble/hashes': '2.4.0', composition: 'Custom Banano Ed25519-Blake2b derivation; not within an asserted independent audit or CMVP boundary' }, outputs: Object.fromEntries([...files].map(([name, value]) => [name, { bytes: Buffer.byteLength(value), sha256: hash(value) }])) }, null, 2) + '\n');
   cached = files;
   return new Map(files);
 }

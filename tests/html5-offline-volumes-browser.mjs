@@ -10,7 +10,7 @@ if (!deps) throw new Error('Both offline catalogs require actual locked Chromium
 const uiRoot = join(ROOT, 'apps/html5-offline-launcher/app/src/main/assets/launcher');
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: 'text/javascript', json: 'application/json', wasm: 'application/wasm', svg: 'image/svg+xml', png: 'image/png' };
 await withBrowser(deps, async browser => {
-  for (const [profile, number, count, slug] of [['volume1', 1, 38, 'cybervault'], ['volume2', 2, 68, 'country-viewer']]) {
+  for (const [profile, number, count, slug] of [['volume1', 1, 40, 'sneakers-grasp-dossier'], ['volume2', 2, 68, 'country-viewer']]) {
     await test(`${profile}: correct title/count/search, independent-data warning and actual packaged app link`, async () => {
       const context = await browser.createBrowserContext(), page = await context.newPage(), errors = [], unexpected = [];
       const catalog = catalogDocument(profile), hosts = new Map(catalog.apps.map(app => [app.host, app.slug]));
@@ -53,4 +53,32 @@ await withBrowser(deps, async browser => {
       } finally { await context.close(); }
     });
   }
+  await test('volume1: the Black Box opens the dossier across reviewed synthetic app origins', async () => {
+    const context = await browser.createBrowserContext(), page = await context.newPage(), errors = [], unexpected = [];
+    const catalog = catalogDocument('volume1'), hosts = new Map(catalog.apps.map(app => [app.host, app.slug]));
+    page.on('pageerror', error => errors.push(error.message));
+    await page.setRequestInterception(true);
+    page.on('request', async request => {
+      const url = new URL(request.url());
+      if (!['http:', 'https:'].includes(url.protocol)) { await request.continue(); return; }
+      try {
+        assert.equal(url.protocol, 'https:');
+        if (url.hostname === 'catalog.invalid' && url.pathname === '/catalog.json') { await request.respond({ status: 200, contentType: 'application/json', body: JSON.stringify(catalog) }); return; }
+        assert.ok(!url.pathname.includes('..'));
+        const slug = hosts.get(url.hostname);
+        assert.ok(slug, 'destination host is part of the packaged volume catalog');
+        const file = join(ROOT, 'public/apps', slug, url.pathname === '/' ? 'index.html' : url.pathname);
+        await request.respond({ status: 200, contentType: types[file.split('.').pop()] ?? 'application/octet-stream', body: await readFile(file) });
+      } catch (error) { unexpected.push(url.href + ': ' + error.message); await request.abort(); }
+    });
+    try {
+      await page.goto('https://app-cyberchef.invalid/black-box.html');
+      await page.waitForSelector('#dossierLink');
+      assert.equal(await page.$eval('#dossierLink', node => node.href), 'https://app-sneakers-grasp-dossier.invalid/index.html');
+      await page.click('#dossierLink');
+      await page.waitForFunction(() => location.href === 'https://app-sneakers-grasp-dossier.invalid/index.html' && document.readyState === 'complete');
+      assert.equal(await page.$eval('h1', node => node.textContent), 'Character dossier');
+      assert.deepEqual(errors, []); assert.deepEqual(unexpected, []);
+    } finally { await context.close(); }
+  });
 });

@@ -131,7 +131,7 @@
     {
       "slug": "cyberchef-merged",
       "name": "CyberChef Kitchen (Html5 merged)",
-      "description": "Offline HTML5 CyberChef build — 526 operations after the Html5 / Html5-sync-incoming recipe merge.",
+      "description": "Offline HTML5 CyberChef build — 535 operations after the Html5 / Html5-sync-incoming recipe merge.",
       "href": "./cyberchef-merged/index.html"
     },
     {
@@ -495,6 +495,12 @@
       "href": "./sanborn-restaurant-4dwm/index.html"
     },
     {
+      "slug": "sneakers-grasp-dossier",
+      "name": "Sneakers GRASP · Interactive Dossier",
+      "description": "Offline interactive port of the converted GRASP dossier with source tracing, recovered-script analysis, and cited Black Box context.",
+      "href": "./sneakers-grasp-dossier/index.html"
+    },
+    {
       "slug": "socal-subsurface",
       "name": "SoCal Subsurface 4Dwm",
       "description": "Offline Southern California infrastructure theater with source-linked NGS / USGS survey marks, datum and recovery records, GNIS place names, and local GPX geocaches.",
@@ -523,6 +529,12 @@
       "name": "SOUTH DAKOTA SUBSURFACE 4Dwm",
       "description": "Black Hills · Missouri River · James River lowland · Prairie Coteau — statewide frame, South Dakota. Schematic city subsurface theater with an offline gazetteer and a separate geocache source tier.",
       "href": "./southdakota-subsurface/index.html"
+    },
+    {
+      "slug": "steven-greeran-resume",
+      "name": "Steven Greeran · Support Resume",
+      "description": "Customer support and computer-repair operations, repair-bench ownership, production/delivery experience, community work, and concise technical projects. Public contact details shown at the owner's request.",
+      "href": "./steven-greeran-resume/index.html"
     },
     {
       "slug": "maine-subsurface",

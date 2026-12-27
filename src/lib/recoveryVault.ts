@@ -6,16 +6,37 @@ import {
 import {
   decryptVaultFile,
   decryptVaultFileV2,
+  decryptVaultFileV3,
+  repairVaultFileV3Parity,
   VAULT_FILE_MAGIC,
   VAULT_FILE_V2_MAGIC,
+  VAULT_FILE_V3_MAGIC,
+  VAULT_FILE_V3_PARITY_MAGIC,
 } from "./vaultfile";
+import {
+  type RecoveryAudioAttachment,
+  validateRecoveryAudioAttachments,
+  verifyRecoveryAudioAttachments,
+} from "./recoveryAudio";
 
 export const RECOVERY_SCHEMA = "typed-recovery-vault/1";
+export const RECOVERY_AUDIO_SCHEMA = "typed-recovery-vault/2";
 export const MAX_RECOVERY_ITEMS = 128;
 export const MAX_RECOVERY_FILE_BYTES = 2 * 1024 * 1024;
+export const MAX_RECOVERY_V3_ENVELOPE_BYTES = 64 * 1024 * 1024;
+export const MAX_RECOVERY_V3_PARITY_TEXT_BYTES = 128 * 1024 * 1024;
 export interface RecoveryPayload {
   schema: typeof RECOVERY_SCHEMA;
   items: HaikuWalletItem[];
+}
+export interface RecoveryAudioPayload {
+  schema: typeof RECOVERY_AUDIO_SCHEMA;
+  items: HaikuWalletItem[];
+  audioAttachments: RecoveryAudioAttachment[];
+}
+export interface RecoveryFileContents {
+  items: HaikuWalletItem[];
+  audioAttachments: RecoveryAudioAttachment[];
 }
 const FIELDS =
   "address,counts,createdAt,ensoId,grammarScore,id,lines,mnemonic,path";
@@ -119,42 +140,98 @@ export function validateRecoveryItems(value: unknown): HaikuWalletItem[] {
   return rows;
 }
 
-/** Existing authenticated v1/v2 ARRAY payloads stay readable; no partial filter/merge. */
-export function parseRecoveryPayload(value: unknown): HaikuWalletItem[] {
-  if (Array.isArray(value)) return validateRecoveryItems(value);
-  if (
-    !value ||
-    typeof value !== "object" ||
-    Object.keys(value).sort().join(",") !== "items,schema" ||
-    (value as RecoveryPayload).schema !== RECOVERY_SCHEMA
-  )
+/** Authenticated v1/v2/v3 payloads stay readable; no partial filter/merge. */
+export function parseRecoveryFileContents(value: unknown): RecoveryFileContents {
+  if (Array.isArray(value))
+    return { items: validateRecoveryItems(value), audioAttachments: [] };
+  if (!value || typeof value !== "object" || Array.isArray(value))
     throw new Error(
-      "Expected typed-recovery-vault/1 or a complete historical Recovery array.",
+      "Expected typed-recovery-vault/1 or /2, or a complete historical Recovery array.",
     );
-  return validateRecoveryItems((value as RecoveryPayload).items);
+  const row = value as Record<string, unknown>;
+  const keys = Object.keys(row).sort().join(",");
+  if (row.schema === RECOVERY_SCHEMA && keys === "items,schema")
+    return { items: validateRecoveryItems(row.items), audioAttachments: [] };
+  if (row.schema === RECOVERY_AUDIO_SCHEMA && keys === "audioAttachments,items,schema") {
+    const items = validateRecoveryItems(row.items);
+    const audioAttachments = validateRecoveryAudioAttachments(row.audioAttachments);
+    return { items, audioAttachments };
+  }
+  throw new Error(
+    "Expected typed-recovery-vault/1 or /2, or a complete historical Recovery array.",
+  );
 }
 
-export function recoveryPayload(items: HaikuWalletItem[]): RecoveryPayload {
-  return { schema: RECOVERY_SCHEMA, items: validateRecoveryItems(items) };
+/** Item-only migration callers reject audio instead of silently dropping files. */
+export function parseRecoveryPayload(value: unknown): HaikuWalletItem[] {
+  const contents = parseRecoveryFileContents(value);
+  if (contents.audioAttachments.length)
+    throw new Error("This import path cannot discard audio attachments; use the v3 audio-aware importer.");
+  return contents.items;
 }
 
+export function recoveryPayload(
+  items: HaikuWalletItem[],
+  audioAttachments: RecoveryAudioAttachment[] = [],
+): RecoveryPayload | RecoveryAudioPayload {
+  const validItems = validateRecoveryItems(items);
+  const validAudio = validateRecoveryAudioAttachments(audioAttachments);
+  if (validAudio.length)
+    return { schema: RECOVERY_AUDIO_SCHEMA, items: validItems, audioAttachments: validAudio };
+  return { schema: RECOVERY_SCHEMA, items: validItems };
+}
+
+export async function readRecoveryFileContents(
+  source: string,
+  password: string,
+): Promise<RecoveryFileContents> {
+  if (typeof source !== "string") throw new Error("Recovery file must be text.");
+  const text = source.trim();
+  let value: unknown;
+  let version: 1 | 2 | 3;
+  if (text.startsWith(VAULT_FILE_V3_PARITY_MAGIC)) {
+    version = 3;
+    if (text.length > MAX_RECOVERY_V3_PARITY_TEXT_BYTES)
+      throw new Error("Vault v3 parity sidecar exceeds the 128 MiB import limit.");
+    const envelope = repairVaultFileV3Parity(text);
+    value = await decryptVaultFileV3(envelope, password);
+  } else if (text.startsWith(VAULT_FILE_V3_MAGIC)) {
+    version = 3;
+    if (text.length > MAX_RECOVERY_V3_ENVELOPE_BYTES)
+      throw new Error("Vault v3 envelope exceeds the 64 MiB import limit.");
+    value = await decryptVaultFileV3(text, password);
+  } else {
+    if (text.length > MAX_RECOVERY_FILE_BYTES)
+      throw new Error("Recovery file exceeds the 2 MiB size limit.");
+    if (text.startsWith(VAULT_FILE_V2_MAGIC)) {
+      version = 2;
+      value = await decryptVaultFileV2(text, password);
+    } else if (text.startsWith(VAULT_FILE_MAGIC)) {
+      version = 1;
+      value = decryptVaultFile(text, password);
+    } else {
+      throw new Error(
+        "Expected an authenticated v1/v2/v3 vault or v3 parity sidecar. Old CryptoJS/TXT backups require the separate consented legacy importer.",
+      );
+    }
+  }
+  const contents = parseRecoveryFileContents(value);
+  if (contents.audioAttachments.length && version !== 3)
+    throw new Error("Audio attachments require the authenticated v3 envelope and parity sidecar.");
+  if (contents.audioAttachments.length)
+    await verifyRecoveryAudioAttachments(contents.audioAttachments);
+  return contents;
+}
+
+/** Compatibility item-only API refuses attachment payloads rather than losing them. */
 export async function readRecoveryFile(
   source: string,
   password: string,
 ): Promise<HaikuWalletItem[]> {
-  if (typeof source !== "string" || source.length > MAX_RECOVERY_FILE_BYTES)
-    throw new Error("Recovery file exceeds the 2 MiB size limit.");
-  const text = source.trim();
-  const value = text.startsWith(VAULT_FILE_V2_MAGIC)
-    ? await decryptVaultFileV2(text, password)
-    : text.startsWith(VAULT_FILE_MAGIC)
-      ? decryptVaultFile(text, password)
-      : (() => {
-          throw new Error(
-            "Expected an authenticated v1/v2 vault. Old CryptoJS/TXT backups require the separate consented legacy importer.",
-          );
-        })();
-  return parseRecoveryPayload(value);
+  const contents = await readRecoveryFileContents(source, password);
+  if (contents.audioAttachments.length)
+    throw new Error("This import path cannot discard audio attachments; use readRecoveryFileContents.");
+  return contents.items;
 }
 
 export function mergeRecoveryItems(

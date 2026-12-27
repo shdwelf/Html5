@@ -234,7 +234,7 @@ Original 18/9 answer pools, custom answers, cryptographic wordlists in other app
 license notices, UTC request timestamps and stable CSV field/schema values are
 **not translated**. A pristine self-download contains all three UI catalogs but
 no current language/session payload; it negotiates anew when reopened offline.
-This translates **Dice/8-Ball only**, not the 106-app library, Quine or every other
+This translates **Dice/8-Ball only**, not the 107-app library, Quine or every other
 utility. These are authored translations, **not independently language-reviewed**.
 The shared foundation has a synthetic RTL/Unicode metadata control; no Arabic or
 other unshipped translation is claimed.
@@ -462,7 +462,7 @@ scope are in the active queue and `docs/backlog/README.md`.
 Source/provenance/redistribution rights, independent security/privacy/dependency/
 compiler review, reviewed public packaging and applicable exact-head native/
 physical-device/actual-host gates remain **open**. This does not close all
-177 pending source reviews or add to the 106/110/2 catalogs. The next separately
+177 pending source reviews or add to the 107/111/2 catalogs. The next separately
 pinned **ACME Labs suite** now has the complete retained local adaptation below,
 not a new public app or complete dependency/security approval.
 

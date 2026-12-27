@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Sneakers Black Box — GRASP 4.00d reader</title>
+<style>
+:root{color-scheme:dark;--bg:#101612;--panel:#18221b;--line:#45624b;--green:#b5f3bd;--muted:#a9b8ab;--accent:#79db89;--error:#ff9f91}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e3f0e5;font:16px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}main{max-width:1000px;margin:0 auto;padding:24px}h1{margin:0 0 4px;letter-spacing:.12em;font-size:1.45rem;color:var(--green)}h2{font-size:1rem;color:var(--green)}p{color:var(--muted)}.notice,.panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:16px;margin:16px 0}.notice{border-left:4px solid var(--accent)}.notice strong{color:#fff}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tabs button,.action{border:1px solid #6d8b73;border-radius:6px;background:#26382a;color:#e3f0e5;padding:9px 13px;font:inherit;cursor:pointer}.tabs button[aria-selected=true],.action.primary{background:#345b3b;border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #fff;outline-offset:2px}label{display:block;margin:12px 0 5px;color:var(--green)}input[type=text],input[type=number],input[type=file],select,textarea{width:100%;padding:9px;border:1px solid #536c58;border-radius:5px;background:#0c130e;color:#eff8f0;font:inherit}textarea{min-height:160px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:14px}.hint{font-size:.85rem;color:var(--muted)}.output{min-height:100px;max-height:52vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#09100b;border:1px solid #37533d;border-radius:5px;padding:12px;color:#b9f5c0}.status{min-height:1.5em;color:var(--muted);margin-top:8px}.status.error{color:var(--error)}[hidden]{display:none!important}.download{color:#a7e9b0;display:inline-block;margin-top:9px}.table-wrap{overflow:auto;max-height:260px;border:1px solid #304334}table{border-collapse:collapse;width:100%;font-size:.85rem}th,td{text-align:left;padding:5px 8px;border-bottom:1px solid #304334;white-space:nowrap}.ok{color:var(--accent)}.bad{color:var(--error)}footer{font-size:.82rem;color:var(--muted);margin:22px 0}@media(max-width:650px){main{padding:14px}.row{grid-template-columns:1fr}h1{font-size:1.18rem}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>SNEAKERS / BLACK BOX</h1><div class="hint">Local GRASP 4.00d protected-library decoder · static bytes only</div><p><a class="action" id="dossierLink" href="../sneakers-grasp-dossier/">Open interactive dossier port</a></p></header>
+<div class="notice"><strong>This is a real, narrow decoder—not a universal code breaker.</strong> It reproduces the byte-substitution table used by the Sneakers press-kit GRASP runtime. Paste a ciphertext hex excerpt with its 16-bit key, or inspect a GRASP .GL / EXE-bound library and extract a member. It does not break AES, RSA, or arbitrary unknown ciphertext.</div>
+<nav class="tabs" aria-label="Input type"><button type="button" id="tabHex" aria-selected="true">Ciphertext hex</button><button type="button" id="tabFile" aria-selected="false">EXE / GL library</button></nav>
+<section id="hexPanel" class="panel" aria-labelledby="tabHex">
+<h2>Decode a ciphertext excerpt</h2>
+<p class="hint">Use hex bytes copied from a GRASP member. The Sneakers press-kit key is <code>ec70</code>. Whitespace, commas, colons and 0x prefixes are accepted.</p>
+<label for="keyWord">GRASP key word (hex)</label><input id="keyWord" type="text" value="ec70" maxlength="6" autocomplete="off" spellcheck="false">
+<label for="cipherHex">Ciphertext bytes (hex)</label><textarea id="cipherHex" spellcheck="false" placeholder="For example: 00 2b 2a 00 42 a9 68 4f ..."></textarea>
+<div class="controls"><button class="action primary" type="button" id="decryptHex">Decode bytes</button><button class="action" type="button" id="loadExample">Load verified example</button></div>
+</section>
+<section id="filePanel" class="panel" aria-labelledby="tabFile" hidden>
+<h2>Inspect a GRASP library</h2>
+<p class="hint">Choose a .GL file or an EXE-bound GRASP presentation. The reader finds the key word in the directory and checks each decoded length prefix against the directory boundaries. It never executes the file.</p>
+<label for="libraryFile">Local executable / library</label><input id="libraryFile" type="file">
+<div class="row"><div><label for="libraryOffset">Library offset (optional)</label><input id="libraryOffset" type="number" min="0" step="1" placeholder="auto: MZ load-module end; otherwise 0"></div><div><label for="memberName">Member to extract</label><select id="memberName" disabled><option value="">Inspect a file first</option></select></div></div>
+<div class="controls"><button class="action primary" type="button" id="inspectLibrary">Inspect library</button><button class="action" type="button" id="extractMember" disabled>Extract selected member</button><label for="memberFormat" style="margin:0 0 0 8px">Output</label><select id="memberFormat" style="width:auto"><option value="text">Latin-1 text</option><option value="hex">Hex</option></select></div>
+<div id="directory" class="table-wrap" hidden></div>
+</section>
+<section class="panel" aria-live="polite"><h2>Decoded output</h2><div id="status" class="status">Ready. Choose an input method above.</div><pre id="output" class="output" tabindex="0"></pre><a id="download" class="download" hidden></a></section>
+<section class="panel" aria-labelledby="anagramTitle">
+<h2 id="anagramTitle">Why two words become three</h2>
+<p><strong>SETEC ASTRONOMY</strong> and <strong>TOO MANY SECRETS</strong> are anagrams because an anagram compares letters, not spaces.</p>
+<div class="row"><div><label>Input phrase · 2 words</label><pre class="output">SETEC ASTRONOMY
+Remove spaces → SETECASTRONOMY
+Sort A–Z      → ACEEMNOORSSTTY</pre></div><div><label>Reveal phrase · 3 words</label><pre class="output">TOO MANY SECRETS
+Remove spaces → TOOMANYSECRETS
+Sort A–Z      → ACEEMNOORSSTTY</pre></div></div>
+<p>Both sides contain exactly 14 letters. The source word lengths are 5 + 9; the reveal word lengths are 3 + 4 + 7. The equal sorted strings prove the letter counts match. The three-word grouping is <strong>not generated by the cipher</strong>: spaces are discarded for the anagram check, and “Too Many Secrets” is the human-chosen English phrase that uses those letters.</p>
+<p class="hint"><strong>What the decoded press-kit script says:</strong> it accepts three two-word passwords for access levels 1–3: “SETEC ASTRONOMY,” “NECESSARY MOTTO,” and “STORY NOTES CAME.” They are all rearrangements of the same 14 letters. “TOO MANY SECRETS” is the film’s reveal, not a third word produced by the program. The supplied candidate-ranking script likewise lists both phrases as preselected cribs; that is a search hint, not an anagram-generation algorithm.</p>
+</section>
+<section class="panel" aria-labelledby="noiseTitle">
+<h2 id="noiseTitle">The opening “gibberish” and the Rand(20) hypothesis</h2>
+<p>The decoded press-kit source points to <strong>generated screen filler</strong>, not a hidden Rand(20) plaintext stream:</p>
+<ul>
+<li><code>asintro.txt</code> creates “random screen” frames with <code>chr(random(33,240))</code> and overlays “Working...”.</li>
+<li><code>boxdrw.txt</code> replaces wide glyphs with <code>chr(random(33,126))</code>, while preserving spaces and narrow glyphs.</li>
+<li><code>movie2.txt</code> literally comments “fill left side with gibberish”; its <code>random(10,21)</code> value feeds a data-skip, and <code>random(2,5)</code> controls a short display loop. These values are not XORed with a message.</li>
+<li><code>doss.txt</code> has <code>note (random(20,200)/10)*10,30,5</code> while flashing “CLASSIFIED”: that selects rounded musical note values, not a moving byte probe.</li>
+</ul>
+<p>The supplied <code>wrand.py</code> sketches a different, unverified model—<code>probe = (probe + Random(20)) &amp; 0xff</code>, then XOR with a 256-byte table. It needs an aligned known-plaintext/ciphertext pair and a separate target stream. That model is not present in the recovered press-kit script or the verified GRASP library reader, so this page does not pretend it decodes the generated filler.</p>
+</section>
+<section class="panel" aria-labelledby="deadbeefTitle">
+<h2 id="deadbeefTitle">Alice, Bob, and the DEADBEEF clue</h2>
+<p>“Alice and Bob” are conventional example participants in cryptographic protocols, not identified characters or people in the press-kit data. RFC 1824 (1995) explicitly uses those names for protocol examples. A separate historical term, “dead beef attack,” referred to PGP key-identification spoofing/collision concerns: trusting a short key ID or claimed user name instead of independently checking the key identity.</p>
+<p>The press-kit files do contain the literal display text <code>Voice print: 0xDEADBEEF, Private Key: [REDACTED]</code> and the DOS notes show <code>Ciphertext: 0xDEADBEEF</code>. This makes a cryptographic in-joke plausible, but does not establish author intent. The 1996 PGP discussion says the historical issue concerns key identification, <strong>not breaking PGP message encryption</strong>. The four-byte label alone is not an OpenPGP key, fingerprint, private key, or evidence of a hidden decryptable message. Do not enter it as an imagined cipher/key mode.</p>
+<p class="hint">The standalone Black Box is a static, byte-tested GRASP reader—not a DOS emulator, OpenPGP implementation, or general cryptanalysis tool. The current regression tests are useful evidence, not a full security audit or production-readiness proof. Local file/memory limits are enforced, but independent security review, mobile/resource testing, accessibility, and deployment-policy checks remain separate release gates.</p>
+<ol class="references">
+<li>H. Danisch, <a href="https://www.rfc-editor.org/rfc/rfc1824.html" target="_blank" rel="noopener noreferrer">RFC 1824</a>, §1.1, August 1995.</li>
+<li><em>The New Hacker’s Dictionary</em> 4.2.2, Project Gutenberg, entries “Alice and Bob,” “dead beef attack,” and “DEADBEEF.” <a href="https://www.gutenberg.org/files/3008/3008-h/3008-h.htm#AliceandBob" target="_blank" rel="noopener noreferrer">Dictionary entry</a>.</li>
+<li>Raph Levien et al., <a href="https://groups.google.com/g/sci.crypt/c/JSSM6NbfweQ/m/A572NzAPmxMJ" target="_blank" rel="noopener noreferrer">“‘Dead beef’ attack against PGP’s key management”</a>, sci.crypt thread, April 1, 1996. Contemporary discussion; not evidence of the film makers’ intent.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc9580.html" target="_blank" rel="noopener noreferrer">RFC 9580, OpenPGP</a>, §5.5.4, key IDs and fingerprints.</li>
+</ol>
+</section>
+<section class="panel" aria-labelledby="janekMathTitle">
+<h2 id="janekMathTitle">Janek's lecture: real mathematics, unresolved wording</h2>
+<p>The screenplay transcript says <q>Arden map</q> and calls the proposed result a “breakthrough of gaussian proportions.” <strong>Keep that wording.</strong> Arden's lemma is a result about regular-language equations; the Artin map is a different object from class-field theory. “Artin” is a possible sound-alike, not a verified correction. “Gaussian proportions” is not a named factoring or decryption method; Gaussian integers and the discrete Gaussian are real but separate mathematical ideas. The dialogue defines no map or algorithm, and it is not evidence that a cyclotomic/NFS method decrypts this press-kit display. This decoder remains the narrower, byte-tested GRASP library reader above.</p>
+<ol class="references">
+<li><strong><em>Sneakers</em> screenplay transcript</strong>, scene 23, MICA Scripts on Screen, pinned GitHub revision. Primary wording reference: <a href="https://github.com/usc-sail/mica-scriptsonscreen-scripts/blob/b67da7c3456efb8f241796aff337f5e332af4d5c/scripts/0105435/script.txt" target="_blank" rel="noopener noreferrer">transcript</a>.</li>
+<li>H. W. Lenstra Jr., A. K. Lenstra, and M. S. Manasse, “The Number Field Sieve,” in <em>The Development of the Number Field Sieve</em>. <a href="https://wstein.org/129/references/Lenstra-Lenstra-Manasse-Pollard-The%20number%20field%20sieve.pdf" target="_blank" rel="noopener noreferrer">Paper copy</a>. Background on factoring; not a recipe for this source's display filler.</li>
+<li>Steven Byrnes, <em>The Number Field Sieve</em>, expository paper. <a href="https://www.sjbyrnes.com/math129-finalpaper.pdf" target="_blank" rel="noopener noreferrer">PDF</a>.</li>
+<li>Jeff Erickson, <em>Models of Computation</em>, §2.2. <a href="https://jeffe.cs.illinois.edu/teaching/algorithms/models/02-regular.pdf" target="_blank" rel="noopener noreferrer">Arden's lemma context</a>.</li>
+<li>Caroline Nunn, <em>Class Field Theory Motivation</em>, cyclotomic-field / Artin-map example. <a href="https://people.math.wisc.edu/~cnunn/artinmap.pdf" target="_blank" rel="noopener noreferrer">Lecture notes</a>.</li>
+<li>Kiran S. Kedlaya, <em>Notes on Class Field Theory</em>, “Generalized ideal class groups and the Artin reciprocity law,” section <code>sec_artinrec</code>, source revision dated 2025-12-17. It defines the Artin map for suitable ideals in an abelian extension and situates cyclotomic reciprocity as a motivating example. <a href="https://github.com/kedlaya/cft/blob/bd7abab0db7f870a094e5685b07c112f0513431b/source/sec_artinrec.ptx" target="_blank" rel="noopener noreferrer">Pinned source section</a>; <a href="https://github.com/kedlaya/cft/blob/bd7abab0db7f870a094e5685b07c112f0513431b/README.md" target="_blank" rel="noopener noreferrer">repository and authorship</a>.</li>
+<li>“Orders in a number field,” PlanetMath; and “Algebraic number theory,” <em>Encyclopedia of Mathematics</em>. <a href="https://planetmath.org/ordersinanumberfield" target="_blank" rel="noopener noreferrer">Order terminology</a>; <a href="https://encyclopediaofmath.org/wiki/Algebraic_number_theory" target="_blank" rel="noopener noreferrer">reference overview</a>.</li>
+</ol>
+<p class="hint">The NFS, cyclotomic-field, Artin-map, and Arden's-lemma references explain the terms only. None supplies an unverified “black-box” decode mode.</p>
+</section>
+<footer>Offline and self-contained. GRASP's table is a byte substitution derived from the key word; the code here is a static format reader, not a DOS emulator. For an unknown key or a non-GRASP cipher, this tool cannot infer plaintext.</footer>
+</main>
+<script>
+'use strict';
+(() => {
+  const $ = id => document.getElementById(id);
+  const KNOWN_EXAMPLE = '002b2a0042a9684f5d36d365864542dc4fd5d133d33665ab42e56836868336d3652b2a00';
+  const DIRECTORY_ENTRY = 17;
+  const MAX_LIBRARY_BYTES = 64 * 1024 * 1024;
+  const MAX_HEX_BYTES = 16 * 1024 * 1024;
+  let inspected = null;
+  let downloadUrl = '';
+
+  function keyNumber(value) {
+    const key = String(value ?? '').trim().replace(/^0x/i, '');
+    if (!/^[\da-f]{1,4}$/i.test(key)) throw new Error('Enter a GRASP key word of 1–4 hexadecimal digits (Sneakers: ec70).');
+    return Number.parseInt(key, 16);
+  }
+  function permutationForKey(keyWord) {
+    let state = Math.imul(keyWord & 0xffff, 0x7cf7) >>> 0;
+    const next = () => {
+      let x = state & 0x7fffffff;
+      x ^= x >>> 13;
+      x = (x ^ (x << 18)) >>> 0;
+      state = x;
+      return x & 0xffff;
+    };
+    const perm = Array.from({length: 256}, (_, i) => i);
+    for (let i = 0; i < 256; i++) {
+      const j = next() & 0xff;
+      [perm[i], perm[j]] = [perm[j], perm[i]];
+    }
+    const inverse = new Uint8Array(256);
+    for (let i = 0; i < 256; i++) inverse[perm[i]] = i;
+    return inverse;
+  }
+  function decodeBytes(cipherBytes, keyWord) {
+    const inverse = permutationForKey(keyWord);
+    const plain = new Uint8Array(cipherBytes.length);
+    for (let i = 0; i < cipherBytes.length; i++) plain[i] = inverse[cipherBytes[i]];
+    return plain;
+  }
+  function parseHex(value) {
+    const source = String(value ?? '');
+    if (source.length > MAX_HEX_BYTES * 4) throw new Error('Pasted hexadecimal input is too large (maximum 16 MiB decoded).');
+    const compact = source.replace(/0x/gi, '').replace(/[\s,:;_-]/g, '');
+    if (compact.length > MAX_HEX_BYTES * 2) throw new Error('Pasted hexadecimal input is too large (maximum 16 MiB decoded).');
+    if (!compact) throw new Error('Paste ciphertext bytes as hexadecimal first.');
+    if (!/^[\da-f]+$/i.test(compact)) throw new Error('Ciphertext contains a non-hexadecimal character.');
+    if (compact.length % 2) throw new Error('Hexadecimal ciphertext must contain complete bytes (an even number of digits).');
+    const bytes = new Uint8Array(compact.length / 2);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = Number.parseInt(compact.slice(i * 2, i * 2 + 2), 16);
+    return bytes;
+  }
+  function mzLoadModuleSize(bytes) {
+    if (bytes.length < 0x1c || bytes[0] !== 0x4d || bytes[1] !== 0x5a) return 0;
+    const cblp = bytes[2] | (bytes[3] << 8), cp = bytes[4] | (bytes[5] << 8);
+    const size = cblp ? (cp - 1) * 512 + cblp : cp * 512;
+    if (!Number.isSafeInteger(size) || size < 0 || size > bytes.length) throw new Error('MZ header reports a load module outside this file.');
+    return size;
+  }
+  function parseLibrary(input, requestedOffset = '') {
+    const bytes = input instanceof Uint8Array ? input : new Uint8Array(input);
+    if (bytes.length > MAX_LIBRARY_BYTES) throw new Error('Selected library is too large (maximum 64 MiB).');
+    const offsetText = String(requestedOffset ?? '').trim();
+    const offset = offsetText ? Number(offsetText) : mzLoadModuleSize(bytes);
+    if (!Number.isSafeInteger(offset) || offset < 0 || offset + 2 > bytes.length) throw new Error('Library offset is outside the selected file.');
+    const data = bytes.subarray(offset);
+    const directoryLength = data[0] | (data[1] << 8);
+    if (directoryLength < DIRECTORY_ENTRY || directoryLength + 2 > data.length) throw new Error('Invalid or truncated GRASP directory length. Check the file and library offset.');
+    const entryCount = Math.floor(directoryLength / DIRECTORY_ENTRY);
+    const entries = [];
+    for (let i = 0, pos = 2; i < entryCount; i++, pos += DIRECTORY_ENTRY) {
+      const rawOffset = (data[pos] | (data[pos + 1] << 8) | (data[pos + 2] << 16) | (data[pos + 3] << 24)) >>> 0;
+      let name = '';
+      for (let k = 4; k < DIRECTORY_ENTRY && data[pos + k] !== 0; k++) name += String.fromCharCode(data[pos + k]);
+      entries.push({rawOffset, name});
+    }
+    if (!entries.length) throw new Error('The GRASP directory has no entries.');
+    const keyWord = entries[0].rawOffset >>> 16;
+    entries[0].offset = entries[0].rawOffset & 0xffff;
+    for (let i = 1; i < entries.length; i++) entries[i].offset = entries[i].rawOffset;
+    const members = entries.filter(entry => entry.name);
+    if (!members.length) throw new Error('The GRASP directory has no named members.');
+    const inverse = permutationForKey(keyWord);
+    for (let i = 0; i < members.length; i++) {
+      const member = members[i];
+      const next = i + 1 < members.length ? members[i + 1].offset : data.length;
+      if (member.offset < directoryLength + 2 || member.offset + 4 > data.length || next < member.offset + 4 || next > data.length) {
+        throw new Error('Directory member offsets are invalid. Check that the selected file and offset are correct.');
+      }
+      const at = member.offset;
+      const length = (inverse[data[at]] | (inverse[data[at + 1]] << 8) | (inverse[data[at + 2]] << 16) | (inverse[data[at + 3]] << 24)) >>> 0;
+      member.length = length;
+      member.span = next - member.offset - 4;
+      member.ok = length === member.span;
+      member.plainStart = member.offset + 4;
+    }
+    return {offset, directoryLength, keyWord, members, data, inverse};
+  }
+  function extractMember(library, name) {
+    const member = library.members.find(m => m.name.toLowerCase() === String(name).toLowerCase());
+    if (!member) throw new Error('No member named ' + name + ' exists in this library.');
+    if (!member.ok) throw new Error('Member length prefix disagrees with directory boundaries. The file may be truncated or not use this GRASP key.');
+    const bytes = new Uint8Array(member.length);
+    for (let i = 0; i < bytes.length; i++) bytes[i] = library.inverse[library.data[member.plainStart + i]];
+    return bytes;
+  }
+  function latin1(bytes) {
+    let text = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) text += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    return text;
+  }
+  function bytesToHex(bytes) {
+    let out = '';
+    for (let i = 0; i < bytes.length; i++) out += bytes[i].toString(16).padStart(2, '0');
+    return out;
+  }
+  function showStatus(message, isError = false) {
+    $('status').textContent = message;
+    $('status').classList.toggle('error', isError);
+  }
+  function render(bytes, format, filename = 'decoded.bin') {
+    const limit = 200000;
+    const preview = bytes.subarray(0, Math.min(bytes.length, limit));
+    $('output').textContent = format === 'hex' ? bytesToHex(preview) : latin1(preview);
+    if (bytes.length > limit) $('output').textContent += '\n\n[Preview limited to 200,000 bytes; download the complete output below.]';
+    if (downloadUrl) URL.revokeObjectURL(downloadUrl);
+    downloadUrl = URL.createObjectURL(new Blob([bytes], {type: 'application/octet-stream'}));
+    $('download').href = downloadUrl;
+    $('download').download = filename;
+    $('download').textContent = 'Download all ' + bytes.length.toLocaleString() + ' decoded bytes';
+    $('download').hidden = false;
+  }
+  function setTab(fileMode) {
+    $('hexPanel').hidden = fileMode;
+    $('filePanel').hidden = !fileMode;
+    $('tabHex').setAttribute('aria-selected', String(!fileMode));
+    $('tabFile').setAttribute('aria-selected', String(fileMode));
+  }
+  $('tabHex').addEventListener('click', () => setTab(false));
+  $('tabFile').addEventListener('click', () => setTab(true));
+  $('loadExample').addEventListener('click', () => {
+    $('keyWord').value = 'ec70';
+    $('cipherHex').value = KNOWN_EXAMPLE;
+    showStatus('Loaded the pinned GRASP ciphertext excerpt for asintro.txt. Press Decode bytes.');
+  });
+  $('decryptHex').addEventListener('click', () => {
+    try {
+      const bytes = decodeBytes(parseHex($('cipherHex').value), keyNumber($('keyWord').value));
+      render(bytes, 'text', 'decoded-grasp-member.bin');
+      showStatus('Decoded ' + bytes.length.toLocaleString() + ' bytes with GRASP key 0x' + keyNumber($('keyWord').value).toString(16).padStart(4, '0') + '.');
+    } catch (error) { showStatus(error.message, true); }
+  });
+  $('inspectLibrary').addEventListener('click', async () => {
+    try {
+      const file = $('libraryFile').files?.[0];
+      if (!file) throw new Error('Choose a local EXE or .GL file first.');
+      if (file.size > MAX_LIBRARY_BYTES) throw new Error('Selected library is too large (maximum 64 MiB).');
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      inspected = parseLibrary(bytes, $('libraryOffset').value);
+      const select = $('memberName');
+      select.replaceChildren();
+      for (const member of inspected.members) {
+        const option = document.createElement('option');
+        option.value = member.name;
+        option.textContent = member.name + ' — ' + member.length + ' bytes' + (member.ok ? '' : ' (length mismatch)');
+        select.append(option);
+      }
+      select.disabled = false;
+      $('extractMember').disabled = false;
+      const ok = inspected.members.filter(m => m.ok).length;
+      const directory = $('directory');
+      directory.innerHTML = '<table><thead><tr><th>Member</th><th>File offset</th><th>Length</th><th>Check</th></tr></thead><tbody>' + inspected.members.map(m => '<tr><td>' + escapeHtml(m.name) + '</td><td>' + (inspected.offset + m.offset) + '</td><td>' + m.length + '</td><td class="' + (m.ok ? 'ok' : 'bad') + '">' + (m.ok ? 'ok' : 'MISMATCH') + '</td></tr>').join('') + '</tbody></table>';
+      directory.hidden = false;
+      showStatus('GRASP directory @ file offset ' + inspected.offset + ' · key 0x' + inspected.keyWord.toString(16).padStart(4, '0') + ' · ' + inspected.members.length + ' members · ' + ok + ' length-consistent.');
+      $('output').textContent = 'Select a member above and choose “Extract selected member”. This reader only parses bytes; it does not execute the file.';
+      $('download').hidden = true;
+    } catch (error) { inspected = null; showStatus(error.message, true); }
+  });
+  $('extractMember').addEventListener('click', () => {
+    try {
+      if (!inspected) throw new Error('Inspect a library before extracting a member.');
+      const name = $('memberName').value;
+      const bytes = extractMember(inspected, name);
+      const format = $('memberFormat').value;
+      const safeName = name.replace(/[^a-z0-9._-]/gi, '_') + '.decoded';
+      render(bytes, format, safeName);
+      showStatus('Extracted ' + name + ' · ' + bytes.length.toLocaleString() + ' decoded bytes.');
+    } catch (error) { showStatus(error.message, true); }
+  });
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+  window.SneakersBlackBox = Object.freeze({keyNumber, permutationForKey, decodeBytes, parseHex, parseLibrary, extractMember, latin1, bytesToHex});
+})();
+</script>
+<script>
+(() => {
+  const link = document.getElementById('dossierLink');
+  // Offline Android gives each packaged app its own synthetic origin. Route the
+  // sibling-app link to the dossier's reviewed synthetic host in that profile;
+  // ordinary web/file deployments keep the local relative path above.
+  if (link && location.hostname.toLowerCase().endsWith('.invalid')) {
+    link.href = 'https://app-sneakers-grasp-dossier.invalid/index.html';
+  }
+})();
+</script>
+</body>
+</html>

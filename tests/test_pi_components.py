@@ -309,8 +309,8 @@ class CanonicalComponentEvidence(unittest.TestCase):
         cls.sources={s['id']:s for s in cls.evidence['sources']}
 
     def test_exact_independent_source_and_partial_coverage_totals(self):
-        expected={'catalogue_entries':356,'groups':29,'open_entries':356,'platform_label_rows':131,
-                  'byte_verified_source_files':88,'byte_verified_source_bytes':72871260,'sources':110,
+        expected={'catalogue_entries':356,'groups':29,'open_entries':356,'platform_label_rows':132,
+                  'byte_verified_source_files':90,'byte_verified_source_bytes':72876889,'sources':112,
                   'technical_documents':41,'actual_whitepapers':2,'blocked_pdf_text_extractions':5,
                   'parsed_bom_tables':3,'catalogue_matched_parsed_bom_tables':2,'unmatched_parsed_bom_tables':1,
                   'transcribed_bom_lines':132,'catalogue_matched_bom_lines':90,'quantity_count_conflict_rows':4,
@@ -474,6 +474,34 @@ class CanonicalComponentEvidence(unittest.TestCase):
         self.assertEqual(papers['PAPER-ARTPI-W25Q128']['review_status'],'blocked-not-text-reviewed')
         self.assertFalse(any(b['catalogue_row_id']=='PI0347' for b in self.evidence['bom_documents']))
 
+    def test_bearpi_publisher_demo_target_strengthens_candidate_without_becoming_chip_or_bom_acceptance(self):
+        linker=self.sources['DOC-BEARPI-GD32F303-LINKER']
+        board_note=self.sources['DOC-BEARPI-GD32F303-LED-README']
+        self.assertEqual((linker['commit'],linker['tree_sha'],linker['git_blob_sha1'],linker['bytes'],linker['sha256']),
+                         ('1febedaddf5d30cc31f7ea74866d830c42726450','7fac0a2ac3f6f72b8388d420fdf228b5211470f2',
+                          'ee4b90e08bae8b4d810947c7d0867ff52fdbec24',3715,
+                          'c78ef2630e18a59445cb059d1ca3be10cc7de45464b6e4f064a94323e3223f8a'))
+        self.assertEqual((board_note['git_blob_sha1'],board_note['bytes'],board_note['sha256']),
+                         ('b4ac6fe45bbae7d894247e1f2596a1bbb75cdbde',1914,
+                          'c2c2e8570346333ae4d34bfa5b1f162bb00cf86bdf50525c26a342027d9525a4'))
+        self.assertEqual(linker['document_kind'],'board-documentation')
+        self.assertEqual(linker['pin_verification']['method'],sources.PIN_METHOD)
+        self.assertFalse(linker['executed']);self.assertFalse(board_note['executed'])
+        platform={p['row_id']:p for p in self.evidence['board_platforms']}['PI0350']
+        self.assertIn('GD32F303RGT6',platform['primary_chip'])
+        self.assertFalse(platform['exact_orderable_mpn_verified'])
+        self.assertFalse(platform['complete_chip_sourcing'])
+        self.assertIn('as-fitted MCU identity/package',platform['configuration_scope'])
+        coverage={r['row_id']:r for r in self.tables['coverage']}['PI0350']
+        self.assertEqual(coverage['platform_source_ids'],['DOC-BEARPI-GD32F303-LINKER','DOC-BEARPI-GD32F303-LED-README'])
+        self.assertEqual(coverage['technical_document_ids'],[])
+        self.assertEqual(coverage['new_parsed_bom_ids'],[])
+        self.assertFalse(coverage['chip_sourcing_complete'])
+        self.assertFalse(coverage['full_bom_procurement_complete'])
+        self.assertFalse(coverage['schematic_prerequisites_met'])
+        self.assertEqual(self.tables['counts']['complete_procurement_boms'],0)
+        self.assertEqual(self.tables['counts']['schematic_prerequisites_met'],0)
+
     def test_raw_bom_cells_and_reextraction_receipts_remain_traceable(self):
         docs={b['id']:b for b in self.evidence['bom_documents']}
         for line in self.tables['bom_lines']:
@@ -554,7 +582,10 @@ class CanonicalComponentEvidence(unittest.TestCase):
         self.assertEqual(self.evidence['reference_date'],'2026-11-17')
         for s in self.sources.values():
             self.assertIsNone(s['independent_retrieval_timestamp'])
-            if s['review_date']==self.evidence['reference_date']:
+            if s['id'] in {'DOC-BEARPI-GD32F303-LINKER','DOC-BEARPI-GD32F303-LED-README'}:
+                self.assertEqual(s['review_date_basis'],'recorded-source-review-date',s['id'])
+                self.assertEqual(s['review_date'],self.evidence['reference_date'],s['id'])
+            elif s['review_date']==self.evidence['reference_date']:
                 self.assertEqual(s['review_date_basis'],'reference-review-label',s['id'])
             else:
                 # Later tranches declare their actual recorded review date.

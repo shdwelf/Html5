@@ -7,9 +7,9 @@
       "slug": "cyberchef",
       "name": "CyberChef",
       "source": "public/apps/cyberchef",
-      "files": 5,
-      "bytes": 3340177,
-      "treeSha256": "bf9c4f3ade9f5ace5ae1ccc3a913016c4c9adbe1e2f3a077d0031ed6249f5492"
+      "files": 6,
+      "bytes": 3368341,
+      "treeSha256": "971f61e0bb14e9e4512342f09fc37ec0638d56a146d9375abca6f1b3bf592218"
     },
     {
       "id": "wikiInAJar",
@@ -17,8 +17,8 @@
       "name": "Wiki in a Jar",
       "source": "public/apps/wikiinajar",
       "files": 283,
-      "bytes": 21985117,
-      "treeSha256": "042ab758263f2f9c1527e375f1cd4f38a26abb8eb2f4f80d4161c71e7130ac0b"
+      "bytes": 22052181,
+      "treeSha256": "fd178476342db1ea6a3e66b8dbdbcbcc5ee6bb64cb6e47ed3e270a5abaca4cb6"
     },
     {
       "id": "yubNub",
@@ -53,8 +53,8 @@
       "name": "DjVu Reader & Ebook Converter",
       "source": "public/apps/djvu-reader",
       "files": 229,
-      "bytes": 8405879,
-      "treeSha256": "e56ed5a39381a642714ccb285682f3990d1f714b2dffa00a57daa1a611b13f7c"
+      "bytes": 8406177,
+      "treeSha256": "b49b2f562c214f8f2761a6d04b8b286eaeda2fcc17a42e66c1b01ec1a5b7e68f"
     },
     {
       "id": "postcardForge",

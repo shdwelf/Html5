@@ -15,7 +15,7 @@ export function browserBody(fn, name) {
   if (!text.startsWith('function ' + name + '(')) throw Error('Authored browser source drift: ' + name);
   return text;
 }
-import { installZipViewer } from './zip-viewer-runtime.mjs';
+import { installZipViewer, workerMain } from './zip-viewer-runtime.mjs';
 
 export const ZIP_SOURCE = Object.freeze({ file: 'apps/zip_offline_viewer.html', bytes: 48697, sha256: 'a6217a1d5aa5cc6295835fd67b7f7c6ef0489e71ded8c4b3950439699b0afb2c' });
 const json = value => JSON.stringify(value).replace(/</gu, '\\u003c').replace(/\u2028/gu, '\\u2028').replace(/\u2029/gu, '\\u2029');
@@ -71,7 +71,7 @@ export function createZipViewerBuild() {
 
   const inlineCore = coreSource.replace(/^export function createQuineCore\(/m, 'function createQuineCore(');
   if (inlineCore === coreSource || !/^function createQuineCore\(/m.test(inlineCore)) throw Error('Authored core module drift');
-  const script = `${inlineCore}\nconst createZipViewerCore=createQuineCore;createZipViewerCore.source=${json(inlineCore)};\n${browserBody(installZipViewer, 'installZipViewer')}\ninstallZipViewer({createZipViewerCore,limits:${json(limits)}});`;
+  const script = `${inlineCore}\nconst createZipViewerCore=createQuineCore;createZipViewerCore.source=${json(inlineCore)};\n${browserBody(workerMain, 'workerMain')}\n${browserBody(installZipViewer, 'installZipViewer')}\ninstallZipViewer({createZipViewerCore,limits:${json(limits)}});`;
   if (/<\/script/iu.test(script)) throw Error('ZIP viewer parent script raw-text delimiter');
   parse(script, { ecmaVersion: 'latest', sourceType: 'script' });
   const policy = `default-src 'none'; script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; font-src 'none'; connect-src 'none'; worker-src blob:; frame-src blob:; media-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'`;

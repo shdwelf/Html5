@@ -180,7 +180,7 @@ source audit, public packaging, applicable device/actual-host and owner gates
 remain **OPEN**. The offline English/German/Spanish UI is still Dice-only; ACME's
 English source/manual/license/sample payloads are not silently translated.
 No new public app, source-review closure, native approval or whole-backlog
-completion follows. Catalogs remain 106 public / 110 network / two private;
+completion follows. Catalogs remain 108 public / 112 network / two private;
 196 artifacts / 177 pending reviews and the terminal task register are separate.
 
 Owner order: adopted UI sources/notices → this complete retained local suite →

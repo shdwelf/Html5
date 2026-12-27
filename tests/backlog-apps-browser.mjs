@@ -47,10 +47,10 @@ try {
       await page.goto(origin + path, { waitUntil: 'networkidle0' });
       return { page, errors, external, missing, downloadDir, async close() { await context.close(); assert.deepEqual(errors, [], 'uncaught page errors'); assert.deepEqual(external, [], 'no remote requests'); assert.deepEqual(missing, [], 'all required local assets exist'); } };
     }
-    await test('the 106-app library lists four unique restorations, not three duplicate wallet brands', async () => {
+    await test('the 108-app library lists four unique restorations, not three duplicate wallet brands', async () => {
       const r = await boot('/public/apps/index.html');
       try {
-        await r.page.waitForFunction(() => document.querySelectorAll('#app-list .card').length === 106);
+        await r.page.waitForFunction(() => document.querySelectorAll('#app-list .card').length === 108);
         for (const app of RESTORED_APPS) { await set(r.page, '#app-search', app.slug.replaceAll('-', ' ')); const links = await r.page.$$eval('#app-list a', (rows) => rows.map((row) => row.getAttribute('href'))); assert.ok(links.includes(`./${app.slug}/index.html`), 'Searchable entry ' + app.slug); }
       } finally { await r.close(); }
     });

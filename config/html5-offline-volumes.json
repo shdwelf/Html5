@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "policy": "User-approved exact 38/68 offline Android catalog partition. Independent installed apps; no automatic app-data migration. Canonical browser and opt-in network inventories remain complete; no private player payloads. Membership changes require review, never size-driven silent dropping/rebalancing.",
+  "policy": "User-approved exact 40/68 offline Android catalog partition. Public resume is assigned to tools/reference Volume 1 at the owner’s request. Independent installed apps; no automatic app-data migration. Canonical browser and opt-in network inventories remain complete; no private player payloads. Membership changes require review, never size-driven silent dropping/rebalancing.",
   "volumes": [
     {
       "number": 1,
@@ -41,7 +41,9 @@
         "sanborn-codex",
         "sanborn-restaurant-4dwm",
         "sanborn-suite",
+        "sneakers-grasp-dossier",
         "sound-sanctuary",
+        "steven-greeran-resume",
         "tiny-dino",
         "torrent-atlas",
         "ufopaedia",

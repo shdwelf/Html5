@@ -3574,6 +3574,72 @@
     "commit_date_as_reported": "2026-03-06T17:52:49Z",
     "independent_retrieval_timestamp": null
    }
+  },
+  {
+   "id": "DOC-BEARPI-GD32F303-LINKER",
+   "kind": "github-blob",
+   "repository": "BearPi/BearPi-IoT_GD_GD32F303",
+   "commit": "1febedaddf5d30cc31f7ea74866d830c42726450",
+   "tree_sha": "7fac0a2ac3f6f72b8388d420fdf228b5211470f2",
+   "path": "BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/GCC/GD32F303RGT6.ld",
+   "git_blob_sha1": "ee4b90e08bae8b4d810947c7d0867ff52fdbec24",
+   "bytes": 3715,
+   "document_kind": "board-documentation",
+   "url": "https://github.com/BearPi/BearPi-IoT_GD_GD32F303/blob/1febedaddf5d30cc31f7ea74866d830c42726450/BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/GCC/GD32F303RGT6.ld",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "c78ef2630e18a59445cb059d1ca3be10cc7de45464b6e4f064a94323e3223f8a",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-11-17",
+   "review_date_basis": "recorded-source-review-date",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "board-maker-repository-not-chip-manufacturer-authentication",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "1febedaddf5d30cc31f7ea74866d830c42726450",
+    "tree_sha": "7fac0a2ac3f6f72b8388d420fdf228b5211470f2",
+    "path": "BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/GCC/GD32F303RGT6.ld",
+    "git_blob_sha1": "ee4b90e08bae8b4d810947c7d0867ff52fdbec24",
+    "bytes": 3715,
+    "commit_date_as_reported": "2019-12-12T03:02:52Z",
+    "independent_retrieval_timestamp": null
+   },
+   "commit_date": "2019-12-12T03:02:52Z",
+   "review_scope": "The selected GCC linker script is named GD32F303RGT6.ld and declares 512 KiB flash and 64 KiB RAM. It is a demo build target, not a board BOM or proof of as-fitted silicon."
+  },
+  {
+   "id": "DOC-BEARPI-GD32F303-LED-README",
+   "kind": "github-blob",
+   "repository": "BearPi/BearPi-IoT_GD_GD32F303",
+   "commit": "1febedaddf5d30cc31f7ea74866d830c42726450",
+   "tree_sha": "7fac0a2ac3f6f72b8388d420fdf228b5211470f2",
+   "path": "BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/readme.txt",
+   "git_blob_sha1": "b4ac6fe45bbae7d894247e1f2596a1bbb75cdbde",
+   "bytes": 1914,
+   "document_kind": "board-documentation",
+   "url": "https://github.com/BearPi/BearPi-IoT_GD_GD32F303/blob/1febedaddf5d30cc31f7ea74866d830c42726450/BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/readme.txt",
+   "review_status": "selected-content-reviewed",
+   "executed": false,
+   "sha256": "c2c2e8570346333ae4d34bfa5b1f162bb00cf86bdf50525c26a342027d9525a4",
+   "bytes_acquired_and_verified": true,
+   "review_date": "2026-11-17",
+   "review_date_basis": "recorded-source-review-date",
+   "independent_retrieval_timestamp": null,
+   "retrieval_timestamp_source": null,
+   "source_authority": "board-maker-repository-not-chip-manufacturer-authentication",
+   "pin_verification": {
+    "method": "GitHub-commit-root-and-directory-tree-membership",
+    "commit": "1febedaddf5d30cc31f7ea74866d830c42726450",
+    "tree_sha": "7fac0a2ac3f6f72b8388d420fdf228b5211470f2",
+    "path": "BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/readme.txt",
+    "git_blob_sha1": "b4ac6fe45bbae7d894247e1f2596a1bbb75cdbde",
+    "bytes": 1914,
+    "commit_date_as_reported": "2019-12-12T03:02:52Z",
+    "independent_retrieval_timestamp": null
+   },
+   "commit_date": "2019-12-12T03:02:52Z",
+   "review_scope": "The selected demo README says it is based on the BearPi-IoT_GD32F303 board and identifies the running LED at PB0. It does not identify exact PCB revision, fitted MCU suffix or full assembly BOM."
   }
  ],
  "board_platforms": [
@@ -5307,6 +5373,20 @@
     "DOC-ALLWINNER-A31S-DS"
    ],
    "configuration_scope": "board-maker schematic PDF: page5 PMIC notes reference the A31s hardware design checklist; SoC not named in any title block; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "exact_orderable_mpn_verified": false,
+   "complete_chip_sourcing": false
+  },
+  {
+   "row_id": "PI0350",
+   "family": "BearPi",
+   "model": "BearPi-IoT GD32F303",
+   "primary_chip": "GD32F303RGT6 (publisher demo-linker target; fitted MPN unverified)",
+   "chip_manufacturer": "Not established by this board-maker repository; no chip-manufacturer primary source reviewed",
+   "source_ids": [
+    "DOC-BEARPI-GD32F303-LINKER",
+    "DOC-BEARPI-GD32F303-LED-README"
+   ],
+   "configuration_scope": "BearPi publisher demo repository names the BearPi-IoT_GD32F303 board and its GCC linker target GD32F303RGT6 (512 KiB Flash/64 KiB RAM); this strengthens a board-associated target candidate only. Exact PCB revision, as-fitted MCU identity/package, component population, full BOM, silicon-vendor primary source, lifecycle, stock, rights and procurement remain unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   }

@@ -91,6 +91,15 @@ modules under node, so the port cannot drift from the app. The terrain is the
 app's own `elevAt()` from `js/four-corners-geo.js` re-derived in fixed point
 and checked against 221 captured samples: mean error 2 m, worst 13 m.
 
+The standalone HTML5 package is staged in `apps/four-corners-calculator/` from
+the same C-generated JavaScript core, UI module, CSS, device profiles and local
+Webxdc shim. It is intentionally a workspace app, not an additional public
+catalog or offline-volume entry. Build and test it with:
+
+```sh
+npm run test:four-corners-calculator
+```
+
 ```sh
 make -C four-corners-calc test      # 47 core checks, C/JS differential test, containers
 make -C four-corners-calc preview   # PBM frames for all three devices

@@ -70,6 +70,14 @@ The separate `sneakers-press-kit-xena.zip` backup was downloaded through the aut
 
 This audit does not imply support for arbitrary raw `.GL`/`.EXE` inputs or execution of those files. ZIP Deflate (method 8), ZIP encryption, ACE, and Luby Transform parity are separate format/security/recovery layers and must not be conflated.
 
+## 4.1 Supplied complete-recovery package reconciliation (2026-11-17)
+
+A separate 8,008,920-byte ZIP attachment (misleading `.xml` suffix; SHA-256 `d3f4cf43d99e541bcc72ee6ae3a67321c8cf3c6b3c559e10b7f1a90150146218`) was reconciled against the tracked materials without extracting or executing members. It has 425 Deflate entries, no ZIP encryption, duplicate paths, or unsafe paths, and passes ZIP integrity checking. It is a recovery/rendering package, not a replacement for the 228-entry Xena preservation backup described above.
+
+The package's 227-entry Xena payload manifest matches the tracked `docs/xena/sneakers-grasp/MANIFEST.json` in every name, length, content hash, and wrapper hash. Each of the 29 scripts in its nested source ZIP matches the decoded bytes of the corresponding tracked Xena wrapper. Its package notes report 147 rendered graphics with no decoder failures and a script-context palette assignment for all 65 `.CLP` files; the assignments are explicit in its palette report. The sequence storyboard is static script/resource cross-reference. Palette choices, animation timing, interactivity, and original-runtime transitions remain unvalidated. This reconciliation found no new source payloads or implementation task; the visual previews and reports supplement existing evidence only.
+
+The archive contains DOS `.EXE` members, `.GRP` machine-code members, and a Python recovery pipeline, none of which was executed. Do not accept their presence as a request to run them or relax the raw `.GL`/`.EXE` restriction.
+
 ## 5. Backlog Task Resolution
 
 - **T2.2**: **Completed**. Internet Archive preservation provenance, physical sleeve artifact records, and retro gaming press coverage thoroughly documented.

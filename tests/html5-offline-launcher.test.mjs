@@ -42,16 +42,17 @@ const expectedSlugs = readdirSync(join(ROOT, "public", "apps"), { withFileTypes:
 test("catalog includes every current HTML entrypoint and no data-only sibling", () => {
   const discovered = discoverApps().map((app) => app.slug).sort();
   const catalog = buildCatalog();
-  assert.equal(expectedSlugs.length, 106);
+  assert.equal(expectedSlugs.length, 108);
   assert.deepEqual(discovered, expectedSlugs);
   assert.deepEqual(catalog.map((app) => app.slug).sort(), expectedSlugs);
-  assert.equal(catalog.length, 106);
+  assert.equal(catalog.length, 108);
   assert.ok(expectedSlugs.includes("newyork-subsurface"));
   assert.ok(expectedSlugs.includes("helios-observatory"));
   assert.ok(expectedSlugs.includes("prime-viewer"));
   assert.ok(expectedSlugs.includes("keyspace"));
   assert.ok(expectedSlugs.includes("torrent-atlas"));
   assert.ok(expectedSlugs.includes("armstrong-madison"));
+  assert.ok(expectedSlugs.includes("sneakers-grasp-dossier"));
   assert.equal(catalog.some((app) => app.slug === "greeran-family-bible"), false);
 });
 
@@ -70,7 +71,7 @@ test("private Android profile contains only its fixed two-app allowlist", () => 
 
 test("opt-in network profile adds RadarScope, News Globe, GodEye and Signal Lab without changing offline inventories", () => {
   const network = buildCatalog("network");
-  assert.equal(network.length, 110);
+  assert.equal(network.length, 112);
   assert.ok(network.some((app) => app.slug === "ads-b-radar-scope"));
   assert.match(RADAR_SCOPE, /feed: 'combined'/);
   assert.doesNotMatch(RADAR_SCOPE, /opensky-network\.org|OpenSky Network|feedOpenSky/);
@@ -85,7 +86,7 @@ test("opt-in network profile adds RadarScope, News Globe, GodEye and Signal Lab 
   const networkPublicSlugs = network
     .filter((app) => !["ads-b-radar-scope", "news-globe", "godseye", "sdr-workbench"].includes(app.slug))
     .map((app) => app.slug);
-  assert.equal(publicSlugs.length, 106);
+  assert.equal(publicSlugs.length, 108);
   assert.deepEqual(networkPublicSlugs, publicSlugs, "network profile retains every approved public app, including existing coin apps");
   assert.deepEqual(buildCatalog("private").map((app) => app.slug).sort(), ["helios-observatory", "prime-viewer"]);
   assert.match(GRADLE, /create\('network'\)/);
@@ -267,7 +268,7 @@ test("Android emulator tests exercise microphone capture and Headline Harry boot
   }
   assert.match(ANDROID_WORKFLOW, /timeout-minutes: 20/);
   assert.match(README, /private Android[\s\S]*?two-app[\s\S]*?Helios Observatory and Prime Viewer/);
-  assert.match(README, /106\*\* HTML entrypoints/);
+  assert.match(README, /108\*\* HTML entrypoints/);
   assert.match(README, /Sound Sanctuary/);
   assert.match(README, /AURA Sound Studio/);
   assert.match(README, /ANC Studio microphone capture is opt-in/);

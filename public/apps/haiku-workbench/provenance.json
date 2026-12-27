@@ -27,6 +27,7 @@
     "No implicit propagation of workbench mnemonics into art; separate public art seeds",
     "Working cross-tab card/poem saves; bounded prevalidated VFS imports and small text-file edits",
     "Bounded CPU-backed PNG export preserves SVG aspect ratio and reports encoding failures",
+    "Art Studio Nocturne Bloom preset uses original in-app vector artwork and states that it is not a playable game card or assigned monetary value",
     "Browser preview does not simulate Webxdc APIs; explicit sharing consent",
     "No external fonts/analytics or connections; same-origin nested Android exports retain existing native receipt checks"
   ],
@@ -37,8 +38,8 @@
   },
   "outputs": {
     "index.html": {
-      "bytes": 1332318,
-      "sha256": "802db03fd0c9893e001928e341f8d7525c10a76728dd184e748660c0a9f3eb87"
+      "bytes": 1334617,
+      "sha256": "aec3b08d53a3c590d31508119bec9339a047ff64088f4c5860f976345338abcf"
     },
     "research/index.html": {
       "bytes": 39379,
@@ -53,8 +54,8 @@
       "sha256": "5a6349a00cc4f19b1e477eefedaa9f14f8425df91702a15979382cd107156abb"
     },
     "README.md": {
-      "bytes": 8217,
-      "sha256": "429432c602e47df690cedddac32457da85cf8eda3ae4a0ea0217e21eaa7e4989"
+      "bytes": 8448,
+      "sha256": "a771e24a6adb4457fe78a76bdd13ae9a12fa3f63f6745393975c38f6db0f4c34"
     }
   }
 }

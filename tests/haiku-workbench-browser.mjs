@@ -83,8 +83,8 @@ try {
         await click(page, 'Arcane Seed Cards', { contains: true }); await imageLoaded(page, 'main img');
         assert.equal(await page.$eval('main textarea', (node) => node.value), 'public-arcana-study');
         const initial = await page.$eval('main img', (node) => node.src);
-        await set(page, 'main textarea', 'synthetic browser art seed'); await click(page, 'Forge / Mint Card Set', { contains: true });
-        await page.waitForFunction((initial) => document.querySelector('main img').src !== initial && [...document.querySelectorAll('button')].some((node) => node.textContent.includes('Forge / Mint Card Set') && !node.disabled), {}, initial);
+        await set(page, 'main textarea', 'synthetic browser art seed'); await click(page, 'Generate Card Art Set', { contains: true });
+        await page.waitForFunction((initial) => document.querySelector('main img').src !== initial && [...document.querySelectorAll('button')].some((node) => node.textContent.includes('Generate Card Art Set') && !node.disabled), {}, initial);
         await page.waitForFunction(() => [...document.querySelectorAll('main img')].every((img) => img.complete && img.naturalWidth > 0));
         const svg = await downloaded(ui.downloads, () => click(page, 'SVG card'), '.svg'); assert.ok(svg.text.startsWith('<svg')); assert.match(svg.text, /Arcana|arcana|svg/);
         const png = await downloaded(ui.downloads, () => click(page, 'PNG 2×'), '.png'); assert.equal(png.bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
@@ -95,6 +95,26 @@ try {
         await click(page, 'save selected card to Files'); await tab(page, 'Files'); await page.click('[data-vfs-path="/vault/cards"]'); await page.click('[data-vfs-path="/vault/cards/arcana-card-1.svg"]'); await imageLoaded(page, 'img[alt=preview]');
         const restored = await downloaded(ui.downloads, () => click(page, '⤓ download'), '.svg'); assert.deepEqual(restored.bytes, svg.bytes);
         await page.screenshot({ path: join(screens, 'original-cards-files.png'), fullPage: true });
+      } finally { await ui.close(); }
+    });
+    await test('Art Studio Nocturne Bloom produces original geometric-flower card artwork without a game or value claim', async () => {
+      const ui = await boot(suitePath + '#tool=studio'), page = ui.page;
+      try {
+        await click(page, 'Arcane Seed Cards', { contains: true }); await imageLoaded(page, 'main img');
+        await click(page, 'Nocturne Bloom study', { contains: true });
+        assert.equal(await page.$eval('main textarea', (node) => node.value), 'nocturne-bloom-art-studio-v1');
+        assert.equal(await page.$$eval('main label', (labels) => labels.find((node) => node.textContent.includes('card title'))?.querySelector('input')?.value), 'Nocturne Bloom');
+        const before = await page.$eval('main img', (node) => node.src);
+        await click(page, 'Generate Card Art Set', { contains: true });
+        await page.waitForFunction((source) => document.querySelector('main img')?.src !== source && document.querySelector('main img')?.alt === 'Nocturne Bloom', {}, before);
+        await imageLoaded(page, 'main img');
+        const svg = await downloaded(ui.downloads, () => click(page, 'SVG card'), '.svg');
+        assert.match(svg.text, /<g aria-label="Original Art Studio Nocturne Bloom illustration"/);
+        assert.match(svg.text, /translate\(468 382\)/); assert.match(svg.text, /Nocturne Bloom/);
+        await (await page.$('main img')).screenshot({ path: join(ROOT, 'artifacts/nocturne-bloom-card-preview.png') });
+        const metadata = JSON.parse((await downloaded(ui.downloads, () => click(page, 'metadata'), '.json')).text);
+        assert.equal(metadata.name, 'Nocturne Bloom');
+        assert.match(metadata.warning, /not an official or playable game card.*No collectible or monetary value is assigned/i);
       } finally { await ui.close(); }
     });
     await test('Ensō brush renders configurable artwork and a bounded forge completes with real SVG and metadata downloads', async () => {

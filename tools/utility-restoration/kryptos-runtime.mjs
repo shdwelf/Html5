@@ -392,5 +392,8 @@ export function installKryptos({ source }) {
 
   buildTabs(); select('kryptos'); updSim();
   ui.btnStop.disabled = true;
-  showLoader(true); status('Idle — choose START RENDER to begin the local review scene.');
+  // The loader is also a full-viewport overlay. Keep it out of the hit-testing
+  // tree while idle so the explicit START control and the retained HUD remain
+  // genuinely usable before rendering begins.
+  showLoader(false); status('Idle — choose START RENDER to begin the local review scene.');
 }

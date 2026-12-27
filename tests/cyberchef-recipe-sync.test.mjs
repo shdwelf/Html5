@@ -97,6 +97,17 @@ const POST_MERGE_OPS = [
   "fheMaskLab",
   // Document workshop: passive, bounded DOS MZ executable-header inspector.
   "dosExecutableHeader",
+  // Byte-safe encodings and EPUB font recovery.
+  "toUue",
+  "fromUue",
+  "toXX",
+  "fromXX",
+  "toQP",
+  "fromQP",
+  "epubFontDeobf",
+  // Educational Java Random LCG demonstration and COCKCHALLENGE solver.
+  "javaRandom",
+  "cockUnblock",
 ];
 
 test("merged CyberChef keeps both repositories' recipe sets", () => {

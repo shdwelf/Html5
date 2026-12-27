@@ -88,6 +88,32 @@ The supplied link text `freeshell.org` had an `http://freewheel.org` destination
 those names must **not** be treated as equivalent or used interchangeably for
 credentials. No account signup/login/validation/payment has been performed.
 
+## On-device network diagnostics
+
+The optional **Trace route** and **TCP latency** controls use the hostname from
+the connection form; TCP latency also uses its port. Both run from the Android device—not through an SSH
+session or a remote shell. They do not change PuTTY's SSH behavior or add shell
+command construction.
+
+- **Trace route** resolves the hostname on-device and sends at most 20 UDP
+  probes, one per hop, with increasing IP hop limits and a one-byte diagnostic
+  payload. It reads ICMP errors from Linux/Android's UDP error queue; it uses no
+  raw sockets, root access, or bundled `traceroute` binary. Probe destination
+  ports begin at UDP 33434 and increment by hop; the SSH port field is not used
+  for traceroute. DNS is capped at 5 seconds and each hop wait at 900 ms. The
+  output is a partial IP route only: routers, carriers, VPNs and Android
+  networking can suppress replies, so `*` means no response, not necessarily a
+  broken route. It is not a physical-layer topology map.
+- **TCP latency** measures system DNS resolution (5-second limit) and up to
+  three TCP connect handshakes to the selected host/port (1.5-second limit per
+  connect), with no application data. It reports the successful-sample median
+  and spread. It is a latency check—not a throughput or bandwidth test.
+- **Stop test** cancels the active TCP socket and stops subsequent probes; an
+  in-progress route probe may take up to its 900 ms wait to return. Results are
+  in-memory and bounded. DNS and probe traffic can be visible to the configured
+  resolver, network operator and destination. No interface inventory, route
+  table dump, or bandwidth transfer is implemented.
+
 Primary references: [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/),
 [licence](https://www.chiark.greenend.org.uk/~sgtatham/putty/licence.html),
 [SDF signup](https://sdf.org/?signup), [SDF membership](https://sdf.org/?join),

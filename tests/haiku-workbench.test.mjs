@@ -105,6 +105,13 @@ test('guarded repairs reject absent/ambiguous signatures and retain the twelve o
   assert.match(files.get('index.html'), /suite-tool-picker/); assert.match(files.get('index.html'), /mountBanano/);
   assert.ok(files.get('research/index.html').includes('The former three branded copies are consolidated into this single research tab.'));
 });
+test('Art Studio Nocturne Bloom preset creates original geometric-flower artwork with no game or valuation claim', () => {
+  const files = createWorkbenchFiles(), html = files.get('index.html'), provenance = JSON.parse(files.get('provenance.json'));
+  for (const marker of ['data-art-studio-preset', 'nocturne-bloom-art-studio-v1', 'R("Nocturne Bloom")', 'Original Art Studio Nocturne Bloom illustration', 'translate(468 382)', 'not an official or playable game card', 'No collectible or monetary value is assigned']) assert.ok(html.toLowerCase().includes(marker.toLowerCase()), marker);
+  assert.ok(provenance.repairs.some((entry) => entry.includes('Art Studio Nocturne Bloom preset')));
+  assert.match(files.get('README.md'), /Nocturne Bloom study.*original in-app geometric-flower artwork.*not an official or playable game card/iu);
+});
+
 test('PNG rasterizer uses CPU backing, retains card aspect ratio, bounds work and releases Blobs/canvas on every path', async () => {
   const code = [...createWorkbenchFiles().get('index.html').matchAll(/<script type="module"[^>]*>([\s\S]*?)<\/script>/gu)].map((match) => match[1]).find((body) => body.includes('async function xh('));
   const symbol = parse(code, { ecmaVersion: 'latest', sourceType: 'module' }).body.find((node) => node.type === 'FunctionDeclaration' && node.id.name === 'xh');

@@ -127,6 +127,8 @@ try {
     });
     await test("mobile keyboard navigation and layout include recovery; observed page requests and worker URLs are local, with no download/page errors", async () => {
       await page.setViewport({ width: 360, height: 800 }); await page.focus("#encrypt-tab"); await page.keyboard.press("End");
+      assert.equal(await page.$eval("#ssh-keyscan-tab", (node) => node.getAttribute("aria-selected")), "true");
+      await page.keyboard.press("ArrowLeft");
       assert.equal(await page.$eval("#recovery-tab", (node) => node.getAttribute("aria-selected")), "true");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
       await page.keyboard.press("Home"); assert.equal(await page.$eval("#encrypt-tab", (node) => node.getAttribute("aria-selected")), "true");

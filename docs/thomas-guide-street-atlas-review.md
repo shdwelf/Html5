@@ -64,14 +64,30 @@ The [seller's Digital Edition history](http://www.mapbooks4u.com/page/150909/)
 says it matched the printed books page for page and supported address searches,
 but was discontinued and intended for Windows XP or earlier. Treat that as
 historical seller information, not an independently tested compatibility matrix.
-Do not connect an EOL guest to the public internet to try it.
+Do not connect an EOL guest to the public internet to try it. The seller page is
+now offline; its current response is a hosting-platform migration notice, not a
+current product or license page.
 
-The [seller's reproduced copy restrictions](http://www.mapbooks4u.com/site/579673/page/1422135)
-refer to licensed use, retained copyright notices, no resale and limited
-print duplication. **They do not give this project an open-data license or
-public-web redistribution permission.** The complete license for a specific disc
-still needs verification. The page asks readers to shop/contact licensing; no
-cart, order, phone call, account, message or form submission was made.
+An [archived 2004 Sacramento & Solano CD-only listing](https://web.archive.org/web/20260810041816id_/http://www.mapbooks4u.com/site/579673/product/956%20CD%20Only)
+identifies item **956 CD Only** and describes address lookup, saved locations,
+copy/paste of map views into other documents, printing, and a requirement for
+the original disc in a local CD-ROM drive (not hard-drive installation or network
+sharing). These are retailer claims about that product, not a file-level media
+inventory or a GIS/vector export specification. The archived product page does
+not establish which files, layers, or export formats are on the disc.
+
+The [archived reseller copy-restrictions page](https://web.archive.org/web/20170502083332id_/http://www.mapbooks4u.com/site/579673/page/1422135)
+says it clarifies the Software License Agreement and reproduces language marked
+© 2004: derived maps must retain the Rand McNally/Thomas Bros. Maps notice;
+duplication is for the licensee and not for resale; up to 250 copies/impressions
+of a single map in a 30-day period are described, with a separate release needed
+for more. This is a reseller reproduction, not an authenticated complete license
+for any particular disc. It provides no open-data, SVG/database-extraction, or
+public-web redistribution grant. **Do not publish map images or derive an open
+street dataset from this excerpt.** Verify the exact disc, included license, and
+all separately licensed layers before any proposed use. No disc or executable was
+downloaded, inspected, installed, or run; no purchase, licensing call, account,
+message, or form submission was made.
 
 ## Publisher and library alternatives — still actual Thomas Guides
 

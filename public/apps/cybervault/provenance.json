@@ -11,11 +11,11 @@
     },
     "README.md": {
       "bytes": 4909,
-      "sha256": "71b945ccfaed8ca0450891d82b2aff355ef07135ca7062936c3d0cb87e8254a3"
+      "sha256": "84b313ae28815feceef37e11e8b686a3714ad146c6f6d43f853725411dba3296"
     },
     "workbench/index.html": {
-      "bytes": 1332318,
-      "sha256": "802db03fd0c9893e001928e341f8d7525c10a76728dd184e748660c0a9f3eb87"
+      "bytes": 1334617,
+      "sha256": "aec3b08d53a3c590d31508119bec9339a047ff64088f4c5860f976345338abcf"
     },
     "workbench/research/index.html": {
       "bytes": 39379,
@@ -30,16 +30,20 @@
       "sha256": "5a6349a00cc4f19b1e477eefedaa9f14f8425df91702a15979382cd107156abb"
     },
     "workbench/README.md": {
-      "bytes": 8217,
-      "sha256": "429432c602e47df690cedddac32457da85cf8eda3ae4a0ea0217e21eaa7e4989"
+      "bytes": 8448,
+      "sha256": "a771e24a6adb4457fe78a76bdd13ae9a12fa3f63f6745393975c38f6db0f4c34"
     },
     "workbench/provenance.json": {
-      "bytes": 2063,
-      "sha256": "1a4d3bf30a5e4d97147951f63a25b6fae3ae30242856b1c4161b976f32b607c5"
+      "bytes": 2213,
+      "sha256": "7e2d578588240d9c2c31de3b70a9cbc29168ebee383c25e27403b75f09800e6b"
+    },
+    "companions/cyberchef/black-box.html": {
+      "bytes": 26211,
+      "sha256": "89133a837bef49e55286c013c52b71e3a1dfc537278e1360ef7bdccbeb30e37f"
     },
     "companions/cyberchef/index.html": {
-      "bytes": 1996704,
-      "sha256": "e91e691559861a0ad40e445891a4a97b91ccbb51770e5b5db2c7cc008553cdcb"
+      "bytes": 1998657,
+      "sha256": "b7a3a2aaa1ae5be9a972fbcb271e7ce073f067f0bc7612419ff3f1a351f06fdb"
     },
     "companions/cyberchef/vendor/bwip-js.LICENSE": {
       "bytes": 1122,
@@ -1034,8 +1038,8 @@
       "sha256": "4e860106f3733b11f5b2bd5d0ec66f600967c3d9db2d3e438bf9e44b71915e02"
     },
     "companions/wikiinajar/docs.json": {
-      "bytes": 3721034,
-      "sha256": "5956161ab91013e4d3c6d9dc6170f736d816d3984cf4afc7051cf35086f22f9b"
+      "bytes": 3788098,
+      "sha256": "d57d12a395be7f338b7c890449ae2d672bfd35147194cda9fe146dcaaca3f5d3"
     },
     "companions/wikiinajar/field-atlas/README.md": {
       "bytes": 1687,
@@ -1278,8 +1282,8 @@
       "sha256": "b8ffb65943f37fe70162e18beeb93e685fa61ea4077ba6c820bba22c08301c16"
     },
     "companions/djvu-reader/SAMPLE_ATTRIBUTION.md": {
-      "bytes": 701,
-      "sha256": "75dc47019a68a6cb75de17c2fdbf03b61260622fbbe6b23807ec0c2202938f7a"
+      "bytes": 999,
+      "sha256": "a533b501aaedf144ac5bab93a80980b8f1510e5d1bd597b2a0ac33fe8f4fbf32"
     },
     "companions/djvu-reader/THIRD_PARTY_NOTICES.md": {
       "bytes": 2854,
@@ -2655,7 +2659,7 @@
     },
     "companions.json": {
       "bytes": 1943,
-      "sha256": "8d6dfeb15896e8080c2c30ec87825dda8d8882caf03e82903cd3247b959f20a1"
+      "sha256": "ee43289c1eebe2c02f65108b4ce8d63a624edfa0e23adfa217f8be8990918204"
     },
     "manifest.toml": {
       "bytes": 345,

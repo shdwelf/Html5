@@ -1,0 +1,1045 @@
+Sneakers frame character/attribute dump
+Character lane = even x pixels; attribute lane = odd x pixels.
+Character bytes are shown as printable ASCII or escaped hex. Attributes are hex bytes.
+This is an extraction aid, not a decryption.
+Rows in this dump follow the supplied PNG top-down display order. The matched .pic payloads are bottom-up; PIC row 0 corresponds to PNG row 24.
+
+=== scrn001 ===
+00 C: 5\xcb\xb6\xedw\x81\xc7\xda(#0z\xa8\xcd\xcaJ\x8c?fb\xd6\xc3\xd2y\x7f\xa6\x92Om\xb5ni9I!j6~V\xee
+   A: 09 0A 0E 02 07 03 0D 08 0F 0E 0B 0D 02 0C 06 05 03 0C 01 0A 0C 05 0B 0F 06 0F 08 0F 0E 03 0D 04 01 0B 08 09 0C 0A 0C 09
+01 C: 2\xb3)\xb7\x95u\xb5\xd2y>.\x86\xe2\xa1\x9e%X8q\x9e\xd8%u\xb0\xc7m\xb52A:\xca\x95/C^\xd7\xe5\xa0\xc8S
+   A: 01 0A 03 05 06 0C 05 09 0C 05 03 02 09 04 0F 0A 04 0B 01 06 06 05 0E 0E 0F 07 0D 01 0B 0B 06 04 0B 0F 0B 0D 0D 0E 07 0A
+02 C: !\xedy\xe1%S\xa8J\x92W\xf0\xa4\x89\xae\x83\xd5\xa1\xad\x90\xe3\xbc\xa2N\xb3\x91\xbc\xe6C^\xbe\xe3.\xcfnF\xd5<i\xe80
+   A: 07 05 03 0A 04 09 05 0B 0D 0A 0F 02 02 03 0F 0D 06 0A 01 03 0D 01 0F 0F 08 02 0C 0B 09 01 05 0B 0A 07 09 06 09 0B 0B 07
+03 C: E\xc8\xbd\x99\xc8\x7f8e\xb3das\xc9{\xc3\xc7?j\xc7\xc6W\x9b\xb4\xaa\xbb.\xc8TR|n\xb1\x8c\xc0B\xe0j}\x9a\x8e
+   A: 02 0B 08 08 0F 05 0C 06 03 06 01 0E 03 0C 04 0C 07 0D 09 04 06 01 0C 01 02 0F 0F 03 0D 05 07 0A 0D 05 0E 0C 0B 0E 0A 01
+04 C: \x99_h\xc3/\xa1\xc0\x89*\xb5\xec\x92\xaef'\x8ai#\xd2\xd8B\xd8\x8eS\xd5\x89\xa5g3"\xb0\x85\xbe\xc6\x89\x98\xc4\xa7*[
+   A: 0E 0A 04 04 04 01 0C 05 05 04 0D 0B 0D 02 0B 05 07 06 01 06 08 06 08 0A 02 0D 0D 0B 05 09 0C 0D 05 07 01 01 07 05 0E 06
+05 C: x+5\xce\x93\xa4Z\x9a\xe0\xc8t\xe0q\xe5\xd3c\x82\xc0\x8fM#\xc9\xddb?4\xef\xb4oC\x8d\xd1V\x8aTt\xc8/~i
+   A: 07 0E 06 08 0D 07 06 09 03 05 08 06 01 06 02 0A 0A 06 0D 04 0D 09 06 06 06 0A 0B 08 0C 0B 09 03 03 07 06 08 06 0A 0B 0C
+06 C: \xc6\x81.\xce\x8c\xb8)4\xd3\x9d9\xe7\xba\x9cU\x95YJw+'\xe2\xcd\xdb\xe6\x98\xee>]\xeaP}7\xb7\xd2\xa5\xd4\xd3!\xe6
+   A: 0D 06 08 0A 01 09 0D 09 0A 0E 0C 07 0E 05 0C 0A 05 0D 0B 0F 07 09 03 0B 08 03 05 0F 08 03 03 06 03 05 07 04 07 0C 05 07
+07 C: \xd9\xac(\x9a\xcdaFS\x8e\x85#\xafr\x9a\xac\xdcGo\xe1y\xddr\x85\xe3\x85\xabpn\xa7}\xc6$\xd4\xdd\xbe\xd2m\xc8\xac\xb1
+   A: 02 07 01 03 0A 0E 04 0F 05 0A 0F 09 05 0C 08 02 0F 01 02 0B 01 01 09 02 0F 08 0D 0E 01 0A 09 0E 0A 02 0E 0D 08 05 0A 0F
+08 C: \xa1\xdd\x9c\x88\xaf\xaccK\x9a\xaaIg\xc8\x88\xea\x889\xb0aB\xd2\x9d7'?\x8du\xdd\xc0\xabJ!5{\xe9\xcbb\xc7\xa5|
+   A: 0D 02 02 0F 02 0F 0A 0B 0D 07 06 03 0F 04 0C 0C 03 0E 0F 03 01 05 06 01 0F 04 0A 07 09 02 05 03 03 02 0E 04 01 03 0B 0E
+09 C: 4\xb31\xe8E\xf0\xd3/\x8f\x8chnX\xbb\x9f\x9e[g!Xq_\xdf\xcdS\xa7o\xce\x8d\xc0\xbb\x94I\xb4\xbe\xdf\x85\xb9\xeeS
+   A: 0F 02 0A 0E 06 0C 03 05 06 09 0E 01 0F 09 06 02 07 06 09 08 02 07 0F 0A 0E 06 0D 0D 07 0D 05 09 03 07 0D 0E 0B 0D 0A 04
+10 C: <\xb8\xb8\xc3\x8e*\xc6\xd3Ir\xbc\xbf4u\x850\x84u\x88a\x8e\xb8\xf0!\xe5\xa7B\xb9\xa3\xc3A`S\xcc\xca\xd2\xa2P$\xdc
+   A: 0F 0C 09 0B 06 09 0E 08 0F 0A 04 0C 0A 05 0A 0D 0B 0F 01 0F 03 0E 0A 05 05 01 0C 0A 02 04 0D 0C 01 0B 0F 0E 0A 07 04 05
+11 C: \x81\x9f`\x9a\x9e\xe6t\x7f\x9a"*\xa3\x8c  Working... H`\x98\x9c@\xcc\x86\x8c=9q7V7
+   A: 0A 05 04 09 01 05 03 0C 05 0F 0C 05 07 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 08 06 09 0F 02 0D 0C 04 0A 0F 04 06 03 02
+12 C: \xad!\x8a\xc4\x7f\xc9t\xa3\x84\xb34\xa9\xca<kn\xe6\xa0\x89\xd9/\xd4\x9fu\xceW\xeb\xca\xbd\xa6O\xe2\xcd$F\xa8v\xad\x99y
+   A: 0A 04 04 08 05 0D 03 0F 0E 0B 04 0D 0C 0E 09 0F 01 07 0F 0F 09 0C 03 05 05 0E 0C 0A 0B 0B 04 01 0D 06 0C 01 0C 0E 04 0D
+13 C: R[\xabTw)]Q{^\xb8JQef\xac\xe1\xb8\xa9\xabEIy\x94\x9a\x7f\x85\x8c\x9d?\xa0"Q\xbc\xe0v\x83'\xc7@
+   A: 07 0D 04 07 09 0C 09 0E 09 05 03 07 01 07 0E 06 0D 08 02 01 06 0F 0C 06 09 04 0B 0D 0A 08 04 0A 0E 06 0B 0C 0F 0D 0E 05
+14 C: K\xaa\xa4\xccK\xada.e?\x9bA\x82\xb2\x85\xf0c\xa2{6\x96g\x84\x9e\xd6\xd8\xaf4\xc5\xb5\xa0\xe1\xeeC-8\xc1\xd2\xc3\xd0
+   A: 0A 0D 0E 0D 09 02 09 07 06 0E 06 09 08 08 0F 07 09 0A 06 0B 09 0B 07 04 07 08 0A 05 05 01 0D 05 0D 06 01 0E 07 0E 0A 05
+15 C: \x82\xc1\xcc3M$\xae\x8c\x85\xe3\x88\xc9\xb3Y\xa5\x8c\xbf\xe5!\xa7\xd4~\xba\xd5g&\xe9\x90ew\xba@\xa2\xd9\x9a?\xc3\xa4\xd0E
+   A: 0C 0B 01 06 0A 06 0F 04 05 04 0C 03 0C 06 0F 0A 03 08 05 05 0F 07 02 08 04 09 08 09 08 01 05 0C 02 0E 08 04 09 06 05 0A
+16 C: \xb3\x93\xea\xa1XP\x87\xb81x\xb7\xd1\xab\xbfm\xb7;\xee{\xb0F#ti\xd3AQj2\xbe\xa6YBx{W\xcf\xda\xd8\x9c
+   A: 04 0A 01 0F 03 0B 0E 03 06 0F 09 0B 09 0D 0C 07 07 08 0E 01 03 0F 0A 05 05 03 0C 0A 0F 05 07 0F 06 07 01 0E 0B 05 0C 0F
+17 C: }fP?\xb5\xa5/xY8#\xe6CF\xe7w\xd5b\xd4\x88\x84\xd6Nb\x9e3Z6\xc41N\x98\xac\xc7\x95\xabP"2\xc3
+   A: 01 04 09 0D 08 0B 0E 0C 04 0F 06 04 06 01 0D 0B 0D 02 04 0A 04 02 0D 03 01 05 09 06 02 04 0A 0A 0C 04 0E 02 06 02 03 09
+18 C: \xad\x85\xc3\x88\x84};\xb5\xe6\xec\xd9:N\xed\xa9w\x94\xc6<\xc7\x84\xa5S\x9f\xefk\xc6\xa5<\xeeJ*\xe4\xb5DP\x98\xa0\x9c{
+   A: 0A 02 08 08 08 0C 08 09 04 01 05 02 0E 0E 09 07 03 0E 0A 0D 08 04 06 0E 08 05 04 05 02 06 0C 0A 0F 0F 04 0B 0F 08 03 0E
+19 C: xl\x8f\xb8\xa9\x97A\xb3U\xe5\xd1\x92\xd7\xb4\x99\x9a\xe7\xa5\xc3\x97\xeb\xbd;IY?\xd1\x8f\xb6\xc9\xeeP_l\xdc\xe1\xc0\xc3_\x93
+   A: 03 0A 04 0C 08 09 0D 03 0C 0C 0F 0D 0B 0B 01 09 03 0A 0C 0C 08 0A 09 09 0B 01 0A 0B 0B 0A 04 0E 09 03 08 05 0E 09 09 01
+20 C: \xa3\xda\xad\xe09\xdb\xa6\xd8\xc3s\xbc\x8aV\xc5-P\xbd\xdb\xe8\xc5\xe8\x91)\xbf*7\xbfa5\xe8\x93%s\xcff\xc9+\xd2\x9c\xa1
+   A: 09 0B 0C 07 02 0A 02 08 0C 04 0A 07 03 06 03 0F 0C 09 04 09 0C 01 04 06 04 0B 0C 0B 05 07 0D 05 0D 06 09 05 0C 01 05 04
+21 C: X\xad}\x9a\x9eZh\xcf\xb6y\x99\x82\x81.\xc32`96\xa8\xc1.\x8b\xd1\x85iO6\xe7L\x9b\xec\xa0|C\xc1\xa1\xecQ#
+   A: 0F 07 0C 0F 05 02 0D 0D 01 01 0A 03 02 0C 0C 0D 08 0B 08 03 0E 05 07 01 02 07 06 04 02 09 05 0B 0F 08 07 03 0A 05 02 07
+22 C: CMMj2I@\xd0\xe3~\x85]\xa2\xef\xd0\xba\xb8o.&\xe8k\xd3\xd5\x90\x8a0i\x97\xc7\xe2r+cI\x89t>\xce\x84
+   A: 03 06 0B 06 02 0D 09 05 0B 05 02 0A 0F 01 0D 0D 05 01 01 01 0C 07 01 07 0B 0A 09 0C 0E 0C 05 08 0F 07 03 02 02 0D 06 0E
+23 C: {\x81CW+\xb4.\xd8\x9c\xe2\x88i\x9b\xdfR\xa0\x83F$U\xc7\xa7\xa3\xd2\xab\xa6[\xe8\xe8$7%\xb7\xd0\xc94?\xe4\xa0\x90
+   A: 0D 04 0F 0B 0C 06 0F 0F 0C 0C 08 09 08 06 01 0B 04 02 0A 03 03 08 04 02 05 07 02 02 0A 04 05 03 09 09 07 0A 07 0D 0F 05
+24 C: \xa0\x9b+d\x86gRxoK\xb7G\xce\x86\x98,\xc1\xb6m\xf0{mKG\xcc\x89\xc1Y\xafut;~*\xc2;\x9b\xe8\xadi
+   A: 08 0E 04 0A 0F 06 0B 03 04 06 02 04 0E 07 0D 0C 07 0C 04 08 07 0A 02 09 07 02 02 0C 01 0F 01 0F 0D 09 0F 02 01 0E 05 0F
+
+=== scrn002 ===
+00 C: 'AY\x86\x96\xef\x83\xc2\xc1\xe5,\x8e\xa4\xb8\x8c_\x92\x80\x9as\xbfm\x92_\xe9\xb3\xc01u\x87\x90UH\xdc\x8b\x8b|,\xd5j
+   A: 0F 0E 0E 05 0E 0D 07 05 09 02 02 0D 01 05 01 08 0D 0C 01 0B 01 05 08 0F 06 0A 03 0A 04 03 0A 0A 0B 09 05 04 07 08 0C 02
+01 C: .M\xb3\xc0\xcbw\xf0i\x88\xba\xda\xb1\xa9n\x83I?H\x94J\xdf,\xa2\xea\xa6V\xa6VAk\xc6\xa4M\x87\xa3\xcbx\xcfA\xbc
+   A: 05 05 08 02 08 0D 09 07 08 08 02 09 0C 04 0D 0E 0D 07 08 0C 0E 0C 01 0E 0E 07 05 0C 0F 0E 09 0E 0B 06 0B 0B 09 01 0C 04
+02 C: \xe1\xd3\xb7gW\xb8.V\xb4i6\x84K\x85=Vf\xd1\xe9\x82^\xb3\xd5j\xa0EgSG\xb5v\xea\xb2\xb9\xaf\xd3yPD\xba
+   A: 0C 06 02 01 0E 0C 0E 0F 0B 02 04 07 04 0B 04 07 02 09 0B 07 08 0F 07 0C 0F 07 0F 02 0A 05 09 0B 04 03 06 0B 0D 06 01 08
+03 C: \xd6\xd5\xd3\xc5a3H\xd3\x91Z\xb2\x88n\xbdu+\x92\xbaLTG\xa3\xe1\xae\x9ab\xef3\x9d\xe9*=\x82\xb7j\xee\xc38<f
+   A: 03 0C 08 0F 0B 05 08 09 0E 0B 05 02 0E 02 02 02 0A 0F 06 0F 02 0C 0C 05 09 04 04 0F 03 04 0F 07 03 0D 0F 09 02 0F 06 05
+04 C: \xc2%\x90\xb8\xe5B\xdcq}\x99o\xe5\xc6&\xd0\x80\xa9>y\xce1\xc1Z\xed\xb8R\9K\x947\xa13\xa9eM\xb7\x96@\xb2
+   A: 0E 04 08 0B 0E 0E 0C 01 05 07 01 02 02 0A 05 0C 01 01 08 03 0A 01 0B 05 04 01 0B 0B 06 0E 05 0D 01 0D 04 0B 06 07 07 0A
+05 C: \xe6G=\x80\xb7b\xee\xc7O\xa8\xdbr\xdc\xa9\xc4\xcc,\xaa(\xbfO\xd2\xca\x80\xb8\x9b\xa4\xaa\xed/\xa6\xe6\xa1L\xf0\xcc4\x9f&G
+   A: 0F 0A 07 03 09 0C 0A 03 0C 09 05 0E 07 09 07 05 04 0E 0C 0E 09 0B 0F 0E 03 06 0B 08 0B 0C 0F 08 01 0C 02 0F 0A 0A 0D 01
+06 C: J!B\\xca\xaf\x9fO\xb9\xf0tw\xe7\xea6\xe8@\xbc\xba\x9e\xcb|R\x93\xaa\x9b\x86\x9c\x89\x9c\xa2D\xd5\xe3\xed\xca\xcb\x8f\xcc\x9f
+   A: 0F 0A 09 0A 0C 0B 04 03 01 07 0B 07 03 05 0B 0E 05 0A 04 0E 0B 0F 0E 07 0F 0D 04 09 08 08 08 07 01 0D 04 05 06 02 02 07
+07 C: \xea`Xe58+\xd9G*[\xac\xc2kS\xcf\xe6\xd6/F\x94\x89\xcbG\xc8!M\xe7\x96x\xbb&\x98\xa8u\x84\xcf<\xaf\xe3
+   A: 02 0F 04 04 0C 0F 04 0E 0C 06 03 04 06 08 0F 04 0F 0A 05 08 0C 01 01 05 0B 07 06 0B 03 02 08 0B 06 04 0F 02 03 0C 08 06
+08 C: \x86\xe9\xaas\xe4\x9dkDAu\x8d6_\xa1\x86\xd2WV\xa6\x88\xc8\xa9D{b\xcbyOL\xba\xebR\xa2bIs2W\xdfY
+   A: 0C 02 0C 0F 05 05 07 02 09 07 0A 03 07 0E 04 0B 0F 0A 08 01 0E 03 0C 0B 04 04 07 0E 0D 08 0D 0C 07 08 09 0A 06 0C 08 0D
+09 C: \xac>\xb8\x9e\xe5\xc6|d&\x8c%\xb0\xaf\xe4iO\xea\x87\x8b\xb0\xad\x9f\x97&>}r\xdb\x9c\xe7\xe86#X\x849+\xeazp
+   A: 08 02 07 02 04 08 01 01 06 0C 03 0E 0F 02 01 02 01 02 0D 09 0A 03 0B 0F 02 09 0C 04 0F 01 09 04 06 01 08 04 08 03 03 09
+10 C: (/?\xdb\xb7|Ck\xeb\x97\x9f\xe5\x9a\xed\x8b\xe5\xb1\x87-\xee\xa6M\xab\xcciJ\xd0\x80'\x98(+|otC\xc6\x8b\x7f\xc9
+   A: 0D 0F 0C 08 0B 0A 0B 0E 09 0B 08 0E 0D 08 01 05 02 04 09 07 0C 0C 05 02 05 06 01 02 0B 05 02 03 0B 0A 08 05 01 08 02 09
+11 C: r\xde.\x9f\x88g\xe4tC\x82\x7f\xe0\xa6  Working... D\x82\xbd8Q.eN>\xbb\x8d\xd5\xea\x89
+   A: 08 0F 0D 0F 08 07 0A 0B 05 02 01 07 0E F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 07 01 01 01 09 02 02 09 09 01 0B 02 0A 06
+12 C: \xd6\xb0\x89\xc7\x83A\xe6Z\x95\xa7N\x99\xd9\x8a\xce\x86\xee\x8a\x7f3\xe4b\x90U\x95\x94\xe1\x9b4\x87\x89\xd9\x924!\xb1\x93^1\xdb
+   A: 04 0A 0A 0A 03 01 01 06 0C 05 0E 02 0A 0F 0D 08 0D 06 08 0E 01 01 02 04 02 0F 05 0E 01 0E 03 04 07 01 01 03 01 0A 0E 07
+13 C: gz\xec\x9b\x8b\xedf1#\xd98\x8c\xde\xd7\xb3\x8e\xca\x88m\xac\x8b.\x9a\x9e?i4b~\xcc\x83\xe3#n\xafO\xa4)\x84\x8e
+   A: 0B 07 0C 0F 03 06 04 09 01 05 03 08 01 02 04 0A 07 07 09 04 0B 0D 0F 05 01 0B 08 07 07 04 06 05 0B 0E 01 0E 0D 0E 0B 0F
+14 C: \x8d\xe1\xa4\xea\xa9\xa9\x9b@\x85\xde\xb0\xe5~\x8f,If\xa74PR\x90@\xe3K\xe3\xe5\xac\xea^\xea~+\xca\xc2(2\x91\x96\x98
+   A: 03 0F 07 03 03 0D 02 0F 03 06 07 07 06 04 0C 08 05 0E 05 0B 0F 08 06 0B 05 04 0C 08 0F 0F 08 09 0C 05 04 0A 08 03 06 08
+15 C: \xce;yEz\xd5m\x8b\xdcGv\xdbCZP|B\xe2\xb4m\xb3)\xb9\xbe\x92+\xa5\xbed%k\xef\xaaxL\xdeML\xb3R
+   A: 03 09 08 02 0A 07 0C 08 03 0F 02 04 0F 0A 08 02 01 03 09 03 0F 07 04 04 01 09 02 04 07 01 0A 03 0F 0E 09 04 02 0C 07 0E
+16 C: hg@t\x8c?\xaa@|a\xda\xa0\xdf\xcfr\xbe+\x8c\xc4\xbd=X\xbbn>\xdaq\xcf\x9e^\xbf!\xdb\xe6\xe0\xe3\xc4E^U
+   A: 07 08 05 0B 07 0F 05 08 0A 0A 05 04 09 0C 02 09 0A 01 08 0B 0C 0E 08 0B 05 0C 05 04 0F 0C 0D 0B 0B 01 06 02 0E 0C 06 02
+17 C: \x91\xae\x9clzqA.\x8d[E\xcePU\x9d\xb8W\xe3\xaa\xe6\xad\x94\xe6,\xae\xc6\x87F\xa4\xcf\xa9Pd\x92o\xe5DN\x81J
+   A: 04 07 0A 0B 01 0B 0D 0D 0C 07 08 02 0D 0A 08 09 0D 0C 05 07 04 0B 07 02 0D 01 08 0A 02 05 0A 07 03 08 0F 0D 0E 09 08 05
+18 C: \xeb\xb8\x92\xb2\x9504\xc8I~\xbeEV9B9\xd7\x95\xb4{\x99\xde\x9e\xa8gf\xa1\xb1\x9d\xce7y\xc9\x94|\xd4\xb3\xc3\xe0\xb2
+   A: 01 02 05 0D 0A 05 04 0D 01 05 02 04 0B 09 04 08 0C 0D 03 0B 06 0D 0E 09 06 09 03 09 0B 0A 01 08 0D 02 0F 0D 05 0D 0D 05
+19 C: UaIG\x90I!bF\xeb3FxX\xe7\xd2})z\xbc\xdb\xc6\xba\xce\xef\xd5-*k\xe4\xab\x9f\xeat\x9dg\xe2\xd9i\x86
+   A: 04 03 0C 0F 01 03 07 06 07 0A 08 04 09 0F 07 01 05 02 05 09 05 09 0F 05 09 03 0E 01 07 02 01 04 0B 05 0A 0B 06 0E 0B 0A
+20 C: h\x97S+\xb8U\xa5}DT%G5%'\xd1[\xedC\xbe\xe7\xbd:t2\xb3\xbfW\xd0\xc3zpj_\xa5\xb1x\xac\x9bY
+   A: 01 01 05 0F 06 02 01 07 04 03 0C 06 0A 0B 01 0E 0D 04 05 01 04 0A 0A 08 0A 04 0B 0D 0C 04 05 08 0A 0F 07 01 03 06 03 0F
+21 C: \xe8Z\x82\x95z\x8d\x98\xc2\xd8\xe8/\xd06\xcb\xc0\xa8Bu~\xe5\xddH\x95\x91_5\x8c\xa6\x95yj\x93\xda?\xeb\xbe\x84'\x8d.
+   A: 05 0F 02 0F 02 0D 07 02 0C 0F 07 06 0B 0D 09 01 0C 0F 01 06 06 0B 0A 04 01 09 0B 04 0B 07 0C 0A 01 07 0E 0C 0E 0B 05 0E
+22 C: n\xe5\xcf\x8a\x8e\xe5\xe3Y9\xb18MP(L\xe9\xc8\x93\xc6*\xa9Nn\xeb\xf0\x94\xa5{\xcfE\x8f=qI\xe2\xbe\xbdJ`\xce
+   A: 0C 02 02 0C 08 04 01 0D 06 0B 09 02 0F 0B 09 02 0F 03 09 0E 09 08 09 05 04 0B 07 01 0D 04 0A 0A 0F 09 0C 01 03 04 06 0D
+23 C: \x8347Y3\xc0\x93+wA\x91j\x7f3n)\x893,"\xd3}\xd1\xe5C\xb2\x8f\x93z\xd9q\xb5HV\x97\xca-\xc6h\xa8
+   A: 07 07 08 0F 03 0D 05 0F 07 03 0D 09 0C 04 0A 05 02 02 0D 02 03 05 06 04 08 03 06 06 0D 07 04 06 09 0A 0E 0F 0F 02 06 09
+24 C: \xbf-c\xbfa0\xbc\x8d"\xbf\x8f~'H%L\xb5W\xe0VJ|\xe3\xdf\xa0\x832/XHE\xa1\xe7Q\xcbN\xd7\xbb\xc7\xc2
+   A: 04 02 0F 0C 0B 04 03 0F 05 08 01 01 07 06 07 0A 01 0E 09 01 04 06 05 0A 0E 05 06 0C 09 02 01 0A 05 0D 06 02 0E 0C 02 09
+
+=== scrn003 ===
+00 C: \xa1\xc2\xf0\x9brMbV\xab\xe4\x8e\x90\xd4\x9aO\xb4\xe3~_]\x86i\xd6\xc8\x98FOz\x9c\xb1\x9c\x94J]\xa7*jHtr
+   A: 05 09 04 0B 05 0C 03 03 02 04 06 09 0B 02 0B 09 03 0D 0A 01 06 0F 0E 01 0B 0C 08 05 0F 01 03 03 0F 0B 0F 06 03 07 08 09
+01 C: F\xd9\xd1N\xc4\xbe\xc0\x98\xc2s\xe5J\x98\xe9\x94\xa8\xc0F|\xa5\xaemt\x8dH6\xe4\xa9\xc9\xe7\xc3!f\xc6\xb8\xd4\x9c0\xc7o
+   A: 01 0B 0E 0F 01 03 01 08 01 0D 06 06 01 05 0A 05 0B 03 0E 0F 0A 02 0C 02 0D 0D 09 09 08 06 02 0D 0C 08 01 07 0C 04 06 0C
+02 C: \xef\x8d[4\x83\xae\xdd\x9e\xe4\xde?R\xd4OD#\xe3\xb5z\xcc+\xad\xa9\xcf0\xb8\xcb\xc0k)E\x8d\xdf\xab\xabV\xa30NP
+   A: 0D 02 0A 05 05 05 09 09 0C 0C 0E 05 0E 07 06 0E 0C 04 09 06 04 0B 02 0D 01 08 04 07 0E 0A 0C 07 0C 0A 0F 0B 08 09 0E 02
+03 C: \xed\x9c\xd7\x9b\xb4E\xb2e\xc3:"\x98+[ZsM\xb3.\xa9>\x85,8\x7f^H\x9c\xbc\x89\xa9|\xec\xb9\xb22/\x9eN*
+   A: 05 03 04 04 0E 06 0E 0A 0E 0E 03 01 06 0F 01 0D 06 08 02 02 0E 09 02 0D 08 0E 08 0A 06 0B 0B 0C 0C 0E 08 0D 07 06 02 0E
+04 C: \xb8,u\xad\x81\xd8zj:y\x9e\xdcC\xd3)\x9b\xd1|\x8e;\xd2Y}\xdb\x80\x95\xeat\xdc\xdc\xed\xefx\x97A$\x89Z\x99\xc1
+   A: 07 03 0A 09 04 0D 0F 04 06 08 02 05 09 0C 0B 0F 04 02 01 0E 0E 0B 02 05 09 03 0D 04 0E 01 0D 0A 02 07 06 0B 03 04 0F 07
+05 C: A\xeb(7d]\x92\x9c\xc0\x81.\xd2yt\xe9;\xa8\xd56\xb43\xe7\xb4\xdb\xab\x94\x7f\xb4\xdc\x93=\xc9\xb7F\x94s\x9b\xdcD~
+   A: 0D 0D 0D 0F 07 03 07 02 0E 06 0B 0A 0D 06 08 05 06 0C 07 04 0F 03 06 0F 06 02 0A 04 0F 02 0B 0E 02 01 0C 02 0C 06 0B 0C
+06 C: \x8b@m\xef\x9a\xa6\xa9](Jy;\xb54Z\x9at\xcd\x8c/\xa2F]\xf0\xb9\xc0\xc7m\xc4\xac\xbb\xd4\xd3\xe8\xada\xc1JC\xed
+   A: 0A 0C 02 0D 07 0C 04 0B 0F 0E 08 03 04 0F 0F 03 09 07 0F 07 03 0D 01 05 0A 0E 09 01 0D 0C 0B 01 09 02 0B 04 0E 06 01 06
+07 C: x\x8fAi\xb7\x91\xca\xe9|\xb4\x8cQ\xc2\xc7\xbd(\xa60k\xb4t\xd3k\xe3\x8e\xcdD\x91\xe7\x93\xd0\xe5pa\x8a\xde\xe4r#]
+   A: 03 0B 06 06 05 06 03 04 0E 0C 07 0E 09 04 0D 0F 0C 0C 0E 08 03 0D 0A 03 0D 01 08 02 05 0D 07 08 0B 09 07 03 01 01 08 0D
+08 C: \xe8&\xe1{Sy\xbc|\xebK\xc6\x9f\xab\xb0Y\x85\xd7\x9f\x9c\x84:,\x8f\xa5\xb2\x89*>-KJb$N\x802I\x89\xd2p
+   A: 09 05 0A 04 0E 03 09 07 06 05 0E 0B 0C 09 09 03 05 06 03 0E 0A 08 0B 04 01 06 06 01 08 07 0F 09 09 0E 0F 04 09 0D 0C 08
+09 C: |/\xd2\xa9<\xa2zU\xdd\xea\xc0Vcz\xa3.\xdeQ6Y\xc0Z\xb8\xe2\xe52\xca),%\xc5m\xba\xa3=\x84!\xbd\xe3\xbf
+   A: 0B 0A 09 0C 0C 0E 02 0D 0D 04 03 0A 08 0B 01 01 01 03 05 02 0B 03 0F 0B 07 03 0E 0D 08 05 0E 0B 01 0A 09 0E 0B 0B 0A 06
+10 C: 7\xad\xd1\xa7\x9b\xb5\xa67@\xad\xecjZ:\xbdF\xd4Q'\xba\x84\x82\xeb\x87\xaf:9\xe4gq\xe4\x9e\xc0VCW\xa7#q5
+   A: 02 07 0F 0E 05 09 05 0E 0B 08 0E 0B 09 04 0A 0A 07 0E 0A 0B 01 05 05 06 0D 04 0E 03 03 0F 09 09 0F 07 04 05 04 09 0E 09
+11 C: \xa8AA\xddZ\xe5t7abgQ0  Working... \x87l\xa5{^6\xa9\xe1QW\x8bFa\xe2
+   A: 0B 05 05 06 06 09 0A 07 01 0D 0C 03 04 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 04 09 03 08 09 0F 0B 0B 04 0B 0E 08 04 0B
+12 C: \xb2=AhcJ\xd72\xe0L/Q\x8e\xd3\xa2\x89J\xa1=\xc7\xa9.`\x84\x856\xbe\xa1\xa7&\xe6\xb3\xe4S\x9e\xed\xe3\xd4\x8c\xae
+   A: 07 01 05 05 0A 0E 09 09 06 04 09 0C 0A 07 0F 01 02 05 08 0F 07 08 08 0B 0D 0A 0F 0D 07 0D 03 08 0E 0E 06 01 07 09 02 09
+13 C: \xb4!0jl\x89\xa9<\xc2\xd0u"-}j\=H\xd2A\xb5a\xe8v\xd0\xb6\x88\xdab\xb8\x91\xca\xa1/\x83\\xb6~O\xd2
+   A: 05 0F 0E 0B 0F 06 04 0B 0F 01 02 0E 0C 03 02 06 04 03 04 08 08 0A 07 0D 0F 02 02 0E 07 07 04 08 06 0B 0F 0D 0E 02 05 06
+14 C: \x86X\xd1z\xc4\xdf\xe3\xa50w\x99\xa6\xd3\x88*\xad\xa0j\xd0\xd5\xc8,E\xe5\x9em\xc3H]VU\x83(\xd9\xdd\xaa]\xe3\xefp
+   A: 01 0A 04 01 0C 0D 09 04 01 07 03 0A 04 0C 06 03 0A 01 05 05 0F 05 0F 07 03 07 0C 0B 0B 09 0D 0D 0E 0D 0B 0A 09 0D 02 0F
+15 C: I\xb3\xeeo]\x8f~\xa9\xa2r\xa9M\xc2^\xc9g\x92\xbe\x9c\xb5!\xd5w\xb3\xeeL\xcaf\x8a|-\xdd\xb0E;B.\xaa\xc1\x83
+   A: 0B 0F 06 0E 0E 0B 05 02 0E 01 08 08 0A 05 0D 04 0E 0B 0F 0F 04 02 0D 09 02 09 05 04 0F 0E 0C 04 04 02 08 08 0A 0C 09 04
+16 C: D\xbb\xd7\xef;\xc47\xa8\xe7?\xbeD,\xcfd,\x96\x92\x8b\xbf\xd4y\xcb"q\x97~\xeb\xe7W\xda\xa4\xaf\xd9\x86\xdcA\x90$3
+   A: 03 06 0E 0E 06 06 07 02 0C 05 0F 0D 0A 02 0F 0A 03 04 05 04 05 0D 08 04 01 07 06 01 01 09 0F 09 0C 03 06 0F 04 04 02 09
+17 C: ^\xe9\xa6\xd1\xe2ln\xb8H\xc5\x94\x95W\xe98\xa3\xe3\x8aFY\xa4P\xcd/\xad%\xea8x\x90\xc4\xa6\xa3]\xe2\xb4VM\xb9=
+   A: 06 01 0C 0B 09 05 0E 02 05 05 02 0C 03 08 0B 04 03 0F 0C 07 0E 0E 0D 06 06 0C 01 0F 06 0E 0F 0D 0A 09 0D 07 0D 09 06 03
+18 C: \xd5-I>\xb28yX\xaf\xdeE\xae&p=s;\xa2(\xc8c\xa1m,\xcap&\xe5\x8e\xb30Y\xa2\\x81\x9f>\xd3\xe6\x92
+   A: 08 0D 03 06 0E 08 03 0B 04 0D 0C 05 08 05 07 02 0A 0B 05 05 08 0B 08 0B 01 02 05 08 0C 02 09 0F 05 0C 0A 08 01 0A 0E 09
+19 C: {\xb9\xe48p\x9ahg\x8f\xc4\xcc5{}\xd8\xe6\xeb6\xd9@\xc7iz\xb2m\\xa9\xceT/\x8c\x9b\xee\xa9\xed\xef\x9ec\xba\xbe
+   A: 0F 02 07 06 0C 08 03 0C 03 0D 0E 0B 0A 05 01 03 08 07 03 07 0B 04 01 0B 0F 05 08 08 04 0C 0F 08 0A 03 03 04 09 0E 0F 05
+20 C: \xb33S*\x8a!*\xd4y(\x90~\xa2l(\x83\xb1M\xcf|1;(3\xea\x88]\x9f6\xabb"\xdct\xe8\x92p\xa8{\xdd
+   A: 02 06 0B 01 09 0B 0B 0E 05 0E 0F 0E 0C 06 0C 0E 0C 0F 04 0F 0E 08 07 04 0A 06 0B 0E 0A 0D 0B 0B 09 04 09 04 05 08 0A 04
+21 C: X2u\xec\xab\x93\x8f\xc4]tI\xe4\x8en\xd9\xcaS\xea\xdc\xc4sO!@\xda?\x82\xa8Nt4I\xeb?\x8eQ\xb3\xa5?\x9a
+   A: 05 0D 02 02 05 01 0B 0B 0A 0E 01 04 04 0D 01 08 08 0C 0B 08 06 0C 0E 0E 04 05 08 07 0B 04 0B 0A 0A 0A 02 0D 06 0C 09 03
+22 C: ~V\xe7L\xcf\x95}\x89U\xcbF2\xc2\x8b\x90Hr\x9b\x97\x99\x8a\xa7\xedv$\xd0Z\xad]\x9e\xea\xca\x82\xeb\xa3\xc3\xcb\x91r\xa6
+   A: 08 0E 0D 05 0F 03 0D 09 09 0B 09 04 0E 01 06 07 06 0F 03 02 09 0D 02 07 07 0E 02 0F 07 01 04 0C 0E 0F 0C 0D 02 02 06 0D
+23 C: 8VW\xc2hv{\xd8)\xb0N2\xd3\xbe\xe1J\xdf4\xf0\xe6^9t\xe2\x88\x7f[\x86i\xa8\xab\xbbH\x9f\x9fQ\xbcs\xcf\xb3
+   A: 06 0D 09 0C 02 0E 0F 02 06 01 01 01 0B 0C 0E 05 03 07 09 07 03 06 0E 04 0F 01 08 09 02 02 0F 0B 08 08 0F 08 0E 01 0A 06
+24 C: }O\xaa9\xdd\xe7\xc4\xc8\xdd$}n_\xba\xd9K\xc63\x94K\xc3.d\xae,\x9c\xb1\xd6\xc8]\xc0YF\xe2c\xc0\x86`L2
+   A: 0E 0D 0C 0E 04 0C 05 07 0C 03 06 07 0A 03 08 0E 06 0D 01 0B 04 04 02 05 0F 05 04 07 09 03 08 0E 05 09 05 07 0E 08 0C 08
+
+=== scrn004 ===
+00 C: \xa6\xee\xca\xc6s\xcc\xe4\xb2V\x9c\xdc\xe7\x81\x8d\xe0\xa0\x80\xb7!\x8e\xd8bw\xe6+\xae\xa3.+n\xb5\xdd\xc5\x91N&\xd4f\x9b#
+   A: 0D 05 0E 0C 0B 01 08 06 01 05 0B 07 0F 02 0B 0D 05 0F 0E 0F 04 01 02 05 04 09 02 03 01 0A 05 09 07 03 08 07 0B 02 0C 05
+01 C: \x82,4e\x84K\xea\xc8\x9f\xdeF\xc2dz\xb1\x85\xc9N\xd2t71\x9d\xaa(\xb2w~5\xbb"T\xa9\xc0\xad\xa5\x9c\x90\x92\xc1
+   A: 02 02 0D 0D 04 02 09 08 0A 03 02 0A 07 01 0D 0E 09 08 07 03 0C 0A 0D 0C 0F 0C 0B 0F 08 0B 07 02 0C 03 0A 03 05 05 07 02
+02 C: 3\xd1\x94\x85\x91\x82\xd3\xd4~%V$\x7f8\xa6\xb6*\xef\xb9\xba_a\xe7\xbf*\xbf#\xce\xd6\xc9\xee\xaa\xa9\xbfS\x90\xc9|D\xd6
+   A: 0D 04 03 09 02 06 0A 0C 06 04 08 0C 05 04 0C 0C 0D 0C 07 01 0A 01 0E 06 04 05 04 06 0E 01 0E 07 06 05 03 0E 0C 03 03 05
+03 C: \xc4J\x92\xc6\xb2\xc5\xaa\xa9N\xac\xb8\xd0\xb0\xeb\xb1\x87bN1Fu\x90\x8b\xca\xc6\xbf\xae6\xd58`\x9b\x8a\xee\xa8\xac\x96\xe4\xd7Z
+   A: 0A 0B 0D 0B 04 05 01 03 04 04 06 01 0F 0D 0C 09 04 03 0D 04 08 08 07 01 01 07 03 0E 0A 08 0D 07 0B 0F 06 0A 0C 0C 0C 0C
+04 C: K\xea\xa4\xd6\xd5_\x81\xbb!\xe1!bR\x8d\xb6\xb0\xd3s\xd2\xcb\x8fq`'\xb6K4[\x86\xa3\x94\xf0,\xe4\xc5oq[;k
+   A: 03 06 06 07 0A 02 08 06 0A 09 01 01 02 0C 01 01 01 08 0D 09 0A 06 01 0D 03 03 0A 0A 06 0D 0D 07 0A 06 05 01 02 05 0B 0A
+05 C: E\xa7\xbc\xd4/\xd2\x8bx\xe94CG\xba\xc4_=\xd6a{\xc8t\xbfUKg:b\x8amW\xb1G\xa9\xc6V_I\x84D\xc4
+   A: 0C 05 0F 01 0A 0B 0F 0A 02 0C 04 06 0A 01 02 08 0D 04 0C 03 0E 04 05 04 0D 03 0D 0D 0E 03 05 01 0D 0D 0A 0E 07 06 04 05
+06 C: \x80q[u\xe55\x98TF\xcc\xde\xad\xe3\xc8S\x87'\xef\xe0\x9c\x80yA\xc1<te\xb0*Tv\xe0\x8d;H\xa1\xdaq|@
+   A: 07 0C 0A 0B 05 01 03 05 0B 08 02 03 0A 08 0C 07 0B 05 0F 07 08 04 0B 05 0F 0B 06 03 01 07 09 0B 0D 08 07 05 0F 09 0D 0F
+07 C: sH,\xde\xd3G\x8f]c\x88\x8bJr\xbdiXIH.\xdbK\xd2j:F\xe1C\xb29\xcb@\x8b\xeeE\x85\xde\xed\xd2f\xa9
+   A: 04 08 0A 07 08 01 0E 02 05 06 09 0D 09 02 01 04 0A 09 09 0A 03 0A 0A 0D 03 08 03 08 02 0E 0A 08 03 0B 04 05 07 01 06 0A
+08 C: \xcbP\xb0\xe6\xa5i\xe7\x90\xc0\x9azLq^[S\xa38nk\x99\x96\x81\x82bbN\xb6!\x8a!\x95\xca_Ga\xd7lQ\x92
+   A: 07 03 07 07 03 05 07 0F 0E 08 0C 01 0B 0C 0B 0B 06 05 0D 04 06 0D 0C 01 01 02 03 0C 0D 0C 0F 0F 02 04 0A 05 0A 0B 01 08
+09 C: <\x9f[K$\xc1\xe4\xbc;\x99"\xc2\xea\xe4\xd1\xc1N\xdd\x9d"\xd4\xe6Ha\xdb$\xb0\xed~\x9e)\x92*\x8f\xb4\xda\x84lF\x97
+   A: 0F 0B 0D 03 0A 03 0B 0A 06 05 04 02 0C 03 03 01 0A 06 0A 08 0B 02 08 07 08 03 06 06 0D 08 0D 09 0E 0A 07 0D 06 01 09 04
+10 C: \xd8\xe0\xac;X\xbahE\xa9t5\x94\xe3\xa5\xafv\x99\xbc\xbf\xe5L/z\x7f\xd7\xeeT?%\xc3`\xd4\xe3Df*N\x93\x96(
+   A: 01 04 0C 0B 0B 04 0B 06 0F 01 0C 0F 04 0A 0F 03 01 09 07 02 06 0F 0D 01 07 07 0C 03 09 04 04 0E 07 0A 0E 03 05 05 0E 0F
+11 C: \xd0\x85\x91\x96E\xb7\x94\xa6/E\xe4M\  Working... \xd7K\xdb]\xe2,\xc5\xd7\xb1(\xa8\xcb\xee\x8a
+   A: 0E 0D 0B 0E 0E 07 04 08 01 05 0E 0E 03 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 07 07 0E 05 03 0E 06 06 07 05 07 0B 09 02
+12 C: J\x9bp\xe3\xaa\x9c\x93vh\x8eC\xaf\xa7wmS\xe8\x88b\x96/\xc1\xaaR\xd4$\x8a\xcf*e\xe9`%\xe8\xabs\x8dh,\xbc
+   A: 06 01 0C 0E 02 04 03 0B 0B 0B 06 02 0F 05 01 0B 07 0D 03 04 03 07 0D 0C 06 0F 07 04 09 0F 07 0A 02 0C 01 05 0F 03 03 0E
+13 C: L0\xc6\x81;R\x89ph\xc04o`)^\xd9\x92\xb4*\xe4\xcd\xdf\xa3b\xb61\xa0\xe9j;>\xea\x7f\xb8\xa5[\xa2\xc1\xa5k
+   A: 01 0A 0D 0C 07 08 0E 0E 0F 01 0A 09 09 03 08 01 06 03 0A 0E 0F 08 0B 0B 0B 0C 03 0B 07 03 03 06 05 0D 09 0D 0E 01 0C 0A
+14 C: :K\xe4\xc7\xc1o\xdd\x9c\x90z\x8fS\xc6$\x80'\xd4\xe1\xd1\xd3\xa28Cm\xe6\xc1\xb2\xae\x82\x88g\x98x]?\xee\xe4s\xa76
+   A: 0C 02 08 0A 01 0B 0B 06 05 05 09 06 0B 0D 0B 07 07 0D 05 06 0E 04 0B 0E 06 04 09 0C 01 0F 02 0E 0B 0D 08 04 09 0A 04 08
+15 C: \xbb5B(\xb9:\xaf!\xe7B;\xef\xe5\xc1A\xc4J\x843(Zm\xd9H\xd3\xdb\xcb;\xeb\xb7\xabGl\xe9\xcbU\xca!\xd75
+   A: 0D 02 03 01 02 0A 08 09 09 02 02 01 0B 09 02 0E 0F 09 0C 01 04 0D 01 06 06 02 0A 0B 0A 0B 08 0C 04 0E 03 08 06 06 05 07
+16 C: [\xed\xc5\xc0\xc1L\xf0\x91=\xedr\xa4r\xc8~\xd7P9\x89\x99\xc4\xb0\xaf\xd6\x9c\x89\x82\xa1[\xc1;\xb5\xe9u.\xdai@\xa7\xe4
+   A: 04 05 03 07 01 0A 01 0F 0C 0B 04 0B 0E 0A 03 05 05 01 0C 0B 0C 0E 0F 02 0E 01 01 01 0E 0C 01 02 0F 04 04 04 0B 0A 08 0D
+17 C: Q\x93E\xb4\x9fD\xa7z\xd4\x91\xbd,\xb1X1\xa41\xce\xb3F\xddn,&\x83\xa6\xa5\xb21\xdf5%xT\x9d\x7f\xec\xb0q\xd1
+   A: 0E 06 0C 06 0F 0A 0F 05 08 02 06 08 0C 0F 08 01 04 0B 01 09 05 06 0A 08 09 09 0F 0A 0F 08 0C 0F 05 03 0F 0D 05 02 04 06
+18 C: \x94\x8b\xbb\xcf\xb0e\xb2h\xdd\xc4\xd2\x85a\xb1\x89_\xab5\xe9\xbaG\x8a\x88\xd8\x93\xcd@j\xde.h>\xbcahsn9;\xe7
+   A: 08 0C 0B 06 0B 0B 03 08 08 08 0B 0E 0A 08 04 03 0B 0E 0D 02 09 06 02 0F 0D 08 0F 03 07 05 04 0B 04 0E 02 03 08 08 0B 0A
+19 C: 6h\xb5=\xbb\xc8K\xb4\xe1wy_O\xbcY\xa3\xb3!\xc34(\x8c\xc4hW\xc4!\xd9iTf}\xd7\xb1\xa7\x97\x80.EO
+   A: 04 06 0A 05 02 0B 07 02 0B 02 06 0F 07 04 0A 01 01 07 06 07 09 09 02 01 0F 0A 08 0A 0D 0D 04 09 0D 0C 08 04 02 0B 0A 01
+20 C: \xa4\xe8\x82\xc3\xe4l\xf0\xc2\xd1@jY:\xb0EK\x88\xd4\x9c\xb5\xce\x89q\xd6W\x91\xb9{',\x81\x9aS\xdfKr\xb3~\xa0\x97
+   A: 04 01 0B 0B 05 06 0F 02 0F 0C 03 06 0C 03 04 0A 0D 04 0B 0A 07 0D 0C 0A 07 03 07 01 0F 0F 04 0F 03 09 0D 04 0E 05 04 0A
+21 C: Q\x9e\xc3\x94Fr^L'RJp*\xca\xb24\xae\x8d0\xc9fX\xce\xd40\x99&n\xb9<\xe8\iH}\xa6\xb6\xb6\xca>
+   A: 0E 0A 0C 03 09 05 0C 0A 02 0E 07 02 03 05 06 01 01 0B 03 08 0A 01 08 03 0A 0F 07 0B 05 03 01 0D 0F 0C 0C 08 01 02 02 01
+22 C: \x9bL\xef\xdd\x9d\x91f\x8a\x84Q#\xa83\x98\xc4\xd3\x84o\xb3\xee~Q\x90i\x8e\xda\x91\xdb\x8a9o\xa4\xc8;k\xee_\xbe\xd1\xc5
+   A: 0A 05 0F 05 0B 09 0B 07 03 07 02 05 0A 05 02 02 0A 0E 0F 07 0F 09 0F 0E 0C 01 09 0D 08 05 0F 0E 0C 07 08 01 0B 01 04 01
+23 C: \xc4\xdf\xd5\xc1\x83\xee\xadU'\xa4\xd0/(\xa1N\xce\xa1\xea\x90\xc2\xb5%\xd3?\xa1\xc78kK(\xbdnx'\x9b\xad'\xb1\xd4\xe7
+   A: 05 07 03 08 03 02 0B 02 02 0F 0D 0E 0F 0E 06 05 0F 04 0C 0F 03 0F 06 0D 07 0D 07 0E 08 01 02 02 0F 08 09 04 0D 03 07 0C
+24 C: \xd5ioV\xd1\xd2h\xdegv\xb8\xad@T\x81\x96\xe6\xdaH\xd5+Bik\xd8\xb7B\x98\xce\xa7g\xe0\x9b\xbc#b*M\x8e\xc7
+   A: 0B 07 06 06 05 07 04 0C 0E 04 03 08 0D 03 0C 03 03 07 01 03 09 01 03 04 0C 09 0A 09 0C 08 0C 03 04 09 06 03 03 05 09 06
+
+=== scrn005 ===
+00 C: @x'\xe8\xb6\x8cH\xd7!n_\xe8\xb1\x85$oc\xe6\xbe\xd2\xbcg2\xd0<{\xd9-5\x95\xbf%n-Nh\x8e\xa2h(
+   A: 0C 03 0A 05 0F 01 0A 09 0A 0A 06 0F 06 06 04 04 06 06 04 07 05 09 07 0D 0E 0A 07 04 0D 0C 02 06 0A 06 08 07 0A 05 0A 05
+01 C: V\x98\xb5\xb7R\x9b1\xe98M\x9f\x90\x8fN\xc1\xbe\xdfI\xaa\xd6R\x89Z\xad\xd4\xe2\xd3\x86D\x92h\xb8\xb0\x9c\xa0p\xa6\xd7\xea]
+   A: 08 04 07 0B 09 01 0D 06 0C 03 0F 09 09 06 0A 01 03 07 06 07 08 02 04 0F 08 0D 06 0E 05 04 0C 0C 08 0A 06 0F 0C 03 03 0C
+02 C: \xd3\xd4\xdf\xb6\xb5\x9b\x97tS\xca\xa4\xebL\x87\x89\xde\xc5b_\x849\xd6g\x9d\xb4r\xc1\x93\xce\xb7N#?\xb3\xc3<\xac\xa4\xe8\xa7
+   A: 0A 0E 07 03 03 0E 03 08 0B 07 06 05 08 0B 08 06 08 04 04 0A 0D 06 0C 07 05 0E 0A 04 0B 02 01 01 06 0F 07 07 03 04 07 0C
+03 C: \xb5:\x93G\x96N\xd2\x8d]ww\xe0oK\xd6\x98\xd8J\xcf?Z6\x8f\xa7\xc6\xde'"\xac;\x88\xe4ld\xf0\xef\x80\xc1\xb9\xd0
+   A: 07 0C 05 0E 01 02 0F 0D 07 03 06 04 05 07 0F 02 06 06 04 0F 05 0B 0E 02 0B 0C 0E 03 07 02 01 0E 0F 05 04 0D 06 0D 05 04
+04 C: \xd0\$\xc3\x94I\x804\xbb\xba\x85D\xdf4-1\xb3\x92(\xa0\xdd\xe1Pa6Ri\xf0\xb2\x99\x85D\xbdd\xa6\xea,\xa6+0
+   A: 04 0D 0D 06 05 08 0B 08 08 0B 03 04 04 06 06 0B 04 0A 0D 0C 07 09 01 04 0C 09 03 02 0F 0A 03 06 04 03 06 0C 03 0A 02 09
+05 C: x\xc5F*\x95\xbbWJk\xd3\xd9,.\xbc\xbf\xdc\xb1=;ng\xb5\xeb6Q>\xc7\x82L\0\xba3\xe3\x84\xa0\x93\xbe]\xcc
+   A: 0E 09 0D 01 09 07 0B 0E 0B 0D 0B 0D 02 01 0E 08 05 01 06 08 0A 07 0A 0C 0F 08 01 0B 04 0F 0D 09 01 0E 02 06 0C 05 07 03
+06 C: 2O\xc1/\xef%\x8a\x9e\xde\x92\x91\xa8\xc0b\xdeg\xb6\xb9)k\xc4\xa1\xef[\x98\xe7(\xec\x91\xe1GV\xae\x8e?8ae0\xc8
+   A: 07 0C 0F 06 07 0A 01 04 07 04 0C 09 06 03 04 03 0D 04 06 02 07 06 0E 06 0B 0D 05 08 04 01 0A 06 07 0D 02 0A 01 0E 06 02
+07 C: \x90Mm\xbeS\xa3\x9fH\x80\xce\xdc|w\xa7\xafl\xcdB`Z\xd9~\xca\xd6\x9bEo\xba\x86\xbf("\x8c\xc1\xcfQi\xa9T\xa3
+   A: 0D 0F 04 0E 0D 02 01 07 07 0C 06 0B 0B 0E 04 0C 03 0B 08 05 08 0D 09 08 08 0B 02 01 0A 03 07 04 07 01 0A 07 0E 0D 0D 04
+08 C: \xd0\xd2\xaf\xc6@\x82z\xd8:<\xc7!\xe5\x9d\xb4F"\xb13\xb0(\xa8\xdbm\x9a]D"\xb3r\xc9\xc4\xecV\x89\x82\x8a\xd6\xd0`
+   A: 04 0C 09 06 02 0F 0E 04 08 0A 0B 03 03 02 01 0A 07 06 02 0F 0F 0D 01 0A 06 0E 0E 09 0D 06 0D 01 03 07 06 06 06 02 0E 02
+09 C: l\x9e&\xd3\x98\xb1#\xf0\xac\xb4>*\xc4m:#\xa1\xccP\xc0B\xbc\x8a\xe0[\xba\xcet1\xe41\xd38\x8e\x9d\x97\x84a\xe3u
+   A: 0A 04 07 09 02 08 05 04 0E 09 04 0B 0C 0D 01 0E 09 03 06 02 08 0B 06 07 02 02 08 04 0E 0A 09 01 08 0D 01 02 07 03 0D 01
+10 C: \x9a\xd6\x8f\xf0\xa4\xe2w\xd7\x838\xeenM\xb3v\xd5\xdfPAE^\x90]\x9c\x9e+!\xea\x9e\xe1\x8f\xdf\v\xb0E\xb2\xde+=
+   A: 01 0B 05 0B 06 07 0D 0A 0A 0B 03 0B 05 09 02 04 0F 0C 08 08 02 06 08 04 0C 09 01 01 0F 0B 04 0C 08 09 09 09 02 07 05 0E
+11 C: \xb9\xbe\xe5\xc4PW$\xa9\x8bh\x91+\x98  Working... \x9e\xecz{\x98\xa6\x84\xd1V\x9a\x89g=\xce
+   A: 08 0F 0D 0E 0C 0A 0E 07 06 04 0D 0A 01 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 08 0D 0E 04 0D 09 01 05 08 04 09 08 05 03
+12 C: =\xb03\xc3\xc7\x81V\xc7\x8b1YFH#pY\x84Izx\xc4\xbc\x9d9ah,"\xccTR\xdaU\x99B\x93\x98~\xd8\xb8
+   A: 0F 0B 0B 07 09 04 0D 09 01 07 0E 03 0F 0D 0B 09 04 08 04 08 0F 0E 04 03 0E 01 0E 06 02 05 09 01 08 09 02 04 0A 0F 0B 08
+13 C: \xa7\x984Mx+\xb0\xaa\x82\xde\xc5\xbc\x807\x8e\xef\xd3+/Lh:p\x8c\xee\x92\xeb9\xb1'D\xcdO\xdfL\xdc\x80D\xcc\xd8
+   A: 0D 07 03 0D 01 07 0F 0D 0E 0E 0C 08 06 0C 0B 08 0B 04 0B 0F 05 0B 05 07 02 0B 03 04 08 0B 05 03 0C 0A 0E 06 09 03 05 03
+14 C: &*\xb3\xc8"\xefC[\xe4\xe7\xef\xdc\x8f\xc7\xe6\xd5%\xbb:.,\x86\xdaC\xe1\x8f\x93\xdb\x83I\xba\xa7O>y\x80\xa3\xe4KQ
+   A: 02 0C 0B 04 0E 0E 02 05 05 06 02 0E 01 01 09 0C 08 0D 02 0E 0F 04 0A 02 07 0F 0E 05 0F 0E 0B 02 09 09 01 08 04 03 01 08
+15 C: vRO\x8c\x94\xa6{\x9b\x92\xa9\x8a+ZrI\x84B\x8f\xd6\xb0\x86\x90\xb1\x93\xe6\xd3|i\x8d\x88\x875Q\x81wE\xce\xc6\xa4q
+   A: 0E 0D 04 06 02 0A 03 0D 03 04 0B 0F 07 0B 03 01 05 07 09 07 07 0C 0D 0A 01 07 0E 0F 0C 07 09 06 08 0F 01 04 0E 06 04 07
+16 C: \xb1\x9d\xef>\xdf`\xe2\x89A\xd7\xec\xedo\xc9]\x97\x9e8\xa5}\xd8\xa4\xb6\xbb\xa06\xbe\xdb\xc9\xc5O\xc7KV\xe8\xa7f\xa2\x87\xbd
+   A: 03 01 03 09 0E 0A 02 0B 0B 0C 0A 0F 09 09 07 03 06 03 0C 0E 0E 0D 0E 01 0C 05 02 05 0F 01 05 07 0C 06 07 0D 08 0C 03 0A
+17 C: S\xdf\xd0\x86\xb6\xddo\x9cv\xdej$f\xe4Z\x7f\x87\xa8RI\xef{\xed\xa0\xba\xb5*>\xdd\xbdEr\x90\xd2\xcc\xa6=\xdc\xac&
+   A: 09 05 08 08 0D 0D 0D 0D 03 01 02 04 0D 07 05 0A 02 0F 02 08 0D 01 0E 07 0C 06 0A 0F 07 09 0B 03 0B 0A 0F 0B 04 05 0A 02
+18 C: \xec\x90\x85,\xde\xd5\x8cd\x98\xe3\xcao\xe95\x84h\xe98\xeag2\xb3\xc5d\xcb+0\xd18fP\xde\x9c\xab\xce\xda$\x87\xc2\xe7
+   A: 0D 09 0C 0D 02 01 0D 06 01 06 09 0A 0A 06 08 02 02 0E 05 0C 06 0F 08 04 06 03 0A 0D 0D 06 0A 0D 0E 0E 0B 02 08 0F 04 0F
+19 C: \xe1\x82b\xbb\xde\xcc\xbc/\x9e\xc9\x8esw\x8dEGwP,VQ\xb6y\xcb\xe8'l\xb1]\xa1\xc48Y\x802\xe2\xd4\xa0\xc2\x97
+   A: 09 03 0D 0D 02 04 06 09 0D 09 08 0B 01 06 0E 04 0A 0E 0D 06 03 06 06 0F 0B 02 0F 06 07 04 09 0A 03 09 03 09 03 08 03 0E
+20 C: a|\xa4\x9cHv\xcf\xeaS\xe0e}jUm\x98\xaeb\x8c\x94\x9f\xaczY\xeck\xccTs\xb9\xe3\x91c\xbc\xa0v\xdar\xbf\xc3
+   A: 0D 03 04 02 0E 0F 0D 02 02 0D 05 0D 09 0F 0E 06 02 0D 0D 0B 06 02 07 0B 02 05 04 05 0B 02 06 09 0D 08 07 0E 0F 09 01 06
+21 C: \xed\xc2\xe0\xcc\xcc\xac&^\xecLkq\xb7n\xda\xbfmb\xd7$\\x8c\xe3\xe8\xeb\xe7D\xa8\x94l5GU\xd7\x7f\xd6qa_\x8e
+   A: 07 01 0E 09 0E 09 01 0E 07 04 09 0F 09 0B 06 0C 0A 02 03 04 05 08 01 0E 05 06 0F 09 04 0F 07 04 0A 0A 0C 04 0E 09 07 0E
+22 C: \x9bGhzt\xcc\xc914u\x94\xa5\xd4Bc\xd2\xedTQ:\xe8s/\x9emS\x88\xa4\x91rJ\x7f\xe1\xa6\x80\xabp\xe9?\x8b
+   A: 01 0D 03 0D 01 0D 09 08 01 01 0F 03 07 0F 0D 0A 0A 0D 04 05 0C 01 0B 09 0C 07 0C 04 02 06 03 04 04 09 02 0C 0F 0C 07 0C
+23 C: y\xe0\\xbf\xa2\xea\x83H\xac\x88\xa7g>\xb8\xd1-\x94\x9f\x96<G\xde{6r\xe1\xe3\x87\xb6%g9-Q\xc4\xd0\x9aZ\x82\xe9
+   A: 0B 04 0B 08 0D 01 0F 0D 0D 0A 05 0E 04 0B 0F 0C 02 0D 0B 0C 09 06 08 0A 0C 0B 02 0C 02 02 0B 05 0E 01 07 05 0B 01 0D 03
+24 C: D)\xd4\xd0@C:\xb2\xd3\xcb\x8b2\xd5\xe9E\xc5dzLh{"\xa9.P\x9c\xa8\xd2\xc2\xca\xbc\xd4\xe9\xe2Z\xdc\x88ZC\xd3
+   A: 0C 04 02 09 09 07 02 0D 0B 04 01 06 0F 04 09 03 02 05 0F 04 05 09 0C 0B 0B 0E 02 0C 08 05 07 09 01 0E 03 0D 03 0C 03 02
+
+=== scrn006 ===
+00 C: \x80w\xa9\xb6\xe1\x91I\xd5R,9U\xc3\xa4HAep-\xc2&\xbd\xe0\xb8^"\xa7\xce{4\xaf\xb8\xda}\xcd\x94\x8aW\xe44
+   A: 09 03 01 01 01 09 0C 0F 04 0A 06 0B 09 08 05 06 06 0D 0A 07 0C 06 08 01 06 0D 0E 05 0E 01 01 0E 0B 04 01 08 05 06 02 02
+01 C: 3n\xde+r\xcb\x91n\xd9\x82cd\xa5\x9e\xda\x82\xf0\xde\xac\xa0\xd1\xed\xbd'\xbc\xa6u6\xa9V"<w\xbf{6<\xdc\xc9\x85
+   A: 01 0D 04 03 0B 0C 0E 0B 06 04 0C 0E 09 0D 0B 03 03 0D 0E 0A 01 02 0A 0A 09 06 0E 0E 0C 05 07 04 07 05 04 0D 09 0C 07 0B
+02 C: \xd6\xbc\xdc\{\xdej\xa1\xbc\xc4\xdaM\x7f\x90\xed\xc9\x9b/\xc7\x84\xf0\xe3A\xa8\xd1$ay*J\x93\x8e\xae\x91\xbb\xc8\xb2n\xd4\x95
+   A: 0D 03 0C 02 01 0D 0E 0D 01 0E 0D 0A 07 0F 0C 0A 06 0C 09 01 04 09 07 0A 04 07 0F 02 0B 0C 0A 03 0E 06 04 0F 03 05 0B 01
+03 C: \x82\\xa0\xe0S\xac\x9f\xeaA7\xdcl\xc6\xa2j]kg\xb4d\xd6Xi0\x9e\xd7p\xefa\xda]\xd3\xb2h\x94\xdc\xd5`.x
+   A: 0E 02 01 09 0F 03 06 0D 04 03 06 0C 03 06 0C 0F 0A 0D 02 0D 0A 05 0C 0F 09 0D 0D 0F 05 0B 04 07 01 06 06 0E 04 0E 03 03
+04 C: Lcz@]#\xde\xd8\xe8\xc3\xd6\xb7)Gp\x8c\xc0\xa0N\x9d|\xac?\x98ic\x9d\xcd\xc2A\xa5\\x85\xb2B\x88\xe2\xa5"S
+   A: 0B 01 03 0F 03 07 01 01 04 09 06 08 0A 0E 02 03 05 0D 05 05 07 07 0E 03 07 04 08 05 0C 01 01 07 06 04 05 08 0A 07 03 01
+05 C: \x88~1\xb1\xbep\x7fza\x81)c\xdf\xed\xb5\xd6\xecy\xd3\xd0\xa3\x93\xca\xdfw\xae*[\x98\xeb\xb8DI7H?\x7fp)V
+   A: 0B 05 04 0B 0A 0D 09 0E 05 0B 06 03 01 06 03 0F 02 07 0D 0A 0A 08 03 02 02 05 0F 09 08 03 02 05 0D 09 0E 0F 04 0B 09 0C
+06 C: /a\x90\x9b^\xb5r\xb4\xb7\xed\xc1\xe5\x91\x9f\x8a\xee"\xdci6e\xdco\xcf\xdc\xc8Rr]f}b*I\x7f|\xe5\xe8F&
+   A: 0F 0B 06 07 0B 04 0E 0A 01 03 05 0E 0D 09 0E 0A 04 02 0D 0D 0A 02 0C 0D 03 0E 06 0C 06 02 0A 09 09 0F 0C 04 06 03 0A 03
+07 C: T_\xe7\xd2\x84\xc0\xad\xd9?\xc3#;/\xda\xda\xcaS\xdc$4\xe5\x85\xca\xder\x87\xb2\x98M\xcf7\xe8T\x886#\x9c\xca\w
+   A: 0C 04 0A 04 07 01 08 0E 09 04 0D 0A 0A 0A 0E 09 08 06 0B 03 0C 08 0F 0E 0F 06 0A 0F 0A 05 0A 02 0C 04 0B 0E 09 09 09 0A
+08 C: \x94\xf0\x95P\xd4\xbeZH\xe7,\xc9h\x9bq^\xa3\xefmg\xd8Zq\xed\xdf\xb9(\xd5\xebi\\x91\xa2\xa81\xcb\x9e\xcf\x81\xd82
+   A: 0F 03 0D 04 07 0C 09 04 06 0D 02 0C 04 0E 09 0F 0F 05 0F 03 07 0A 0C 0B 0F 09 0A 07 05 05 07 05 0B 06 0D 08 0D 02 0C 09
+09 C: y:\xa2\xdbUY\xdf\xb1R^zc\x89D\xb5]G\xef\xa8\x91\xd0JE\x9e'am\xe0\xe6\J\xbb\xe4\xd8\xecL5u\xb6j
+   A: 04 0A 05 0B 02 01 0B 0F 0D 07 01 0C 0F 0E 0A 08 03 0D 02 0F 0B 0B 0D 05 02 02 0E 03 0A 0D 0F 09 04 04 01 06 0C 0F 0F 0F
+10 C: =\xef\xee3\x96\x9d\xa9\xe4f~\xde\x9c\xbd\xee"\xe0\xd0\xae@J\xe6\xa6\xb3\xb5\xbe\xb8n0\x8b5\xd7u\xd53\xc9r6\x92v\xa3
+   A: 0B 0F 05 0D 01 02 02 01 01 0A 0D 0F 0F 0E 05 08 02 02 0B 07 02 04 04 0B 08 05 01 0F 0B 0C 0F 0E 02 0D 04 0C 0B 0F 08 06
+11 C: W|\xa1\xd9?\xb0\x96}<C\xa2\xecC  Working... \xa2u\xaf\xde\xb7\x8c\x89\xa0\x9e\xb4\xe0E\xd5\x84
+   A: 08 02 01 0D 0A 02 01 02 03 01 06 0B 0F F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 01 0F 0E 02 03 02 08 09 01 06 0F 0A 04 09
+12 C: q\xef\x98\xe6X\xeb)t\x7fa\xb6Rw^\x83K,d\x8d\xe8\xbf\x90'T}\xe4\x8f\x947\xa9\x91hb\xb2\xaa\xae\x99\x8fSE
+   A: 0B 0D 02 07 03 06 05 01 0D 06 0C 0C 02 05 02 03 0B 06 04 08 02 08 06 06 09 0D 0D 0D 02 0A 09 0E 0D 0D 09 0A 07 0E 0E 05
+13 C: \xe7\x82\xe8\xbc0_\xdf\x89E\x89\x933\xd1\x95I=\xc3\xd8b"\x97\xd9A'\xe9\xd0%#\x9d/\xe6\x84\v/\x9e\xa6:\x83\xe6
+   A: 0C 06 05 0F 02 04 0E 0B 0B 03 03 09 07 04 0B 0F 0A 07 05 04 01 03 08 09 08 09 0A 03 06 05 01 06 03 01 03 01 04 05 0B 0A
+14 C: \xde\xa3\x87N$\x8f\xaa\xa9@vq=\xdew9\xb9\x97c:^Xh\xc9\xe9vu\xa2\xd0\xaam\xb2|\xa1&h\xed\\xd4\xa7\xb9
+   A: 0E 0D 0C 07 07 0E 0E 0D 0D 01 01 06 04 01 04 0F 09 0B 0E 01 07 0F 01 0F 04 02 03 0D 03 04 0F 0A 0A 06 0A 05 04 01 0A 06
+15 C: \xbcb\xee<9<q`\x86\x96\xe4\xcd2\xed\x87q/\x80\x9eN%\x89\x95^\xd6Bu3A\xefofNa\x92Y\xe4\x89m\xc3
+   A: 03 0F 0D 08 04 0F 0B 0E 06 0F 0E 0C 0B 02 08 0C 0B 0E 06 01 01 0A 0B 06 0E 04 02 0E 03 03 0E 0F 04 05 0C 04 08 0A 0C 08
+16 C: ~cr>k\x91W\xb4\x93U\xe9a\xc2\PS!\xbc\xd4M6\xb7:\x8d\xe4\xb7\xb4\x90ZN\xcf[!fm\x9fOpy2
+   A: 08 03 07 02 09 0E 0B 0C 06 0F 0E 01 0F 02 01 04 0F 0F 02 0B 07 05 06 08 02 04 02 0A 0A 05 05 0A 06 06 0D 02 07 04 07 0F
+17 C: C\xd3\x8b'\xc6\x7f\xe8W\xe2F\x9eq/\x86\xbb\xd3\xee\xbd\x91\x83:\xba6\xeb\x8a\xda\xe6k\x93\x9d9\x85\xe0\xb8\xa4Q\x8a\x8e\x98\xd7
+   A: 05 02 08 03 0D 0A 04 09 0F 03 0E 0B 0D 09 01 0B 03 0A 0B 0E 0F 02 0C 0F 0F 0C 0B 0C 0B 01 01 0B 0C 0A 0F 0B 0D 0F 02 07
+18 C: \\xc6\xda!"\xcdw\xc4\x84\xa86B'>\xa3\xf0\x9a\x96k\xd5\xa5\x849\xadf4/\xdaR\xb4\xba\xbe\xc7\x98\x91$\xc4c3.
+   A: 05 07 0F 08 0A 0E 07 02 03 02 0C 09 0A 05 0C 0D 03 09 09 0E 04 07 03 0F 06 0C 0C 09 02 0C 01 09 0C 06 01 04 0B 09 0A 04
+19 C: 82\xd9s,\xcb\x83\x82\x9f\xe2e\x89\xb6\xe9\xccL/99\xe1\xc6J\xcd9t\xa0q\x81~\x8dGmP\xe7\xc0v,;m\x95
+   A: 06 0C 07 02 0B 02 06 08 09 02 0D 05 06 06 0B 0D 06 03 0E 03 0B 0D 0C 04 09 05 0E 0B 06 01 0C 04 08 0C 0C 06 07 0D 0C 01
+20 C: \x85AG\x85[\xd9\xcf\xbf\xb6{\x83@\xee\xa1\xb0H5^\x9aC\x85\xcb1\xec+\xdc\xbc\xbb7\x88\x8c\xe1f\xa8&G\xa1n\x8ev
+   A: 0E 0A 06 09 0F 01 07 0A 0D 0D 03 02 0D 06 09 08 09 09 01 0D 0A 0E 0D 0B 0E 07 0B 06 09 0E 02 0A 04 09 07 09 08 0D 04 0E
+21 C: \x84\x8e\x95\xc6\xa7\xa22e\xd9?F\xd1\xd3\xeb\xa3N\xcd'\xadV0Q\xe2\xcf\xd6\xdc\xb0\xde\x9b\xaa\x8c^=:q.!|Y\x84
+   A: 0F 0B 08 09 01 0B 05 0F 07 01 0A 07 08 01 03 01 02 09 0A 01 04 02 0A 02 0C 03 0E 0F 0D 01 03 0A 0D 09 07 01 01 03 01 0A
+22 C: J:@\xd8\x93\xa3\xd6&\xeb\xc3\xc1\x88{a\xee\xa8\xe0\xd1\xea\xc0\xafz\xdetl\xc2\xa0G#\xc6ek\x8aXw\xcd\xac\xa0\xb4\xc2
+   A: 0E 0B 05 09 0B 02 01 0E 04 02 0E 06 0A 08 0A 01 0E 08 0A 0A 03 0C 02 01 0C 05 09 03 0F 09 0F 08 01 03 0A 0E 0A 02 08 04
+23 C: \x88\\xf0\xdbL\xee\xca{\x7f\xcf="\x8a\xcf\x9bg\x80\xb4>5\xb4\xcb\x8c\x97\xad\xec}}h\xbcL\x96T\x90\xd4?\xa6\xbd\x86*
+   A: 0E 01 03 0C 08 0E 04 06 09 01 0E 08 0B 08 07 09 06 0E 05 0C 0D 07 04 0D 09 01 05 06 05 05 0B 02 01 0E 0F 08 0C 05 06 0C
+24 C: <\xbd7h)\xd0\xbb\xb1\xf0.\x92\xaf\xd8A%\xe9.\x93k\x96\x8c\xe8u`g\x8f\x98\xc5T\xdaI\xbe+K\xec\xc5\xd48\xab\xbd
+   A: 0B 09 09 02 0E 0B 04 08 0B 06 05 02 0C 0F 0F 06 08 09 04 05 05 0C 06 05 0E 03 0C 09 0D 03 0C 0F 0C 03 05 01 05 0E 05 01
+
+=== scrn007 ===
+00 C: rL\x96\x87\xe7|\xe4F\xc1\x86\x9a\xaf`\xc0\x87\x94\xd7\xe0H\xa0\x9e)\xb6Z\x92\xe3/|K@[[\xd2\xc2\xef~A\xd4\xe9\xbb
+   A: 03 06 0F 0F 03 0A 0C 0B 02 0D 07 0C 04 09 02 0C 07 07 0E 0E 08 04 08 08 0A 03 0F 0C 0E 07 0B 0B 0B 09 04 0F 0B 0B 02 0E
+01 C: \x7f\x8bn\xc7\xb2\xa6Q\xa2\x94\xe0\xa4\x8b\xa4\x8d\xd9\xb2\xa7\xa7\xd0\x8e\xdd\xb4NnYq\xe1.s\xef\xcd\x9d0\xcd^\xc8\xc9\xecf\xbf
+   A: 06 0E 0B 05 0E 0B 04 05 0A 07 0E 0D 0B 09 03 08 03 0E 05 04 09 08 02 0E 03 0F 0A 04 03 0A 05 0D 0F 08 0F 08 05 0B 0E 06
+02 C: +\x8d\xb7\xa9G\x83\x9cB\x93\xdedZ|IMx\xde\xe7=\x9di\xd7l\xc9\xeez\xe2\xab\x80\xe3q\x8b)\xd0Q\xb8\xeb\xbfg\x96
+   A: 04 0A 03 02 0E 02 04 0D 0F 07 07 03 0E 0F 0D 02 07 05 0D 0A 08 0B 0B 03 0D 07 0C 01 06 0E 04 05 02 06 05 04 06 05 03 0F
+03 C: H\x85o\xce\xe6\x80\xde\xe4r2\xab]\xb8o:\xe8u\xab`\xd8ziZ$\x9b\xbe\xaf\xc6Z=\xa7^a\x97\xee23\xd2t\xc2
+   A: 0F 0E 09 09 05 04 09 0A 0B 04 0A 0D 09 0D 0E 01 0C 0B 0D 02 03 0E 0F 02 0B 07 06 0B 0C 01 06 0A 0D 01 03 08 03 0E 0C 06
+04 C: \x84hO9\xcd%\x98\x96\xe2Z^S"\xb0Y\xc3Cp0\xdcB&{\x9e\xd1\x98\x89\xbc7\xafj\x7f\x95\xd2\xd2g\xa8\xe4m\xbc
+   A: 0B 0E 02 01 0C 03 0A 0C 0D 07 0B 0C 01 05 05 0F 0F 0A 09 0F 04 02 0D 04 06 06 03 03 0E 0A 08 03 0B 05 01 06 08 05 06 0F
+05 C: \x8c\xb2(\x7f/\x95\xd7\x86\xd6a\xde\xb2B\x91\xa2\xc7\x80}\xb9\x90\xa3\xccT\xe0\xd8Z\x84\xc2"\xac\xc37\x97\xd7\xb0|\xd3\xba\xc4-
+   A: 02 08 0E 0F 07 05 09 09 02 0F 02 01 07 05 01 0F 08 0E 0D 0A 08 09 0F 01 07 05 08 0C 07 06 03 0D 05 08 06 06 05 03 0B 08
+06 C: J\x9f\xd913Lis4\xabM\xea\xe4/\x9a\x92\x99\x89Yz\x82l\xc1T\xee\xd5\xc8\xbf[}\xbe\xe1\xb3\x8b\xec!\xcc9`X
+   A: 08 02 07 04 0B 07 0D 0C 01 01 05 09 09 09 0C 07 0E 08 08 0D 02 01 0A 02 0F 06 0A 07 01 0F 0C 09 04 0B 0E 0A 0C 0D 02 0D
+07 C: \x89b\xe8\xd2\xd7:/\xb7A\xac8i!\xa93\xe5\xac\xcc+0\xd8l\xec0\xb8Cr\x92rj3\xdaI\xb3\xab\xa7S!\xd7%
+   A: 0B 0B 0B 01 06 05 0A 09 0A 05 0D 06 04 05 0C 07 03 0B 0E 07 02 06 0E 09 0D 09 0D 06 04 04 01 0E 06 06 0E 08 03 0E 0D 0D
+08 C: \x89Y\xb3\xc4`\\xef\xc6\xd7<\xd1\x9b\xeedoFk\xc6\xd9a\x97@\x96\xd8\x8e\x8a\x89r\xc3a\x92\xaa\xb2'\xbfnp\xda>\x88
+   A: 02 04 08 01 02 0C 0D 02 07 07 06 05 09 04 05 05 0F 09 02 07 09 0D 02 01 04 0A 09 09 01 0F 02 08 06 04 04 06 0A 0B 03 05
+09 C: ge\xbb\x96\xee\xb5\xbf\xa7\xa2\xe3\xeb\xe8h\xb9\xaeuU\xd4\xabpBq\xdd\xd9\xc2z\xebG\x82\xdd\x94\x9fX\x9e\x9e,\x8f\x88\x92\xe2
+   A: 0B 07 02 0A 0A 04 0D 0B 02 0F 01 02 09 0A 0E 04 0C 0D 07 05 08 04 02 0E 08 06 09 09 07 08 08 04 0C 0C 0E 0B 01 01 0F 09
+10 C: 6\xe0\xd4m\xc8x\xe9\xeb@\xc9\x80\xb7B\xe8q1J*+\xd5Uv9S\xd1\x99X\xdaH\xb16I\x94\xa0\xecr\xc5\xbcu\xcb
+   A: 05 01 07 0F 05 08 01 0D 0C 02 0F 04 03 02 0A 0E 07 04 05 0C 01 02 04 08 05 06 0F 07 0E 0C 0F 0B 0F 05 0E 0B 03 02 0D 0C
+11 C: c\xe1\x96\xe8\xecf\xb5\x99\x9d=\xb2\xc9A  Working... \xea\xd5i\xbf\x89"22\xd0\xd00\xc3\xa3,
+   A: 0E 0A 04 02 0B 09 03 0C 06 07 02 08 0A F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 08 08 04 07 02 04 01 0A 02 0E 01 08 07 06
+12 C: j\xabV:{\xd5N\xcd`\xad\xccj\x95\xce\xcbY&/\xa3G\xb0\xa2\xe4\xb1\xed\xe5\NzU\x80glR"*\xd4c\xa9\xef
+   A: 0E 0B 0D 08 07 0B 08 09 0F 05 0E 08 0D 02 0B 0F 06 09 0D 0C 03 04 0E 0E 0D 05 07 06 0A 02 04 09 04 0E 06 05 04 0B 09 09
+13 C: =\xe1\xa2hM\xac\x8fvII\xac`\x93\x99AR%\xa6\x9b\xea:\x8f1\xc6\x87\xd5j(Z\xb3x\xda\x96\xea\xa9\xe9%\xc0{\xef
+   A: 03 05 0D 01 0F 03 05 05 08 04 01 07 0B 01 08 07 0E 05 0D 04 04 0C 0D 06 03 0E 05 02 01 0D 06 04 0A 0B 04 0B 08 0C 05 0B
+14 C: \xae\xe39\xe1)\xc2v\xc8\xd2D\xd9\xa2a\xd2\xdd)\xce_)\\xb5[\x92BTb\xb2'\xc7\xb6\xbcu\x96#\xbd\x7f_\x8c\x9cT
+   A: 07 0A 08 0A 02 05 0A 0B 08 04 05 03 0D 04 01 0F 0B 02 09 0C 0D 02 0E 07 07 0A 09 0F 01 0A 0A 05 05 05 04 02 0A 02 08 08
+15 C: /\x95\xe7\xe4\xadzE\x88\xcc\x9f\xe6\xd3\x7f\xe6\xb3\xd7D\xeb\xa1\x9d\xb5\xba\xd9\xaa\xcabyS?\xadN\xb7g\xd3O>\xc4v"\x80
+   A: 09 0C 06 0C 0D 05 0F 04 0A 0F 0A 0C 0A 04 06 0E 0E 07 08 0C 0E 03 0B 0D 0F 0F 0D 04 0F 05 0E 0E 0D 04 06 05 0C 0F 0D 0A
+16 C: \x94\xca\x92j\\xa6\xadu\xb7\x83~2f\xa3-(\xb8@\x99o\x88\x86Ddi:\xde\xda\xc0-V\x89>\xcfO\xc3\xedg\xb1x
+   A: 03 0A 0B 0C 08 0B 0D 06 05 06 05 03 09 03 04 0E 0D 0C 06 0F 0D 03 0A 0C 0A 0B 05 06 0E 09 08 04 04 05 09 0A 06 04 0F 0C
+17 C: \xe2!\x82c\xa6\xaeB\xc1\xe8\xdbM\x99\x96\x8a4\xef\xba\xc2y*\xb8?\xb3\x94\xa8P)\xceB\xe8\xb5\x83\x85\xdePA(\xc5\x9dj
+   A: 0D 01 03 04 08 01 0C 09 03 0F 07 09 02 02 06 0B 06 0F 03 0B 0D 08 04 05 09 07 03 07 0C 0E 06 0C 09 0F 0E 0A 0A 09 0C 0E
+18 C: o\xd19(\xa3l\xdf=\xf0({\x9cvN\x97_\xe8\xeaHy\xe3\xd9:\x8c\xc6<\xdc\xd5zQu%\xc1&\xa8%u"vG
+   A: 08 09 0B 07 06 06 0F 0B 0E 03 01 0D 0D 0C 04 08 0D 07 07 07 0E 02 06 0B 03 0B 09 06 09 05 0C 0C 07 0C 01 0C 06 05 07 05
+19 C: #\x97@\x80\xaf-=:\xa4\x9a\xe4\xafaU~\xe1\xa6t\xc5`\xd2{\xb1\xa7\xdeQ4H,n\x90<H+{\xb5$\x92\xb4\xab
+   A: 09 0C 09 05 0E 02 0E 0B 06 08 0C 0D 03 0D 0C 0A 01 09 06 01 0C 09 08 03 08 0A 0E 0E 0E 06 08 0B 08 0A 03 0D 04 05 03 0E
+20 C: \x85\x8a\xbb\x86xua\xbb~\xc8\xd2~\xb7\xb6&E\xce@\xc8\xc8I\xa2\x9d?4\xee\xa5)3<\x86\xa6\xc7\xaaY\x94\x8du\xb20
+   A: 0C 04 08 0C 05 0D 0C 02 0D 0C 07 03 05 06 0A 05 0E 06 0B 06 0A 0E 01 04 09 07 0E 0C 0E 01 05 0C 04 0E 0D 08 0B 01 01 05
+21 C: \x80~\xdd\x9d\xdc:64\x92\xf0\xa9\xab\xd6e\x98\xc3\xc8m\xc0,\x94d#l\xc5\xab\xcf\xec\xd4s\xc2\x9d\xb2A\xe1(\x87\xcf\x9f\xc2
+   A: 03 09 0D 0C 0D 04 0C 0A 0A 0D 03 0C 09 05 0D 09 09 03 09 01 0C 01 05 03 0C 08 0D 01 06 0F 06 09 0B 0D 0E 07 06 0A 07 02
+22 C: \xd2\xa3J\xc5\xa5\x82\xb4|z#\xe3\x9b[\xb5\x80\xe7\x8c\xe9\xc6\x89a\xa1\xaeX\x87\xe1\xe7r\x97\xafYN5;W\xb9\xa2K\x84\xa3
+   A: 0F 0A 0B 0F 0C 09 08 03 04 0F 0A 08 0B 0B 05 0E 07 0E 04 06 06 0B 06 0E 0A 06 0C 0B 04 08 0A 02 02 01 03 08 02 0F 09 0D
+23 C: m\xe1\xcc%g;\x8b\xc4{\x92\xe0\xb7Du\x90\xe3NM-\xce\xae\x823`\xb9w\xdbn\xf0p\xe3\xdf\xb3\x91*${\xec\xed8
+   A: 0F 05 0D 0B 01 0D 0D 0A 0B 06 04 04 07 0F 01 04 0D 04 0E 01 0B 02 02 0C 01 07 04 0A 08 09 0C 05 01 07 04 06 0D 04 06 02
+24 C: "\xcd:u\xa5\xd5B}\xb7Jg\xe1E\x81\x87\xd3\xb8\x92\xeb\x93J3>\x99Z\xcb\xc0\x95)UQZ*\x80\x88m\xcf\xaa\x9be
+   A: 0B 09 0F 03 03 06 0F 0C 0E 0D 0B 08 0E 08 09 03 06 02 0A 0B 01 05 0B 03 0C 05 01 07 0B 0F 0F 09 06 04 08 07 0B 07 04 0A
+
+=== scrn008 ===
+00 C: \x91\x8b\x8d\x83RP\xeb\x97\xbe\xe4\xb3\xe7NM\xad\xe0\x83.8\x8f+\xb9\x88V\xc38G{\x98\xe3lj.\xc03.H\xa3}<
+   A: 01 05 03 09 0A 01 05 06 05 07 05 0C 0C 0B 08 0E 09 09 08 03 0D 05 0D 03 02 02 0B 05 09 0E 04 09 0C 0D 06 08 0A 0B 0C 0F
+01 C: #\xc9S@)\x82c\x9a\xc64gd\xd5\xb9m\xca6`+\xa5p\xe8}@L#^\xc8|\xa6\xf0X\xdcU\xe9}\\xd1\x99#
+   A: 0D 09 08 0C 02 06 0A 09 05 03 0D 04 06 0A 0F 03 01 05 09 01 08 05 0E 0D 04 0F 0A 0E 06 05 0D 04 0A 05 06 09 0D 0C 0D 0A
+02 C: aVZt\x9bS\xd9%V\xe8\xaf$\xd0}^\xb5\x86\x97%\xbf\x82\x8c-\xe3O\xa8\xb1\xc2/~U\xa6\x80\xba\x92\x90#\xeag\xe9
+   A: 0F 02 03 0F 04 0E 06 04 09 0B 01 0E 07 0A 0A 0D 03 09 0C 01 07 09 02 0E 02 03 0F 0B 07 03 06 06 0C 07 0D 06 07 03 03 0D
+03 C: \xc52\x83\x9f\xbf%\xa2\xcfa\x81\xcf*Z\x8a\x8c2\x9b'\x945\x87\x974q\xe3\xe71\xb0\xa5>6I\xc9\x8c\xec)]\x97\xeaO
+   A: 01 05 0F 0E 0B 0D 08 09 06 08 05 0B 0D 01 03 0B 02 0C 04 0F 0D 01 04 04 07 08 01 08 0A 0C 04 02 04 0C 06 01 05 02 06 06
+04 C: \xc2*j.\xa8>\x9b\x97\xa9D|c!oi\xb8\x8dL\xdf\x84\xe8z\xac\xb2\x86\x89\xbd\x943\xb0\xabh\xf0\xe2s\xa3\x83\xb35(
+   A: 07 08 01 06 06 08 02 0D 09 0A 02 01 05 06 08 07 03 08 04 07 03 0A 05 0C 0A 01 02 01 0C 01 01 05 05 09 05 0F 0E 0E 06 07
+05 C: wJ\xbc\xafUG\xbd8\xa2\xc3^w\x88\xac\x80\x87\xca\x96\xa5\xd0\x9f\xa4YM/J\xdc\xeb\xe6\x97+\xd3\xb3O.\xe3\x7fk\x93@
+   A: 04 02 07 0A 06 04 0B 0A 04 0D 04 0B 0F 03 06 0F 03 04 03 06 0A 0D 0E 05 0B 08 0E 01 01 06 02 0B 04 0B 0A 0B 05 03 05 0D
+06 C: \x85\xb4w\\xab\xb4\x889aU\xc6k\xb3m\xd1:\xc2\x9d\xb9LF\xb1\xe2\xbf\x87iU\xd8\xeb\xc6r\xc6\xee~\xb24\x90Or\x8a
+   A: 01 07 0E 09 0B 0E 05 0A 06 09 0B 0D 0B 0D 01 03 0E 02 01 08 0B 01 04 0F 09 05 06 05 07 04 03 0A 0C 05 03 05 0C 0A 08 02
+07 C: .y\x80\x86\xac\xf0\xbeEvN\x93\xb7\xe22|~<\xbc\xcc\xa1\xda\xbe\xb2\xa2\xc0\xa2\xe9\I+H\x84\x80z@\xd8\xc2\xb0\xbc-
+   A: 05 05 0D 02 08 0E 03 02 0B 09 07 0F 0D 07 0C 0D 09 0C 03 04 0F 08 0B 0C 02 07 09 07 04 01 0A 0A 0F 05 09 06 06 09 08 06
+08 C: 66\xcb\xdb\x8d\xac*_:\xe8\xd4\x8d\xac&\x9a\xde\xc7G\xd9\\xebObe\xceA\x7f*\xe2\xdf\x97\xa5\x90t\xe7&\!\xb8\x94
+   A: 08 0E 0B 09 03 08 0E 0A 03 0C 07 0F 04 06 09 03 02 08 07 01 02 04 02 01 0A 04 04 0C 0D 01 05 01 05 05 08 02 0D 0E 0F 0B
+09 C: \x80\xe5l\x85\xe9\x84|\xe1\xb3:\xc4\xa8x\xc6:8{:\x95\x93V\xc79E\x8a\xed\xad\xad\xa2{\x82F\xa5\xe6G*t\x84\xbbq
+   A: 01 0C 0F 06 04 0D 0E 0F 06 0D 04 02 0E 0A 0E 03 09 08 08 08 0E 0A 03 0E 07 06 03 08 03 0D 04 0C 07 04 06 0A 0C 02 08 0B
+10 C: tEr\xd4R\xc6E\xe2\x82Y!\xd5\xa1\xde}IY@\xaa\xdb\xce\xcf\x9b\xd3XJ\xb4O=\xa8\xee2\xedz.\xbc\xb2\x8d9\xe1
+   A: 0D 01 0B 03 0B 01 08 0D 08 09 04 04 08 05 05 01 04 09 05 06 09 06 0B 06 01 09 0E 06 07 03 0C 07 0C 05 08 08 07 02 0C 01
+11 C: M'\xa2\xab4rv\xb3:\xc8V\x7f\xa9  Working... \xb9zQ\xb0\xbeQ\xcd\x88\xaf\xb3\xb4*\xd3\x98
+   A: 09 06 05 0B 0E 0E 07 06 0D 04 0E 0D 06 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 01 07 0A 03 04 01 09 02 0F 03 0A 01 08 0E
+12 C: \xbe\xdd\xd1L\xa3\xae\xc3p\xaeT\x8f\xadr\x8f`\xca@\xed\xdfX+ngI\xb1\xcfq@+@1\x88$\x81G\xe0\xb1#\x89J
+   A: 08 0C 0C 0E 03 04 09 08 0C 01 0F 01 09 02 02 0D 0D 02 06 03 0A 01 0F 02 04 02 0D 0A 05 0F 02 07 09 02 0C 04 06 07 01 03
+13 C: \xa7j'\xc6\xca\xc7s\xec/\x9b\x97Me\x9f+\x8bKs\xe7\xd2d\xe0(r\xae\xde\xc3z\xb6\xa6\xd9\xedJ\xcf\xb6\x9fU\xd9\xe0W
+   A: 05 0E 0D 03 05 04 0D 07 03 06 08 0B 07 0F 09 04 05 03 0B 04 07 01 07 06 02 0A 08 08 0C 04 0C 0A 03 05 0B 05 0D 0D 08 01
+14 C: \xe5\xeen~\x84J\xcd\x96\x80\x85QSK\xbd\xcd\xbe\xa5[\x7fq1\x90\xe0\xb3\xce\x99d\x98!\xdd\xd8\xb0\xdb\xdeS\x9b\?\xa6+
+   A: 06 07 0F 01 06 01 06 0C 0D 05 03 05 08 0F 0F 06 05 03 0D 05 04 0C 0A 0F 08 0D 0A 0D 0B 0B 06 07 05 0E 0D 06 0B 08 04 05
+15 C: 3>j\x82\xe6![@\xa74;{\xbd=K\xd0dR\\xa4\x87\xc1wV\xa4\x90\xbb>\x87w+\xe3!\xc3\xcb3\x8e\xde\x9c\xa1
+   A: 0E 04 0A 0F 0F 09 09 06 0C 01 0F 0E 01 01 05 0E 0C 0A 01 02 04 0F 06 02 06 02 01 0D 05 09 0D 05 0B 0B 0B 0A 05 09 0B 0A
+16 C: )T\xbdY\xe9\xb6z\xc7L\xd5\xa9vt"\xecE\xcc\x94B/\x8a\xe3\xbc\xa4\xcfwA\xef\xf0A\x9b\xea\xe5\xddS7c\x89\xef\xa5
+   A: 02 05 0C 0A 02 0D 0E 02 08 04 0F 02 03 0D 09 0D 07 01 0C 09 0A 08 07 08 0B 08 02 03 09 07 09 05 06 01 02 0C 0A 0E 0F 03
+17 C: s\xbd\xca\xce?\xd0\xea\xe8p\xd9=*h\xc5\xe9~\xa9L\xe3h\xe3=t)\xd4\xdb\xaa\x9e\x98\xa9\xa5TiY)^\xeeoaN
+   A: 07 0D 0C 0D 07 0E 03 04 09 0D 0B 0C 0A 05 01 0C 0B 0C 08 0A 09 07 03 0F 0B 01 0B 09 0D 08 09 0C 04 02 0A 0C 0B 04 04 0C
+18 C: @\x95\xe7K7\xeb\xef\\xa5\xab\x91X\xa3q\xcb\x9a\xe6\x97\xb6J\xde{\x91\xd5m\xe6\xd7W\xd5\xae\xab\xed\x9a\xc4\x96dS\x86>\xc9
+   A: 0C 01 0F 07 02 07 05 0A 0C 0E 09 0B 04 02 05 07 0B 0F 0B 05 03 02 0E 0B 01 0D 08 09 0D 01 0B 0E 0A 03 04 04 05 0A 04 0B
+19 C: [\xed)\xdd\xb2\xbd`\xdb\xe8\xbf\xd2z\xb1\xad\xdd\xa1&5u\xebBa\xe5\x8f5o\x89s>\xc5\xed\xcc+\x8d\x98\xe8\xbec\x9f\x8a
+   A: 05 0B 04 07 06 01 02 0A 01 0A 0C 0F 04 01 09 07 0A 04 06 07 05 05 0C 08 08 0A 09 09 04 0A 0F 08 0D 05 0E 08 04 01 04 0B
+20 C: ]\xb8\2c\\xa8|LH\xb4|SC\xc17\xce\x87\\x99\xcf\x9a\xba\xc5\xd9d\xce\xe4X\x9b\xcb\x9b\xa7r\x8f\xbbt\x99\xdbI
+   A: 0F 0A 0D 0E 03 01 04 0E 0F 03 04 0F 0E 03 08 0D 0B 02 0C 0E 07 08 03 0B 0F 0A 0F 04 05 0D 03 07 0B 03 0B 04 0F 04 0B 01
+21 C: :Z\xa2\xbd\xb6-}\xc4\x96P\x85eK\xafuN\x98\x8c\xea\xaa\xa0\xc3\xab;\xd2\xd4\xd64@\xb9\x8d\xaa\xd05L\xcf\xc0mY\xa0
+   A: 04 0B 07 09 08 09 08 05 05 06 02 07 0F 07 09 07 07 02 0C 0B 09 03 04 06 05 01 0A 05 0B 05 04 08 0C 05 07 0C 02 09 05 0E
+22 C: \xe5\xb1\x89dMtg\xa6\xac\xaa\x8eu\xb0D\xb7\xb9\xbe%\xb0e2v\xd7\xea\xdd\xdfS\xcb\xdf\xbc\x98'p\xb2\xec\x9b\x8b\x8b2\xd2
+   A: 04 01 03 03 04 0A 07 09 02 09 08 05 0C 0A 0E 0F 08 0C 01 01 08 04 06 06 05 0A 0F 05 01 05 0B 0C 04 02 04 02 0F 09 0F 06
+23 C: >\xb0\x9ewt\xc0\x89\xe2\xe2\x97\xcf\x8fm%\xe7\xea}?\xbfZ\xbf_\xa2\xa7?\xd4\xeb\xdf\xc0\xcb\xc7\x8a\xce\xba.S\x89V%p
+   A: 01 0A 09 0B 0E 03 0A 0B 08 0C 0F 03 0D 02 0C 03 04 01 0B 0D 02 07 0E 01 0C 01 08 0A 0C 05 01 0A 0A 02 08 08 05 06 07 0D
+24 C: S\xacg\x87\x854\xd3\xe2{u\x9cG{q<rp\xb6\xa8\x87P\xec\xc4\xe25\x90\x97O\x88\xebYy\x86\xe2e\xa9s\xc9\xa0E
+   A: 0E 03 05 09 06 04 0E 0B 08 09 09 07 08 07 02 02 08 0C 0B 07 0A 0A 0C 0F 05 08 05 06 05 0B 08 03 0B 02 0D 0B 06 0E 02 09
+
+=== scrn009 ===
+00 C: l^r\xbc\x81\xc5u\xd9\xd5\x97\xb5\xe1\x8c-*[]N\xd7Bb?\x93\xcb\xcaxy\xe0W\x9a\xe8\xa9i!{\xc8\xaf$9\x9c
+   A: 03 0A 03 06 0B 06 01 0F 0A 02 02 0C 07 0E 04 05 0B 0E 0E 0E 0C 0D 07 0C 0E 0E 08 02 06 01 0B 01 0F 0D 0D 01 0B 06 03 0E
+01 C: \x80\xc8\xb5f\x8c\x90\xa5\x97Cw9|S\x8e\xe3\x86\xc8\xd9\x94dO\x80;\xae~I\xce\x93\xd3ybG7n%\x83\xe3e\xc4\xd4
+   A: 02 0C 01 0C 01 08 05 03 01 05 02 0C 0C 01 0D 03 09 03 07 0B 0D 0C 07 08 0D 0B 0F 06 0F 08 02 03 0C 05 0B 08 06 0C 03 03
+02 C: \x88\xdd\xbdI\xd1\xd5\xb7\xc6\xe4\xa1\xba.p)\xb52\xe3@\x812\xee\xa0\xb7B\x85FS1\xc9\xeb\xb7\xb6\xc0[O\xeb\x90\xbab\xac
+   A: 0C 06 0A 0C 08 0A 07 06 03 03 09 04 03 01 06 0A 06 0A 07 0B 01 09 02 01 02 06 0D 06 0E 02 04 02 0E 09 07 05 05 07 0C 0C
+03 C: \xcd,\xe2Z}=z;\xafA"\x97\x8am\xc48\x9b\xcfV\xc8Dc\x94\xdb\x93)\xb5\x88\xa5FW\x7fU\xd0r%\xdb\xad\x93l
+   A: 0C 04 08 05 09 0B 0D 06 07 08 09 0C 0F 0C 01 04 0B 06 0B 0E 06 0D 0E 04 08 03 08 0B 06 03 0F 09 01 01 01 0A 06 0F 07 0E
+04 C: |Ww2S\x992\x97\xed\xd8\x81f\x96Jz\xac\xae\xd3\x9f_\x91dx\xd5\xbel,8~\x95\\xf0F\x8bxo\x88W\xcc\
+   A: 05 05 04 06 0A 07 0E 05 06 01 03 0E 06 05 03 09 01 0A 0D 0B 04 07 04 06 09 0B 03 0E 06 04 0E 0F 03 0E 0C 0D 0D 01 08 01
+05 C: \xbfew\xc3\xbf<#cxx^\xd7qi\x80\xd9c\xc2\x8d\x91aFW8*\xcacui\xddb~\xe2\xbe\xd3n\x8aF\xc2H
+   A: 03 07 0E 0D 0D 08 0A 0C 0F 08 01 07 07 02 04 08 0E 0D 01 0B 0F 01 0D 0A 01 09 08 0A 06 07 08 08 01 0C 08 0E 01 04 0E 04
+06 C: &JjR\xd9{^c\xde\xdb4\xa7g\xab\xa0\xb1\xda@tdI\x94\x95\xf0\xc5\xd3od\x86\x96M\xc7I9*\xef\xa5kB\xe2
+   A: 02 0F 0A 0E 07 04 0C 0B 0F 0D 08 07 0B 07 03 09 0D 06 09 08 01 03 0F 03 0F 0B 0D 0C 0A 04 03 0F 08 05 0E 07 0B 0E 0B 0A
+07 C: \xde\x9aE\xb6\xe1\x9d\xb2mW\xd4\x9e\x88;\x86\xcc&\xb6:rG\xc1*y\xb66\xe5.o\xdb\xbb\x81\xb1ZU\x98.\x9b\xcbh\x96
+   A: 03 01 0B 04 0C 06 06 01 0C 09 01 06 0B 0A 04 06 09 09 08 0E 01 0B 0D 05 05 01 03 04 04 09 06 09 0C 07 07 04 03 0F 0B 0A
+08 C: ?'O\x99\xbd*gl|\xd0\x99B4\x90\xdf\xee\x96O\xa7`\xce0>\x867^\xbc\xb7\xd4ut-Z9eSm\xda\xc8\x9e
+   A: 0C 01 01 02 0A 0C 04 0E 04 05 05 04 01 0F 0C 09 01 02 04 08 04 0A 0D 0B 04 0B 0D 03 03 08 08 05 09 05 09 01 0B 01 09 04
+09 C: V\x8e\xe6\x87\xda\x94\x95\\xa1c\xe22\xa2\x85W\xc1M:r\x87\xaa\xdb\xedqZ\xd1\x8b\xe6\xd88X\x87\x83"!h\x9c\x9ah%
+   A: 01 04 0D 0C 08 01 0D 04 01 0C 0E 06 0F 01 07 02 0C 07 08 01 0D 0E 04 03 06 0C 0B 0C 09 0C 03 0B 07 05 08 07 09 08 02 02
+10 C: \x89\xc4\xc4\x91\xc0)bNz?q&\xaa\xb2L{\x92\x8d&\xb9\xd8n)\xb0>vg8\xd5\xe5\xe9:%\x97E\x8c[\xb5)\x8e
+   A: 0A 0A 09 0B 0E 07 04 04 03 0E 05 03 0F 0E 0C 03 0C 0B 02 0D 0A 0A 08 04 04 04 07 0B 04 0F 0C 01 0F 04 08 0D 05 0B 06 01
+11 C: Q\xa2\xe4^\x9c\xea\xe9U\x92y:Gm  Working... \xd7sK\x8e\x85G$3FN\x9d\xac\xf0\xba
+   A: 0C 0B 06 06 0D 04 03 0E 0F 07 0E 01 0E F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 07 05 0D 06 0B 0C 02 09 05 09 07 05 03 0D
+12 C: \xe1Ht$\x9f~\x9d\xe7q\xb0\xbe\xab\x90e\x8cWkt\xb0\xb7p\xda\xd9\xc2\xe2\x86\xbc\xdb\xdd\xbd\xd3pQ\xe4\x84O_\x84V}
+   A: 05 0E 0F 02 06 01 07 04 04 07 08 05 02 03 0B 0D 09 02 0F 0D 0F 0C 0C 0A 08 0B 04 0C 07 06 07 0E 0D 0A 0A 0A 08 03 05 01
+13 C: q\x9a\xdfN],\x94wU\xd2\xe0~\xe0\xa5\x9b\xe4\xd0_\xaf0\x99/\xae?\xb91e\xa4\x86\xd9\xd3Qg\xe6\xc8\xa5\xaa\xb3'\xe3
+   A: 05 01 0A 0A 09 0D 01 0E 09 0A 0C 0B 0F 08 0D 01 02 0F 08 08 0D 06 06 0A 01 07 0E 0A 0E 05 02 08 02 0D 0B 07 02 02 06 06
+14 C: \xf0c\x80\xd5\xadd[{\xe2\xac\xbf\xb6\xaa\x86\xa6T!\xe6X*i]\xab\xc0_\xce`\xd8\xc2\xc23PA\xc5]F788\x86
+   A: 0A 06 06 0D 06 0F 09 09 05 0A 02 04 0B 0A 01 0A 08 08 02 06 0E 0F 0B 0E 07 0D 07 0A 09 07 0B 08 03 0D 08 0D 01 08 02 09
+15 C: ,\xbf^GJ\xcc\x8aT\xca\xd6m\xd8\xd0G\x9d\xc0_\xb4REa\xa5*\xd3\x81\x81\xa6<\xa1\xa5?\x91\xb6\xa1\xbe\xd0\xb9\xbf\xd8\xcc
+   A: 02 0D 08 0E 01 06 04 08 0A 0A 06 0A 0A 0A 08 06 0E 05 0F 07 0C 02 05 03 06 08 06 0D 0F 05 03 08 0C 0C 01 04 0B 0C 09 0A
+16 C: \x84-\xe6\xd8)\xac>\xec\xc66,*0\xb5t\xa5fY-hp\xb1\xc8DNU\xe6&\xaf\xc2\xea\x81\xab\xc5$\xe5U\xe6/C
+   A: 0F 0C 03 05 08 03 05 0D 08 0E 0B 06 01 06 0B 06 01 0B 01 0E 02 03 02 0D 0B 05 06 03 0E 02 0F 0F 02 03 08 0F 0C 0C 0B 0E
+17 C: \xb4\xf0/\x85\xa4W\xc8\xc5w\xc5\xcbK\xafX\x88\x9c\xcf\x82z_W\xaa?\x99?\xc8\xa6cj3\x91\xbe\x954l\xcc\xb3p\xbe<
+   A: 0B 03 0D 09 02 03 08 0A 0E 0B 0E 0D 05 0B 02 0D 0D 01 01 0B 01 06 08 0D 05 0F 04 0A 09 0F 04 01 04 0D 0D 05 02 0A 0D 0E
+18 C: \xdc\x85o\xd6\xc1\xb0\x80\xce\H=\xd2&@WV\x8dGr\xc7U\xaa\x98\xb4]\xb6\xbd\xac\xa8\x9f8!\x8a\x84\xa6\x82\x8f9\xebQ
+   A: 0D 01 07 07 08 04 02 0B 02 04 03 06 02 0C 03 04 01 0D 02 07 0F 0F 0D 0B 02 08 08 06 01 0F 09 04 03 07 03 0B 06 05 08 0C
+19 C: ~3\xd4B\x87^a\x87!J\xd7K\xa1\x84x=\xad\x87\x95\xc8y{]J\x8a^\xd2Xj\xc6d\xd1sic\xea\x93+\xe1\x86
+   A: 04 05 0A 04 02 0D 05 0A 07 06 01 03 0C 08 02 0A 0D 05 0F 01 0D 05 0B 0F 0A 09 0E 0A 04 07 02 08 06 0D 0E 0B 0A 03 08 03
+20 C: ?^c\xef-\xda}\xb2K\xe8J\xe6u\xc1S\xb3p\xd3\x8bCWu\xa4J\xe6\x9d\xcdP\\xc7\x82\xd6\xd5\xc1\x89Xg_7\x9b
+   A: 09 03 06 02 0C 04 0C 0F 0A 03 0E 0C 0E 02 0C 07 01 04 05 01 05 02 0D 09 0E 0A 0B 03 06 07 0D 0D 02 0E 03 03 0B 08 0F 0A
+21 C: \xe5t\xe6\x9cCD_L\xcd\x86\x8bI%\xa6\xb0B\xa61\xb2\xac\xd5\xa8\xc5\xd5\xb7\xbaq\xe0\xaa\xefEH\xd8\xf0\x88A\x93KR_
+   A: 05 06 08 0C 0C 08 0F 06 0A 04 0B 0C 09 03 06 05 06 0F 07 01 08 04 0D 09 05 07 0E 0C 04 01 0C 03 04 08 0A 06 06 0E 07 0D
+22 C: \xb7u\xdaN\xd2E\xe8\x86\x80'o\xb0l\xe4{t\xb0\xc7\x9cS?F\xbd\xc2P\x81\x82f\xda\xdb\xca\xd7@oJ]\x8a\x8e\xe2\x81
+   A: 05 07 08 0E 02 08 0E 07 0D 08 07 05 06 0C 0D 03 0D 0D 07 08 03 09 05 05 09 0D 01 0F 05 0C 06 04 06 09 0A 0F 0B 08 07 0D
+23 C: \x9f,\xa0\xedm\xcc\xd5t\x8c\xeec\x85\x81h*\xbdb\xe2\x9e\xbd\x81\x8c|{C\xd1\xcbJE\xad\xd7h\xc3\xc1+UC\x8fv\x9a
+   A: 01 07 0B 01 09 04 07 0B 07 0F 07 05 02 0F 01 07 07 07 0D 0A 09 07 0E 0F 01 05 05 07 02 0B 02 01 0F 01 0B 02 04 08 08 05
+24 C: |\xd91\x90\x88\xb32U8j)\xbf\xbc\xc37\xc8\xc6>K\xa4\xd3H3\x9fs\x96b&\x84U1\xd9\xa6L/t{<{\xab
+   A: 0F 0E 09 02 04 0C 05 0F 0D 08 03 06 04 0C 0C 0B 01 08 0F 06 05 04 04 0F 08 0B 09 0B 07 04 03 0C 0E 09 02 06 0B 05 08 09
+
+=== scrn010 ===
+00 C: Q\xca\xe4L\x88\xa2u\xea\xa2\xcc\x80N\xeeX:\xcbAe\xbd\xe1j\x8dm#k\xa7\x84D\xc3q\xa6/o8)]\xe0\xb2\xcaB
+   A: 0D 0B 0A 0A 02 0F 02 0E 02 0E 0B 02 0E 08 0E 02 06 06 0D 0D 08 04 0A 05 02 07 0E 0A 0F 0E 09 01 05 05 0E 0A 0A 0E 0B 0A
+01 C: X\x94E\xc4=2\xee\x83\xe3\xd8\xb1\x96_\xc2\xeekOm3\xd8w\x8d`?\x91\x9c\xa0X\xb9\x96,\xa5\x87B`\xaeu\xd8\x81\x9a
+   A: 0B 04 0F 07 06 04 09 01 04 0D 0A 0D 0E 07 0A 04 04 07 0C 02 04 07 0B 06 0F 0C 0D 05 0E 0A 0C 01 07 0B 09 06 0E 0E 0A 05
+02 C: A\x8f:\x8a\:#|\xa6\xe6\xc6\xb5,s\x92\xaf8\x84F\xdfE-\xc1\xe7qj\x9e\xecb\xa2\xc7\xee\xc4\xae\xad\xdd9\xd3\xc0d
+   A: 0F 01 01 0E 0D 0E 04 05 06 0C 0A 0D 02 0A 01 07 0B 03 06 0B 0D 05 09 02 0B 0D 09 0C 08 0A 07 0F 05 07 0D 08 08 04 06 0D
+03 C: {\xbel\x95\xc7%<pa^6\x95EXTI\x86\xc7\xa9h\xc8_\x95L\xe2\xe2\x8b\xda_`tP1\xc90T\xa8\xe8\xb6\xd9
+   A: 09 07 04 0C 05 0F 04 07 04 0B 0C 09 06 0E 07 09 0D 06 0C 04 0C 02 08 06 0E 06 0E 09 0F 08 0B 06 01 09 08 03 0C 01 0B 0A
+04 C: \x94\xe4\xbe\x95W?\x96Hf\x96\x90\x920o3t\xa3\xb5\xe1\xa2\x88#\xabl\xa3{\x82\xed\xbb\xe4A\x97\xed\x8a$\x9d5g|`
+   A: 0D 07 07 04 0D 09 02 02 02 0C 09 0B 04 06 08 09 06 05 0A 04 0F 04 06 01 09 08 07 0A 0E 03 04 0D 0F 08 0C 03 01 03 0C 0C
+05 C: \xeet\x80W*\xe2dA\x82!\x8e\xda\xed\xa1C0\x8fc\xc2o\xac\xc2{\x82X\xedk\xe2\xa1L{B\n\xd7\x9b\xa2^\xa1V
+   A: 08 0E 01 0A 0C 0B 01 05 04 0B 0A 04 0D 0A 07 02 08 09 0C 01 01 08 05 0B 05 0E 0B 0D 02 0C 06 0B 0B 0B 06 05 08 08 01 0D
+06 C: \xd54\xb3kkDj\xb7\xd32\xa8\x820\xb0s\xa6\x97@\xc3AJ\xd3{hP\xbb\x8cnD\x9e\xec\xd8'\xd5\x8d\xe1\xb8\xc1Ub
+   A: 09 06 06 0D 0A 0D 0B 0F 0E 06 0D 02 0E 08 08 05 04 01 0F 02 02 05 03 0C 0C 0F 04 0D 04 0B 0F 0B 09 0A 03 0E 05 03 0B 0A
+07 C: u=\xc3\xe7Cx22\xe5RF\xefv\xb0OA\xbb\xac\xbb2\xc4\xae=\xa3\x81\xd4p;\xaa4\xcd\x8f\xd7Rm\xd8Q\xc0\xc4~
+   A: 09 09 0D 02 06 02 06 0C 08 05 0C 02 0B 08 09 0A 06 0E 06 0D 07 04 09 0F 0E 04 09 0D 0C 0F 01 08 08 0A 03 0A 0E 0A 0D 0E
+08 C: \x85\xbc\xebf\xcf\xe6\xb0\x9e\x87\xe4\xcd\xc4\xaa/\xeci\x86sy\xd9\xe2\xb7e\xad\xa62\xb8x:\xd6\xaa\xc6\x9c9\xd4_\xd4\x87\xbb\xc9
+   A: 0B 04 0D 0C 01 0C 0A 09 0A 06 06 0F 0E 0F 0D 08 09 01 0C 05 02 0E 0C 05 0D 0A 02 06 0D 04 0C 0F 09 08 0D 05 0C 06 0E 05
+09 C: \x98(\xd3\x88'\xc3\x90\x9c)$HvGB\xc0,qt\xdd\xea\xc6\x84\xca*\xd1+`V\xdd>\xed\xc4\x87\xbd\xb4\x85\x8e\xd0\xb2F
+   A: 09 0E 0F 09 05 0C 05 07 06 04 0B 0A 09 07 06 0E 07 02 0C 03 0C 05 02 02 08 06 0C 01 05 05 0E 0B 0B 07 05 0F 08 04 0B 0E
+10 C: \xa3\xd6\xd9\xbaz?z\xbe\xb9fb\\xb7\xb3Fj\xba\x96\xbdR\xce\x84C\x89Lz\xc4\x98\x8a\xc8W=O\xa9$\x96S\xd1\x8ez
+   A: 04 04 0D 08 01 0B 02 0D 0F 07 0D 0F 0E 0F 07 0D 08 01 02 01 0B 02 05 01 01 0B 06 08 02 06 0B 0F 0A 08 08 01 02 0A 0B 07
+11 C: \xe1\xf0\xda19\xe3R3H\xe4\xd3\xac\x83  Working... <b3\xafd\xec\x8d8\xdf\xef\xcc??\xb5
+   A: 0B 02 0D 06 03 0F 04 09 05 06 05 03 0B F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 06 02 01 0C 04 06 07 0D 08 03 0E 0B 01 0A
+12 C: Zz\xda\xc1\xd0\x9f\xbd\xd4\x9cEM5{Eq?\xdf.\xcc\x84\x9c\x90`\xbb\xd1!\xa3Y\xc3)d\xe8'DET6L<\xc8
+   A: 08 0B 01 08 0D 0D 05 07 0E 02 09 06 08 0A 01 07 0C 08 09 0D 0C 0B 0A 06 0E 0F 0E 0C 07 06 03 08 0D 0D 0A 04 0D 09 03 08
+13 C: b\xd6d\xbd\xc9\xc4\xe2\xdd\xb2\xb6Gi\xa2\x9ex\x98\xc9\xe3Q\xc5X\x9cl\xe7G<\x83P\x8bW\xdb\xc3\xa4@,\xd78ToP
+   A: 0D 0D 04 05 06 08 0B 08 08 0D 03 0D 0D 03 08 01 06 0B 06 0D 0A 02 01 0A 0E 01 05 06 03 08 03 09 0A 0B 06 0A 08 01 0F 0F
+14 C: \x815\xe7f\xc0\xd1\xccdu\xbff`x\x82\xa4\xca|\x83Kew\xda\x7f\xce\xac\xa9K^\x92AV;\xa3vdl\x91\xb7\xe3\xd6
+   A: 09 04 06 03 09 02 04 05 01 01 05 0E 05 0D 03 02 02 02 03 0B 04 01 08 01 0C 0C 04 0B 0D 0C 05 07 06 07 06 03 0A 09 0B 07
+15 C: \xeaqDV\xf0(o\x8624\xb3\xa1d\xe0\xa4\xdb\xee\x9b1\xca\xbf`\xf0\xcf\xc4\x7fOc?\x96;u\xb1AJD\x84\xc6}\xe6
+   A: 09 08 0E 0A 0B 05 06 08 0E 02 03 0A 02 07 01 04 09 02 0D 0A 0B 0C 08 09 08 06 0C 0E 0A 02 01 01 0F 0B 04 01 07 04 05 01
+16 C: \xa6H\xab;:\x89\xcfb_\xcb\xc1Y\xcfe\xaet|\xe7{\xc2\xbc6:\xec\xda\xa4F\xb5y\\xd8|m\xea\xba\xa6\x8dB\xaf\xe8
+   A: 05 0C 0C 09 08 06 04 08 09 02 02 0E 05 0A 01 0D 01 02 0A 08 0A 05 01 0D 0E 07 05 09 06 0F 0E 0D 0C 01 01 09 01 0C 0A 07
+17 C: \M\xd2!i\xc6\x80X\xd1sVo\xed#Tfq\xed\x99\xc4\x89\x99\xb6\xdb\xdd\xc8@4\xa4'K+\x80k\xe1\x9dH\x9bSb
+   A: 0D 0C 02 08 07 06 0D 07 02 03 09 0B 0A 0D 0A 07 0C 0A 0E 09 09 09 0E 0F 04 0B 07 0A 0A 09 08 02 08 04 0C 03 01 03 0D 08
+18 C: \xe6NW\0Q\x8e\xedm\xbf\xdf\xd7H\xdb.X_\xa5\x8c\xcc\xd2#z=\xc9@`$4\xa0\xe1\x8e$w_\xa8Kw\x94>
+   A: 07 04 04 05 06 02 09 04 0C 01 07 03 01 01 0D 0D 0A 01 06 0F 0A 0F 0B 07 01 0F 04 0E 07 08 0E 08 0B 03 04 0E 01 09 0D 02
+19 C: J\x95&(h\xad+\xc2R\xc4%\xbb\xee\xdd\xee\x86D\x93h\xb7\x96\x98\xba~\xa6\xa3\xb6d\xed\xcb\xc9H@,b\xaf\x92_>\xc1
+   A: 09 0C 02 0C 0D 0E 05 0E 04 09 0B 07 0C 06 05 0E 04 04 0B 0C 0A 0A 0F 08 03 0A 0A 05 03 05 08 08 08 07 0B 0C 05 0D 04 0D
+20 C: 0'\xca\xb7\xe0+fhL~a\x97\xc9z\xa2\xb1\xc7UoZE\xb7\xa1\xd0\x87*J\xde\xb0\x98\x85t\xd8C\xaeK\xc6CS\xbf
+   A: 07 02 0E 0F 0C 0B 03 08 07 0C 0B 06 08 0A 02 0F 0B 04 02 04 0D 06 05 0F 02 0C 04 01 03 03 07 01 0D 0F 0A 07 0F 09 0C 01
+21 C: .O\xdc\xda\xe4\xb5\xc2\x96?l\xdc\x93\xa9=qMw\xe5\xd8\xbd{\x9cu;\x97\x856`}U6\bz\xb8\x82\xd7\x9cvv
+   A: 07 07 06 08 0F 0E 04 0E 0E 06 0C 02 09 09 0D 08 05 01 02 02 01 0F 02 02 01 03 0A 0C 07 04 05 01 04 02 09 0C 0D 0D 03 01
+22 C: \xd21gp\xc9\x7fm&H\xa4\xeb\xef\xb6f\xe4g{\x87\xab\x8bJ\x81\xb3\xe6\x84K\x94\xdf\xb8\x98E\x8d\x88\xb3{~7m\xe3X
+   A: 02 06 0D 04 01 0E 06 0B 06 06 02 01 0B 0C 01 02 0F 01 0C 08 0F 0A 06 0E 0B 0F 08 0C 09 0C 0A 01 0B 05 04 0C 0B 0D 02 0E
+23 C: \xe5\xda|\xb2"J\xa3\x88\xcb\xcdea\xe3w\xd4\xb6\xc6\x9cR\xedFc\xa1\xb4\xe1x\xbd\x80\xa0W`\xc2X\x95+\xd7\xa7\xe6~!
+   A: 09 0D 05 05 04 01 05 05 0B 09 02 06 09 05 02 09 07 01 01 09 01 0C 0E 04 0F 06 0D 0F 04 0B 0F 04 0D 05 0B 04 04 09 0D 08
+24 C: 9\xee(\xc8X\xd4Mw\xc2.\xbcM\xae\xba\xd3\xd7y:\xd6\x9av\x8c\xc0j\xaf\xca\xa5M*\x84\xdd.\x82\xc2\x8c\xbb\x8a\x9b\xc5\x8d
+   A: 08 05 0E 0C 01 07 0D 02 03 0C 0E 02 0F 05 0E 09 0B 01 0E 03 0B 0B 03 05 08 09 09 0D 02 07 04 04 03 03 0F 07 0D 09 05 01
+
+=== scrn011 ===
+00 C: 'Qoht<[U"/f5^Rn.$%~H;VZN/\JGPr@~:L|h)qf<
+   A: 09 0C 0B 07 03 06 07 08 09 01 02 0A 08 08 04 01 08 0D 0B 05 02 02 04 04 06 0A 0C 04 0D 0F 06 0D 03 0F 03 03 05 0C 04 09
+01 C: %jscHT5MQ\:Bi_>a:?/\_UT*}5"syg-.w5)\)#7D
+   A: 0D 07 08 06 02 08 0D 03 02 07 06 09 0C 02 03 0D 0E 01 09 09 0C 0E 02 0B 0A 01 01 06 08 07 07 06 0E 09 07 0B 0A 08 0A 02
+02 C: P4][}<CP^>uOS56$jBq@F~9W~v3@\[kxQ#I!NhI+
+   A: 0E 0C 08 01 0C 05 01 0C 0C 03 03 0E 04 03 03 05 08 09 0F 08 0C 01 0A 0D 0A 06 07 05 0A 0B 04 01 0E 0C 05 0F 0C 0C 0B 01
+03 C: *PSG>Dk5VObm%V61>[4m_Ozs'}jxc\bQbVy]}\^s
+   A: 06 06 06 02 01 01 0F 08 09 0C 02 03 03 0B 0E 0A 0D 0E 01 08 0A 0F 06 01 02 04 0A 0B 07 0F 0B 09 02 02 03 03 0E 07 01 02
+04 C: +H875cD79`#xk0^g*c4[Xsc$FlU>><T![NuVe,GN
+   A: 03 0A 01 01 0B 0B 04 04 0A 0E 0A 05 0A 0F 0A 09 08 04 09 01 0F 0F 01 09 0B 02 08 07 09 09 0F 05 05 0A 0E 05 02 03 0C 04
+05 C: 0)H:Swd]r5_N#^[a+mqJ1F9EhGZL0m+n,/pSQ;wy
+   A: 07 06 08 0F 04 02 06 09 02 09 0A 0E 09 06 06 0B 05 0E 0D 06 05 0E 04 06 04 07 07 0E 01 07 09 0E 07 0B 08 05 01 0A 07 04
+06 C: |*$mz9h<j,);n4=\JISX6(5E[aBCT*J$Pzin(CIF
+   A: 0C 0D 0C 08 08 0E 09 0D 0C 0A 05 08 08 0D 06 0F 0E 02 0A 0C 02 03 09 09 01 0E 02 07 0C 05 07 07 07 04 0E 08 04 0B 05 0E
+07 C: t9xM/3Z4#("t$"~2`]p}-T1+2C{g!fRH*WIJB':Z
+   A: 01 08 0D 06 08 0A 0D 08 0E 02 08 0E 0B 0B 0D 01 0E 05 0F 0F 0A 0F 07 0A 02 0E 08 0B 0A 0D 01 0E 06 05 04 0D 0D 0A 0B 02
+08 C: ]/3V\47WW=`JsW#@MPk9),c}'7G_dlwp3L+GvgHX
+   A: 08 0E 03 02 02 07 0F 05 03 0B 08 0C 0F 02 07 0D 01 05 02 03 05 0F 04 0B 0E 0E 04 06 02 02 09 0F 01 06 0E 06 07 04 0A 0F
+09 C: 7!;CS>)-Cf1"OH4`illW~p7%K8ESNX'UDY2AS%N$
+   A: 0F 03 03 0C 06 01 03 0D 09 04 0E 07 0F 04 02 08 04 08 04 09 01 0F 02 0A 03 0A 0A 0F 0A 0D 02 05 0B 0B 09 07 0A 0D 0B 03
+10 C: dU@2CQi88?-I  Installing... |;Aw|tq#dxp'
+   A: 08 08 07 0F 0F 02 04 0F 0F 0D 0A 09 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 0E 0E 02 01 09 09 0C 08 04 0E 01 0F
+11 C: lN?@NiC3+Pk^Y1l%,pz{m:L?DTzY~Tv^1e8V>gN^
+   A: 0B 07 0F 08 0B 0E 05 0E 0B 03 07 01 02 01 0B 07 01 0E 0C 09 07 07 0D 06 01 04 09 02 08 08 02 0E 01 0B 0A 09 0A 09 0A 0F
+12 C: 1]|:s9_MKYME0Wchq>O(\39"iH<Obq2*%nsll2+w
+   A: 01 0A 01 04 0B 09 0D 09 08 02 03 02 06 08 0C 07 03 06 06 09 0E 0B 0A 0D 05 0F 09 02 0B 08 0E 0D 0B 03 05 07 0B 07 0A 0D
+13 C: #sel&]M_2NGlV,9tyY[]pazbn"MRrS;FBM`^4\%m
+   A: 0B 06 0B 09 04 0F 07 06 07 06 01 02 0A 09 06 01 09 09 0E 0E 04 0B 07 02 03 01 08 07 0D 07 03 0D 06 01 04 09 06 0F 0D 0B
+14 C: I5#,wt*c7d[R"]D.NpimwZbI\m.-'dUL^N@f{{/h
+   A: 0B 01 03 03 0F 08 0F 0A 0D 07 05 08 08 01 0C 0B 02 06 06 0C 0F 07 0E 0C 01 04 05 04 08 03 02 0C 02 01 08 06 0E 03 0E 03
+15 C: (F>{y]>U=-+#iL|HJ4zA.+S-B]WmlvtJZz>b5!-d
+   A: 05 03 0E 0C 07 08 0F 0F 02 08 0B 0D 08 0B 05 08 0F 0B 03 06 0B 01 09 0D 0A 02 07 0C 0D 04 07 0F 0B 01 06 09 0E 01 02 05
+16 C: qSF|y3u;O\+6Ys&(O5|Q-Lxa<CMIS.Pm4V&b7;:,
+   A: 09 0D 0F 05 01 02 05 0E 0C 04 06 0E 0D 0E 0F 02 08 05 0B 09 0E 0F 04 0F 0F 0A 05 07 0B 09 03 06 09 01 05 08 0E 03 03 0F
+17 C: v}u1g{veqM!.fkEi:#PLWx'R0hI';IsG>AEI5"&i
+   A: 01 0F 07 0B 04 0D 03 02 03 02 06 01 0A 04 06 04 0F 07 0B 09 04 05 0C 09 07 03 07 0C 0B 07 0A 06 06 09 0B 04 0E 0E 08 08
+18 C: /wal'c4yzb^E`u;f/$Tq#&"lmQO12ihUR)4tWtwu
+   A: 0D 03 0A 06 0F 0F 05 0E 01 09 0B 07 02 0D 06 08 02 0D 0C 06 03 08 03 07 0D 04 05 0B 0C 03 0E 0B 08 0C 03 0A 0E 06 03 04
+19 C: }O]2?b9@-:R</qKeiUEa{=gIL!9QA1R+@apFfN*x
+   A: 0A 0C 01 0A 07 03 02 07 0D 08 01 0E 0D 03 05 0E 08 05 0B 0E 01 0C 02 0F 05 0B 09 0D 07 09 01 0C 0C 07 06 06 09 06 0C 0D
+20 C: mXZ8E+^gJ'1<ZzFa(zOhBUrExoL)P*mQ:C-py\5'
+   A: 07 06 0B 02 0E 06 0E 01 01 0F 0D 07 01 09 0C 03 0D 0B 03 0E 0B 03 0F 04 05 09 07 0B 0B 0F 0C 05 04 09 05 07 07 09 09 09
+21 C: 8`\K7Z~5idep.Lv1L~BTUjP-.Wm^xgh:\G||Z=|J
+   A: 0D 04 0A 0C 0E 05 0C 08 09 04 04 07 08 01 0F 0D 06 09 03 05 04 0E 0E 0F 0B 04 0A 0B 07 0B 09 0E 03 01 04 07 06 03 0C 0A
+22 C: U*gGG!\"KMf9+kt{V+23<)l,!kT{Dc^^^&qu@+pC
+   A: 0A 06 01 0E 0E 02 03 02 07 0E 0E 07 01 0A 0C 08 03 03 09 07 04 05 0A 02 01 04 06 0E 05 0A 0D 01 0F 02 0A 0E 06 0F 06 08
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: @/7XR(F]bMIcuX,.TF|%N&hOU9/kNpPYs+WJ+u)o
+   A: 0B 08 09 02 01 0D 0B 08 0F 0C 0F 05 0F 04 0C 02 0B 03 08 09 04 09 08 03 0F 03 06 0B 09 01 03 07 06 0A 03 09 0B 0D 01 0E
+
+=== scrn012 ===
+00 C: OiZMPM`PpOglzw^QOQUJ/7ME&5hpqX1k7xDRUR}Z
+   A: 02 0E 03 09 09 0C 0F 08 09 07 0B 07 0B 04 05 06 04 0F 09 06 06 0B 03 02 06 0D 04 07 06 02 0D 06 07 0F 05 06 0E 01 0F 06
+01 C: WEmz!y_liFN\_pKHL>k2Ibp6FSG/VC|v5NlnZ(w(
+   A: 02 08 0F 0D 06 08 06 03 0F 08 0A 0D 0E 0B 08 0C 09 04 05 02 0E 04 06 07 05 09 09 0D 04 07 0D 02 04 03 0A 01 05 03 0A 0F
+02 C: aR.>;Wj]r>*Hr`UcYJo&25y4H,c9lFCDV[$^x=|\
+   A: 0A 05 0A 01 0F 0E 06 09 03 0C 06 02 08 0A 01 01 0C 0E 0F 02 0F 0F 03 04 0B 0C 02 0A 0B 07 0C 02 01 05 05 02 0D 01 08 09
+03 C: *T:,LA,+\>.7YYdXr:&m!84=o\c<Q@D]5]%Q7Qm.
+   A: 0F 0A 0E 07 0A 02 03 0D 07 01 0E 05 0F 0B 0E 0E 03 0D 08 0D 0D 0D 01 0B 04 0A 0E 08 04 0B 03 0E 0B 0B 01 09 01 0B 03 0D
+04 C: ^5f<TEL;oeX=_dT{[=8n&\Y<0W[v'C17V>pY~U`w
+   A: 0B 0B 07 0E 0C 03 0A 07 0B 04 01 0D 07 06 08 01 0B 05 0A 07 0E 01 05 05 03 08 0D 02 04 07 09 0F 07 03 0C 03 06 0D 03 09
+05 C: xH|z\hMdwAV$Xy~6$nZIUBND.PQ/4)4W~`i0w5WI
+   A: 0F 03 06 09 0C 09 0A 06 05 04 01 03 01 0E 02 0F 0D 0C 0B 0D 07 09 0D 0A 06 0D 0C 05 06 0F 01 08 01 0C 04 09 0C 0E 02 0C
+06 C: kOw`W9t+1K{8ucdPRM.[\>%9D@yLI~>7j;x?j~rv
+   A: 02 05 0F 0A 02 07 01 06 03 0B 0C 01 0F 06 0E 0F 0A 08 07 02 0E 0A 0B 01 06 09 04 02 0C 03 0E 02 0B 06 0B 08 01 02 0F 02
+07 C: J7w483\(5%p,%xXKOEG6d-6=@{kI+6k&$rs0<D.S
+   A: 04 01 0A 0F 05 08 04 02 07 09 0D 0E 02 07 0C 02 08 07 02 03 07 08 04 04 0E 08 0D 0A 06 02 01 07 08 0D 03 01 04 05 08 01
+08 C: 1Ohf4<t@T^HyRvAE)BI7^:9J[G6"Pt<uZ9bz#*Mc
+   A: 05 0F 01 07 0C 04 01 07 0B 01 0E 08 09 05 08 05 0D 01 08 04 0B 06 0C 0F 0C 0B 0F 0A 0D 0D 09 0D 06 0C 09 0A 04 09 0A 09
+09 C: SWg.omq#fz(t@!aIg^#,_MetX[$etxms6<'9LjIo
+   A: 04 03 0A 07 0D 02 01 05 09 05 03 0A 0F 06 06 05 0B 0B 06 0A 05 01 04 02 08 08 05 06 05 04 0F 01 01 03 04 06 03 0E 0E 01
+10 C: O_DwhbwDsSrI  Installing... ,Ny&pM%~:Oa1
+   A: 0C 07 05 07 02 05 06 03 07 05 06 08 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 04 03 05 01 0E 0C 0E 08 0B 01 0A 05
+11 C: E}1l\VR#epKlCXC_a8qczY[7l|b[vj8u^%477|hI
+   A: 0C 08 02 0D 05 06 01 0D 01 03 01 0A 05 09 06 0E 09 08 09 01 0A 0F 0D 03 08 02 04 05 09 09 07 09 03 04 05 0C 04 0E 0A 09
+12 C: gNQ}(e0Q;YV)lV[|{@DB)dm<6]|x4O*3a,SA,PF0
+   A: 03 0E 0B 01 08 0E 0C 0D 07 08 03 02 0D 07 05 09 0C 04 0A 0A 0F 04 02 01 07 05 0F 0D 01 0C 08 03 02 01 0E 0F 0D 0D 0E 01
+13 C: -!tSVR:bVOszPG_vrvyln(!.Jv_dgW(hs9ofTeCJ
+   A: 04 07 05 03 08 05 08 05 08 07 0A 0B 02 03 04 01 05 0A 0B 0F 03 0B 03 02 0D 0C 0D 0E 01 0C 04 04 05 06 01 0C 07 01 06 0C
+14 C: QAcIgL[gA5mH8O5)XiCH>>fL4-=rE#J=lM57A8Yr
+   A: 0F 06 07 0A 01 02 0C 0D 0C 0D 0D 0F 08 06 08 08 09 06 0E 05 03 01 0E 03 09 05 02 0D 07 03 0D 0D 02 0A 09 07 0B 0B 0A 0F
+15 C: _zVM1wSJs}rs,:pIwF6R"x.U_Q].O8BR5:(yK?%Z
+   A: 03 02 07 04 03 0B 04 04 07 05 02 0F 02 0E 03 03 09 02 0C 0E 01 07 0D 05 09 0A 0D 05 0C 07 05 01 0E 02 0C 0B 0F 09 0D 06
+16 C: 0?|{5jP?{eS{@%]a{('Co=XMJXcg91`iPB\'6T$k
+   A: 0D 0C 0F 0D 07 07 0B 09 0B 05 02 02 0D 02 09 03 0D 03 06 05 0F 05 0F 01 04 03 0F 05 08 0B 02 0A 04 07 01 03 02 08 01 04
+17 C: 1@P&L#BhLMAR2}fjz@>iWfjcqh(,(B\+I-ecKV$v
+   A: 01 0A 02 01 01 0B 06 02 07 0A 08 07 09 07 0C 06 05 02 0C 0F 03 0A 02 03 0B 03 07 0F 04 0A 0F 0C 0B 01 04 06 0E 08 09 09
+18 C: ""8Y|{cR#w/S&b&@:,})2~h)1'4>e7T@gC1}.(P@
+   A: 0D 09 01 0E 0D 0F 01 0C 03 03 0A 06 01 0C 0A 07 0B 03 03 0B 0A 08 0C 0E 05 0C 0D 06 06 08 0D 05 09 07 0C 07 0D 08 01 02
+19 C: 45,d0oun{|(}C1*.gi@B[X&_UG$zk}./!!Pler.p
+   A: 09 01 02 0D 02 05 09 06 01 0B 0F 05 02 0D 06 06 03 0D 06 0C 05 0A 02 02 05 0C 0A 0D 08 0C 06 0D 03 04 07 04 09 0D 02 0C
+20 C: J82+7o-(FjKC,qFlKW\hem"mz5yI&zE+lvS}%cAO
+   A: 0B 0B 0A 0B 04 09 04 02 0B 05 0B 0D 02 0F 0C 06 08 02 09 0D 09 0D 0D 07 09 02 0D 0D 07 0B 0D 06 0F 05 08 03 0C 0D 07 05
+21 C: b%;Zp;"3txJup]zJ*'7n</-QUrBzW-F!uU-Wz^[D
+   A: 0B 0F 05 05 0C 0E 01 0A 0F 09 04 07 0B 08 04 02 03 04 03 0A 0C 0B 05 08 01 0C 02 05 02 0A 0B 07 07 0B 06 06 0D 06 06 0E
+22 C: u>OcC&WiCLqetV8se+sA]vT?NrefAkh05m+'\dGS
+   A: 02 0B 05 0A 07 0D 02 0A 01 0E 04 04 01 09 0D 0F 02 08 0E 0E 0F 07 08 0E 0B 03 0F 0B 01 03 02 07 04 0A 0C 0C 0F 0D 01 01
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: mViPa>h*xQv+jbG56q:$}bTuL#uwq8?*(gjE1+5A
+   A: 0A 07 06 0F 0B 0B 09 0E 0A 01 06 06 03 0F 09 0A 0B 0D 0B 02 01 09 0A 0C 07 09 09 04 07 0F 0E 0B 0F 06 05 09 0D 02 09 07
+
+=== scrn013 ===
+00 C: pxNE0fD]0W<r|)jpCGFm<D+U{6<p{T&d#~y>/$ib
+   A: 08 06 0C 0B 03 05 0E 03 0B 09 0F 0C 02 06 0E 01 0F 07 06 0D 0D 09 07 0D 06 0B 0C 0B 0A 05 03 03 04 08 04 03 03 0F 0D 07
+01 C: H"3'SRv_jgp/;~H\6>Vai_ScHfZA8|_$~k_F@^Zi
+   A: 06 03 05 07 08 03 0F 0F 09 06 08 07 07 0A 07 01 05 01 0F 0C 0C 07 02 07 0F 08 05 0C 04 0E 0D 08 0C 05 01 04 09 01 0F 05
+02 C: v~#~F4!FGwGR^Fe;>vg=j"3Aj`]sr:f"6!'<7iT\
+   A: 0C 03 0E 01 0A 02 08 0D 07 05 0D 03 09 06 08 0E 01 03 0D 04 0E 01 07 04 03 01 0A 02 02 0F 05 09 02 05 01 04 06 0F 05 03
+03 C: AR{sa-Qr_CPLnB:\RRC7a?ySZBFfs301:EmsL9(,
+   A: 01 02 0C 01 03 0E 08 01 0B 0F 06 08 0A 03 01 09 08 06 09 01 0C 04 08 05 08 0D 0B 07 0F 0D 08 0B 04 09 0D 0E 0C 07 05 0F
+04 C: $.WavQ*KZP4*+EFfjI>V?)J:s$8~hI'C&~s)jBp4
+   A: 0E 0C 07 0D 0C 0F 08 0B 0D 06 02 0A 08 01 05 0F 04 06 0A 05 06 06 09 08 05 0A 0B 06 09 0C 06 08 0B 07 0D 0F 01 02 09 09
+05 C: }c`l0\A'c-,E=sanBuyaq&zo{d;Q|,{Yck.J8t3j
+   A: 03 05 0D 05 09 0D 0C 0B 0E 08 06 09 0E 05 07 09 0C 0C 01 01 02 06 0C 04 0D 06 08 06 02 0E 0E 03 01 0B 08 04 04 0D 0B 0F
+06 C: >"7-f.q"USql4Be%.9mmj7G!<)`MGzj_ac';2.ry
+   A: 01 0F 08 03 01 0B 02 07 0C 08 03 0B 03 0E 0C 0D 0B 03 07 09 06 05 0C 09 0B 0C 03 09 07 05 04 04 06 09 0F 0A 04 05 0E 04
+07 C: qsXUTP]V,-knGG+(c6R=,{n^TRZMq7Gyav3*2<{M
+   A: 05 04 01 0C 0C 04 04 0F 0C 03 02 04 02 02 03 08 02 07 03 0F 05 09 03 0B 06 03 0C 06 06 02 0B 05 08 09 09 0B 08 09 0F 04
+08 C: 7?urKTgyv`p$jr}r4%p)I#k&Z]0C:Y6D,K%t[9iY
+   A: 08 0B 0F 03 0E 08 02 0F 0B 09 02 02 05 0A 01 0A 04 0F 09 09 03 0C 07 03 0E 07 0D 09 01 09 0B 0D 0D 02 06 0F 09 0A 0A 02
+09 C: /G<3;`u!W>^M'vSx*|W'Fs8Q>XY/@[`E:&fn.1VR
+   A: 01 0C 0D 08 0E 0E 09 04 01 09 08 06 06 05 01 03 0E 0C 0C 05 02 0C 0D 0E 0A 0C 06 06 0A 05 0A 01 04 0E 03 0A 0F 08 0D 0E
+10 C: 4VLg,?|/05cA  Installing... [j+q%a(nc~jh
+   A: 01 0A 0F 05 0C 07 0F 0F 04 07 09 0F F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 01 01 0F 05 0D 07 0C 0C 08 04 0F 0F
+11 C: K(KDcypx48}.%WHEsq!ahokY.Yj]&/uBT*lEICc|
+   A: 0A 0F 08 0D 0E 05 08 04 0F 04 04 06 03 08 02 07 01 0E 08 0B 07 06 0F 0C 0E 06 01 01 08 06 08 06 01 09 0F 04 0B 08 0A 07
+12 C: 0';ZD|h<,Fp6(Oh_lo+[A~.~cVY+raZVXN-QVO#y
+   A: 06 01 02 0E 08 09 09 0B 0D 04 0D 04 02 0A 07 01 04 09 04 05 09 0A 02 0A 02 0A 08 0D 06 09 09 0E 0B 08 03 05 0D 0E 05 0A
+13 C: jg[+,|!jur,K!B2'lMbE~3YKIf"g?'Kc`[8_o2Z%
+   A: 06 08 07 09 04 0D 0F 0D 02 0F 06 09 0C 0C 08 09 0B 06 08 04 0B 07 04 02 09 05 0D 09 05 02 01 09 02 0A 06 05 03 08 08 01
+14 C: =3"\fur?_e_A-puUq1:hFcHxX'ddinwzKA>@oDMP
+   A: 07 0D 0F 05 05 0A 06 0C 0B 0F 0C 09 07 07 06 0B 07 04 0B 03 07 0C 02 04 0E 01 03 01 02 0C 08 01 06 03 04 02 0D 02 01 02
+15 C: L7mmSpYYu3ivJbwBUv=z/nc\3B2P-<~C1U"d1G9D
+   A: 02 0A 07 07 06 05 04 06 04 0B 0E 05 06 0A 0D 09 0E 01 03 0C 0D 0C 0B 01 05 02 07 08 09 0B 04 0E 05 0F 01 09 08 0D 03 07
+16 C: Q.@P++<47<7?\D2v)Mk/?YFBNz&gB$a\lt_xa{7~
+   A: 05 02 0B 01 02 07 0C 0A 06 0D 0A 02 03 05 04 0B 0B 05 06 0E 04 01 03 08 0E 09 0C 04 04 05 02 02 05 0F 0B 0E 01 0F 03 0A
+17 C: hK+pCacd`H\$*q.!a32L3l5?oxg/FC165?`BCwz:
+   A: 05 08 0F 07 07 0B 05 0C 0E 05 01 06 08 06 0D 08 04 03 01 01 0B 0C 01 0D 0B 07 09 05 04 0A 04 0B 0D 0C 0B 08 05 0B 0F 0C
+18 C: @&.3;<H6h/3,l62ulAaJ><@6*!@g<j-bBp&^gX@7
+   A: 02 09 06 0A 0A 08 0C 0A 09 0B 07 02 0D 01 03 04 0E 04 01 0F 0B 06 01 0B 09 0A 08 05 09 0C 03 07 02 0A 0B 07 0A 07 09 05
+19 C: r<(#YmiH0j8{Xt='pHc0(nf};L=:4,5:J)qc:>}_
+   A: 0D 01 04 02 0E 0C 0E 07 01 07 07 08 0A 0A 0D 07 06 06 01 08 0D 0A 0E 05 04 02 0D 01 0B 06 07 05 09 0B 06 03 09 05 0C 02
+20 C: :Uzj[v8#g(Q=sf=z}-[U<*>&]2+DmPIkd3}'-i}@
+   A: 05 0D 01 05 05 06 07 0B 07 05 0C 0A 03 0D 05 09 0C 0C 09 08 07 04 07 04 0B 07 08 01 01 03 04 0E 0D 01 06 03 06 06 09 0F
+21 C: S<0iwg~](Rs%QzEvYQg[bJ;uSI=PM'K.+gAqa[xO
+   A: 04 07 03 07 0D 06 04 0B 0D 07 0B 06 03 05 03 07 07 01 05 06 05 08 09 06 0C 0F 03 0A 0B 0B 0E 09 05 04 04 01 08 05 05 0A
+22 C: 7.cw[8ZQ|o~N/v4wj}%Yx=8dgp-yQ/fgt}[o>_w,
+   A: 03 08 02 07 0E 0E 01 08 03 07 09 04 06 05 01 0B 0C 02 08 04 03 0C 07 0A 0B 05 07 05 06 0F 03 08 07 02 07 08 05 06 02 0A
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: wqZwz}4iFC'ciJlQ:'h9d%~^~Ctj"84(>WBf,MjK
+   A: 02 09 0D 06 02 07 02 07 0B 01 0B 0F 04 0C 0B 02 05 0E 0C 08 0F 0F 07 0B 08 0C 02 05 07 01 0E 08 01 04 08 0C 05 05 06 07
+
+=== scrn014 ===
+00 C: X#;(MB#f=4QRMwE~=t#B>EA2%1_jXO5y,Y|fZ#(V
+   A: 04 0D 07 04 0E 0F 09 06 0B 08 0D 0B 05 0B 0E 0C 06 0D 05 0B 0D 04 05 06 07 0D 05 02 0F 04 0A 09 07 09 0A 0D 06 01 0E 08
+01 C: KBf]yR3($4{r1.O`*`=xKFJY_gvRD1tY2U%''.^"
+   A: 0E 05 0E 01 0D 0E 01 08 0F 0C 0C 06 0D 08 0F 01 09 0C 02 0A 08 0F 06 0B 09 0F 02 0E 02 0E 08 04 06 0B 04 04 08 06 0E 0F
+02 C: "iijL:^spn|>yNI`/'s9D-C_k{"'7W)S'#>~Rtd\
+   A: 06 04 09 03 03 08 01 0F 01 0F 07 06 09 08 02 0B 01 0E 0C 09 0B 06 08 0A 0D 06 0C 0C 0F 07 02 0E 0C 09 03 0C 08 0B 03 01
+03 C: _-[K"I8!]TM@(W.jVx%YQMFt7;xnJj|/,lj$s}B|
+   A: 02 02 04 0E 07 0F 03 04 07 02 09 0D 01 0B 0C 06 06 08 09 0F 0D 0A 09 07 02 09 08 0B 0F 0F 0E 0A 05 08 04 0C 08 08 01 05
+04 C: f$]1faRJ]33<ScT~Yu`Fr8H456(ZsQYiQMg?yE7x
+   A: 04 0F 0E 04 0F 08 08 06 05 04 08 03 06 06 0C 07 09 0C 08 01 0E 05 05 03 0A 05 02 0B 0C 0D 04 08 0D 06 02 02 05 01 06 0E
+05 C: SI3:^6{ZRewYGnk]GwJOfzMA<)qH\'hAV"}i744n
+   A: 05 05 0F 0D 02 0D 0C 08 01 0F 0D 08 0B 06 01 07 0C 0D 08 0B 08 0F 08 0A 0A 0A 06 0E 07 06 05 02 02 03 06 0C 05 0F 08 0F
+06 C: %X}j`E#(eJdw9kP><{"|h1_X{'?&{DYB:;tMC[7|
+   A: 08 0D 0D 0B 05 0D 08 05 0D 09 08 08 01 06 01 02 03 02 0E 05 07 04 0A 0A 05 0F 0D 09 05 0F 0F 09 02 0C 0E 09 0A 08 0A 01
+07 C: 8>q$!XNib2,{GdU@@oXODcWk_{W}JM\.#XqS9OE)
+   A: 05 0B 05 04 03 03 0D 0B 03 08 07 09 05 06 08 05 09 06 0A 07 0A 0A 0E 0A 0E 0B 06 0D 0C 08 08 02 09 08 09 0F 0E 0D 01 09
+08 C: VGO_%p">P>cx1sBzaQ'!G]!{qh$B].^q/i6[[jEW
+   A: 05 01 02 0C 09 0E 0E 07 07 04 02 08 06 0E 0F 0B 03 04 0A 08 0A 06 03 07 09 0E 09 0A 0D 04 0C 03 05 06 09 0D 01 0C 0D 09
+09 C: -]Y{vb]K4|txZ#!\J4frX<cU8)O@Qi)$/#;bHms]
+   A: 02 08 0E 0F 03 0D 09 03 0A 0E 0C 09 06 02 0F 0B 0A 0A 01 0C 06 06 02 0D 01 0E 02 0A 02 09 04 0F 0F 03 0D 0C 08 02 01 03
+10 C: mg?jy2ns\0V~  Installing... ofkh)YIYcD[^
+   A: 0E 02 02 08 09 0A 05 02 03 07 01 02 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 0E 01 0B 0C 0F 01 05 0A 09 03 01 0C
+11 C: nrZ(vPQAMBhpt^%!.%O4X33_':>e1K`tMnf6Yk/}
+   A: 02 07 0D 05 03 02 02 0B 0A 0B 0E 0A 05 02 0F 07 04 08 02 0F 05 09 0D 0F 0D 08 04 0B 0D 06 0F 09 0F 0E 08 0F 0C 0F 0A 08
+12 C: NhMQw?YB|:t[~cV|~Zj!XUhBb'*Q6b;bA`OsfY&9
+   A: 0E 0A 0E 0E 09 0E 0A 0E 0A 0F 06 0E 03 0E 09 0B 0A 06 0D 0C 09 06 09 0F 08 0A 0F 0B 03 08 06 0B 09 0C 0C 03 03 0F 0C 02
+13 C: dr&7{12K#H-y9'ZN.CxxvPTHB{"Q{;f'67?:;1/*
+   A: 08 08 02 0C 08 0C 01 0E 09 09 0F 0E 0E 0B 08 03 0B 08 0A 06 0B 0A 0E 07 04 05 0B 03 06 0E 0D 05 04 03 09 01 09 08 0F 0F
+14 C: #T'CbXwgnzivPVU!Di+#G">5:);EJ!8$+">iHRS`
+   A: 0C 02 0C 0A 01 03 0F 09 09 0F 09 03 02 03 08 09 0B 05 09 0F 0F 0C 06 07 08 04 09 06 0F 0D 0D 0C 09 0F 09 06 0D 06 0F 0A
+15 C: RWcembYJ,T$&.U|r<3HL>&0H2v-@v[g#yc.hU_f1
+   A: 01 0D 06 0F 0D 0C 0E 0C 0B 05 0C 09 0A 04 0E 0F 03 02 03 0B 04 05 0F 0D 0B 0A 09 09 05 01 0F 01 0D 0C 0C 0C 0E 05 01 0B
+16 C: 6l>jw|:_GSY4gxF=/M5\L#Y'<Bs,["<"bv6X]IVp
+   A: 01 08 0A 08 0A 02 03 0B 0E 0F 0F 0B 04 03 0D 07 0F 01 03 0F 0A 03 0D 08 0D 05 0D 0F 0F 01 08 0B 0E 0C 04 07 09 0F 05 01
+17 C: z!i.N2qpH3Q{^_arc)lnBt&>:wRm(+mqyK_P^5@G
+   A: 02 0C 0A 03 0B 02 0E 09 08 04 07 0D 06 06 03 0F 07 02 0F 07 0E 08 02 02 02 09 0D 03 0C 06 0F 01 07 06 04 05 06 09 06 0F
+18 C: [KVBitLoD"v@Qm5h/pJ-{o>}Fn,t9RP.GQL_Eb\z
+   A: 0F 04 05 08 04 08 0D 07 0C 0E 0A 06 0B 0E 02 0C 0F 03 0C 0E 0C 06 0B 0C 04 0D 09 08 03 07 08 0A 02 0E 08 0A 0D 0A 08 0B
+19 C: vaNt>3X",K3h"%X2LR&_V*1Ah)?|.9F|K*.'iW`U
+   A: 01 0E 02 08 0F 01 05 09 01 01 08 02 03 0B 0C 0D 02 0E 04 09 0D 0E 0F 06 06 04 0E 0B 0B 0C 0B 03 06 0E 0C 07 03 0B 02 0A
+20 C: (#^(8\9=>)Qj`2}$}5kwT~2+X(6BCmj&gzBpfP.7
+   A: 02 0A 08 08 0F 0F 0C 0A 06 08 08 01 0F 06 0B 0D 0F 09 06 02 07 0C 04 02 05 08 01 07 02 0C 0E 01 0E 0C 05 01 03 0B 0B 01
+21 C: [3&:P=~Rx~"r.N@/4&Y{EY!hJT2k:BpEc9*N),HO
+   A: 09 07 01 0D 08 04 0E 03 0D 07 0B 04 0F 08 02 0B 04 04 09 09 05 02 05 05 04 01 0C 0C 0F 03 06 06 01 0C 0F 0A 0C 02 03 08
+22 C: L7c-[Rp6bd=!6}Hz6X5PllENv]VNwH?fs]MP87W5
+   A: 08 07 0C 01 05 08 05 07 02 04 0F 05 07 05 03 0B 03 05 05 06 06 0F 03 0A 0D 0E 09 09 02 0A 02 05 0E 0E 05 07 05 09 06 0D
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: xhlt4l"jZ>B3K)\NjWyp.bXu8ibkf!xM@*NeAu}B
+   A: 0B 08 0F 02 05 0C 07 0E 0C 07 06 03 01 09 09 0E 06 08 01 02 04 0F 09 08 0B 05 0D 0C 0E 07 06 0F 0B 03 08 01 04 0D 04 03
+
+=== scrn015 ===
+00 C: d-Qk"Dnh."rX;JM@,E@?,;.)s&[YT`0Gb%{S5FXX
+   A: 0A 08 0B 0D 09 0E 0D 06 07 0D 05 09 07 08 0A 09 03 02 06 09 0C 02 02 09 09 0B 05 0B 0A 01 0A 0C 08 0B 02 0D 0E 03 08 08
+01 C: ;5/MpLHL^-Uxu5Y<+!9vVzRk_(.&Y#W:uvJFXr)(
+   A: 07 04 04 0B 08 07 0B 02 0A 04 02 0B 06 0E 03 05 03 0A 0A 09 0A 0F 09 03 04 03 0A 01 0B 09 05 04 0A 02 03 03 09 04 08 08
+02 C: mHx>o,&oSost$uLQE)sb)e)U{316\q||8Y%.->^L
+   A: 0E 0F 07 0D 0E 08 09 07 0F 0D 01 03 0B 0F 03 0F 08 0D 04 02 03 04 07 0B 08 0E 0B 01 05 07 01 03 04 03 02 09 01 06 0A 07
+03 C: .=Y-(yx|8)AGTV't+tO>LEm+CTcKIO9G^fFrSrkx
+   A: 0A 02 0D 09 0C 05 08 0C 0E 0F 03 01 02 0B 0F 0F 08 01 06 0B 09 03 05 0A 01 09 04 09 0D 08 0B 0D 0E 01 0B 01 0A 09 05 07
+04 C: wi*ec@&y-ka<`qZ<<_dBbs>S~9c4y.2Y`)*A_et[
+   A: 09 02 09 0A 0B 01 0B 06 05 07 05 05 03 0A 0E 09 0C 0B 0C 01 05 07 0A 07 04 0E 0B 03 09 09 04 0D 0E 06 0D 0F 0D 0C 0E 07
+05 C: b&izBBC[9+Qtf[fY[5ZT6(PY^oj#5pefV0}H|<xb
+   A: 0B 09 08 0E 08 01 06 09 07 04 0F 08 0F 04 0B 07 07 08 08 01 08 02 0A 0A 0B 0B 02 0C 07 0B 09 0C 04 06 07 0F 08 08 03 0E
+06 C: o"b[`CULh7d3xR(0%T\nP{T>8n;VJm3q:6W)R1p!
+   A: 0C 05 0E 09 06 0A 02 0B 05 03 0F 02 05 08 03 0A 0E 07 01 05 0C 0D 08 01 0F 0E 08 09 0B 0A 08 03 07 0C 0A 02 02 0E 09 0B
+07 C: f}d\LBzWyE7_2M(tb${o3ouzxBySpfC?m%v+SN'J
+   A: 0E 05 01 01 03 09 02 0A 01 03 05 0E 0A 07 07 0F 09 0C 0D 02 0F 0A 05 09 0E 05 04 04 07 05 0E 08 0F 0E 08 05 04 07 0C 0F
+08 C: gL.+R!;R?!K$p.L"P687TQhnWl7<|"lPV#^^~O{S
+   A: 0D 0E 03 04 0D 06 03 0C 02 06 05 01 06 0A 03 0C 05 07 01 02 0B 04 04 0C 0A 03 0A 04 01 04 09 01 05 01 0C 08 0B 07 09 05
+09 C: ()4?/>j|;L>_2QZ?+b\<qEez"6)ZqQK.%pM}4e@8
+   A: 06 0E 04 08 0D 04 02 0F 0E 0E 05 06 02 0F 09 02 05 0F 09 0C 0D 09 0D 0E 07 0E 0A 07 01 07 0C 0B 01 07 07 03 0C 02 08 0A
+10 C: W5\W"&q%wuUY  Installing... D`dr#33>w}a~
+   A: 0B 0D 0C 0D 06 03 0E 07 0F 08 03 0D F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 02 0E 06 0B 03 0D 08 0E 0D 09 0F 01
+11 C: f0O;xTrSz:,#9nD6TArF$Z'e?F<ubsvJ3>kZG3a*
+   A: 0C 01 03 0E 0C 08 02 0B 08 0E 03 0E 05 02 07 0A 0B 01 04 09 04 03 05 01 05 07 0B 08 02 04 05 04 0B 0F 02 04 0F 0D 0B 0B
+12 C: Mx{3IO$HQrP)Tkusnl0J_/dN:1.i5_.B>vj1S/mu
+   A: 0E 0A 07 0D 09 03 0F 0C 0A 01 0C 0D 0D 07 0F 02 02 07 0F 0C 0D 0E 01 0F 06 0C 08 0E 04 0D 0C 01 07 07 07 0A 01 02 0F 0E
+13 C: )(dJQ2)NBb-jRl(nb)niZEmyGQuh*l[akopq;7<R
+   A: 05 0F 06 08 07 0E 02 0D 05 0E 09 0D 0C 01 0A 0E 08 0D 0E 06 0A 0F 0B 09 0A 09 0F 02 05 06 0E 03 0D 09 04 02 07 07 0E 0B
+14 C: xVe-tvk#s0bpXD9Q,<Ug2@C]v*8'm@#Kl@,J-q:E
+   A: 02 0F 0B 0F 0C 0E 0C 0F 04 02 03 01 03 0F 0E 09 03 0C 05 0F 01 02 0A 08 0F 0B 0F 01 06 05 0C 07 01 09 02 02 04 06 04 0E
+15 C: vn~0b=P!=63/:"%BM8d0}P[T!oI#1l..tQoD6m@O
+   A: 08 0C 0A 05 07 01 0C 0A 0A 07 03 07 09 02 08 02 09 06 09 05 04 0B 0E 02 0C 0B 03 0C 08 01 0D 07 02 05 03 0B 0A 0D 0C 01
+16 C: ?0gz~I-dZ6L<`5iGR~9OfQ0ba)yiKxdt[TCS9?sR
+   A: 0E 09 09 06 02 0F 04 07 05 0C 0F 01 05 04 0D 05 0A 08 0D 0A 06 0F 0B 09 0D 01 01 04 0A 03 08 08 02 02 07 0C 0B 09 0F 0F
+17 C: 5\H}9!K~q_!@G@s\+O9?fN$]o!N~v#qeQto[N'Y6
+   A: 02 0F 0B 0D 05 01 05 0D 01 08 0B 0B 02 03 0C 0A 0B 01 0E 0D 0F 05 02 04 05 09 0B 04 08 09 05 0C 08 0E 0A 06 0B 04 07 08
+18 C: a"LP(o{=j*M2S3wlC\w>[y<N]AD8+B-QL.tOCI6-
+   A: 05 0B 0D 08 04 0A 01 0C 06 08 0B 0B 0B 09 0E 0A 02 08 0A 0C 0F 04 01 05 03 06 07 08 08 03 08 06 01 0D 07 0E 03 0F 03 07
+19 C: N/\kU1dS/","DHG<{9!(W2E,x*;B9JF(O$+Om652
+   A: 06 0D 0D 0C 09 08 0D 01 05 0A 0C 02 04 0B 0C 08 0E 02 06 01 09 04 04 0A 0A 01 03 01 05 02 07 09 03 09 0B 03 0C 03 06 0B
+20 C: K;n{&MKMt2HDP?nos!(Io@[EL!Q`W3p}z;u)+"k|
+   A: 05 03 0C 0B 07 0A 08 0E 0A 0F 0F 0B 0B 0C 0C 04 0D 0F 0D 08 0B 05 0B 08 03 0F 0F 06 0C 06 05 0A 04 0C 06 08 05 04 05 01
+21 C: 0kO)"MwJ#0,rL^WMg2@</BiPEqV61hD1,.eYDFP&
+   A: 05 04 0B 08 0A 03 07 0E 0F 01 04 0F 06 09 06 02 05 0C 0B 01 04 0B 09 03 07 04 04 08 01 08 0E 0D 0A 05 0E 09 0B 08 04 01
+22 C: ZI}F7&QW+MDJeN7RR?"lfB6*X43~NK;lro}dHi{K
+   A: 0C 0B 02 0C 03 0B 01 09 03 08 0C 0F 0E 0C 0B 01 0C 01 09 01 0B 03 07 04 02 0D 05 03 0E 0B 02 03 0B 01 0D 07 0B 04 0B 02
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: o2"zg!X%(t;C7Kn^1:)6Yvv;*Vs2X<l;J;SYw14J
+   A: 04 09 0A 0F 0A 08 04 0F 06 0F 09 08 0D 01 09 0B 06 0E 08 09 0A 0F 01 02 02 01 04 05 06 09 0F 05 0A 0B 07 04 01 09 01 0A
+
+=== scrn016 ===
+00 C: +9)p=]LN_l-&@z[R!oSGhT@a]<A~!"JmJ@[!&:r3
+   A: 09 0E 08 07 09 01 09 06 04 05 0A 08 08 0D 05 08 08 0B 08 04 04 08 01 0E 02 06 03 03 0D 08 0F 01 01 02 08 05 04 05 08 03
+01 C: L51u;?ESIG0<$(;|5]+f*jli8gN"?-X2.SxM~yiA
+   A: 05 08 06 0F 02 0C 0A 0C 0F 06 07 02 09 0B 01 0D 0E 0F 06 0E 03 02 02 0D 07 05 0C 0E 07 03 01 01 0F 06 06 0E 0B 08 06 0F
+02 C: HEabkH'SP')(NC<kL-<&[7uSC'uv}z`NOt't^2P0
+   A: 0F 09 0C 03 06 0E 08 09 0C 0F 0A 04 03 0A 05 02 07 0D 0B 09 04 0D 06 08 0A 05 01 0D 0E 09 01 08 01 0C 0A 09 01 0D 04 08
+03 C: BNgDS>Ai0z<UIj]!zeWl:GN]LO~7*zOT5p3)]$mv
+   A: 05 02 0B 09 07 07 07 07 0F 0A 0E 06 06 0E 0C 06 08 01 04 0B 08 0B 0F 07 02 0D 03 0E 08 06 04 0C 06 0C 09 0E 06 0F 0B 0A
+04 C: 71YYx%PwO<2-`=k%`;01`z%Hfb^-h"C$fw6JP&!c
+   A: 0B 03 0B 09 0B 02 06 08 02 0F 0A 06 05 0C 05 0D 05 0D 03 04 0E 06 01 08 02 0A 0F 01 04 01 08 03 03 0B 04 01 05 08 0C 0F
+05 C: R1|2ek1j{'[OMd|ub#WU(nkNB$#W%x#Lj4aX0nb$
+   A: 08 09 0F 0D 01 04 08 0F 0D 08 04 0D 06 06 05 05 0B 0A 08 0F 05 03 06 01 07 03 01 0B 01 09 07 0C 07 09 02 0E 0E 0B 0C 09
+06 C: w]f2K/D"BM/ORtMP6bsq'OC/U?ycNT:FJA#^/'_H
+   A: 0B 03 06 09 04 0E 0E 0D 05 03 0D 02 0E 0D 05 06 02 06 03 03 08 04 0B 06 06 0B 09 08 02 08 01 09 02 03 02 0F 01 0E 0C 0E
+07 C: M!P\0[dKzW{z>rr+5Vsm}_lwFZPg9()}Nh`#AUQ-
+   A: 0B 0F 0D 0C 0E 0D 0C 04 06 0F 0A 02 05 0A 04 09 04 0E 0D 0C 03 06 03 0A 04 0D 05 06 06 06 0D 01 05 04 06 02 0D 0C 03 07
+08 C: VbO$?[D;4ODLW#V6H73sTE=4eop>:YFc#*2CC=3^
+   A: 03 08 01 0C 0D 09 05 0B 0C 03 09 0A 07 02 0E 0B 0C 09 01 04 02 09 0C 06 0A 0C 07 0A 07 0E 0F 02 0D 02 08 09 06 0B 06 04
+09 C: *#x*V[YuWxP}e(=/i9H?aHyd!EC/33L%:I%[e^F.
+   A: 0E 0A 05 0F 0C 0E 02 04 0D 07 0C 0C 05 06 02 0B 05 0A 0B 0D 09 06 0C 04 03 01 09 04 0F 0B 0E 02 0A 01 0B 03 0E 09 05 0E
+10 C: )e6YPGA/Q6.N  Installing... \~m(-oCOkTE"
+   A: 04 09 0D 0E 0D 0C 0D 0F 02 07 03 05 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 0C 0F 03 02 08 0D 06 0A 05 02 09 0C
+11 C: Oab+KJ>|xsAO6bq\ZLnv[?d'+E<KK_.T)jTzn<#$
+   A: 05 0B 0B 0E 05 0C 0E 02 03 08 0B 0A 02 05 04 05 02 07 0D 0A 0B 0B 09 0A 0A 04 05 01 07 02 04 09 04 0D 0F 09 0F 0B 0F 01
+12 C: ";@!(SqM)r<5t0YS>H:8I~4(:Gt5:4nhcAU86zSv
+   A: 01 09 09 03 07 02 06 03 04 0D 07 05 09 0C 0F 0D 0E 0C 05 0A 07 0B 08 0F 07 0A 0E 07 05 09 03 06 03 0A 0B 02 0F 0C 0B 0E
+13 C: r~+*Izu}dN3ne=3r8$m*\4]B^:gzK't,]'}1c7DI
+   A: 0F 04 0F 09 0D 05 0D 02 04 0B 03 02 08 01 09 0D 01 0F 0F 0D 0F 0E 06 0C 0C 07 0F 0E 08 0E 0D 0A 06 02 04 07 0D 07 0F 01
+14 C: /Qk38Mbel{I_<t7niKR>6wwAG*T(1|gi|IqPh[pI
+   A: 0C 02 05 0D 0E 02 01 06 04 0B 01 0B 0E 0C 0E 08 03 09 04 04 03 07 0F 06 07 05 06 0E 06 0D 09 06 0A 0C 02 07 04 02 02 02
+15 C: k9BqrN"#P%diTca6'`1Y2NeERHC%MnVAonLFDm`<
+   A: 0B 03 02 09 0C 01 05 0D 07 08 0F 03 09 01 0C 04 07 05 0E 07 05 04 0D 0A 0F 04 0A 06 0C 0C 0B 09 07 0D 05 0A 07 08 07 0D
+16 C: ;o?2guqV?H`XWIPztS>[~a!%w[cCY|^d^]:9F0eg
+   A: 0F 01 0B 0E 02 0C 06 03 01 07 02 0D 0D 0B 02 05 01 09 09 09 07 09 05 04 0C 09 07 0C 02 04 07 0A 05 06 0F 06 02 0C 0A 0D
+17 C: ~G;xdR:VeY>V,_.8NuShcBySGKIDa{4LJ"KJok5M
+   A: 0C 07 09 09 04 02 0C 02 04 06 07 0A 0C 02 04 09 09 0C 08 07 0E 05 0C 08 09 09 0D 01 03 03 0C 01 0E 0C 0A 0C 08 01 05 0B
+18 C: (taS!^z#e]UdiC@XX7"X}mfn-ylI~z:s+-`,73[1
+   A: 0B 02 07 09 09 0C 02 08 06 01 09 05 0B 02 08 01 0C 08 0D 0B 05 0C 0C 06 04 06 08 0B 02 0D 0C 02 03 09 0A 03 03 0B 0E 02
+19 C: pkOF}~jZ.Y~`JC[rU:3J<vqt.O(YBF:#0d1aTf}5
+   A: 07 09 0F 03 09 0C 03 0C 0B 0D 0E 02 07 04 0E 0D 07 0B 01 06 07 01 01 04 0D 06 0C 06 01 04 09 03 0F 0A 05 0E 04 09 02 0C
+20 C: '^7z*nDs`#,xmH|oEd71h_akY5D"W>hQQTU2ZhUS
+   A: 0A 09 08 0B 0D 0D 09 09 0B 01 0C 04 0A 0A 0D 0E 06 0C 0D 07 0E 09 0F 03 0B 08 06 06 0F 07 08 0B 0D 0A 0C 04 0D 07 01 0E
+21 C: ^E<9R&G&w|7.j%+Vo38ke;#%uxH8BqH:gw%^{R*z
+   A: 0D 0D 04 02 05 0A 07 07 0C 0F 0B 02 09 06 02 0A 0C 07 06 05 07 04 0D 06 04 0A 01 07 0A 0C 09 01 0A 05 02 0C 07 09 05 03
+22 C: ^{n19CM'E)eZCw@NM#2EN.!BYPNr@[q9'qm?K%G<
+   A: 06 04 0E 08 03 01 0F 0C 09 0F 0F 0A 03 09 02 08 0E 0C 07 07 03 0B 04 03 05 06 05 0D 08 0C 0C 0A 0D 0E 08 0A 09 01 0B 06
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: \k=\\5DITT2BQ2A5&D9\%0e&V<<qrVb'p]Kyfoj>
+   A: 07 05 0C 06 07 01 0E 0C 02 08 03 0F 0A 0F 04 03 0C 04 0C 0F 0B 0C 0A 0D 07 08 02 07 02 0E 0F 0A 0A 06 03 0B 09 04 0A 0B
+
+=== scrn017 ===
+00 C: +6bPQgCM1~Roqa{ETk)}A]a14R--jQh7:^BgAB{T
+   A: 04 0C 09 0E 0F 08 07 0E 0D 06 0F 01 0C 04 0A 08 0F 07 0E 0E 08 09 0E 0E 05 0C 02 02 04 0C 06 04 0A 02 02 08 08 08 0E 01
+01 C: 8D[EN`'/k3D']5/-Y}WO6Orv|[d6"09'-F/!(9AD
+   A: 0A 06 05 09 02 08 0C 08 06 04 08 05 07 0F 0E 01 04 03 0B 0E 03 02 0E 05 06 03 0C 02 04 0A 0C 08 0B 0A 07 09 09 02 05 0B
+02 C: G#KKUd*&ya\6MAjgx^g@J1e0UKpC*p)8|J-3YC7?
+   A: 0A 08 05 02 09 03 0C 09 06 06 08 0C 0E 0F 0E 0C 03 0D 0D 04 0F 0F 05 04 05 0F 0C 0B 07 06 07 0B 0B 0B 0B 0F 0A 0C 01 09
+03 C: G8"inrUO,~#r-7'yy+w#-+!=_PNxERg=;h"4-4_:
+   A: 0E 02 0E 08 0B 0F 03 0F 01 02 0C 03 0E 0B 02 07 09 07 0E 05 09 0C 0A 0E 07 07 05 0E 05 03 0C 0D 08 06 02 09 01 07 0E 0A
+04 C: 6at{r`Z%^UvUt1(B5I"E2Wv8M@^%B>hS#~U`bkj^
+   A: 07 06 06 03 0C 02 08 01 07 07 08 06 0D 06 02 09 0F 03 08 0D 05 05 04 01 0E 0D 07 09 01 07 05 03 02 0F 03 0E 06 05 01 01
+05 C: n;a\)P9>]/TZ8bz:N4rYbCK,ixN2*q(AX{Vx~iGf
+   A: 01 05 0A 05 07 0C 0B 0F 0D 05 0B 04 0A 08 0B 03 0B 0C 07 0C 0D 0C 07 0F 01 0A 01 06 08 0C 0B 02 04 0D 01 03 0C 02 0B 0A
+06 C: U=@couhQcM(|o-F.G5<x!5LHbb\-W2:;k%+u^91f
+   A: 01 0D 04 0A 03 0E 06 06 0C 06 05 03 01 09 09 02 0A 09 09 0B 01 02 02 0C 08 0E 0A 08 0E 07 09 01 02 06 0C 0B 03 0D 0F 07
+07 C: }Fk|j\n["4k1)j4Tr.uf6+N1e8RnA['H$rY#"|@e
+   A: 0C 0B 01 05 04 0B 0E 0B 05 02 09 0D 0A 07 08 04 0A 07 02 0F 06 04 0A 0F 05 04 04 0E 0C 09 08 0B 03 01 0A 09 03 06 05 0E
+08 C: FECmmWgLJCQGOPOo)`BnF1'2.)P4r'9;YjZH/+%7
+   A: 0E 08 03 0B 0A 0B 0D 01 0A 06 08 0E 0C 03 03 0A 06 0B 01 07 0F 02 08 0A 04 0D 04 07 0F 01 05 03 0F 0C 0F 06 01 0C 05 0E
+09 C: ?DSBw5X+:^QQ4qC(4.x#5gyY6:gQ%+eoo0_<,r^x
+   A: 04 08 07 05 03 07 0C 08 01 0D 0D 06 0C 0C 0D 07 0D 06 0E 04 0F 03 03 08 04 01 09 09 02 05 0D 0A 05 0D 0D 0F 0A 0B 07 0A
+10 C: Kg/|d[n"W;w|  Installing... QjwMm7!ds{&1
+   A: 02 08 09 07 05 0A 06 04 06 04 03 0A F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 0B 03 04 05 07 09 01 05 0A 09 06 08
+11 C: ]9SYLTT/EZyhnL\vDqaL<p#QjY;;Wq,SJ$",+=df
+   A: 01 0B 0F 0A 0F 03 05 0E 0F 0A 01 0F 08 0F 01 04 06 08 04 04 0E 06 07 09 02 03 02 02 01 07 03 0F 0F 0E 0D 0B 0B 03 0A 07
+12 C: f,\W!LM[]=;&:}6o3V<w2wU~Om#j*%~!Oy:3pofE
+   A: 0F 05 09 0C 0B 0F 01 03 03 0A 03 03 0D 01 06 01 0B 0D 09 0B 0E 03 06 0B 02 0D 0E 04 03 04 07 0C 09 04 03 0B 0E 0C 08 0E
+13 C: g7k\V4wjjI4FZ[Ey)$]5xDl]\r9XPR8E6_1f6\2<
+   A: 06 05 0A 0E 0D 0E 08 02 0F 01 0A 02 0D 0B 01 09 0A 08 06 03 0F 05 06 09 01 05 0C 05 04 08 0B 0A 0E 0D 0B 04 0F 0A 0A 0A
+14 C: G#3*"9N{m0|]Hy<73^G{c`B,",$:v}~nmK8Thm7x
+   A: 0E 0D 03 05 05 04 01 0B 07 08 02 02 08 0D 0A 0E 04 05 08 07 0B 02 0B 0C 0D 08 07 03 09 09 03 0F 0A 0A 0F 03 08 0C 0C 01
+15 C: />rP8fu12SF@|,(3wyh4F\82Tg.51sW$1L"YK=ax
+   A: 0E 01 01 0B 09 09 04 0E 09 09 0D 07 0E 0C 01 09 0E 0B 0A 0E 0A 03 01 0E 01 08 09 02 0C 07 05 03 01 09 05 0D 0A 0D 05 06
+16 C: aYhDE%&~YHvG)8p'MsE"L8VF2REG~hlj:C^{vHNj
+   A: 0B 08 03 01 01 07 0F 03 0E 0D 08 08 06 0A 05 0A 0A 06 06 0E 09 06 05 06 09 05 09 0F 0D 03 06 0A 06 09 01 0F 01 0E 09 0F
+17 C: ;Zagy491Nvu*U&Pv74tfl`}!33yFwXx@p{Nk.H3<
+   A: 0F 0E 04 0B 09 0D 06 06 0D 0A 09 03 02 0B 0B 0A 0E 02 0A 0D 05 0C 04 0E 0F 0A 08 09 03 06 0A 05 0F 0D 01 07 04 09 0F 0D
+18 C: 0(p*=Q&X:UIW9+'=G=XB/BeZ?I`"iXt&.;y7X;Ot
+   A: 05 01 09 08 04 0A 01 0D 02 0D 03 0F 0A 0B 02 06 09 09 01 0E 0A 0B 0E 0D 06 01 0D 0C 0D 05 0A 0E 0E 04 06 08 0B 08 07 0D
+19 C: ]_[aQco++g]4VW'9G{w%lYj-:PyZSrqs-|R8Y?)<
+   A: 05 0F 0A 0A 06 0D 07 0E 04 0F 01 08 0C 08 03 02 06 0A 04 02 08 05 07 07 05 0E 0C 0C 04 01 0B 0E 0F 0D 0E 06 0C 09 0E 01
+20 C: <@jys|#(Dl0nb.Iw!r|R*vj|rwyVO`Jq!n12kRYu
+   A: 08 0F 03 0D 09 08 0A 06 0E 0F 06 03 0A 0E 08 05 03 01 0B 05 09 0F 0F 0F 0D 03 06 04 02 0F 07 05 02 03 06 0F 03 08 08 04
+21 C: 8}&s_8Q5rL1@uw1elX@2U953hGkQUy0vRHNeG6.|
+   A: 0E 0F 08 0D 0C 0F 0E 0B 0B 03 0E 07 0E 05 03 0A 0D 07 08 06 09 05 07 08 04 05 06 06 0E 0E 0E 09 09 08 01 07 04 03 01 07
+22 C: ]Nr~:]5q)?6h[PwEpfYC3nU$*Rd|#hOvm{GYED?5
+   A: 0A 04 0A 01 0F 07 0B 0A 0D 02 0A 0B 0E 03 04 07 01 03 0A 0C 07 05 02 02 05 07 07 0A 0B 01 05 0A 09 07 0C 04 07 01 02 09
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: ?-159C<;#gNr92SJz1$^|\u_#\=C-o%VzidxEy),
+   A: 04 05 07 0E 02 04 0D 0E 01 0E 0E 06 0C 08 06 07 09 02 09 0C 01 03 02 0A 0E 02 01 0C 07 03 0C 0D 0D 06 09 06 09 01 02 0C
+
+=== scrn018 ===
+00 C: 9UnMa7{Y1dIWS|I7s_'VNNr"8^#Kf%$Ios&3(g*Y
+   A: 03 06 0B 09 0A 05 0D 04 01 07 08 05 0C 0D 0F 03 0F 0C 0F 0A 09 02 09 04 05 0B 0A 02 08 0D 09 0D 02 08 08 0A 09 02 0F 0B
+01 C: SG?".U[Ssl^Y`9|^Y1)URB1i}{F+JT1L35Db*$c?
+   A: 09 0D 0F 0B 0D 07 09 09 0A 09 04 04 08 0D 0B 0B 0A 0E 09 05 05 09 0F 07 0E 08 05 08 03 02 0C 02 0E 0C 0E 0F 0B 0B 09 06
+02 C: X.XX75W?6J>XsSRo:(]`hTRKZ|&|6gy!YL#jU3|*
+   A: 0E 02 0C 05 0C 01 02 08 01 04 07 06 07 0A 0A 07 0C 05 0C 05 09 0F 05 0B 0F 06 07 0B 08 0C 09 0B 0E 0C 01 0D 03 08 0D 0F
+03 C: 2Qg}0O;1Kv88b=ll@*.=!P.?\,C?@=%ubQ.a))$`
+   A: 0A 0C 04 0C 06 05 09 05 0E 08 09 07 05 03 0B 02 0B 08 03 0B 01 04 01 0B 04 02 0A 04 0C 06 0F 09 04 02 09 02 02 0D 04 01
+04 C: nXk~y;ln'zJM\)Q@gd-'$N#?6Zs@V,n*:8-}GLn^
+   A: 0A 0C 01 05 0F 0D 04 0B 04 02 0A 08 0A 0D 01 08 0D 03 01 02 01 03 05 0A 0C 0A 01 04 0A 0C 03 05 08 0B 0B 0B 0D 0E 02 09
+05 C: I[*rs\:pKKO)G\W=Yx0X0pnE[qT}E,_JAMl_*'{1
+   A: 06 0F 0F 0E 01 0E 0B 03 04 04 04 0E 02 04 03 0A 04 02 0C 09 09 0E 0F 0A 04 04 0B 0C 0B 04 0E 0B 04 05 06 0F 0D 0B 0B 06
+06 C: MieH8m$511+d[fDI;!p;+m~PP:pa1cm$]kV1u=@t
+   A: 03 02 0B 0E 09 05 05 01 0E 05 03 0A 08 05 0D 0C 03 0C 0D 0F 02 08 09 06 05 01 0C 05 0B 02 0B 09 0B 01 04 01 09 08 0A 06
+07 C: +@,O%it{-pL/9J4/Yy0uFn\hQs:p<(7nA<`(o%E:
+   A: 01 0B 02 0D 04 0A 03 07 08 0F 0E 04 05 03 01 09 0A 0C 0D 0E 01 0D 06 01 04 06 0B 06 09 0D 0B 01 04 04 01 08 03 0A 0C 0A
+08 C: @e5Kqs_Jc+[{QIE,w|@5i>Ww'VGfGB)_BjhFLU@u
+   A: 01 0B 0D 02 0C 0E 0F 0D 0F 08 0E 0E 04 06 0F 0C 07 03 02 0D 0F 03 03 06 03 01 04 01 0B 0A 02 0D 0B 0F 01 07 09 03 0D 02
+09 C: LFBLNed0[:^]hzP'j,|aAJ+G@B;QXT2m!zQ[\x>%
+   A: 0F 01 0A 0C 01 07 04 09 0E 0E 08 08 01 06 0C 0E 0D 0D 0E 0F 03 0C 0D 0A 08 02 08 07 01 0D 06 05 07 03 0B 0D 02 05 09 08
+10 C: k4Z`m8W%Kg0A  Installing... <Z59P4<:;lmT
+   A: 0F 0A 06 03 05 06 0C 04 06 0D 0F 0B F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 04 01 08 07 06 07 0F 0B 06 0C 06 05
+11 C: QcfYde:yDI>k:a<dc5z+8e*<OPuLF<CMM;f*J@*%
+   A: 0D 0B 03 09 0C 02 08 0C 0D 02 0C 04 05 0F 0F 09 06 0A 05 04 0B 0B 0D 08 01 0D 0E 05 08 05 02 0F 0C 0D 0F 06 02 05 0F 0D
+12 C: ~6O4-.BY]&z1c+KH3W&b-"<N!SQ_VSP]V,.W\Pje
+   A: 0A 07 05 0F 07 05 04 06 01 08 07 03 09 01 09 0C 0B 0E 09 09 0B 0F 08 0D 0B 0C 0A 03 02 01 04 05 04 03 03 0C 02 05 02 02
+13 C: w-S]d3<J5a-!/bOB<}oE5^Z0v*I+3[x2.#X(XR'x
+   A: 08 03 02 02 09 08 0B 0D 0E 0E 0E 08 0B 06 03 09 0E 0B 0C 07 03 04 0E 05 02 06 02 0B 02 03 03 0C 04 09 07 07 0F 04 0F 0D
+14 C: "#ty>h>k#6s8^0,6OtP*ob>fcZA0K*{E4-]G4BZ`
+   A: 04 04 0B 0C 0F 0C 08 0B 0E 06 04 0C 0D 04 07 09 0D 07 0E 0C 0E 06 02 0F 07 0B 03 0C 0A 0C 0E 03 06 0A 0E 07 08 0E 0B 01
+15 C: |joGH@;>VJo%?O(nJ`"*I^yB.4FTVPhPX$Ldh>3Y
+   A: 0B 0B 0B 01 05 0D 04 0D 0F 0A 0A 01 0A 0C 02 06 04 02 08 0D 09 07 0A 0C 08 04 0C 03 08 04 01 06 08 0C 0E 03 0D 08 07 04
+16 C: ip_,!V$g2x)R&FRoB[6Xt5q(&gRG6r]y.R.q]8O(
+   A: 03 0B 0A 0D 03 03 05 06 08 08 0A 06 0B 0B 06 0E 07 01 0D 0C 06 02 0E 07 02 0E 0C 03 03 08 0A 04 0C 01 01 0B 0F 05 0A 02
+17 C: q-$;ASp2-oz5>j]S=_;W'Ze2MI41Pz%Wa$m`c??f
+   A: 08 0F 0E 0A 0A 06 05 0A 0A 09 03 08 06 0A 0A 0D 0F 07 06 06 03 04 0A 0C 0D 0E 01 09 05 02 08 0E 08 08 0D 04 09 06 04 0C
+18 C: #Ce2(n&~b3H0o~[oORULFD2@I|Q2w'_XA1'o,0,|
+   A: 04 0F 04 05 0B 03 07 08 07 01 03 06 07 0C 01 01 0B 07 08 05 09 07 07 07 0C 06 03 06 0A 04 01 02 0F 0F 08 09 06 0E 0A 07
+19 C: t??g`?E0jd8#B^}EA+YXw}eGGD~_tI;"flG}/?'8
+   A: 07 01 08 0F 02 0B 0F 09 09 07 07 04 0F 08 0B 0D 08 0A 04 02 03 04 0D 09 0B 09 0A 07 05 0C 02 0E 0B 07 0D 0D 0B 0A 0F 0F
+20 C: PH9%hydvJA.w=IG(1>89l.S3|Wyn@Zc,R'MGlz7#
+   A: 02 03 05 07 0F 09 0A 04 05 06 07 0E 0A 05 0B 0A 0E 0A 08 06 04 0F 08 0A 0A 0B 0D 0D 08 03 08 04 0F 01 03 01 02 0A 0F 08
+21 C: qsxP1=xq"tpo^31&3`2vAy)O..\Uy~;Vhhn+aTDK
+   A: 03 04 05 0E 0E 06 0E 03 05 03 0B 0A 02 0C 09 03 0F 0D 07 0C 09 09 08 09 05 0D 05 08 09 0B 05 06 06 0E 09 0D 05 09 0D 03
+22 C: wQPo.+?!RKNx;8_By$6uy^faTV@x\,|"OJ01'h:A
+   A: 06 03 07 03 09 0E 08 02 01 0D 05 04 0F 0D 01 06 02 03 04 01 0D 0F 0E 02 0F 08 0A 01 0C 0E 01 02 09 08 03 01 09 0E 0A 03
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: -M>R"dwbEoO71xGWMq3WTfPtyg~h48L%^Qe.w,zP
+   A: 07 03 02 04 0E 0B 0B 0E 0C 0B 07 0B 03 08 04 02 07 06 0D 09 02 0A 02 04 0B 05 05 0A 09 04 02 0C 0D 01 07 01 08 0F 02 07
+
+=== scrn019 ===
+00 C: CbL('nZv=\[ac.=)"b,1z/Kkv|'lm2{'4wD\Pr93
+   A: 08 09 0E 05 03 07 01 0C 05 0F 0A 05 04 0C 06 0B 06 04 06 05 0E 0A 07 0F 0B 0B 0A 0C 03 01 01 0E 0D 05 01 03 05 08 0A 0C
+01 C: ,+f\B|?{i@#zMu@WLS7lJ1%c[>?3n/ja`sCCv$x_
+   A: 0A 08 0E 06 07 0E 0F 0A 05 0D 07 0E 0B 0C 02 0D 07 0E 0F 07 0C 0B 03 07 0C 03 0C 0B 0F 0D 0D 0D 01 0A 05 0E 05 07 03 09
+02 C: tv2.EQcHWy8fy1f@M$+6(.U=Z#]/5S\KJ!!?L]ZC
+   A: 0D 08 0D 04 04 0D 05 0F 08 0D 03 0C 05 02 0A 06 09 09 08 0F 0B 04 0B 05 09 02 0D 04 0B 0A 0B 0D 06 05 01 04 05 0A 01 08
+03 C: 71x/>a\u?s,;)L`Z\hi5}9oTO:crdzi7t*n:@CIC
+   A: 0E 03 0F 05 08 0A 06 08 0C 0F 01 0E 0F 01 0C 0B 04 07 05 09 08 03 07 0C 0A 05 0C 07 0B 05 02 08 03 05 08 02 0B 06 09 03
+04 C: iPwKu+hpW5)l2ojQ<M2YrH>i7![vLTVeoi.;g_QI
+   A: 0E 05 06 02 07 0B 02 05 06 0F 0F 0F 05 05 0D 03 07 0F 01 0D 08 04 07 06 09 01 05 09 0B 06 04 03 08 0B 04 09 09 06 04 0F
+05 C: aatz`\AOAC9S7#^m&vCv6Ymc1t%9[E3@&p-$*(Tr
+   A: 04 0C 03 07 01 08 0E 0C 02 0E 06 02 01 09 07 0B 0B 0A 09 07 06 01 05 0B 02 0A 0F 06 03 03 06 08 0C 01 03 08 03 06 0D 09
+06 C: "/q;n<:(9T"7gbsebdmGC~]m"UKiW2L`J9n9c~Oa
+   A: 06 01 0F 0A 07 02 02 0A 0D 08 03 0B 08 05 01 0F 0B 0C 03 04 0C 05 0B 02 0F 09 06 03 09 0F 01 0B 01 0F 0A 0E 0A 01 0D 04
+07 C: *ujb7"S#vI'<kI?RP9q6f@}Wtl7ij^|'.2mJ^u&x
+   A: 04 03 0C 0C 0B 03 0C 0A 05 08 0A 0C 0A 02 0C 09 02 07 05 04 07 0F 07 04 09 0D 08 0E 08 05 08 0B 0E 07 07 08 09 04 0F 02
+08 C: ;!FF7XCwr_x29w1o$1WP`^[dwQ|#s/E:P|e8QPJs
+   A: 0D 03 04 08 03 0B 06 0A 0F 06 01 0C 07 02 08 0E 03 04 0C 02 06 0E 03 03 04 0B 04 03 0C 0F 04 07 0B 0C 0F 0A 0B 03 03 03
+09 C: qbe:8(k'=$?|xCFf+(hIvp*IC-u#r0F?tH*=ve=-
+   A: 03 06 01 03 0E 01 09 0D 0E 07 08 03 02 09 02 0B 04 0A 04 06 0A 0D 0F 09 02 0F 0C 01 0C 08 03 08 0C 0E 0A 0B 08 06 06 09
+10 C: UODR0gf;?,Ju  Installing... d234f~zE1!S:
+   A: 0C 02 0C 0F 02 05 0A 07 06 01 01 01 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 07 07 0B 08 01 0A 05 0D 0B 01 02 05
+11 C: A1AY#b5_c;hdkBRvG?':hsaP4IvZ^K{oT9p\:vfS
+   A: 0E 02 08 08 06 0C 09 09 0C 01 02 07 0A 0C 0B 07 05 08 04 03 0E 09 09 06 03 0B 01 02 0A 07 0F 02 08 0E 0A 05 02 0B 05 0E
+12 C: |FLx>2f6wJ=UAW;,IBX!cy@c*i#5N/F<.&6pUd$E
+   A: 0C 0F 06 0F 04 0D 02 0B 0D 0A 0A 07 09 08 0C 0D 0D 02 03 03 01 0C 04 0F 05 07 0E 01 02 08 0B 01 07 0E 05 04 01 0D 04 07
+13 C: ?Vt?W_%N1M{/P%!T]`5|$X\LRMHQ&G\yD,kB&F|s
+   A: 03 06 02 06 03 0A 0E 09 02 0A 06 0B 0C 0A 01 03 0A 03 0A 07 07 04 0C 09 04 08 0C 08 0F 03 04 07 08 07 0A 0C 08 05 0F 0D
+14 C: )[#pVuTwIsRds#{,*EW6_duZ5M=nGB[6v;!`D=,}
+   A: 0E 0E 0E 01 0F 0E 07 0E 0B 07 07 08 08 07 08 05 08 0B 0F 09 0F 0D 0C 07 02 0E 0D 02 0A 0A 0F 04 01 03 03 03 0A 09 01 0D
+15 C: 3[0{vZ<1ri9Ys(0dFZRMrRP<82ycvWF&&!|&yExL
+   A: 0C 0D 02 07 0B 0B 01 08 0E 07 0C 0B 0F 0E 05 05 09 03 0A 08 06 0C 04 03 0A 05 08 0A 01 0F 06 0E 03 0C 0C 0D 04 08 03 0E
+16 C: q$2T8>NiW{RL.JOrbdBGr1mD.g_IPWf-p_CUoHh4
+   A: 03 07 05 06 03 0C 0D 0B 03 0A 07 09 06 0D 0D 07 0F 09 05 0C 04 0F 03 01 04 0C 04 06 0C 08 0E 07 03 0C 0E 04 0F 05 03 08
+17 C: H;hx3cVlZ/_)0~SrU<{8#fE]y{&6?qzt,'V0T"oL
+   A: 0E 0B 05 02 0A 0F 08 03 09 02 01 03 02 01 0E 0B 05 0E 0D 04 03 0C 06 04 0A 09 07 0B 0E 07 02 05 01 0E 0B 0B 0A 02 07 0D
+18 C: 9x},mkt>]A$=Q#i0/@6X;57|2^For:+{P"yIgF42
+   A: 01 07 09 02 0D 0D 0B 04 02 0A 08 0D 07 0D 07 0C 0D 04 0A 0D 01 0E 0E 06 06 07 0A 03 08 05 0C 07 0B 0A 0F 0F 05 0B 07 0D
+19 C: \Zhq;clbOg=(c]y,EfvvPCP"|O8`=8W7w?P"'d]I
+   A: 02 02 0B 0D 08 07 0C 07 06 09 08 0D 06 0E 06 0A 0A 0D 05 01 02 03 0A 09 02 02 0D 04 0A 02 0F 06 0B 0D 0C 0C 02 03 0C 05
+20 C: \6bVz4&?j)8>?pW\wdy4j+z}n&*q5p]uy%|lbz~S
+   A: 0E 08 0E 0D 0A 01 0C 02 05 06 09 06 08 03 04 0B 0F 09 08 06 0C 03 0B 0F 07 01 0E 0B 0D 0D 0D 02 0F 01 0B 0B 07 02 06 0F
+21 C: /*&T;*M9W{|o30UfrNcu2:IeP52`fq*VQ1J0S;\4
+   A: 0D 02 01 01 0A 07 04 0B 0F 05 09 0A 07 03 07 0A 02 0B 0D 07 0C 0D 04 0E 0D 0F 0E 02 0B 02 09 0B 09 0C 0B 0B 0F 0D 0F 0B
+22 C: f-gJ.^[r)z^<H,lMH`]3CK?+cGcgq\Q9HWn_18zy
+   A: 06 0F 0A 09 07 0C 0D 01 09 09 0F 04 0B 0D 01 0D 0F 0C 03 08 0E 04 07 02 09 02 03 0B 09 01 07 0D 0B 03 08 0C 0E 07 0B 0D
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: n@gCh,Xf/_NiKjPIOx,%Bsg8I=t&Jx<sWenl3%i#
+   A: 02 05 08 09 05 07 0B 02 0A 07 03 06 09 0E 01 03 09 07 0D 01 07 03 03 0D 04 08 03 07 0A 09 07 0F 0F 07 04 06 0F 0B 0D 05
+
+=== scrn020 ===
+00 C: M00uq0~zq8H.3~9#\UZCK,L)8c}?*:nkjITkmwm\
+   A: 08 09 0C 0E 03 0B 0F 03 08 0F 0D 09 04 07 0A 0A 05 02 0E 07 0C 0B 0B 07 0A 0A 07 0E 0D 0E 06 01 05 0B 01 0A 0D 03 04 05
+01 C: S-7nM?$B4XV{WFK3Njp|"`MsZ8tGjTc?[DKIGO|z
+   A: 07 04 01 09 0F 0F 0A 0A 0D 08 0B 09 07 02 0C 0A 0D 0B 05 0A 0F 07 02 01 04 0A 07 01 02 01 0A 03 0B 07 05 0E 01 02 0D 03
+02 C: u&x@>xnL9/+"&bO{(7yP04`{\i8$?Ft@0R&NPZMG
+   A: 0A 07 08 03 08 06 0D 08 07 04 0C 06 0C 0D 0F 02 0F 06 0F 0C 0F 0A 01 0C 02 04 0C 0A 0F 0B 08 03 09 09 06 0B 02 06 0F 0D
+03 C: pO<DW}/hUTT1\;>v:oy`G=)6zECFQ8zUljuya^wv
+   A: 0D 0F 02 04 05 0D 0A 06 04 03 04 0D 02 07 0A 09 0B 01 0B 09 02 0E 07 0B 0E 07 01 0B 07 0C 03 0B 01 0D 04 0E 0F 0E 03 0A
+04 C: k^9eZOb?U`b]:B@1gFO%DimI!/6nab&zirmDQ$p{
+   A: 0A 0F 02 05 06 0C 07 03 05 09 01 06 0F 04 07 0A 04 0E 01 0E 09 0A 01 02 0B 09 05 04 06 0B 09 07 0F 04 08 09 08 03 02 03
+05 C: Y'rPBb03!Z='IK4sm$@ADxo+Dit}@@]xqixB#f'g
+   A: 0D 09 0B 07 03 06 04 08 02 02 09 03 04 09 02 0C 09 0A 0B 06 04 08 0D 02 09 08 0E 09 01 09 01 09 05 03 09 05 04 08 02 05
+06 C: 6@&T<HZs-9E;<AS]yGFV%mFm1e25.Y,`wNB(:Z!7
+   A: 0C 0D 02 0C 0B 0F 08 03 02 03 08 01 0F 0A 0A 0A 01 03 02 0F 0D 05 07 0D 04 08 0B 07 07 0F 0E 02 0B 0D 0B 0E 09 02 0B 0A
+07 C: WvPnr=W*Lq-!1X3)aQR:=k'73{4fff1S8l/urTZ[
+   A: 04 09 09 0B 0D 08 0C 04 02 0D 0B 09 0A 02 02 05 0A 09 04 0D 07 0D 09 0B 08 06 09 03 0F 03 09 02 04 0D 06 0B 07 09 01 08
+08 C: `z1ix(3(--3d^%/I-z#uE@"K,w(vl%T3UbE(+zb.
+   A: 04 0E 08 0C 07 0A 0C 09 02 01 01 04 0E 04 05 05 0E 0D 06 09 06 0F 06 0D 06 09 0E 0A 07 0C 0D 06 04 0F 0C 08 0E 08 03 01
+09 C: J>B9C~!^^<epd.%YCO;ji(VVJ)H~wVrdDgZDGO"O
+   A: 09 09 09 0E 09 05 0C 08 08 06 04 04 06 0B 03 05 01 0A 06 0A 07 0C 0C 09 0D 0C 0C 06 08 01 03 0E 01 0F 0D 05 04 0B 05 04
+10 C: .;Aahc*v')aA  Installing... rSh$C?rpU'LE
+   A: 0F 08 06 05 05 03 0E 0D 04 08 09 07 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 F4 0B 05 06 04 02 0A 03 0C 0F 0F 0A 08
+11 C: jMZXlt1r;aEZLOt8W0lq6PY.V]:2CwZHCr<00{lE
+   A: 04 0C 0E 07 0A 07 01 09 02 0F 03 07 02 0C 02 09 0A 01 07 0F 0B 0F 0B 0E 06 02 0B 03 03 0C 0D 0A 0E 05 0D 0E 0C 0E 05 0D
+12 C: D&o`X$S|tq}BatY|`%OOYV[{s]B)$@50/KR$u$J}
+   A: 06 0A 0A 03 08 06 02 01 0F 07 03 05 04 0C 0A 0C 0D 0B 04 0D 03 03 07 08 0A 06 03 07 09 0A 04 02 01 0F 0B 05 02 0B 0E 02
+13 C: oTn/@aQ]i+J0I,>*e3J=@\<m&?tmS>/URqJ`)W[?
+   A: 0B 08 0F 0B 04 09 06 0C 08 0C 02 03 06 0D 04 0D 0F 0A 09 0A 02 0C 0E 0E 0E 05 01 09 0B 08 0B 0B 05 09 0D 0F 07 0B 0D 02
+14 C: 2Q`Lq0)hhXM'~Nz@![XN\SROe%K||}Jn\-|vrjlv
+   A: 06 09 02 0A 04 05 02 0E 0D 0A 07 07 06 0E 05 03 0A 09 07 08 03 01 01 0E 01 07 0E 08 0B 0B 0E 0A 0C 0E 0A 09 0D 05 05 0C
+15 C: lIf^Q|zAS7v|NZaGg/@B1s@^]R/C$q>$ucG3}}QZ
+   A: 0D 08 0B 01 0D 09 07 03 0D 0D 02 05 07 04 04 05 01 0E 0F 03 07 02 04 0F 04 0B 05 09 02 01 07 09 0B 08 0E 0E 0C 05 04 05
+16 C: 8lvqqste1Ie#{dZ\qYQ`2v=4tv}K0<Nn+zW[ijGO
+   A: 0E 02 0D 0D 09 0F 0D 06 08 01 0D 0F 0F 02 02 07 06 0D 0F 07 0D 01 04 0F 09 0F 0C 0A 01 06 03 0C 0E 07 0E 05 0B 07 07 09
+17 C: T(G!t4igw5<:>t)7=y$w>-Y!xyg9ejInM5)f+oOa
+   A: 05 0D 0B 09 0D 05 08 01 01 06 0A 0F 06 0C 0D 04 09 01 01 02 07 06 07 04 03 0E 0E 01 05 03 0D 07 03 02 01 01 0C 06 0E 03
+18 C: >`]B!,x8u>\_JR5k:7Cgb55lSXg)yr];xB/-D~tk
+   A: 03 02 0B 04 05 06 09 06 07 0B 05 02 06 06 0B 0A 0A 03 0E 04 0E 0A 0B 07 0E 0E 02 0C 04 01 0A 03 0D 01 09 08 09 08 04 02
+19 C: vcucA2ru7r|%i2L?WgZ<\U;3,Gyg<"/7aV,[N|4j
+   A: 07 07 0C 02 09 0B 05 0A 04 0A 01 0F 06 0A 0A 07 03 0B 05 0C 09 0D 03 01 03 0D 03 02 04 08 0D 0D 07 0B 09 08 08 03 02 0E
+20 C: |]pK>!~+e_&L(2`bmYh[5^%I?JQTsQ>wFee7$C@Q
+   A: 0C 09 04 02 09 0A 08 04 08 0B 0E 02 0B 0C 0D 06 01 02 04 05 08 05 05 0D 07 01 03 0B 03 0D 0C 0A 0D 01 06 01 0B 0F 05 0E
+21 C: +k3Au5~x"-=95266B^*B.us4\_@+F>,Z$k>_BMP2
+   A: 08 04 05 07 09 06 05 0A 07 01 04 08 0E 03 0E 09 0D 0C 05 01 06 0F 04 07 0C 0E 0A 06 0F 03 04 04 05 05 01 01 07 02 02 01
+22 C: #{q;kE8%0+SXg,')A"Ox<h\41RLZlG^U$yW(b{uQ
+   A: 0D 03 0E 0B 0B 0F 08 05 0D 0B 03 02 02 0F 03 01 0C 0F 08 0A 04 07 04 06 0D 07 09 07 0F 03 02 0E 01 02 04 09 03 02 0D 02
+23 C:  CPU:80486  Memory:562K  Drive C:1.20MB 
+   A: 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F 4F
+24 C: RhK_[Cl%}mD`{~-5FFZwogw0Z80gZtV]Bp-_E2y)
+   A: 0A 04 04 05 07 0B 05 0E 06 04 02 0E 07 0D 01 05 09 01 0F 08 0C 07 08 02 03 08 07 07 07 0F 0A 0E 08 02 0F 0D 09 0C 02 06

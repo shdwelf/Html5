@@ -26,7 +26,12 @@ for ABI in arm64-v8a x86_64; do
     -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" \
     "$ROOT/apps/putty-android/app/src/main/cpp/pty.c" \
     -o "$DEST/$ABI/libputtypty.so"
-  "$TOOLCHAIN/llvm-strip" "$DEST/$ABI/libplink.so" "$DEST/$ABI/libputtypty.so"
+  "$TOOLCHAIN/${TRIPLE}28-clang" -std=c11 -fPIC -shared -Wall -Wextra -Werror \
+    -Wl,-z,relro,-z,now,-z,noexecstack,-z,max-page-size=16384 \
+    -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" \
+    "$ROOT/apps/putty-android/app/src/main/cpp/routeprobe.c" \
+    -o "$DEST/$ABI/librouteprobe.so"
+  "$TOOLCHAIN/llvm-strip" "$DEST/$ABI/libplink.so" "$DEST/$ABI/libputtypty.so" "$DEST/$ABI/librouteprobe.so"
 done
 mkdir -p "$ROOT/apps/putty-android/app/src/main/assets"
 cp "$SOURCE/LICENCE" "$ROOT/apps/putty-android/app/src/main/assets/PUTTY-LICENCE.txt"

@@ -11,12 +11,12 @@ All data here are public-safe research. No private Drive document is included.
 
 ## Result of this bounded sourcing tranche
 
-- **88 specific files /72,871,260 bytes** acquired from pinned
+- **90 specific files /72,876,889 bytes** acquired from pinned
   GitHub blobs, verified by size/Git-blob/SHA256 **and exact commit→root-tree→
   directory→path/blob membership**. Git commit dates are publisher metadata, not
   acquisition receipts. PDFs stay in ignored caches.
-- **131 entries** now have newly recorded, cited platform/chip-family
-  labels. This is **not 131 fully sourced chip BOMs**. Other catalogue entries
+- **132 entries** now have newly recorded, cited platform/chip-family
+  labels. This is **not 132 fully sourced chip BOMs**. Other catalogue entries
   remain visible with a specific open prerequisite, not a fabricated processor.
   **The initial broad index-derived label intake is not independently audited
   per board**; even cited manufacturer labels require exact revision confirmation.
@@ -146,7 +146,7 @@ not a released or manufacturing-complete assembly BOM.
 | Roseapple Pi | 1 | 0 | 0 | 1 |
 | ART-Pi | 1 | 1 | 0 | 1 |
 | AiPi | 2 | 2 | 0 | 2 |
-| BearPi | 1 | 0 | 0 | 1 |
+| BearPi | 1 | 1 | 0 | 1 |
 | ClockworkPi | 4 | 0 | 0 | 4 |
 | Blackberry Pi | 2 | 0 | 0 | 2 |
 
@@ -183,7 +183,7 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
 
 ## Ordered remainder / gate before schematics
 
-1. Continue the **225 unrecorded platform-label rows**, and deepen the131 label-only
+1. Continue the **224 unrecorded platform-label rows**, and deepen the132 label-only
    rows to exact board/revision/assembly/component identity. Keep all356 present;
    family indexes and naming guesses never fill a full BOM.
 2. Prioritize authoritative **AiPi S1/S2 BOMs, Pico-family design/BOM packages,
@@ -422,3 +422,7 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
   - Selected overview paragraphs naming RP2040/QFN-56 and the boards, and describing/linking the datasheet and Pico/Pico W design files. The linked PDF and CAD files were not acquired or reviewed.
 - **DOC-RPI-RP2350-OVERVIEW** — https://github.com/raspberrypi/documentation/blob/4cd2a62e2eed2fc26f5637d6415419f581cd2f47/documentation/asciidoc/microcontrollers/microcontroller-chips/rp2350.adoc
   - Selected RP2350 variant/package table and statements naming the Pico 2 family. The linked datasheet, Minimal Viable Board and VGA Carrier design downloads were not acquired.
+- **DOC-BEARPI-GD32F303-LINKER** — https://github.com/BearPi/BearPi-IoT_GD_GD32F303/blob/1febedaddf5d30cc31f7ea74866d830c42726450/BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/GCC/GD32F303RGT6.ld
+  - The selected GCC linker script is named GD32F303RGT6.ld and declares 512 KiB flash and 64 KiB RAM. It is a demo build target, not a board BOM or proof of as-fitted silicon.
+- **DOC-BEARPI-GD32F303-LED-README** — https://github.com/BearPi/BearPi-IoT_GD_GD32F303/blob/1febedaddf5d30cc31f7ea74866d830c42726450/BearPi-IoT_GD32F303_Demo_Suites/Projects/01_GPIO_Running_LED/readme.txt
+  - The selected demo README says it is based on the BearPi-IoT_GD32F303 board and identifies the running LED at PB0. It does not identify exact PCB revision, fitted MCU suffix or full assembly BOM.

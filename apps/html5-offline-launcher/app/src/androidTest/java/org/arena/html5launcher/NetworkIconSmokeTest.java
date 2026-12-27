@@ -36,7 +36,7 @@ public final class NetworkIconSmokeTest {
             catalog = new JSONObject(new String(read(stream), java.nio.charset.StandardCharsets.UTF_8));
         }
         JSONArray apps = catalog.getJSONArray("apps");
-        assertEquals(110, apps.length());
+        assertEquals(112, apps.length());
         Map<String, String> hosts = new HashMap<>();
         String sdrHost = null;
         for (int i = 0; i < apps.length(); i++) {

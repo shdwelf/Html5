@@ -7,7 +7,7 @@
 - ZIP CRC verification passes; every wrapper SHA-256 matches the bundled manifest and the existing `docs/xena/sneakers-grasp/` copy.
 - The 227 payloads are one original promotional ZIP, two DOS executable wrappers, and 224 GRASP library resource wrappers. The executables are cataloged as data only; this document does not run them.
 - Backup archive: 6,185,622 bytes; SHA-256: `ba22236b9687be12508d837f909bc65968c9f96962e0da841c56f94a893b7952`.
-- See the [archive and Ghidra wiki page](Sneakers-Archive-and-Ghidra.md) for provenance and safe handling context.
+- A separate recovery/rendering package reconciled against all 227 payload records and the 29 script wrappers; it adds visual previews and a static storyboard, not new Xena payloads. Its reconstructed palettes and sequences are not runtime-validated. See the [archive and Ghidra wiki page](Sneakers-Archive-and-Ghidra.md) for details and safe-handling context.
 
 | # | Original payload name | Payload bytes | Payload SHA-256 | Xena wrapper path in ZIP | ZIP compressed bytes |
 |---:|---|---:|---|---|---:|
