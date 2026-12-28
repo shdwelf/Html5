@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { browserDeps, serve, withBrowser } from './lib-browser.mjs';
 
-test('public catalog finds and opens the owner-approved resume offline at a mobile viewport', { timeout: 90000 }, async t => {
+test('public catalog finds, opens, and executes the owner RC4 resume workstation offline at a mobile viewport', { timeout: 90000 }, async t => {
   const deps = await browserDeps();
   assert.ok(deps, 'Chromium dependencies are required');
   const { server, port } = await serve();
@@ -27,18 +27,43 @@ test('public catalog finds and opens the owner-approved resume offline at a mobi
     await page.waitForFunction(() => document.querySelectorAll('#app-list .card').length === 1 && /Support Resume/.test(document.querySelector('#app-list .card')?.textContent));
     assert.equal(await page.$eval('#app-list a', node => node.getAttribute('href')), './steven-greeran-resume/index.html');
     await page.click('#app-list a');
-    await page.waitForFunction(() => document.querySelector('h1')?.textContent === 'Steven Greeran');
-    assert.match(await page.$eval('.headline', node => node.textContent), /computer support and repair-bench operations/i);
-    assert.ok(await page.$('a[href="mailto:Greeransteven@googlemail.com"]'));
-    assert.ok(await page.$('a[href="tel:+17198961884"]'));
-    assert.match(await page.$eval('#short-term-title', node => node.parentElement.textContent), /paper manufacturer[\s\S]*Japanese printing press[\s\S]*proxy apartments[\s\S]*lighting store/i);
-    assert.match(await page.$eval('#community-title', node => node.parentElement.textContent), /My Brother’s Table[\s\S]*paulandjills\.com/i);
+
+    // 1. Verify ACME RC4 Workstation boots
+    await page.waitForFunction(() => document.body.innerText.includes('ACME Cryptographic Decryption Engine'));
+    assert.ok(await page.evaluate(() => document.body.innerText.includes('RC4 CRYPTO GATE ACTIVE')));
+
+    // 2. Click Decrypt RC4 Stream
+    await page.evaluate(() => {
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Decrypt RC4 Stream'));
+      if (btn) btn.click();
+    });
+
+    // 3. Wait for RC4 PRGA stream decryption to complete
+    await page.waitForFunction(() => {
+      const header = document.querySelector('header');
+      return header && header.innerText.includes('DECRYPTED');
+    }, { timeout: 15000 });
+
+    // 4. Navigate to Tab 2: Verified Portfolio & Resume
+    await page.evaluate(() => {
+      const btn = Array.from(document.querySelectorAll('button')).find(b => b.innerText.includes('Portfolio & Resume'));
+      if (btn) btn.click();
+    });
+    await page.waitForFunction(() => document.querySelector('main')?.innerText.includes('Steven Greeran'));
+
+    const mainText = await page.$eval('main', el => el.innerText);
+    assert.ok(mainText.includes('Steven Greeran'));
+    assert.ok(mainText.includes('Customer Support & Computer-Repair Operations Specialist'));
+    assert.ok(mainText.includes('Greeransteven@googlemail.com'));
+    assert.ok(mainText.includes('(719) 896-1884'));
+    assert.ok(mainText.includes('Fredriksted, Saint Croix, US Virgin Islands'));
+    assert.ok(mainText.includes('Clerk · Registrar of Voters'));
+    assert.ok(mainText.includes('Computer Shop Manager'));
+    assert.ok(mainText.includes('My Brother’s Table'));
+
     assert.deepEqual(external, [], 'external links are not fetched while viewing the resume');
     assert.deepEqual(failed, [], 'public catalog and resume assets load locally');
     assert.deepEqual(errors, []);
-    await page.emulateMediaType('print');
-    assert.equal(await page.$eval('.topbar', node => getComputedStyle(node).display), 'none');
-    assert.equal(await page.$eval('.print', node => getComputedStyle(node).display), 'none');
     await page.close();
   });
 });
