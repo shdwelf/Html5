@@ -3461,10 +3461,11 @@
    "extracted_pdf_pages": [
     1,
     2,
-    3
+    3,
+    9
    ],
    "pdf_page_count": 34,
-   "extraction_sha256": "0c7e3c5fdca7c1d386cc4665fe52289efe4ee34ff0224c9dca4ae0d52922b6f8"
+   "extraction_sha256": "6786dde9d34e35fe10e9ed7582a5670e6934b66de6a9662740d399dad4aa4f79"
   },
   {
    "id": "DOC-ALLWINNER-A83T-DS",
@@ -5366,13 +5367,13 @@
    "row_id": "PI0033",
    "family": "Banana Pi",
    "model": "BPI-M2",
-   "primary_chip": "A31s",
+   "primary_chip": "A31s (FBGA460 per datasheet page 9; schematic checklist references A31s design notes)",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "DOC-BPI-M2-SCH",
     "DOC-ALLWINNER-A31S-DS"
    ],
-   "configuration_scope": "board-maker schematic PDF: page5 PMIC notes reference the A31s hardware design checklist; SoC not named in any title block; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "board-maker schematic PDF and processor datasheet: page 9 specifies FBGA 460 balls (0.8mm pitch, 18mm x 18mm); page 5 PMIC notes reference the A31s hardware design checklist; SoC not named in title block. Associated peripherals include U4 AXP221s PMIC, U12 RTL8211E-VB GbE PHY, and U30 AP6181 WiFi. Exact PCB revision, full ordercode suffix, chip BOM and population unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7893,8 +7894,8 @@
    "catalogue_row_ids": [
     "PI0033"
    ],
-   "review_scope": "Title/overview pages text-extracted from the pinned PDF; full electrical review not performed.",
-   "finding": "Official Allwinner A31s datasheet (processor-datasheet): chip-level reference for the A31s named in the BPI-M2 schematic page-5 checklist note (PI0033). Chip document only; the board's title block still does not name the SoC and population/orderable MPNs remain unresolved.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history) and 9 (features summary and physical package specification). Full electrical review not performed.",
+   "finding": "Official Allwinner A31s datasheet (processor-datasheet) page 9 explicitly identifies the package as FBGA 460 balls (0.8mm pitch, 18mm x 18mm). This provides the physical package reference for the A31s processor referenced in BPI-M2 schematic page-5 design checklist notes (PI0033). Sheet 1 names U1 as CPU1; Sheet 5 names PMIC U4 AXP221s; Sheet 10 names GbE PHY U12 RTL8211E-VB; Sheet 11 names WiFi U30 AP6181. Chip document and schematic only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
