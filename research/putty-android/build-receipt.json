@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "status": "built-apk-with-synthetic-android-integration-controls",
-  "sourceCommit": "575add898917dc3a1a9aa3a6768d1ba55da6d171",
-  "buildRun": "https://github.com/shdwelf/Html5/actions/runs/51400034545",
+  "sourceCommit": "793b93839c3e4706b827d3d2aced09f2c7fe95f0",
+  "buildRun": "https://github.com/shdwelf/Html5/actions/runs/52123287046",
   "buildRunAttempt": "1",
   "applicationId": "org.html5.putty",
   "versionName": "0.1.0-putty0.85",
   "minSdk": 28,
   "targetSdk": 35,
   "apk": "unofficial-putty-0.85-review.apk",
-  "apkBytes": 805860,
-  "apkSha256": "57aa0787bea73ce03ad75a0d6a63c627fba947f879554df6f1154a3399a8456d",
-  "debugCertificateSha256": "14c9d8655badedb43de59415e561297c094abdea9e959be358e2dce6df95464d",
+  "apkBytes": 829473,
+  "apkSha256": "eabaa1ea281dad2ee4cd1d83bec0cdb05a32ace7f84c9e8d2d44d89145a9145c",
+  "debugCertificateSha256": "5bb299c6f5d778457f8dea542cf2501075df2fd0b3d8fc16f94f3cd783a0d25a",
   "signing": "Disposable runner debug certificate; APK v2 verified; not a production identity",
   "androidDebuggable": false,
   "permissions": [
@@ -42,6 +42,13 @@
       "loadAlignmentAtLeast16KiB": true
     },
     {
+      "abi": "arm64-v8a",
+      "file": "librouteprobe.so",
+      "bytes": 8472,
+      "sha256": "1d2969180694d063f05440585ec26c45ece773c440d8a0bab71ce204315b19b6",
+      "loadAlignmentAtLeast16KiB": true
+    },
+    {
       "abi": "x86_64",
       "file": "libplink.so",
       "bytes": 867272,
@@ -54,14 +61,24 @@
       "bytes": 9024,
       "sha256": "480fcdfbe9065cd6f0e50733b5833d06c00bfdf33abfd0873f1b7f5fca9a8280",
       "loadAlignmentAtLeast16KiB": true
+    },
+    {
+      "abi": "x86_64",
+      "file": "librouteprobe.so",
+      "bytes": 8488,
+      "sha256": "ab84e6b2741914699c3de5453fbeda4950ee142e6a398639701562f6415a1c04",
+      "loadAlignmentAtLeast16KiB": true
     }
   ],
   "coreControlsPassed": 106,
-  "androidInstrumentedControlsPassed": 8,
+  "androidInstrumentedControlsPassed": 11,
   "androidTests": [
     "org.html5.putty.ActivitySafetyTest.backgroundAndRecreationDoNotRestoreInputOrOutput",
     "org.html5.putty.ActivitySafetyTest.launchDefaultsDoNotConnectAndMaskInput",
+    "org.html5.putty.ActivitySafetyTest.networkDiagnosticsStartIdleAndRequireExplicitSelection",
     "org.html5.putty.ActivitySafetyTest.togglingMaskClearsExistingSecret",
+    "org.html5.putty.NetworkDiagnosticsSafetyTest.diagnosticsRejectUrlsAndShellSyntaxWithoutStartingDns",
+    "org.html5.putty.NetworkDiagnosticsSafetyTest.routeProbeRejectsInvalidInputsBeforeOpeningASocket",
     "org.html5.putty.PlinkInstrumentedTest.packagedPlinkIsReal085AndRunsUnderAndroidUid",
     "org.html5.putty.PlinkInstrumentedTest.failedExecIsReportedAndChildReaped",
     "org.html5.putty.PlinkInstrumentedTest.wrongHostKeyFailsBeforePasswordPrompt",
@@ -79,5 +96,6 @@
     "Production signing/release hardening"
   ],
   "terminalScope": "Foreground-only line-oriented TERM=dumb; no SFTP, key import, tunnels, saved profiles or agent forwarding",
+  "networkDiagnostics": "On-device UDP error-queue route trace (20-hop maximum) and DNS/TCP-handshake latency only; no bandwidth test",
   "publicAccountActions": "No public signup, credential submission, login, validation, payment or host-key scan performed"
 }
