@@ -3504,10 +3504,11 @@
    "extracted_pdf_pages": [
     1,
     2,
-    3
+    3,
+    11
    ],
    "pdf_page_count": 35,
-   "extraction_sha256": "fa2f97cc1623d4b27ed9e6f1a69c931c3d4c9f560735626741c08c856ab3ed92"
+   "extraction_sha256": "39a1174936ca689721f28d4642dd63522204e066a9bdf7bf734544805a5dde6b"
   },
   {
    "id": "DOC-RPI-RP2040-OVERVIEW",
@@ -4050,13 +4051,13 @@
    "row_id": "PI0045",
    "family": "Banana Pi",
    "model": "BPI-M3",
-   "primary_chip": "A83T",
+   "primary_chip": "A83T (FCBGA345 per datasheet page 11)",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "BPI-PLATFORM-INDEX",
     "DOC-ALLWINNER-A83T-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A83T in FCBGA345 package (datasheet page 11: 345 balls, 0.65mm pitch, 14mm x 14mm); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7912,8 +7913,8 @@
    "catalogue_row_ids": [
     "PI0045"
    ],
-   "review_scope": "Title/overview pages text-extracted from the pinned PDF; full electrical review not performed.",
-   "finding": "Official Allwinner A83T datasheet (processor-datasheet): chip-level reference for the A83T platform label of the BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic/BOM corroboration.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history) and 11 (features summary and physical package specification). Full electrical review not performed.",
+   "finding": "Official Allwinner A83T datasheet (processor-datasheet) page 11 explicitly identifies the package as FCBGA 345 balls (0.65mm ball pitch, 14mm x 14mm). Correlates with page 33 pin map (top view of 345-pin FCBGA package). Chip-level reference for the A83T platform label of the BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic, orderable MPN suffix, packing specifier, or assembly BOM corroboration.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
