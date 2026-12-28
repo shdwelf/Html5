@@ -3420,10 +3420,11 @@
    "extracted_pdf_pages": [
     1,
     2,
-    3
+    3,
+    9
    ],
    "pdf_page_count": 36,
-   "extraction_sha256": "9b091d5e871b45b182f1e3c090dce3528fca36b8f7a368802c90f0be15d9d9c1"
+   "extraction_sha256": "7f2a3fb39d23980681f60045cfa6d000d4ee56f985393b05cd419fc647f0cfbb"
   },
   {
    "id": "DOC-ALLWINNER-A31S-DS",
@@ -3901,14 +3902,14 @@
    "row_id": "PI0034",
    "family": "Banana Pi",
    "model": "BPI-M1",
-   "primary_chip": "A20",
+   "primary_chip": "A20 (FBGA441 per datasheet page 9; schematic corroborates A20 BGA-441PIN)",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "BPI-PLATFORM-INDEX",
     "DOC-BPI-M1-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 with AXP209 PMU; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm) with AXP209 PMU and RTL8211D/E GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3916,14 +3917,14 @@
    "row_id": "PI0035",
    "family": "Banana Pi",
    "model": "BPI-M1 Plus",
-   "primary_chip": "A20",
+   "primary_chip": "A20 (FBGA441 per datasheet page 9; schematic corroborates A20 BGA-441PIN)",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "BPI-PLATFORM-INDEX",
     "DOC-BPI-M1P-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO, M1/M1+ LRADC1 identification note) corroborates Allwinner A20; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm) with AXP209 PMU, RTL8211D/E GbE PHY, and AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4339,13 +4340,13 @@
    "row_id": "PI0067",
    "family": "Banana Pi",
    "model": "BPI-R1",
-   "primary_chip": "A20",
+   "primary_chip": "A20 (FBGA441 per datasheet page 9)",
    "chip_manufacturer": "Allwinner",
    "source_ids": [
     "BPI-PLATFORM-INDEX",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7877,8 +7878,8 @@
     "PI0035",
     "PI0067"
    ],
-   "review_scope": "Title/overview pages text-extracted from the pinned PDF; full electrical review not performed.",
-   "finding": "Official Allwinner A20 datasheet (processor-datasheet): the chip-level reference for the A20 SoC that the maker schematics and platform labels show on PI0034 (BPI-M1), PI0035 (BPI-M1 Plus) and PI0067 (BPI-R1). Chip document only; it does not verify any board's population, orderable MPNs or revision.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history) and 9 (features summary and physical package specification). Full electrical review not performed.",
+   "finding": "Official Allwinner A20 datasheet (processor-datasheet) page 9 explicitly identifies the package as FBGA 441 balls (0.80mm ball pitch, 19x19x1.4mm). Correlates with page 35 pin map (21x21 array) and maker schematics for PI0034 (BPI-M1 Rev1.4 page 1: A20 BGA-441PIN, page 6: PMU-AXP209, page 11: RTL8211D/E) and PI0035 (BPI-M1 Plus page 13: A20 BGA-441PIN, page 5: PMU-AXP209, page 12: AP6330). Chip document and schematics only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
