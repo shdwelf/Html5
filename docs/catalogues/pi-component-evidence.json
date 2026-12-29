@@ -197,10 +197,11 @@
     1,
     2,
     3,
+    8,
     14
    ],
    "pdf_page_count": 14,
-   "extraction_sha256": "dafd67f1ac2a5ebb4019d28dc32a7584a64a109b60fa3fa8d923ce9c9bb63660",
+   "extraction_sha256": "7d855abd969c2b89b83baeb139cd83554028f3ef564ac614c351df9635566b64",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "8e5f529aa944d0ec7fb9a602106b28ec3f422d60",
@@ -7331,8 +7332,8 @@
     "PI0314",
     "PI0315"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,14. Not complete electrical review.",
-   "finding": "File is a12x12mm LGA module specification, not a bare Realtek silicon datasheet. Exact module maker/ordercode/antenna/regulatory status/footprint still unresolved.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3, 8 (mechanical dimensions), and 14 (pallet packaging). Not a complete electrical review.",
+   "finding": "Specification for RL-SM02BD module (Realtek RTL8723BS 802.11b/g/n + BT 2.1/3.0/4.0 SDIO/UART combo). Section 8 on page 8 specifies mechanical package dimensions: 12mm x 12mm (±0.2mm) with 1.6mm height (LGA-44 layout). Page 14 records pallet packaging at 100 pcs per plate. Correlates with Blueberry-PI 2-layer design (PI0314) and 4-layer design (PI0315). Module specification only; exact module manufacturer/ordercode suffix, antenna integration, and full assembly BOMs remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
