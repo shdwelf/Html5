@@ -861,10 +861,13 @@
     1,
     2,
     3,
+    4,
+    5,
+    6,
     7
    ],
    "pdf_page_count": 7,
-   "extraction_sha256": "cbf844a1287e32439e07f1ed71466464e6053a398e072853f18675c851cfa33f",
+   "extraction_sha256": "32e691e731a924f75ec9062f8192f5e198064954b65ffcdd33e14b59b6e28e57",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "089561bbb9bcc48dd77772535659c53e359a9f18",
@@ -7531,8 +7534,8 @@
    "catalogue_row_ids": [
     "PI0321"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,7. Not complete electrical review.",
-   "finding": "Processor-IP architecture overview, not an orderable packaged IC, complete SoC design, chip manufacturing grant or V851S timing signoff. Published PPA for a specific process/config is not measured local synthesis.",
+   "review_scope": "All 7 pages extracted: 1 (features overview, architecture RV32IMA[F][D]C[P]), 2 (components, pipeline, FPU), 3 (DSP, memory subsystem), 4 (physical memory protection PMP), 5 (hardware performance monitor HPM, debug), 6 (software ecosystem, configurable options), and 7 (PPA benchmarks in TSMC 28nm HPCPlus). Not a complete electrical review.",
+   "finding": "Datasheet provides a synthesizable processor-IP architecture specification for the 32-bit RISC-V T-Head XuanTie E907 core (RV32IMA[F][D]C[P], 5-stage integer pipeline, optional FPU/DSP, AXI4.0 64-bit master port). Page 7 documents reference PPA at 1.0GHz in TSMC 28nm HPCPlus (2.0 DMIPS/MHz, 3.85 CoreMark/MHz, 132K gate area). Core IP corresponds to the auxiliary RISC-V co-processor integrated into the Allwinner V851S SoC fitted to Yuzuki Lizard (PI0321). IP datasheet only; not an orderable packaged IC, complete SoC silicon specification, chip manufacturing grant, or V851S timing signoff.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
