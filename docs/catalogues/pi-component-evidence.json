@@ -5228,7 +5228,7 @@
    "source_ids": [
     "PAPER-BB-V3S"
    ],
-   "configuration_scope": "Existing unchanged native CAD/BOM label for primary SoC V3s (encrypted datasheet stays blocked); onboard PMIC verified as Everanalog EA3036QBR (QFN20 3x3mm, Tape & Reel 3000) via datasheet page 7. Full board BOM, exact SoC suffix, active lifecycle, and stock remain unresolved.",
+   "configuration_scope": "Existing unchanged native CAD/BOM label for primary SoC V3s (encrypted datasheet stays blocked); onboard PMIC verified as Everanalog EA3036QBR (QFN20 3x3mm, Tape & Reel 3000) via datasheet page 7; LCD backlight driver verified as China Resources Powtech PT4101B23F (SOT23-6, Tape & Reel 3000) via datasheet page 1. Full board BOM, exact SoC suffix, active lifecycle, and stock remain unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -5241,7 +5241,7 @@
    "source_ids": [
     "PAPER-BB-V3S"
    ],
-   "configuration_scope": "Existing unchanged native CAD/BOM label. PDF bytes verified but encrypted document not text-extracted; no current lifecycle or full ordercode established.",
+   "configuration_scope": "Existing unchanged native CAD/BOM label for primary SoC V3s (encrypted datasheet stays blocked); LCD backlight driver verified as China Resources Powtech PT4101B23F (SOT23-6, Tape & Reel 3000) via datasheet page 1. Full board BOM, exact SoC suffix, active lifecycle, and stock remain unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7315,8 +7315,8 @@
     "PI0314",
     "PI0315"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,7. Not complete electrical review.",
-   "finding": "SOT23-6 LED boost/current driver; seriesLED/current limits differ from general voltage regulator. Exact suffix, recommended operating conditions and stock still unconfirmed. White LED is NOT a white paper.",
+   "review_scope": "Selected extracted page excerpts: 1 (general description, features, ordering information table), 2 (pin assignment, absolute maximum ratings, recommended operating range), 3 (electrical characteristics), and 7 (SOT23-6 package dimensions). Not a complete electrical review.",
+   "finding": "Page 1 ordering information table explicitly defines manufacturer part number PT4101B23F (SOT23-6 package, -40°C to +85°C, Tape and Reel 3000 units, marking 4101). Page 2 establishes recommended operating supply voltage 3.0..5.5V, switch output voltage VIN..20V, and operating temperature -40..85°C. Page 7 details SOT23-6 package dimensions. Correlates with Blueberry-PI 2-layer design (PI0314) and 4-layer design (PI0315) LCD backlight boost driver U$9. Datasheet review only; distributor stock, active factory lifecycle, and full assembly BOMs remain unverified. White LED is an LED type, not a white paper.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
