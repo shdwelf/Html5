@@ -937,10 +937,12 @@
     1,
     2,
     3,
+    17,
+    18,
     20
    ],
    "pdf_page_count": 20,
-   "extraction_sha256": "868236f60a625af4e730e520bfd335a5d70d6f2ce0c8bc0bc56ed65705d2c937",
+   "extraction_sha256": "41d62648550dc7d14a19c3ed7f2c003b6289eb987d3c6265ed69ca225b32990d",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "089561bbb9bcc48dd77772535659c53e359a9f18",
@@ -7558,8 +7560,8 @@
    "catalogue_row_ids": [
     "PI0321"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,20. Not complete electrical review.",
-   "finding": "FC9/1.5x1.5mm; exact BOM AW8010AFCR suffix still needs ordering/traceability. Old copyright/revision not current lifecycle.",
+   "review_scope": "Selected extracted page excerpts: 1 (features, general description, pin layout), 2 (pin functions), 3 (application circuits), 17 (demo board schematic showing AW8010AFCR part label), 18 (tape & reel carrier dimensions), and 20 (FC-9 package dimensions). Not a complete electrical review.",
+   "finding": "Datasheet specifies AW8010A mono Class-D audio amplifier in 1.5x1.5mm FC-9 package (-40°C to +85°C, 2.5V..5.5V supply). Page 17 demo board schematic explicitly corroborates part number AW8010AFCR, matching carrier tape specifications on page 18 and FC-9 package outline on page 20. Correlates with Yuzuki Lizard (PI0321) BOM line U6 (AW8010AFCR) and LCSC stock lead C164085. Historical 2012 datasheet revision only; current factory lifecycle, distributor stock authorization, and full board assembly BOM remain unverified.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
