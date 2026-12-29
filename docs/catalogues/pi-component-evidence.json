@@ -7700,8 +7700,8 @@
    "catalogue_row_ids": [
     "PI0034"
    ],
-   "review_scope": "All13 pages extracted; title block, page1 block diagram and page13 revision history read; not a complete electrical review.",
-   "finding": "Page1 block diagram names MAIN CHIP A20 BGA-441PIN with PMU AXP209, DDR3 2x16, SATA, HDMI and Ethernet 1000/100/10M. Page13 revision history V1.00..V1.2 (Chinese) records power/EMI/OTG changes. Exact orderable SoC/PMU MPNs, board revision and population unresolved.",
+   "review_scope": "All 13 pages extracted; reviewed title block, page 1 block diagram (A20 BGA-441PIN), page 6 PMU (AXP209), page 11 Gigabit Ethernet PHY (RTL8211E-VB / RTL8211D), and page 13 revision history. Not a complete electrical review.",
+   "finding": "Schematic set Rev 1.4 for BPI-M1 (design title A20_Banana_Pi) documents Allwinner A20 BGA-441PIN SoC (page 1), X-Powers AXP209 PMU (page 6), Realtek RTL8211E-VB / RTL8211D RGMII Gigabit Ethernet PHY (page 11), and dual 16-bit DDR3 SDRAM. Correlates with Banana Pi BPI-M1 (PI0034). Schematic representation only; exact orderable commercial MPN suffixes, factory reel/tray packaging, board revision population, and full procurement BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
@@ -7717,8 +7717,8 @@
    "catalogue_row_ids": [
     "PI0035"
    ],
-   "review_scope": "All14 pages extracted; title block and page14 notes read; not a complete electrical review.",
-   "finding": "File lives in maker repository directory M1_Plus while its title block reads BPi-M1-PRO; page14 explicitly documents BPi M1 versus BPi M1+ software identification via LRADC1 voltage and an A20 use/not-use pin table, corroborating an Allwinner A20 design. Board identity relies on repository path plus that in-document note; exact MPNs/revision/population unresolved.",
+   "review_scope": "All 14 pages extracted; reviewed title block, page 5 PMU (AXP209), page 12 WiFi/BT combo module (AP6330 / AP6210 options), page 13 block diagram (A20 BGA-441PIN), and page 14 BPI-M1 vs M1+ identification notes. Not a complete electrical review.",
+   "finding": "Schematic set Rev 1.0 for BPI-M1+ (title block BPi-M1-PRO) documents Allwinner A20 BGA-441PIN SoC (page 13), X-Powers AXP209 PMU (page 5), and Ampak AP6330 SDIO WiFi/BT module (page 12), with page 14 documenting LRADC1 board-ID resistor strapping distinguishing M1 from M1+. Correlates with Banana Pi BPI-M1+ (PI0035). Schematic representation only; exact orderable commercial MPN suffixes, factory reel/tray packaging, board revision population, and full procurement BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
