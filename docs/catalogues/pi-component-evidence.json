@@ -7734,8 +7734,8 @@
    "catalogue_row_ids": [
     "PI0033"
    ],
-   "review_scope": "All11 pages extracted; title blocks, page2 boot-strap options, page5 PMIC notes and page11 WiFi sheet read; not a complete electrical review.",
-   "finding": "Page5 PMIC/layout notes reference the 'A31s hardware design checklist', indicating an Allwinner A31s design, but no title block names the SoC. Page2 documents raw-NAND/eMMC/TF boot strap options; page11 lists U6 NC\\RTL8188EUS WiFi. PDF page count11 while sheet title blocks reference higher sheet numbers; completeness of sheet set unverified. Exact orderable MPNs unresolved.",
+   "review_scope": "All 11 pages extracted; reviewed Sheet 1 (CPU1 power rails), Sheet 2 (raw-NAND/eMMC/TF boot-strap options), Sheet 5 (PMU U4 AXP221s in QFN69 8x8mm, A31s hardware design checklist notes), Sheet 10 (GbE PHY U12 RTL8211E-VB), and Sheet 11 (WiFi U30 AP6181 / U6 NC RTL8188EUS). Not a complete electrical review.",
+   "finding": "Schematic set for BPI-M2 (title block BPI-M2, WiFi sheet Rev 1.1) documents Allwinner A31s processor (referenced in Sheet 5 A31s design checklist notes; U1 CPU1 on Sheet 1), X-Powers AXP221s PMU in QFN69 8x8mm package (Sheet 5), Realtek RTL8211E-VB RGMII Gigabit Ethernet PHY (Sheet 10), and Ampak AP6181 SDIO WiFi module (Sheet 11). Correlates with Banana Pi BPI-M2 (PI0033). Schematic representation only; exact orderable commercial MPN suffixes, factory reel/tray packaging, board revision population, and full procurement BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
