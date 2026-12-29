@@ -111,12 +111,13 @@
     5,
     6,
     7,
+    8,
     17,
     18,
     19
    ],
    "pdf_page_count": 19,
-   "extraction_sha256": "a528a7a31508b3b78e25463e9e7d59a3309c3fcb92df80081fa3702b1e8ea7aa",
+   "extraction_sha256": "ecc30b2d5b8453ff629dcb8f7389b7de1123df27133dc233c2c0a2587c0f95c3",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "8e5f529aa944d0ec7fb9a602106b28ec3f422d60",
@@ -7296,8 +7297,8 @@
     "PI0314",
     "PI0315"
    ],
-   "review_scope": "Initial pages1,2,3,19 and followup5,6,7,17,18,19 excerpts; no full pin/geometry/electrical validation.",
-   "finding": "Both MSOP10 and QFN3x3-16L are documented. Blueberry MSOP10 label is NOT disproven by QFN-only change-history text.2.0..5.5V supply,-40..85C. Family name is not exact package ordercode. p17 is an application-note section within this datasheet, not a separate white paper.",
+   "review_scope": "Selected extracted page excerpts: 5, 6, 7 (general description, features, pin functions), 8 (MSOP-10 and QFN(3x3)-16L pin distributions), 17 (application notes), 18 (MSOP-10 package outline), and 19 (QFN(3x3)-16L package dimensions). Not a complete electrical review.",
+   "finding": "Both MSOP10 and QFN3x3-16L packages are documented with pin distributions on page 8 and package outlines on pages 18–19. Blueberry MSOP10 label is NOT disproven by QFN-only change-history text. Supply voltage 2.0..5.5V, operating temperature -40..85°C. Family name NS2009 is not an exact package ordercode suffix; distributor stock and full assembly BOMs for PI0314/PI0315 remain unverified. Page 17 is an application-note section within this datasheet, not a separate white paper.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
