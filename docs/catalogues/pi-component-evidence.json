@@ -461,10 +461,15 @@
     1,
     2,
     3,
+    7,
+    11,
+    25,
+    26,
+    29,
     32
    ],
    "pdf_page_count": 32,
-   "extraction_sha256": "0ca40428b8910518eae4e9da27845b1a35846fa2a2c6b50453c3e0207cd9bb1a",
+   "extraction_sha256": "d84b50910fd1747edff9c343c4d87a8e9c4ab29a3152eadc2edd34e8bdb27921",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "45c131bf828dbd401102a70109ff82ea67550f5a",
@@ -7405,8 +7410,8 @@
     "PI0321",
     "PI0322"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,32. Not complete electrical review.",
-   "finding": "Document distinguishes chip, package/carrier details and explicit restriction: reproduction in whole/part requires written approval. Maker CERN licence does NOT relicense the XR829 PDF. No original PDF/extraction publicly bundled.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 7 (system overview, features), 11 (pinout list pins 1–40), 25, 26 (QFN-40 5x5mm package outline, layout design), 29 (tray carrier 490 pcs, tape & reel 4900 pcs), and 32 (carrier information). Not a complete electrical review.",
+   "finding": "Datasheet Rev 1.5 specifies Xradio XR829 single-chip 2.4GHz 802.11b/g/n WLAN and Bluetooth 2.1+EDR/4.2 SoC. Table 2-1 (pages 11–12) and Section 7 (pages 25–26) document a 40-pin 5x5mm QFN package (0.40mm pitch, 3.3x3.3mm exposed pad). Section 9 (page 29) specifies standard packaging at 490 pcs per tray and 4,900 pcs per tape & reel. Corroborates wireless subsystem for Yuzuki Lizard (PI0321) and Yuzuki Chameleon (PI0322). Datasheet review only; exact orderable commercial suffix, current distributor stock, and full revision-matched assembly BOMs remain unverified. Maker CERN license does not relicense the XR829 PDF.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
