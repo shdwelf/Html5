@@ -3967,7 +3967,7 @@
     "DOC-BPI-M1P-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU, RTL8211D/E GbE PHY, and AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO Rev1.0, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU (DC-DC1 3.3V, DC-DC2/3 1.2V), native SATA data/power, RTL8211E-VB GbE PHY, and Ampak AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7749,8 +7749,8 @@
    "catalogue_row_ids": [
     "PI0035"
    ],
-   "review_scope": "All 14 pages extracted; reviewed title block, page 5 PMU (AXP209), page 12 WiFi/BT combo module (AP6330 / AP6210 options), page 13 block diagram (A20 BGA-441PIN), and page 14 BPI-M1 vs M1+ identification notes. Not a complete electrical review.",
-   "finding": "Schematic set Rev 1.0 for BPI-M1+ (title block BPi-M1-PRO) documents Allwinner A20 BGA-441PIN SoC (page 13), X-Powers AXP209 PMU (page 5), and Ampak AP6330 SDIO WiFi/BT module (page 12), with page 14 documenting LRADC1 board-ID resistor strapping distinguishing M1 from M1+. Correlates with Banana Pi BPI-M1+ (PI0035). Schematic representation only; exact orderable commercial MPN suffixes, factory reel/tray packaging, board revision population, and full procurement BOM remain unresolved.",
+   "review_scope": "All 14 pages extracted and reviewed: Sheet 1 (CPU1 DDR3/power rails), Sheet 2 (CPU2 I/O lines), Sheet 3 (DDR3-16BITx2 dual DRAM bus), Sheet 4 (decoupling, 24MHz/32.768kHz crystals, SATA REXT), Sheet 5 (PMU-AXP209 DC-DC and LDO supplies), Sheet 6 (MicroSD, dual USB host, native SATA data/power), Sheet 7 (HDMI Type-A, CSI camera), Sheet 8 (AUDIO-CVBS-LCD integrated 3.5mm TRRS jack, mic, LVDS/RGB LCD), Sheet 9 (extended 40-pin GPIO header), Sheet 10 (RTL8211E-VB RGMII GbE PHY and magnetics), Sheet 11 (Micro-USB OTG), Sheet 12 (WIFI&BT Ampak AP6330/AP6210 module), Sheet 13 (system block diagram), and Sheet 14 (LRADC1 board-ID software strapping and power distribution). Not a complete electrical review.",
+   "finding": "Schematic set Rev 1.0 for BPI-M1+ (title block BPi-M1-PRO, dated February 2, 2015) comprehensively documents board architecture: Allwinner A20 dual-core ARM Cortex-A7 SoC in BGA441 package (Sheets 1–2, 13), dual 16-bit DDR3 SDRAM (Sheet 3), 24MHz master and 32.768kHz RTC clocking (Sheet 4), X-Powers AXP209 PMIC managing DC-DC1 (3.3V VCC), DC-DC2 (1.2V INTVDD), and DC-DC3 (1.2V CPUVDD) plus LDO rails (Sheet 5), native SATA data and 5V power (Sheet 6), HDMI 1.4 Type-A and CSI camera FPC (Sheet 7), integrated TRRS audio/CVBS jack (Sheet 8), expanded 40-pin GPIO header (Sheet 9), Realtek RTL8211E-VB RGMII GbE PHY (Sheet 10), Micro-USB OTG port (Sheet 11), onboard Ampak AP6330 SDIO WiFi / BT 4.0 combo module (Sheet 12), and Sheet 14 LRADC1 resistor strapping distinguishing M1 from M1+. Correlates with Banana Pi BPI-M1+ (PI0035). Schematic representation only; exact orderable commercial MPN suffixes, factory reel/tray packaging, board revision population, and full procurement BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
