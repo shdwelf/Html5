@@ -3952,7 +3952,7 @@
     "DOC-BPI-M1-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU and RTL8211D/E GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU (DC-DC1 3.3V, DC-DC2/3 1.2V), native SATA data/power, and RTL8211E-VB GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7732,8 +7732,8 @@
    "catalogue_row_ids": [
     "PI0034"
    ],
-   "review_scope": "All 13 pages extracted; reviewed title block, page 1 block diagram (A20 BGA-441PIN), page 6 PMU (AXP209), page 11 Gigabit Ethernet PHY (RTL8211E-VB / RTL8211D), and page 13 revision history. Not a complete electrical review.",
-   "finding": "Schematic set Rev 1.4 for BPI-M1 (design title A20_Banana_Pi) documents Allwinner A20 BGA-441PIN SoC (page 1), X-Powers AXP209 PMU (page 6), Realtek RTL8211E-VB / RTL8211D RGMII Gigabit Ethernet PHY (page 11), and dual 16-bit DDR3 SDRAM. Correlates with Banana Pi BPI-M1 (PI0034). Schematic representation only; exact orderable commercial MPN suffixes, factory reel/tray packaging, board revision population, and full procurement BOM remain unresolved.",
+   "review_scope": "All 13 pages extracted and reviewed: Sheet 1 (block diagram), Sheet 2 (CPU1 DDR3/power rails), Sheet 3 (CPU2 I/O buses), Sheet 4 (DDR3-16BITx2 dual DRAM bus), Sheet 5 (decoupling, 24MHz/32.768kHz crystals, SATA REXT), Sheet 6 (AXP209 PMU and DC-DC/LDO regulators), Sheet 7 (MicroSD, dual USB host, native SATA data/power), Sheet 8 (HDMI Type-A, 24-pin CSI camera FPC), Sheet 9 (3.5mm audio jack, onboard mic, LVDS/RGB LCD), Sheet 10 (IR receiver, CVBS jack, 26-pin GPIO header), Sheet 11 (RTL8211E-VB RGMII GbE PHY and magnetics), Sheet 12 (Micro-USB OTG with 680mA current limiter), and Sheet 13 (Rev 1.0..1.4 revision history). Not a complete electrical review.",
+   "finding": "Schematic set Rev 1.4 for BPI-M1 (design title A20_Banana_Pi, dated December 16, 2013) comprehensively documents board architecture: Allwinner A20 dual-core ARM Cortex-A7 SoC in BGA441 package (Sheets 1–3), dual 16-bit DDR3 SDRAM (Sheet 4), 24MHz system and 32.768kHz RTC clocking (Sheet 5), X-Powers AXP209 PMIC managing DC-DC1 (3.3V VCC), DC-DC2 (1.2V INTVDD), and DC-DC3 (1.2V CPUVDD) plus LDO rails (Sheet 6), native SATA data and 5V power (Sheet 7), HDMI 1.4 Type-A and CSI camera FPC (Sheet 8), audio/LCD (Sheet 9), IR/CVBS/26-pin GPIO (Sheet 10), Realtek RTL8211E-VB RGMII GbE PHY (Sheet 11), and Micro-USB OTG with 680mA current-limited 5V power switch (Sheet 12). Correlates with Banana Pi BPI-M1 (PI0034). Schematic representation only; exact orderable commercial MPN suffixes, factory packaging, board revision population, and full procurement BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
