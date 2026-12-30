@@ -7378,8 +7378,8 @@
    "catalogue_row_ids": [
     "PI0322"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2,3,4. Not complete electrical review.",
-   "finding": "Four-page product brief, not full silicon datasheet or whitepaper. Functional DDR/media/interface description is not RAM-population/electrical/codec-IP licensing approval.",
+   "review_scope": "All 4 pages extracted: 1 (features summary, quad Cortex-A53 CPU, Mali G31 MP2 GPU, 32-bit DDR3/DDR4/LPDDR3/LPDDR4 memory controller), 2 (video/audio decoder specs, display interfaces), 3 (H616 SoC functional block diagram), and 4 (OTT box application diagram, 2019 copyright). Not a complete electrical review.",
+   "finding": "Official Allwinner product brief documents H616 OTT/IPTV application processor (quad-core 64-bit ARM Cortex-A53, ARM Mali G31 MP2 GPU supporting OpenGL ES 3.2 / Vulkan 1.1, 32-bit DDR3/DDR4/LPDDR3/LPDDR4 interface up to 4GB, 4K@60fps / 6K@30fps H.265 decoding, HDMI 2.0a, GbE EMAC, USB 2.0 OTG/Host x3). Correlates with Yuzuki Chameleon (PI0322) primary platform label. Product brief only; not a full silicon datasheet, pinout map, packaging specification, or board-level BOM. Exact orderable MPN suffix and fitted board memory population remain unverified.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
