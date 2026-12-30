@@ -4,6 +4,7 @@ node_modules/
 .cache/
 build/
 .wiki-data/
+tools/gemini-wiki/certs/
 *.local
 .DS_Store
 

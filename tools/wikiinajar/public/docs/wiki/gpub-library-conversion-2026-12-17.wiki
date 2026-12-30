@@ -1,6 +1,6 @@
 == gpub library conversion — 2026-12-17 ==
 
-Source: docs/gpub-library-conversion-2026-12-17.md — synced 2026-12-18 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/gpub-library-conversion-2026-12-17.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = gpub library conversion — 2026-12-17 =
