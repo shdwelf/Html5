@@ -960,12 +960,14 @@
     1,
     2,
     3,
+    4,
+    5,
     17,
     18,
     20
    ],
    "pdf_page_count": 20,
-   "extraction_sha256": "41d62648550dc7d14a19c3ed7f2c003b6289eb987d3c6265ed69ca225b32990d",
+   "extraction_sha256": "f678382c1f943ba4aa771390ec3ff35b8d0125f2e4ab24b9d621c51e08e1e300",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "089561bbb9bcc48dd77772535659c53e359a9f18",
@@ -5291,7 +5293,7 @@
    "source_ids": [
     "YUZUKI-LIZARD-README-MIRROR"
    ],
-   "configuration_scope": "Third-party GitHub mirror of maker project; exact author/revision/assembly and upstream identity still need confirmation; onboard wireless subsystem verified as Xradio XR829 (QFN-40 5x5mm, 3.3V PA / 1.8..3.3V IO, SDIO/UART) via datasheet pages 11, 15.",
+   "configuration_scope": "Third-party GitHub mirror of maker project; exact author/revision/assembly and upstream identity still need confirmation; onboard wireless subsystem verified as Xradio XR829 (QFN-40 5x5mm, 3.3V PA / 1.8..3.3V IO, SDIO/UART) via datasheet pages 11, 15; audio amplifier verified as Awinic AW8010AFCR (FC-9 1.5x1.5mm, 2.5..5.5V, 2.15W Class-D, marking A1A) via datasheet pages 4, 5, 17.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7595,8 +7597,8 @@
    "catalogue_row_ids": [
     "PI0321"
    ],
-   "review_scope": "Selected extracted page excerpts: 1 (features, general description, pin layout), 2 (pin functions), 3 (application circuits), 17 (demo board schematic showing AW8010AFCR part label), 18 (tape & reel carrier dimensions), and 20 (FC-9 package dimensions). Not a complete electrical review.",
-   "finding": "Datasheet specifies AW8010A mono Class-D audio amplifier in 1.5x1.5mm FC-9 package (-40°C to +85°C, 2.5V..5.5V supply). Page 17 demo board schematic explicitly corroborates part number AW8010AFCR, matching carrier tape specifications on page 18 and FC-9 package outline on page 20. Correlates with Yuzuki Lizard (PI0321) BOM line U6 (AW8010AFCR) and LCSC stock lead C164085. Historical 2012 datasheet revision only; current factory lifecycle, distributor stock authorization, and full board assembly BOM remain unverified.",
+   "review_scope": "Selected extracted page excerpts: 1 (features, general description, pin layout), 2 (pin functions), 3 (application circuits), 4 (ordering information, device marking A1A, absolute maximum ratings), 5 (electrical characteristics, THD+N vs output power, 800kHz modulation), 17 (demo board schematic showing AW8010AFCR part label), 18 (tape & reel carrier dimensions), and 20 (FC-9 package dimensions). Not a complete electrical review.",
+   "finding": "Datasheet specifies AW8010A mono Class-D audio amplifier in 1.5x1.5mm FC-9 package (-40°C to +85°C, 2.5V..5.5V supply). Page 4 ordering information table confirms exact part number AW8010AFCR with package marking A1A and Tape & Reel packaging (3,000 pcs/reel); establishes absolute maximum ratings (VDD -0.3V..6.0V, theta-JA 90°C/W, TJMAX 125°C, HBM ESD +/-8kV). Page 5 details electrical characteristics: 2.5V..5.5V supply, 800kHz modulation frequency, 2.6mA quiescent current, and output power 2.15W (4-ohm, 1% THD+N) / 1.35W (8-ohm, 1% THD+N). Page 17 demo board schematic explicitly corroborates part number AW8010AFCR, matching carrier tape specifications on page 18 and FC-9 package outline on page 20. Correlates with Yuzuki Lizard (PI0321) BOM line U4 (AW8010AFCR) and LCSC stock lead C164085. Historical 2012 datasheet revision only; current factory lifecycle, distributor stock authorization, and full board assembly BOM remain unverified.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
