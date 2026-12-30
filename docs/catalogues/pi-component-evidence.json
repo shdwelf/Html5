@@ -3439,10 +3439,13 @@
     1,
     2,
     3,
-    9
+    9,
+    30,
+    31,
+    35
    ],
    "pdf_page_count": 36,
-   "extraction_sha256": "7f2a3fb39d23980681f60045cfa6d000d4ee56f985393b05cd419fc647f0cfbb"
+   "extraction_sha256": "ce8ed9f6c037b3a2279fb6cb7c9d74346270cf75daabc058f5a984c0aa8a0055"
   },
   {
    "id": "DOC-ALLWINNER-A31S-DS",
@@ -3928,7 +3931,7 @@
     "DOC-BPI-M1-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm) with AXP209 PMU and RTL8211D/E GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU and RTL8211D/E GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3943,7 +3946,7 @@
     "DOC-BPI-M1P-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm) with AXP209 PMU, RTL8211D/E GbE PHY, and AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU, RTL8211D/E GbE PHY, and AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4365,7 +4368,7 @@
     "BPI-PLATFORM-INDEX",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7897,8 +7900,8 @@
     "PI0035",
     "PI0067"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history) and 9 (features summary and physical package specification). Full electrical review not performed.",
-   "finding": "Official Allwinner A20 datasheet (processor-datasheet) page 9 explicitly identifies the package as FBGA 441 balls (0.80mm ball pitch, 19x19x1.4mm). Correlates with page 35 pin map (21x21 array) and maker schematics for PI0034 (BPI-M1 Rev1.4 page 1: A20 BGA-441PIN, page 6: PMU-AXP209, page 11: RTL8211D/E) and PI0035 (BPI-M1 Plus page 13: A20 BGA-441PIN, page 5: PMU-AXP209, page 12: AP6330). Chip document and schematics only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 9 (features summary and physical package specification), 30 (absolute maximum ratings), 31 (recommended operating conditions), and 35 (FBGA441 pin map table). Full electrical review not performed.",
+   "finding": "Official Allwinner A20 datasheet (processor-datasheet) specifies FBGA 441 balls (0.80mm ball pitch, 19x19x1.4mm) on page 9. Page 30 specifies absolute maximum ratings (storage -40..125°C, ESD HBM ±4kV, CDM ±250V, VCC -0.3..3.6V, VDD -0.3..1.4V). Page 31 details recommended operating supply voltages (VDD-CPU 1.0..1.4V, VDD-SYS 1.0..1.4V, VDD-RTC 1.2..1.4V typ 1.3V, VCC-PLL 2.7..3.3V typ 3.0V). Page 35 pin map table details the 23x23 JEDEC ball grid (columns 1..23, rows A..AC omitting I, O, Q, S, X, Z) with corner depopulation for 441 balls, correlating with maker schematics for PI0034 (BPI-M1 Rev1.4 page 1: A20 BGA-441PIN, page 6: PMU-AXP209, page 11: RTL8211D/E) and PI0035 (BPI-M1 Plus page 13: A20 BGA-441PIN, page 5: PMU-AXP209, page 12: AP6330). Chip document and schematics only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
