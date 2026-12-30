@@ -7431,8 +7431,8 @@
     "PI0321",
     "PI0322"
    ],
-   "review_scope": "Selected extracted page excerpts only: 1,2. Not complete electrical review.",
-   "finding": "Product brief remains separate from Rev1.5 datasheet and whitepaper. No source/assembly/stock approval.",
+   "review_scope": "All 2 pages extracted: 1 (general overview, 802.11b/g/n, BT 4.2 dual mode, 5x5mm 40-pin QFN package, 3.0V..5.5V VBAT, clock options), and 2 (Bluetooth specifications, RF/MAC/baseband functional block diagram). Not a complete electrical review.",
+   "finding": "Xradio product brief Version 1.1 documents XR829 single-chip 2.4GHz 802.11b/g/n WLAN (up to 150 Mbps) and Bluetooth 2.1/4.0/4.2 dual-mode SoC. Page 1 explicitly specifies 5x5mm 40-pin QFN package, 3.0V–5.5V VBAT supply via integrated SMPS/LDO, and Packet Traffic Arbitration (PTA) for WLAN/BT coexistence. Page 2 provides functional block diagram (integrated PA, LNA, TR switch, SDIO 2.0 host bus, and 4 Mbps HCI UART). Correlates with wireless subsystem on Yuzuki Lizard (PI0321) and Yuzuki Chameleon (PI0322). Product brief only; not a full silicon datasheet, pinout map, or populated board BOM.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
