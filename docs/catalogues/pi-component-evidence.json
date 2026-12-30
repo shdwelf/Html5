@@ -68,11 +68,13 @@
     1,
     2,
     3,
+    4,
+    5,
     7,
     13
    ],
    "pdf_page_count": 13,
-   "extraction_sha256": "cef91ea1e754093e6403848efef3846060f26f5692c145ab5c954ceb08c852c5",
+   "extraction_sha256": "e152654e460e32e83ac6e15452ad4cb1156d47418f5eb1d2f8caeee9a5577659",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "8e5f529aa944d0ec7fb9a602106b28ec3f422d60",
@@ -5254,7 +5256,7 @@
    "source_ids": [
     "PAPER-BB-V3S"
    ],
-   "configuration_scope": "Existing unchanged native CAD/BOM label for primary SoC V3s (encrypted datasheet stays blocked); onboard PMIC verified as Everanalog EA3036QBR (QFN20 3x3mm, Tape & Reel 3000) via datasheet page 7; LCD backlight driver verified as China Resources Powtech PT4101B23F (SOT23-6, Tape & Reel 3000) via datasheet page 1; WiFi/BT combo module verified as Realtek RTL8723BS / RL-SM02BD (LGA-44 12x12mm, 3.3V supply 600mA rating) via module specification. Full board BOM, exact SoC suffix, active lifecycle, and stock remain unresolved.",
+   "configuration_scope": "Existing unchanged native CAD/BOM label for primary SoC V3s (encrypted datasheet stays blocked); onboard PMIC verified as Everanalog EA3036QBR (QFN20 3x3mm, Tape & Reel 3000, 2.7..5.5V input, 1.5A/1.5A/1A buck outputs) via datasheet pages 4, 5, 7; LCD backlight driver verified as China Resources Powtech PT4101B23F (SOT23-6, Tape & Reel 3000) via datasheet page 1; WiFi/BT combo module verified as Realtek RTL8723BS / RL-SM02BD (LGA-44 12x12mm, 3.3V supply 600mA rating) via module specification. Full board BOM, exact SoC suffix, active lifecycle, and stock remain unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7305,8 +7307,8 @@
    "catalogue_row_ids": [
     "PI0314"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3, 7 (ordering information table), and 13 (QFN20 package dimensions). Not a complete electrical review.",
-   "finding": "Page 7 ordering table explicitly defines manufacturer part number EA3036QBR (QB = QFN 3mm x 3mm-20 package type code, R = Tape & Reel / 3000). Page 13 details the QFN20 3x3mm footprint. Input voltage range 2.7..5.5V; continuous output 1.5A/1.5A/1A (peak 2A/2A/1.5A; total output consumption < 6W). Strengthens Blueberry-PI 2-layer design (PI0314) PMIC sourcing record from family-only EA3036 to exact orderable MPN EA3036QBR; current distributor stock, MOQ, active lifecycle, and full board BOM remain unverified.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3, 4 (absolute maximum ratings and thermal characteristics), 5 (electrical characteristics for buck converters 1 and 2), 7 (ordering information table), and 13 (QFN20 package dimensions). Not a complete electrical review.",
+   "finding": "Page 4 documents absolute maximum ratings (VIN and VCC -0.3V to +6.5V, operating ambient TA -40°C to +85°C, junction TJmax +150°C) and QFN20 thermal resistance (theta-JA 67°C/W, PDmax 1.87W). Page 5 details electrical characteristics: input supply range 2.7..5.5V, buck 1 & 2 1.5A load current, 0.6V reference voltage, 1.5MHz switching frequency, and PMOS current limit 2.5..3.0A. Page 7 ordering table explicitly defines manufacturer part number EA3036QBR (QB = QFN 3mm x 3mm-20 package type code, R = Tape & Reel / 3000). Page 13 details the QFN20 3x3mm footprint. Strengthens Blueberry-PI 2-layer design (PI0314) PMIC sourcing record from family-only EA3036 to exact orderable MPN EA3036QBR; current distributor stock, MOQ, active factory lifecycle, and full board BOM remain unverified.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
