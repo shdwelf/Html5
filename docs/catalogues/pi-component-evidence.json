@@ -3544,13 +3544,21 @@
     1,
     2,
     3,
+    5,
     11,
+    12,
+    13,
+    27,
     28,
     29,
-    33
+    30,
+    31,
+    32,
+    33,
+    34
    ],
    "pdf_page_count": 35,
-   "extraction_sha256": "d8844e27490b632739cc6ac9db1bab5432e9426a3e5dfdb8ec3977b0718b5a61"
+   "extraction_sha256": "88b06439f2a22cddaaa4c96b31ae85d7acb6575daf1720c57efff72435e3923f"
   },
   {
    "id": "DOC-RPI-RP2040-OVERVIEW",
@@ -4099,7 +4107,7 @@
     "BPI-PLATFORM-INDEX",
     "DOC-ALLWINNER-A83T-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A83T in FCBGA345 package (datasheet page 11: 345 balls, 0.65mm pitch, 14mm x 14mm; page 33: 21x21 JEDEC ball map A..AA/1..21 for 345 balls; pages 28-29: VDD-CPUA/B/SYS 0.7..1.1V, VDD18 1.8V, Ta -20..+70°C); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A83T in FCBGA345 package (datasheet page 11: 345 balls, 0.65mm pitch, 14mm x 14mm; page 12 block diagram: octa-core Cortex-A7, SGX544MP1 GPU, DDR3/LPDDR3, RGMII EMAC; page 33: 21x21 JEDEC ball map A..AA/1..21 for 345 balls; pages 28-29: VDD-CPUA/B/SYS 0.7..1.1V, VDD18 1.8V, Ta -20..+70°C; page 30: 24MHz crystal); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7955,8 +7963,8 @@
    "catalogue_row_ids": [
     "PI0045"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 11 (features summary and physical package specification), 28 (absolute maximum ratings), 29 (recommended operating supply conditions), and 33 (FCBGA345 pin map table). Full electrical review not performed.",
-   "finding": "Official Allwinner A83T datasheet (processor-datasheet) specifies FCBGA 345 balls (0.65mm ball pitch, 14mm x 14mm) on page 11. Page 28 specifies absolute maximum ratings (storage -40..125°C, I/O current -40..+40mA, core rails VDD-SYS/CPUA/CPUB/CPUS/GPU -0.3..1.3V, VCC-DRAM -0.3..1.65V, VDD18 -0.3..1.98V, VCC33-USB -0.3..3.6V). Page 29 specifies recommended operating conditions (operating ambient -20..+70°C, core rails 0.7..1.1V typ 0.9V, VDD18 1.62..1.98V typ 1.8V, VCC-DRAM 1.14..1.575V, VCC33-USB 3.0..3.45V typ 3.3V). Page 33 pin map table details the 21x21 JEDEC ball grid (columns 1..21, rows A..AA omitting I, O, Q, S, X, Z) with depopulated perimeter and cavity for 345 balls. Chip-level reference for the A83T platform label of the BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic, orderable MPN suffix, packing specifier, or assembly BOM corroboration.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 5 (overview), 11 (features summary and FCBGA345 package), 12 (SoC block diagram), 13 (pin characteristics header), 27 (EMAC RGMII/CSI pin list), 28 (absolute maximum ratings), 29 (recommended operating conditions), 30 (24MHz oscillator specs), 31-32 (power on/down timing), 33 (FCBGA345 pin map table), and 34 (package dimension). Full electrical review not performed.",
+   "finding": "Official Allwinner A83T datasheet V1.3 specifies octa-core ARM Cortex-A7 architecture in FCBGA 345 package (0.65mm ball pitch, 14.0mm x 14.0mm) on pages 11 and 34. Page 12 block diagram details dual-cluster Cortex-A7 (256KB L1 / 512KB L2 per cluster), SGX544MP1 GPU, dual-channel DDR3/DDR3L/LPDDR2/LPDDR3, HDMI 1.4, and EMAC RGMII. Page 27 lists RGMII/CSI pin multiplexing. Page 28 specifies absolute maximum ratings (storage -40..125°C, I/O current -40..+40mA, core rails VDD-SYS/CPUA/CPUB/CPUS/GPU -0.3..1.3V, VCC-DRAM -0.3..1.65V, VDD18 -0.3..1.98V, VCC33-USB -0.3..3.6V). Page 29 specifies recommended operating conditions (operating ambient -20..+70°C, core rails 0.7..1.1V typ 0.9V, VDD18 1.62..1.98V typ 1.8V, VCC-DRAM 1.14..1.575V, VCC33-USB 3.0..3.45V typ 3.3V). Page 30 documents 24MHz fundamental crystal specifications (±50ppm, 300uW drive, 12..22pF load, 25 ohm ESR). Pages 31-32 specify power on/down sequencing. Page 33 pin map details the 21x21 JEDEC ball grid (columns 1..21, rows A..AA omitting I, O, Q, S, X, Z) with depopulated perimeter and cavity for 345 balls. Correlates with Banana Pi BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic, orderable MPN suffix, packing specifier, or assembly BOM corroboration.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
