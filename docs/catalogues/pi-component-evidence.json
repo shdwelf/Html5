@@ -2349,8 +2349,8 @@
    "retrieval_timestamp_source": null,
    "source_authority": "board-maker-repository-not-chip-manufacturer-authentication",
    "review_status": "bytes-verified-content-scope-below",
-   "review_scope": "PDF pages1,2,3,17 of17 extracted/read only; not full electrical or board-population review.",
-   "finding": "Awinic AW9364 LED-driver datasheet Feb2018V2.3 identifies AW9364DNR/DFN2x2-8L and -40..85C in reviewed page1. Footer says awinic Confidential; p17 reproduction condition requires unaltered complete notices and is not a blanket grant. Main ART-Pi versus display/peripheral applicability unresolved. No original/excerpt republished.",
+   "review_scope": "PDF pages 1, 2, 3, 4 (ordering information and absolute ratings), 13 (DFN2x2-8L package dimensions), 14 (recommended land pattern), and 17 (disclaimer) extracted and reviewed; not full electrical or board-population review.",
+   "finding": "Awinic AW9364 LED-driver datasheet Feb 2018 V2.3 page 4 ordering information table explicitly defines manufacturer order number AW9364DNR (DFN2x2-8L package code DN, tape & reel code R, 3,000 units/reel, top marking AL64, RoHS+HF, MSL3, -40°C to +85°C). Page 13 specifies DFN2x2-8L package outline (2.0x2.0mm, 0.50mm pitch), and page 14 details PCB land pattern. Footer marked awinic Confidential; page 17 reproduction condition requires unaltered complete notices and is not a blanket grant. Mirrored in RT-Thread Studio ART-Pi BSP documents as a peripheral/backlight driver lead; main ART-Pi board versus display module applicability unresolved. Retained with empty catalogue_row_ids.",
    "rights_scope": "Public repository access is not per-file hardware, chip-PDF, patent, library or firmware redistribution clearance. No original or extracted page bundled.",
    "extraction_status": "selected-text-extracted",
    "extraction_error": null,
@@ -2358,10 +2358,13 @@
     1,
     2,
     3,
+    4,
+    13,
+    14,
     17
    ],
    "pdf_page_count": 17,
-   "extraction_sha256": "b0d55ecd892a633008c992a9d875157e347e75200c6de7727a41ab04de49f52b"
+   "extraction_sha256": "730beceeef53596e95f7458df4ca32aac48c6b15fe04fd85813a57f753bbf220"
   },
   {
    "id": "PAPER-ARTPI-W25Q128",
@@ -7670,13 +7673,13 @@
    "catalogue_row_ids": [],
    "chip_or_part": "AW9364 / AW9364DNR",
    "review_status": "selected-content-reviewed",
-   "review_scope": "PDF pages1,2,3,17 of17 extracted/read only; not full electrical or board-population review.",
-   "finding": "Awinic AW9364 LED-driver datasheet Feb2018V2.3 identifies AW9364DNR/DFN2x2-8L and -40..85C in reviewed page1. Footer says awinic Confidential; p17 reproduction condition requires unaltered complete notices and is not a blanket grant. Main ART-Pi versus display/peripheral applicability unresolved. No original/excerpt republished.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (general description, features, typical application circuits), 4 (ordering information table and absolute maximum ratings), 13 (DFN2x2-8L package outline), 14 (recommended land pattern), and 17 (disclaimer). Not a complete electrical review.",
+   "finding": "Page 4 ordering table explicitly defines manufacturer part number AW9364DNR (AW9364 4-channel LED driver, DFN2x2-8L package code DN, tape & reel packing 3,000 units/reel, top marking AL64, MSL3, RoHS+HF, -40°C to +85°C). Page 13 documents DFN2x2-8L package dimensions (2.0x2.0mm, 0.50mm pitch), and page 14 provides recommended land pattern. Retained as an ART-Pi peripheral/backlight reference document with empty catalogue_row_ids; not the STM32H750 primary processor or a verified board-level assembly BOM.",
    "complete_electrical_review": false,
    "document_and_board_revision_matched": false,
    "title": "AW9364 4-Channel 1-wire Dimming LED Driver with Ultra Low Dropout Current Source",
    "manufacturer_or_author": "Shanghai Awinic Technology",
-   "revision_as_seen": "Feb2018 V2.3, pages1,2,3,17 of17 only",
+   "revision_as_seen": "Feb 2018 V2.3, pages 1, 2, 3, 4, 13, 14, 17 of 17",
    "rights_status": "Marked awinic Confidential; reproduction conditional on unaltered associated warranties/conditions/notices; no redistribution approved"
   },
   {
