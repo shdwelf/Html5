@@ -3529,10 +3529,13 @@
     1,
     2,
     3,
-    11
+    11,
+    28,
+    29,
+    33
    ],
    "pdf_page_count": 35,
-   "extraction_sha256": "39a1174936ca689721f28d4642dd63522204e066a9bdf7bf734544805a5dde6b"
+   "extraction_sha256": "d8844e27490b632739cc6ac9db1bab5432e9426a3e5dfdb8ec3977b0718b5a61"
   },
   {
    "id": "DOC-RPI-RP2040-OVERVIEW",
@@ -4081,7 +4084,7 @@
     "BPI-PLATFORM-INDEX",
     "DOC-ALLWINNER-A83T-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A83T in FCBGA345 package (datasheet page 11: 345 balls, 0.65mm pitch, 14mm x 14mm); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A83T in FCBGA345 package (datasheet page 11: 345 balls, 0.65mm pitch, 14mm x 14mm; page 33: 21x21 JEDEC ball map A..AA/1..21 for 345 balls; pages 28-29: VDD-CPUA/B/SYS 0.7..1.1V, VDD18 1.8V, Ta -20..+70°C); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7937,8 +7940,8 @@
    "catalogue_row_ids": [
     "PI0045"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history) and 11 (features summary and physical package specification). Full electrical review not performed.",
-   "finding": "Official Allwinner A83T datasheet (processor-datasheet) page 11 explicitly identifies the package as FCBGA 345 balls (0.65mm ball pitch, 14mm x 14mm). Correlates with page 33 pin map (top view of 345-pin FCBGA package). Chip-level reference for the A83T platform label of the BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic, orderable MPN suffix, packing specifier, or assembly BOM corroboration.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 11 (features summary and physical package specification), 28 (absolute maximum ratings), 29 (recommended operating supply conditions), and 33 (FCBGA345 pin map table). Full electrical review not performed.",
+   "finding": "Official Allwinner A83T datasheet (processor-datasheet) specifies FCBGA 345 balls (0.65mm ball pitch, 14mm x 14mm) on page 11. Page 28 specifies absolute maximum ratings (storage -40..125°C, I/O current -40..+40mA, core rails VDD-SYS/CPUA/CPUB/CPUS/GPU -0.3..1.3V, VCC-DRAM -0.3..1.65V, VDD18 -0.3..1.98V, VCC33-USB -0.3..3.6V). Page 29 specifies recommended operating conditions (operating ambient -20..+70°C, core rails 0.7..1.1V typ 0.9V, VDD18 1.62..1.98V typ 1.8V, VCC-DRAM 1.14..1.575V, VCC33-USB 3.0..3.45V typ 3.3V). Page 33 pin map table details the 21x21 JEDEC ball grid (columns 1..21, rows A..AA omitting I, O, Q, S, X, Z) with depopulated perimeter and cavity for 345 balls. Chip-level reference for the A83T platform label of the BPI-M3 (PI0045). Chip document only; the board itself still lacks maker schematic, orderable MPN suffix, packing specifier, or assembly BOM corroboration.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
