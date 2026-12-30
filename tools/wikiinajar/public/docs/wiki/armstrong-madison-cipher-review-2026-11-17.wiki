@@ -1,6 +1,6 @@
 == Armstrong–Madison cipher: source review and offline workbench ==
 
-Source: docs/armstrong-madison-cipher-review-2026-11-17.md — synced 2026-12-18 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/armstrong-madison-cipher-review-2026-11-17.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = Armstrong–Madison cipher: source review and offline workbench =

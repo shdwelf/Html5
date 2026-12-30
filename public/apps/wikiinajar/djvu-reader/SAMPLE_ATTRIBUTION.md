@@ -1,4 +1,4 @@
-# DjVu test fixture attribution
+# DjVu/SVG test fixture attribution
 
 `boy.djvu` is borrowed from the
 [djvu-rs](https://github.com/matyushkin/djvu-rs) test corpus, which attributes
@@ -19,3 +19,9 @@ Copyright (c) 1999-2001 LizardTech, Inc. All Rights Reserved.
 Java DjVu (r) (v. 0.8)
 Copyright (c) 2004-2005 LizardTech, Inc. All Rights Reserved.
 ```
+
+`vector-demo.svg` is an original vector graphic authored in this repository for
+the image/SVG support demo. It is released under
+[CC0-1.0](https://creativecommons.org/publicdomain/zero/1.0/) (public domain
+dedication), contains no external assets or scripts, and is safe to embed via
+`<img>`.
