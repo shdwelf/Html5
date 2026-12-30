@@ -473,13 +473,16 @@
     3,
     7,
     11,
+    12,
+    15,
+    17,
     25,
     26,
     29,
     32
    ],
    "pdf_page_count": 32,
-   "extraction_sha256": "d84b50910fd1747edff9c343c4d87a8e9c4ab29a3152eadc2edd34e8bdb27921",
+   "extraction_sha256": "1f21b3f790632523203f3e57b614fdfbf65f0d649e9e627e610da9bae87a9c92",
    "pin_verification": {
     "method": "GitHub-commit-root-and-directory-tree-membership",
     "commit": "45c131bf828dbd401102a70109ff82ea67550f5a",
@@ -5288,7 +5291,7 @@
    "source_ids": [
     "YUZUKI-LIZARD-README-MIRROR"
    ],
-   "configuration_scope": "Third-party GitHub mirror of maker project; exact author/revision/assembly and upstream identity still need confirmation.",
+   "configuration_scope": "Third-party GitHub mirror of maker project; exact author/revision/assembly and upstream identity still need confirmation; onboard wireless subsystem verified as Xradio XR829 (QFN-40 5x5mm, 3.3V PA / 1.8..3.3V IO, SDIO/UART) via datasheet pages 11, 15.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -5301,7 +5304,7 @@
    "source_ids": [
     "YUZUKI-CHAMELEON-README"
    ],
-   "configuration_scope": "manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved",
+   "configuration_scope": "Manufacturer model/platform description only; exact PCB revision, full ordercode, chip BOM and population unresolved; onboard wireless subsystem verified as Xradio XR829 (QFN-40 5x5mm, 3.3V PA / 1.8..3.3V IO, SDIO/UART) via datasheet pages 11, 15.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7437,8 +7440,8 @@
     "PI0321",
     "PI0322"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 7 (system overview, features), 11 (pinout list pins 1–40), 25, 26 (QFN-40 5x5mm package outline, layout design), 29 (tray carrier 490 pcs, tape & reel 4900 pcs), and 32 (carrier information). Not a complete electrical review.",
-   "finding": "Datasheet Rev 1.5 specifies Xradio XR829 single-chip 2.4GHz 802.11b/g/n WLAN and Bluetooth 2.1+EDR/4.2 SoC. Table 2-1 (pages 11–12) and Section 7 (pages 25–26) document a 40-pin 5x5mm QFN package (0.40mm pitch, 3.3x3.3mm exposed pad). Section 9 (page 29) specifies standard packaging at 490 pcs per tray and 4,900 pcs per tape & reel. Corroborates wireless subsystem for Yuzuki Lizard (PI0321) and Yuzuki Chameleon (PI0322). Datasheet review only; exact orderable commercial suffix, current distributor stock, and full revision-matched assembly BOMs remain unverified. Maker CERN license does not relicense the XR829 PDF.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 7 (system overview, features), 11, 12 (pinout list pins 1–40, SDIO/control signals), 15 (analog and digital power supply rails, power consumption), 17 (external reference clock 13..52MHz), 25, 26 (QFN-40 5x5mm package outline, layout design), 29 (tray carrier 490 pcs, tape & reel 4900 pcs), and 32 (carrier information). Not a complete electrical review.",
+   "finding": "Datasheet Rev 1.5 specifies Xradio XR829 single-chip 2.4GHz 802.11b/g/n WLAN and Bluetooth 2.1+EDR/4.2 SoC. Table 2-1 (pages 11–12) documents 40-pin QFN assignments including SDIO and clock lines. Section 3 (page 15) establishes analog power rails (VDD33_PA 3.0..3.6V typ 3.3V, VDD14_RX/TX 1.4..2.0V typ 1.5V, VDD12_CLK 1.14..1.26V) and digital rails (VDD_IO 1.62..3.6V typ 3.3V, VDD12_DIG/RTC 1.0..1.2V typ 1.1V, VDD25_EF 2.3..2.7V), with active TX current 128..145mA (DCDC mode) / 179..192mA (LDO mode). Section 4.1 (page 17) defines external reference clock at 13..52MHz (24MHz typ, +/-20ppm). Section 7 (pages 25–26) details the 40-pin 5x5mm QFN package (0.40mm pitch, 3.3x3.3mm exposed pad). Section 9 (page 29) specifies standard packaging at 490 pcs per tray and 4,900 pcs per tape & reel. Corroborates wireless subsystem for Yuzuki Lizard (PI0321) and Yuzuki Chameleon (PI0322). Datasheet review only; exact orderable commercial suffix, current distributor stock, and full revision-matched assembly BOMs remain unverified. Maker CERN license does not relicense the XR829 PDF.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
