@@ -3454,13 +3454,20 @@
     1,
     2,
     3,
+    5,
     9,
+    10,
+    28,
     30,
     31,
-    35
+    32,
+    33,
+    34,
+    35,
+    36
    ],
    "pdf_page_count": 36,
-   "extraction_sha256": "ce8ed9f6c037b3a2279fb6cb7c9d74346270cf75daabc058f5a984c0aa8a0055"
+   "extraction_sha256": "7187a4f547a2d1eb2963b68c14e06dac0e785b570aeed4d43b1e7cdad272c623"
   },
   {
    "id": "DOC-ALLWINNER-A31S-DS",
@@ -3960,7 +3967,7 @@
     "DOC-BPI-M1-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU (DC-DC1 3.3V, DC-DC2/3 1.2V), native SATA data/power, and RTL8211E-VB GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic A20_Banana_Pi Rev1.4 corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 10 block diagram: dual Cortex-A7, Mali400 MP2, native SATA, RGMII GMAC; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V; page 32: 24MHz/32.768kHz crystals) with AXP209 PMU (DC-DC1 3.3V, DC-DC2/3 1.2V), native SATA data/power, and RTL8211E-VB GbE PHY; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -3975,7 +3982,7 @@
     "DOC-BPI-M1P-SCH",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO Rev1.0, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V) with AXP209 PMU (DC-DC1 3.3V, DC-DC2/3 1.2V), native SATA data/power, RTL8211E-VB GbE PHY, and Ampak AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description plus maker schematic (title BPi-M1-PRO Rev1.0, M1/M1+ LRADC1 identification note) corroborates Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 10 block diagram: dual Cortex-A7, Mali400 MP2, native SATA, RGMII GMAC; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V; page 32: 24MHz/32.768kHz crystals) with AXP209 PMU (DC-DC1 3.3V, DC-DC2/3 1.2V), native SATA data/power, RTL8211E-VB GbE PHY, and Ampak AP6330 WiFi/BT; exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -4397,7 +4404,7 @@
     "BPI-PLATFORM-INDEX",
     "DOC-ALLWINNER-A20-DS"
    ],
-   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
+   "configuration_scope": "manufacturer model/platform description and processor datasheet corroborate Allwinner A20 in FBGA441 package (datasheet page 9: 441 balls, 0.80mm pitch, 19x19x1.4mm; page 10 block diagram: dual Cortex-A7, Mali400 MP2, native SATA, RGMII GMAC; page 35: 23x23 JEDEC ball map A..AC/1..23; page 31: VDD-CPU/VDD-SYS 1.0..1.4V, VCC-PLL 3.0V; page 32: 24MHz/32.768kHz crystals); exact PCB revision, full ordercode suffix, chip BOM and population unresolved",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7929,8 +7936,8 @@
     "PI0035",
     "PI0067"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 9 (features summary and physical package specification), 30 (absolute maximum ratings), 31 (recommended operating conditions), and 35 (FBGA441 pin map table). Full electrical review not performed.",
-   "finding": "Official Allwinner A20 datasheet (processor-datasheet) specifies FBGA 441 balls (0.80mm ball pitch, 19x19x1.4mm) on page 9. Page 30 specifies absolute maximum ratings (storage -40..125°C, ESD HBM ±4kV, CDM ±250V, VCC -0.3..3.6V, VDD -0.3..1.4V). Page 31 details recommended operating supply voltages (VDD-CPU 1.0..1.4V, VDD-SYS 1.0..1.4V, VDD-RTC 1.2..1.4V typ 1.3V, VCC-PLL 2.7..3.3V typ 3.0V). Page 35 pin map table details the 23x23 JEDEC ball grid (columns 1..23, rows A..AC omitting I, O, Q, S, X, Z) with corner depopulation for 441 balls, correlating with maker schematics for PI0034 (BPI-M1 Rev1.4 page 1: A20 BGA-441PIN, page 6: PMU-AXP209, page 11: RTL8211D/E) and PI0035 (BPI-M1 Plus page 13: A20 BGA-441PIN, page 5: PMU-AXP209, page 12: AP6330). Chip document and schematics only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 5 (overview), 9 (features summary and physical package specification), 10 (SoC block diagram), 28 (SMC/CAN/AC97/TS pin descriptions), 30 (absolute maximum ratings), 31 (recommended operating supply voltages), 32 (24MHz/32.768kHz oscillator specs), 33-34 (power up/down timing sequences), 35 (FBGA441 pin map table), and 36 (package dimension). Full electrical review not performed.",
+   "finding": "Official Allwinner A20 datasheet V1.5 specifies dual-core ARM Cortex-A7 architecture with Mali400 MP2 GPU in FBGA 441 package (0.80mm ball pitch, 19.0mm x 19.0mm x 1.4mm) on pages 9 and 36. Page 10 block diagram documents integrated SATA 3Gbps controller, GMAC GbE RGMII/MII, dual-channel display engine (HDMI 1.4, CVBS/VGA, RGB/LVDS LCD), and USB 2.0 OTG/Host x2. Page 28 details peripheral multiplexing. Page 30 specifies absolute maximum ratings (storage -40..125°C, I/O clamp current -40..+40mA, ESD HBM ±4kV, CDM ±250V, VCC -0.3..3.6V, VDD -0.3..1.4V). Page 31 details recommended operating supply voltages (VDD-CPU 1.0..1.4V, VDD-SYS 1.0..1.4V, VDD-RTC 1.2..1.4V typ 1.3V, VCC-PLL 2.7..3.3V typ 3.0V, VCC-LVDS 3.3V). Page 32 documents 24MHz crystal (±50ppm, 50uW drive) and 32.768kHz RTC oscillator specifications. Pages 33-34 detail power up/down timing sequences with PWROK gating. Page 35 pin map table details the 23x23 JEDEC ball grid (columns 1..23, rows A..AC omitting I, O, Q, S, X, Z) with corner depopulation for 441 balls, correlating with maker schematics for BPI-M1 (PI0034), BPI-M1 Plus (PI0035), and platform description for BPI-R1 (PI0067). Chip document and schematics only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
