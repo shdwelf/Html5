@@ -351,7 +351,7 @@ is identity evidence, not manufacturer authenticity, current stock or circuit ri
 - **DOC-ARTPI-DEVELOPMENT** — https://github.com/RT-Thread-Studio/sdk-bsp-stm32h750-realthread-artpi/blob/d46b683271294eeb1a47973ec4e8a48d410a115c/documents/UM5002-RT-Thread%20ART-Pi%20%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C.md
   - All99text lines read as development documentation only; no scripts/toolchains/firmware run.
 - **PAPER-ARTPI-AW9364** — https://github.com/RT-Thread-Studio/sdk-bsp-stm32h750-realthread-artpi/blob/d46b683271294eeb1a47973ec4e8a48d410a115c/documents/board/%E5%85%83%E5%99%A8%E4%BB%B6%E6%89%8B%E5%86%8C/AW9364.pdf
-  - PDF pages1,2,3,17 of17 extracted/read only; not full electrical or board-population review.
+  - PDF pages 1, 2, 3, 4 (ordering information and absolute ratings), 13 (DFN2x2-8L package dimensions), 14 (recommended land pattern), and 17 (disclaimer) extracted and reviewed; not full electrical or board-population review.
 - **PAPER-ARTPI-W25Q128** — https://github.com/RT-Thread-Studio/sdk-bsp-stm32h750-realthread-artpi/blob/d46b683271294eeb1a47973ec4e8a48d410a115c/documents/board/%E5%85%83%E5%99%A8%E4%BB%B6%E6%89%8B%E5%86%8C/W25Q128.pdf
   - Bytes acquired/hash/pin-verified only. Bounded extraction refused encrypted/restricted PDF; no decryption or content review.
 - **DOC-ARTPI-WEBSITE-DEVELOPMENT** — https://github.com/ART-Pi/website/blob/e4500bbddbbb802e3939b58863c02ca20cd3f5a8/docs/development/ART-Pi_%E5%BC%80%E5%8F%91%E6%89%8B%E5%86%8C.md
