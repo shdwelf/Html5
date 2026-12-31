@@ -1,6 +1,6 @@
 == 2600 / HOPE / Neuron Edition / SnapSafe — public-source software collation ==
 
-Source: docs/2600-public-software-review-2026-11-17.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/2600-public-software-review-2026-11-17.md — synced 2026-12-31 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = 2600 / HOPE / Neuron Edition / SnapSafe — public-source software collation =

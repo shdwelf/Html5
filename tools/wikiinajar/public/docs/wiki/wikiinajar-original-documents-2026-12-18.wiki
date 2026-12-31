@@ -1,6 +1,6 @@
 == WikiInAJar 0.8 — original embedded documents (investigation, 2026-12-18) ==
 
-Source: docs/wikiinajar-original-documents-2026-12-18.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/wikiinajar-original-documents-2026-12-18.md — synced 2026-12-31 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = WikiInAJar 0.8 — original embedded documents (investigation, 2026-12-18) =

@@ -1,6 +1,6 @@
 == Android SSH clients — APK sizes, smallest first ==
 
-Source: docs/android-ssh-apk-size-comparison-2026-11-17.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/android-ssh-apk-size-comparison-2026-11-17.md — synced 2026-12-31 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = Android SSH clients — APK sizes, smallest first =
