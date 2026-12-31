@@ -91,10 +91,12 @@ export class SmolmailClient {
 
   /**
    * Convenience: Seals a message and sends it to recipient.
+   * Supports both (recipientAddress, plaintext) and (recipientAddress, ignoredXPub, plaintext).
    */
-  async sendMessage(recipientAddress, recipientX25519RawPub, plaintext) {
+  async sendMessage(recipientAddress, arg2, arg3) {
     if (!this.identity) throw new Error("Sender identity required to seal message");
-    const envelope = sealEnvelope(this.identity, recipientX25519RawPub, plaintext);
+    const plaintext = arg3 !== undefined ? arg3 : arg2;
+    const envelope = sealEnvelope(this.identity, recipientAddress, plaintext);
     return this.sendEnvelope(recipientAddress, envelope);
   }
 

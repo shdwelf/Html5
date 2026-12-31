@@ -1,0 +1,8 @@
+User: steven (Steven Greeran)
+Project: Small-Net Multi-Protocol Gateway & Smolmail Sovereign Client
+Location: Berlin (Sovereign Node)
+Plan:
+1. Verify smolmail/1 SPEC 5.1-5.3 envelope seal and open invariants.
+2. Maintain multi-protocol server hosting for Titan, Spartan, Finger, Gopher, and Gemini.
+3. Build offline Android client for smolmail.
+4. Keep all workstations offline-operable and resilient.
