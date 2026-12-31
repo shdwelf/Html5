@@ -1,5 +1,5 @@
 {
-  "syncedOn": "2026-12-30",
+  "syncedOn": "2026-12-31",
   "rule": "newest 9 dated notes in docs/",
   "pages": [
     {
@@ -7,63 +7,63 @@
       "source": "docs/wikiinajar-original-documents-2026-12-18.md",
       "date": "2026-12-18",
       "bytes": 4465,
-      "sha256": "2ae3b5c99cffff8c4c2b9f9839ed5b81e0d9c3f3e41f4f1043abf869ce4df7f2"
+      "sha256": "db2f78924074aaaa55b1a502c444f526cb7115925b27bab3d1649c28a2aab2eb"
     },
     {
       "page": "gpub-library-conversion-2026-12-17",
       "source": "docs/gpub-library-conversion-2026-12-17.md",
       "date": "2026-12-17",
       "bytes": 4684,
-      "sha256": "9ab8ee25bf7ea43756be463e539d53972a2ce25922a6f711d69b3187a5c2b516"
+      "sha256": "93666549c735ee9b2e21af06196fcbccde4689c3d594e2e65d8496e49dd88763"
     },
     {
       "page": "epub-to-gpub-conversion-2026-12-16",
       "source": "docs/epub-to-gpub-conversion-2026-12-16.md",
       "date": "2026-12-16",
       "bytes": 4566,
-      "sha256": "6654dca1e50306bc70973488c80925313cdcd231da33ba4af304fbc125db3a89"
+      "sha256": "4a632554878291347c80ac9c36d081702257738c6580475a9065464d355d5b66"
     },
     {
       "page": "file-classification-and-image-status-2026-12-16",
       "source": "docs/file-classification-and-image-status-2026-12-16.md",
       "date": "2026-12-16",
       "bytes": 5540,
-      "sha256": "a9f79bf391a0dad54841a185ebc567764e0297fac076c92722499809dd8e7b4d"
+      "sha256": "8d63c2256a3acda3a9bfbbb7ad7d3e512d3621e069af66d3a192a272d5beb01f"
     },
     {
       "page": "2600-public-software-review-2026-11-17",
       "source": "docs/2600-public-software-review-2026-11-17.md",
       "date": "2026-11-17",
       "bytes": 16012,
-      "sha256": "c85bb3f625935183e23e8ac32165d3788d0235814f3c5f6126d15d6d312c86c7"
+      "sha256": "c439d06b1cf65309e1525f72c6dca3c78f2225862f8134af16bda876dbe9e657"
     },
     {
       "page": "amharic-translation-source-review-2026-11-17",
       "source": "docs/amharic-translation-source-review-2026-11-17.md",
       "date": "2026-11-17",
       "bytes": 8213,
-      "sha256": "6f5a277f5d27c36f894bd2a177365dd1fc7114020570ef440092c6335ee42108"
+      "sha256": "bfd7004b2de19350d904c77cf95479282d887e02b6522c5752071a1e6f6c2f29"
     },
     {
       "page": "android-ssh-apk-size-comparison-2026-11-17",
       "source": "docs/android-ssh-apk-size-comparison-2026-11-17.md",
       "date": "2026-11-17",
       "bytes": 10154,
-      "sha256": "8e40b7fa72b992cd716125f2aea3a34dbf89061be911c226f762139e1523dc8b"
+      "sha256": "e26275b901b3752b3a629022d5d0357ec0e61416ae92dea5343e109a2bb252f6"
     },
     {
       "page": "android-vpn-i2p-kodachi-research-2026-11-17",
       "source": "docs/android-vpn-i2p-kodachi-research-2026-11-17.md",
       "date": "2026-11-17",
       "bytes": 25278,
-      "sha256": "6efe24368e3405dc8d326a9515b4d46193de8d0fa920b0a5e6a92a922978fbc8"
+      "sha256": "dfec6e92eebfb8a02ca481b17186820ccfd206c43dc809819c8c9b12d9eea303"
     },
     {
       "page": "armstrong-madison-cipher-review-2026-11-17",
       "source": "docs/armstrong-madison-cipher-review-2026-11-17.md",
       "date": "2026-11-17",
       "bytes": 20838,
-      "sha256": "477661244e8a44445ff2f85656f17a667c5dff2b6f8f34d28692ff70b7c4413c"
+      "sha256": "7db919038e90c5a58a508b094a2e951cd7ccd34439fd6b637af54ea5e799584a"
     }
   ]
 }

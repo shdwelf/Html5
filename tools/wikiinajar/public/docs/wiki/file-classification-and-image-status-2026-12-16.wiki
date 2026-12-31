@@ -1,6 +1,6 @@
 == File classification sweep + qcow2/ISO/Dockerfile/gpub-APK status — 2026-12-16 ==
 
-Source: docs/file-classification-and-image-status-2026-12-16.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/file-classification-and-image-status-2026-12-16.md — synced 2026-12-31 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = File classification sweep + qcow2/ISO/Dockerfile/gpub-APK status — 2026-12-16 =

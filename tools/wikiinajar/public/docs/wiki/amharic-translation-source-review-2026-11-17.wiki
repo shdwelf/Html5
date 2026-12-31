@@ -1,6 +1,6 @@
 == Amharic translation route review — 2026-11-17 ==
 
-Source: docs/amharic-translation-source-review-2026-11-17.md — synced 2026-12-30 by tools/wikiinajar/sync-docs.mjs.
+Source: docs/amharic-translation-source-review-2026-11-17.md — synced 2026-12-31 by tools/wikiinajar/sync-docs.mjs.
 Back to [[Main Page]].
 
 = Amharic translation route review — 2026-11-17 =
