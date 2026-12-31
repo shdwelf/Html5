@@ -1,0 +1,10 @@
+.404.gmi
+.counter
+.directory-listing-ok
+.feed
+about.gmi
+img/
+index.gmi
+log/.feed
+log/draft.gmi
+log/index.gmi

@@ -14,21 +14,21 @@
  },
  "sourceAccounting": {
   "auditHead": "bf49f98f6c1142d0ce6e40e973ca8de4f8fd6fc8",
-  "sources": 196,
-  "pendingSourceArtifacts": 177,
+  "sources": 197,
+  "pendingSourceArtifacts": 178,
   "countsAreUniqueApps": false,
   "fullMixedPrivateInventoryPublished": false,
   "pending": {
-   "review-required": 54,
+   "review-required": 55,
    "dependency-review-required": 45,
    "security-review-required": 27,
    "private-review-required": 22,
    "unbuilt-placeholder": 29
   },
-  "publicApps": 106,
-  "networkApps": 110,
+  "publicApps": 108,
+  "networkApps": 112,
   "privateAndroidApps": 2,
-  "inventorySha256": "ba05b5c62a407c0d6728ceb0b6b2913cbed9938f60d8635301581e406c8b5c74",
+  "inventorySha256": "977519c8b5ebd59d3f8fa5e86fef042da9b32d16f210877aa230c4812e561e12",
   "command": "node scripts/audit-app-source-inventory.mjs --out .cache/app-backlog/source-inventory-current.json",
   "localCtfEffect": "The local-only repaired runtime does not approve the original for public packaging or change its pending source disposition.",
   "lastLocalRecheck": {
@@ -617,11 +617,11 @@
       "factorYieldEvery": 2048,
       "parentWorkerDeadlineMs": 4000,
       "countdownMaxSeconds": 86400,
-      "dateYears": "0001–9999"
+      "dateYears": "0001\u20139999"
      },
      "runtimeThirdPartyDependencies": [],
      "hostOnlyBuilder": "Existing esbuild 0.28.2 under the exact Quine source/license lock; browser fixture inputs are exactly three authored files. No original React/DOM/Scheduler/icon/CSS library ran.",
-     "independentControls": "19,703 exhaustive nonnegative rational inputs plus negative variants; prime sieve/products 1–999; Zeller/leap/epoch/date controls and timezone subprocesses. Separate CPython fractions oracle on 1,200 deterministic large signed rationals found zero mismatches, not extra test cases.",
+     "independentControls": "19,703 exhaustive nonnegative rational inputs plus negative variants; prime sieve/products 1\u2013999; Zeller/leap/epoch/date controls and timezone subprocesses. Separate CPython fractions oracle on 1,200 deterministic large signed rationals found zero mismatches, not extra test cases.",
      "pythonOracleReceipt": ".cache/acme-core/python-fractions-receipt.json",
      "actualBrowserScope": "Five original internal computational/client/worker fixture workflows, not suite UI: actual workers/operations, completed HTML download/exact readback/offline reboot with leading/trailing Unicode whitespace, actual fixed four-second termination of original synthetic infinite worker, cancel/stale/disposal and URL cleanup. Zero unexpected requests/CSP/errors/storage accesses.",
      "retainedInitialUnitReceipt": ".cache/acme-core/unit-initial.tap",
@@ -1239,8 +1239,8 @@
      "commands": 6,
      "allExits": 0,
      "receipt": ".cache/acme-core/logs/package-checks-receipt.json",
-     "publicApps": 106,
-     "networkApps": 110,
+     "publicApps": 108,
+     "networkApps": 112,
      "privateApps": 2,
      "compiledApk": false
     },
@@ -1846,7 +1846,7 @@
     "Confirm current lifecycle, traceable quantity-one stock, MOQ/carrier/packaging and exact condition/variant. New component leads do not enter board-price subtotals or change existing price/carrier observations. Both KingshillVI00850 and FrederikstedVI00840 charges remain unknown without separate exact evidence.",
     "Preserve reference labels and publisher/commit/retrieval/dispatch chronology independently. Read the trusted current session date; do not hardcode a date from a prior handoff, infer retrieval time from a host clock or replay one-shot cache writers.",
     "Regenerate deterministic all356 coverage, BOM-line/document/source tables, workbook/report/backlog; run offline build/check plus component, original hardware and corpus-policy controls. Preserve exact original catalogue/sourceZIP and all historical price/design/carrier observations.",
-    "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL → National Instruments → MATLAB → actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
+    "AFTER sourcing prerequisites: complete remaining legitimate native schematics and real engineering/ERC/DRC where sources, rights and toolchain permit; then VLSI/VHDL \u2192 National Instruments \u2192 MATLAB \u2192 actual bootable GEE QCOW2/ISO. Retain the owner schematic-before-merge condition; historical disposable installs are not a bootable disk."
    ],
    "acceptance": [
     "All356 entry chip-sourcing/whitepaper-and-technical-document/full-BOM prerequisites must be genuinely resolved before further schematic work. Family/platform labels and source BOM transcriptions without revision, full MPN/package/ratings/population, rights and lifecycle/stock/MOQ/carrier review do not satisfy this gate.",
@@ -2990,11 +2990,11 @@
      "catalogue_entries": 356,
      "groups": 29,
      "open_entries": 356,
-     "platform_label_rows": 131,
+     "platform_label_rows": 132,
      "platform_labels_are_complete_chip_sourcing": false,
-     "byte_verified_source_files": 88,
-     "byte_verified_source_bytes": 72871260,
-     "sources": 110,
+     "byte_verified_source_files": 90,
+     "byte_verified_source_bytes": 72876889,
+     "sources": 112,
      "technical_documents": 41,
      "actual_whitepapers": 2,
      "blocked_pdf_text_extractions": 5,
@@ -3076,7 +3076,7 @@
      "cleanNativeSourceDirectoryMaterializedFromRetainedZip": true,
      "previousPriceCheckpointOutputManifestSha256": "758dfd99f22445973d508a74a7d32d1092d80a56aaca9128f18600f844b8fb9c",
      "previousBoundedHdlHardwareOutputManifestSha256": "9c85364113b1bd9c95b436110ee86aff04cb0159cd831607e38f1cf6cadd9cfb",
-     "currentHardwareOutputManifestSha256": "a1ff08a90b50121d93914cd984f392046c4046329d312671b1abb63f625c2783",
+     "currentHardwareOutputManifestSha256": "35239471a01e982fc08203656ddbbe67fe6b9073e91cd838ba2b18c5d6b415ef",
      "previousHdlEvidenceManifestSha256": "aa880b0792289dacd85c89b2a8b7eb4d6684ff0e9be66bdb15a73b1790908fc7",
      "currentHdlEvidenceManifestSha256": "ef346e15d992bd73ac4a794f0acee820a9b79ae7c96a84098295dc2663e161cc",
      "hdlManifestChangeScope": "Only the control-input hash changed for sourcing-first handoff policy; all eight generated RTL/source maps remain byte-identical. No new HDL engineering or fresh GHDL/Yosys/vendor/physical acceptance claimed.",
@@ -3109,7 +3109,7 @@
      "Resolve Chameleon memory/quantity/AXP identity and Lizard mirror quantity/MPN/alias/author-revision conflicts. TINY200r3 remains unmatched.",
      "Complete per-populated-reference manufacturer/full MPN/package/ratings/tolerance/DNP, real typed documents and lifecycle/authorized quantity-one stock/MOQ/carrier research. Keep Confidential/encrypted/proprietary/unavailable sources explicit.",
      "Both Kingshill00850 and Frederiksted00840 seller/basket charges remain unknown, not zero; no contact/recipient/transaction authorization inferred.",
-     "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL → NI → MATLAB → actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
+     "Only after genuine sourcing/BOM prerequisites, resume remaining schematics/ERC/DRC and independent electrical/rights review, then bounded VLSI/VHDL \u2192 NI \u2192 MATLAB \u2192 actual bootable GEE QCOW2/ISO. PR274 remains unmerged."
     ],
     "latestTranche": {
      "sourceId": "PAPER-LUCKFOX-RV1106",

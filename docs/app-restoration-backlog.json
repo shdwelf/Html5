@@ -5,8 +5,8 @@
   "request": "Continue backlog add network topology and the rest of the apps.",
   "scope": "Four unique reviewed restorations, including ONE original Gen2 tabbed suite; three old wallet brands are compatibility aliases, not independently restored apps. Original imports remain immutable. Broader mixed/private archives remain separately triaged.",
   "catalogs": {
-    "public": 106,
-    "network": 110,
+    "public": 108,
+    "network": 112,
     "privateAndroid": 2,
     "exactPublicAllowlist": "config/public-app-inventory.json",
     "networkOnlyAdditions": [
@@ -56,14 +56,14 @@
   "sourceAccounting": {
     "originalTrackedArtifactSlice": 189,
     "newMaintainedSourceTemplates": 2,
-    "pendingSourceArtifacts": 177,
+    "pendingSourceArtifacts": 178,
     "countsAreUniqueApps": false,
     "fullMixedPrivateInventoryPublished": false,
     "fullInventoryCommand": "npm run audit:app-sources -- --out .cache/app-backlog/source-inventory-current.json",
     "remainingTriage": [
       {
         "disposition": "review-required",
-        "count": 54,
+        "count": 55,
         "gate": "Privacy, completeness, provenance and useful runtime validation."
       },
       {
@@ -89,7 +89,7 @@
     ],
     "previousCombinedAppsOnlyArtifacts": 191,
     "explicitRootGen2Artifacts": 2,
-    "combinedVersionedArtifacts": 196,
+    "combinedVersionedArtifacts": 197,
     "reviewedOriginalReplacements": 4,
     "preservedLegacyBrandAliases": 3,
     "preservedIdenticalRootDuplicate": 1,

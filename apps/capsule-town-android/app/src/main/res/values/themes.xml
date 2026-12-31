@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">capsule.town</string>
+    <string name="nav_capsules">Capsules</string>
+    <string name="nav_browse">Browse</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_create">New capsule</string>
+    <string name="action_publish">Publish</string>
+    <string name="action_logs">Access log</string>
+    <string name="action_stats">Stats</string>
+    <string name="action_domains">Custom domains</string>
+    <string name="action_rotate">Rotate token</string>
+    <string name="label_verified">Verified</string>
+    <string name="label_unverified">Email unverified</string>
+</resources>
