@@ -216,10 +216,10 @@ public final class SmolCrypto {
         BigInteger z3 = BigInteger.ONE;
         int swap = 0;
 
-        BigInteger a24 = BigInteger.valueOf(121666);
+        BigInteger a24 = BigInteger.valueOf(121665);
 
         for (int t = 254; t >= 0; t--) {
-            int bit = (n[t / 8] >> (t % 8)) & 1;
+            int bit = ((n[t / 8] & 0xff) >>> (t % 8)) & 1;
             swap ^= bit;
             if (swap != 0) {
                 BigInteger tmp = x2; x2 = x3; x3 = tmp;
@@ -562,7 +562,7 @@ public final class SmolCrypto {
             byte[] h = md.digest(seed);
             byte[] aBytes = Arrays.copyOf(h, 32);
             aBytes[0] &= 248; aBytes[31] &= 127; aBytes[31] |= 64;
-            BigInteger a = fromLittleEndian(aBytes);
+            BigInteger a = fromLittleEndian(aBytes).mod(L);
 
             BigInteger[] A = edwardsMult(BX, BY, a);
             return encodePoint(A[0], A[1]);
@@ -580,7 +580,7 @@ public final class SmolCrypto {
             byte[] h = md.digest(seed);
             byte[] aBytes = Arrays.copyOf(h, 32);
             aBytes[0] &= 248; aBytes[31] &= 127; aBytes[31] |= 64;
-            BigInteger a = fromLittleEndian(aBytes);
+            BigInteger a = fromLittleEndian(aBytes).mod(L);
             byte[] prefix = Arrays.copyOfRange(h, 32, 64);
 
             BigInteger[] A = edwardsMult(BX, BY, a);
