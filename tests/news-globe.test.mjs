@@ -26,7 +26,7 @@ test('News canonical HTML becomes a complete, deterministic, app-local directory
   for (const name of ['js/godseye-earth.js', 'js/godseye-network.js', 'vendor/three.module.min.js', 'vendor/OrbitControls.js', 'vendor/world/countries.geo.json']) assert.deepEqual(files.get(name), god.get(name), `same shared implementation: ${name}`);
   assert.equal(text('index.html'), source.replaceAll("from '../js/", "from './js/").replaceAll('href="../NEWS-GLOBE.md"', 'href="./NEWS-GLOBE.md"'));
   for (const name of files.keys()) assert.doesNotMatch(name, /^(?:tools\/|tests\/|\.cache\/)|(?:^|\/)\.env/);
-  assert.equal(buildCatalog('public').length, 106); assert.equal(buildCatalog('network').length, 110); assert.equal(buildCatalog('private').length, 2);
+  assert.equal(buildCatalog('public').length, 108); assert.equal(buildCatalog('network').length, 112); assert.equal(buildCatalog('private').length, 2);
   assert.equal(buildCatalog('public').some(app => app.slug === 'news-globe'), false);
 });
 

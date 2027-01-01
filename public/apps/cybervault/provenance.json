@@ -102,8 +102,8 @@
       "sha256": "08fd7545d13d2c7fb65ab691530a802dafefd638596501854f267d0fb13c39e7"
     },
     "companions/wikiinajar/djvu-reader/SAMPLE_ATTRIBUTION.md": {
-      "bytes": 701,
-      "sha256": "75dc47019a68a6cb75de17c2fdbf03b61260622fbbe6b23807ec0c2202938f7a"
+      "bytes": 999,
+      "sha256": "a533b501aaedf144ac5bab93a80980b8f1510e5d1bd597b2a0ac33fe8f4fbf32"
     },
     "companions/wikiinajar/djvu-reader/THIRD_PARTY_NOTICES.md": {
       "bytes": 2854,
@@ -1038,8 +1038,8 @@
       "sha256": "4e860106f3733b11f5b2bd5d0ec66f600967c3d9db2d3e438bf9e44b71915e02"
     },
     "companions/wikiinajar/docs.json": {
-      "bytes": 3788098,
-      "sha256": "d57d12a395be7f338b7c890449ae2d672bfd35147194cda9fe146dcaaca3f5d3"
+      "bytes": 4073601,
+      "sha256": "4e98e34878b9ebab8dffac69c9674d016bc0885f0c1ce8e5876f72e2aea584ad"
     },
     "companions/wikiinajar/field-atlas/README.md": {
       "bytes": 1687,
@@ -2659,7 +2659,7 @@
     },
     "companions.json": {
       "bytes": 1943,
-      "sha256": "ee43289c1eebe2c02f65108b4ce8d63a624edfa0e23adfa217f8be8990918204"
+      "sha256": "5d12ec5cbafadffdf72607d8991a721b4b1ed150bc1eb015e3f40a35a80fc5bb"
     },
     "manifest.toml": {
       "bytes": 345,

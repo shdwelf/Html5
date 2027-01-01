@@ -18,7 +18,8 @@ const air = now => ({ now, ac: [] });
 const tick = () => new Promise(resolve => setImmediate(resolve));
 function temporary(t) { const dir = mkdtempSync(path.join(tmpdir(), 'godseye-relay-test-')); t.after(() => rmSync(dir, { recursive: true, force: true })); return dir; }
 async function harness(t, options = {}) {
-  const relay = createGodseyeRelay({ cacheDir: temporary(t), ais: new AisRelay({ apiKey: '' }), clock: () => NOW, ...options });
+  const clock = options.clock ?? (() => NOW);
+  const relay = createGodseyeRelay({ cacheDir: temporary(t), ais: new AisRelay({ apiKey: '', clock }), clock, ...options });
   const server = createServer((req, res) => { relay.handle(req, res).catch(error => { res.writeHead(500); res.end(error.message); }); });
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(async () => { await relay.close(); server.closeAllConnections(); await new Promise(resolve => server.close(resolve)); });
