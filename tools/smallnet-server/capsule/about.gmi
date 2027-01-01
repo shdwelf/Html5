@@ -1,0 +1,7 @@
+# About This Small-Net Node
+
+Sovereign small-net architecture:
+* Zero tracking, zero telemetry, zero cookies, zero external JavaScript
+* Static file hosting across Gopher, Gemini, Spartan, and Finger
+* Cryptographic mailbox spooling via smolmail/1 (Ed25519 + ChaCha20-Poly1305)
+* File editing & upload via Titan over TLS

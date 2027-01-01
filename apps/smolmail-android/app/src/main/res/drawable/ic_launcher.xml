@@ -1,0 +1,13 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#1A2238"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Mail envelope icon -->
+    <path
+        android:fillColor="#4ECCA3"
+        android:pathData="M22,32h64c3.3,0 6,2.7 6,6v32c0,3.3 -2.7,6 -6,6H22c-3.3,0 -6,-2.7 -6,-6V38c0,-3.3 2.7,-6 6,-6zM54,54L24,36v40h60V36L54,54zM54,48l28,-14H26L54,48z" />
+</vector>

@@ -1,0 +1,97 @@
+name: Smolmail Android Client APK
+
+on:
+  push:
+    branches: ['arena/74f27a74-html5']
+    paths:
+      - 'apps/smolmail-android/**'
+      - 'tools/smol-client/**'
+      - 'tests/smolmail_android_source_test.py'
+      - 'tests/smol-client.test.mjs'
+      - '.github/workflows/smolmail-android-apk.yml'
+  pull_request:
+    paths:
+      - 'apps/smolmail-android/**'
+      - 'tools/smol-client/**'
+      - 'tests/smolmail_android_source_test.py'
+      - 'tests/smol-client.test.mjs'
+      - '.github/workflows/smolmail-android-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smolmail-android-apk-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-test:
+    if: github.repository == 'shdwelf/Html5'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      APK_CAP_BYTES: '100000000' # 100 MB ceiling
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        with:
+          gradle-version: '8.7'
+      - name: Enforce Smolmail permission and source controls
+        run: python3 -m unittest discover -s tests -p smolmail_android_source_test.py -v
+      - name: Run Smolmail Python and Node.js envelope tests
+        run: |
+          python3 tools/smol-client/smolmail_envelope.py --test
+          node --test tests/smol-client.test.mjs
+      - name: Install Android SDK platform and build tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'platforms;android-34' 'build-tools;34.0.0'
+      - name: Unit tests — SmolCrypto and SmolProtocol
+        working-directory: apps/smolmail-android
+        shell: bash
+        run: |
+          set +e
+          gradle testDebugUnitTest --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/smolmail-tests.log"
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            details=$({
+              grep -n -A 8 -B 2 -E 'What went wrong:|Execution failed for task|There were failing tests|error:|FAILED|Caused by:' "$RUNNER_TEMP/smolmail-tests.log" | tail -n 55
+              echo '--- build tail ---'
+              tail -n 18 "$RUNNER_TEMP/smolmail-tests.log"
+            } | tr '\n' ' ' | cut -c1-6000)
+            echo "::error title=Smolmail unit tests failed::$details"
+            printf '### Smolmail unit-test failure\n\n```text\n%s\n```\n' "$(grep -n -A 8 -B 2 -E 'What went wrong:|Execution failed for task|There were failing tests|error:|FAILED|Caused by:' "$RUNNER_TEMP/smolmail-tests.log" | tail -n 80)" >> "$GITHUB_STEP_SUMMARY"
+            exit "$result"
+          fi
+      - name: Assemble and lint the offline APK
+        working-directory: apps/smolmail-android
+        run: gradle assembleDebug lintDebug --no-daemon --stacktrace
+      - name: Enforce APK size and write SHA-256 receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=apps/smolmail-android/app/build/outputs/apk/debug/app-debug.apk
+          test -s "$apk"
+          size=$(stat -c %s "$apk")
+          echo "APK: $apk ($size bytes)"
+          test "$size" -le "$APK_CAP_BYTES"
+          mkdir -p build
+          cp "$apk" build/smolmail.apk
+          sha256sum build/smolmail.apk | tee build/smolmail-android-apk.sha256
+      - name: Upload review APK
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: smolmail-debug-apk
+          path: |
+            build/smolmail.apk
+            build/smolmail-android-apk.sha256
+          retention-days: 30

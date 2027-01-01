@@ -1,0 +1,18 @@
+# Steven Greeran — Small-Net Sovereign Node
+
+Welcome to the sovereign multi-protocol capsule hosted on the smol-net suite.
+This node simultaneously bridges Finger (RFC 1288), Gopher (RFC 1436), Gemini, Titan, Spartan, and Smolmail.
+
+## Capsule Index
+=> /about.gmi About this Node and Hardware
+=> /steven.gmi Steven Greeran Portfolio & Workstation
+=> /smolmail.gmi Smolmail Sovereign Mailbox Status
+=> /logs.gmi Engineering Logbook
+
+## Protocol Endpoints
+* Finger: finger://localhost:7079/steven
+* Gopher: gopher://localhost:7070/1/
+* Gemini: gemini://localhost:1965/
+* Titan Upload: titan://localhost:1966/upload;size=...
+* Spartan: spartan://localhost:3000/
+* Smolmail Spool: smolmail://localhost:1984/

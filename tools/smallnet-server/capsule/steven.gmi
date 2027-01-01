@@ -1,0 +1,13 @@
+# Steven Greeran — Systems & Cryptography Engineer
+
+Welcome to my small-net workstation card.
+
+## Focus Areas
+* Decentralized & Small-Net protocols: Smolmail, Gemini, Spartan, Gopher
+* Embedded & Applied Cryptography: Ed25519, Curve25519, Birational point conversions, ChaCha20-Poly1305
+* Offline-first HTML5 quines and self-contained archives
+* Sovereign Android utility design: Zero-permission decoders and readers
+
+## Active Projects
+=> / Resume & Portfolio Workstation (HTML5)
+=> /smolmail.gmi Smolmail Mailbox Status

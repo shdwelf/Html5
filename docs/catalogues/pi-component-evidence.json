@@ -3506,13 +3506,19 @@
     1,
     2,
     3,
+    5,
     9,
+    10,
     28,
     29,
-    33
+    30,
+    31,
+    32,
+    33,
+    34
    ],
    "pdf_page_count": 34,
-   "extraction_sha256": "6723596a8ea67e0a593edf17583080d29e4d00666f5fd1303dc68805b87b5935"
+   "extraction_sha256": "ee85db001adb676b012d9a97272d23f62d944c9c8293a882f8da84973e57938f"
   },
   {
    "id": "DOC-ALLWINNER-A83T-DS",
@@ -5432,7 +5438,7 @@
     "DOC-BPI-M2-SCH",
     "DOC-ALLWINNER-A31S-DS"
    ],
-   "configuration_scope": "board-maker schematic PDF and processor datasheet: page 9 specifies FBGA 460 balls (0.8mm pitch, 18mm x 18mm); page 28 specifies HDMI/USB/IO/RTC power balls; page 29 specifies absolute maximum ratings (VDD 1.4V, VCC-DRAM 1.98V); page 33 specifies 22x22 JEDEC ball map A..Y/1..22 for 460 balls; schematic Sheet 5 PMIC notes reference the A31s hardware design checklist; associated peripherals include U4 AXP221s PMIC in QFN69 8x8mm, quad USB host, U12 RTL8211E-VB GbE PHY, and U30 AP6181 WiFi. Exact PCB revision, full ordercode suffix, chip BOM and population unresolved.",
+   "configuration_scope": "board-maker schematic PDF and processor datasheet: page 5 overview specifies quad-core Cortex-A7 with SGX544MP2 GPU; page 9 specifies FBGA 460 balls (0.8mm pitch, 18mm x 18mm); page 10 block diagram; page 28 specifies HDMI/USB/IO/RTC power balls; page 29 specifies absolute maximum ratings (VDD 1.4V, VCC-DRAM 1.98V); page 30 specifies DC electrical ratings and 24MHz crystal (±40ppm, 50uW); page 31 specifies 32.768kHz RTC oscillator; page 32 specifies power up/down sequence; page 33 specifies 22x22 JEDEC ball map A..Y/1..22 for 460 balls; page 34 specifies FBGA460 package dimensions; schematic Sheet 5 PMIC notes reference the A31s hardware design checklist; associated peripherals include U4 AXP221s PMIC in QFN69 8x8mm, quad USB host, U12 RTL8211E-VB GbE PHY, and U30 AP6181 WiFi. Exact PCB revision, full ordercode suffix, chip BOM and population unresolved.",
    "exact_orderable_mpn_verified": false,
    "complete_chip_sourcing": false
   },
@@ -7953,8 +7959,8 @@
    "catalogue_row_ids": [
     "PI0033"
    ],
-   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 9 (features summary and physical package specification), 28 (power pin assignment list), 29 (absolute maximum ratings), and 33 (FBGA460 ball map table). Full electrical review not performed.",
-   "finding": "Official Allwinner A31s datasheet (processor-datasheet) specifies FBGA 460 balls (0.8mm pitch, 18mm x 18mm) on page 9. Page 28 details dedicated power supply balls including VCC-HDMI (U17), VCC-USB (T17), I/O supplies VCC-PA through VCC-PM, and VCC-RTC (V19). Page 29 specifies absolute maximum ratings (I/O current -40..+40mA, ESD HBM ±4kV, CDM ±250V, VCC -0.3..3.6V, VDD -0.3..1.4V, VCC-DRAM -0.3..1.98V). Page 33 ball map table documents the 22x22 JEDEC ball grid (columns 1..22, rows A..Y) with depopulated corners and cavity for 460 balls. This provides the physical and electrical package reference for the A31s processor referenced in BPI-M2 schematic page-5 design checklist notes (PI0033). Sheet 1 names U1 as CPU1; Sheet 5 names PMIC U4 AXP221s; Sheet 10 names GbE PHY U12 RTL8211E-VB; Sheet 11 names WiFi U30 AP6181. Chip document and schematic only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
+   "review_scope": "Selected extracted page excerpts: 1, 2, 3 (title, declaration, revision history), 5 (overview), 9 (features summary and physical package specification), 10 (SoC block diagram), 28 (power pin assignment list), 29 (absolute maximum ratings), 30 (DC electrical characteristics and 24MHz crystal oscillator specs), 31 (32.768kHz RTC oscillator specs), 32 (power up/down sequence and PWROK timing), 33 (FBGA460 ball map table), and 34 (package dimension). Full electrical review not performed.",
+   "finding": "Official Allwinner A31s datasheet V1.5 specifies quad-core ARM Cortex-A7 architecture with PowerVR SGX544MP2 GPU in FBGA 460 package (0.80mm ball pitch, 18.0mm x 18.0mm x 1.45mm) on pages 5, 9, and 34. Page 10 block diagram documents quad-core Cortex-A7 CPU, SGX544MP2 GPU, 16-channel DMA, dual-channel DDR3/DDR3L/LPDDR2, dual-channel display engine, camera sensor interface, and USB 2.0 Host/OTG. Page 28 details dedicated power supply balls: VCC-HDMI (U17), VCC-USB (T17), I/O supplies VCC-PA through VCC-PM across banks M17/N17, D19, E8/F8, P16/R16/R17, E13, E7, E14, F9/F10, U18, and VCC-RTC (V19). Page 29 specifies absolute maximum ratings (I/O current -40..+40mA, ESD HBM ±4kV, CDM ±250V, VCC -0.3..3.6V, VDD -0.3..1.4V, AVCC -0.3..3.6V, VCC-DRAM -0.3..1.98V, VCC-USB -0.3..3.6V). Page 30 documents DC electrical characteristics (VIH 0.7*VCC..VCC+0.3, VIL -0.3..0.3*VCC, pull-up/down 50..150kΩ) and 24MHz fundamental crystal specifications (±40ppm, 50μuW drive, 30..70% duty cycle). Page 31 documents 32.768kHz RTC crystal specifications and clock control system (10 PLLs, main 24MHz, on-chip RC, 32.768kHz RTC). Page 32 specifies power-up/down sequencing and PWROK delay requirements. Page 33 ball map table documents the 22x22 JEDEC ball grid (columns 1..22, rows A..Y) with depopulated corners and cavity for 460 balls. This provides the physical, architectural, and electrical package reference for the A31s processor referenced in BPI-M2 schematic Sheet 5 design checklist notes (PI0033). Chip document and schematic only; exact orderable commercial MPN suffix, tape/tray packing, board-revision population, and full assembly BOM remain unresolved.",
    "rights_status": "no-blanket-document-or-circuit-republication-grant",
    "document_and_board_revision_matched": false,
    "complete_electrical_review": false,
