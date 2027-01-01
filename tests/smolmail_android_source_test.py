@@ -73,6 +73,18 @@ class SmolmailAndroidControls(unittest.TestCase):
         self.assertIn('resolveAddress', activity)
         self.assertIn('Save Contact', activity)
 
+    def test_contacts_tab_and_persisted_server_settings(self):
+        activity = read(APP / "app/src/main/java/org/arena/smolmail/MainActivity.java")
+        self.assertIn('CONTACTS', activity)
+        self.assertIn('createTabButton("Contacts"', activity)
+        self.assertIn('private void renderContacts()', activity)
+        self.assertIn('getSharedPreferences(SETTINGS_FILE, MODE_PRIVATE)', activity)
+        self.assertIn('.putString("spool_host", spoolHost)', activity)
+        self.assertIn('.putInt("spool_port", spoolPort)', activity)
+        self.assertIn("Contact's spool host", activity)
+        self.assertIn("Contact's spool port", activity)
+        self.assertIn('mailbox.saveContact(name, key, host, port)', activity)
+
     def test_protocol_implements_all_five_operations(self):
         proto = read(APP / "app/src/main/java/org/arena/smolmail/SmolProtocol.java")
         self.assertIn('100 CHALLENGE', proto)

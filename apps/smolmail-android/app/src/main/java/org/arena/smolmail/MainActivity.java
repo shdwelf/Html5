@@ -43,13 +43,14 @@ public final class MainActivity extends Activity {
     private SmolMailbox mailbox;
     private SmolCrypto.Identity myIdentity;
 
+    private static final String SETTINGS_FILE = "smolmail_settings";
     private String spoolHost = "127.0.0.1";
     private int spoolPort = 1984;
 
     private LinearLayout contentArea;
     private TextView statusText;
 
-    private enum Tab { INBOX, COMPOSE, IDENTITY }
+    private enum Tab { INBOX, COMPOSE, CONTACTS, IDENTITY }
     private Tab currentTab = Tab.INBOX;
 
     @Override
@@ -62,6 +63,11 @@ public final class MainActivity extends Activity {
         } catch (Exception e) {
             Toast.makeText(this, "Failed to load identity: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+        android.content.SharedPreferences settings = getSharedPreferences(SETTINGS_FILE, MODE_PRIVATE);
+        spoolHost = settings.getString("spool_host", spoolHost);
+        spoolPort = settings.getInt("spool_port", spoolPort);
+        if (!isValidHost(spoolHost)) spoolHost = "127.0.0.1";
+        if (spoolPort < 1 || spoolPort > 65535) spoolPort = 1984;
 
         buildUi();
         showTab(Tab.INBOX);
@@ -101,10 +107,12 @@ public final class MainActivity extends Activity {
 
         Button btnInbox = createTabButton("Inbox", () -> showTab(Tab.INBOX));
         Button btnCompose = createTabButton("Compose", () -> showTab(Tab.COMPOSE));
+        Button btnContacts = createTabButton("Contacts", () -> showTab(Tab.CONTACTS));
         Button btnId = createTabButton("Identity", () -> showTab(Tab.IDENTITY));
 
         navBar.addView(btnInbox, new LinearLayout.LayoutParams(0, dp(40), 1f));
         navBar.addView(btnCompose, new LinearLayout.LayoutParams(0, dp(40), 1f));
+        navBar.addView(btnContacts, new LinearLayout.LayoutParams(0, dp(40), 1f));
         navBar.addView(btnId, new LinearLayout.LayoutParams(0, dp(40), 1f));
 
         root.addView(navBar);
@@ -149,6 +157,9 @@ public final class MainActivity extends Activity {
                 break;
             case COMPOSE:
                 renderCompose();
+                break;
+            case CONTACTS:
+                renderContacts();
                 break;
             case IDENTITY:
                 renderIdentity();
@@ -448,118 +459,177 @@ public final class MainActivity extends Activity {
         });
         contentArea.addView(importBtn);
 
-        // Address Book / Contacts Management
-        TextView lblContacts = new TextView(this);
-        lblContacts.setText("\nAddress Book & Contacts:");
-        lblContacts.setTextColor(0xfff8fafc);
-        lblContacts.setTypeface(null, android.graphics.Typeface.BOLD);
-        contentArea.addView(lblContacts);
+    }
 
-        List<SmolMailbox.Contact> contacts = mailbox.listContacts();
-        if (contacts.isEmpty()) {
-            TextView emptyC = new TextView(this);
-            emptyC.setText("No saved contacts. Add aliases to compose by name.");
-            emptyC.setTextColor(0xff64748b);
-            contentArea.addView(emptyC);
-        } else {
-            for (SmolMailbox.Contact c : contacts) {
-                LinearLayout row = new LinearLayout(this);
-                row.setOrientation(LinearLayout.HORIZONTAL);
-                row.setPadding(dp(8), dp(6), dp(8), dp(6));
-                row.setBackgroundColor(0xff1e293b);
-                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                lp.setMargins(0, dp(4), 0, dp(4));
-                row.setLayoutParams(lp);
+    private void renderContacts() {
+        TextView title = new TextView(this);
+        title.setText("Contacts & Servers");
+        title.setTextSize(16);
+        title.setTextColor(0xfff8fafc);
+        title.setTypeface(null, android.graphics.Typeface.BOLD);
+        contentArea.addView(title);
 
-                TextView cInfo = new TextView(this);
-                cInfo.setText(c.name + " (" + c.addressHex.substring(0, 12) + "…)");
-                cInfo.setTextColor(0xff38bdf8);
-                cInfo.setTextSize(13);
-                row.addView(cInfo, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-                Button delC = new Button(this);
-                delC.setText("Delete");
-                delC.setTextSize(11);
-                delC.setTextColor(0xfff87171);
-                delC.setBackgroundColor(0xff334155);
-                delC.setOnClickListener(v -> {
-                    try {
-                        mailbox.deleteContact(c.name);
-                        renderIdentity();
-                    } catch (Exception ignored) {}
-                });
-                row.addView(delC);
-
-                contentArea.addView(row);
-            }
-        }
-
-        EditText editCName = new EditText(this);
-        editCName.setHint("Contact Name or Alias (e.g. alice)");
-        editCName.setTextColor(0xfff8fafc);
-        editCName.setBackgroundColor(0xff1e293b);
-        contentArea.addView(editCName);
-
-        EditText editCKey = new EditText(this);
-        editCKey.setHint("Contact 64-hex Ed25519 Public Key");
-        editCKey.setTextColor(0xfff8fafc);
-        editCKey.setBackgroundColor(0xff1e293b);
-        contentArea.addView(editCKey);
-
-        Button saveCBtn = new Button(this);
-        saveCBtn.setText("Save Contact");
-        saveCBtn.setTextColor(0xfff8fafc);
-        saveCBtn.setBackgroundColor(0xff334155);
-        saveCBtn.setOnClickListener(v -> {
-            String name = editCName.getText().toString().trim();
-            String key = editCKey.getText().toString().trim();
-            if (name.isEmpty() || key.length() != 64) {
-                Toast.makeText(this, "Enter valid name and 64-hex public key", Toast.LENGTH_SHORT).show();
-                return;
-            }
-            try {
-                mailbox.saveContact(name, key, spoolHost, spoolPort);
-                renderIdentity();
-                Toast.makeText(this, "Saved contact: " + name, Toast.LENGTH_SHORT).show();
-            } catch (Exception e) {
-                Toast.makeText(this, "Save error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-            }
-        });
-        contentArea.addView(saveCBtn);
-
-        // Server Settings
-        TextView lblSpool = new TextView(this);
-        lblSpool.setText("\nSpool Server Settings:");
-        lblSpool.setTextColor(0xff94a3b8);
-        contentArea.addView(lblSpool);
+        TextView serverLabel = new TextView(this);
+        serverLabel.setText("\nDefault Spool Server");
+        serverLabel.setTextColor(0xff94a3b8);
+        contentArea.addView(serverLabel);
 
         EditText editHost = new EditText(this);
+        editHost.setHint("Server host");
         editHost.setText(spoolHost);
         editHost.setTextColor(0xfff8fafc);
         editHost.setBackgroundColor(0xff1e293b);
         contentArea.addView(editHost);
 
         EditText editPort = new EditText(this);
+        editPort.setHint("Server port");
+        editPort.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         editPort.setText(String.valueOf(spoolPort));
         editPort.setTextColor(0xfff8fafc);
         editPort.setBackgroundColor(0xff1e293b);
         contentArea.addView(editPort);
 
         Button saveConfigBtn = new Button(this);
-        saveConfigBtn.setText("Update Server Host & Port");
+        saveConfigBtn.setText("Save Default Server");
         saveConfigBtn.setTextColor(0xfff8fafc);
         saveConfigBtn.setBackgroundColor(0xff334155);
         saveConfigBtn.setOnClickListener(v -> {
-            spoolHost = editHost.getText().toString().trim();
+            String host = editHost.getText().toString().trim();
+            int port;
             try {
-                spoolPort = Integer.parseInt(editPort.getText().toString().trim());
-                Toast.makeText(this, "Updated spool target to " + spoolHost + ":" + spoolPort, Toast.LENGTH_SHORT).show();
-            } catch (Exception e) {
-                Toast.makeText(this, "Invalid port number", Toast.LENGTH_SHORT).show();
+                port = Integer.parseInt(editPort.getText().toString().trim());
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "Server port must be a number from 1 to 65535", Toast.LENGTH_SHORT).show();
+                return;
             }
+            if (!isValidHost(host) || port < 1 || port > 65535) {
+                Toast.makeText(this, "Enter a valid server host and port (1-65535)", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            spoolHost = host;
+            spoolPort = port;
+            getSharedPreferences(SETTINGS_FILE, MODE_PRIVATE).edit()
+                .putString("spool_host", spoolHost)
+                .putInt("spool_port", spoolPort)
+                .apply();
+            Toast.makeText(this, "Saved default server " + spoolHost + ":" + spoolPort, Toast.LENGTH_SHORT).show();
         });
         contentArea.addView(saveConfigBtn);
+
+        TextView contactsLabel = new TextView(this);
+        contactsLabel.setText("\nSaved Contacts");
+        contactsLabel.setTextColor(0xfff8fafc);
+        contactsLabel.setTypeface(null, android.graphics.Typeface.BOLD);
+        contentArea.addView(contactsLabel);
+
+        List<SmolMailbox.Contact> contacts = mailbox.listContacts();
+        if (contacts.isEmpty()) {
+            TextView empty = new TextView(this);
+            empty.setText("No saved contacts. Add aliases to compose by name.");
+            empty.setTextColor(0xff64748b);
+            contentArea.addView(empty);
+        }
+        for (SmolMailbox.Contact contact : contacts) {
+            String contactHost = contact.host.isEmpty() ? spoolHost : contact.host;
+            LinearLayout row = new LinearLayout(this);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setPadding(dp(8), dp(6), dp(8), dp(6));
+            row.setBackgroundColor(0xff1e293b);
+            LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rowParams.setMargins(0, dp(4), 0, dp(4));
+            row.setLayoutParams(rowParams);
+
+            TextView info = new TextView(this);
+            info.setText(contact.name + "\n" + contact.addressHex + "\n" + contactHost + ":" + contact.port);
+            info.setTextColor(0xff38bdf8);
+            info.setTextSize(12);
+            row.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            Button delete = new Button(this);
+            delete.setText("Delete");
+            delete.setTextSize(11);
+            delete.setTextColor(0xfff87171);
+            delete.setBackgroundColor(0xff334155);
+            delete.setOnClickListener(v -> {
+                try {
+                    mailbox.deleteContact(contact.name);
+                    renderContacts();
+                } catch (Exception e) {
+                    Toast.makeText(this, "Delete error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                }
+            });
+            row.addView(delete);
+            contentArea.addView(row);
+        }
+
+        TextView addLabel = new TextView(this);
+        addLabel.setText("\nAdd or Update Contact");
+        addLabel.setTextColor(0xff94a3b8);
+        contentArea.addView(addLabel);
+
+        EditText editName = new EditText(this);
+        editName.setHint("Contact name or alias");
+        editName.setTextColor(0xfff8fafc);
+        editName.setBackgroundColor(0xff1e293b);
+        contentArea.addView(editName);
+
+        EditText editKey = new EditText(this);
+        editKey.setHint("64-hex Ed25519 public key");
+        editKey.setTextColor(0xfff8fafc);
+        editKey.setBackgroundColor(0xff1e293b);
+        contentArea.addView(editKey);
+
+        EditText editContactHost = new EditText(this);
+        editContactHost.setHint("Contact's spool host");
+        editContactHost.setText(spoolHost);
+        editContactHost.setTextColor(0xfff8fafc);
+        editContactHost.setBackgroundColor(0xff1e293b);
+        contentArea.addView(editContactHost);
+
+        EditText editContactPort = new EditText(this);
+        editContactPort.setHint("Contact's spool port");
+        editContactPort.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
+        editContactPort.setText(String.valueOf(spoolPort));
+        editContactPort.setTextColor(0xfff8fafc);
+        editContactPort.setBackgroundColor(0xff1e293b);
+        contentArea.addView(editContactPort);
+
+        Button saveContactBtn = new Button(this);
+        saveContactBtn.setText("Save Contact");
+        saveContactBtn.setTextColor(0xfff8fafc);
+        saveContactBtn.setBackgroundColor(0xff334155);
+        saveContactBtn.setOnClickListener(v -> {
+            String name = editName.getText().toString().trim();
+            String key = editKey.getText().toString().trim();
+            String host = editContactHost.getText().toString().trim();
+            int port;
+            try {
+                port = Integer.parseInt(editContactPort.getText().toString().trim());
+            } catch (NumberFormatException e) {
+                Toast.makeText(this, "Contact server port must be a number from 1 to 65535", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (name.isEmpty() || name.contains("\t") || name.contains("\n")
+                || !key.matches("[0-9a-fA-F]{64}") || !isValidHost(host)
+                || port < 1 || port > 65535) {
+                Toast.makeText(this, "Enter a name, 64-hex key, and valid contact server", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            try {
+                mailbox.saveContact(name, key, host, port);
+                renderContacts();
+                Toast.makeText(this, "Saved contact: " + name, Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Save error: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+        contentArea.addView(saveContactBtn);
+    }
+
+    private boolean isValidHost(String host) {
+        return host != null && !host.isEmpty() && host.length() <= 253
+            && host.matches("[A-Za-z0-9.:%-]+");
     }
 
     public void syncSpool() {
