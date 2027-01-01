@@ -20,10 +20,17 @@ import java.util.regex.Pattern;
  * Local mailbox manager, identity generator/importer, and address resolution for Smolmail Android.
  */
 public final class SmolMailbox {
+    public static final String DEFAULT_SERVER_HOST = "smol.place";
+    public static final String DEFAULT_SERVER_KEY = "po3cxpzjrt73dypt2rplskbkywizr44afhqthaa5x47mfpe4kesq";
+    public static final String DEFAULT_SERVER_FINGERPRINT = "po3c xpzj rt73 dypt 2rpl";
+
     private final File baseDir;
     private final File seedFile;
     private final File messagesDir;
     private final File contactsFile;
+    private final File pinnedServersFile;
+    private final File acceptedCorrespondentsFile;
+    private final File blockedCorrespondentsFile;
 
     private static final Pattern HEX64_PATTERN = Pattern.compile("^[0-9a-fA-F]{64}$");
     private static final Pattern HEX64_AT_HOST = Pattern.compile("^([0-9a-fA-F]{64})@([a-zA-Z0-9.-]+)(?::([0-9]+))?$");
@@ -82,7 +89,136 @@ public final class SmolMailbox {
         this.seedFile = new File(baseDir, "smolmail_seed.bin");
         this.messagesDir = new File(baseDir, "inbox");
         this.contactsFile = new File(baseDir, "contacts.tsv");
+        this.pinnedServersFile = new File(baseDir, "pinned_servers.tsv");
+        this.acceptedCorrespondentsFile = new File(baseDir, "accepted_correspondents.txt");
+        this.blockedCorrespondentsFile = new File(baseDir, "blocked_correspondents.txt");
         this.messagesDir.mkdirs();
+
+        if (!pinnedServersFile.exists()) {
+            try {
+                pinServer(DEFAULT_SERVER_HOST, DEFAULT_SERVER_KEY);
+            } catch (Exception ignored) {}
+        }
+    }
+
+    /**
+     * Pins a server's Noise static key (base32 or hex).
+     */
+    public synchronized void pinServer(String host, String base32Key) throws IOException {
+        String cleanHost = host.trim().toLowerCase();
+        String cleanKey = base32Key.trim().toLowerCase().replace(" ", "");
+        List<String> lines = new ArrayList<>();
+        if (pinnedServersFile.exists()) {
+            try (BufferedReader br = new BufferedReader(new FileReader(pinnedServersFile))) {
+                String line;
+                while ((line = br.readLine()) != null) {
+                    String[] p = line.split("\t");
+                    if (p.length >= 2 && !p[0].trim().equalsIgnoreCase(cleanHost)) {
+                        lines.add(line);
+                    }
+                }
+            }
+        }
+        lines.add(cleanHost + "\t" + cleanKey);
+        try (PrintWriter pw = new PrintWriter(new FileWriter(pinnedServersFile))) {
+            for (String l : lines) pw.println(l);
+        }
+    }
+
+    public synchronized void unpinServer(String host) throws IOException {
+        String cleanHost = host.trim().toLowerCase();
+        if (!pinnedServersFile.exists()) return;
+        List<String> lines = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(pinnedServersFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] p = line.split("\t");
+                if (p.length >= 2 && !p[0].trim().equalsIgnoreCase(cleanHost)) {
+                    lines.add(line);
+                }
+            }
+        }
+        try (PrintWriter pw = new PrintWriter(new FileWriter(pinnedServersFile))) {
+            for (String l : lines) pw.println(l);
+        }
+    }
+
+    public synchronized String getPinnedServerKey(String host) {
+        if (!pinnedServersFile.exists()) return null;
+        String cleanHost = host.trim().toLowerCase();
+        try (BufferedReader br = new BufferedReader(new FileReader(pinnedServersFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                String[] p = line.split("\t");
+                if (p.length >= 2 && p[0].trim().equalsIgnoreCase(cleanHost)) {
+                    return p[1].trim();
+                }
+            }
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    public synchronized String getPinnedFingerprint(String host) {
+        String key = getPinnedServerKey(host);
+        return (key != null) ? SmolCrypto.formatShortFingerprint(key) : null;
+    }
+
+    public synchronized boolean isServerPinned(String host) {
+        return getPinnedServerKey(host) != null;
+    }
+
+    public synchronized boolean verifyServerPin(String host, String presentedKey) {
+        String pinned = getPinnedServerKey(host);
+        if (pinned == null || presentedKey == null) return false;
+        String c1 = pinned.trim().toLowerCase().replace(" ", "");
+        String c2 = presentedKey.trim().toLowerCase().replace(" ", "");
+        return c1.equals(c2);
+    }
+
+    /* ------------------------------------------------------------------------
+     * Requests Tier & Correspondent Acceptance (SPEC §5.7–5.8, §6)
+     * ------------------------------------------------------------------------ */
+
+    public synchronized boolean isCorrespondentAccepted(String senderAddress) {
+        if (senderAddress == null || !acceptedCorrespondentsFile.exists()) return false;
+        String target = senderAddress.trim().toLowerCase();
+        try (BufferedReader br = new BufferedReader(new FileReader(acceptedCorrespondentsFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.trim().equalsIgnoreCase(target)) return true;
+            }
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    public synchronized void acceptCorrespondent(String senderAddress) throws IOException {
+        if (senderAddress == null) return;
+        String target = senderAddress.trim().toLowerCase();
+        if (isCorrespondentAccepted(target)) return;
+        try (PrintWriter pw = new PrintWriter(new FileWriter(acceptedCorrespondentsFile, true))) {
+            pw.println(target);
+        }
+    }
+
+    public synchronized boolean isCorrespondentBlocked(String senderAddress) {
+        if (senderAddress == null || !blockedCorrespondentsFile.exists()) return false;
+        String target = senderAddress.trim().toLowerCase();
+        try (BufferedReader br = new BufferedReader(new FileReader(blockedCorrespondentsFile))) {
+            String line;
+            while ((line = br.readLine()) != null) {
+                if (line.trim().equalsIgnoreCase(target)) return true;
+            }
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    public synchronized void blockCorrespondent(String senderAddress) throws IOException {
+        if (senderAddress == null) return;
+        String target = senderAddress.trim().toLowerCase();
+        if (isCorrespondentBlocked(target)) return;
+        try (PrintWriter pw = new PrintWriter(new FileWriter(blockedCorrespondentsFile, true))) {
+            pw.println(target);
+        }
     }
 
     /**
@@ -264,10 +400,16 @@ public final class SmolMailbox {
     }
 
     public List<SavedMessage> listMessages() {
+        return listMessages(false);
+    }
+
+    public List<SavedMessage> listMessages(boolean requestsTierOnly) {
         File[] files = messagesDir.listFiles((dir, name) -> name.endsWith(".msg"));
         if (files == null) return Collections.emptyList();
 
         List<SavedMessage> list = new ArrayList<>();
+        boolean hasAnyAccepted = acceptedCorrespondentsFile.exists() && acceptedCorrespondentsFile.length() > 0;
+
         for (File f : files) {
             try (FileInputStream fis = new FileInputStream(f)) {
                 byte[] data = new byte[(int) f.length()];
@@ -277,11 +419,23 @@ public final class SmolMailbox {
                     String[] lines = content.split("\n", 4);
                     if (lines.length >= 4) {
                         String id = f.getName().replace(".msg", "");
-                        String sender = lines[0];
+                        String sender = lines[0].trim();
                         long ts = Long.parseLong(lines[1]);
                         String subject = lines[2];
                         String body = lines[3];
-                        list.add(new SavedMessage(id, sender, ts, subject, body, true));
+
+                        if (isCorrespondentBlocked(sender)) continue;
+
+                        boolean accepted = isCorrespondentAccepted(sender);
+                        if (requestsTierOnly) {
+                            if (!accepted && hasAnyAccepted) {
+                                list.add(new SavedMessage(id, sender, ts, subject, body, true));
+                            }
+                        } else {
+                            if (accepted || !hasAnyAccepted) {
+                                list.add(new SavedMessage(id, sender, ts, subject, body, true));
+                            }
+                        }
                     }
                 }
             } catch (Exception ignored) {}

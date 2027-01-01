@@ -103,6 +103,31 @@ class SmolmailAndroidControls(unittest.TestCase):
         self.assertIn('syncSpool', activity)
         self.assertIn('sendMessage', activity)
 
+    def test_server_pinning_and_requests_tier(self):
+        mailbox = read(APP / "app/src/main/java/org/arena/smolmail/SmolMailbox.java")
+        self.assertIn('po3cxpzjrt73dypt2rplskbkywizr44afhqthaa5x47mfpe4kesq', mailbox)
+        self.assertIn('po3c xpzj rt73 dypt 2rpl', mailbox)
+        self.assertIn('pinServer', mailbox)
+        self.assertIn('getPinnedServerKey', mailbox)
+        self.assertIn('isServerPinned', mailbox)
+        self.assertIn('isCorrespondentAccepted', mailbox)
+        self.assertIn('acceptCorrespondent', mailbox)
+
+        activity = read(APP / "app/src/main/java/org/arena/smolmail/MainActivity.java")
+        self.assertIn('createPinningBanner', activity)
+        self.assertIn('Requests (7-day)', activity)
+        self.assertIn('Accept Sender', activity)
+
+    def test_base32_and_spec_envelope_guards(self):
+        crypto = read(APP / "app/src/main/java/org/arena/smolmail/SmolCrypto.java")
+        self.assertIn('bytesToBase32', crypto)
+        self.assertIn('base32ToBytes', crypto)
+        self.assertIn('formatFingerprint', crypto)
+        self.assertIn('formatShortFingerprint', crypto)
+        self.assertIn('Low-order ephemeral X25519 point rejected', crypto)
+        self.assertIn('All-zero X25519 shared secret rejected', crypto)
+        self.assertIn('Envelope timestamp skewed into future', crypto)
+
     def test_ci_workflow_targets_smolmail_apk(self):
         workflow = read(WORKFLOW)
         self.assertIn("apps/smolmail-android/**", workflow)

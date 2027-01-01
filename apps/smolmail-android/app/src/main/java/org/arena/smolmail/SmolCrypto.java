@@ -763,7 +763,25 @@ public final class SmolCrypto {
         }
 
         byte[] xScalar = ed25519SeedToX25519(recipientSeed);
+
+        // Reject low-order ephemeral X25519 points (SPEC §2)
+        byte[] revEpk = new byte[32];
+        for (int i = 0; i < 32; i++) revEpk[i] = epk[31 - i];
+        BigInteger uEpk = new BigInteger(1, revEpk).clearBit(255).mod(P);
+        if (uEpk.equals(BAD_0) || uEpk.equals(BAD_1) || uEpk.equals(BAD_P_MINUS_1)) {
+            throw new SmolmailException("Low-order ephemeral X25519 point rejected (§2)");
+        }
+
         byte[] shared = scalarmultX25519(xScalar, epk);
+
+        // Reject all-zero X25519 shared secret (SPEC §2)
+        boolean allZero = true;
+        for (byte b : shared) {
+            if (b != 0) { allZero = false; break; }
+        }
+        if (allZero) {
+            throw new SmolmailException("All-zero X25519 shared secret rejected (§2)");
+        }
 
         ByteBuffer saltBuf = ByteBuffer.allocate(64);
         saltBuf.put(epk);
@@ -794,6 +812,12 @@ public final class SmolCrypto {
         ptBuf.position(33);
         long timestamp = ptBuf.getLong();
         int bodyLen = ptBuf.getInt();
+
+        // Reject future skew > 86400s (SPEC §5.3)
+        long now = System.currentTimeMillis() / 1000L;
+        if (timestamp > now + 86400L) {
+            throw new SmolmailException("Envelope timestamp skewed into future > 86400s (§5.3)");
+        }
 
         if (45 + bodyLen + SIG_LEN > plaintext.length) {
             throw new SmolmailException("body length overflows decrypted buffer");
@@ -923,5 +947,84 @@ public final class SmolCrypto {
             res |= a[i] ^ b[i];
         }
         return res == 0;
+    }
+
+    private static final String B32_CHARSET = "abcdefghijklmnopqrstuvwxyz234567";
+
+    /**
+     * RFC 4648 lowercase unpadded Base32 encoding for smolmail keys.
+     */
+    public static String bytesToBase32(byte[] data) {
+        if (data == null) return "";
+        StringBuilder out = new StringBuilder();
+        int buf = 0;
+        int bits = 0;
+        for (byte b : data) {
+            buf = (buf << 8) | (b & 0xff);
+            bits += 8;
+            while (bits >= 5) {
+                int idx = (buf >>> (bits - 5)) & 0x1f;
+                out.append(B32_CHARSET.charAt(idx));
+                bits -= 5;
+            }
+        }
+        if (bits > 0) {
+            int idx = (buf << (5 - bits)) & 0x1f;
+            out.append(B32_CHARSET.charAt(idx));
+        }
+        return out.toString();
+    }
+
+    /**
+     * RFC 4648 Base32 decoding (accepts lowercase or uppercase, ignores whitespace).
+     */
+    public static byte[] base32ToBytes(String s) throws SmolmailException {
+        if (s == null) return new byte[0];
+        String clean = s.trim().toLowerCase().replace(" ", "");
+        ByteBuffer out = ByteBuffer.allocate((clean.length() * 5) / 8 + 1);
+        int buf = 0;
+        int bits = 0;
+        for (int i = 0; i < clean.length(); i++) {
+            char ch = clean.charAt(i);
+            int val = B32_CHARSET.indexOf(ch);
+            if (val == -1) {
+                throw new SmolmailException("Invalid base32 character: " + ch);
+            }
+            buf = (buf << 5) | val;
+            bits += 5;
+            if (bits >= 8) {
+                out.put((byte) ((buf >>> (bits - 8)) & 0xff));
+                bits -= 8;
+            }
+        }
+        out.flip();
+        byte[] res = new byte[out.remaining()];
+        out.get(res);
+        return res;
+    }
+
+    /**
+     * Formats a smolmail base32 key as space-delimited 4-character groups.
+     */
+    public static String formatFingerprint(String base32Key) {
+        if (base32Key == null) return "";
+        String clean = base32Key.trim().toLowerCase().replace(" ", "");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < clean.length(); i++) {
+            if (i > 0 && i % 4 == 0) sb.append(' ');
+            sb.append(clean.charAt(i));
+        }
+        return sb.toString();
+    }
+
+    /**
+     * Formats the first 20 characters as a short 5-group fingerprint (e.g. "po3c xpzj rt73 dypt 2rpl").
+     */
+    public static String formatShortFingerprint(String base32Key) {
+        if (base32Key == null) return "";
+        String clean = base32Key.trim().toLowerCase().replace(" ", "");
+        int max = Math.min(20, clean.length());
+        String sub = clean.substring(0, max);
+        return formatFingerprint(sub);
     }
 }

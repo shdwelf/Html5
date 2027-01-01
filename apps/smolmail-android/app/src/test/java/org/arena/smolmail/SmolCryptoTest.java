@@ -47,6 +47,22 @@ public class SmolCryptoTest {
     }
 
     @Test
+    public void testBase32AndServerKeyFingerprint() throws Exception {
+        String publishedKey = "po3cxpzjrt73dypt2rplskbkywizr44afhqthaa5x47mfpe4kesq";
+        byte[] rawKey = SmolCrypto.base32ToBytes(publishedKey);
+        assertNotNull(rawKey);
+        assertEquals(32, rawKey.length);
+
+        // Re-encode and verify exact match
+        String reEncoded = SmolCrypto.bytesToBase32(rawKey);
+        assertEquals(publishedKey, reEncoded);
+
+        // Fingerprint format
+        String shortFp = SmolCrypto.formatShortFingerprint(publishedKey);
+        assertEquals("po3c xpzj rt73 dypt 2rpl", shortFp);
+    }
+
+    @Test
     public void testEnvelopeSealAndOpenCycle() throws Exception {
         byte[] aliceSeed = new byte[32];
         for (int i = 0; i < 32; i++) aliceSeed[i] = 1;

@@ -167,13 +167,63 @@ public final class MainActivity extends Activity {
         }
     }
 
+    private boolean showRequestsTier = false;
+
+    private View createPinningBanner() {
+        TextView banner = new TextView(this);
+        banner.setTextSize(12);
+        banner.setPadding(dp(12), dp(8), dp(12), dp(8));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        lp.setMargins(0, 0, 0, dp(12));
+        banner.setLayoutParams(lp);
+
+        String pinnedKey = mailbox.getPinnedServerKey(spoolHost);
+        if (pinnedKey != null) {
+            String fp = SmolCrypto.formatShortFingerprint(pinnedKey);
+            banner.setText("🔒 Pinned Spool: " + spoolHost + "\nKey Fingerprint: " + fp);
+            banner.setTextColor(0xff4ade80); // Green-400
+            banner.setBackgroundColor(0xff064e3b); // Emerald-900
+        } else {
+            banner.setText("⚠️ Unpinned Spool: " + spoolHost + "\nServer key not verified. Pin operator key before REGISTER/FETCH (§4, §8).");
+            banner.setTextColor(0xfffcd34d); // Amber-300
+            banner.setBackgroundColor(0xff78350f); // Amber-900
+        }
+        return banner;
+    }
+
     public void renderInbox() {
+        contentArea.addView(createPinningBanner());
+
+        // Tier toggle (Main Inbox vs Requests)
+        LinearLayout tierBar = new LinearLayout(this);
+        tierBar.setOrientation(LinearLayout.HORIZONTAL);
+        tierBar.setPadding(0, 0, 0, dp(12));
+
+        Button btnMain = new Button(this);
+        btnMain.setText("Main Inbox");
+        btnMain.setTextSize(12);
+        btnMain.setTextColor(showRequestsTier ? 0xff94a3b8 : 0xff0f172a);
+        btnMain.setBackgroundColor(showRequestsTier ? 0xff1e293b : 0xff38bdf8);
+        btnMain.setOnClickListener(v -> { showRequestsTier = false; renderInbox(); });
+        tierBar.addView(btnMain, new LinearLayout.LayoutParams(0, dp(36), 1f));
+
+        Button btnReq = new Button(this);
+        btnReq.setText("Requests (7-day)");
+        btnReq.setTextSize(12);
+        btnReq.setTextColor(showRequestsTier ? 0xff0f172a : 0xff94a3b8);
+        btnReq.setBackgroundColor(showRequestsTier ? 0xff38bdf8 : 0xff1e293b);
+        btnReq.setOnClickListener(v -> { showRequestsTier = true; renderInbox(); });
+        tierBar.addView(btnReq, new LinearLayout.LayoutParams(0, dp(36), 1f));
+
+        contentArea.addView(tierBar);
+
         LinearLayout topRow = new LinearLayout(this);
         topRow.setOrientation(LinearLayout.HORIZONTAL);
         topRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView lbl = new TextView(this);
-        lbl.setText("Mailbox Spool");
+        lbl.setText(showRequestsTier ? "Pending Requests Tier" : "Accepted Inbox Tier");
         lbl.setTextSize(16);
         lbl.setTextColor(0xfff8fafc);
         lbl.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -188,10 +238,14 @@ public final class MainActivity extends Activity {
 
         contentArea.addView(topRow);
 
-        List<SmolMailbox.SavedMessage> messages = mailbox.listMessages();
+        List<SmolMailbox.SavedMessage> messages = mailbox.listMessages(showRequestsTier);
         if (messages.isEmpty()) {
             TextView empty = new TextView(this);
-            empty.setText("\nNo messages in local mailbox.\nTap 'Sync Spool' to check spool server at " + spoolHost + ":" + spoolPort);
+            if (showRequestsTier) {
+                empty.setText("\nNo pending requests.\nUnaccepted first-contact envelopes appear here and clear in 7 days (§6).");
+            } else {
+                empty.setText("\nNo messages in accepted inbox.\nTap 'Sync Spool' to check spool server at " + spoolHost + ":" + spoolPort);
+            }
             empty.setTextColor(0xff94a3b8);
             empty.setGravity(Gravity.CENTER);
             contentArea.addView(empty);
@@ -234,6 +288,8 @@ public final class MainActivity extends Activity {
     }
 
     public void renderCompose() {
+        contentArea.addView(createPinningBanner());
+
         TextView lblTo = new TextView(this);
         lblTo.setText("Recipient (Address e.g. user@host, contact alias, or 64-hex key):");
         lblTo.setTextColor(0xff94a3b8);
@@ -512,9 +568,77 @@ public final class MainActivity extends Activity {
                 .putString("spool_host", spoolHost)
                 .putInt("spool_port", spoolPort)
                 .apply();
+            renderContacts();
             Toast.makeText(this, "Saved default server " + spoolHost + ":" + spoolPort, Toast.LENGTH_SHORT).show();
         });
         contentArea.addView(saveConfigBtn);
+
+        // Server Key Pinning Management (SPEC §4, §8)
+        TextView lblPin = new TextView(this);
+        lblPin.setText("\nServer Operator Key Pinning (§4, §8):");
+        lblPin.setTextColor(0xfff8fafc);
+        lblPin.setTypeface(null, android.graphics.Typeface.BOLD);
+        contentArea.addView(lblPin);
+
+        String currentPin = mailbox.getPinnedServerKey(spoolHost);
+        TextView txtPinStatus = new TextView(this);
+        if (currentPin != null) {
+            txtPinStatus.setText("Status: PINNED\nKey: " + currentPin + "\nFingerprint: " + SmolCrypto.formatShortFingerprint(currentPin));
+            txtPinStatus.setTextColor(0xff4ade80);
+        } else {
+            txtPinStatus.setText("Status: UNPINNED\nWarning: Connections to " + spoolHost + " are unverified.");
+            txtPinStatus.setTextColor(0xfffcd34d);
+        }
+        txtPinStatus.setTextSize(11);
+        txtPinStatus.setBackgroundColor(0xff1e293b);
+        txtPinStatus.setPadding(dp(8), dp(8), dp(8), dp(8));
+        contentArea.addView(txtPinStatus);
+
+        Button pinSmolPlaceBtn = new Button(this);
+        pinSmolPlaceBtn.setText("Pin smol.place Default Key (po3c xpzj rt73 dypt 2rpl)");
+        pinSmolPlaceBtn.setTextColor(0xff0f172a);
+        pinSmolPlaceBtn.setBackgroundColor(0xff38bdf8);
+        pinSmolPlaceBtn.setOnClickListener(v -> {
+            try {
+                mailbox.pinServer(SmolMailbox.DEFAULT_SERVER_HOST, SmolMailbox.DEFAULT_SERVER_KEY);
+                spoolHost = SmolMailbox.DEFAULT_SERVER_HOST;
+                getSharedPreferences(SETTINGS_FILE, MODE_PRIVATE).edit()
+                    .putString("spool_host", spoolHost)
+                    .apply();
+                renderContacts();
+                Toast.makeText(this, "Pinned smol.place key successfully!", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Pinning failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+        contentArea.addView(pinSmolPlaceBtn);
+
+        EditText editCustomPin = new EditText(this);
+        editCustomPin.setHint("Paste operator Base32 static key");
+        editCustomPin.setTextColor(0xfff8fafc);
+        editCustomPin.setBackgroundColor(0xff1e293b);
+        editCustomPin.setTextSize(12);
+        contentArea.addView(editCustomPin);
+
+        Button pinCustomBtn = new Button(this);
+        pinCustomBtn.setText("Pin Custom Server Key");
+        pinCustomBtn.setTextColor(0xfff8fafc);
+        pinCustomBtn.setBackgroundColor(0xff334155);
+        pinCustomBtn.setOnClickListener(v -> {
+            String key = editCustomPin.getText().toString().trim();
+            if (key.length() < 32) {
+                Toast.makeText(this, "Please enter valid operator key", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            try {
+                mailbox.pinServer(spoolHost, key);
+                renderContacts();
+                Toast.makeText(this, "Pinned operator key for " + spoolHost, Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Pinning failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+        contentArea.addView(pinCustomBtn);
 
         TextView contactsLabel = new TextView(this);
         contactsLabel.setText("\nSaved Contacts");
@@ -705,14 +829,26 @@ public final class MainActivity extends Activity {
     private void showMessageDialog(SmolMailbox.SavedMessage msg) {
         AlertDialog.Builder b = new AlertDialog.Builder(this);
         b.setTitle(msg.subject);
+        boolean isAccepted = mailbox.isCorrespondentAccepted(msg.senderAddress);
         String details = "From: " + msg.senderAddress + "\n" +
-                         "Signature: Verified (RFC 8032 Ed25519)\n\n" +
+                         "Signature: Verified (RFC 8032 Ed25519)\n" +
+                         "Tier: " + (isAccepted ? "Accepted Inbox" : "Requests Tier (7-day spool)") + "\n\n" +
                          msg.body;
         b.setMessage(details);
         b.setPositiveButton("Close", null);
-        b.setNeutralButton("Save Contact", (dialog, which) -> {
-            showAddContactDialog(msg.senderAddress);
-        });
+        if (!isAccepted) {
+            b.setNeutralButton("Accept Sender", (dialog, which) -> {
+                try {
+                    mailbox.acceptCorrespondent(msg.senderAddress);
+                    Toast.makeText(this, "Accepted correspondent! Future messages route to Inbox.", Toast.LENGTH_SHORT).show();
+                    renderInbox();
+                } catch (Exception ignored) {}
+            });
+        } else {
+            b.setNeutralButton("Save Contact", (dialog, which) -> {
+                showAddContactDialog(msg.senderAddress);
+            });
+        }
         b.setNegativeButton("Delete", (dialog, which) -> {
             mailbox.deleteMessage(msg.id);
             renderInbox();
