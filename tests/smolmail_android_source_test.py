@@ -45,6 +45,33 @@ class SmolmailAndroidControls(unittest.TestCase):
         self.assertIn('chacha20Poly1305Encrypt', crypto)
         self.assertIn('chacha20Poly1305Decrypt', crypto)
         self.assertIn('parseFrontmatter', crypto)
+        self.assertIn('ed25519Sign', crypto)
+        self.assertIn('ed25519Verify', crypto)
+        self.assertIn('deriveEd25519PublicKey', crypto)
+
+    def test_identity_generator_and_seed_import_export(self):
+        mailbox = read(APP / "app/src/main/java/org/arena/smolmail/SmolMailbox.java")
+        self.assertIn('generateNewIdentity', mailbox)
+        self.assertIn('importIdentity', mailbox)
+        self.assertIn('exportMasterSeedHex', mailbox)
+
+        activity = read(APP / "app/src/main/java/org/arena/smolmail/MainActivity.java")
+        self.assertIn('Generate New Identity', activity)
+        self.assertIn('Import Master Seed', activity)
+        self.assertIn('Copy Master Seed', activity)
+
+    def test_address_resolver_and_contacts_architecture(self):
+        mailbox = read(APP / "app/src/main/java/org/arena/smolmail/SmolMailbox.java")
+        self.assertIn('resolveAddress', mailbox)
+        self.assertIn('ResolvedAddress', mailbox)
+        self.assertIn('Contact', mailbox)
+        self.assertIn('saveContact', mailbox)
+        self.assertIn('listContacts', mailbox)
+        self.assertIn('deleteContact', mailbox)
+
+        activity = read(APP / "app/src/main/java/org/arena/smolmail/MainActivity.java")
+        self.assertIn('resolveAddress', activity)
+        self.assertIn('Save Contact', activity)
 
     def test_protocol_implements_all_five_operations(self):
         proto = read(APP / "app/src/main/java/org/arena/smolmail/SmolProtocol.java")

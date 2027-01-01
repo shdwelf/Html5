@@ -8,6 +8,8 @@ import android.content.Context;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +30,11 @@ import java.util.concurrent.Executors;
 
 /**
  * Sovereign Smolmail Client for Android (smolmail/1).
+ * Features:
+ *   - 32-byte Sovereign Identity Generation and Seed Import/Export
+ *   - Recipient Address Resolution (64-hex fingerprints, user@host, and local contacts)
+ *   - Spool Server Sync (Challenge-Response Ed25519 Authentication)
+ *   - End-to-End Sealed Envelope Delivery
  */
 public final class MainActivity extends Activity {
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
@@ -149,7 +156,7 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void renderInbox() {
+    public void renderInbox() {
         LinearLayout topRow = new LinearLayout(this);
         topRow.setOrientation(LinearLayout.HORIZONTAL);
         topRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -215,18 +222,47 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void renderCompose() {
+    public void renderCompose() {
         TextView lblTo = new TextView(this);
-        lblTo.setText("Recipient Smolmail Address (32-byte hex):");
+        lblTo.setText("Recipient (Address e.g. user@host, contact alias, or 64-hex key):");
         lblTo.setTextColor(0xff94a3b8);
         contentArea.addView(lblTo);
 
         EditText editTo = new EditText(this);
-        editTo.setHint("e.g. 8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394");
+        editTo.setHint("e.g. alice@smol.place or 8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394");
         editTo.setTextColor(0xfff8fafc);
         editTo.setBackgroundColor(0xff1e293b);
         editTo.setTextSize(13);
         contentArea.addView(editTo);
+
+        // Address resolution status
+        TextView resolutionStatus = new TextView(this);
+        resolutionStatus.setText("Enter address or 64-character public key");
+        resolutionStatus.setTextSize(11);
+        resolutionStatus.setTextColor(0xff64748b);
+        resolutionStatus.setPadding(dp(4), dp(4), dp(4), dp(4));
+        contentArea.addView(resolutionStatus);
+
+        editTo.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
+            @Override public void afterTextChanged(Editable s) {
+                String input = s.toString().trim();
+                if (input.isEmpty()) {
+                    resolutionStatus.setText("Enter address or 64-character public key");
+                    resolutionStatus.setTextColor(0xff64748b);
+                    return;
+                }
+                SmolMailbox.ResolvedAddress res = mailbox.resolveAddress(input, spoolHost, spoolPort);
+                if (res.isResolved) {
+                    resolutionStatus.setText("✓ Resolved to " + res.pubKeyHex.substring(0, 16) + "… on " + res.host + ":" + res.port);
+                    resolutionStatus.setTextColor(0xff4ade80); // Green
+                } else {
+                    resolutionStatus.setText("⚠ " + res.displayName);
+                    resolutionStatus.setTextColor(0xfff87171); // Red
+                }
+            }
+        });
 
         TextView lblSubj = new TextView(this);
         lblSubj.setText("\nSubject:");
@@ -262,22 +298,23 @@ public final class MainActivity extends Activity {
         sendBtn.setLayoutParams(lp);
 
         sendBtn.setOnClickListener(v -> {
-            String toHex = editTo.getText().toString().trim();
+            String rawTo = editTo.getText().toString().trim();
             String subject = editSubj.getText().toString().trim();
             String body = editBody.getText().toString();
 
-            if (toHex.length() != 64) {
-                Toast.makeText(this, "Recipient address must be exactly 64 hex characters (32 bytes)", Toast.LENGTH_SHORT).show();
+            SmolMailbox.ResolvedAddress res = mailbox.resolveAddress(rawTo, spoolHost, spoolPort);
+            if (!res.isResolved || res.pubKeyHex == null || res.pubKeyHex.length() != 64) {
+                Toast.makeText(this, "Could not resolve recipient address to 64-hex public key", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            sendMessage(toHex, subject, body);
+            sendMessage(res.pubKeyHex, subject, body, res.host, res.port);
         });
 
         contentArea.addView(sendBtn);
     }
 
-    private void renderIdentity() {
+    public void renderIdentity() {
         TextView lbl = new TextView(this);
         lbl.setText("Sovereign Identity Keypair (smolmail/1)");
         lbl.setTextSize(16);
@@ -309,6 +346,189 @@ public final class MainActivity extends Activity {
         });
         contentArea.addView(copyBtn);
 
+        // 32-Byte Master Seed Backup Section
+        TextView lblSeed = new TextView(this);
+        lblSeed.setText("\nMaster Seed (32-byte secret backup):");
+        lblSeed.setTextColor(0xff94a3b8);
+        contentArea.addView(lblSeed);
+
+        String seedHex;
+        try {
+            seedHex = mailbox.exportMasterSeedHex();
+        } catch (Exception e) {
+            seedHex = myIdentity != null ? SmolCrypto.bytesToHex(myIdentity.masterSeed) : "";
+        }
+
+        TextView txtSeed = new TextView(this);
+        txtSeed.setText(seedHex != null ? seedHex : "Not available");
+        txtSeed.setTextColor(0xfff59e0b); // Amber-500
+        txtSeed.setTextSize(11);
+        txtSeed.setBackgroundColor(0xff1e293b);
+        txtSeed.setPadding(dp(8), dp(8), dp(8), dp(8));
+        contentArea.addView(txtSeed);
+
+        TextView seedNote = new TextView(this);
+        seedNote.setText("One 32-byte seed generates everything. Back up these bytes to restore your identity across kirakira, gsmol, or fumi.");
+        seedNote.setTextSize(11);
+        seedNote.setTextColor(0xff64748b);
+        contentArea.addView(seedNote);
+
+        final String currentSeedHex = seedHex;
+        Button copySeedBtn = new Button(this);
+        copySeedBtn.setText("Copy Master Seed");
+        copySeedBtn.setTextColor(0xfff8fafc);
+        copySeedBtn.setBackgroundColor(0xff334155);
+        copySeedBtn.setOnClickListener(v -> {
+            if (currentSeedHex != null) {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                cm.setPrimaryClip(ClipData.newPlainText("smolmail-seed", currentSeedHex));
+                Toast.makeText(this, "Master seed copied! Keep it secret.", Toast.LENGTH_SHORT).show();
+            }
+        });
+        contentArea.addView(copySeedBtn);
+
+        // Identity Generator & Import
+        TextView lblGen = new TextView(this);
+        lblGen.setText("\nIdentity Management:");
+        lblGen.setTextColor(0xfff8fafc);
+        lblGen.setTypeface(null, android.graphics.Typeface.BOLD);
+        contentArea.addView(lblGen);
+
+        Button genNewBtn = new Button(this);
+        genNewBtn.setText("Generate New Identity");
+        genNewBtn.setTextColor(0xff0f172a);
+        genNewBtn.setBackgroundColor(0xff38bdf8);
+        genNewBtn.setOnClickListener(v -> {
+            new AlertDialog.Builder(this)
+                .setTitle("Generate New Identity?")
+                .setMessage("This will create a new 32-byte master seed. Ensure you have backed up your current seed first!")
+                .setPositiveButton("Generate", (dialog, which) -> {
+                    try {
+                        myIdentity = mailbox.generateNewIdentity();
+                        renderIdentity();
+                        Toast.makeText(this, "Generated fresh smolmail identity!", Toast.LENGTH_SHORT).show();
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Generation failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+        });
+        contentArea.addView(genNewBtn);
+
+        TextView lblImport = new TextView(this);
+        lblImport.setText("\nImport Identity from 32-Byte Hex Seed:");
+        lblImport.setTextColor(0xff94a3b8);
+        contentArea.addView(lblImport);
+
+        EditText editImportSeed = new EditText(this);
+        editImportSeed.setHint("Paste 64-character hex master seed");
+        editImportSeed.setTextColor(0xfff8fafc);
+        editImportSeed.setBackgroundColor(0xff1e293b);
+        editImportSeed.setTextSize(12);
+        contentArea.addView(editImportSeed);
+
+        Button importBtn = new Button(this);
+        importBtn.setText("Import Master Seed");
+        importBtn.setTextColor(0xfff8fafc);
+        importBtn.setBackgroundColor(0xff334155);
+        importBtn.setOnClickListener(v -> {
+            String hex = editImportSeed.getText().toString().trim();
+            if (hex.length() != 64) {
+                Toast.makeText(this, "Seed must be exactly 64 hex characters (32 bytes)", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            try {
+                myIdentity = mailbox.importIdentity(hex);
+                renderIdentity();
+                Toast.makeText(this, "Successfully imported smolmail identity!", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Import failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            }
+        });
+        contentArea.addView(importBtn);
+
+        // Address Book / Contacts Management
+        TextView lblContacts = new TextView(this);
+        lblContacts.setText("\nAddress Book & Contacts:");
+        lblContacts.setTextColor(0xfff8fafc);
+        lblContacts.setTypeface(null, android.graphics.Typeface.BOLD);
+        contentArea.addView(lblContacts);
+
+        List<SmolMailbox.Contact> contacts = mailbox.listContacts();
+        if (contacts.isEmpty()) {
+            TextView emptyC = new TextView(this);
+            emptyC.setText("No saved contacts. Add aliases to compose by name.");
+            emptyC.setTextColor(0xff64748b);
+            contentArea.addView(emptyC);
+        } else {
+            for (SmolMailbox.Contact c : contacts) {
+                LinearLayout row = new LinearLayout(this);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setPadding(dp(8), dp(6), dp(8), dp(6));
+                row.setBackgroundColor(0xff1e293b);
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                lp.setMargins(0, dp(4), 0, dp(4));
+                row.setLayoutParams(lp);
+
+                TextView cInfo = new TextView(this);
+                cInfo.setText(c.name + " (" + c.addressHex.substring(0, 12) + "…)");
+                cInfo.setTextColor(0xff38bdf8);
+                cInfo.setTextSize(13);
+                row.addView(cInfo, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                Button delC = new Button(this);
+                delC.setText("Delete");
+                delC.setTextSize(11);
+                delC.setTextColor(0xfff87171);
+                delC.setBackgroundColor(0xff334155);
+                delC.setOnClickListener(v -> {
+                    try {
+                        mailbox.deleteContact(c.name);
+                        renderIdentity();
+                    } catch (Exception ignored) {}
+                });
+                row.addView(delC);
+
+                contentArea.addView(row);
+            }
+        }
+
+        EditText editCName = new EditText(this);
+        editCName.setHint("Contact Name or Alias (e.g. alice)");
+        editCName.setTextColor(0xfff8fafc);
+        editCName.setBackgroundColor(0xff1e293b);
+        contentArea.addView(editCName);
+
+        EditText editCKey = new EditText(this);
+        editCKey.setHint("Contact 64-hex Ed25519 Public Key");
+        editCKey.setTextColor(0xfff8fafc);
+        editCKey.setBackgroundColor(0xff1e293b);
+        contentArea.addView(editCKey);
+
+        Button saveCBtn = new Button(this);
+        saveCBtn.setText("Save Contact");
+        saveCBtn.setTextColor(0xfff8fafc);
+        saveCBtn.setBackgroundColor(0xff334155);
+        saveCBtn.setOnClickListener(v -> {
+            String name = editCName.getText().toString().trim();
+            String key = editCKey.getText().toString().trim();
+            if (name.isEmpty() || key.length() != 64) {
+                Toast.makeText(this, "Enter valid name and 64-hex public key", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            try {
+                mailbox.saveContact(name, key, spoolHost, spoolPort);
+                renderIdentity();
+                Toast.makeText(this, "Saved contact: " + name, Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(this, "Save error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+            }
+        });
+        contentArea.addView(saveCBtn);
+
+        // Server Settings
         TextView lblSpool = new TextView(this);
         lblSpool.setText("\nSpool Server Settings:");
         lblSpool.setTextColor(0xff94a3b8);
@@ -342,7 +562,7 @@ public final class MainActivity extends Activity {
         contentArea.addView(saveConfigBtn);
     }
 
-    private void syncSpool() {
+    public void syncSpool() {
         statusText.setText("Connecting...");
         worker.execute(() -> {
             SmolProtocol proto = new SmolProtocol(spoolHost, spoolPort);
@@ -350,7 +570,7 @@ public final class MainActivity extends Activity {
                 proto.connect(5000);
                 boolean authed = proto.authenticate(myIdentity);
                 if (!authed) {
-                    throw new SmolCrypto.SmolmailException("Server rejected Ed25519 authentication");
+                    throw new SmolCrypto.SmolmailException("Server rejected Ed25519 authentication: signature or key mismatch");
                 }
 
                 List<SmolProtocol.SpoolEntry> entries = proto.list();
@@ -381,7 +601,11 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private void sendMessage(String toHex, String subject, String body) {
+    public void sendMessage(String toHex, String subject, String body) {
+        sendMessage(toHex, subject, body, spoolHost, spoolPort);
+    }
+
+    public void sendMessage(String toHex, String subject, String body, String targetHost, int targetPort) {
         statusText.setText("Sealing envelope...");
         worker.execute(() -> {
             try {
@@ -389,14 +613,14 @@ public final class MainActivity extends Activity {
                 String fullMsg = "---\nSubject: " + subject + "\n---\n" + body;
                 byte[] sealedEnv = SmolCrypto.seal(recip, myIdentity.masterSeed, fullMsg.getBytes(StandardCharsets.UTF_8), null);
 
-                SmolProtocol proto = new SmolProtocol(spoolHost, spoolPort);
+                SmolProtocol proto = new SmolProtocol(targetHost, targetPort);
                 proto.connect(5000);
                 String envId = proto.sendEnvelope(toHex, sealedEnv);
                 proto.quit();
 
                 main.post(() -> {
                     statusText.setText("Message dispatched");
-                    Toast.makeText(MainActivity.this, "Envelope delivered to spool! ID: " + envId, Toast.LENGTH_LONG).show();
+                    Toast.makeText(MainActivity.this, "Envelope delivered to spool (" + targetHost + ")! ID: " + envId, Toast.LENGTH_LONG).show();
                     showTab(Tab.INBOX);
                 });
             } catch (Exception e) {
@@ -412,15 +636,40 @@ public final class MainActivity extends Activity {
         AlertDialog.Builder b = new AlertDialog.Builder(this);
         b.setTitle(msg.subject);
         String details = "From: " + msg.senderAddress + "\n" +
-                         "Signature: Verified (Ed25519)\n\n" +
+                         "Signature: Verified (RFC 8032 Ed25519)\n\n" +
                          msg.body;
         b.setMessage(details);
         b.setPositiveButton("Close", null);
+        b.setNeutralButton("Save Contact", (dialog, which) -> {
+            showAddContactDialog(msg.senderAddress);
+        });
         b.setNegativeButton("Delete", (dialog, which) -> {
             mailbox.deleteMessage(msg.id);
             renderInbox();
         });
         b.show();
+    }
+
+    private void showAddContactDialog(String addressHex) {
+        EditText input = new EditText(this);
+        input.setHint("Alias or Contact Name");
+        new AlertDialog.Builder(this)
+            .setTitle("Add Contact")
+            .setMessage("Save " + addressHex.substring(0, 16) + "… to contacts:")
+            .setView(input)
+            .setPositiveButton("Save", (d, w) -> {
+                String name = input.getText().toString().trim();
+                if (!name.isEmpty()) {
+                    try {
+                        mailbox.saveContact(name, addressHex, spoolHost, spoolPort);
+                        Toast.makeText(this, "Saved contact: " + name, Toast.LENGTH_SHORT).show();
+                    } catch (Exception e) {
+                        Toast.makeText(this, "Save error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
+                    }
+                }
+            })
+            .setNegativeButton("Cancel", null)
+            .show();
     }
 
     private int dp(int v) {

@@ -20,6 +20,30 @@ public class SmolCryptoTest {
         byte[] mappedXPub = SmolCrypto.ed25519PkToX25519(id.ed25519Pub);
         assertNotNull(mappedXPub);
         assertEquals(32, mappedXPub.length);
+        assertArrayEquals(id.x25519Pub, mappedXPub);
+    }
+
+    @Test
+    public void testEd25519SigningAndVerification() throws Exception {
+        byte[] seed = new byte[32];
+        for (int i = 0; i < 32; i++) seed[i] = 7;
+
+        SmolCrypto.Identity id = SmolCrypto.generateIdentity(seed);
+        byte[] message = "100 CHALLENGE 4f2a71b80c3e91d5fa6e".getBytes(StandardCharsets.UTF_8);
+
+        byte[] sig = SmolCrypto.ed25519Sign(id.masterSeed, message);
+        assertNotNull(sig);
+        assertEquals(64, sig.length);
+
+        // Verify with matching public key
+        boolean valid = SmolCrypto.ed25519Verify(id.ed25519Pub, message, sig);
+        assertTrue("Signature must verify with derived public key", valid);
+
+        // Tamper test
+        byte[] tampered = message.clone();
+        tampered[0] ^= 0x01;
+        boolean invalid = SmolCrypto.ed25519Verify(id.ed25519Pub, tampered, sig);
+        assertFalse("Tampered message must fail verification", invalid);
     }
 
     @Test
@@ -64,7 +88,7 @@ public class SmolCryptoTest {
             SmolCrypto.openEnvelope(tampered, bob.masterSeed);
             fail("Expected tamper rejection");
         } catch (SmolCrypto.SmolmailException expected) {
-            assertTrue(expected.getMessage().contains("MAC verification failed"));
+            assertTrue(expected.getMessage().contains("Poly1305 MAC verification failed"));
         }
     }
 }

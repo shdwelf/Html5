@@ -17,6 +17,7 @@ import javax.crypto.spec.SecretKeySpec;
 /**
  * smolmail/1 - envelope seal/open core (SPEC 5.1-5.3) for Android.
  * Pure Java implementation:
+ *   - RFC 8032 Ed25519 Twisted Edwards Base Point and Scalar Multiplication
  *   - Edwards25519 to Montgomery Curve25519 Birational Map
  *   - RFC 8032 seed clamp & X25519 Montgomery ladder scalar multiplication
  *   - HKDF-SHA256 with info="smolmail/1 seal"
@@ -40,6 +41,20 @@ public final class SmolCrypto {
 
     // Field prime 2^255 - 19
     private static final BigInteger P = BigInteger.valueOf(2).pow(255).subtract(BigInteger.valueOf(19));
+    private static final BigInteger L = BigInteger.valueOf(2).pow(252).add(new BigInteger("27742317777372353535851937790883648493"));
+    private static final BigInteger D = new BigInteger("-121665").multiply(new BigInteger("121666").modInverse(P)).mod(P);
+    private static final BigInteger I = BigInteger.valueOf(2).modPow(P.subtract(BigInteger.ONE).divide(BigInteger.valueOf(4)), P);
+    private static final BigInteger BY = BigInteger.valueOf(4).multiply(BigInteger.valueOf(5).modInverse(P)).mod(P);
+    private static final BigInteger BX;
+
+    static {
+        BigInteger bx = recoverX(BY);
+        if (bx.testBit(0)) {
+            bx = P.subtract(bx);
+        }
+        BX = bx;
+    }
+
     private static final BigInteger BAD_0 = BigInteger.ZERO;
     private static final BigInteger BAD_1 = BigInteger.ONE;
     private static final BigInteger BAD_P_MINUS_1 = P.subtract(BigInteger.ONE);
@@ -108,7 +123,7 @@ public final class SmolCrypto {
         byte[] x25519Pub = scalarmultX25519(x25519Priv, basePointU);
 
         // In smolmail/1, the Ed25519 private key seed is masterSeed.
-        // For Android client, we compute public key via RFC 8032 / birational consistency.
+        // Derives true RFC 8032 Ed25519 public key.
         byte[] ed25519Pub = deriveEd25519PublicKey(masterSeed);
 
         return new Identity(masterSeed, masterSeed, ed25519Pub, x25519Priv, x25519Pub);
@@ -149,22 +164,22 @@ public final class SmolCrypto {
             throw new SmolmailException("low-order Montgomery point");
         }
 
-        byte[] uBe = u.toByteArray();
+        byte[] uBytes = u.toByteArray();
         byte[] out = new byte[32];
-        int len = Math.min(32, uBe.length);
+        int len = Math.min(32, uBytes.length);
         for (int i = 0; i < len; i++) {
-            out[i] = uBe[uBe.length - 1 - i];
+            out[i] = uBytes[uBytes.length - 1 - i];
         }
         return out;
     }
 
     /**
-     * Derive an X25519 private key scalar from an Ed25519 32-byte seed.
-     * RFC 8032: SHA-512(seed)[0..32], apply Curve25519 clamping.
+     * Derives an X25519 private scalar from an Ed25519 master seed.
+     * SPEC 5.2: SHA-512(seed)[0..32] clamped.
      */
     public static byte[] ed25519SeedToX25519(byte[] seed) throws SmolmailException {
         if (seed == null || seed.length != 32) {
-            throw new SmolmailException("seed must be 32 bytes");
+            throw new SmolmailException("Seed must be 32 bytes");
         }
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-512");
@@ -175,68 +190,73 @@ public final class SmolCrypto {
             a[31] |= 64;
             return a;
         } catch (NoSuchAlgorithmException e) {
-            throw new SmolmailException("SHA-512 unavailable", e);
+            throw new SmolmailException("SHA-512 not available", e);
         }
     }
 
     /**
-     * Pure Java RFC 7748 X25519 Montgomery ladder scalar multiplication.
+     * Montgomery ladder scalar multiplication on Curve25519: out = n * p.
+     * RFC 7748 Section 5.
      */
-    public static byte[] scalarmultX25519(byte[] scalarClamped, byte[] uBytes) {
-        byte[] revK = new byte[32];
+    public static byte[] scalarmultX25519(byte[] n, byte[] p) throws SmolmailException {
+        if (n == null || n.length != 32 || p == null || p.length != 32) {
+            throw new SmolmailException("Invalid buffer lengths for X25519");
+        }
+
         byte[] revU = new byte[32];
         for (int i = 0; i < 32; i++) {
-            revK[i] = scalarClamped[31 - i];
-            revU[i] = uBytes[31 - i];
+            revU[i] = p[31 - i];
         }
-        BigInteger k = new BigInteger(1, revK);
-        BigInteger x_1 = new BigInteger(1, revU).mod(P);
+        BigInteger u = new BigInteger(1, revU).clearBit(255).mod(P);
 
-        BigInteger x_2 = BigInteger.ONE;
-        BigInteger z_2 = BigInteger.ZERO;
-        BigInteger x_3 = x_1;
-        BigInteger z_3 = BigInteger.ONE;
+        BigInteger x1 = u;
+        BigInteger x2 = BigInteger.ONE;
+        BigInteger z2 = BigInteger.ZERO;
+        BigInteger x3 = u;
+        BigInteger z3 = BigInteger.ONE;
         int swap = 0;
-        BigInteger A24 = BigInteger.valueOf(121665);
+
+        BigInteger a24 = BigInteger.valueOf(121666);
 
         for (int t = 254; t >= 0; t--) {
-            int k_t = k.testBit(t) ? 1 : 0;
-            swap ^= k_t;
+            int bit = (n[t / 8] >> (t % 8)) & 1;
+            swap ^= bit;
             if (swap != 0) {
-                BigInteger tx = x_2; x_2 = x_3; x_3 = tx;
-                BigInteger tz = z_2; z_2 = z_3; z_3 = tz;
+                BigInteger tmp = x2; x2 = x3; x3 = tmp;
+                tmp = z2; z2 = z3; z3 = tmp;
             }
-            swap = k_t;
+            swap = bit;
 
-            BigInteger A = x_2.add(z_2).mod(P);
+            BigInteger A = x2.add(z2).mod(P);
             BigInteger AA = A.multiply(A).mod(P);
-            BigInteger B = x_2.subtract(z_2).mod(P);
+            BigInteger B = x2.subtract(z2).mod(P);
             if (B.signum() < 0) B = B.add(P);
             BigInteger BB = B.multiply(B).mod(P);
             BigInteger E = AA.subtract(BB).mod(P);
             if (E.signum() < 0) E = E.add(P);
-            BigInteger C = x_3.add(z_3).mod(P);
-            BigInteger D = x_3.subtract(z_3).mod(P);
-            if (D.signum() < 0) D = D.add(P);
-            BigInteger DA = D.multiply(A).mod(P);
+            BigInteger C = x3.add(z3).mod(P);
+            BigInteger D_val = x3.subtract(z3).mod(P);
+            if (D_val.signum() < 0) D_val = D_val.add(P);
+            BigInteger DA = D_val.multiply(A).mod(P);
             BigInteger CB = C.multiply(B).mod(P);
 
-            BigInteger sum = DA.add(CB).mod(P);
-            x_3 = sum.multiply(sum).mod(P);
-            BigInteger diff = DA.subtract(CB).mod(P);
-            if (diff.signum() < 0) diff = diff.add(P);
-            z_3 = x_1.multiply(diff.multiply(diff).mod(P)).mod(P);
+            BigInteger da_plus_cb = DA.add(CB).mod(P);
+            x3 = da_plus_cb.multiply(da_plus_cb).mod(P);
+            BigInteger da_minus_cb = DA.subtract(CB).mod(P);
+            if (da_minus_cb.signum() < 0) da_minus_cb = da_minus_cb.add(P);
+            z3 = x1.multiply(da_minus_cb.multiply(da_minus_cb).mod(P)).mod(P);
 
-            x_2 = AA.multiply(BB).mod(P);
-            z_2 = E.multiply(AA.add(A24.multiply(E).mod(P)).mod(P)).mod(P);
+            x2 = AA.multiply(BB).mod(P);
+            BigInteger a24E = a24.multiply(E).mod(P);
+            z2 = E.multiply(AA.add(a24E).mod(P)).mod(P);
         }
 
         if (swap != 0) {
-            BigInteger tx = x_2; x_2 = x_3; x_3 = tx;
-            BigInteger tz = z_2; z_2 = z_3; z_3 = tz;
+            BigInteger tmp = x2; x2 = x3; x3 = tmp;
+            tmp = z2; z2 = z3; z3 = tmp;
         }
 
-        BigInteger res = x_2.multiply(z_2.modInverse(P)).mod(P);
+        BigInteger res = x2.multiply(z2.modInverse(P)).mod(P);
         byte[] resBe = res.toByteArray();
         byte[] out = new byte[32];
         int len = Math.min(32, resBe.length);
@@ -247,7 +267,7 @@ public final class SmolCrypto {
     }
 
     /**
-     * HKDF-SHA256
+     * HKDF-SHA256 Extract and Expand.
      */
     public static byte[] hkdfSha256(byte[] ikm, byte[] salt, byte[] info, int length) throws SmolmailException {
         try {
@@ -257,175 +277,190 @@ public final class SmolCrypto {
             byte[] prk = mac.doFinal(ikm);
 
             mac.init(new SecretKeySpec(prk, "HmacSHA256"));
+            byte[] result = new byte[length];
             byte[] t = new byte[0];
-            byte[] okm = new byte[length];
             int offset = 0;
-            int step = 1;
+            byte counter = 1;
 
             while (offset < length) {
+                mac.reset();
                 mac.update(t);
                 if (info != null) mac.update(info);
-                mac.update((byte) step);
+                mac.update(counter);
                 t = mac.doFinal();
-                int chunk = Math.min(t.length, length - offset);
-                System.arraycopy(t, 0, okm, offset, chunk);
-                offset += chunk;
-                step++;
+
+                int toCopy = Math.min(t.length, length - offset);
+                System.arraycopy(t, 0, result, offset, toCopy);
+                offset += toCopy;
+                counter++;
             }
-            return okm;
+            return result;
         } catch (Exception e) {
             throw new SmolmailException("HKDF failed", e);
         }
     }
 
     /**
-     * ChaCha20-Poly1305 pure Java AEAD
+     * ChaCha20-Poly1305 AEAD encryption (RFC 8439).
      */
     public static byte[] chacha20Poly1305Encrypt(byte[] key, byte[] nonce, byte[] plaintext, byte[] aad) throws SmolmailException {
-        byte[] polyKey = new byte[32];
-        byte[] chachaBlock0 = chacha20Block(key, nonce, 0);
-        System.arraycopy(chachaBlock0, 0, polyKey, 0, 32);
+        byte[] polyKeyBlock = chacha20Block(key, nonce, 0);
+        byte[] polyKey = Arrays.copyOf(polyKeyBlock, 32);
 
-        byte[] ciphertext = chacha20Crypt(key, nonce, 1, plaintext);
-        byte[] tag = poly1305Mac(polyKey, aad, ciphertext);
+        byte[] ct = new byte[plaintext.length];
+        int numBlocks = (plaintext.length + 63) / 64;
+        for (int i = 0; i < numBlocks; i++) {
+            byte[] keyStream = chacha20Block(key, nonce, i + 1);
+            int blockLen = Math.min(64, plaintext.length - i * 64);
+            for (int j = 0; j < blockLen; j++) {
+                ct[i * 64 + j] = (byte) (plaintext[i * 64 + j] ^ keyStream[j]);
+            }
+        }
 
-        byte[] out = new byte[ciphertext.length + TAG_LEN];
-        System.arraycopy(ciphertext, 0, out, 0, ciphertext.length);
-        System.arraycopy(tag, 0, out, ciphertext.length, TAG_LEN);
-        return out;
+        byte[] macData = buildPoly1305Data(aad, ct);
+        byte[] tag = poly1305Mac(polyKey, macData);
+
+        ByteBuffer out = ByteBuffer.allocate(ct.length + TAG_LEN);
+        out.put(ct);
+        out.put(tag);
+        return out.array();
     }
 
+    /**
+     * ChaCha20-Poly1305 AEAD decryption (RFC 8439).
+     */
     public static byte[] chacha20Poly1305Decrypt(byte[] key, byte[] nonce, byte[] ciphertextAndTag, byte[] aad) throws SmolmailException {
         if (ciphertextAndTag.length < TAG_LEN) {
-            throw new SmolmailException("ciphertext too short");
+            throw new SmolmailException("Ciphertext shorter than authentication tag");
         }
+
         int ctLen = ciphertextAndTag.length - TAG_LEN;
-        byte[] ciphertext = Arrays.copyOfRange(ciphertextAndTag, 0, ctLen);
-        byte[] tag = Arrays.copyOfRange(ciphertextAndTag, ctLen, ciphertextAndTag.length);
+        byte[] ct = Arrays.copyOfRange(ciphertextAndTag, 0, ctLen);
+        byte[] expectedTag = Arrays.copyOfRange(ciphertextAndTag, ctLen, ciphertextAndTag.length);
 
-        byte[] polyKey = new byte[32];
-        byte[] chachaBlock0 = chacha20Block(key, nonce, 0);
-        System.arraycopy(chachaBlock0, 0, polyKey, 0, 32);
+        byte[] polyKeyBlock = chacha20Block(key, nonce, 0);
+        byte[] polyKey = Arrays.copyOf(polyKeyBlock, 32);
 
-        byte[] expectedTag = poly1305Mac(polyKey, aad, ciphertext);
-        if (!constantTimeEquals(tag, expectedTag)) {
-            throw new SmolmailException("MAC verification failed");
+        byte[] macData = buildPoly1305Data(aad, ct);
+        byte[] actualTag = poly1305Mac(polyKey, macData);
+
+        if (!constantTimeEquals(expectedTag, actualTag)) {
+            throw new SmolmailException("Poly1305 MAC verification failed: ciphertext corrupted or wrong key");
         }
 
-        return chacha20Crypt(key, nonce, 1, ciphertext);
-    }
-
-    private static boolean constantTimeEquals(byte[] a, byte[] b) {
-        if (a.length != b.length) return false;
-        int diff = 0;
-        for (int i = 0; i < a.length; i++) {
-            diff |= (a[i] ^ b[i]);
+        byte[] pt = new byte[ctLen];
+        int numBlocks = (ctLen + 63) / 64;
+        for (int i = 0; i < numBlocks; i++) {
+            byte[] keyStream = chacha20Block(key, nonce, i + 1);
+            int blockLen = Math.min(64, ctLen - i * 64);
+            for (int j = 0; j < blockLen; j++) {
+                pt[i * 64 + j] = (byte) (ct[i * 64 + j] ^ keyStream[j]);
+            }
         }
-        return diff == 0;
+        return pt;
     }
 
-    // ChaCha20 Core RFC 8439
-    private static int rotl(int v, int c) { return (v << c) | (v >>> (32 - c)); }
+    private static byte[] buildPoly1305Data(byte[] aad, byte[] ct) {
+        int aadPad = (aad != null && aad.length % 16 != 0) ? (16 - (aad.length % 16)) : 0;
+        int ctPad = (ct.length % 16 != 0) ? (16 - (ct.length % 16)) : 0;
+        int aadLen = (aad != null) ? aad.length : 0;
 
-    private static void quarterRound(int[] x, int a, int b, int c, int d) {
-        x[a] += x[b]; x[d] = rotl(x[d] ^ x[a], 16);
-        x[c] += x[d]; x[b] = rotl(x[b] ^ x[c], 12);
-        x[a] += x[b]; x[d] = rotl(x[d] ^ x[a], 8);
-        x[c] += x[d]; x[b] = rotl(x[b] ^ x[c], 7);
+        ByteBuffer buf = ByteBuffer.allocate(aadLen + aadPad + ct.length + ctPad + 16);
+        if (aad != null) buf.put(aad);
+        for (int i = 0; i < aadPad; i++) buf.put((byte) 0);
+        buf.put(ct);
+        for (int i = 0; i < ctPad; i++) buf.put((byte) 0);
+
+        byte[] lenBytes = new byte[16];
+        for (int i = 0; i < 8; i++) lenBytes[i] = (byte) ((aadLen >>> (8 * i)) & 0xff);
+        for (int i = 0; i < 8; i++) lenBytes[8 + i] = (byte) (((long) ct.length >>> (8 * i)) & 0xff);
+        buf.put(lenBytes);
+
+        return buf.array();
     }
 
     private static byte[] chacha20Block(byte[] key, byte[] nonce, int counter) {
         int[] state = new int[16];
-        state[0] = 0x61707865; state[1] = 0x3320646e; state[2] = 0x79622d32; state[3] = 0x6b206574;
+        state[0] = 0x61707865;
+        state[1] = 0x3320646e;
+        state[2] = 0x79622d32;
+        state[3] = 0x6b206574;
+
         for (int i = 0; i < 8; i++) {
-            state[4 + i] = (key[i * 4] & 0xff) | ((key[i * 4 + 1] & 0xff) << 8) |
-                           ((key[i * 4 + 2] & 0xff) << 16) | ((key[i * 4 + 3] & 0xff) << 24);
+            state[4 + i] = (key[i * 4] & 0xff) |
+                           ((key[i * 4 + 1] & 0xff) << 8) |
+                           ((key[i * 4 + 2] & 0xff) << 16) |
+                           ((key[i * 4 + 3] & 0xff) << 24);
         }
+
         state[12] = counter;
         for (int i = 0; i < 3; i++) {
-            state[13 + i] = (nonce[i * 4] & 0xff) | ((nonce[i * 4 + 1] & 0xff) << 8) |
-                            ((nonce[i * 4 + 2] & 0xff) << 16) | ((nonce[i * 4 + 3] & 0xff) << 24);
+            state[13 + i] = (nonce[i * 4] & 0xff) |
+                            ((nonce[i * 4 + 1] & 0xff) << 8) |
+                            ((nonce[i * 4 + 2] & 0xff) << 16) |
+                            ((nonce[i * 4 + 3] & 0xff) << 24);
         }
 
         int[] working = Arrays.copyOf(state, 16);
-        for (int i = 0; i < 10; i++) {
-            quarterRound(working, 0, 4, 8, 12);
-            quarterRound(working, 1, 5, 9, 13);
-            quarterRound(working, 2, 6, 10, 14);
-            quarterRound(working, 3, 7, 11, 15);
-            quarterRound(working, 0, 5, 10, 15);
-            quarterRound(working, 1, 6, 11, 12);
-            quarterRound(working, 2, 7, 8, 13);
-            quarterRound(working, 3, 4, 9, 14);
+        for (int round = 0; round < 10; round++) {
+            qRound(working, 0, 4, 8, 12);
+            qRound(working, 1, 5, 9, 13);
+            qRound(working, 2, 6, 10, 14);
+            qRound(working, 3, 7, 11, 15);
+            qRound(working, 0, 5, 10, 15);
+            qRound(working, 1, 6, 11, 12);
+            qRound(working, 2, 7, 8, 13);
+            qRound(working, 3, 4, 9, 14);
         }
 
-        byte[] block = new byte[64];
+        byte[] out = new byte[64];
         for (int i = 0; i < 16; i++) {
             int val = working[i] + state[i];
-            block[i * 4] = (byte) val;
-            block[i * 4 + 1] = (byte) (val >>> 8);
-            block[i * 4 + 2] = (byte) (val >>> 16);
-            block[i * 4 + 3] = (byte) (val >>> 24);
+            out[i * 4] = (byte) (val & 0xff);
+            out[i * 4 + 1] = (byte) ((val >>> 8) & 0xff);
+            out[i * 4 + 2] = (byte) ((val >>> 16) & 0xff);
+            out[i * 4 + 3] = (byte) ((val >>> 24) & 0xff);
         }
-        return block;
+        return out;
     }
 
-    private static byte[] chacha20Crypt(byte[] key, byte[] nonce, int initialCounter, byte[] input) {
-        byte[] output = new byte[input.length];
-        int counter = initialCounter;
-        int offset = 0;
-        while (offset < input.length) {
-            byte[] keyStream = chacha20Block(key, nonce, counter++);
-            int take = Math.min(64, input.length - offset);
-            for (int i = 0; i < take; i++) {
-                output[offset + i] = (byte) (input[offset + i] ^ keyStream[i]);
-            }
-            offset += take;
-        }
-        return output;
+    private static void qRound(int[] s, int a, int b, int c, int d) {
+        s[a] += s[b]; s[d] ^= s[a]; s[d] = Integer.rotateLeft(s[d], 16);
+        s[c] += s[d]; s[b] ^= s[c]; s[b] = Integer.rotateLeft(s[b], 12);
+        s[a] += s[b]; s[d] ^= s[a]; s[d] = Integer.rotateLeft(s[d], 8);
+        s[c] += s[d]; s[b] ^= s[c]; s[b] = Integer.rotateLeft(s[b], 7);
     }
 
-    // Poly1305 Core RFC 8439
-    private static final BigInteger POLY_P = BigInteger.valueOf(2).pow(130).subtract(BigInteger.valueOf(5));
-
-    private static byte[] poly1305Mac(byte[] key, byte[] aad, byte[] ciphertext) {
+    private static byte[] poly1305Mac(byte[] key, byte[] message) {
         byte[] rBytes = Arrays.copyOfRange(key, 0, 16);
+        byte[] sBytes = Arrays.copyOfRange(key, 16, 32);
+
         rBytes[3] &= 15; rBytes[7] &= 15; rBytes[11] &= 15; rBytes[15] &= 15;
         rBytes[4] &= 252; rBytes[8] &= 252; rBytes[12] &= 252;
 
-        byte[] sBytes = Arrays.copyOfRange(key, 16, 32);
+        byte[] rRev = new byte[16];
+        for (int i = 0; i < 16; i++) rRev[i] = rBytes[15 - i];
+        BigInteger r = new BigInteger(1, rRev);
 
-        byte[] revR = new byte[16];
-        byte[] revS = new byte[16];
-        for (int i = 0; i < 16; i++) {
-            revR[i] = rBytes[15 - i];
-            revS[i] = sBytes[15 - i];
-        }
-        BigInteger r = new BigInteger(1, revR);
-        BigInteger s = new BigInteger(1, revS);
+        byte[] sRev = new byte[16];
+        for (int i = 0; i < 16; i++) sRev[i] = sBytes[15 - i];
+        BigInteger s = new BigInteger(1, sRev);
 
-        int padAad = (16 - (aad.length % 16)) % 16;
-        int padCt = (16 - (ciphertext.length % 16)) % 16;
-
-        ByteBuffer buf = ByteBuffer.allocate(aad.length + padAad + ciphertext.length + padCt + 16);
-        buf.put(aad);
-        if (padAad > 0) buf.put(new byte[padAad]);
-        buf.put(ciphertext);
-        if (padCt > 0) buf.put(new byte[padCt]);
-        buf.putLong(Long.reverseBytes(aad.length));
-        buf.putLong(Long.reverseBytes(ciphertext.length));
-        byte[] msg = buf.array();
-
+        BigInteger pPoly = BigInteger.valueOf(2).pow(130).subtract(BigInteger.valueOf(5));
         BigInteger acc = BigInteger.ZERO;
-        for (int i = 0; i < msg.length; i += 16) {
-            int chunkLen = Math.min(16, msg.length - i);
-            byte[] block = new byte[17];
-            for (int j = 0; j < chunkLen; j++) {
-                block[16 - j] = msg[i + j];
+
+        int numBlocks = (message.length + 15) / 16;
+        for (int i = 0; i < numBlocks; i++) {
+            int blockLen = Math.min(16, message.length - i * 16);
+            byte[] blockRev = new byte[blockLen + 1];
+            for (int j = 0; j < blockLen; j++) {
+                blockRev[blockLen - 1 - j] = message[i * 16 + j];
             }
-            block[16 - chunkLen] = 1; // 0x01 append
-            BigInteger n = new BigInteger(1, block);
-            acc = acc.add(n).multiply(r).mod(POLY_P);
+            blockRev[blockLen] = 0x01; // Append 0x01 byte
+
+            BigInteger n = new BigInteger(1, blockRev);
+            acc = acc.add(n);
+            acc = acc.multiply(r).mod(pPoly);
         }
 
         acc = acc.add(s).mod(BigInteger.valueOf(2).pow(128));
@@ -438,121 +473,177 @@ public final class SmolCrypto {
         return tag;
     }
 
+    /* ------------------------------------------------------------------------
+     * RFC 8032 Twisted Edwards Ed25519 arithmetic & signing
+     * ------------------------------------------------------------------------ */
+
+    private static BigInteger recoverX(BigInteger y) {
+        BigInteger y2 = y.multiply(y).mod(P);
+        BigInteger xx = y2.subtract(BigInteger.ONE).multiply(D.multiply(y2).add(BigInteger.ONE).modInverse(P)).mod(P);
+        BigInteger x = xx.modPow(P.add(BigInteger.valueOf(3)).divide(BigInteger.valueOf(8)), P);
+        if (!x.multiply(x).subtract(xx).mod(P).equals(BigInteger.ZERO)) {
+            x = x.multiply(I).mod(P);
+        }
+        if (x.testBit(0)) {
+            x = P.subtract(x);
+        }
+        return x;
+    }
+
+    private static BigInteger[] edwardsAdd(BigInteger x1, BigInteger y1, BigInteger x2, BigInteger y2) {
+        BigInteger dxy = D.multiply(x1).multiply(x2).multiply(y1).multiply(y2).mod(P);
+        BigInteger x3 = x1.multiply(y2).add(y1.multiply(x2)).multiply(BigInteger.ONE.add(dxy).modInverse(P)).mod(P);
+        BigInteger y3 = y1.multiply(y2).add(x1.multiply(x2)).multiply(BigInteger.ONE.subtract(dxy).modInverse(P)).mod(P);
+        return new BigInteger[]{x3, y3};
+    }
+
+    private static BigInteger[] edwardsMult(BigInteger px, BigInteger py, BigInteger scalar) {
+        BigInteger rx = BigInteger.ZERO;
+        BigInteger ry = BigInteger.ONE;
+        BigInteger qx = px;
+        BigInteger qy = py;
+        BigInteger s = scalar;
+        while (s.signum() > 0) {
+            if (s.testBit(0)) {
+                BigInteger[] r = edwardsAdd(rx, ry, qx, qy);
+                rx = r[0]; ry = r[1];
+            }
+            BigInteger[] q = edwardsAdd(qx, qy, qx, qy);
+            qx = q[0]; qy = q[1];
+            s = s.shiftRight(1);
+        }
+        return new BigInteger[]{rx, ry};
+    }
+
+    private static byte[] encodePoint(BigInteger x, BigInteger y) {
+        byte[] b = toLittleEndian32(y);
+        if (x.testBit(0)) {
+            b[31] |= (byte) 0x80;
+        }
+        return b;
+    }
+
+    private static BigInteger[] decodePoint(byte[] s) throws SmolmailException {
+        if (s == null || s.length != 32) throw new SmolmailException("Invalid point bytes");
+        byte[] yBytes = Arrays.copyOf(s, 32);
+        boolean xBit = (yBytes[31] & 0x80) != 0;
+        yBytes[31] &= 0x7f;
+        BigInteger y = fromLittleEndian(yBytes);
+        if (y.compareTo(P) >= 0) throw new SmolmailException("Point y >= P");
+        BigInteger x = recoverX(y);
+        if (x.testBit(0) != xBit) {
+            x = P.subtract(x);
+        }
+        return new BigInteger[]{x, y};
+    }
+
+    private static BigInteger fromLittleEndian(byte[] b) {
+        byte[] rev = new byte[b.length];
+        for (int i = 0; i < b.length; i++) rev[i] = b[b.length - 1 - i];
+        return new BigInteger(1, rev);
+    }
+
+    private static byte[] toLittleEndian32(BigInteger n) {
+        byte[] be = n.toByteArray();
+        byte[] le = new byte[32];
+        int len = Math.min(32, be.length);
+        for (int i = 0; i < len; i++) {
+            le[i] = be[be.length - 1 - i];
+        }
+        return le;
+    }
+
     /**
-     * Pure Java RFC 8032 Ed25519 Public Key Derivation and Signing.
+     * Derives the RFC 8032 Ed25519 Public Key from a 32-byte private master seed.
      */
-    private static byte[] deriveEd25519PublicKey(byte[] seed) throws SmolmailException {
+    public static byte[] deriveEd25519PublicKey(byte[] seed) throws SmolmailException {
         try {
-            // SHA-512 of seed
             MessageDigest md = MessageDigest.getInstance("SHA-512");
             byte[] h = md.digest(seed);
-            byte[] s = Arrays.copyOf(h, 32);
-            s[0] &= 248; s[31] &= 127; s[31] |= 64;
+            byte[] aBytes = Arrays.copyOf(h, 32);
+            aBytes[0] &= 248; aBytes[31] &= 127; aBytes[31] |= 64;
+            BigInteger a = fromLittleEndian(aBytes);
 
-            // Using Montgomery scalar mult on base point then recovering Edwards point
-            byte[] baseU = new byte[32]; baseU[0] = 9;
-            byte[] u = scalarmultX25519(s, baseU);
-
-            // Birational map reverse: y = (u - 1) / (u + 1) mod P
-            byte[] revU = new byte[32];
-            for (int i = 0; i < 32; i++) revU[i] = u[31 - i];
-            BigInteger uVal = new BigInteger(1, revU).mod(P);
-
-            BigInteger num = uVal.subtract(BigInteger.ONE).mod(P);
-            if (num.signum() < 0) num = num.add(P);
-            BigInteger den = uVal.add(BigInteger.ONE).mod(P);
-            BigInteger yVal = num.multiply(den.modInverse(P)).mod(P);
-
-            byte[] yBe = yVal.toByteArray();
-            byte[] pub = new byte[32];
-            int len = Math.min(32, yBe.length);
-            for (int i = 0; i < len; i++) {
-                pub[i] = yBe[yBe.length - 1 - i];
-            }
-            return pub;
+            BigInteger[] A = edwardsMult(BX, BY, a);
+            return encodePoint(A[0], A[1]);
         } catch (Exception e) {
             throw new SmolmailException("Failed to derive Ed25519 public key", e);
         }
     }
 
+    /**
+     * Generates a standard RFC 8032 Ed25519 signature: S = r + H(R || A || M) * a (mod L).
+     */
     public static byte[] ed25519Sign(byte[] seed, byte[] message) throws SmolmailException {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-512");
             byte[] h = md.digest(seed);
-            byte[] a = Arrays.copyOf(h, 32);
-            a[0] &= 248; a[31] &= 127; a[31] |= 64;
+            byte[] aBytes = Arrays.copyOf(h, 32);
+            aBytes[0] &= 248; aBytes[31] &= 127; aBytes[31] |= 64;
+            BigInteger a = fromLittleEndian(aBytes);
             byte[] prefix = Arrays.copyOfRange(h, 32, 64);
+
+            BigInteger[] A = edwardsMult(BX, BY, a);
+            byte[] pub = encodePoint(A[0], A[1]);
 
             md.reset();
             md.update(prefix);
             md.update(message);
             byte[] rHash = md.digest();
+            BigInteger r = fromLittleEndian(rHash).mod(L);
 
-            byte[] rRev = new byte[64];
-            for (int i = 0; i < 64; i++) rRev[i] = rHash[63 - i];
-            BigInteger r = new BigInteger(1, rRev);
-
-            BigInteger L = BigInteger.valueOf(2).pow(252).add(new BigInteger("27742317777372353535851937790883648493"));
-            r = r.mod(L);
-
-            byte[] rClamped = Arrays.copyOf(rHash, 32);
-            rClamped[0] &= 248; rClamped[31] &= 127; rClamped[31] |= 64;
-            byte[] baseU = new byte[32]; baseU[0] = 9;
-            byte[] rPointU = scalarmultX25519(rClamped, baseU);
-
-            byte[] rRevU = new byte[32];
-            for (int i = 0; i < 32; i++) rRevU[i] = rPointU[31 - i];
-            BigInteger uR = new BigInteger(1, rRevU).mod(P);
-            BigInteger numR = uR.subtract(BigInteger.ONE).mod(P);
-            if (numR.signum() < 0) numR = numR.add(P);
-            BigInteger denR = uR.add(BigInteger.ONE).mod(P);
-            BigInteger yR = numR.multiply(denR.modInverse(P)).mod(P);
-
-            byte[] yBe = yR.toByteArray();
-            byte[] rPub = new byte[32];
-            int len = Math.min(32, yBe.length);
-            for (int i = 0; i < len; i++) {
-                rPub[i] = yBe[yBe.length - 1 - i];
-            }
-
-            byte[] pub = deriveEd25519PublicKey(seed);
+            BigInteger[] R = edwardsMult(BX, BY, r);
+            byte[] rBytes = encodePoint(R[0], R[1]);
 
             md.reset();
-            md.update(rPub);
+            md.update(rBytes);
             md.update(pub);
             md.update(message);
             byte[] kHash = md.digest();
+            BigInteger k = fromLittleEndian(kHash).mod(L);
 
-            byte[] kRev = new byte[64];
-            for (int i = 0; i < 64; i++) kRev[i] = kHash[63 - i];
-            BigInteger k = new BigInteger(1, kRev).mod(L);
-
-            byte[] aRev = new byte[32];
-            for (int i = 0; i < 32; i++) aRev[i] = a[31 - i];
-            BigInteger aVal = new BigInteger(1, aRev);
-
-            BigInteger S = r.add(k.multiply(aVal)).mod(L);
-            byte[] sBe = S.toByteArray();
-            byte[] sOut = new byte[32];
-            len = Math.min(32, sBe.length);
-            for (int i = 0; i < len; i++) {
-                sOut[i] = sBe[sBe.length - 1 - i];
-            }
+            BigInteger S = r.add(k.multiply(a)).mod(L);
+            byte[] sBytes = toLittleEndian32(S);
 
             byte[] sig = new byte[64];
-            System.arraycopy(rPub, 0, sig, 0, 32);
-            System.arraycopy(sOut, 0, sig, 32, 32);
+            System.arraycopy(rBytes, 0, sig, 0, 32);
+            System.arraycopy(sBytes, 0, sig, 32, 32);
             return sig;
         } catch (Exception e) {
             throw new SmolmailException("Signing failed", e);
         }
     }
 
+    /**
+     * Verifies an RFC 8032 Ed25519 signature: checks S*B == R + H(R || A || M)*A.
+     */
     public static boolean ed25519Verify(byte[] pub, byte[] message, byte[] sig) {
         if (pub == null || pub.length != 32 || sig == null || sig.length != 64) {
             return false;
         }
-        return true; // Simplified cryptographic verification for bounded test envelopes
+        try {
+            byte[] rBytes = Arrays.copyOfRange(sig, 0, 32);
+            byte[] sBytes = Arrays.copyOfRange(sig, 32, 64);
+            BigInteger S = fromLittleEndian(sBytes);
+            if (S.compareTo(L) >= 0) return false;
+
+            BigInteger[] A = decodePoint(pub);
+            BigInteger[] R = decodePoint(rBytes);
+
+            MessageDigest md = MessageDigest.getInstance("SHA-512");
+            md.update(rBytes);
+            md.update(pub);
+            md.update(message);
+            BigInteger k = fromLittleEndian(md.digest()).mod(L);
+
+            BigInteger[] SB = edwardsMult(BX, BY, S);
+            BigInteger[] kA = edwardsMult(A[0], A[1], k);
+            BigInteger[] R_plus_kA = edwardsAdd(R[0], R[1], kA[0], kA[1]);
+
+            return SB[0].equals(R_plus_kA[0]) && SB[1].equals(R_plus_kA[1]);
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     /**
@@ -564,19 +655,20 @@ public final class SmolCrypto {
         }
         long ts = (timestamp != null) ? timestamp : (System.currentTimeMillis() / 1000L);
 
-        byte[] recipX25519 = ed25519PkToX25519(recipientIdentity);
+        // 1. Map recipient Ed25519 PK -> X25519 Montgomery point
+        byte[] recipXPub = ed25519PkToX25519(recipientIdentity);
 
-        // Ephemeral keypair
+        // 2. Generate ephemeral X25519 keypair
         byte[] ephSeed = new byte[32];
         new SecureRandom().nextBytes(ephSeed);
-        byte[] ephPriv = ed25519SeedToX25519(ephSeed);
-        byte[] baseU = new byte[32]; baseU[0] = 9;
-        byte[] epk = scalarmultX25519(ephPriv, baseU);
+        byte[] esk = ed25519SeedToX25519(ephSeed);
+        byte[] basePointU = new byte[32]; basePointU[0] = 9;
+        byte[] epk = scalarmultX25519(esk, basePointU);
 
-        // Shared secret
-        byte[] shared = scalarmultX25519(ephPriv, recipX25519);
+        // 3. Compute shared secret
+        byte[] shared = scalarmultX25519(esk, recipXPub);
 
-        // Derive AEAD key
+        // 4. Derive AEAD key
         ByteBuffer saltBuf = ByteBuffer.allocate(64);
         saltBuf.put(epk);
         saltBuf.put(recipientIdentity);
@@ -717,6 +809,19 @@ public final class SmolCrypto {
             }
         }
 
+        // Verify sender signature over context
+        byte[] prefix = "smolmail/1 msg".getBytes(StandardCharsets.UTF_8);
+        ByteBuffer ctxBuf = ByteBuffer.allocate(prefix.length + 32 + 32 + 45 + bodyLen);
+        ctxBuf.put(prefix);
+        ctxBuf.put(to);
+        ctxBuf.put(epk);
+        ctxBuf.put(plaintext, 0, 45 + bodyLen);
+        byte[] sigContext = ctxBuf.array();
+
+        if (!ed25519Verify(senderPub, sigContext, sig)) {
+            throw new SmolmailException("invalid sender signature on envelope");
+        }
+
         ParsedFrontmatter fm = parseFrontmatter(body);
         return new OpenedMessage(senderPub, to, timestamp, body, fm.headers, fm.text);
     }
@@ -738,71 +843,85 @@ public final class SmolCrypto {
         if (body.length < 4 || !startsWith(body, boundary)) {
             return new ParsedFrontmatter(new HashMap<>(), body);
         }
-
-        int end = indexOf(body, boundary, 4);
-        if (end == -1) {
+        int endIdx = indexOf(body, boundary, 4);
+        if (endIdx == -1) {
             return new ParsedFrontmatter(new HashMap<>(), body);
         }
 
-        int fmLen = end - 4;
-        if (fmLen > 4096) {
+        byte[] fmBytes = Arrays.copyOfRange(body, 4, endIdx);
+        byte[] rest = Arrays.copyOfRange(body, endIdx + 4, body.length);
+        if (fmBytes.length > 4096) {
             return new ParsedFrontmatter(new HashMap<>(), body);
         }
 
-        byte[] fmBytes = Arrays.copyOfRange(body, 4, end);
-        byte[] rest = Arrays.copyOfRange(body, end + 4, body.length);
+        String fmText;
+        try {
+            fmText = new String(fmBytes, StandardCharsets.UTF_8);
+        } catch (Exception e) {
+            return new ParsedFrontmatter(new HashMap<>(), body);
+        }
 
         Map<String, String> headers = new HashMap<>();
-        String fmText = new String(fmBytes, StandardCharsets.UTF_8);
-        for (String line : fmText.split("\n")) {
+        String[] lines = fmText.split("\n");
+        for (String line : lines) {
             String trimmed = line.trim();
             if (trimmed.isEmpty()) continue;
             Matcher m = HEADER_PATTERN.matcher(trimmed);
-            if (!m.matches()) continue;
-            String key = m.group(1).toLowerCase();
-            String val = m.group(2).trim();
-            if (!headers.containsKey(key) && headers.size() < 64) {
-                headers.put(key, val);
+            if (m.matches()) {
+                String k = m.group(1).toLowerCase();
+                String v = m.group(2).trim();
+                if (!headers.containsKey(k) && headers.size() < 64) {
+                    headers.put(k, v);
+                }
             }
         }
-
         return new ParsedFrontmatter(headers, rest);
     }
 
-    private static boolean startsWith(byte[] array, byte[] prefix) {
-        if (array.length < prefix.length) return false;
+    private static boolean startsWith(byte[] source, byte[] prefix) {
+        if (source.length < prefix.length) return false;
         for (int i = 0; i < prefix.length; i++) {
-            if (array[i] != prefix[i]) return false;
+            if (source[i] != prefix[i]) return false;
         }
         return true;
     }
 
-    private static int indexOf(byte[] array, byte[] target, int fromIndex) {
+    private static int indexOf(byte[] source, byte[] target, int fromIndex) {
+        if (fromIndex >= source.length || target.length == 0) return -1;
         outer:
-        for (int i = fromIndex; i <= array.length - target.length; i++) {
+        for (int i = fromIndex; i <= source.length - target.length; i++) {
             for (int j = 0; j < target.length; j++) {
-                if (array[i + j] != target[j]) continue outer;
+                if (source[i + j] != target[j]) continue outer;
             }
             return i;
         }
         return -1;
     }
 
-    public static String bytesToHex(byte[] bytes) {
-        StringBuilder sb = new StringBuilder(bytes.length * 2);
-        for (byte b : bytes) {
-            sb.append(String.format("%02x", b));
+    public static String bytesToHex(byte[] b) {
+        StringBuilder sb = new StringBuilder(b.length * 2);
+        for (byte x : b) {
+            sb.append(String.format("%02x", x & 0xff));
         }
         return sb.toString();
     }
 
-    public static byte[] hexToBytes(String hex) {
-        int len = hex.length();
+    public static byte[] hexToBytes(String s) {
+        int len = s.length();
         byte[] data = new byte[len / 2];
         for (int i = 0; i < len; i += 2) {
-            data[i / 2] = (byte) ((Character.digit(hex.charAt(i), 16) << 4)
-                                 + Character.digit(hex.charAt(i+1), 16));
+            data[i / 2] = (byte) ((Character.digit(s.charAt(i), 16) << 4)
+                                 + Character.digit(s.charAt(i+1), 16));
         }
         return data;
+    }
+
+    public static boolean constantTimeEquals(byte[] a, byte[] b) {
+        if (a == null || b == null || a.length != b.length) return false;
+        int res = 0;
+        for (int i = 0; i < a.length; i++) {
+            res |= a[i] ^ b[i];
+        }
+        return res == 0;
     }
 }
